@@ -165,7 +165,7 @@ Done is a role written, graded and cited; Partial is located but not yet explain
 | ucode | 0 | 0 | 0 | 0 | 0.0 | - |
 | spec-registers | 174 | 0 | 0 | 174 | 100.0 | - |
 
-Checklist key `5f20f465136e` (3383 files in scope); cross-workspace check: skipped.
+Checklist key `0d373aa7de17` (3383 files in scope); cross-workspace check: skipped.
 <!-- re-status:end -->
 
 ## How far along

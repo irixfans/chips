@@ -2251,9 +2251,3 @@ why = "a case stub of a switch: no caller, no prologue, and it reads the frame o
 segment = "io6prom"
 address = "0xc000000011c66330"
 why = "a case stub of a switch: no caller, no prologue, and it reads the frame of the routine it belongs to"
-
-[[cut]]
-segment = "io6prom"
-address = "0xc000000011c85008"
-to = "0xc000000011c85030"
-why = "the stack-pointer vector jump ends at its delay slot; what follows is a table of words, not code"

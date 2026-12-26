@@ -2069,20 +2069,12 @@
 {"address":{"address":"0xc000000011c861d8","segment":"io6prom"},"confidence":65,"grade":"inferred","kind":"function","method":"call-graph","name":"EnterInteractiveMode","name_kind":"working-label","size":"0xc"},
 {"address":{"address":"0xc000000011c861e4","segment":"io6prom"},"confidence":83,"departures":{"callees_only_in_source":1,"constants_only_in_binary":["0xc0000000"]},"grade":"inferred","kind":"function","method":"string-anchor","name":"memcpy","name_kind":"working-label","size":"0x24"},
 {"address":{"address":"0xc000000011c86208","segment":"io6prom"},"confidence":0,"grade":"unknown","kind":"function","method":"address","name":"fn_c000000011c86208","name_kind":"placeholder","size":"0x10"},
-{"address":{"address":"0xc000000011c86218","segment":"io6prom"},"confidence":0,"grade":"unknown","kind":"function","method":"address","name":"fn_c000000011c86218","name_kind":"placeholder","size":"0x36c4c"}
+{"address":{"address":"0xc000000011c86218","segment":"io6prom"},"confidence":0,"grade":"unknown","kind":"function","method":"address","name":"fn_c000000011c86218","name_kind":"placeholder","size":"0x28"}
 ],
 "image":{"file":"io6prom-6.65-test.img","sha256":"456946b0dff343256039c53c27aaaa4e5b611c58611119a77b70d8bd1c2e1c1e"},
 "kind":"code",
 "matches":[],
 "memory":[
-{"cache":"mapped","evidence":["0xc000000011ca987c","0xc000000011cb9728","0xc000000011cb9a20","0xc000000011cb9b08","0xc000000011cb9e9c"],"high":"0x8","kind":"written","low":"0x0","segment":"io6prom","sites":5,"sure":true,"why":"stores resolve to these constant addresses","window":"xkuseg"},
-{"cache":"mapped","evidence":["0xc000000011cba010"],"high":"0x7044","kind":"written","low":"0x703c","segment":"io6prom","sites":1,"sure":true,"why":"stores resolve to these constant addresses","window":"xkuseg"},
-{"cache":"mapped","evidence":["0xc000000011cbcd20"],"high":"0x1fdfe008","kind":"written","low":"0x1fdfe000","segment":"io6prom","sites":1,"sure":true,"why":"stores resolve to these constant addresses","window":"xkuseg"},
-{"cache":"mapped","evidence":["0xc000000011cbcd24"],"high":"0x1fe07004","kind":"written","low":"0x1fe07000","segment":"io6prom","sites":1,"sure":true,"why":"stores resolve to these constant addresses","window":"xkuseg"},
-{"cache":"mapped","evidence":["0xc000000011cb9f5c"],"high":"0x3bfffe86","kind":"written","low":"0x3bfffe7e","segment":"io6prom","sites":1,"sure":true,"why":"stores resolve to these constant addresses","window":"xkuseg"},
-{"cache":"mapped","evidence":["0xc000000011cb9f88"],"high":"0x3e7dfcf8","kind":"written","low":"0x3e7dfcf0","segment":"io6prom","sites":1,"sure":true,"why":"stores resolve to these constant addresses","window":"xkuseg"},
-{"cache":"mapped","evidence":["0xc000000011cb9f8c"],"high":"0x3e7dfe47","kind":"written","low":"0x3e7dfe3f","segment":"io6prom","sites":1,"sure":true,"why":"stores resolve to these constant addresses","window":"xkuseg"},
-{"cache":"mapped","evidence":["0xc000000011cb371c"],"high":"0x7042a10d","kind":"written","low":"0x7042a105","segment":"io6prom","sites":1,"sure":true,"why":"stores resolve to these constant addresses","window":"xkuseg"},
 {"cache":"uncached","evidence":["0xc000000011c00288","0xc000000011c168e8","0xc000000011c16964","0xc000000011c16968","0xc000000011c85690","0xc000000011c856f8"],"high":"0x9200000001000168","kind":"written","low":"0x9200000001000028","segment":"io6prom","sites":7,"sure":false,"why":"stores resolve to constant addresses within 0x100 of one another; the gaps between are bridged","window":"xkphys-2"},
 {"cache":"uncached","evidence":["0xc000000011c83938","0xc000000011c839a8"],"high":"0x9200000001000440","kind":"written","low":"0x9200000001000400","segment":"io6prom","sites":2,"sure":false,"why":"stores resolve to constant addresses within 0x100 of one another; the gaps between are bridged","window":"xkphys-2"},
 {"cache":"uncached","evidence":["0xc000000011c85694","0xc000000011c85748"],"high":"0x9200000001030108","kind":"written","low":"0x9200000001030100","segment":"io6prom","sites":2,"sure":true,"why":"stores resolve to these constant addresses","window":"xkphys-2"},
@@ -2129,12 +2121,7 @@
 {"cache":"mapped","evidence":["0xc000000011c3f48c","0xc000000011c6c8ac","0xc000000011c6c8b4","0xc000000011c76530"],"high":"0xc000000011f54520","kind":"written","low":"0xc000000011f54518","segment":"io6prom","sites":4,"sure":true,"why":"stores resolve to these constant addresses","window":"xkseg"},
 {"cache":"mapped","evidence":["0xc000000011c07a88"],"high":"0xc000000011f548c0","kind":"written","low":"0xc000000011f548b8","segment":"io6prom","sites":1,"sure":true,"why":"stores resolve to these constant addresses","window":"xkseg"},
 {"cache":"mapped","evidence":["0xc000000011c00738","0xc000000011c84d50","0xc000000011c84d6c","0xc000000011c84d8c","0xc000000011c84dcc","0xc000000011c84de8"],"high":"0xc000000011f54ae4","kind":"written","low":"0xc000000011f54a40","segment":"io6prom","sites":10,"sure":false,"why":"stores resolve to constant addresses within 0x100 of one another; the gaps between are bridged","window":"xkseg"},
-{"cache":"mapped","evidence":["0xc000000011c84910"],"high":"0xc000000011f64af0","kind":"stack","low":"0xc000000011f62260","segment":"io6prom","sites":1,"sure":false,"why":"$sp is set to the high end; it grows down by at least the frames of the deepest direct-call chain from the routine that sets it, which also calls indirectly or recurses","window":"xkseg"},
-{"cache":"mapped","evidence":["0xc000000011cb9600"],"high":"0xfffffffff0003c08","kind":"written","low":"0xfffffffff0003c00","segment":"io6prom","sites":1,"sure":true,"why":"stores resolve to these constant addresses","window":"kseg3"},
-{"cache":"mapped","evidence":["0xc000000011cb9dc4"],"high":"0xfffffffffbfff008","kind":"written","low":"0xfffffffffbfff000","segment":"io6prom","sites":1,"sure":true,"why":"stores resolve to these constant addresses","window":"kseg3"},
-{"cache":"mapped","evidence":["0xc000000011cbc610","0xc000000011cbc614","0xc000000011cbc618","0xc000000011cbc61c"],"high":"0xfffffffffbffff08","kind":"written","low":"0xfffffffffbffff00","segment":"io6prom","sites":4,"sure":true,"why":"stores resolve to these constant addresses","window":"kseg3"},
-{"cache":"mapped","evidence":["0xc000000011cb9ac4"],"high":"0xffffffffffff8008","kind":"written","low":"0xffffffffffff8000","segment":"io6prom","sites":1,"sure":true,"why":"stores resolve to these constant addresses","window":"kseg3"},
-{"cache":"mapped","evidence":["0xc000000011cba00c"],"high":"0xfffffffffffff044","kind":"written","low":"0xfffffffffffff03c","segment":"io6prom","sites":1,"sure":true,"why":"stores resolve to these constant addresses","window":"kseg3"}
+{"cache":"mapped","evidence":["0xc000000011c84910"],"high":"0xc000000011f64af0","kind":"stack","low":"0xc000000011f62260","segment":"io6prom","sites":1,"sure":false,"why":"$sp is set to the high end; it grows down by at least the frames of the deepest direct-call chain from the routine that sets it, which also calls indirectly or recurses","window":"xkseg"}
 ],
 "modules":[],
 "objects":[
