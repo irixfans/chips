@@ -274,10 +274,10 @@ and 57 for the duration and calls each of eleven groups with the test address, s
 |---|---|---|---|---|
 | 1 | `0xffeffa40` | 38 | test-buffer pattern store and read-back | `0x100000003` |
 | 2 | `0xffefc530` | 41, 40 (bit 39 is a flag passed to the second sub-test, not a skip) | two sub-tests; fails at once if msr[1640] bit 60 is already set, and a failure sets that bit | `0x20000000002` |
-| 3 | `0xffefe0f0` | 45 | not read beyond the entry | `0x800000002` |
+| 3 | `0xffefe0f0` | 45 | register stack spill and fill, with NaT bits, through the test buffer; see [group 3](#group-3-0xffefe0f0-register-stack-and-nat-bits) | `0x800000002` |
 | 4 | `0xffef9160` | 46 | ALAT: `ld.a`, `ld.c.clr`, `chk.a`, `invala`, aliased store | `0x400000002` |
 | 5 | `0xfff0acb0` | 33 | saves `pkr0`, `pkr1` and `rr0`, calls `0xffefe410`, restores them; a non-zero result fails the group | `0x4000000002` |
-| 6 | `0xffeff020` | 34 | not read beyond the entry | `0x8000000002` |
+| 6 | `0xffeff020` | 34 | VHPT walker and TLB faults; see [group 6](#group-6-0xffeff020-vhpt-walker-and-tlb-faults) | `0x8000000002` |
 | 7 | `0xffefc680` | 44 | region registers and translation | `0x200000002` |
 | 8 | `0xffefd2f0` | 43 | performance monitor registers | `0x1000000002` |
 | 9 | `0xffef98f0` | 42 | debug registers, instruction breakpoints and single step, see [group 9](#group-9-0xffef98f0-debug-registers-instruction-breakpoints-and-single-step) (skipped if msr[1714] bit 50 is set) | `0x2000000002` |
@@ -360,8 +360,67 @@ masks and counter widths above, not a flat array. (3) Group 4: an ALAT of at lea
 invalidation, GR and FR entries kept apart, and the Speculation fault delivery (eviction of an old entry on a full insert, never the newest; see the ALAT note under group 4). Log `r15` at the three tests to find the broken block;
 log `r8` after each helper call at `0xffefd4dc`, `0xffefd53c`, `0xffefd5cc` and `0xffefd65c` (-2 pmc, -3 pmd) for group 8.
 
-**Unknown.** Groups 3, 5 and 6 beyond their entry and failure constants; which of msr[1505] to msr[1508] holds which error-log bit; the
+**Unknown.** Group 5 beyond its entry and failure constant; which of msr[1505] to msr[1508] holds which error-log bit; the
 meaning of msr[1640] bits 61 and 57.
+
+### Group 3 (`0xffefe0f0`): register stack and NaT bits
+
+*Established* for the code (flat listing; nothing was run). `r35` bit 45 skips it (`r8` = `r9` = 0, `0xffefe140`).
+
+It flushes the register stack and the flushed lines (`fc`, `0xffefe170`), then moves `ar.bspstore` to `test_address` + (`msr[1559]` bits
+21:19 << 16) (`0xffefe1e0`). In a 96-register rotating frame it writes `0xa5a5a5a5a5a5a5a5` and, alternately, `getf.exp` of a NaTVal
+loaded from `0xffefe400` (so a NaT register) (`0xffefe230`, `0xffefe240`). It calls `0xffefe3a0`, which fills another 96 registers with
+values and so forces the caller's frame out to the backing store, and returns. It then expects every even position to hold the pattern
+and every odd one to be NaT.
+
+There is one failure arm, `0xffefe2d0` (`r8` = -1, `r9` = `0x800000002`), reached from `0xffefe290` (pattern differs) or `0xffefe2a0`
+(`tnat.z`: an odd register lost its NaT). Both paths restore `ar.bspstore`, `ar.rnat` and `ar.lc` and call the result routine
+(`0xffefe330`). *Inferred:* it tests the RSE's spill and fill of 96 registers and NaT collection in `ar.rnat`.
+
+### Group 6 (`0xffeff020`): VHPT walker and TLB faults
+
+*Established* for the code and handlers (flat listing; nothing was run). `r35` bit 34 skips it (`0xffeff120`).
+
+Setup (`0xffeff140` to `0xffeff2f0`): a 64 KiB long-format VHPT at the 64 KiB-aligned (`test_address` + (`msr[1559]` bits 21:19 << 16)),
+data 64 KiB above it, `rr.ve` set with 64 KiB pages for the buffer's region and the PAL's, `pkr0` written, an `itc.i` for the vector
+table's page, then `psr.dt`, `psr.rt` and `psr.ic` on. No step sets `psr.i`. Handlers count faults in `r15` and take the step from `r14`.
+
+| Step | `r14` | Action and required fault | Check |
+|---|---|---|---|
+| 1 | 25 | load with the VHPT page unmapped: VHPT translation fault, skipped by the handler | `0xffeff320`: `r15` = 1 |
+| 2 | 25 | `flushrs` to an unmapped backing store: the same fault from the RSE | `0xffeff350`: `r15` = 2 |
+| 3 | 71 | `rfi` with `psr.it` = 1 to `0xffeff3c0`: instruction VHPT translation fault, the handler clears `it` | `0xffeff3c0`: `r15` = 3 |
+| 4 | 85 | `itc.d` for the VHPT page, write a valid entry, load: the walker installs it, no fault | none |
+| 5 | 70 | `xchg8` 128 KiB above, no entry: Data TLB fault, ISR r and w | `0xffeff510`: `r15` = 1 |
+| 6 | 111 | entry with another address's tag, load: Data TLB fault, ISR r only | `0xffeff5d0`: `r15` = 1 |
+| 7 | 85, then 32 | correct the tag, `flushrs` (no fault); `flushrs` 128 KiB further on: Data TLB fault, ISR w only | `0xffeff630`: `r15` = 1 |
+| 8 | 73 | code entry with a wrong tag, `rfi` with `it` = 1 to `0xffeff730`: Instruction TLB fault | `0xffeff730`: `r15` = 1 |
+| 9 | 38 | correct code entry, `rfi` with `it` = 1 to `0xffeff7e0`: no fault | reaching it |
+
+Each check also requires `r8` = 0: the Data TLB handler (`0xffe78800`) sets -1 on wrong r/w bits and the Instruction TLB handler
+(`0xffe78400`) on a clear `ISR.x`. Every failed check branches to `0xffeff830`: `r8` = -1, `r9` = `0x8000000002`, returned after the
+registers are restored. A fault whose handler rejects the current `r14` does not return: it goes to `0xffe7ec10` and the
+silent stop. A pass returns `r8` = `r9` = 0 and marks the four VHPT entries it wrote invalid (`0xffeff900`).
+
+### The interval timer self-test (`0xffeebdb0`)
+
+*Established* for the code; nothing was run. It is part of phase-one entry 8 (`0xffeeb7c0`, the reset self-test), called once, at
+`0xffeebca0`; `r13` bit 32 skips it with the rest of that half (`0xffeebb40`). No group of `PAL_TEST_PROC` phase two calls it.
+
+It saves `cr.itv` and `cr.tpr`, clears `cr.tpr` and takes a base from `ar.itc` (`0xffeebde0`). Then 240 rounds, vector `r37` = 255 down
+to 16:
+
+1. drain `cr.ivr` (with `cr.eoi`) until it reads 15 (`0xffeebe00`);
+2. `ar.itc` = base + 100, `cr.itv` = `r37` (unmasked), `cr.itm` = base + 100, `r14` = 8, set `psr.ic` and `psr.i`, then rewind `ar.itc`
+   to the base (`0xffeebe30` to `0xffeebe80`);
+3. spin reading `ar.itc` and `cr.itm` (`0xffeebe90`) until `ar.itc` > `cr.itm` (`0xffeebea0`);
+4. at once require `r14` = 0 and `r15` = `r37` (`0xffeebeb0`), clear `psr.ic`/`psr.i`, take a new base.
+
+The count is in registers, not memory: the external interrupt handler (`0xffe7b000`) puts `cr.ivr` in `r15` and flips `r14` bit 3
+(vector 255 takes another arm only if msr[1640] bit 57 is set). So an odd number of deliveries with the right last vector passes. No
+delivery by `0xffeebeb0`, two deliveries, or a stale vector last all fail: `r8` = -1 (`0xffeebee0`), entry 8 passes `r9` =
+`0x8000000003` to the result routine (`0xffeebd30`), and the processor stops at `0xffe7f000`, before SAL runs. It writes no history word.
+*Inferred:* a model whose guest can read `ar.itc` past `cr.itm` before the interrupt is taken fails it under host load.
 
 ### Group 9 (`0xffef98f0`): debug registers, instruction breakpoints and single step
 
@@ -513,6 +572,13 @@ chance that follows host load. For a second processor, what differs from the fir
 entries coarsely when one falls far behind (for example while its thread is descheduled on an overloaded host) makes
 group 4 miss more than three times, and the node's other processor writes its own buffer 8 MiB away. The `r9` value
 settles it: `0x0000000400080006` is group 4.
+
+**What host timing can break (inferred).** None of the eleven phase-two groups can fail from a host-paced ITC or a late interrupt: the
+group code (`0xffef9000` to `0xfff0c000`) and the PAL helper ranges it calls have no `ar.itc` read, no `cr.itm`, `cr.itv` or `cr.ivr`
+access and no `psr.i` set (established for those literal ranges; indirect calls were not traced). Load can still reach them through a model
+that drops ALAT entries (group 4) or translation cache entries (group 6) on asynchronous host events.
+The reads of `ar.itc` that do decide a result are in phase one: entry 3 (`0xffee0b80`) and [the interval timer
+test](#the-interval-timer-self-test-0xffeebdb0), which stop at `0xffe7f000` rather than returning -3 to SAL.
 
 ### PAL_TEST_PROC results and the test buffer
 
