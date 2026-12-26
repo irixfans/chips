@@ -2,7 +2,7 @@
 <!-- generated from devices/shub/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 ccb34fad2af786df08bfa9b8724bfdd2ee0a8c5b5fbe0f0b13bd92f980a237b5 -->
+<!-- input sha256 b56aa6cf97e85bc698f6e85a379fd26ab7159b54fb503abced61054a088d420e -->
 <genxml unit="shub" prefix="SHUB" title="SHub 1 registers outside the I/O interface: interrupts, local block, real-time clock, PIO write status, TLB purge, junk bus LEDs">
   <doc>SHub 1 offsets as the SGI Linux ia64 platform header defines them (SH1_ names), relative to the node's register space; the SHub 2 overlay changes them. Every register is 64 bits wide unless noted, because the kernel reaches all of them with 64-bit loads and stores. The header gives neither the unit a register belongs to nor reset values; the unit named in each doc is inferred from the register's name prefix and address block. Reset values are unknown except where the header's INIT macro names a value, which is recorded as inferred. Roles are paraphrased from the header comments and the kernel's use. For a register Linux does not define, a register-level grade of established covers the offset, width and direction read in the PROM image; what the register means is graded in its fields and doc, inferred unless stated.</doc>
   <struct name="CHIP_ID" size="8" grade="established" from="SAL 5.04 PROM site 0xffa0be1c (read), 0xffa0f8c0 (storage of the fields), 0xffa0f7e0 (table walk), 0xffa959a6 (compare against 17251)" register="yes" offset="0x100000000" access="r" reset="unknown">
@@ -882,8 +882,8 @@
     <field name="asid" start="36" size="2" type="uint" grade="established"/>
     <field name="offset" start="17" size="19" type="uint" grade="established"/>
   </struct>
-  <struct name="PI_SLICE_PRESENT" size="8" grade="established" from="SAL 5.04 PROM site 0xffa115ac (read through the global window of the node), 0xffa99e2c (caller)" register="yes" offset="0x120020080" access="r" reset="unknown">
-    <doc>Per-slice flags in the processor interface; the name is ours. The local-master arbitration reads it for slices 0 and 1 other than the running one and tests bit slice; a set bit makes the PROM count that processor present and wait for it (up to 5,000,000 microseconds). On a one-processor node the bit for every other slice must read 0. The meaning (processor present) is inferred from that use. Later CPU-enumeration callers of the same word read bits 0 and 1 (first processor of slices 0 and 1) and bits 4 and 5 (second processor); the own-slice bit they expect was not traced, so a model should set it.</doc>
+  <struct name="PI_SLICE_PRESENT" size="8" grade="established" from="SAL 5.04 PROM site 0xffa115ac (read through the global window of the node), 0xffa99e2c (caller), 0xffa4eecc (main_three walk)" register="yes" offset="0x120020080" access="r" reset="unknown">
+    <doc>Per-slice flags in the processor interface; the name is ours. The local-master arbitration reads it for slices 0 and 1 other than the running one and tests bit slice; a set bit makes the PROM count that processor present and wait for it (up to 5,000,000 microseconds). On a one-processor node the bit for every other slice must read 0. The meaning (processor present) is inferred from that use. Later CPU-enumeration callers of the same word read bits 0 and 1 (first processor of slices 0 and 1) and bits 4 and 5 (second processor); the own-slice bit they expect was not traced, so a model should set it. The main_three CPU walk (0xffa4eb40) also reads it through the global window on every even NASID in the node table, including a peer the discovery wait timed out on.</doc>
     <field name="present2" start="4" size="2" type="uint" grade="inferred"/>
     <field name="cpus_ready" start="2" size="1" type="uint" grade="established"/>
     <field name="present" start="0" size="2" type="uint" grade="inferred" from="SAL 5.04 PROM site 0xffa115ac"/>

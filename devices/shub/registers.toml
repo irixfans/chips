@@ -999,8 +999,8 @@ access = "r"
 width = 64
 grade = "established"
 reset = "unknown"
-from = "SAL 5.04 PROM site 0xffa115ac (read through the global window of the node), 0xffa99e2c (caller)"
-doc = "Per-slice flags in the processor interface; the name is ours. The local-master arbitration reads it for slices 0 and 1 other than the running one and tests bit slice; a set bit makes the PROM count that processor present and wait for it (up to 5,000,000 microseconds). On a one-processor node the bit for every other slice must read 0. The meaning (processor present) is inferred from that use. Later CPU-enumeration callers of the same word read bits 0 and 1 (first processor of slices 0 and 1) and bits 4 and 5 (second processor); the own-slice bit they expect was not traced, so a model should set it."
+from = "SAL 5.04 PROM site 0xffa115ac (read through the global window of the node), 0xffa99e2c (caller), 0xffa4eecc (main_three walk)"
+doc = "Per-slice flags in the processor interface; the name is ours. The local-master arbitration reads it for slices 0 and 1 other than the running one and tests bit slice; a set bit makes the PROM count that processor present and wait for it (up to 5,000,000 microseconds). On a one-processor node the bit for every other slice must read 0. The meaning (processor present) is inferred from that use. Later CPU-enumeration callers of the same word read bits 0 and 1 (first processor of slices 0 and 1) and bits 4 and 5 (second processor); the own-slice bit they expect was not traced, so a model should set it. The main_three CPU walk (0xffa4eb40) also reads it through the global window on every even NASID in the node table, including a peer the discovery wait timed out on."
 cite = "shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3"
 
 [registers.pi_slice_present.fields]

@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 ccb34fad2af786df08bfa9b8724bfdd2ee0a8c5b5fbe0f0b13bd92f980a237b5 */
+/* input sha256 b56aa6cf97e85bc698f6e85a379fd26ab7159b54fb503abced61054a088d420e */
 /* SHub 1 registers outside the I/O interface: interrupts, local block,
  * real-time clock, PIO write status, TLB purge, junk bus LEDs */
 #ifndef SHUB_GEN_H
@@ -3225,10 +3225,13 @@
  * present) is inferred from that use. Later CPU-enumeration callers of the same
  * word read bits 0 and 1 (first processor of slices 0 and 1) and bits 4 and 5
  * (second processor); the own-slice bit they expect was not traced, so a model
- * should set it.
+ * should set it. The main_three CPU walk (0xffa4eb40) also reads it through the
+ * global window on every even NASID in the node table, including a peer the
+ * discovery wait timed out on.
  */
 /* pi_slice_present: r64, reset unknown; SAL 5.04 PROM site 0xffa115ac (read
- * through the global window of the node), 0xffa99e2c (caller) */
+ * through the global window of the node), 0xffa99e2c (caller), 0xffa4eecc
+ * (main_three walk) */
 /* established */
 #define SHUB_PI_SLICE_PRESENT                        0x120020080
 #define SHUB_PI_SLICE_PRESENT_PRESENT2_SHIFT         4 /* inferred */
