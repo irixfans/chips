@@ -1,0 +1,7 @@
+sha256 = "49036d7d12b022494721b2666a6443306e4610946794043b2b35037d1df84010"
+
+[[rename]]
+segment = "image"
+address = "0xbfc0752c"
+name = "printf"
+why = "saves a0-a3 and passes a format and the argument pointer to the formatter"

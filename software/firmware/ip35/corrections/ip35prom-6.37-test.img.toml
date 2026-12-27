@@ -1,0 +1,7 @@
+sha256 = "306f5e0a5a61ec4925f28fc68cfc2df5d264b3a0eb1743eeab390d5af5f41c1c"
+
+[[rename]]
+segment = "ip35prom"
+address = "0xc00000001fc15ce4"
+name = "sprintf"
+why = "saves a2-a7, formats into the a0 buffer and stores the terminating byte"
