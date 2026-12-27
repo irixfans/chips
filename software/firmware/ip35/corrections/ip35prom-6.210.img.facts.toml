@@ -9616,3 +9616,10 @@ address = "0xc00000001fc6b9d0"
 name = "call_on_stack_then_call"
 confidence = 70
 why = "sets sp to a2, calls a1 with a3, then calls corp_exit at 0xc00000001fc1ec20; IP27 name agrees"
+
+[[routine]]
+segment = "ip35prom-elf"
+address = "0xc0000000130d80b8"
+name = ""
+basis = "binary"
+why = "takes a buffer, a count and pointers, not a format: the matched name prf is wrong"
