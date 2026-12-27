@@ -3552,8 +3552,8 @@ basis = "source"
 [[routine]]
 segment = "ip27prom"
 address = "0xc00000001fc26310"
-prototype = "void prf(void * a0, const char * a1, ...)"
-basis = "source"
+prototype = "void prf(void * a0, void * a1, const char * a2, char * a3)"
+basis = "binary"
 
 [[routine]]
 segment = "ip27prom"
