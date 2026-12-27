@@ -6468,8 +6468,8 @@ basis = "source"
 [[routine]]
 segment = "firmware"
 address = "0x8103a964"
-prototype = "int _count_CPUs(COMPONENT * a0)"
-basis = "source"
+prototype = "int _count_CPUs(void)"
+basis = "binary"
 
 [[routine]]
 segment = "firmware"
