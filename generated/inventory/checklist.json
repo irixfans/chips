@@ -2,10 +2,10 @@
   "elf_images": 3118,
   "families": {},
   "images": 3383,
-  "key": "806622524a43cd8c6fa1087dcfe188230b3db9903d7855c484212b37daa6924f",
+  "key": "2b23cda4c2f123576f01bdbf328d88fda4cbb7819fa4170e85610203de3774fe",
   "parts": {
-    "access": "3a7ef228a23a27552a20080adf52f9952e22e134a1ac6eac766978259e7f6371",
-    "config": "31498d13c011a62c16d3fd5688d8c7c38ec15685cd85f7b851f3ce768e631093",
+    "access": "65669771683e93a3ee2896f14b14dd0bcc931ac12e153ee6dae63b4f9a7bd274",
+    "config": "200211cbbc5a7df94e1bbe6b3d03e783b9d5cbf545d7bc9341f0c7ad86562878",
     "families": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "inputs": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "manifest": "bb3ee6e8f8aac5f8fed59b297a2797d5eb78371e2e7b0016cd71e7ac348e7db4",
@@ -65,7 +65,7 @@
     {
       "binaries": "IP27/usr/cpu/sysgen/IP27boot/kernel.o",
       "reason": "routines of a linked kernel or debug monitor whose names carry no chip or chip-error name and hold no census access site: machine-independent kernel code",
-      "rows": 1014,
+      "rows": 1013,
       "rule": 7
     },
     {
@@ -228,7 +228,7 @@
   "sha256": {
     "binaries.jsonl": "853a2d4b8075f463a09fbee8031cd8a8fff1f5e0aa1b51c1b7c88dec25564dfe",
     "families-check.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "functions.jsonl": "0ba32f58e08aa64a25d576211150bdb3686d3fc613938ea25851142132a654f8",
+    "functions.jsonl": "1002099b2c1fa1f9c4e75f9a48e1b2380bfaa26530617ca9ed73090a9b6feecf",
     "ioctls.jsonl": "4f4a3c94135932cee0f8787ef9967f65114f4116c54c03c7fb655a44a1dd883a",
     "mmio.jsonl": "28f6f83b9c773a6df958c3dcdd51d57a853fb1a94703efd65c1c828e4f8759a3",
     "spec-registers.jsonl": "bea2220d0a6e51803a09da18770daed0d01de47604212a880c4e088422f5807a",
