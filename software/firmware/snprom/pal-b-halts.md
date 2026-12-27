@@ -328,8 +328,7 @@ PAL zeroes it (SDM: reserved).
   Block 3 checks r0 to r31, never loaded since the `invala`: all 32 must miss (`0xffef96f6`). Block 4 follows with no `invala` in between and
   no store, so the 32 block-2 entries (r37 to r68) are still live; the plain `mov` that restores r37 and r38 (`0xffef95e0`) does not invalidate
   (a plain register write is not one of the invalidating events in SDM vol 1 section 4.4.5.3.2, though p. 1:67 lets an implementation drop entries at any time; the test relies on the Itanium 2 keeping them). `ld8.a r32` (`0xffef9710`) and `ldfd.a f32` (`0xffef9716`) are therefore the
-  33rd and 34th inserts into a full 32-entry table. They must evict an old entry, not be dropped, and the newest entry must survive the next
-  insert: `chk.a.nc f32` (`0xffef9726`) hits after `invala.e r32`, and after the second `ld8.a r32` (`0xffef9730`) and `invala.e f32`
+  33rd and 34th inserts into a full 32-entry table. Each must be accepted: `chk.a.nc f32` (`0xffef9726`) hits after `invala.e r32`, and after the second `ld8.a r32` (`0xffef9730`) and `invala.e f32`
   (`0xffef9736`) `chk.a.nc r32` (`0xffef9740`) hits. Block 4 also needs `invala.e` of a GR to leave the FR of
   the same number and the reverse (`0xffef9700` to `0xffef9746`), and a miss there ends the PAL (r14 = 16 sends the handler to `0xffe7ec10`).
   A `chk.a.nc` miss must deliver the Speculation fault (ISR.code 0 for a GR, 2 for an FR, SDM vol 2 printed p.2:198); the handler counts it
@@ -338,8 +337,24 @@ PAL zeroes it (SDM: reserved).
   register number, else the first invalid entry, else a valid entry chosen by advancing pointers tied to ports M0 and M1, which approximates
   FIFO. Entries hold register number, type and the low 20 bits of the physical address, so a store invalidates by address overlap with no
   size. The SDM leaves size, organisation and replacement implementation dependent (vol 1, section 4.4.5.3.1, printed p.1:67). A model
-  therefore needs at least 32 entries and, on an insert into a full table, evicts any entry but the newest; same-register replacement first, then first invalid,
-  then FIFO is the documented policy and satisfies it. Reject-when-full and evict-newest fail block 4.
+  therefore needs at least 32 entries and must accept an insert into a full table. Which entry it evicts does not matter, since each check in block 4 names
+  the latest insert; rejecting the insert fails.
+- *Group 4, a missing entry (established for the code and the manual text; nothing was run).* A miss in blocks 1 to 3 faults, the handler adds
+  1 to `r15` (`0xffe7d770`; `r15` is not a banked register) and returns past the `chk`, and the block's total is compared afterwards. Block 4
+  has `r14` = 16, so a miss halts. No check is `ld.c.nc`, and the only store is the `st2` over the four 8-byte entries of block 1, so no
+  granule or size rule beyond overlap with a smaller store is tested. The architecture lets an implementation drop any entry at any time and have
+  none at all (SDM rev 2.3 vol 1 section 4.4.5.3.2, p. 1:67), and lets a check fail with a matching entry present (section 4.4.5.3.1, p. 1:66). Group 4
+  does not tolerate that. The entries it needs to survive are `r18` from `0xffef9386` to `0xffef93a6` (block 1, else `r15` = 4), across the two
+  Speculation faults and `rfi`s of the `r2` and `f10` checks; each of `r37` to `r68` from its load (`0xffef93d0` to `0xffef94c6`) to its check
+  (`0xffef94d6` to `0xffef95d0`) (block 2, else `r15` above 0); and `f32` and `r32` over two bundles each (block 4). Losing any other entry changes
+  nothing. In these windows the code has no purge, `invala`, `clrrrb`, backing-store switch or other store, and the phase-two driver runs the
+  groups with `psr` = `ic`, `bn` only (`0xffefb9f6`), so external interrupts are masked. The SDM's implicit invalidations are stores, semaphores and
+  `ptc.ga` of other processors, local stores and semaphores, and removal of the line from the cache; software must `invala` itself when it remaps
+  registers or memory. Interruption, `rfi` and a local purge are not in the list, though "any time" covers a drop at any of them.
+- *Group 4 on the second processor (established for the code).* Neither group 4 nor the phase-two entry, driver and runner branches on
+  `cr.lid`; its one read there is the address at `0xffef9326`. `cr.lid` = `0x01000000` is SAL slice 2 (`cr.lid`[26:23]) with `r20` = buffer +
+  `0x100`: for NASID 0, `0x3004800100`, against `0x3003800000` for `cr.lid` 0. The two words differ, also in the low 20 bits the Itanium 2 compares,
+  so neither processor's store overlaps the other's entries. Nothing in the code depends on parity; why a model would fail only there is **unknown**.
 - *Group 8.* Helper `0xffefdc80(P, pmc4, pmc13, pmc14, pmc15)` runs with P = 0, -1, `0x5555555555555555`, `0x2aaa2aaa2aaa2aaa`. It writes
   pmc0 = P | 1, pmc1 to 3 and 5 to 12 = P, pmc4 and pmc13 to 15 their own values, pmd0 to 17 = P, then reads back. Expected pmc:
   pmc0 = (P & `0xf1`) | 1; pmc1 to 3 = 0; pmc4 = value & `0xfffff7f`; pmc5 to 7 = P & `0xf7fff7f`; pmc8 = P & `0xffffffff3fffffff`; pmc9 = P &
@@ -356,8 +371,8 @@ PAL zeroes it (SDM: reserved).
 
 **Ranking for the model (inferred).** (1) Group 10 sub-test 1: needs cache-array write, a detected single-bit mismatch and the error-log
 registers; it cannot pass with the reserved word as a no-op. (2) Group 8: the PMU register file must have the Itanium 2 implemented-bit
-masks and counter widths above, not a flat array. (3) Group 4: an ALAT of at least 32 entries that evicts an old entry when full, `ld.c.clr` and aliased-store
-invalidation, GR and FR entries kept apart, and the Speculation fault delivery (eviction of an old entry on a full insert, never the newest; see the ALAT note under group 4). Log `r15` at the three tests to find the broken block;
+masks and counter widths above, not a flat array. (3) Group 4: an ALAT of at least 32 entries that accepts an insert when full, `ld.c.clr` and aliased-store
+invalidation, GR and FR entries kept apart, no dropped entries, and the Speculation fault delivery. Log `r15` at the three tests to find the broken block;
 log `r8` after each helper call at `0xffefd4dc`, `0xffefd53c`, `0xffefd5cc` and `0xffefd65c` (-2 pmc, -3 pmd) for group 8.
 
 **Unknown.** Group 5 beyond its entry and failure constant; which of msr[1505] to msr[1508] holds which error-log bit; the
@@ -1162,7 +1177,7 @@ Checked in the Ghidra IA-64 listing of 10.54 over `0xffef9160` to `0xffef9790`.
 
 **Checked and matching.** `invala` (`0xffef93c0`), 32 `ld8.a` r37 to r68, 32 `chk.a.nc`, `r15` = 0 test (`0xffef95d6`); block 1 count 3; block 3 count 32; 70 `chk.a.nc` and 37 `ld8.a` in the function. Itanium 2 Reference Manual 251110-003 section 5.1 (p. 37, 32 entries, fully associative, register number, type, low 20 address bits) and 5.1.1 (p. 38, same register, first invalid, M0/M1 pointers) say the same.
 
-Block 4 inserts r32 and f32 while r37 to r68 are live, so the model must evict an old entry and keep the newest. The SDM "implementation dependent" sentence is on printed p. 1:67. See [the reserved words and ALAT section of pal-instructions.md](pal-instructions.md#reserved-words-alat-group-4-and-the-halt-path) for the rest.
+Block 4 inserts r32 and f32 while r37 to r68 are live, so the model must accept an insert into a full table. The SDM "implementation dependent" sentence is on printed p. 1:67. See [the reserved words and ALAT section of pal-instructions.md](pal-instructions.md#reserved-words-alat-group-4-and-the-halt-path) for the rest.
 
 **Not yet checked.** The Itanium 2 behaviour of the speculation fault count in `r15`; hardware ALAT behaviour.
 
