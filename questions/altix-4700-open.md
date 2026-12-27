@@ -6,10 +6,10 @@ report for each?
 Status: **unknown** for everything below. What is established is on [the IRU page](../platforms/sn2/altix-4700-iru.md),
 [the discovery page](../platforms/sn2/altix-4700-discovery.md) and [the graphics page](../platforms/sn2/graphics-attachment.md).
 
-- **Blade to router port map.** The block diagrams (007-4823-001 Figure 3-4, p.48; 007-4857-001 Figure 3-4, p.65) draw ports
-  A to H on each router, but the lettering does not say which port each blade slot uses, which ports are inter-router, or which two
-  are the external NUMAlink connectors. Route: the PROM's port graph on a running machine (`ENUM_PORTS`), or a router
-  specification. The held SHub 2 PROM may carry the wiring table.
+- **Cabling between IRUs.** The backplane map is [established](../software/firmware/snprom/multi-node.md#the-iru-backplane-wiring-established);
+  which of the front connectors are joined in a multi-IRU rack, or to a Dense router, is not in the text of 007-4823-003
+  Route: a `linkstat` capture from a multi-IRU system, or an SGI cabling drawing.
+- **A system with no IA blade.** What the SHub 2 PROM does ([what is printed](../platforms/sn2/altix-4700-iru.md#the-ia-blade-how-many-and-where)).
 - **Which bridge on which expansion blade.** PIC, TIOCP and TIOCE all have providers in SGI's Linux code; no document says the
   two-slot PCIe blade carries a TIOCE or the three-slot PCI-X blade a TIOCP or PIC. Route: a boot capture's bus list with ASIC types,
   or the PROM's bus-record builder.

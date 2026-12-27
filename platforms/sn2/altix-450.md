@@ -73,12 +73,12 @@ drawn as a box of eight ports A to H. Established as drawn:
 |---|---|---|
 | Blades | 5 (slots 0 to 4) | 10 (slots 1 to 10 in the figure) |
 | Routers | 2: one per router board | 4: two per router board (upper and lower) |
-| Blade to router links | every blade has one link to each router: ports F, E, D, C, B of the left router to slots 0 to 4, ports B, C, D, E, F of the right router to slots 0 to 4 | odd blades go to the upper router of each board, even blades to the lower router; each blade has one link to one router on each board |
+| Blade to router links | every blade has one link to each router: ports F, E, D, C, B of the left router to slots 0 to 4, ports B, C, D, E, F of the right router to slots 0 to 4 | slots 0 to 4 use one router on each board and slots 5 to 9 the other ([table](../../software/firmware/snprom/multi-node.md#the-iru-backplane-wiring-established)); -001's figure numbers the blades 1 to 10 and draws odd ones at the top, which -003 Figure 3-4 redraws as 0 to 4 |
 | External NUMAlink ports | two per router (G and H): four per IRU | two per router: eight per IRU |
 | Port A | not drawn connected | joins the two routers on the same board |
 | Largest system | 4 IRUs, 76 cores | 512 processors, dense routers beyond one rack |
 
-In effect a 4700 IRU is two 450 IRUs side by side (odd blades and even blades) whose routers are linked through port
+In effect a 4700 IRU is two 450 IRUs side by side (slots 0 to 4 and 5 to 9) whose routers are linked through port
 A on each board. That sentence is **inferred**: the figures show the wiring but neither guide says it. Not shown:
 whether every blade slot of the 450 is wired the same way in hardware, since the figure draws slot 0 over the top
 of the routers, and which link of a blade's two network ports (NI0, NI1) goes to which router; the
@@ -106,8 +106,9 @@ the Internal Support Tools 3.24 disc) lists which pins to test on each IRU, `th5
 - That port 0 is NI0 is inferred.
 - The IA base I/O blade (`bio2043_001`, one TIO with its two ports wired like a compute blade's) has a list for slot 0 only
   in the 5U IRU and for slots 0 and 5 in the 10U.
-- The `th1010` lists group slots 0 to 4 and 5 to 9, where the 4700 guide's figure sends odd blades to one router and even
-  blades to the other. How list slot numbers map to the guide's is unknown.
+- All ten `th1010` rows match the [L1's connection tables](../../software/firmware/snprom/multi-node.md#the-iru-backplane-wiring-established)
+  and 007-4823-003 Figure 3-4 slot for slot, with `RTR_L` the slot 10 board and `N0F0` its router A (and router B of the slot 11
+  board), so the list's slot numbers are the chassis's (**inferred** from that match).
 
 ## 3. What the SHub 2 PROM does with board types
 
@@ -221,4 +222,3 @@ online.
 - Board codes `0x0a00` and `0x0e00`, and the code that `IP71` (`{`) maps to for a blade: which blades they are.
 - Whether the 450's two-slot PCI-X blade is `0x0d00` and whether it is 450-only (supported, not shown, by the 4700 guides).
 - Whether the L1 sends a chassis code that the PROM uses; which chassis label is the 450's.
-- Which physical slot is list slot 0, the one that takes the double-wide blade ([link lists](#the-scan-link-lists)).

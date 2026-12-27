@@ -131,6 +131,29 @@ type the PROM marks devices 0 to 2 valid on corelet 0 and devices 0 and 1 on any
 inferred). Which positions the Ethernet, IDE and USB parts and the two slots take is unknown; a 4700 `lspci` or the EFI
 `pci` command on real hardware would settle it.
 
+### Disk target numbers
+
+- The guide's IA2 sample lists the two system disks as bus 0, targets 0 and 1, on phys 0 and 1 (007-4823-003 p.19,
+  established as printed for that system). After a mirror is made, the volume is target 0 and the first member moves to a
+  hidden physical disk id, 56 (p.21).
+- The EFI driver sets no boot target. It tries every target but the initiator's own and publishes `Pun` as the controller's
+  target number ([what stops the child handle](efi-lsisas.md#2-what-stops-the-child-handle), established); which disk boots
+  comes from the EFI boot entries.
+- Linux numbers SAS targets in the order the devices are added, not by the controller's target id or phy
+  (`drivers/scsi/scsi_transport_sas.c:1596` at `db2ddb871435`, `sas_rphy_add`; `mptsas.c` adds its devices through it),
+  established.
+
+### Ethernet station address
+
+`drv_b57undi64.efi` (sha256 `4f1913a291b48ee041109635f9fca2ee864506e2d425d96c7915ac0ceafda433`, image base `0x400000`;
+read with `objdump`, not run) reads MAC registers `0x414` and `0x410` (`0x416be0` to `0x416c00`). Only when `0x414` reads zero
+does it read two words of NVRAM through `0x413180`, at `0x7c`, or at `0xcc` when a flag set from bit 2 of register `0xb8` is set
+(`0x416b80` to `0x416bc6`, `0x416c40` to `0x416c80`): the second MAC of a BCM5704. No SRAM `0x0c14` constant was seen.
+The address therefore belongs to the blade's Ethernet part, loaded from its NVRAM, and the driver expects the registers to
+hold it after reset or the NVRAM to supply it (established for the driver). Linux `tg3` and IRIX routes are on
+[the BCM5701 page](../../../devices/bcm5701/README.md#station-address-and-eeprom). No source gives a 4700 blade's address; an SGI
+`08:00:69` prefix is **inferred** from SGI's other boards, and the rest is per board (**unknown**).
+
 **Smallest model for a Linux login on a SAS disk (inferred):** one TIO on NI0, its controller answering board type `0x0300`,
 a TIOCP on corelet 0, and an LSI SAS1068 at bridge device 0. The other parts can be absent: an empty configuration window
 returns `0xffff_ffff`.

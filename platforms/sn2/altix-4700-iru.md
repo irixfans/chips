@@ -59,6 +59,23 @@ is a sample, not a rule: **unknown** whether the base I/O must sit in slot 0.
 Board codes the Linux kernel names for these boards are on [the discovery page](altix-4700-discovery.md#board-and-brick-codes).
 Which code an IA blade reports to the SHub 2 PROM, and the PROM's own names for each code, are on [the I/O chain page](altix-4700-io-chain.md#e1-what-the-ia-blade-reports-to-the-prom) (inferred: `0x0300`).
 
+## The IA blade: how many, and where
+
+Established (007-4823-003 p.50): a minimum of one IA blade is required for every 1,024 processor cores (-001 p.44 says 512),
+and a system image holds at most eight (-003 p.121). A rack holds at most 128 cores (p.50), so a 1,024-core system is at
+least eight full racks, 32 IRUs, with eight IA blades at most: IRUs with no IA blade are a supported part of a larger system.
+The minimum column of -003 Table A-1 reads "one per IRU" against a one-IRU system, so a system of a single IRU needs one.
+
+Partitions (established, 007-4633-016 p.21): the smallest is one IRU, each needs "a system disk and console
+connection", and an I/O blade belongs to the partition of its IRU. That each partition therefore needs its own IA blade is
+**inferred**. What the PROM does in a system or partition with no IA blade at all is **unknown**.
+
+Position (**inferred** from 007-4823-003 Figures 1-4, 3-3 and 3-6, pp.14, 52, 61): each row of blades has a filler position
+to the left of slot 0 or slot 5, and the double-wide IA blade is drawn over that position and slot 0, leaving slot 1 free.
+The scan lists have base I/O entries for slots 0 and 5 only ([link lists](altix-450.md#the-scan-link-lists)). A blade's
+two links follow its slot number, as in [the backplane table](../../software/firmware/snprom/multi-node.md#the-iru-backplane-wiring-established):
+in slot 0, NI0 reaches the slot 10 board's router A port 6 and NI1 the slot 11 board's router B port 2.
+
 ## Routers and the NUMAlink ports
 
 Established (007-4823-001 pp.47, 48; 007-4857-001 pp.64, 65): the router is a custom eight-port crossbar ASIC; the IRU
