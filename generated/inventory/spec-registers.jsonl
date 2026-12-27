@@ -1,4 +1,4 @@
-{"count":1,"name":"ID-Revision","offset":"0x0","page":113,"reached_in_code":1,"rw":"","spec":"CRIME 1.5","stride":0,"table":"5-7","width":64,"window":"CRIME"}
+{"count":1,"name":"ID-Revision","offset":"0x0","page":113,"reached_in_code":2,"rw":"","spec":"CRIME 1.5","stride":0,"table":"5-7","width":64,"window":"CRIME"}
 {"count":1,"name":"CPU Interface Control","offset":"0x8","page":113,"reached_in_code":1,"rw":"","spec":"CRIME 1.5","stride":0,"table":"5-7","width":64,"window":"CRIME"}
 {"count":1,"name":"Interrupt Status","offset":"0x10","page":113,"reached_in_code":1,"rw":"","spec":"CRIME 1.5","stride":0,"table":"5-7","width":64,"window":"CRIME"}
 {"count":1,"name":"Interrupt Enable","offset":"0x18","page":113,"reached_in_code":1,"rw":"","spec":"CRIME 1.5","stride":0,"table":"5-7","width":64,"window":"CRIME"}
@@ -8,25 +8,25 @@
 {"count":1,"name":"Crime Timer","offset":"0x38","page":113,"reached_in_code":1,"rw":"","spec":"CRIME 1.5","stride":0,"table":"5-7","width":64,"window":"CRIME"}
 {"count":1,"name":"CPU Error Address","offset":"0x40","page":113,"reached_in_code":1,"rw":"","spec":"CRIME 1.5","stride":0,"table":"5-7","width":64,"window":"CRIME"}
 {"count":1,"name":"MC Status/Control","offset":"0x200","page":150,"reached_in_code":1,"rw":"","spec":"CRIME 1.5","stride":0,"table":"6-12","width":64,"window":"CRIME"}
-{"count":1,"name":"Bank 0 Control","offset":"0x208","page":150,"reached_in_code":0,"rw":"","spec":"CRIME 1.5","stride":0,"table":"6-12","width":64,"window":"CRIME"}
-{"count":1,"name":"Bank 1 Control","offset":"0x210","page":150,"reached_in_code":0,"rw":"","spec":"CRIME 1.5","stride":0,"table":"6-12","width":64,"window":"CRIME"}
-{"count":1,"name":"Bank 2 Control","offset":"0x218","page":150,"reached_in_code":0,"rw":"","spec":"CRIME 1.5","stride":0,"table":"6-12","width":64,"window":"CRIME"}
-{"count":1,"name":"Bank 3 Control","offset":"0x220","page":150,"reached_in_code":0,"rw":"","spec":"CRIME 1.5","stride":0,"table":"6-12","width":64,"window":"CRIME"}
-{"count":1,"name":"Bank 4 Control","offset":"0x228","page":150,"reached_in_code":0,"rw":"","spec":"CRIME 1.5","stride":0,"table":"6-12","width":64,"window":"CRIME"}
-{"count":1,"name":"Bank 5 Control","offset":"0x230","page":150,"reached_in_code":0,"rw":"","spec":"CRIME 1.5","stride":0,"table":"6-12","width":64,"window":"CRIME"}
-{"count":1,"name":"Bank 6 Control","offset":"0x238","page":150,"reached_in_code":0,"rw":"","spec":"CRIME 1.5","stride":0,"table":"6-12","width":64,"window":"CRIME"}
-{"count":1,"name":"Bank 7 Control","offset":"0x240","page":150,"reached_in_code":0,"rw":"","spec":"CRIME 1.5","stride":0,"table":"6-12","width":64,"window":"CRIME"}
+{"count":1,"name":"Bank 0 Control","offset":"0x208","page":150,"reached_in_code":2,"rw":"","spec":"CRIME 1.5","stride":0,"table":"6-12","width":64,"window":"CRIME"}
+{"count":1,"name":"Bank 1 Control","offset":"0x210","page":150,"reached_in_code":2,"rw":"","spec":"CRIME 1.5","stride":0,"table":"6-12","width":64,"window":"CRIME"}
+{"count":1,"name":"Bank 2 Control","offset":"0x218","page":150,"reached_in_code":2,"rw":"","spec":"CRIME 1.5","stride":0,"table":"6-12","width":64,"window":"CRIME"}
+{"count":1,"name":"Bank 3 Control","offset":"0x220","page":150,"reached_in_code":2,"rw":"","spec":"CRIME 1.5","stride":0,"table":"6-12","width":64,"window":"CRIME"}
+{"count":1,"name":"Bank 4 Control","offset":"0x228","page":150,"reached_in_code":2,"rw":"","spec":"CRIME 1.5","stride":0,"table":"6-12","width":64,"window":"CRIME"}
+{"count":1,"name":"Bank 5 Control","offset":"0x230","page":150,"reached_in_code":2,"rw":"","spec":"CRIME 1.5","stride":0,"table":"6-12","width":64,"window":"CRIME"}
+{"count":1,"name":"Bank 6 Control","offset":"0x238","page":150,"reached_in_code":2,"rw":"","spec":"CRIME 1.5","stride":0,"table":"6-12","width":64,"window":"CRIME"}
+{"count":1,"name":"Bank 7 Control","offset":"0x240","page":150,"reached_in_code":2,"rw":"","spec":"CRIME 1.5","stride":0,"table":"6-12","width":64,"window":"CRIME"}
 {"count":1,"name":"Refresh Counter","offset":"0x248","page":150,"reached_in_code":0,"rw":"","spec":"CRIME 1.5","stride":0,"table":"6-12","width":64,"window":"CRIME"}
 {"count":1,"name":"Memory Error Status","offset":"0x250","page":150,"reached_in_code":1,"rw":"","spec":"CRIME 1.5","stride":0,"table":"6-12","width":64,"window":"CRIME"}
 {"count":1,"name":"Memory Error Address","offset":"0x258","page":150,"reached_in_code":1,"rw":"","spec":"CRIME 1.5","stride":0,"table":"6-12","width":64,"window":"CRIME"}
 {"count":1,"name":"ECC Syndrome Bits","offset":"0x260","page":150,"reached_in_code":1,"rw":"","spec":"CRIME 1.5","stride":0,"table":"6-12","width":64,"window":"CRIME"}
 {"count":1,"name":"ECC Generated Check Bits","offset":"0x268","page":150,"reached_in_code":1,"rw":"","spec":"CRIME 1.5","stride":0,"table":"6-12","width":64,"window":"CRIME"}
-{"count":1,"name":"ECC Replacement Check Bits","offset":"0x270","page":150,"reached_in_code":0,"rw":"","spec":"CRIME 1.5","stride":0,"table":"6-12","width":64,"window":"CRIME"}
+{"count":1,"name":"ECC Replacement Check Bits","offset":"0x270","page":150,"reached_in_code":1,"rw":"","spec":"CRIME 1.5","stride":0,"table":"6-12","width":64,"window":"CRIME"}
 {"count":1,"name":"CPU Error Status","offset":"0x4048","page":113,"reached_in_code":0,"rw":"","spec":"CRIME 1.5","stride":0,"table":"5-7","width":64,"window":"CRIME"}
 {"count":128,"name":"IntfBuf.data[128]","offset":"0x0","page":163,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":8,"table":"7-1","width":64,"window":"RE"}
-{"count":128,"name":"IntfBuf.addr[128]","offset":"0x200","page":164,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":8,"table":"7-1","width":64,"window":"RE"}
-{"count":1,"name":"IntfBuf.ctl","offset":"0x400","page":164,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-1","width":32,"window":"RE"}
-{"count":64,"name":"TLB.fbA[64]","offset":"0x1000","page":164,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":8,"table":"7-2","width":64,"window":"RE"}
+{"count":128,"name":"IntfBuf.addr[128]","offset":"0x200","page":164,"reached_in_code":1,"rw":"R/W","spec":"CRIME 1.5","stride":8,"table":"7-1","width":64,"window":"RE"}
+{"count":1,"name":"IntfBuf.ctl","offset":"0x400","page":164,"reached_in_code":1,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-1","width":32,"window":"RE"}
+{"count":64,"name":"TLB.fbA[64]","offset":"0x1000","page":164,"reached_in_code":1,"rw":"R/W","spec":"CRIME 1.5","stride":8,"table":"7-2","width":64,"window":"RE"}
 {"count":64,"name":"TLB.fbB[64]","offset":"0x1200","page":164,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":8,"table":"7-2","width":64,"window":"RE"}
 {"count":64,"name":"TLB.fbC[64]","offset":"0x1400","page":164,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":8,"table":"7-2","width":64,"window":"RE"}
 {"count":28,"name":"TLB.tex[28]","offset":"0x1600","page":164,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":8,"table":"7-2","width":64,"window":"RE"}
@@ -109,13 +109,13 @@
 {"count":1,"name":"PixPipeNull","offset":"0x21f0","page":170,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
 {"count":1,"name":"PixPipeFlush","offset":"0x21f8","page":170,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
 {"count":1,"name":"MTE.mode","offset":"0x3000","page":183,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":0,"table":"7-15","width":32,"window":"RE"}
-{"count":1,"name":"MTE.byteMask","offset":"0x3008","page":183,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":0,"table":"7-15","width":32,"window":"RE"}
+{"count":1,"name":"MTE.byteMask","offset":"0x3008","page":183,"reached_in_code":1,"rw":"R/W","spec":"CRIME 1.5","stride":0,"table":"7-15","width":32,"window":"RE"}
 {"count":1,"name":"MTE.stippleMask","offset":"0x3010","page":183,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-15","width":32,"window":"RE"}
-{"count":1,"name":"MTE.fgValue","offset":"0x3018","page":183,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":0,"table":"7-15","width":32,"window":"RE"}
-{"count":1,"name":"MTE.src0","offset":"0x3020","page":183,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":0,"table":"7-15","width":32,"window":"RE"}
-{"count":1,"name":"MTE.src1","offset":"0x3028","page":183,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":0,"table":"7-15","width":32,"window":"RE"}
-{"count":1,"name":"MTE.dst0","offset":"0x3030","page":183,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-15","width":32,"window":"RE"}
-{"count":1,"name":"MTE.dst1","offset":"0x3038","page":183,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-15","width":32,"window":"RE"}
+{"count":1,"name":"MTE.fgValue","offset":"0x3018","page":183,"reached_in_code":1,"rw":"R/W","spec":"CRIME 1.5","stride":0,"table":"7-15","width":32,"window":"RE"}
+{"count":1,"name":"MTE.src0","offset":"0x3020","page":183,"reached_in_code":1,"rw":"R/W","spec":"CRIME 1.5","stride":0,"table":"7-15","width":32,"window":"RE"}
+{"count":1,"name":"MTE.src1","offset":"0x3028","page":183,"reached_in_code":1,"rw":"R/W","spec":"CRIME 1.5","stride":0,"table":"7-15","width":32,"window":"RE"}
+{"count":1,"name":"MTE.dst0","offset":"0x3030","page":183,"reached_in_code":1,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-15","width":32,"window":"RE"}
+{"count":1,"name":"MTE.dst1","offset":"0x3038","page":183,"reached_in_code":1,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-15","width":32,"window":"RE"}
 {"count":1,"name":"MTE.srcYStep","offset":"0x3040","page":184,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":0,"table":"7-15","width":32,"window":"RE"}
 {"count":1,"name":"MTE.dstYStep","offset":"0x3048","page":184,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":0,"table":"7-15","width":32,"window":"RE"}
 {"count":1,"name":"MTE.null","offset":"0x3070","page":184,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-15","width":32,"window":"RE"}
