@@ -82,6 +82,9 @@ the `version` destination.
 | Altix 350 or 330, two or more modules | the same | returns 0 at the node count | `* pwr d`, sent to every brick the L1 knows |
 | Altix 3300 or 3700 (two nodes per C-brick) | `5` | returns 0 at the node count | `* pwr d` |
 | Altix 3700 Bx2 (four nodes per CR-brick) | `@` (**inferred**) | returns 0 at the node count | `* pwr d` |
+| Altix 4700 or 450 (SHub 2, SAL 1.40 or 1.54) | an IRU letter such as `c`, not `l` (**inferred**) | returns 0 (node count, or the letter on a lone node) | does not apply |
+
+Linux sets `pm_power_off` to the SAL call (`arch/ia64/sn/kernel/setup.c`), so EFI `ResetSystem` is not on this path.
 
 The code paths in the table are established; which letter each machine reports, and which PROM a given machine runs, are not
 (**inferred** and **unknown**). Under SAL 4.43 and later Linux is left in its `cpu_relax` loop after "Power down.", so a soft

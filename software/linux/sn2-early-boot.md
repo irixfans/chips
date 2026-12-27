@@ -246,6 +246,16 @@ With `NoACPIIO` set (see [PROM variables](../firmware/snprom/efi-boot.md#prom-va
 - A breakpoint at `acpi_tb_load_namespace` shows slot 10 zero; stopping where `tbxfload.c:121` sets the status confirms the exact branch.
 - To confirm the cause and not just the symptom: zero `current_table_count` and set the four indexes to 0xFFFFFFFF before the second call, and the namespace should load. To test the `NoACPIIO` branch: set the variable non-zero in the model's variable store and look for the PROM's "ACPI IO disabled" line and OEM revision 0x20001 in the second pass.
 
+### Which kernels need `NoACPIIO`
+
+The kernel never reads the variable; only the PROM does, inside `SET_OS_FEATURE_SET` feature 2 (SHub 1: `0xffb5fc90`; SHub 2:
+`0xff5831cc`). The stale index above needs the movable `acpi_gbl_dsdt_index`, which mainline commit `8ec3f459073e` (first
+in v4.3) introduced. v3.2 and v3.14 reserve table slots 0 and 1 for the DSDT and FACS and restart the count at 2 on each pass
+(`drivers/acpi/acpica/tbutils.c`, `ACPI_TABLE_INDEX_DSDT` in `aclocal.h`), so the second `acpi_table_init` cannot strand the
+DSDT (established, source). Debian's 3.14.12 reaches a login on an Altix 350 model with the variable unset and DSDT OEM
+revision 0x20101 (model behaviour). So a 3.14 boot of a 4700 is not expected to need `NoACPIIO=1` (**inferred**; not run on a
+4700 model or machine), while 4.3 and later need it or a fixed table reset.
+
 ## Unknowns and routes
 
 - The PROM's ACPI tables, memory map, SAL system table and runtime services are now read in [os-handoff-tables.md](../firmware/snprom/os-handoff-tables.md) (items 2 to 5). The klconfig content for a real 350 (item 8) is now read except for the exact heap address and the I/O board type letter.
