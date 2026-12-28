@@ -1,6 +1,6 @@
 # AKM AK4355 six-channel DAC (DMediaPro DM8, inferred)
 
-Also known as: the DM8's six-channel converter (centre, subwoofer and surround outputs), serial-control chip 2 of the Revolution 7.1 design, AK4355VF (28-pin VSOP).
+Also known as: the DM8's six-channel converter or surround DAC (centre, subwoofer and surround outputs), serial-control chip 2 of the Revolution 7.1 design, AK4355VF (28-pin VSOP).
 
 Mode: **spec-backed** for the part (AKM datasheet below); **no-spec** for the board: the part is never named in any shipped file read here, so its presence on the DM8 is inferred.
 
@@ -27,9 +27,23 @@ Established (datasheet pp. 17 to 19). The control port is write-only; addresses 
 
 Three DACs, each fed by its own data pin (SDTI1 to SDTI3), give six channels. PW1 to PW3 power the DACs down individually. Attenuation is 0.5 dB per step from FFH (0 dB) down to 01H (-127 dB), 00H mute (p. 13, Table 9); ATS1 to ATS0 pick the transition speed: 7424, 1061 or 256 sample periods for a full-scale move (code 3 is listed reserved in Table 10, though the text gives it 256).
 
+The fields (datasheet pp. 10, 11, 13 and 18), with `1` meaning on unless stated:
+
+| Field | Meaning |
+|---|---|
+| ACKS | 1: the master clock ratio is detected and DFS is ignored. 0: DFS sets the speed |
+| DIF2 to DIF0 | input format: 000 16-bit LSB justified, 001 20-bit LSB justified, 010 24-bit MSB justified (default), 011 24-bit I2S, 100 24-bit LSB justified |
+| DFS1, DFS0 | 00 normal speed (8 to 48 kHz), 01 double (60 to 96 kHz), 10 quad (120 to 192 kHz) |
+| PW1 to PW3 | 1 powers DAC1 to DAC3 (0 leaves its outputs floating); all three 0 powers down the whole part |
+| SLOW | slow roll-off filter |
+| SMUTE | soft mute of all six outputs |
+| DEM1, DEM0 | de-emphasis: 00 44.1 kHz, 01 off (default), 10 48 kHz, 11 32 kHz. Always off at double and quad speed |
+| DZFE, DZFB | zero-detect pin enable, and invert its polarity |
+| RSTN | 0 resets the internal timing: outputs sit at AVDD/2, DZF goes high, registers are kept |
+
 ## Audio data and arithmetic
 
-Established (datasheet pp. 10 to 14). Same five input formats as the AK4381 (16-bit LSB, 20-bit LSB, 24-bit MSB justified default, 24-bit I2S, 24-bit LSB), MSB first, two's complement, latched on the rising edge of BICK. The attenuator is logarithmic, 0.5 dB per step, and is independent of the soft-mute. The ATT registers act as FFH while RSTN is 0 and return to the written value when RSTN returns to 1 (there is no read path, so this is visible only on the analog output). This differs from the AK4381, whose attenuator is linear in amplitude (`20 log10(ATT / 255)`): a table that maps a level to attenuator data for one part does not suit the other. Established (IRIX 6.5.30 IP35 `mad_dd.o`, `mad_set_i2s_analog_gain` `0x1b84`): registers 4 to 9 take channels 3 to 8 (counting from 1) as the low byte of `kdsp_db_gain_to_regval` of the requested gain plus `0x9f`, and `0x00` (mute) for the driver's no-signal gain value (the most negative 64-bit integer). The level table `mad_revo_logtolin` ([ICE1724 page](../ice1724/README.md#converters-on-the-gpio-port-revolution-path)) feeds only chip 1. SMUTE attenuates the output to minus infinity over 1024 LRCK cycles and ramps it back to 0 dB over the same time on release; a clear inside that window cuts the ramp short (established, datasheet p. 14).
+Established (datasheet pp. 10 to 14). Same five input formats as the AK4381 (16-bit LSB, 20-bit LSB, 24-bit MSB justified default, 24-bit I2S, 24-bit LSB), MSB first, two's complement, latched on the rising edge of BICK. The attenuator is logarithmic: a value `n` from 1 to 255 is `(n - 255) / 2` dB and 0 is mute. It is independent of the soft-mute. ATS modes 0 and 1 ramp between levels without clicks (p. 13). The ATT registers act as FFH while RSTN is 0 and return to the written value when RSTN returns to 1 (there is no read path, so this is visible only on the analog output). This differs from the AK4381, whose attenuator is linear in amplitude (`20 log10(ATT / 255)`): a table that maps a level to attenuator data for one part does not suit the other. Established (IRIX 6.5.30 IP35 `mad_dd.o`, `mad_set_i2s_analog_gain` `0x1b84`): registers 4 to 9 take channels 3 to 8 (counting from 1) as the low byte of `kdsp_db_gain_to_regval` of the requested gain plus `0x9f`, and `0x00` (mute) for the driver's no-signal gain value (the most negative 64-bit integer). The level table `mad_revo_logtolin` ([ICE1724 page](../ice1724/README.md#converters-on-the-gpio-port-revolution-path)) feeds only chip 1. SMUTE attenuates the output to minus infinity over 1024 LRCK cycles and ramps it back to 0 dB over the same time on release; a clear inside that window cuts the ramp short (established, datasheet p. 14).
 
 ## Reset values
 
@@ -61,7 +75,7 @@ Established (datasheet pp. 15 and 17): writes while PDN is low or MCLK is absent
 
 Established (datasheet p. 6 and pp. 16 and 17): CCLK period at least 200 ns, CSN high at least 150 ns, PDN pulse at least 150 ns; RSTN takes 3 to 4 sample periods to reset internal timing and 2 to 3 to release; ATT transition times above. DZF goes high while RSTN is 0. After RSTN rises, with non-zero input, DZF falls 4 to 5 LRCK later per the zero-detect text (p. 14), but the reset figure says 2 sample periods (p. 16, Figure 7 note 5); the datasheet disagrees with itself and a DZF trace on a bench part would settle it.
 
-Unknown: whether the RSTN bit in registers 00H, 01H and 02H is one bit or three; the datasheet lists a separate RSTN in each and does not say. The driver writes registers 0 and 2 with RSTN clear (`0x06`, `0x0e`) and register 1 with RSTN set last, and the rate values the driver later writes to register 2 (`0x0e`, `0x1e`, `0x2e`) also have bit 0 clear. If both drivers run correctly on a real board, the three bits are not simply ANDed (inferred; no source held shows either driver working on a DM8 or Revolution board). Whether they alias one bit or only register 1's counts is not stated. Would be settled by a bench test: write each RSTN alone and watch DZF.
+Unknown: whether the RSTN bit in registers 00H, 01H and 02H is one bit or three; the datasheet lists a separate RSTN in each and does not say. Both drivers leave bit 0 of registers 00H and 02H clear while audio plays (`0x06`; `0x0e`, `0x1e` or `0x2e`) and set only register 01H's, last. So the three are not ANDed, given that the public Linux driver plays on cards with this part (inferred). One shared bit and register 01H's bit alone behave the same under every sequence either driver issues, so software cannot tell them apart. A bench test that writes each RSTN alone and watches DZF would.
 
 ## Revision differences
 
@@ -77,7 +91,11 @@ No erratum is published in the datasheet held. The IRIX driver rewrites the conv
 
 ## Board wiring
 
-Established ([ICE1724 page](../ice1724/README.md#gpio-pins-and-the-converter-bus)): serial clock GPIO 1, data GPIO 3, chip select GPIO 6 (active low), mute GPIO 22. The three data pairs are probably on `PSDOUT1` to `PSDOUT3` ([DM8 page](../dm8/README.md#checks-against-the-controller-datasheet), inferred). Established (IRIX 6.5.30 IP35 `mad_dd.o`): `mad_set_eeprom` (`0x2f54`) loads the whole GPIO data word at attach; later writes go through `mad_gpio_write` (`0x2790`), called only by `mad_gpio_write_bit` and `mad_gpio_deassert_cs`, which between them drive bits 1, 3, 5, 6 and 22 and raise bit 4. Inferred: the driver toggles no GPIO as a power-down line, and PDN is on the controller's `PRST#` output, which the driver pulses through MT `0x05` bit 7 before it rewrites the registers on a rate change (`0x2324` to `0x236c`; [ICE1724 pins](../ice1724/README.md#gpio-pins-and-the-converter-bus)). A board schematic or continuity trace would settle it. Unknown: the DZF connection and the output stage; would be settled by a board photograph or schematic.
+Established ([ICE1724 page](../ice1724/README.md#gpio-pins-and-the-converter-bus)): serial clock GPIO 1, data GPIO 3, chip select GPIO 6 (active low), mute GPIO 22. The three data pairs are probably on `PSDOUT1` to `PSDOUT3` ([DM8 page](../dm8/README.md#checks-against-the-controller-datasheet), inferred). Mute is separate from the part's SMUTE: GPIO 22 low mutes every output and high is normal operation (established for both drivers, inferred for the board; [ICE1724 page](../ice1724/README.md#converters-on-the-gpio-port-revolution-path)).
+
+Registers 04H to 09H carry, in order, card channels 3 to 8. The public Linux table names them centre, LFE, side left and right, rear left and right (`revo71_surround` in `sound/pci/ice1712/revo.c`, commit `db2ddb87143519e20a95aa36c60b36107b736a58`); the rear-panel jacks are on the [DM8 page](../dm8/README.md) (inferred that LOUT1 to ROUT3 reach them in that order).
+
+Established (IRIX 6.5.30 IP35 `mad_dd.o`): `mad_set_eeprom` (`0x2f54`) loads the whole GPIO data word at attach; later writes go through `mad_gpio_write` (`0x2790`), called only by `mad_gpio_write_bit` and `mad_gpio_deassert_cs`, which between them drive bits 1, 3, 5, 6 and 22 and raise bit 4. Inferred: the driver toggles no GPIO as a power-down line, and PDN is on the controller's `PRST#` output, which the driver pulses through MT `0x05` bit 7 before it rewrites the registers on a rate change (`0x2324` to `0x236c`; [ICE1724 pins](../ice1724/README.md#gpio-pins-and-the-converter-bus)). A board schematic or continuity trace would settle it. If it is so wired, MT `0x05` bit 7 written 1 puts every converter register back to its default and blocks writes until the bit is cleared (inferred). Neither driver relies on a value surviving the pulse: IRIX rewrites all of them afterwards, and Linux pulses it only when the master clock ratio changes, on crossing 96 kHz (`stdclock_set_mclk`, `ice1724.c`), which also changes DFS and so makes `revo.c` rewrite them. Unknown: the DZF connection and the output stage; would be settled by a board photograph or schematic.
 
 ## Behaviour checklist
 
@@ -102,9 +120,17 @@ Checklist: complete
 
 ## Cold read
 
-Last read at c00fd4a6e64b on 2026-12-24: 5 gaps fixed, 5 hardware-only, 4 model approximations listed below.
+Last read at 00b6507b85e9 on 2026-12-28, with the QEMU model at `4b5f27db288b` (`hw/audio/sgi-dm8.c`) and the DM8 manual page: 5 gaps fixed, 6 hardware-only.
 
-- A write to register 0BH to 1FH is logged as a guest error and dropped; the datasheet says only not to write them.
-- A frame other than 16 clocks, a frame with the read bit clear, or a chip address other than 11 is refused and counted; the datasheet says only that read and that chip address are not supported.
-- The converter's analog behaviour (attenuation, soft mute, the mute line on GPIO 22, RSTN, the rate fields) is not modelled; samples pass to the host unchanged.
-- PDN is ignored: the MT `0x05` bit 7 pulse does not return the converter registers to their defaults.
+Fixed on this read: the control field encodings, the attenuation formula, the GPIO 22 mute polarity, which channel each attenuator register drives, and what a `PRST#` pulse does to the converter.
+
+Hardware-only, each needing a DM8 board, a bench part or a newer datasheet:
+
+- Whether the DM8 carries this part at all.
+- What a write to 0BH to 1FH does. The model logs and drops it (inferred).
+- What a frame other than 16 clocks, a clear read bit or another chip address does. The model refuses and counts them (inferred).
+- Whether RSTN is one bit or three, and whether DZF falls 2 or 4 to 5 sample periods after it.
+- How other revisions of the part differ.
+- How the board wires PDN, DZF and the analog outputs.
+
+The model also leaves out two things this page does describe, so they are model limits and not open questions. It passes samples to the host unchanged, ignoring attenuation, soft mute, GPIO 22, PW, RSTN and the rate fields. It ignores `PRST#`, so registers survive the MT `0x05` bit 7 pulse; neither driver can tell.

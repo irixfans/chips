@@ -6,7 +6,7 @@
 |---|---|---|
 | [ad1843/](ad1843/README.md) | ad1843 | The AD1843 serial-port codec used by the O2 MACE audio interface. |
 | [aic7880/](aic7880/README.md) | Adaptec AIC-7880 on the O2: host DMA, COMMAND-phase transfer and SCB storage | The O2's onboard SCSI controller is an Adaptec AIC-7880, a member of the AIC-7xxx and AIC-78xx family (the IRIX... |
-| [ak4355/](ak4355/README.md) | AKM AK4355 six-channel DAC (DMediaPro DM8, inferred) | Also known as: the DM8's six-channel converter (centre, subwoofer and surround outputs), serial-control chip 2 of... |
+| [ak4355/](ak4355/README.md) | AKM AK4355 six-channel DAC (DMediaPro DM8, inferred) | Also known as: the DM8's six-channel converter or surround DAC (centre, subwoofer and surround outputs)... |
 | [ak4381/](ak4381/README.md) | AKM AK4381 stereo DAC (DMediaPro DM8, inferred) | Also known as: the DM8's front-pair converter, serial-control chip 1 of the Revolution 7.1 design, AK4381VT (16-pin... |
 | [ak5380/](ak5380/README.md) | AKM AK5380 stereo ADC (DMediaPro DM8, unverified) | Also known as: the DM8's line and microphone input converter, AK5380VT (16-pin TSSOP). |
 | [at29c040a/](at29c040a/README.md) | AT29C040A: byte-load program cycle, polling and block locks | Names askers use: AT29C040A, 29C040A, the O2 system PROM flash, boot flash, boot ROM, "flash PROM", the Atmel flash... |
