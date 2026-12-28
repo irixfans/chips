@@ -1,219 +1,257 @@
 # Vitesse VSC 7174 four-port SATA controller
 
-Mode: **no-spec**. No Vitesse data sheet or programming guide is held; a search of the held documents turns up only the
-public PCI ID list. What follows comes from the Linux driver `sata_vsc.c`, the Altix PROM, and NetBSD's register header for the Intel 31244,
-which the Linux driver header calls the same hardware interface. That driver is
-not a hardware reference: a register offset it uses is only as good as the driver's use of it. The driver does not say
-which machines it was tested on. The Intel 31244 header is a sibling chip's names: it never fills a field here and every name taken from it is **inferred**
-(it agrees with the Linux driver at each offset the driver uses: `0x00`, `0x04`, the `0x200` port stride, the task-file layout, `0x64`, `0x6c`, `0x70`, `0x100` to `0x108` and the `0x98` LED bit).
+Mode: **no-spec**. No Vitesse data sheet or programming guide is held, only a product announcement. The chip has the same
+package pinout and boundary-scan chain as Intel's GD31244 ("31244"), whose manual is public, so most of the register
+behaviour below comes from that manual and is **inferred** for the VSC 7174.
 
-Also called: VSC7174, the Vitesse four-port "DPA" SATA host controller, the SATA controller on the Altix 350 IO10 base I/O card; the Intel 31244 is the same programming interface per the Linux driver header. Linux names the driver `sata_vsc`.
+Also called: VSC7174, VSC 7174, the Vitesse four-port "DPA" SATA host controller, the SATA controller on the Altix 350 IO10
+base I/O card; the Intel 31244 or GD31244 is the same programming interface. Linux names the driver `sata_vsc`.
 
-Driver sources, read in full:
+Sources, cited below by the word in brackets:
 
-- Linux 2.6.18 (git tag `v2.6.18`): `drivers/scsi/sata_vsc.c`, version string `2.0`.
-- Linux current (the Library copy, git `HEAD` `db2ddb871435`, version `2.3`): `drivers/ata/sata_vsc.c`.
-  The file moved to `drivers/ata`; the offsets, the PCI table entry and the configuration write at `0x98` are unchanged, but the mask and interrupt handling differ (below).
-- NetBSD `sys/dev/pci/pciide_i31244_reg.h` revision 1.3 (2005-12-11) and its driver `artsata.c`: the Intel 31244's register names, offsets and bits (a sibling chip; `artsata` does not match the Vitesse ID).
-- The Altix PROM's EFI SATA bus driver (snprom 10.54 build 70399), a second, polled, PIO-only driver for the chip: [the base I/O page](../../platforms/sn2/altix-350-base-io.md#the-efi-side-1054-443-and-1040-carry-the-same-driver-set).
+- [linux]: `sata_vsc.c`, Linux v2.6.18 (`drivers/scsi`, version 2.0) and `db2ddb871435` (`drivers/ata`, version 2.3). The
+  offsets, PCI table and configuration write are the same in both.
+- [prom]: the Altix PROM's EFI SATA driver (snprom 10.54 build 70399), polled and PIO only, described on
+  [the base I/O page](../../platforms/sn2/altix-350-base-io.md#the-efi-side-1054-443-and-1040-carry-the-same-driver-set).
+- [manual]: Intel 31244 PCI-X to Serial ATA Controller Developer's Manual, 273603-006 (April 2004), chapter 5; [update]: its
+  Specification Update, 273794-007 (January 2005); [datasheet]: 273595; [bsdl]: Intel's GD31244 BSDL, revision 1.3 (B1 silicon).
+- [scan]: SGI's IST 3.24 `snxscan` 1.62.0 data, `stand/sysco/data/scan`: `cmp/vsc7174_c.cmp` (sha256 `de16b058...1cca`),
+  `dsh/vsc7174_c.dsh` (`d030d59f...977e`) and the IO10 board's chain `cmp/io10_003.cmp`.
+- [ata7]: ATA/ATAPI-7 volume 3, T13 1532D revision 4b, section 15.5.
 
-Labels follow [AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown**. What the driver file contains (its PCI
-table, its constants, its comments) is established, rated established only for the file's own content; a register's behaviour in the chip, read only from how the driver
-uses it, is inferred, because no specification or SGI source confirms it.
+Labels follow [AGENTS.md](../../AGENTS.md). A fact read from a driver or the sibling's documents is **established** only as
+that file's content; applied to this chip's behaviour it is **inferred**.
 
-## Short answer
+## Relation to the Intel GD31244
 
-| Question | Answer | Grade |
+- **Pinout and test logic** (established). All 100 named boundary-scan cells in [scan] sit on the same balls as the same
+  signals in [bsdl] (256-ball package). Both boundary registers are 197 bits long, in the same cell order; the only
+  differences are four cells that [bsdl] names as the transmit pairs and [scan] leaves unnamed. Both have a 6-bit
+  instruction register that captures `000001`, with `EXTEST` `000000`, `IDCODE` `000001`, `SAMPLE` `000010`, `HIGHZ`
+  `000100` and `BYPASS` `111111`.
+- **Same design** (inferred): from the pinout match, the Linux driver header's statement that the two share a hardware
+  interface, and one driver serving both.
+- **Where they differ**: PCI IDs. The VSC 7174's JTAG IDCODE is not in [scan]; the GD31244 B1's is version 2, part
+  `0x1100`, manufacturer `0x009` ([bsdl]).
+
+## PCI identity and configuration space
+
+| Field | Value | Label |
 |---|---|---|
-| PCI vendor and device | `1725:7174` (Vitesse Semiconductor, device 7174) | established (`pci_ids.h` at v2.6.18 and current; the public pci.ids list names the vendor) |
-| Driver match class | `0x010600` (SATA controller) | established (the driver's PCI table) |
-| Second ID in the same driver | Intel `8086:3200`, matched by the same driver; the public pci.ids list names it "GD31244 PCI-X SATA HBA", the chip the driver header calls the same hardware interface | established (a table entry); the name is the public list's |
-| Ports | Four SATA ports; the driver calls the part "4 port DPA SATA" | established (the driver's header comment); inferred for the chip |
-| BARs used | BAR 0 only, memory-mapped; no I/O BAR and no other BAR touched | inferred |
-| DMA addressing | 32-bit DMA mask, set because the driver author found 64-bit address support poor | inferred |
-| Interrupt | One shared line (`IRQF_SHARED`) for all four ports; the current driver first tries MSI | inferred |
-| Revision, subsystem IDs, BAR sizes | not read by the driver | unknown |
-| Data sheet | none held | unknown |
+| Vendor, device | `1725:7174` | established in [linux] `pci_ids.h`; that the IO10's chip reports it is inferred from Linux's IO10 detection |
+| Class | `0x010600` | established in [linux]'s table |
+| Second ID in the driver | `8086:3200`, the GD31244 itself | established |
+| Revision, subsystem IDs | not read by any driver | unknown: an `lspci -vnn` capture of an IO10 would settle it (the sibling reports revision 0, subsystem `8086:3200`) |
+| BAR 0 | 4 KiB, 64-bit, non-prefetchable memory; reads `0x00000004` before assignment; upper half in BAR 1 | inferred ([manual]); Linux maps BAR 0 only |
+| BARs 2 to 5 | reserved in DPA mode | inferred |
+| Expansion ROM BAR | 128 KiB window when a serial ROM is detected at reset, else reads 0 | inferred |
+| Command, status | command 0; status advertises 66 MHz, a capability list and medium DEVSEL | inferred |
+| Cache line size `0x0c` | reset 0, which disables the chip's cache-line alignment | inferred |
+| Latency timer | 0 (PCI), 64 (PCI-X) | inferred |
+| Interrupt pin, line, min grant, max latency | INTA#, `0x0e`, `0x10`, `0x01` | inferred; INTA# is the only interrupt pin in [scan] (established) |
+| Capabilities (pointer `0xe0`) | PCI-X at `0xe0`, power management at `0xe8`, MSI at `0xf0` (64-bit, up to four messages, one per port) | inferred; the current driver enables MSI when offered |
+| `0x90` to `0x97` | serial ROM command, sector, status and data registers | inferred |
 
-## PCI identity
+Configuration `0x98`, Extended Control and Status 0 (32-bit), resets to `0x10000000` (inferred: [manual] table 68 and the
+comment in [linux] agree):
 
-The driver's PCI table has two rows (v2.6.18 `drivers/scsi/sata_vsc.c`, `vsc_sata_pci_tbl`; current
-`drivers/ata/sata_vsc.c`, the same table):
+| Bit | Function (inferred) |
+|---|---|
+| 28 | 1: LED0 shows the activity of all four ports. 0: one LED per port |
+| 16 | superset-register channel select in the sibling's other mode; reserved in DPA mode |
+| 2 | 1 allows writes to the device ID, vendor ID and class code registers |
+| 1, 0 | hold the PCI-side and SATA-side clock domains in reset; write-protected while bit 2 is set |
 
-- `PCI_VENDOR_ID_VITESSE` (`0x1725`), device `0x7174`, any subsystem, class `0x010600`, class mask `0xffffff`.
-- `PCI_VENDOR_ID_INTEL` (`0x8086`), device `0x3200`, any subsystem, the same class and mask.
+Configuration `0xa0` controls DMA bursts (inferred): bits 15:8 burst length (reset `0x80` words), bit 2 disables the
+memory-write-invalidate and read-multiple commands, bits 1 and 0 enable write and read cache-line alignment. Bit 27 resets
+to 1. The reset value of bits 1:0 is **unknown**: [manual] table 69 says 0, [update] erratum 4 says both are set; a read
+before any driver runs would settle it. No held driver touches `0xa0`.
 
-The IDs are in `include/linux/pci_ids.h` at both versions.
-The public pci.ids list names `1725` as Vitesse Semiconductor and `1725:7174` as "VSC7174 PCI/PCI-X Serial ATA Host Bus Controller". The driver
-does not read the revision register and does not check the subsystem IDs, so neither is known from it.
+`0xa4` is a scratch dword. `0xa8` and `0xac` are interrupt status and mask for the sibling's other mode and are read-only
+zero in DPA mode (inferred).
 
-Whether the IO10 card's VSC 7174 reports `1725:7174` is **inferred**, not established. The Linux IO10
-detection (see [the IO10 board page](../../platforms/sn2/io10-board.md#pci-position)) finds the chip by that ID, so
-a card with a different ID would be read as a PCI-RT card. No document held here shows the ID on a real IO10.
+Driver writes at probe (established as the file's content): cache line size `0x80` (512 bytes; the current driver only when
+it reads 0), `0x98` = 0 (so each port gets its own LED), bus mastering on, 32-bit DMA mask. The comment on the cache line
+write blames a chip bug in the default, which fits a reset value of 0 (inferred).
 
-## BAR layout
+## Modes and straps
 
-The probe path (v2.6.18 `vsc_sata_init_one`; current takes the same BAR steps with the managed PCI calls):
+The GD31244 samples a mode pin at the end of PCI reset: low gives Direct Port Access (DPA), the memory-mapped per-port
+layout below; high gives a legacy IDE layout with I/O BARs ([manual] 2.5.3; `MS_DA` or `DPA_MODE#`). Both drivers use the
+DPA layout and class `0x0106` names it, so the IO10 straps DPA (inferred). Legacy IDE mode is not described here.
 
-1. `pci_enable_device`, then fail if `pci_resource_len(pdev, 0) == 0`. BAR 0 must be present and non-empty.
-2. `pci_request_regions`, then a 32-bit streaming and consistent DMA mask.
-3. `pci_iomap(pdev, 0, 0)`. The whole MMIO window is BAR 0. The driver maps no other BAR.
-4. Port blocks are addressed from that base (see below).
+Other inputs sampled by the chip (pin names established by [scan], functions inferred): `REQ64_N` (64-bit bus),
+`DEV64` (the 64-bit capability bit), `SSCEN` (unused, tied to ground), `XI` (37.5 MHz reference).
 
-BAR 0's size, and whether BAR 1 or later exist, are **unknown**. The driver never reads them. The sibling 31244's BAR 0 is a
-64-bit memory BAR (NetBSD `artsata.c`, `artisea_chip_map_dpa`), so a 64-bit BAR here is possible (inferred, sibling).
+## Register map
 
-## Global registers (BAR 0 base)
+The window is 4 KiB: common registers at `0x000`, then port `n` (0 to 3) at `0x200 * (n + 1)`, `0x200` bytes each.
+The port stride and every offset the drivers use are established as their content; widths, names and reset values are
+from [manual] and inferred.
 
-| Offset | Width | Content (driver name) | Grade |
+### Common registers
+
+| Offset | Register | Access | Reset |
 |---|---|---|---|
-| `0x00` | 32 bit read | Interrupt status, one byte per port: port `n`'s bits sit at `8n` to `8n+7`. The driver reads the whole word once per interrupt (`VSC_SATA_INT_STAT_OFFSET`). | inferred |
-| `0x04 + n` | 8 bit, read-modify-write | Interrupt mask for port `n`, one byte per port; the sibling's header gives it the same bit layout as the status word. Both Linux versions set or clear bit 7 from `ATA_NIEN` and leave bits 0 to 6 as read (`VSC_SATA_INT_MASK_OFFSET`); only the current driver also writes `0` to freeze and `0xff` to thaw (v2.6.18 uses the generic ATA freeze and never writes the whole byte). The EFI driver never accesses the mask and still polls the status word for link events, so it expects status bits to set with the mask at its power-on value (inferred). Thaw sets bit 7 although interrupts are then enabled, so the sense of bit 7 in this register (set to enable or to hold off) is **unknown**; bits 0 to 6 look like enables (freeze clears them, thaw sets them), inferred. | inferred |
+| `0x00` | interrupt pending, one byte per port (port `n` at bits `8n+7:8n`) | 32-bit, read-only | 0 |
+| `0x04` to `0x07` | interrupt mask, same layout, 1 = enabled; [linux] writes single bytes | read and write | `0x80808080`: device interrupts enabled, all others masked |
+| `0x008` to `0x1ff` | reserved | | |
 
-The per-port status bits, using the driver's names (`VSC_SATA_INT_ERROR_*`, `VSC_SATA_INT_PHY_CHANGE`):
+Bits of each port's byte:
 
-| Bit in the port's byte | Driver name | Intel 31244 name (NetBSD header, sibling) | `SError` bit the EFI driver writes for it | Grade |
-|---|---|---|---|---|
-| 0 | `PHY_CHANGE` | PHY change state | 16, PhyRdy change (`0x10000`) | inferred |
-| 1 | `M` | PHY ready | 1, recovered communications (`0x2`) | inferred |
-| 2 | `E` | FIFO error | 11, internal error (`0x800`) | inferred |
-| 3 | `R` | ERR received | 22, handshake error (`0x400000`) | inferred |
-| 4 | `P` | unrecognised FIS received | 10, protocol error (`0x400`) | inferred |
-| 5 | `T` | data integrity | 8, data integrity error (`0x100`) | inferred |
-| 6 | `CRC` | CRC error detected | 21, CRC error (`0x200000`) | inferred |
-| 7 | not named by the driver | IDE interrupt | none | inferred |
-
-The last column is the EFI driver's `SataIntrClearSError` (10.54 EFI ELF `0x8beb0`): for each set bit 0 to 6 of the port's
-byte it writes that one value to the port's `SError`, and it never writes the status word. That it expects the write to clear
-the matching status bit, and so that each status bit mirrors that `SError` bit, is inferred. The pairing fits the Linux letters;
-the sibling header's names differ, most clearly at bit 1.
-
-The driver treats bits 0 to 6 as errors (`VSC_SATA_INT_ERROR`) and passes any other non-zero status byte to the ATA core as a
-command interrupt, which fits bit 7 being the device's interrupt (inferred; the driver never tests it by name). No Vitesse
-document defines the bits, so the meanings stay inferred until one or a register capture confirms them.
-
-v2.6.18's handler also reads `SError` and writes the value back when a port's error bits are set; its comment says an error
-interrupt for a PHY state change "will sneak in at initialization time" on some chips (it names the Intel 31244) and that
-clearing `SError` keeps it from recurring (established for the driver's code and comment; the effect in the chip is inferred).
-
-## Port blocks
-
-Port `n` (0 to 3) sits at BAR 0 offset `0x200 * (n + 1)`, so `0x200`, `0x400`, `0x600` and `0x800`. The stride is
-the driver's constant `VSC_SATA_PORT_OFFSET`. The block's extent is **unknown**; the driver uses no register above `0x108`. The Altix firmware does: it writes
-`0x4000` to offset `0x140` of each of the four blocks (see [the base I/O page](../../platforms/sn2/altix-350-base-io.md#per-device-initialisation)),
-and Linux has no name for that register. What is known of it: one 32-bit store of the constant `0x4000` (bit 14 alone) per port, made by the Altix PROM when it sizes and enables each
-PCI device, after BAR 0 is assigned and before any driver runs, for every Vitesse chip it finds (not under the simulator); no read-back is recorded. The 10.54 EFI writes the same value again from `AltixPciDeviceInit`. Neither Linux nor the EFI SATA bus driver reads or writes it: the EFI driver's register table lists the offset, but no access through that entry was found in the driver (10.54 EFI ELF `0x89b00` to `0x8f800`). The sibling Intel 31244's header names `+0x140` the "PHY feature register", with bit 16 "SSC enable" and bit 14 "full voltage swing"; the store of `0x4000` would then set full voltage swing and leave spread-spectrum clocking off. That reading is **inferred** from the sibling alone: the VSC 7174's own use of the register, its reset value and why the IO10 firmware sets the bit are **unknown**. A Vitesse data sheet, the Intel 31244 documentation, or a read of `+0x140`
-on an IO10 before and after the PROM's store would settle it. (For the sibling, NetBSD's `artsata.c` reads port 0's copy and gives up on the chip if the SSC bit is set, calling the feature buggy.)
-
-Inside a port block (driver probe `vsc_sata_setup_port`, offsets from the block base):
-
-| Offset | Register | Access | Grade |
+| Bit | Pending source (cleared through) | Driver name | Label |
 |---|---|---|---|
-| `0x00` | Data (task file) | ATA core accessor | inferred |
-| `0x04` | Error | ATA core accessor | inferred |
-| `0x06` | Feature | ATA core accessor | inferred |
-| `0x08` | Sector count | ATA core accessor | inferred |
-| `0x0c` / `0x10` / `0x14` | LBA low / mid / high | ATA core accessor | inferred |
-| `0x18` | Device | ATA core accessor | inferred |
-| `0x1c` | Status | ATA core accessor | inferred |
-| `0x1d` | Command | ATA core accessor | inferred |
-| `0x28` | Alternate status | ATA core accessor | inferred |
-| `0x29` | Device control | ATA core accessor | inferred |
-| `0x64` | Up descriptor (the sibling's header: upper half of the DMA descriptor table pointer) | written `0` at setup (`writel`) | inferred |
-| `0x6c` | Up data buffer (the sibling's header: upper half of the DMA data buffer pointer) | written `0` at setup (`writel`) | inferred |
-| `0x70` | DMA command (bus-master slot; the sibling's header: start bit 0, write-to-memory bit 3) | ATA bus-master hooks | inferred |
-| `0x72` / `0x74` | DMA status / descriptor table pointer (libata's bus-master offsets 2 and 4 from the slot; the sibling's header names the same two offsets) | ATA bus-master hooks | inferred |
-| `0x100` / `0x104` / `0x108` | SStatus / SError / SControl (SCR index `* 4`) | `readl` / `writel` | inferred |
+| 0 | PHY ready changed (`SError` 16) | `PHY_CHANGE` | inferred |
+| 1 | PHY became ready (`SError` 1) | `M` | inferred |
+| 2 | FIFO overrun or underrun (`SError` 11) | `E` | inferred |
+| 3 | R_ERR received (`SError` 22) | `R` | inferred |
+| 4 | unrecognised or malformed FIS (`SError` 10) | `P` | inferred |
+| 5 | CRC, disparity or R_ERR on a data FIS (`SError` 8) | `T` | inferred |
+| 6 | CRC error on a previous data transfer (`SError` 21) | `CRC` | inferred |
+| 7 | device interrupt (the FIS `I` bit); cleared by reading the task-file Status register | not named | inferred |
 
-The task-file offsets follow the standard ATA layout, so the register names match the ATA meaning. The chip's own
-behaviour for each access is what the driver assumes, not what a data sheet states.
+The mask table in [manual] labels bit 6 "signal detect" where the pending table says CRC; which the mask bit gates does
+not matter to software that writes all of them together.
 
-## Configuration space
+- A pending bit reflects its source whether or not it is masked (inferred): [prom] never writes the mask and still polls
+  the pending word for link events.
+- `INTA#` is level-triggered and stays asserted while any pending bit whose mask bit is set remains (inferred). With MSI
+  enabled the pin is not driven and writes are sent instead.
+- [prom]'s `SataIntrClearSError` (10.54 EFI ELF `0x8beb0`) clears each set bit 0 to 6 by writing that one `SError` bit, and
+  never writes the pending word, which matches the pairing above.
+- [linux] gets mask bit 7 backwards (inferred): it sets the bit when the ATA interrupt-disable flag is set and clears it
+  otherwise, while freeze writes 0 and thaw `0xff`. This explains why its handler expects interrupts during polled
+  commands and clears them by reading Status.
 
-The driver writes three things to PCI configuration space at probe time (v2.6.18 lines 395 to 427; current has the
-same writes; v2.6.18 writes `0x98` after enabling bus mastering, current before):
+### Port registers
 
-- Cache line size: a byte write of `0x80` (the driver's comment: "Due to a bug in the chip, the default cache line size
-  can't be used"). The unit of that register is 32-bit words, so `0x80` is 512 bytes. Inferred.
-- Configuration offset `0x98`: a dword write of `0`. The driver comment calls this "Extended Control and Status
-  Register 0", with a default of `1 << 28`, and says that in DPA mode all bits except bit 28 are reserved. Bit 28
-  set makes LED 0 show all ports' activity; clear gives each port its own LED. The sibling's header agrees on bit 28
-  and also names bit 16 "superset features secondary select"; the write of `0` clears both (inferred, sibling). What `0x98` reads back as on a
-  real part, and whether bit 28 is the power-on default, is **unknown** (the comment states a default; no hardware
-  read is held). The sibling's header also names configuration `0xa0` with DMA read and write cache-align enables; the Linux driver
-  never touches it.
-- `pci_set_master`, and the 32-bit DMA mask above.
+Offsets are from the port block. Task-file registers marked 16-bit keep the previous byte for 48-bit commands: [linux]
+writes the high-order byte in bits 15:8 with one store and reads both back the same way.
 
-## Interrupts
+| Offset | Register | Width, access | Reset |
+|---|---|---|---|
+| `0x00` | Data | 16 or 32 | 0 |
+| `0x04` | Error | 8, read-only | device dependent |
+| `0x06` | Features | 16 | 0 |
+| `0x08` | Sector count | 16 | device signature |
+| `0x0c`, `0x10`, `0x14` | LBA low, mid, high | 16 | device signature |
+| `0x18` | Device | 8 | device signature |
+| `0x1c` | Status; reading clears the port's device interrupt | 8, read-only | `0x7f` with no link |
+| `0x1d` | Command; write last | 8, write | 0 |
+| `0x28` | Alternate status; no side effect | 8, read-only | as Status |
+| `0x29` | Device control: only bit 2, `SRST`, is implemented (no `nIEN`) | 8, write | 0 |
+| `0x64` | DMA descriptor table address, bits 63:32 | 32 | 0 |
+| `0x6c` | DMA data address, bits 63:32, shared by all descriptors of a table | 32 | 0 |
+| `0x70` | DMA command: bit 0 start, bit 3 set = write to memory; bits 8 and 9 are first-party DMA active and direction | 8 or 16 | 0 |
+| `0x72` | DMA status: bit 0 active (read-only), bit 1 error, bit 2 interrupt (both write 1 to clear), bit 5 DMA capable (software bit) | 8 | `0x20` |
+| `0x74` | DMA descriptor table address, bits 31:2 | 32 | 0 |
+| `0x100` | SStatus: `DET` 3:0, `SPD` 7:4 (1 = 1.5 Gb/s, the only speed), `IPM` 11:8 | 32, read-only | 0 |
+| `0x104` | SError, write 1 to clear | 32 | 0 |
+| `0x108` | SControl: `DET` 3:0, `SPD` 7:4; `IPM` writes have no effect | 32 | `0x4`, the port offline |
+| `0x10c` | SActive (Set Device Bits); write 1 to set, cleared by the device | 32 | 0 |
+| `0x140` | PHY feature | 32 | 0 |
+| `0x144` to `0x15c` | BIST control, error and frame counts and pattern words | 32 | 0 |
+| `0x160` to `0x194` | queuing table base and DMA Setup FIS registers | 32 | 0 |
+| `0x1cc`, `0x1d0` | two test registers, undocumented | | |
 
-One PCI interrupt (`pdev->irq`), shared, with `IRQF_SHARED`. The handler reads the global status at `0x00` once, then
-walks the four ports (`vsc_sata_interrupt`). The pin the IO10 wires to the VSC, and which
-PIC interrupt input it reaches, are not in the driver: see [the base I/O page](../../platforms/sn2/altix-350-base-io.md).
+[update] withdraws PIO data transfer, BIST and native command queuing from the sibling (erratum 6).
 
-## Unknown, and what would settle it
+`SError` bits implemented (inferred): 1 recovered communication, 8 data integrity, 9 no signal on the receiver (a live
+level), 10 protocol, 11 FIFO, 16 PHY-ready change, 18 COMWAKE seen, 20 disparity, 21 CRC, 22 handshake, 25 unknown FIS.
+Bits 1 and 16 stay clear if the PHY never becomes ready.
 
-- **Data sheet or programming guide** for the VSC 7174, including confirmation of what the status and error bits mean, the DPA
-  acronym, the revision register and the power-on value of `0x98`. Settles: a Vitesse document, or a dump of the
-  chip's register file on a live IO10 under the physical-test rule (not yet approved).
-- **Revision and subsystem IDs** of the IO10's chip. Settles: a `lspci -vnn` capture of an Altix 350 with an IO10,
-  or the IO10's own parts list.
-- **BAR sizes and whether other BARs exist.** Settles: the same capture, or the chip's data sheet.
-- **Real SATA link speed** (1.5 or 3 Gb/s) and the drive count per card. The Altix manual says one or two drives
-  (`007-4660-002`, p.115). The vendor announcement (below) puts the chip in the 1.5 Gb/s class and the sibling's SStatus names
-  only generation 1 speed; neither is a measurement. Settles: `SStatus` of an attached drive on an IO10.
-- **Whether `0x8086:0x3200` is a device the IO10 carries.** The driver matches it, so the match is established; the
-  card wiring is not. The public pci.ids list names it the GD31244, so it is the sibling, not a second chip on the card.
-- **Whether the 32-bit DMA limit is a chip limit or a software choice.** The driver says "64 bit address support is
-  poor", and it zeroes two registers the sibling's header calls the upper halves of the descriptor-table and data-buffer pointers, so the chip
-  looks capable of 64-bit addresses (inferred, sibling). Settles: the data sheet, or a driver that uses 64-bit DMA on the same chip.
+PHY feature, `0x140` (inferred): bit 14 full output swing (800 to 2000 mV peak to peak, for backplanes and external
+cables, against 400 to 600 mV normally), bit 13 internal loopback, bit 12 disables the receive equaliser, bits 11:10 signal
+detect threshold, bit 8 hands the transmit buffer enable to bit 9. The Altix PROM writes `0x4000` to all four ports of
+every Vitesse chip it finds ([per-device initialisation](../../platforms/sn2/altix-350-base-io.md#per-device-initialisation),
+established), and the 10.54 EFI writes it again from `AltixPciDeviceInit`: that is full swing on (inferred). No driver
+reads it back.
 
-## Sources
+## Bring-up
 
-- `drivers/scsi/sata_vsc.c`, Linux v2.6.18 (version `2.0`): PCI table, probe, port setup, interrupt handler, mask
-  update, and the configuration writes.
-- `drivers/ata/sata_vsc.c`, Linux `db2ddb871435`: the same offsets (`0x00`, `0x04`, `0x200` stride, the `0x98`
-  write, the PCI table entry), the same BAR steps, and the 32-bit DMA mask.
-- `include/linux/pci_ids.h`, Linux v2.6.18 and HEAD: the vendor and device macros.
-- NetBSD `sys/dev/pci/artsata.c` and `pciide_i31244_reg.h` (sibling).
-- snprom 10.54 build 70399 `shub1snprom.bin`, EFI component (sha256 of the image on [the EFI page](../../software/firmware/snprom/efi.md)): the SATA bus driver.
-- pci.ids (public PCI ID database, Library copy 2026-10-01): the vendor and device names.
+1. PCI reset samples the straps, restores every register to its reset value and leaves every port offline
+   (`SControl.DET` = 4); no COMRESET is sent in DPA mode (inferred).
+2. The Altix PROM assigns BAR 0, enables memory and bus mastering and writes `0x140` on each port (established).
+3. [linux] then does the configuration writes above, zeroes `0x64` and `0x6c` on each port, and attaches the interrupt.
+4. Software starts a port by writing `SControl.DET` 0, then 1, then 0 (inferred). `SStatus` then moves to `DET` 3, `SPD` 1,
+   `IPM` 1; Status goes `0x7f`, then `0x80` once a device is detected, then the values of the device's signature FIS.
+   `SError` 1 and 16 set, so pending bits 0 and 1 set.
+5. `SRST` resets the device only; it sends a new signature FIS without renegotiating the link.
 
-## Behaviour summary
+## DMA
 
-Source key: [linux] is `sata_vsc.c` (v2.6.18, version 2.0, and the Library copy at `db2ddb871435`, version 2.3). Everything is established, not chip documentation: the driver header says the Vitesse documentation is "presumably available under NDA", and a search of the Library (text and file modes, 2026-12-13) found no data sheet, only the driver sources, the PCI ID list and a vendor product announcement (Electronic Design, 3 March 2003).
+Standard ATA bus-master DMA, one engine per port (inferred; [linux] uses the generic code):
 
-- **What the announcement adds.** It describes a four-channel host bus controller conforming to Serial ATA 1.0 and Serial ATA II phase I, with 150 MB/s sustained per channel and a 64-bit, 133 MHz PCI or PCI-X interface (vendor claim, inferred for the shipped chip). That bounds the link speed at SATA 1.5 Gb/s class and makes the "real link speed" open point a 1.5 Gb/s inference, not a measurement.
-- **Reset values.** Unknown: every register's power-on value, including the interrupt mask bytes and `0x98` (the driver comment states a default of `1 << 28` for `0x98`, unverified); would be settled by the Vitesse data sheet or a register dump of an IO10 before the driver runs, under the physical-test rule.
-- **Bring-up.** [linux] probe (current): enable the device, map BAR 0, set the 32-bit DMA mask, write the cache line size byte `0x80` (only when it reads 0 in the current driver; the v2.6.18 driver writes it without that test), write 0 to configuration dword `0x98`, enable bus mastering, then attach the shared interrupt; each port block gets 0 written to `+0x64` and `+0x6c`. The current driver also enables MSI when the platform offers it and then disables INTx. Established. The Altix PROM writes `0x4000` to `+0x140` of each port block and the PCI command register's memory and bus-master bits before Linux runs ([per-device initialisation](../../platforms/sn2/altix-350-base-io.md#per-device-initialisation), established; the register's meaning is unknown).
-- **Interrupts.** The status word at `+0x00` (the driver only reads it) has one byte per port; bit 0 of each is a PHY change, bits 1 to 6 are the error codes the driver names `M`, `E`, `R`, `P`, `T` and `CRC`, and bit 7 is not tested by the driver (a status byte with only bit 7 set goes to the ATA core as a command interrupt). The current driver ignores a status of 0 or `0xffffffff` (the all-ones case is logged as a PCI fault or device removal). The per-port mask byte at `+0x04 + n` has bit 7 set by the driver from the ATA interrupt-disable bit, and the current driver writes `0` or `0xff` to freeze or thaw a port; the sense of bit 7 in that register is unknown (see the global register table). The drivers never write the status word. For a spurious or polled-command interrupt Linux reads the port's task-file status register, and its comment says that clears the interrupt (the comment is established, the effect in the chip inferred); for error bits the v2.6.18 handler and the EFI driver write `SError` instead, and that this clears the status bits is inferred (see [global registers](#global-registers-bar-0-base)). See [interrupts](#interrupts).
-- **DMA and descriptors.** Established: the driver uses the generic ATA bus-master code, so the chip takes the standard physical-region descriptor table (8-byte entries, 32-bit address and 32-bit length with an end flag) addressed through the bus-master slot at `+0x70`; the driver also writes 0 to two registers it names "up descriptor" (`+0x64`) and "up data buffer" (`+0x6c`) and never uses them again. The DMA status register and table pointer sit at `+0x72` and `+0x74` from the same slot (libata's standard bus-master layout; the sibling's header names them). Whether the chip has its own descriptor formats beyond the standard one, or accepts descriptors above 4 GiB through the two upper-pointer registers, is unknown; would be settled by the data sheet.
-- **Byte order.** PCI memory space is little-endian and the driver accesses registers with 8-, 16- and 32-bit loads and stores (established). Task-file registers are 16 bits wide: for 48-bit LBA commands the driver writes the high-order byte in bits 15:8 of each of feature, sector count and the three LBA registers with one 16-bit store, and reads them back the same way (established, the driver's `tf_load` and `tf_read`).
-- **Error behaviour.** A port status with any of the seven low bits set is an error. In the current driver PHY change or `M` freezes the port (all interrupts held off and the error handler runs) and the other bits abort the active command (`vsc_error_intr`, established); v2.6.18 only clears `SError` and carries on. The likely meaning of each bit is the `SError` bit beside it in the [status table](#global-registers-bar-0-base) (inferred). Interrupt reporting is described by the driver as "fairly reliable", and it installs no lost-interrupt handler.
-- **Timing and ordering.** Linux waits for the device to go idle after loading the task file (ATA idle test). The EFI driver's port reset and link-wait delays are on [the base I/O page](../../platforms/sn2/altix-350-base-io.md#the-efi-side-1054-443-and-1040-carry-the-same-driver-set). Chip timing is unknown; would be settled by the data sheet.
-- **Revisions.** The driver reads no revision and tests no subsystem ID: unknown; would be settled by a `lspci -vnn` capture of an IO10 (see the list below).
-- **Software expectations.** Linux `sata_vsc` for the chip, the Altix PROM's per-port write above, and PIO mode 4, multiword DMA 2 and UDMA 6 as the speeds the current driver advertises (established; the v2.6.18 driver's own comment says it does not care much about these masks, so they are not a statement about the chip, and whether the chip really takes all of them is unknown).
-- **Pixel formats.** Not applicable: the part moves disk sectors unmodified and has no pixel data.
-- **Algorithms.** The driver computes no CRC. It tests the `CRC` status bit among the port error bits, and libata reads `SError` through the driver's SCR accessor (established, [linux]). That the controller checks link CRCs in hardware is inferred from the bit's name. The CRC polynomial and seed the chip uses are **unknown**: no held source gives them (a Library search for the seed, 2026-12-24, found nothing); would be settled by the Vitesse data sheet or the Serial ATA specification.
-- **Errata and workarounds.** The cache line size default cannot be used because of a chip bug (the driver's comment; established); the 32-bit DMA mask is a software choice because 64-bit addressing is "poor", whether a chip limit or not is unknown. The sibling 31244 has an erratum (number 4 in NetBSD `artsata.c`) that corrupts memory-write-and-invalidate transactions if the cache line size is wrong; that the VSC's bug is the same is not shown. Interrupt registers and status-clear behaviour carry no further workaround in [linux].
-- **Board wiring.** On the IO10 the controller sits at PCI slot 3 of the IOC4's bus, and its interrupt reaches the PIC on the pin its device number selects: [the IO10 page](../../platforms/sn2/io10-board.md#pci-position) and [the interrupt route](../../platforms/sn2/altix-350-base-io.md#interrupt-route-to-the-shub). Port-to-connector wiring and the drive count (one or two disks per the guide) are in the [base I/O page](../../platforms/sn2/altix-350-base-io.md#the-io10); the per-port LED wiring is unknown (configuration `0x98` bit 28 selects one shared or per-port LEDs).
+- Descriptor, 8 bytes: dword 0 is the buffer address (word aligned), dword 1 has the byte count in bits 15:0 (0 means 64 KiB)
+  and end-of-table in bit 31.
+- The table is dword aligned; neither it nor a buffer crosses a 64 KiB boundary.
+- The two upper-address registers give dual-address cycles, so addresses above 4 GiB work, but one table's buffers all lie
+  in one 4 GiB segment. [linux]'s 32-bit mask is therefore a software choice, and its "64 bit address support is poor"
+  comment names no fault.
+- DMA status bit 2 sets when the device has interrupted and all the data has moved.
+- DMA status bit 0 clears after the end-of-table descriptor; data read from the disk is then visible in memory. Bit 1 sets
+  on a PCI master abort, target abort or parity error. Stopping the engine mid-transfer aborts it and state is lost.
+
+Registers are little-endian PCI memory space, accessed as 8, 16 and 32 bits (established).
+
+## Errors and interrupts in software
+
+One shared PCI interrupt. [linux] reads the pending word once, ignores 0 and `0xffffffff` (logged as a PCI fault or
+removal), then handles each non-zero port byte. Bits 0 or 1 freeze the port and run the error handler, bits 2 to 6 abort
+the command (current driver); v2.6.18 writes `SError` back and carries on. Its comment that a PHY-change interrupt "will
+sneak in at initialization time" on some chips, naming the 31244, is the reset behaviour of bits 0 and 1 above. Bit 7
+alone is an ordinary command completion. The driver installs no lost-interrupt handler (established).
+
+## Timing and ordering
+
+[linux] waits for the device to go idle after loading the task file. [prom]'s reset and link-wait delays are on
+[the base I/O page](../../platforms/sn2/altix-350-base-io.md#the-efi-side-1054-443-and-1040-carry-the-same-driver-set).
+The chip's own latencies and the link training time are **unknown**: no held document gives them for either part beyond
+PCI bus timing; a Vitesse data sheet would settle it.
+
+## Link CRC
+
+The frame CRC is 32 bits with polynomial `0x04c11db7`, initial value `0x52325032`, over the FIS dwords before scrambling,
+an odd final word padded with zero ([ata7], established for the standard). The chip generates and checks it (inferred: it
+claims Serial ATA 1.0a). Software never sees it, only `SError` and the pending bits.
+
+## Errata and workarounds
+
+- Cache line size must be non-zero ([linux], established; see configuration space).
+- The sibling's C0 stepping has six errata ([update]): non-cache-aligned DMA can corrupt data (fixed by a non-zero cache line
+  size with `0xa0` bits 1:0 set, or `0xa0` bit 2), it cannot receive spread-spectrum data from a drive, a drive's HOLD
+  inside a non-data FIS corrupts the task file, warm boot hangs in legacy mode, some boards hang for lack of capacitance,
+  and an NCQ race. Which of these the VSC 7174 shares is **unknown**; a Vitesse errata sheet would settle it.
+- The EFI driver is PIO only, which the sibling later declared unsupported (inferred that nothing went wrong on the VSC).
+
+## Board wiring
+
+On the IO10 the controller is at PCI slot 3 of the IOC4's bus and its interrupt reaches the PIC on the pin its device
+number selects: [the IO10 page](../../platforms/sn2/io10-board.md#pci-position) and
+[the interrupt route](../../platforms/sn2/altix-350-base-io.md#interrupt-route-to-the-shub). [scan] lists it first in the
+IO10's boundary-scan chain, before the Ethernet controller, a PROM and the IOC4 (established). The guide says one or two
+disks (007-4660-002, p.115). A DVD on a port needs nothing extra from the controller: `PACKET` goes through the same
+task-file and DMA registers (inferred). Activity LEDs in per-port mode are on `ACTLED0`, `ACTLED1`, `SCLK` and `SDO`; the last two are
+shared with the serial ROM (inferred). Which port feeds which drive sled or DVD, and which LEDs the board fits, are
+**unknown**: an IO10 board inspection or `dmesg` with drives fitted would settle it.
 
 ## Behaviour checklist
 
 | Section | Answer |
 |---|---|
-| register map | [Global registers](#global-registers-bar-0-base) and [port blocks](#port-blocks) |
-| reset values | Unknown: no register's power-on value is known; would be settled by the Vitesse data sheet (none held) or a register dump of an IO10 before the driver runs |
-| bring-up sequence | [Behaviour summary](#behaviour-summary), [BAR layout](#bar-layout) and [configuration space](#configuration-space) |
-| interrupts | [Interrupts](#interrupts) and [global registers](#global-registers-bar-0-base) |
-| DMA and descriptor formats | [Behaviour summary](#behaviour-summary) |
-| byte order | [Behaviour summary](#behaviour-summary) |
-| error behaviour | [Behaviour summary](#behaviour-summary) and [global registers](#global-registers-bar-0-base) |
-| timing and ordering | [Behaviour summary](#behaviour-summary) |
-| revision differences | Unknown: no revision is read by any driver; would be settled by a `lspci -vnn` capture of an Altix 350 with an IO10 or the Vitesse data sheet |
-| software expectations | [Behaviour summary](#behaviour-summary) and [PCI identity](#pci-identity) |
-| algorithms | Unknown: the link CRC polynomial and seed the chip uses; no held source gives them; settled by the Vitesse data sheet or the Serial ATA 1.0a specification |
-| errata and driver workarounds | [Configuration space](#configuration-space) and [behaviour summary](#behaviour-summary) |
-| board wiring | [Behaviour summary](#behaviour-summary) |
+| register map | [Register map](#register-map) and [configuration space](#pci-identity-and-configuration-space) |
+| reset values | [Register map](#register-map) and [configuration space](#pci-identity-and-configuration-space) |
+| bring-up sequence | [Bring-up](#bring-up) |
+| interrupts | [Common registers](#common-registers) and [errors and interrupts](#errors-and-interrupts-in-software) |
+| DMA and descriptor formats | [DMA](#dma) |
+| byte order | [DMA](#dma) and [port registers](#port-registers) |
+| error behaviour | [Errors and interrupts](#errors-and-interrupts-in-software) and [port registers](#port-registers) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | Unknown: no VSC 7174 revision is read by any driver; an `lspci -vnn` capture of an IO10 or a Vitesse data sheet would settle it |
+| software expectations | [Bring-up](#bring-up) and [errors and interrupts](#errors-and-interrupts-in-software) |
+| algorithms | [Link CRC](#link-crc) |
+| errata and driver workarounds | [Errata and workarounds](#errata-and-workarounds) |
+| board wiring | [Board wiring](#board-wiring) |
 
 Not applicable (pixel formats and arithmetic): a SATA host controller moves sectors unmodified and has no pixel data.
 
@@ -221,4 +259,9 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 2968f71f4f19 on 2026-12-24: 7 gaps fixed, 7 hardware-only, 0 model approximations listed below. Partial: the power-on value of configuration offset `0x98` and of the per-port interrupt mask bytes (no held source shows them; the driver comment's default for `0x98` is unverified); the VSC 7174's own use and reset value of port offset `0x140` (only the sibling names it); the link CRC polynomial and seed (no Serial ATA specification found in the Library).
+Last read at 6fd269c58ed6 on 2026-12-28: 11 gaps fixed, 6 hardware-only, 0 model approximations listed below.
+
+No emulator models the controller, so the page was read alone, as an implementer's only source. Hardware-only gaps: the
+chip's revision, subsystem IDs and IDCODE; what reserved offsets read back; the reset value of `0xa0` bits 1:0; which of
+the GD31244's errata the VSC 7174 shares; command, DMA-underrun and link-training timing; and the IO10's port-to-bay and
+LED wiring. An `lspci -vnn` and register capture from an IO10, or Vitesse's documents, would settle them.
