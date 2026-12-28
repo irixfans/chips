@@ -16,7 +16,7 @@
 {"doc":"devices/r10000_tlb/README.md#sources-and-grades","grade":"named-only","row":15,"section":"Sources and grades","state":"To do"}
 {"doc":"platforms/ip12/netboot.md#which-release-has-an-ip12-kernel","grade":"named-only","row":16,"section":"Which release has an IP12 kernel","state":"To do"}
 {"doc":"platforms/ip12/netboot.md#which-release-has-an-ip12-kernel","grade":"named-only","row":17,"section":"Which release has an IP12 kernel","state":"To do"}
-{"doc":"platforms/ip12/netboot.md#what-it-sends-and-expects","grade":"named-only","row":18,"section":"What it sends and expects","state":"To do"}
+{"doc":"devices/r3000/README.md#sources","grade":"named-only","row":18,"section":"Sources","state":"To do"}
 {"doc":"devices/int2/README.md#vector-registration-in-the-ip20-kernel-established","grade":"named-only","row":102,"section":"Vector registration in the IP20 kernel (established)","state":"To do"}
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":103,"section":"Graphics DMA engine","state":"To do"}
 {"doc":"platforms/ip12/README.md#graphics-probes-against-ip20","grade":"named-only","row":104,"section":"Graphics probes against IP20","state":"To do"}

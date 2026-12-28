@@ -113,7 +113,7 @@
 | [r14000/](r14000/README.md) | R14000 | This page covers the MIPS R14000 processor as the public sources describe it: the identity word, the Config... |
 | [r14000_perf_counters/](r14000_perf_counters/README.md) | R14000 performance counters | This page covers the CP0 register 25 performance counters that the MIPS R12000, R14000 and R16000 expose: the four... |
 | [r16000/](r16000/README.md) | R16000 processor | This page covers the MIPS R16000 as the public sources describe it: the identity word, how printed revisions relate... |
-| [r3000/](r3000/README.md) | R3000A processor and R3010 floating point unit (the Indigo IP12's CPU and FPU): CP0, TLB, caches, FCSR | Source: the IDT *R30xx Family Software Reference Manual*, revision 1.0 (1994), cited by printed chapter and page... |
+| [r3000/](r3000/README.md) | R3000A processor and R3010 floating point unit (the Indigo IP12's CPU and FPU): CP0, TLB, caches, FCSR | The processor and floating point chips of the R3000 Indigo and the Personal IRIS 4D/30 and 4D/35 (board IP12). |
 | [r5000/](r5000/README.md) | R5000: NEC VR5000 processor contract | This page covers the MIPS R5000 processor line as the NEC VR5000 and VR5000A user's manual and the MIPS overview... |
 | [r5000_cp0/](r5000_cp0/README.md) | R5000 CP0: Config, Status, PageMask, LLAddr and FCR31 fields | This unit holds the field positions and masks for the R5000 processor's Config, Status, PageMask, LLAddr and FCR31... |
 | [r5000_identity/](r5000_identity/README.md) | R5000 identity: PRId, FCR0, reset entries and cache geometry | This unit holds the constants for the R5000 processor's identity words, the values a cold reset and a warm entry... |
