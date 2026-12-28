@@ -206,7 +206,7 @@ The "firmware" is **eight Xilinx FPGA configurations**, not code for a CPU. E fo
   VBOB reports lock state and the detected input timing back, and the ML controls `ML_VIDEO_GENLOCK_TYPE`, `XTDIGVID_GENLOCK_STATE` (unlocked, locked, unknown) and
   `XTDIGVID_GENLOCK_ERROR_STATUS` (none, no signal, unknown signal, illegal combination, timing mismatch) expose it. The sync detector and the genlock generator are on the VBOB (a `glock` FPGA); no register on the
   board itself is named "genlock" in the driver.
-- **E (driver).** Sync loss on a pipe reaches the host as a hardware status flag (INPUT_OFF, IN_CHANGE, "hw signal lost/gained") and a software timeout, the tunable `xtdigvid_siglost_timer` (default 175, unit not shown),
+- **E (driver).** Sync loss on a pipe reaches the host as a hardware status flag (INPUT_OFF, IN_CHANGE, "hw signal lost/gained") and a software timeout, the tunable `xtdigvid_siglost_timer` (default 175, in fast-clock ticks: 175 ms on an IP30 by default, [interrupts page](interrupts-status.md) section 8),
   which on expiry runs `xtdigvid_siglost_abort`: it records error 3, rewrites the control word (`0x800014`/`0x80003c`) from the pipe's shadow without setting the abort bit, and posts SYNC_LOST ([interrupts page](interrupts-status.md) section 8). The diag variable `XTDV_IGNORE_SEQLOST` suppresses a sequence-lost abort.
 - **U.** The bit that reports "locked", how the sync-lost timer is armed in hardware, and what the board does with no genlock reference other than the on-board clock.
 
@@ -217,14 +217,14 @@ unknown when this page was first written and have since been read. The rows belo
 
 | Unknown | Size | What settles it |
 |---|---|---|
-| Rest of the DMA start path and the video interrupt service: the 97,484-byte symbol `xtdigvid_dma` is split by its log blocks and read, and the remaining questions are in [dma.md](dma.md) section 9 (meaning of `pipe+0x838` words, the `interleaved`, `ffmode` and `progressive` branches in the start routine) | a handful of fields | software route: that branch of `xtdigvid_dma` |
+| Rest of the DMA start path and the video interrupt service: the 97,484-byte symbol `xtdigvid_dma` is split by its log blocks and read, and the remaining questions are in [dma.md](dma.md) section 9 (what the board does with the valid bits and the reset words) | a handful of bits | hardware only |
 | The unnamed words the ioctls store. The `xtdigvid_ioctl` dispatch itself is read, command by command, in the kudzu repository, `software/video/dm2-ioctl.md` | listed in its section 8 | that page names the routine for each |
 | GIF register slots | about 100 slots, about 55 with a decoded software formula or written constant ([gif-registers.md](gif-registers.md) section 8) | the rest have a name and a read/write mask from the diagnostic and no software use; only the Owner's Guide block descriptions or the bitstream would give their meaning |
 | Status entry layout beyond the flag word | 0x80 bytes per entry, two words known (counter, flags; flag bit order is read, [interrupts-status.md](interrupts-status.md) section 6) | nothing in shipped software reads bytes 0x08 to 0x7f; a capture of ring memory would show what the board writes (hardware route) |
 | VBOB replies: the request side is read ([vbob.md](vbob.md) sections 2 and 4: about 12 message kinds in 24-byte frames and what the host does with each reply byte); what a real box sends is not | the box's reply bytes | `vbob_config` and `vbob_flash` may exercise the info reply (kind 12); otherwise a capture on a live box. The model's replies are the implementer's choice |
 | XG revision, widget ID register readback, reset values, what bit 5 of status means | a handful of words | no shipped software reads them. Settled only by a capture of a board's status and ID words, which is a physical test and needs the agreement procedure in the repository rules; or recorded as "chosen by the implementer" |
 | FPGA parts, bitstream internals | 8 bitstreams | not needed to model software-visible behaviour; settled by reading the bitstream headers only if a model wanted to run them |
-| Colour-space maths and Flame's defaults | n/a (data path) | the packings, their selection and the open items with their routes are in the [pixel-format note](pixel-formats.md) section 6 (the configuration reader's defaults in the Flame executable, and the HD I/O figures in the DM2 guide appendix if held in another edition); the converter's matrix and LUT programming is in [gif-registers.md](gif-registers.md) |
+| Colour-space maths; the Bit Depth box of a new Flame project | n/a (data path, application) | the packings and Flame's starting colour space are in the [pixel-format note](pixel-formats.md) sections 4 and 6; the converter's matrix and LUT programming is in [gif-registers.md](gif-registers.md). The box is settled by reading it on a fresh install |
 
 ## 10. Verdict: is a model reachable from what the shipped software reveals?
 
@@ -298,7 +298,17 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 2968f71f4f19 on 2026-12-24: 8 gaps fixed, 18 hardware-only, 12 model approximations listed below. Partial: the default frame depth of a new Flame project; whether Flame's project setup changes the initial colour space (601, variant 0) before use; which code posts video event 128.
+Last read at 17088fe61a58 on 2026-12-28, against the QEMU model at `b9ee65669ee1`. One software question is still open, and nothing
+about the board depends on it: what the Bit Depth box of a new Flame project holds when no project is flagged default
+([pixel formats](pixel-formats.md#6-not-settled)).
+
+Hardware-only gaps: reset values and reads before the GIF is configured; the XG revision, ID readback and status bit 5; what a
+real board holds at `0x64`; the meaning of the map-RAM attribute bits and the store's byte order; what the board does with the
+valid bits, the abort bit and the per-pipe reset words; ring bytes 8 to 127, the board's write index, the flags F, FIF and
+CURRENT_VALID; the GIF bits no software decodes and the FPGA logic behind them (converters, packers, colour-converter maths);
+the VBOB's reply bytes, lock rule and which ring carries its notifications; which TV-standard value is which.
+
+The model's approximations:
 
 - Widget ID reads revision 0, part `0xc102`, manufacturer 682; status bit 5 reads clear; every unlisted register resets to 0.
 - `0x64` reads `0x09` (32 K map-RAM entries), though the diagnostic accepts only the 64 K size code; `0x800084` reads `0x47494601`.

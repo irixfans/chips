@@ -870,7 +870,7 @@ offset = 0x8038f4
 access = "w"
 width = 32
 grade = "established"
-doc = "CLINK receive release (register number 0x38f0): the service routine stores 1 after copying a received frame; the event post routine stores a register value to the same word in two places whose value was not traced (unknown)."
+doc = "CLINK receive release (register number 0x38f0): the service routine stores 1 after copying a received frame; the event post routine also stores 1 there when it drops a frame nobody asked for (K30 0x11718, 0x11d1c)."
 fields = { release = { bits = [0, 0], grade = "established" } }
 
 # ---------------------------------------------------------------------------

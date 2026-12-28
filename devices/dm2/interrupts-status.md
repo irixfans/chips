@@ -337,9 +337,10 @@ On pipe 1 (E):
 | TRS_ERROR | log and ignore |
 
 On pipe 0 the only error bit is OVERFLOW, a transfer error: the same compare-and-swap and event 32 (0x35630-0x35858).
-No `SYNC_GAINED` post exists in this routine; the only literal 128 passed to `xtdigvid_post_event` anywhere in K30 is absent
-(E for the scan of `li a1,128`). The code that posts it, if any, is **U**: the name table suggests an event the library consumes; a user-space
-caller or a computed event code are the likely routes.
+Nothing in the driver posts event 128 (`SYNC_GAINED`). Each of the IP27, IP30 and IP35 objects has ten calls to
+`xtdigvid_post_event`, every one with a constant code: 1, 2, 4, 8, 32 (three calls), 64, 256 and 512 (E). The 128 is only a name in
+the event table. The ML `VIDEO_SYNC_GAINED` message an application sees is raised by the library from the VBOB's genlock report
+([VBOB note](vbob.md) section 4).
 
 **Software watchdog (E).** Each F_INTR on pipe 1 while dma_enabled cancels `untimeout(id at +0xa364)` and re-arms
 `fast_itimeout(xtdigvid_siglost_abort, pipe, xtdigvid_siglost_timer, plhi)`, storing the new id at +0xa364 (0x38f5c-0x39004);
@@ -349,8 +350,8 @@ above, compare-and-swaps 3 into the +0xa00 word (0x2e7f4-0x2e800), and writes th
 `0x80003c` (pipe 1) followed by `sync` (0x2e83c-0x2e848). The
 routine as read loads the shadow and stores it back with no bit change, so it rewrites the register with whatever the shadow already
 holds. The abort bit is ORed into the written value by `xtdigvid_dma_abort` (K30 0x14bcc, [dma.md](dma.md) section 3.1), not by this
-routine, and never stored in the shadow. Default `xtdigvid_siglost_timer` is 175 (scoping datasheet); its unit is **U** (clock ticks of the host kernel, not
-stated by the driver).
+routine, and never stored in the shadow. Default `xtdigvid_siglost_timer` is 175 (scoping datasheet). `fast_itimeout` counts fast-clock ticks, `fasthz` per second,
+which on IP30 defaults to 1000 and is tunable from 500 to 2500 (E, IRIX 6.5.7 source): 175 ms by default.
 
 **Not a ring flag (U).** The "locked" state of the genlock input and the VBOB sync detector are not reported through the ring
 (scoping datasheet section 8). The ring flags above are the only sync indication in the interrupt path. Settled by: reading the
@@ -397,9 +398,7 @@ times. The bodies were then compared by disassembly:
 | Meaning and trigger of CURRENT_VALID_0 and _1 | the GIF configuration; the dump names them and nothing tests them |
 | Whether the interrupt packet needs any register acknowledge | a transaction capture; the driver writes none |
 | ~~XG control bit 17 re-enable site~~ | settled in section 2: `xtdigvid_init_xg` only |
-| Which code posts event 128 (no literal 128 post in K30) | a computed event code or a user-space poster; the library ignores it |
 | Pipe field +0x830; pipe fields +0xa50 to +0xa5e are named in [the pipe timing note](pipes-timing.md), section 3 | reading the DMA start routine and `xtdigvid_dma_abort` (the scoping datasheet's separate open item) |
-| Watchdog unit | the clock tick rate of the host kernel on the target build |
 
 Nothing here needs a physical system to describe what the shipped driver does: the ring, its map RAM addresses, the tail
 protocol, the flag table and the CLINK window words are all E. How the board produces the ring entries is not visible to software.

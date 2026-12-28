@@ -356,7 +356,7 @@ control `{2, 4, 1}` for component 0, 1, 2, then 8192 writes of the 32-bit entry 
 | `0x3800` to `0x3858` | 12 halfword registers | an ioctl case in `xtdigvid_ioctl` (K30 `0xbaf4` to `0xbb40`) copies 12 halfwords from the user argument into `R = 0x3800 + 8*i` (`li v0,14336; ori t0,0x4; or; sw` per halfword) | 24 bytes of a CLINK transmit message (inferred from the next store) | E (stores); I (role) |
 | `0x38e8` | transmit doorbell | the same ioctl then stores 1 at window `0x8038ec` (K30 `0xbbf4`) and arms a 250-tick timeout; the board answers with status flag bit 18 ([VBOB part](vbob.md) section on the kernel handler) | | E (store); the doorbell role is E in the VBOB part |
 | `0x3880` + `8k`, k = 0..11 | receive message words | read by the status-ring service routine at window `0x803884 + 8k` (K30 `0x35c00`..`0x35c4c`), low 16 bits of each kept ([VBOB part](vbob.md), receive) | 12 halfwords | E (per the VBOB part; not re-read here) |
-| `0x38f0` | receive release | the service routine stores 1 at window `0x8038f4` after copying the frame (K30 `0x35c60`); `xtdigvid_post_event` stores a register value to the same word at `0x11718` and `0x11d1c` (the register, `s7`, was not traced) | | E (store at `0x35c60`); U (value stored by `post_event`) |
+| `0x38f0` | receive release | the service routine stores 1 at window `0x8038f4` after copying the frame (K30 `0x35c60`); `xtdigvid_post_event` also stores 1 there when it drops the frame (K30 `0x11718`, `0x11d1c`; `s7` is loaded with 1 at `0x10954`) | | E |
 
 ## 5. Kernel register accesses, completed list
 

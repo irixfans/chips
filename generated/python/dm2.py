@@ -1,7 +1,7 @@
 """generated from devices/dm2/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 6ddf11c39fb5d184f3c6f53a6cae8d54659b93daa43a9462b92b424612accc1c
+input sha256 a8b8758f4201d78a8beca728e844b6599cd41ac7b0f537ae9a437d16810b6440
 DMediaPro DM2 (XT-DIGVID) XIO video board: widget window, XG block, FPGA load, GIF register file and word layouts"""
 
 UNIT = 'dm2'

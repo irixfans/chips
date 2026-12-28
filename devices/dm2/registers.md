@@ -1,7 +1,7 @@
 <!-- generated from devices/dm2/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 6ddf11c39fb5d184f3c6f53a6cae8d54659b93daa43a9462b92b424612accc1c -->
+<!-- input sha256 a8b8758f4201d78a8beca728e844b6599cd41ac7b0f537ae9a437d16810b6440 -->
 
 # DMediaPro DM2 (XT-DIGVID) XIO video board: widget window, XG block, FPGA load, GIF register file and word layouts
 
@@ -698,7 +698,7 @@ CLINK transmit doorbell (register number 0x38e8): the send ioctl stores 1 after 
 
 ### Register `clink_rx_release`
 
-CLINK receive release (register number 0x38f0): the service routine stores 1 after copying a received frame; the event post routine stores a register value to the same word in two places whose value was not traced (unknown).
+CLINK receive release (register number 0x38f0): the service routine stores 1 after copying a received frame; the event post routine also stores 1 there when it drops a frame nobody asked for (K30 0x11718, 0x11d1c).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

@@ -117,7 +117,7 @@ constant `0x1001b108` and sampling `0x4440`, which is the 4:4:4 8-bit natural-or
 `R G B` for RGB memory (the guide draws the same three bytes as V Y U for video data), no padding. The module loads
 `packer_444_8` and `unpacker_444_8` for it, the same pair it loads at initialisation (E, B). Grade: the translation from VIO packing 0 is E (V);
 that Flame sends 0 is established for depth 0x82, the 8-bit depth; that a new project is 8-bit is inferred
-(see "How it was determined").
+(end of this section).
 
 **How it was determined.**
 
@@ -149,10 +149,27 @@ representation, standard and range is I, from G1 Table 5-2's list of names). Wit
 matching standard for any index; clear, it returns the RGB full-range value (`0x212`, `0x232`, `0x222`) for the odd indices 1, 3, 5, 7, 9 and 11 only, and raises an error for the even
 (CbYCr) ones. Whether any caller sets the flag is U; it is a plain data byte in the library.
 `convertIFFToVIOColorspace` (F, `0x113169c0`) maps Flame's standard (601, 709 or 240) and a 0 to 3 variant to those indices: 601 maps 0, 1, 2, 3 to 0, 1, 2, 3; 709 maps 0, 1, 2, 3 to 4, 6, 5, 7;
-240 maps them to 8, 10, 9, 11 (E). The standard's static initial value is 601 (F `.data` `0x13430314`, returned by
-`0x11301d40`; established), and the variable that holds the variant is in zero-filled storage, so variant 0 until set (inferred).
-Unknown: whether project or configuration loading changes either before first use (the executable calls the setter at three sites);
-settled by following those callers or a trace of a new project.
+240 maps them to 8, 10, 9, 11 (E).
+
+**Which standard and variant a session starts with** (E, F).
+
+- The standard comes from the `ColourSpace` keyword of the project's configuration file. The handler (`0x11301c00`, entered in
+  the keyword table at `0x134307a4`) takes `601`, `709` or `240`; any other value is a fatal error. The stored value starts as 601
+  (`.data` `0x13430314`). The shipped Octane2 templates set 601 in `ntsc.cfg` and `pal.cfg`, 240 for 1035 lines and 709 for the
+  other HD, `24p` and `film` templates.
+- Video setup uses the stored standard for HD only. For standard definition, `VideoVIOConfigureVideo` (`0x11317a00`) and
+  `VideoVIOSetColorSpace` (`0x11318f48`) pass 601 whatever the project says.
+- The variant (`VideoColorSpace`, `.bss` `0x13c39f40`) is 0, the CbYCr head form, at start. `VtrInit` writes 0 when no VTR is
+  configured (`0x1131cb68`), and the shipped templates have no active `Vtr` line. It changes from the Engineering menu's
+  colour-space button, or from a configured VTR's colorspace mode (`VtrInit`, `VtrOpen`). The other writes save, zero and
+  restore it around archiving.
+
+So an untouched SD project runs at 601, variant 0.
+
+**The project's frame depth** is a field of the project record (offset 52; `0x82` or `0x88` in the code read). A new record is a
+copy of the project flagged as default, and is zeroed if there is none (E, `0x11c74780`, `0x11c7c440`). What the Bit Depth box of
+the Create Project dialog holds in the second case is U. It does not change anything the board does: the depth only picks which
+packing of section 4 is asked for.
 
 ## 5. Rules a model needs
 
@@ -171,8 +188,7 @@ settled by following those callers or a trace of a new project.
 
 | Unknown | What would settle it |
 |---|---|
-| The default depth of a new Flame project | the static initialiser of the default frame resolution in `libDLcommon.so` and the project-creation code, or a project-creation trace |
-| Whether project setup changes the initial colour space (601, variant 0) | the callers of the colour-space setter in the executable, or a trace of a new project |
+| What the Bit Depth box holds for a new project when no project is flagged default | reading the box in a fresh Flame 9.0 install, or the new-project handler around `ProjectSetVideoTiming` |
 | Whether the DM2's 444 12 in 16 formats use the signed range and sign-extended right variant that the DIVO guide draws for the four-component siblings (the three-component layout itself is I) | a figure in a DM2 guide edition not held here; otherwise a loaded packer image's behaviour |
 | Which VL token each `_3214` constant is (the non-R figures C-2, C-4, C-14, C-16, C-17 draw the layouts; the pairing goes through the image name, section 1) | the VL header, or a capture of one transfer per constant |
 | Whether the DM2 interprets the `4:4:4` memory side exactly as the HD I/O figures draw it | the guides only state that the DM names map onto the VL names; the board's own documentation of the pixel path is not held |
