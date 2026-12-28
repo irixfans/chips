@@ -7,7 +7,12 @@ carries vector I/O requests across the fabric. Its register layouts, with a grad
 the generated reference is [devices/bedrock_lb/registers.md](registers.md). The neighbouring units are the
 [I/O interface](../bedrock_ii/README.md) and the [internal crossbar](../bedrock_xb/README.md).
 
-No Bedrock specification is held. Every field position and the reset statements come from the public Linux 2.5.40
+Names askers use: LB, the Bedrock local block, the `LB_` registers, the SN1 hub revision register, the hub scratch
+registers and hub lock, the vector PIO (vector I/O) engine, the hub real-time clock, the node's MicroLAN (NIC,
+number in a can, one-wire) register.
+
+No Bedrock register specification is held. SGI's Bedrock patent, US 6,751,698 B1, describes the block's parts and its
+reset and identification signals (columns 43 and 44). Every field position and the reset statements come from the public Linux 2.5.40
 SN1 local-block register header and its companion masks, and the chip-identity header of the same tree. The Linux
 ia64 L1 driver supplies the one software use described below. The configuration default for the real-time counter
 comes from the SN1 configuration header. The reset values the defs file lists come from the stock IP35 PROM's register
@@ -25,9 +30,13 @@ Reset fetch, the compatibility segment (ckseg1) and the Bedrock node number, as 
 - The part field for the hub chip is `0x3012`. The revision field is 1 for Bedrock 1.0 and 2 for Bedrock 1.1.
 - Region size is 0 for one node per region, 1 for two nodes per region, 2 for four (N mode), and 3 is marked
   invalid by the header.
-- The header says IBM assigns the manufacturer, part and revision values under IEEE 1149.1. It does not say whether
-  those fields accept writes, and it gives no reset value for the register. The header says the widget identification register in the
-  I/O interface echoes the manufacturer and revision fields; that is not confirmed (the PROM table's resets give it revision 1 against this register's 2).
+- Manufacturer, part and revision are the chip's JTAG identification word: the block drives it out as a 32-bit signal,
+  and passes its revision and manufacturer bits to the I/O interface (patent, established as the design). So the I/O
+  interface's widget identification carries the same revision and manufacturer, as the header says, and the PROM table's
+  revision 1 for that word against 2 here is a table value, not a wiring difference (inferred).
+- Those three fields do not take writes (inferred: they are chip signals, and the PROM stores zero to the whole register and
+  later reads part `0x3012`). The node and region fields do take writes. No shipped software writes region size 3, and what
+  the block does with it is **unknown** (a Bedrock specification or a hardware write would settle it).
 - No raw reading of this word from an Origin 350 is in the published captures. The captures print decoded text only. A
   Tezro PROM 6.210 line reads `ASIC BEDROCK Rev 2`, which matches the field value 2. An Origin 350 OpenBSD boot reads
   `Bedrock revision 3`, which is not one of the values 1 and 2 this page lists. It does not come from this register:
@@ -35,7 +44,8 @@ Reset fetch, the compatibility segment (ckseg1) and the Bedrock node number, as 
   product up by manufacturer and part (part `0xc110` is named "Bedrock" in its device list) and prints bits 31:28 of that same word as the
   revision. That word is the I/O interface's widget identification ([bedrock_ii](../bedrock_ii/README.md)), so revision 3 is that
   register's field (established for the code path; that widget 0 is the interface's own identification on an Origin 350 is inferred).
-  Why that field reads 3 while the Tezro PROM line reads 2 for this register is **unknown**. The reset value `0x23012049` is from the PROM table, not a read from an Origin 350.
+  Since the two words share the revision signals, that Origin 350 has revision 3 in this register too, a later chip than the
+  two the header names, while the Tezro has 2 (inferred; a raw read of this register on an Origin 350 would confirm it). The reset value `0x23012049` is from the PROM table, not a read from an Origin 350.
 
 ## Access permissions and soft reset
 
@@ -44,9 +54,12 @@ Reset fetch, the compatibility segment (ckseg1) and the Bedrock node number, as 
   access is not performed and the request gets an error reply. The I/O vector governs accesses that come from the
   I/O interface rather than from a processor.
 - Writing the 64-bit ASCII key that the SN1 header names to the override register sets the writer's own region bit in
-  the CPU permission vector. The key is not reproduced in this repository.
-- A write of bit 0 of the soft-reset register resets the Bedrock. The header does not say which state survives that
-  reset.
+  the CPU permission vector. The key is not reproduced in this repository; it is `HUB_PASSWORD` in the public Linux 2.5.40
+  SN1 `bedrock.h`.
+- A write of bit 0 of the soft-reset register resets the Bedrock with a soft reset (see
+  [What survives a reset](#what-survives-a-reset)). The PROM monitor command `softreset n:NODE` stores 1 to it (`0x1fc1c3c0`,
+  printing that it sends a soft reset to all the node's processors), as do the IRIX flash tool and `setmodebits`
+  (established for the stores).
 - Region present lists the regions that may receive an invalidate. When an invalidate names a processor interface in a
   region whose bit is clear, the block acknowledges it on that interface's behalf.
 - Nodes absent holds four 16-bit entries. Each entry has a node number in its low eight bits and a valid bit at
@@ -95,6 +108,9 @@ specification is held, so what these writes mean for silicon is not independent 
   edge when one is missing. The header gives the high time after each positive edge for either option as
   (2 times maximum count, plus 1, minus the offset) divided by 2, in cycles of the system clock. Clock loss sets error
   bit 10.
+- After the PROM has programmed the clock the counters tick every 800 ns, 1.25 MHz; at the table's maximum count of 100 the
+  tick is 1.01 us (inferred from the tick arithmetic in [Real-time clock use](#real-time-clock-use-and-header-cites) and a
+  200 MHz Bedrock clock).
 - The SN1 configuration header gives the counter a default frequency of 1,250 kHz. That is a software default for the
   kernel, not a measurement, and the block's registers do not state the frequency that results.
 - Neither real-time clock register has a power-on value in the header. The PROM's register table gives `0x100000640` for the local control (use-internal set, global clock enable clear, maximum count `0x64`) and 0 for the filter control (established, a firmware table and not a hardware read); the silicon value is unknown. The PROM's own start-up writes a different maximum count (see [Real-time clock use](#real-time-clock-use-and-header-cites)).
@@ -103,6 +119,9 @@ specification is held, so what these writes mean for silicon is not independent 
 
 - Scratch 0 is reset to zero (the header says so). Scratch 1 and 2 are not reset, and the header does not name the
   reset it means. Scratch 3 and 4 are one-bit registers with no reset value stated. The PROM's register table lists 0 for all five and for the write-if-zero and read-set-if-zero aliases (established, not a hardware read).
+- Scratch 1 is also the PROM's reset barrier: every processor clears it, the boot master stores `0x07f80000`, and the others
+  spin until any of those bits is set ([reset barrier](../../software/firmware/ip35/ip35-prom-reset-barrier.md)). It is
+  plain storage with no release logic of its own (inferred from that use).
 - Scratch 0 to 2 each have a write-if-zero alias: a write is accepted only while the current value is zero.
 - Scratch 3 and 4 have read-set-if-zero aliases. A read returns the old value and sets the bit when it was zero, so one
   read is a test-and-set.
@@ -115,7 +134,9 @@ specification is held, so what these writes mean for silicon is not independent 
 The vector engine sends a read or write request along a route to another device, and the reply comes back to the block.
 The header describes the sequence: software waits for the busy bit in the parameter register to clear, initialises the
 route and the data, and writes the parameter register last. The block answers the parameter write at once, before the
-operation finishes.
+operation finishes. So busy reads set while a request is outstanding (inferred; the IRIX 6.5.30 kernel polls it clear
+before a launch, `vector_read_node` `0x6db4`). What clears busy when no reply ever comes is **unknown** (a Bedrock
+specification or a launch down a dead link).
 
 - Parameter register: type (1:0, one bit in the header's union and a two-bit mask in its companion), address (23:3),
   write id (39:32), request id (50:40) and busy (63). The header's type values are 0 read, 1 write, 2 undefined and
@@ -123,43 +144,78 @@ operation finishes.
 - Route, data, return route and read data are 64-bit registers. The header gives no field layout for the route.
 - Status: type or error (2:0), address, write id, request id, source (61:51; contents unknown, no shipped software reads it), overrun (62) and valid (63). Bit 2 set
   means error, and the codes are 4 address, 5 command, 6 protection and 7 unknown.
-- The header says software clears the status before it launches a request. An error reply leaves the fields alone. A
-  reply that arrives while valid is already set sets overrun and leaves the rest alone. Otherwise the block loads the
-  reply's fields, sets valid, and updates the return route and read data.
-- Status clear has the same field layout. The header says it clears the status but does not say whether a read or a
-  write does the clearing.
+- An error code arrives as a reply of its own (the patent lists vector address-error and command-error messages), so it
+  is loaded like any reply, with valid set and the code in bits 2:0 (inferred; the PROM reads the codes from a valid
+  status). Separately, the header says a reply packet that itself hits an error, such as a short or bad-data packet,
+  changes none of the status, return route or read data.
+- A reply that arrives while valid is already set sets overrun and leaves the rest alone. Otherwise the block loads the
+  reply's fields, sets valid, and updates the return route and read data (header).
+- Software clears the status before a launch (header). Nothing says the block refuses a launch over an unread status: the
+  request goes out and its reply only sets overrun (inferred).
+- A read of status clear clears the status. The PROM and the IRIX kernel (`vector_read_node`, load at `0x6e74`) read it,
+  discard the value and expect valid to be clear, and never write it (inferred for the hardware). The PROM also writes zero
+  to the status register itself at initialisation; what a nonzero write to either does is **unknown** and unused.
 
 ## MicroLAN control
 
-The register at the MicroLAN offset drives a one-wire serial bus to the node board's add-only serial part. The header
-names the part as a Dallas 1990A and says it holds the node board's serial number and configuration. Data moves least
-significant bit first.
+The register at the MicroLAN offset drives a one-wire serial bus on the node board. The header names a Dallas 1990A and
+says it holds the node board's serial number and configuration. Data moves least significant bit first.
 
 - Fields: read data (bit 0), done (bit 1), sample offset (9:2), low-pulse duration (19:10), and the phase-0 and phase-1
   dividers (26:20 and 33:27). Bit 33 means a 32-bit access cannot write the whole register.
-- The header gives no time unit for the timing fields and no completion latency. The bus transaction is not
-  described, so the timing, the command set and the identity content are unknown.
-- The public Linux SN1 tree does not use this register outside its header.
+- One write runs one time slot: software writes both dividers, the pulse and the sample point, reads until done is set,
+  waits, and takes bit 0 (established, IRIX 6.5.30 IP35 `nic.o` `nic_access_hub` `0x17c4`). Both dividers are the hub clock
+  in MHz, halved, minus 1: 99 at 200 MHz, the reset word's value (`nic_get_phase_bits` `0x68`).
+- The slots the kernel uses (established, `nic.o` `nic_presence` `0x9c`, `nic_write` `0xc8`, `nic_read` `0x10c`); the counts
+  are microseconds (inferred: 100 clocks per phase, and the IRIX source's comments give these pulses in microseconds):
+
+| Slot | Low pulse | Sample | Wait after done |
+|---|---|---|---|
+| Reset and presence (bit 0 is 0 when a part answers) | 520 | 65 | 500 |
+| Write 1 | 6 | 110 | 0 |
+| Write 0 | 80 | 30 | 0 |
+| Read | 6 | 13 | 100 |
+
+- The command set and record format on the bus are the standard one-wire parts' and are the same code the Origin 2000 Hub
+  uses ([reading the node's one-wire identity](../hub/README.md#reading-the-nodes-one-wire-identity)).
+- No IP35 software found reads the node's part through this register. No IRIX 6.5.22 IP35 kernel code calls
+  `nic_hub_vertex_info`, the only path to `nic_access_hub`; the PROM has no access to the offset and takes its "Hub NIC"
+  number from the L1 ([node identity](../../software/firmware/ip35/ip34-prom-node-identity-and-module-number.md#2-the-node-identity-hub-nic-and-its-fallback))
+  (inferred, from static scans).
 - Reset `0x31e300002` from the PROM's register table (established, not a hardware read): done set, both
   dividers 99 (`0x63`), sample offset and low-pulse duration 0.
+- **Unknown:** what a write during a running slot does (software always waits for done), and which part is fitted and what
+  it holds (a node-board part marking or a bus read would settle both).
 
 ## What survives a reset
 
-Ratings: the survivors list is the headers' text (established as the header's claim); which reset event it means is
-unknown, because the header names none.
+The block has two reset inputs (US 6,751,698 B1, columns 43 and 44; established as the design):
 
+- **Hard system reset** resets every state machine, loads registers with their specified reset values and aborts whatever is
+  in progress: a PIO read or write, or an invalidate.
+- **Soft node reset** resets the state machines and aborts what is in progress, but **every register keeps its contents**. The
+  patent calls it a diagnostic aid for reading a stuck node's registers.
+
+The soft-reset register and the header's "soft reset" are taken to be the second (inferred from the name). So after it the
+block's permission vectors, region present, nodes absent, node number and region size, clock controls, scratch words, error
+registers and vector registers are unchanged, and busy does not survive an aborted vector request (inferred).
+
+- The headers add: scratch 0 resets to zero, scratch 1 and 2 are not reset, and the error bits stay through resets. The
+  PROM's register table lists 0 for all of them, so whether a hard reset clears scratch 1, scratch 2 and the error bits is
+  **unknown** (a hardware read after a hard reset would settle it). No shipped software needs them cleared by reset.
+- The PROM's register table is the only held list of specified values (established as a firmware table). That silicon
+  loads them is inferred.
 - The processor interface's CPU protect, I/O protect, region present, cached-alias size, CPU enables and error-stack
-  address and size survive the soft reset the header names. In this unit scratch 0 and its alias reset to zero, scratch 1
-  and 2 are not reset, and the error bits survive reset. The network interface's port sideband is not cleared on reset.
-- This block's own soft-reset register, the processor interface's "soft reset" and the network interface's local-reset bit
-  may be one event or three; no header says. Unknown; would be settled by a trace of scratch values across the PROM's own
-  early local reset, or a hardware read after each reset kind.
-- Which Bedrock input each of the brick controller's reset lines reaches is unknown (a pin description would settle it).
+  address and size also survive a soft reset (header). The network interface's port sideband is not cleared on reset.
+- Whether this block's soft-reset register, the processor interface's "soft reset" and the network interface's local-reset bit
+  are one event or three is **unknown**; a trace of scratch values across the PROM's own early local reset, or a hardware read
+  after each reset kind, would settle it.
+- Which reset input each of the brick controller's reset lines reaches is **unknown** (a pin description would settle it).
   The front-panel reset on a C-brick resets processors and ASICs and loses memory contents, and the NMI switch resets
   without losing memory (published manual text, 007-4240-002 pp. 116 and 288, established).
-- Inferred: IRIX stores its restart request word in scratch 2 of every node before it asks for a
+- IRIX stores its restart request word in scratch 2 of every node before it asks for a
   reset, and the PROM's cold path reads it back and rewrites only some bits, so scratch 2 is expected to survive the group
-  reset. The stock PROM uses scratch 3 only as a hub-wide lock (take by reading the twin until it returns 0, release by
+  reset (inferred). The stock PROM uses scratch 3 only as a hub-wide lock (take by reading the twin until it returns 0, release by
   writing 0, break a lock held longer than a fixed 10,000,000 timer units) and never touches scratch 4. A supply cycle
   loses every register (inferred).
 
@@ -191,11 +247,11 @@ The error bits raise the block's error request into both processor interfaces as
 
 - DMA: the block has no DMA engine and no descriptors; the vector engine moves single 64-bit values by request packet
   ([Vector I/O](#vector-io)).
-- Byte order: all registers are 64-bit and none is documented as swapped. Bit 33 of the MicroLAN register means a 32-bit
-  access cannot write the whole register. Unknown: any narrower access behaviour; would be settled by a Bedrock
+- Byte order: all registers are 64-bit and none is documented as swapped. All 90 local-block access sites in the IP35
+  census are 8-byte (established). Unknown: any narrower access behaviour; would be settled by a Bedrock
   specification or hardware reads at narrow widths.
-- Revisions: the revision field is 1 for Bedrock 1.0 and 2 for 1.1 ([Identity and node number](#identity-and-node-number)). No
-  other difference between revisions is known; would be settled by a Bedrock revision guide.
+- Revisions: the revision field is 1 for Bedrock 1.0 and 2 for 1.1, and an Origin 350 appears to carry 3
+  ([Identity and node number](#identity-and-node-number)). No other difference between revisions is known; would be settled by a Bedrock revision guide.
 
 ## Errata and driver workarounds
 
@@ -210,7 +266,10 @@ The error bits raise the block's error request into both processor interfaces as
 - The vector engine answers the parameter write at once, before the operation finishes; software waits for busy to
   clear, then writes the parameter register last ([Vector I/O](#vector-io)).
 - An error while the header-1 valid bit is set sets overrun and changes nothing else ([Errors](#errors)).
-- The MicroLAN timing fields have no stated unit or completion latency, so timing is unknown ([MicroLAN control](#microlan-control)).
+- A MicroLAN slot lasts as long as its pulse and sample counts ask, and software waits on done with no timeout
+  ([MicroLAN control](#microlan-control)). The exact latency to done is unknown.
+- The debug select and pins expose internal signals chosen by a separate debug unit (header). No access to either is in the
+  IP35 census, and the choices are unknown (the debug unit's documentation would settle them).
 
 ## Vector read and write as the PROM uses them
 
@@ -273,24 +332,6 @@ Rating: inferred, from the same disassembly; the store sequence itself is on
   `0x0ead0000` ORed with a command (halt `0x10`, power down `0x20`, restart `0x30`, reboot `0x40`, enter interactive
   monitor `0x50`) and options (no diagnostics `0x100`, no memory init `0x200`). Established. No public source says
   the firmware reads it back; the PROM does (see the scratch 2 item under the further observations below).
-
-## MicroLAN by analogy with the XBridge
-
-Rating: inferred for Bedrock. XBridge ASIC specification rev 0.5 (printed pp. 79-80) describes a control register whose
-low 20 bits match this one field for field. A write starts one of four primitives, bit 1 polls for completion and read
-data is in bit 0. Example timings in microseconds:
-
-| Primitive | Pulse | Sample |
-|---|---|---|
-| Reset plus presence | 500 | 65 |
-| Write 0 | 80 | 1 |
-| Read | 5 | 5 |
-| Write 1 | short | 80 (result ignored) |
-
-The Read ROM command is `0x33`, then family code `0x01`, a 48-bit unique value and an 8-bit CRC, least significant bit
-first (p. 80). This is the XBridge's. The header names a Dallas 1990A for Bedrock (a header claim, inferred); whether the part fitted
-on the node board is that or a DS2505 is not established (a node-board part marking would settle it), and no
-public Linux or OpenBSD consumer of the MicroLAN control register exists. The register type is u64 (`arch.h` line 28).
 
 ## Real-time clock use and header cites
 
@@ -363,14 +404,15 @@ public Linux or OpenBSD consumer of the MicroLAN control register exists. The re
 
 | Question | What would settle it |
 |---|---|
-| Power-on values of the revision, error, permission, real-time clock and vector registers | A read of each after PROM hand-off on an Origin 300, or a Bedrock specification |
-| Which reset clears the scratch 1 and 2 values | A Bedrock specification, or a scratch read after each reset kind on hardware |
-| Whether a write of a nonzero value to vector status does anything, and whether a read or a write clears vector status clear | A Bedrock specification, or a hardware read of the status after each access kind |
+| Whether silicon loads the PROM table's reset values for the revision, error, permission, real-time clock and vector registers | A read of each after PROM hand-off on an Origin 300, or a Bedrock specification |
+| Whether a hard reset clears scratch 1 and 2 and the error bits | A scratch read after a hard reset on hardware |
+| Which reset input the brick controller's reset lines and the other units' reset bits drive | A pin description, or a scratch read after each reset kind on hardware |
+| What a nonzero write to vector status or status clear does, what clears busy with no reply, what a launch with no link or a nonzero route on a direct pair returns, and what types 2 and 3 send | A Bedrock specification, or a cabled pair of Bedrock nodes read on hardware |
 | Route encoding and return-route contents for vector I/O | A Bedrock specification, or a cabled pair of Bedrock nodes read on hardware |
-| MicroLAN timing, command set and identity content | A bus trace of the serial part, or the identity part's data sheet; neither is held |
-| Real-time counter frequency actually produced | A timed read of the counter on an Origin 300 |
+| Which one-wire part is fitted and what it holds; a write during a running slot | A node-board part marking or a bus read on hardware |
+| Real-time counter frequency, measured | A timed read of the counter on an Origin 300 |
 | Meaning of the debug select values | A Bedrock specification |
-| Whether identity fields accept writes | A Bedrock specification, or a read-back after a write on hardware |
+| Whether a region size of 3 is stored | A Bedrock specification, or a read-back after a write on hardware |
 
 ## Behaviour checklist
 
@@ -395,25 +437,21 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 2968f71f4f19 on 2026-12-24: 6 gaps fixed, 17 hardware-only, 20 model approximations listed below.
+Last read at 332069ab46ec on 2026-12-28, against this page and the model: every non-hardware gap is answered above, and the
+hardware-only gaps below remain.
 
-- Vector launch with no link, or with a nonzero route on a direct pair, latches nothing and logs; the page leaves both unknown.
-- A launch while vector status is valid sets overrun and does not launch; the page does not say what a launch over unread status does.
-- A powered-off peer answers route 0 with status valid, error code 4 and return route 0; the page says an error reply leaves the status fields alone.
-- Vector request types 2 and 3 are refused with no reply; the page leaves them unknown.
-- A vector operation completes inside the parameter write and busy never reads set; the page says only that the reply comes at once.
-- Nonzero writes to vector status and status clear are ignored, zero clears, and a read of status clear clears status; the page does not say which access clears.
-- Vector registers reset to zero and the real-time controls to the PROM table values (`0x100000640` and zero) on every reset; the silicon values are unknown.
-- Node number and region size reset to the machine's configured values on every reset; the hardware reset node number is unknown.
-- Soft reset also returns this block's permission vectors and region present to their reset values; the page does not say whether they survive.
-- Error bits start at zero at power-on, and the error header and data clear on reset; the page gives no silicon power-on value or reset behaviour for the header and data.
-- Error header and data are stored but never captured, so no first-error capture, valid or overrun happens; the Errors section describes capture.
-- Permission vectors are stored but not enforced, and the CPU override always sets region 0; the enforcement rules are not modelled.
-- Region present and nodes absent are stored, and the invalidate acknowledgement is not modelled.
-- Identity fields are read-only, and a write naming region size 3 is ignored whole; the page leaves writability unknown.
-- The MicroLAN controller runs one 1 µs slot per write, drops a write made during a slot, and attaches no identity part; the page leaves timing, commands and content unknown.
-- Only 8-byte accesses are accepted and narrower ones are rejected; the page leaves narrow access unknown.
-- The global-clock filter and clock loss are not modelled: filter registers are stored and the model never raises error bit 10 itself.
-- The real-time counter ticks at (max count + 1) x 10 ns, so the reset value 100 counts at about 990 kHz; the page leaves the produced frequency unknown.
-- Scratch 1 writes are held and reads release withheld boot posts to other nodes, a firmware rendezvous choice the page does not describe.
-- Debug pins read as zero; the page gives no pin values.
+- What clears vector busy when no reply comes, what a launch with no link or a nonzero route on a direct pair returns, what a
+  powered-off peer sends, and what request types 2 and 3 put on the wire.
+- What a nonzero write to vector status or status clear does, and whether silicon clears status on a read as software expects.
+- Whether silicon loads the PROM table's reset values, and whether a hard reset clears scratch 1, scratch 2 and the error bits.
+- Whether the soft-reset register, the processor interface's soft reset and the network interface's local reset are one
+  event, and which reset each brick controller line drives.
+- What the block does with a region size of 3.
+- Which one-wire part is fitted, what it holds, how long done takes and what a write during a slot does.
+- The produced real-time frequency, measured.
+- Debug select choices and pin values.
+- Access widths below 8 bytes.
+
+Where the model departs from behaviour the page does give (permission enforcement, first-error capture, the invalidate
+acknowledgement, the global-clock filter and clock loss, and a soft reset that returns registers to reset values), implement the
+page.
