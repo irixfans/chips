@@ -65,7 +65,7 @@
 | [ioc4/](ioc4/README.md) | IOC4 | Also called: SGI IOC4 (PCI `10a9:100a`, the string OpenBSD prints for it), the base I/O controller of the IO9 and... |
 | [isp1040/](isp1040/README.md) | QLogic ISP1040 SCSI host adapter | The ISP1040 (also QL1040B, the Octane and Octane2 internal and external SCSI controllers) is the single-channel... |
 | [isp12160/](isp12160/README.md) | QLogic ISP12160 SCSI host adapter | Also searched as QLA12160, ISP1216 (the banner of its firmware), QL12160 and `ql`; the controller on the Origin 300... |
-| [isp2200/](isp2200/README.md) | QLogic ISP2200 Fibre Channel host adapter | The ISP2200 is QLogic's single-chip Fibre Channel host adapter, PCI vendor `0x1077`, device `0x2200`. |
+| [isp2200/](isp2200/README.md) | QLogic ISP2200 Fibre Channel host adapter | Also known as: ISP2200A, QL2200, QL2200A (the name `hinv` prints), QLA2200 (the board family), "the QLogic Fibre... |
 | [itanium2/](itanium2/README.md) | Itanium 2 (McKinley, Madison): CPUID register 4 and the 16-byte atomic instructions | Also known as / searched as: Itanium 2, McKinley, Madison, Madison 9M, Montecito (not covered), IA-64 CPU of the... |
 | [l1/](l1/README.md) | L1 and ELSC system controllers (host-visible side) | Also known as / searched as: L1, L1 controller, system controller, ELSC (Origin 2000), brick controller, MSC (Altix... |
 | [l2/](l2/README.md) | L2 system controller (Origin 3000 and Altix 3000 racks; the Altix 4700 software L2) | Mode: no-spec. |

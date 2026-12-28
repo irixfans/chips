@@ -3674,8 +3674,9 @@
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":13793,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":13820,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#identity-and-the-register-window","grade":"named-only","row":13829,"section":"Identity and the register window","state":"To do"}
+{"doc":"devices/isp2200/README.md#reset-reload-and-restart","grade":"named-only","row":13834,"section":"Reset, reload and restart","state":"To do"}
 {"doc":"devices/isp12160/README.md#microcode-carried-in-the-cpu-proms","grade":"named-only","row":13835,"section":"Microcode carried in the CPU PROMs","state":"To do"}
-{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":13837,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"devices/isp2200/README.md#reset-reload-and-restart","grade":"named-only","row":13837,"section":"Reset, reload and restart","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":13841,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":13843,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":13844,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
@@ -18927,8 +18928,9 @@
 {"doc":"software/firmware/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":103234,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":103237,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#identity-and-the-register-window","grade":"named-only","row":103246,"section":"Identity and the register window","state":"To do"}
+{"doc":"devices/isp2200/README.md#reset-reload-and-restart","grade":"named-only","row":103251,"section":"Reset, reload and restart","state":"To do"}
 {"doc":"devices/isp12160/README.md#microcode-carried-in-the-cpu-proms","grade":"named-only","row":103252,"section":"Microcode carried in the CPU PROMs","state":"To do"}
-{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":103254,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"devices/isp2200/README.md#reset-reload-and-restart","grade":"named-only","row":103254,"section":"Reset, reload and restart","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":103258,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":103260,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":103261,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
@@ -29181,8 +29183,9 @@
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":143384,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":143411,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#identity-and-the-register-window","grade":"named-only","row":143420,"section":"Identity and the register window","state":"To do"}
+{"doc":"devices/isp2200/README.md#reset-reload-and-restart","grade":"named-only","row":143426,"section":"Reset, reload and restart","state":"To do"}
 {"doc":"devices/isp12160/README.md#microcode-carried-in-the-cpu-proms","grade":"named-only","row":143427,"section":"Microcode carried in the CPU PROMs","state":"To do"}
-{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":143429,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"devices/isp2200/README.md#reset-reload-and-restart","grade":"named-only","row":143429,"section":"Reset, reload and restart","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":143433,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":143435,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":143436,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
@@ -32754,8 +32757,9 @@
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":157454,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":157481,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#identity-and-the-register-window","grade":"named-only","row":157490,"section":"Identity and the register window","state":"To do"}
+{"doc":"devices/isp2200/README.md#reset-reload-and-restart","grade":"named-only","row":157495,"section":"Reset, reload and restart","state":"To do"}
 {"doc":"devices/isp12160/README.md#microcode-carried-in-the-cpu-proms","grade":"named-only","row":157496,"section":"Microcode carried in the CPU PROMs","state":"To do"}
-{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":157498,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"devices/isp2200/README.md#reset-reload-and-restart","grade":"named-only","row":157498,"section":"Reset, reload and restart","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":157502,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":157504,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":157505,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
@@ -36459,8 +36463,9 @@
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":172535,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":172562,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#identity-and-the-register-window","grade":"named-only","row":172571,"section":"Identity and the register window","state":"To do"}
+{"doc":"devices/isp2200/README.md#reset-reload-and-restart","grade":"named-only","row":172577,"section":"Reset, reload and restart","state":"To do"}
 {"doc":"devices/isp12160/README.md#microcode-carried-in-the-cpu-proms","grade":"named-only","row":172578,"section":"Microcode carried in the CPU PROMs","state":"To do"}
-{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":172580,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"devices/isp2200/README.md#reset-reload-and-restart","grade":"named-only","row":172580,"section":"Reset, reload and restart","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":172584,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":172586,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":172587,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
@@ -44034,8 +44039,9 @@
 {"doc":"software/firmware/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":201025,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":201028,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#identity-and-the-register-window","grade":"named-only","row":201037,"section":"Identity and the register window","state":"To do"}
+{"doc":"devices/isp2200/README.md#reset-reload-and-restart","grade":"named-only","row":201042,"section":"Reset, reload and restart","state":"To do"}
 {"doc":"devices/isp12160/README.md#microcode-carried-in-the-cpu-proms","grade":"named-only","row":201043,"section":"Microcode carried in the CPU PROMs","state":"To do"}
-{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":201045,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"devices/isp2200/README.md#reset-reload-and-restart","grade":"named-only","row":201045,"section":"Reset, reload and restart","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":201049,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":201051,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":201052,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
@@ -50513,8 +50519,9 @@
 {"doc":"software/firmware/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":231129,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":231132,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#identity-and-the-register-window","grade":"named-only","row":231141,"section":"Identity and the register window","state":"To do"}
+{"doc":"devices/isp2200/README.md#reset-reload-and-restart","grade":"named-only","row":231146,"section":"Reset, reload and restart","state":"To do"}
 {"doc":"devices/isp12160/README.md#microcode-carried-in-the-cpu-proms","grade":"named-only","row":231147,"section":"Microcode carried in the CPU PROMs","state":"To do"}
-{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":231150,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"devices/isp2200/README.md#reset-reload-and-restart","grade":"named-only","row":231150,"section":"Reset, reload and restart","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":231154,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":231156,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":231157,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
@@ -53925,8 +53932,9 @@
 {"doc":"software/firmware/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":247417,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":247420,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#identity-and-the-register-window","grade":"named-only","row":247429,"section":"Identity and the register window","state":"To do"}
+{"doc":"devices/isp2200/README.md#reset-reload-and-restart","grade":"named-only","row":247434,"section":"Reset, reload and restart","state":"To do"}
 {"doc":"devices/isp12160/README.md#microcode-carried-in-the-cpu-proms","grade":"named-only","row":247435,"section":"Microcode carried in the CPU PROMs","state":"To do"}
-{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":247437,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"devices/isp2200/README.md#reset-reload-and-restart","grade":"named-only","row":247437,"section":"Reset, reload and restart","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":247441,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":247443,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":247444,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
@@ -57747,8 +57755,9 @@
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":265965,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":265992,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#identity-and-the-register-window","grade":"named-only","row":266001,"section":"Identity and the register window","state":"To do"}
+{"doc":"devices/isp2200/README.md#reset-reload-and-restart","grade":"named-only","row":266007,"section":"Reset, reload and restart","state":"To do"}
 {"doc":"devices/isp12160/README.md#microcode-carried-in-the-cpu-proms","grade":"named-only","row":266008,"section":"Microcode carried in the CPU PROMs","state":"To do"}
-{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":266010,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"devices/isp2200/README.md#reset-reload-and-restart","grade":"named-only","row":266010,"section":"Reset, reload and restart","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":266014,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":266016,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":266017,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
@@ -61810,8 +61819,9 @@
 {"doc":"software/firmware/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":280942,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":280945,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#identity-and-the-register-window","grade":"named-only","row":280954,"section":"Identity and the register window","state":"To do"}
+{"doc":"devices/isp2200/README.md#reset-reload-and-restart","grade":"named-only","row":280960,"section":"Reset, reload and restart","state":"To do"}
 {"doc":"devices/isp12160/README.md#microcode-carried-in-the-cpu-proms","grade":"named-only","row":280961,"section":"Microcode carried in the CPU PROMs","state":"To do"}
-{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":280963,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"devices/isp2200/README.md#reset-reload-and-restart","grade":"named-only","row":280963,"section":"Reset, reload and restart","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":280967,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":280969,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":280970,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}

@@ -1,5 +1,7 @@
 # QLogic ISP2200 Fibre Channel host adapter
 
+Also known as: ISP2200A, QL2200, QL2200A (the name `hinv` prints), QLA2200 (the board family), "the QLogic Fibre Channel adapter", `qlfc` (the IRIX driver), `qla2xxx` (Linux), `qla` (OpenBSD) and `isp` (NetBSD).
+
 The ISP2200 is QLogic's single-chip Fibre Channel host adapter, PCI vendor `0x1077`, device `0x2200`. The Origin 3000 system architecture manual draws one Fibre Channel controller on the I-brick's PCI side, with two disks behind it, and names no bus, slot or function. A public Origin 3200 inventory lists
 `Fibre Channel QL2200A, 33 MHz PCI` at PCI identity `1077:2200`. That `QL2200A` label is a software report, not a
 silicon marking.
@@ -45,13 +47,15 @@ Line numbers quoted on this page are into these pinned files.
 | SGI, *Origin 3000 System Architecture*, `108-0240-002` | printed pp. 2-28 and 2-29 (Figure 2-23) | the I-brick block diagram shows one Fibre Channel controller on the PCI side and two Fibre Channel disks; no register content |
 | Public Origin 3200 hardware inventory | `hinv -mv` listing of a real Origin 3200, posted 2010-06-18 | the `Fibre Channel QL2200A, 33 MHz PCI` label, `1077:2200`, reported slot 1 |
 | QLogic ISP2200 data sheet | `83220-580-00 B` | not used: it omits the register map and the mailbox commands |
+| IRIX 6.5.7 and 6.5.5 driver source | the `qlfc` driver, its header, its tuning file and the firmware image source | driver sequences, register and bit names, ring and control-block values |
+| IRIX 6.5.30 `qlfc.a` | IP35 kernel objects, SHA-256 prefix `1036068d`; members `qlfc.o` and `ql2200_fw.o` | shipped behaviour and the second firmware image |
 
 Two other SGI part numbers turned up in searches and are not sources: `860-0224-001` is the Mylex *Global Array
 Manager Client Software v3.00* manual (P/N 771961-08), not a QLogic document, and `860-0229-001` is QLogic's *Software
 Installation Guide for the QLA2200 Board Family* (`FC0153302-00 D`), which has no register or mailbox content.
 
-No firmware array, firmware image or confidential specification was read. Driver code that names a firmware array or
-file by symbol was read; the payloads were not.
+No confidential specification was read. The two firmware images that IRIX ships (2.0.35 in the 6.5.7 source, 2.2.6 in the
+6.5.30 object) were summed and their header words read; their RISC code was not disassembled.
 
 ## Identity and the register window
 
@@ -180,8 +184,9 @@ Mailbox 7 reads `0x0004` after reset. Linux takes that as the QLA2200A RISC ROM 
 
 ## Mailbox commands
 
-The host writes the input mailboxes in ascending order, mailbox 0 first, then writes HCCR `0x5` to hand the command
-to the firmware. The firmware runs it, writes the outputs, sets mailbox 0 to a status, sets the semaphore lock and
+The host writes the input mailboxes, then writes HCCR `0x5` to hand the command to the firmware. Linux writes them in
+ascending order, mailbox 0 first; IRIX writes them in descending order, mailbox 0 last (see
+[the IRIX driver and firmware images](#the-irix-driver-and-firmware-images)). The firmware runs it, writes the outputs, sets mailbox 0 to a status, sets the semaphore lock and
 raises the RISC interrupt.
 
 Status values in mailbox 0 (established): `0x4000` complete, `0x4001` invalid command, `0x4002` host interface error
@@ -340,6 +345,91 @@ is inferred. Word counts are counts of 16-bit words and RAM addresses are word a
 words. Linux's Get ID List on a part like this one splits the address differently (mailbox 1 bits 31:16, mailbox 2 bits
 15:0, mailbox 3 bits 63:48, mailbox 6 bits 47:32; inferred, one driver), so the split is per command, not a property of
 the chip.
+
+## The IRIX driver and firmware images
+
+Read from the 6.5.7 source (`qlfc.c`, `qlfc.h`) and, where marked 6.5.30, from the disassembled `qlfc.o`. What the code
+does is established. What a real part does in answer is inferred unless marked.
+
+### Reset, reload and restart
+
+- **Stopping the RISC** (`qlfc_stop_risc`). Clear interrupt control, write HCCR pause and poll bit 5 (up to 10,000 times,
+  100 us apart), write `0x0004` to `0x40`, `0x60` and `0x20`, write CSR bit 0, poll HCCR bit 6 until clear (same bound), then
+  read mailbox 0 until it stops reading `0x0004` (up to 1,000 times, 1 ms apart).
+- **Download** (`qlfc_load_firmware`). Stop the RISC, HCCR reset, release, `0x4001`, enable interrupts, read mailboxes 7 to 0,
+  write the image one word at a time with `0x04` at word `0x1000`, then execute it with `0x02`. The driver adds the words up
+  as it goes and compares the total with nothing; it sends neither `0x07` nor `0x09`.
+- **Firmware survives a soft reset.** Attach downloads and executes, then `qlfc_reset_interface` stops the RISC (which soft
+  resets it), releases, writes `0x4001` and executes at `0x1000` again with no reload (6.5.7 source; the 6.5.30 object does
+  the same, with a mailbox register test `0x06` before the execute). IRIX attaches real boards, so RISC RAM keeps its
+  contents across the CSR soft reset (inferred).
+
+### Mailboxes after reset
+
+The download routine carries a comment tabulating what the RISC ROM leaves in mailboxes 0 to 7 (inferred: the comment is
+the only source, and the code only tests mailbox 7 against `0x0002`):
+
+| Mailbox | ISP2200A | ISP2200 | Meaning in the comment |
+|---|---|---|---|
+| 0 | `0x0000` | `0x0000` ready, `0x0004` busy | status |
+| 1 to 3 | `0x4953`, `0x5020`, `0x2020` | the same | product ID |
+| 4 | `0x0001` | `0x0001` | ISP revision |
+| 5 | `0x0003` | `0x0001` | RISC revision |
+| 6 | `0x0405` | `0x0404` | frame buffer and FPM revisions |
+| 7 | `0x0004` | `0x0002` | RISC ROM revision |
+
+### Firmware images and the checksum
+
+Both IRIX images start at word `0x1000` and are as long as their word 3 says: `0x8759` words for 2.0.35 and `0xA46F` for
+2.2.6. The 16-bit sum of all those words is zero in both (established by summing them). So the check behind `0x07` is
+inferred to be a 16-bit word sum over the length in word 3 that must come to zero. Words 5 to 7 are 2, 0, `0x23` and 2, 2, 6, the two version
+numbers. That About Firmware returns these in mailboxes 1 to 3 is inferred.
+
+### Control block and rings as IRIX fills them
+
+- **Options word** (offset 2). 6.5.30 builds `0xA502` for the ISP2200: fairness, PDB change notify, descending loop ID
+  search, full login after LIP and extended ICB (disassembly). Fast post is clear. The 6.5.5 and 6.5.7 source set it, so
+  those releases take completions as `0x8020` events, with the handle in mailbox 2 (bits 31:16) and mailbox 1 (bits 15:0).
+  Which release stopped setting it was not traced.
+- **Other words.** IOCB allocation 256, execution throttle 255, retry count 4, retry delay 15 (both releases). The 6.5.7
+  header calls the delay tenths of a second (inferred) and sets frame payload 2048, hard ID 0, login timeout 0. Its
+  extra options ask for FC tape when the image says so, topology 0 (loop only, `qlfc_use_connection_mode`) and no
+  reduced-interrupt mode.
+- **NVRAM.** Only the port name is taken from the image (bytes 18 to 25); the options above are the driver's own. 6.5.7
+  accepts a name whose first byte is `0x20` or `0x21`, followed by `00 00 E0 8B` and three bytes that are not all zero.
+- **Rings.** 2,048 request entries and 256 response entries. IRIX counts one request slot fewer than the ring as free, reads
+  request-out from mailbox 4, and finds responses by reading response-in from mailbox 5.
+- **Commands.** Type `0x19` with two segments and `0x0A` continuations of five, at most 254 continuations. Target in byte 9,
+  16-bit LUN at offset 10. A marker `0x04` with modifier 2 (all) follows a LIP reset. It does not use `0x11`, `0x15` or
+  `0x000B`.
+
+### Mailbox and interrupt handling
+
+IRIX writes mailboxes 4 and 5 only for initialise firmware and the RAM load and dump commands (and the dump loop is compiled
+out), and writes them before mailbox 0. It takes a mailbox or event interrupt by reading the semaphore first. In the
+interrupt handler it releases the semaphore, then reads response-in, and only then writes HCCR `0x7`, reading mailbox 0 after
+it. It waits for the loop by polling `0x69` ten times a second for up to 15 s; state 4 (loss of sync) for 7 s gives up as
+no cable.
+
+### NVRAM writes
+
+The 6.5.7 source carries a write routine that nothing calls. It uses the usual microwire sequence: write enable (start 1,
+opcode `00`, address all ones), deselect, erase (opcode `11`), write (opcode `01`, address, 16 data bits), write disable,
+with each erase and write followed by selecting the part and reading register bit 3 until it is high. That a real board
+accepts it is inferred.
+
+### Register bits named by IRIX
+
+These are names from `qlfc.h`, so inferred where no code exercises them.
+
+- **CSR.** Bit 0 soft reset, bit 1 flash enable, bit 2 PCI slot is 64-bit, bits 5:4 bank (`0x20` FPM 100, `0x30` FPM 140).
+- **Interrupt control and status.** Bit 15 global, bits 5 to 0 FPM, frame buffer, RISC, command DMA, receive DMA, transmit
+  DMA (the same as NetBSD, so established).
+- **Semaphore.** Bit 0 lock; bit 1 reads whether the lock was already held.
+- **HCCR write.** `0x4001` masks the frame buffer parity error. `0xA000` enables SRAM parity, with bank bits `0x0100` to
+  `0x0400`; `0xE000` forces a parity error.
+- **HCCR read.** Bit 7 host interrupt, 6 reset in progress, 5 paused, 4 external breakpoint enable, 3 and 2 breakpoint
+  enables, 1 interrupt on breakpoint, 0 force parity; `0x0400` RISC parity error.
 
 ## Initialization control block
 
@@ -662,7 +752,7 @@ writes `0x4000`, mask parity, between RISC reset and release; NetBSD calls `0x40
 **Soft reset as IRIX expects it (established; register trace of a model run).** IRIX 6.5.30 writes `0x0004` to offsets `0x40`, `0x60` and `0x20`
 (NetBSD's DMA-engine control registers), writes CSR bit 0, then reads HCCR up to 50 times waiting for bit 6 to clear, with no HCCR write first. If bit 6
 stays set it retries the sequence once and abandons the adapter before its first mailbox command; if it reads 0 it reads mailbox 0 (`0x10`) and then goes on to HCCR reset and release,
-firmware download and attach (the mailbox 0 read is **inferred**: the QEMU manual page `qlogic-isp2200` reports it from its reading of the IRIX 6.5.30 driver, which was not repeated here; what the read is for is unknown). This shows what the driver expects, not what the part does. Two public hints point the same way (inferred): NetBSD names bit 6
+firmware download and attach (established: the 6.5.7 source polls mailbox 0 until it stops reading `0x0004`, see [Reset, reload and restart](#reset-reload-and-restart)). This shows what the driver expects, not what the part does. Two public hints point the same way (inferred): NetBSD names bit 6
 "reset in progress" (`ispreg.h:781`) and Linux comments "Wait for RISC to recover from reset" (`qla_init.c:3210`). IRIX attaches real QL2200A boards, so a part
 whose bit 6 held until a release would not attach (the attaching releases using the same poll is itself inferred). What the RISC and mailboxes show once the bit
 clears is unknown, because every consumer resets and releases next. OpenBSD reads mailboxes 1 to 3 at attach before any reset and issues only a RISC release if
@@ -842,7 +932,7 @@ Linux's default firmware transfer size for the 2100 and 2200 is `0x1FFFF` bytes 
 | Section | Answer |
 |---|---|
 | register map | [Registers](#registers) and [registers.md](registers.md) |
-| reset values | Unknown: the reset value of every register other than the mailboxes the drivers check, which no held source gives; would be settled by a QLogic programming manual (not held; the short data sheet in the Library has no register map) or a register read after reset on a real board. What the drivers check after reset is under [Product ID and reset mailboxes](#product-id-and-reset-mailboxes) |
+| reset values | Mailboxes: [Product ID and reset mailboxes](#product-id-and-reset-mailboxes) and [Mailboxes after reset](#mailboxes-after-reset). Unknown: every other register, which no held source gives; would be settled by a QLogic programming manual (not held; the short data sheet in the Library has no register map) or a register read after reset on a real board |
 | bring-up sequence | [Reset and RISC control](#reset-and-risc-control), [Firmware download](#firmware-download) and [Initialization control block](#initialization-control-block) |
 | interrupts | [Semaphore and interrupts](#semaphore-and-interrupts) |
 | DMA and descriptor formats | [Request and response rings](#request-and-response-rings) and [DMA and byte order](#dma-and-byte-order) |
@@ -850,9 +940,9 @@ Linux's default firmware transfer size for the 2100 and 2200 is `0x1FFFF` bytes 
 | error behaviour | [Status entry](#status-entry) and [Semaphore and interrupts](#semaphore-and-interrupts) |
 | timing and ordering | [Reset and RISC control](#reset-and-risc-control) |
 | revision differences | [Revision differences](#revision-differences) |
-| software expectations | [What IRIX's Fibre Channel driver does with it](#what-irixs-fibre-channel-driver-does-with-it) |
+| software expectations | [What IRIX's Fibre Channel driver does with it](#what-irixs-fibre-channel-driver-does-with-it) and [The IRIX driver and firmware images](#the-irix-driver-and-firmware-images) |
 | pixel formats and arithmetic | Not applicable: a Fibre Channel controller moves frames and bytes and carries no pixel data |
-| algorithms | [NVRAM](#nvram) (the image's bytes sum to zero) and [Firmware download](#firmware-download) (the verify command returns the 16-bit firmware sum; drivers accept a zero sum). The firmware sum is computed by the RISC, the driver only compares it (established) |
+| algorithms | [NVRAM](#nvram) (the image's bytes sum to zero) and [Firmware images and the checksum](#firmware-images-and-the-checksum) (16-bit word sum of zero) |
 | errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
 | board wiring | [Board and topology](#board-and-topology) |
 
@@ -860,24 +950,25 @@ Checklist: complete
 
 ## Unknown
 
-- The reset state of every register, the busy duration after a release, and the RISC and mailbox state after a device
-  reset or a soft reset. Whether RISC RAM and the running state survive a soft reset is unknown. The drivers reload
-  the firmware after every reset, so nothing here settles it.
+- The reset state of the registers other than the mailboxes, and the busy duration after a reset or release. A QLogic
+  programming manual or a register read right after reset would settle it. Whether the running state (not only RAM)
+  survives a soft reset is unknown for the same reason.
 - Access widths other than 16 bits.
-- Semaphore bit 1 and what a repeated write of 1 does.
+- What writing 1 to the semaphore does.
 - Mailbox 4 and 5 aliasing: how the chip tells a command input from a pointer write, and what a mailbox command that
   writes mailbox 4 does while the ring is not empty.
 - Whether mailboxes 8 to 23 do anything beyond the extended RAM load.
-- Which commands the RISC accepts before firmware runs, the exact checksum algorithm and region, whether execute needs
-  a prior verify, and the RAM extent (a read-RAM-word or dump-RAM command at high addresses on the I-brick card would settle the extent).
+- Which commands the RISC ROM accepts before firmware runs, and the RAM extent (a read-RAM-word or dump-RAM command at
+  high addresses on the I-brick card would settle the extent).
 - The meaning of the state and status flag bits, the status continuation capacity, and the per-condition completion
   codes.
 - The ring minimum and maximum lengths, ring-full behaviour, and whether the part writes response entries under a set
   interrupt. The maximum number of outstanding commands is not stated; the firmware-status reply (`0x1f`, mailbox 2) on a real part, or a QLogic firmware interface document, would settle it.
 - Whether the fitted part is a 2200A, which mailbox 7 would show if it were.
 - Whether the target and LUN layout is the one the firmware uses, and which firmware release reports which attributes.
-- The I-brick card's NVRAM words, its subsystem IDs and its firmware source.
-- Whether the stock PROM or IRIX use reduced-interrupt operation, fast post, the segment-list command type `0x15` or the extended RAM load `0x0B` is unknown. The stock PROM's options word has fast post clear; its extra firmware options word was not recorded. An attach capture of either would settle it. The Linux reduced-interrupt request is a driver request, not proof that any firmware honours it.
+- The I-brick card's NVRAM words and subsystem IDs. An EEPROM dump and a PCI configuration dump of the card would settle them.
+- The stock PROM's extra firmware options word, and so whether it asks for reduced-interrupt operation; an attach capture
+  would settle it. IRIX does not ask. The Linux request is a driver request, not proof that any firmware honours it.
 
 The settling evidence for each would be a manual, or a register capture from a real part taken immediately after each
 kind of reset, or a capture of ring traffic and mailbox commands interleaved.
@@ -893,17 +984,35 @@ kind of reset, or a capture of ring traffic and mailbox commands interleaved.
 
 ## Cold read
 
-Last read at c00fd4a6e64b on 2026-12-24: 6 gaps fixed, 9 hardware-only, 12 model approximations listed below.
+Last read at 54d3e83268d9 on 2026-12-28, against this page, `registers.md`, QEMU `sgi-origami` 470ea4fa985a
+(`hw/scsi/qlogic-isp2200.c`) and the QEMU manual page `qlogic-isp2200`. Page gaps closed: the reset mailboxes, the
+checksum, what survives a soft reset, the control block and ring sizes IRIX uses, its mailbox and interrupt order, the
+NVRAM write sequence and the register bit names. No software gap that an implementer needs remains open.
 
-- Reset state: the model runs ROM code with the product-ID image after power-on and soft reset; the page leaves that row unknown.
-- Soft reset end: the model reports reset on the first register read only; the page says the window is unknown.
-- Mailbox 7 is 0x0004 (the 2200A value) on every model part; the fitted part is unknown. Partial: whether the I-brick part is a 2200A (no held source settles it).
-- Mailboxes 4 to 6 and 8 to 23 read 0 after reset; the page says unknown.
-- Get Retry Count m3 is the constant 200; the page says Linux reads m3 (inferred, one driver), so the value a real firmware returns is unknown.
-- Interrupt line: asserted when the latch and both icr enables are set; the page says no source states how they combine.
-- Access widths: 32-bit accesses are answered as 16-bit at their address and byte accesses are refused; the page says unknown.
-- Entry status bits 2 to 6 for malformed requests follow a model table; Partial: which bit a real firmware sets for each (no source says).
-- Loop state reports only 0, 1 and 3, with a fixed 100 ms bring-up; the order of states during loop initialisation is unknown.
-- Mailbox 4 and 5 pointer-versus-command rule (command window): a model rule; what the part does on overlapping writes is unknown.
-- Commands 0x29, 0x32, 0x39, 0x52 and 0x6b reply with the model's constants (depth 256, throttle 255, no-op, zero bytes); real replies are unknown.
-- RAM is 64K words and the status state and status-flag words are 0 with no status continuation; the I-brick card's RAM extent and those flags are unknown.
+Hardware-only gaps, routes where the text above raises them:
+
+- Reset values other than the mailboxes, how long a reset lasts and what HCCR shows meanwhile.
+- Access widths other than 16 bits.
+- How mailboxes 4 and 5 tell a command input from a ring pointer, and whether incoming and outgoing mailboxes are
+  separate registers.
+- How the interrupt enables and latch combine, and whether responses post while the latch is set.
+- The commands the RISC ROM accepts, and the RAM extent.
+- Which generic status and entry-status bit answers each malformed input, and the state and status flag words.
+- Loop bring-up order and time, and the byte order of names in mailboxes and name lists.
+- The replies to `0x29`, `0x32`, `0x39`, `0x52` and `0x6b`, and Get Retry Count's third word.
+- The I-brick card's revision, PCI revision and class, subsystem IDs and NVRAM.
+
+Where the model differs from what the page now states:
+
+- It clears RISC RAM on a soft or HCCR reset. IRIX executes the loaded image again after a soft reset without reloading
+  it; this passes only because the model's execute runs nothing.
+- It refuses a control block with fast post set (`0x4006`). The IRIX 6.5.5 and 6.5.7 drivers set it, so by their source
+  those releases would fail to attach; no boot was run to confirm it.
+- Mailboxes 4 to 6 read 0 after reset; the IRIX comment gives ISP, RISC and frame buffer revisions there.
+- Its ring-pointer rule assumes mailbox 0 is written first. IRIX writes it last, which is harmless for the commands IRIX
+  sends after a reset has discarded the rings.
+
+Model approximations where the hardware behaviour is unknown: the product-ID image after power-on and soft reset, a soft
+reset that ends at the first register read, the 2200A ROM revision, Get Retry Count's constant 200, interrupt on latch
+and both enables, 32-bit accesses answered as 16-bit, the entry-status bit table, loop states 0, 1 and 3 with a 100 ms
+bring-up, the command-window rule, constant replies to the five IRIX-only commands, and 64K words of RAM.
