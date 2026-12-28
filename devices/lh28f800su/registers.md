@@ -1,7 +1,7 @@
 <!-- generated from devices/lh28f800su/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 9ffffa1375b419206bf9c434e3aeb6725486080e3815ddc4aed2d9bab05756a8 -->
+<!-- input sha256 bea2d5b5f744c0a054e0511004e2f8342adc15702bb9ffb68b07fb502f5100dd -->
 
 # Sharp LH28F800SU 8 Mbit x16 flash: array geometry, command set, identifier and status registers
 
@@ -86,17 +86,28 @@ Global status register, read through the extended-status mode at the GSR word ad
 | `BLOCK_COUNT` | 0x10 | established | Sharp, LH28F800SU 8M Flash Memory, SMT96107 (May 1996) | Independently lockable blocks in the array. Printed p. 2. |
 | `BLOCK_ERASE_TYP_MS` | 0x2bc | established | Sharp, LH28F800SU 8M Flash Memory, SMT96107 (May 1996) | Typical block erase time, 0.7 s. The datasheet says it is a typical figure, not a guaranteed limit. Printed p. 6. |
 | `BLOCK_WORDS` | 0x8000 | established | Sharp, LH28F800SU 8M Flash Memory, SMT96107 (May 1996) | Words per block in x16 mode. Printed pp. 2 and 4 to 7. |
-| `CMD_BLOCK_LOCK` | 0x77 | established | Sharp, LH28F800SU 8M Flash Memory, SMT96107 (May 1996) | Block lock setup in the enhanced command set, confirmed by 0xd0. Named here for its opcode only; the lock contract is not imported. Printed pp. 6, 8, 11 to 14. |
+| `CMD_ABORT` | 0x80 | established | Sharp, LH28F800SU 8M Flash Memory, SMT96107 (May 1996) | Abort. Printed p. 11. |
+| `CMD_BLOCK_LOCK` | 0x77 | established | Sharp, LH28F800SU 8M Flash Memory, SMT96107 (May 1996) | Block lock setup in the enhanced command set, confirmed by 0xd0. Sets the stored lock bit of the block; no command that clears it is listed. Printed pp. 6, 8, 11 to 14. |
 | `CMD_CLEAR_STATUS` | 0x50 | established | Sharp, LH28F800SU 8M Flash Memory, SMT96107 (May 1996) | Write cycle with no following read. Clears CSR bits 3 to 5, GSR bit 5, and bits 5 and 2 of every BSR. It does not change the array or the stored lock bits. Printed p. 10. |
 | `CMD_CONFIRM` | 0xd0 | established | Sharp, LH28F800SU 8M Flash Memory, SMT96107 (May 1996) | Erase confirm, written after 0x20 at an address in the target block. The block containing this address is the one erased. It also resumes a suspended erase. Printed p. 10. |
+| `CMD_ERASE_ALL_UNLOCKED` | 0xa7 | established | Sharp, LH28F800SU 8M Flash Memory, SMT96107 (May 1996) | Erases every unlocked block, confirmed by 0xd0. Printed p. 11. |
 | `CMD_ERASE_SETUP` | 0x20 | established | Sharp, LH28F800SU 8M Flash Memory, SMT96107 (May 1996) | Block erase setup. Written at any address. The address of this cycle is not used. Printed p. 10. |
 | `CMD_EXT_STATUS` | 0x71 | established | Sharp, LH28F800SU 8M Flash Memory, SMT96107 (May 1996) | Extended status mode. The read address that follows, not this write address, selects a GSR or a BSR. Printed pp. 6, 8, 11 to 14. |
 | `CMD_IDENTIFY` | 0x90 | established | Sharp, LH28F800SU 8M Flash Memory, SMT96107 (May 1996) | Write cycle that selects identifier output. The next read at word address 0 or 1 returns an identifier word. Printed p. 10. |
+| `CMD_PAGE_BUFFER_LOAD` | 0x74 | established | Sharp, LH28F800SU 8M Flash Memory, SMT96107 (May 1996) | Loads one page buffer location; address and data follow. Printed p. 11. |
+| `CMD_PAGE_BUFFER_READ` | 0x75 | established | Sharp, LH28F800SU 8M Flash Memory, SMT96107 (May 1996) | Reads the page buffer. Printed p. 11. |
+| `CMD_PAGE_BUFFER_SEQ_LOAD` | 0xe0 | established | Sharp, LH28F800SU 8M Flash Memory, SMT96107 (May 1996) | Sequential page buffer load; count low, count high, then data. Printed p. 11. |
+| `CMD_PAGE_BUFFER_SWAP` | 0x72 | established | Sharp, LH28F800SU 8M Flash Memory, SMT96107 (May 1996) | Swaps the selected page buffer. Printed p. 11. |
+| `CMD_PAGE_BUFFER_WRITE` | 0xc | established | Sharp, LH28F800SU 8M Flash Memory, SMT96107 (May 1996) | Writes the page buffer to the array; count low, then array address with count high. Printed p. 11. |
 | `CMD_PROGRAM` | 0x40 | established | Sharp, LH28F800SU 8M Flash Memory, SMT96107 (May 1996) | Word program setup. The next write cycle, at the destination word, carries the data. Printed p. 10. |
 | `CMD_PROGRAM_ALT` | 0x10 | established | Sharp, LH28F800SU 8M Flash Memory, SMT96107 (May 1996) | Second word program setup code, with the same sequence as 0x40. Printed p. 10. |
 | `CMD_READ_ARRAY` | 0xff | established | Sharp, LH28F800SU 8M Flash Memory, SMT96107 (May 1996) | Write cycle that selects array output. The next read at any address returns array data. Printed p. 10. |
 | `CMD_READ_STATUS` | 0x70 | established | Sharp, LH28F800SU 8M Flash Memory, SMT96107 (May 1996) | Write cycle that selects compatible status output. Printed p. 10. |
+| `CMD_RYBY_CONFIG` | 0x96 | established | Sharp, LH28F800SU 8M Flash Memory, SMT96107 (May 1996) | RY/BY mode; followed by 1 (level), 2 (pulse on write), 3 (pulse on erase) or 4 (disable). Printed p. 11. |
+| `CMD_SLEEP` | 0xf0 | established | Sharp, LH28F800SU 8M Flash Memory, SMT96107 (May 1996) | Sleep. Printed p. 11. |
 | `CMD_SUSPEND` | 0xb0 | established | Sharp, LH28F800SU 8M Flash Memory, SMT96107 (May 1996) | Erase suspend. Resumed by a write of 0xd0. Printed p. 10. |
+| `CMD_TWO_BYTE_WRITE` | 0xfb | established | Sharp, LH28F800SU 8M Flash Memory, SMT96107 (May 1996) | Two-byte write, x8 mode only. Printed p. 11. |
+| `CMD_UPLOAD_DEVICE_INFO` | 0x99 | established | Sharp, LH28F800SU 8M Flash Memory, SMT96107 (May 1996) | Device information upload, confirmed by 0xd0. Printed p. 11. |
 | `CMD_UPLOAD_STATUS` | 0x97 | established | Sharp, LH28F800SU 8M Flash Memory, SMT96107 (May 1996) | Status upload setup, confirmed by 0xd0. Copies the stored lock bits to the displayed BSR bit 6 fields. Both write addresses are not used. Printed p. 11. |
 | `ID_WORD0` | 0xb0 | established | Sharp, LH28F800SU 8M Flash Memory, SMT96107 (May 1996) | Identifier word read at word address 0 after 0x90, with all other address pins zero. Printed p. 9. |
 | `ID_WORD1` | 0x66a8 | established | Sharp, LH28F800SU 8M Flash Memory, SMT96107 (May 1996) | Identifier word read at word address 1 after 0x90, with all other address pins zero. Printed p. 9. |

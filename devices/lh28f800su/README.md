@@ -1,9 +1,9 @@
 # LH28F800SU: x16 flash command set, status and pins
 
-Also called the Sharp 8 Mbit flash, the LH28F800SUT-70, the IP30 (Octane) boot flash or "flash PROM", and the Intel-style 28F008SA-superset flash (command set compatible with the Sharp LH28F008SA).
+Also called the Sharp 8 Mbit flash, the LH28F800SUT-70, the IP30 (Octane) boot flash or "flash PROM", the `sflash` part (IRIX's name for its driver and command constants), the FPROM and RPROM store, and the Intel-style 28F008SA-superset flash (command set compatible with the Sharp LH28F008SA).
 
-Status: transcribed from the published Sharp datasheet, *LH28F800SU 8M Flash Memory*, SMT96107
-(May 1996), printed pages 1 to 14. The timing and power-up figures also use the AC, power-up and performance tables on printed pages 24, 28, 30 and 36, and the ordering code is from page 37. Page numbers are printed pages, which match the PDF pages. Every claim below
+Status: from the published Sharp datasheet, *LH28F800SU 8M Flash Memory*, SMT96107
+(May 1996), printed pages 1 to 14, with the software side from the IRIX 6.5.7 source and PROM 4.17. The timing and power-up figures also use the AC, power-up and performance tables on printed pages 24, 28, 30 and 36, and the ordering code is from page 37. Page numbers are printed pages, which match the PDF pages. Every claim below
 was re-read against the published PDF. The one tie to an SGI board is the Octane (IP30) PROM, which accepts only this part's identifier pair `0x00b0` and `0x66a8` and issues this command set
 ([IP30 flash](../../platforms/ip30/flash.md#what-the-prom-does-to-the-flash-prom-417-ip30prombin-program-addresses-read-in-full-unless-noted)); the pin wiring is unknown. The constants, command opcodes and status fields are in `devices/lh28f800su/registers.toml`, and the
 generated reference is `devices/lh28f800su/registers.md`. The 512 KiB part that O2 boards carry is on the
@@ -54,13 +54,74 @@ Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown.
   table's next-cycle column)
 - The setup address of `0x20` is not used. The confirm address of `0xd0` names the block that is erased (p. 10).
   (established)
-- The enhanced command set also lists page-buffer, queue, sleep, abort and device-information commands, and
-  `0x71`, `0x77` and `0x97` (pp. 6, 8, 11 to 14). This unit imports the opcodes of `0x71`, `0x77` and `0x97`
-  only. The contracts of the others are not imported.
-- The part holds two page buffers of 256 bytes each (p. 6; the command table notes on p. 11 give the 256-byte size and say the byte-count high field must be zero for this part), selected
-  by a buffer-swap command and reported in global status bits 2 to 0. (established)
-- The same table lists erase-all-unlocked as `0xa7` then `0xd0` and device-information upload as `0x99` then `0xd0` (p. 11). Like the other enhanced commands they are named here for
-  their opcodes only. Treating any of them as an accepted no-op would change what a following status read shows. (established for the opcodes; the contracts are not imported)
+- Commands are taken from `DQ0` to `DQ7` (p. 4); where the command table says `X` the address is ignored (p. 10).
+- IRIX 6.5.7 and the IP30 PROM issue `0xff`, `0x90`, `0x70`, `0x71`, `0x50`, `0x40`, `0x20` and `0xd0`, and no other
+  opcode (established: the IRIX flash header, kernel driver, PROM library and update tool). Nothing they ship depends on
+  the commands in the next section.
+
+## Enhanced commands (pp. 6, 11)
+
+Opcodes and cycle forms are established from the command table on p. 11. Notes there defer the details to the Sharp
+User's Manual, which is not held.
+
+| First write | Further cycles | What it does |
+| --- | --- | --- |
+| `0x72` | none | Swaps the selected page buffer (0 or 1). |
+| `0x75` | read at a page buffer address | Reads a page buffer. |
+| `0x74` | write page buffer address and data | Loads one location of the page buffer. |
+| `0xe0` | count low, then count high; data loads follow from the fourth cycle | Sequential load. The count is in words in x16 mode, minus one (`0x0000` is one word), in `DQ0` to `DQ7`; the high byte must be `0x00`. |
+| `0x0c` | count low, then the array address with count high | Writes the page buffer to the array. The array address must match the buffer address. |
+| `0xfb` | two data writes | Two-byte write, x8 mode only. |
+| `0x77` | `0xd0` at a block address | Sets that block's lock bit. |
+| `0x97` | `0xd0` | Status upload, below. |
+| `0x99` | `0xd0` | Device information upload. |
+| `0xa7` | `0xd0` | Erases every unlocked block. |
+| `0x96` | `0x01`, `0x02`, `0x03` or `0x04` | Sets `RY/BY` to level mode, pulse on write, pulse on erase, or disabled. |
+| `0xf0` | none | Sleep. `GSR.4` reports it and the `GSR.5`/`GSR.4` pair `01` covers sleep or pending sleep (p. 13). |
+| `0x80` | none | Aborts. An aborted operation reads as failure in the GSR pair `11` and the BSR pair `11` (pp. 13 to 14). |
+
+- `0xf0` is sleep on this part, not the reset command that AMD-style parts use. (established, p. 11)
+- Lock-block, erase and program operations complete only with `VPP` at its programming level (p. 9, note 5). `GSR.7`
+  reports completion of a block lock and of the status upload (p. 13, note 1). (established)
+- The page buffers are two of 256 bytes, and a sequential load must not cross a 256-byte segment (p. 11). `GSR.2` to `GSR.0`
+  report a free buffer, the selected buffer's ready state and which is selected (p. 13). (established)
+- Operations can be queued while one runs, and a block can be programmed while another erases (p. 6). `GSR.3` and `BSR.3`
+  report a full queue; `GSR.7` clears until all queued operations end. (established)
+- Unknown: the queue depth, what a command does when the queue is full, the abort and sleep latencies, how to leave sleep
+  other than by `RP`, the layout of the device information, and the sequence for erase-all with locked blocks. These would
+  be settled by the Sharp LH28F800SU User's Manual.
+- The datasheet lists no command that clears a lock bit, and does not say whether a block erase clears it. (unknown; would
+  be settled by the User's Manual)
+
+## Erase suspend (pp. 6, 9, 10, 12)
+
+- `0xb0` suspends a running erase and `0xd0` resumes it. While suspended, `CSR.6` reads 1, `RY/BY` releases, and the array
+  can be read (pp. 9, 12 and 20). `0xb0` selects status output (p. 10, note 2). (established)
+- The bit to check for the end of the suspend request is `CSR.7` (or `RY/BY`), then `CSR.6` (p. 12, note 1). (established)
+- Unknown: the suspend latency, what `0xb0` does on an idle part or during a program, and what `0xd0` does with nothing
+  suspended. Would be settled by the User's Manual. No shipped software suspends.
+
+## Array contents and programming
+
+- A blank word reads `0xffff` after an erase. Software relies on it: the IP30 PROM treats a 64 KiB block as blank
+  only when every word is all ones, and writes its environment header only into one (established for the PROM's test; the
+  datasheet pages read do not state the erased value).
+- Software programs over written words without erasing, only ever clearing bits: the PROM library writes `0x0000` over a
+  header's magic word to invalidate it, and over an environment entry's valid word (`0xffff`), then verifies the result
+  ([PROM environment](../../software/firmware/ip30/prom-environment.md#flash-pds-variables)). A part or model must
+  accept that. (established, IRIX 6.5.7 PROM library)
+- Unknown: what a program that would turn a 0 back into 1 does to the word and the status bits. No shipped software tries
+  it. Would be settled by the User's Manual or a program of a written word on a part.
+
+## Invalid sequences
+
+- An erase setup followed by anything but `0xd0` is an improper sequence: `CSR.5` and `CSR.4` both set (p. 12, note 2).
+  (established) The read mode afterwards is unknown; the IRIX routines always write the confirm.
+- Unknown: what an opcode the datasheet does not list does, for example `0x60`, `0x98` or `0xe8` (the Intel 28F008SA
+  family's later relatives use some of these, which is not evidence for this part). No shipped software issues one. Would
+  be settled by the User's Manual.
+- Unknown: what identifier reads return above word address 1, and what extended-status reads return at the reserved word
+  offsets 0 and 3 or above offset 2 in a block (p. 8 marks them reserved). Software reads only the listed addresses.
 
 ## Identifier (established, p. 9)
 
@@ -89,6 +150,8 @@ Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown.
 - At power-up every displayed BSR lock bit reads locked, even when the stored bit is clear. An upload makes each
   displayed bit reflect its stored bit (p. 12, note 2). (established)
 - The stored lock bits already govern protection before an upload. (inferred)
+- IRIX never uploads, so its block status reads show the lock bit as locked (`BSR.6` clear) whatever is stored.
+  (inferred from p. 12 and the absence of `0x97`)
 - A `0x97` cycle with no `0xd0` after it is a setup cycle, not an upload. (inferred from the two-cycle form of
   the command)
 - Page 13 lists the upload among the operations checked through GSR bit 7, but gives no upload duration. The
@@ -143,14 +206,6 @@ Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown.
 - `WP` high does not change the stored lock bit. (inferred from the description of `WP` high permitting writes
   and erases regardless of the lock bits)
 
-## Not imported
-
-- Page-buffer writes, queued operations, sleep, abort and device-information upload. Their contracts are not in
-  this unit.
-- The pin-disable command for `RY/BY`.
-- The supply current of the programming level.
-- Which board uses this part, and the wiring of its chip select, byte lanes, `WP`, `VPP` and `RP`. (unknown; would be settled by the Octane board schematic or a continuity check of the part's pins)
-
 ## Reset values
 
 - After `RP` low and after power-up the device is in read array mode and every status register is ready with its flags clear (p. 4,
@@ -185,6 +240,10 @@ Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown.
   shows no byte swap between the part and the CPU, and byte offset 2 reaches word address 1 (`A1` high). Its status reads at offsets 2 and 4
   reach the block status and global status words. Whether that is wiring or a swap in the Bridge is not stated (inferred). The IP30 Bridge
   flash data path is 16 bits wide and accepts 16-bit writes only (Bridge specification rev 4.0, printed pp. 12 and 155).
+- A read wider than 16 bits is broken into halfword reads by the Bridge, each of which sees the current read mode, so a
+  32-bit status read returns the status twice. (inferred: the flash data path is 16 bits and Bridge reads may be any size)
+- What `DQ8` to `DQ15` carry during a status read is unknown; the datasheet says only that they are not used (p. 4).
+  IRIX masks the low byte or tests bit 7, and polls status with halfword loads, so no shipped software depends on it.
 - Which physical byte lane carries which data pins for a sub-halfword read, and what the Bridge does for a doubleword read, is not stated in any
   held source (unknown); only halfword accesses are used by the PROM's stores and identifier reads. Settled by a legible copy of the Bridge read and write timing figures (printed p. 116, unreadable in the held scan)
   or a byte read on an Octane.
@@ -205,6 +264,10 @@ Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown.
   (5.0 V +/- 0.25 V) or 80 ns (+/- 0.5 V), `VPP` is set up 100 ns before `WE` goes high, and `WE` high to `RY/BY` low takes at most
   100 ns (p. 30). `RP` must stay low at least 100 ns, must stay low until `VCC` is at its rated level, and data is valid at most
   480 ns after `RP` rises (p. 28, 5 V +/- 10%). All established.
+- After a program or erase starts, reads return status without a further `0x70` (p. 10, note 2), and the write
+  recovery time before a read is 60 ns or 65 ns (`tWHGL`, p. 30). (established)
+- The status mode stays selected across repeated reads until another command: every IRIX poll loop reads it repeatedly
+  after one `0x70`. (established, IRIX 6.5.7 source)
 - Ordering rules from the datasheet: a program or erase starts on its second cycle, reads follow the current read mode, and a suspend
   stops an erase until the resume (p. 10).
 - Established: each operation is command, data or confirm at the target address, a poll of the status, then `0xffff`. The update
@@ -235,6 +298,13 @@ Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown.
   and byte offset 2 (word 1, the block status register), each masked to the low byte. The only caller found, a status wrapper at `0x9fc61834` that the flash-information print routine calls with a block number,
   keeps the three bytes in locals and checks only the routine's own return code, so the extended bytes are fetched and not used (PROM 4.17 main image,
   status branch at `0x9fc61110`; disassembly read, established).
+- **Deadlines and lights.** The PROM library waits at most 4 s for an erase and 1 ms for each halfword program, and the
+  update tool 20 s, so busy must end inside those (established, 6.5.7 source; the PROM 4.17 counter limits `0x02faf080` and
+  `0x30d4` match at a 12.5 MHz HEART counter, inferred). Around each operation the library drives IOC3 GPIO 0 and 1, which
+  are the board's two-colour status LED (pin 0 alone green, pin 1 alone amber): amber for the first half second of an
+  erase, off during a program, then green on success or amber on failure (established, 6.5.7 source). They are not a flash power or protect control.
+- **Blocking behaviour.** The library waits for bit 7 and then requires exactly `0x80`, so a model may finish a program or
+  erase at once, but the status after success must read exactly `0x80`.
 - All of these are software expectations of the 6.5.7 source and the PROM 4.17 image; they do not show what the part does beyond the datasheet.
 
 ## Errata and driver workarounds
@@ -252,8 +322,8 @@ Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown.
   board strap are on [the IP30 flash page](../../platforms/ip30/flash.md).
 - **Fitted part (inferred).** The PROM and the kernel driver accept only this part's identifier pair, so the fitted chip is taken to be
   this part. No held photograph or schematic shows its marking.
-- **IOC3 pins (established).** The PROM drives two IOC3 general-purpose pins around an erase or program; what they gate is unknown
-  (see the IP30 page).
+- **IOC3 pins (established).** The two IOC3 GPIO pins the PROM drives around an erase or program are the status LED
+  (above), so they gate nothing on the flash.
 - Unknown: the wiring of `VPP`, `WP`, `RP`, `CE0`, `CE1`, `3/5` and `BYTE`; would be settled by an Octane board schematic or a board
   photograph with traces.
 
@@ -261,7 +331,7 @@ Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown.
 
 | Section | Answer |
 |---|---|
-| register map | [Command set](#command-set-p-10) and [Extended status](#extended-status-pp-8-11-to-14) |
+| register map | [Command set](#command-set-p-10), [Enhanced commands](#enhanced-commands-pp-6-11) and [Extended status](#extended-status-pp-8-11-to-14) |
 | reset values | [Reset values](#reset-values) |
 | bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
 | interrupts | [Interrupts](#interrupts) |
@@ -280,14 +350,43 @@ Checklist: complete
 
 ## Cold read
 
-Last read at c00fd4a6e64b on 2026-12-24: 2 gaps fixed, 10 hardware-only, 9 model approximations listed below.
+Last read at b1b408ecf150 on 2026-12-28, against this page, the register reference, the Sharp datasheet and QEMU `sgi-origami`
+470ea4fa985a (`hw/block/pflash_cfi01.c`, `hw/pci-host/sgi-bridge.c`, `hw/mips/sgi/octane.c`): 9 gaps fixed (the enhanced
+command contracts; erase suspend; erased value and program-over-data; invalid sequences; wide and upper-byte status reads;
+status mode persistence; lock bits under IRIX; software deadlines; the IOC3 pins), 13 hardware-only, 11 model
+approximations listed below.
 
-- `0x50` clears every status bit and returns to array mode; the page infers an idle status read of `0x80` and calls the read mode unknown. Partial: whether `0x50` changes the read mode.
-- Program and erase finish at once, with no busy window and no `RY/BY`; the page gives 8 µs word program and 0.7 s block erase typical.
-- The `0x20` setup cycle erases the block at its own address at once, before `0xd0`, and a wrong confirm sets no CSR bits 5 and 4; the page says the setup address is not used, the confirm address names the block, and an improper sequence sets both bits.
-- `0x71`, `0x77` and `0x97` are not modelled: the write falls back to array mode, so GSR and BSR reads and the status upload return array data.
-- `0xb0` erase suspend and `0xd0` resume are not modelled.
-- `0x60` is accepted as Intel block lock, with no per-block lock state and no `WP` pin; the page lists no `0x60` and does not import the lock contract.
-- `0x98` answers a CFI query and `0xf0` (AMD probe) selects array mode; the page's command tables list neither. Partial: what the part returns for `0x98` and `0xf0`.
-- `0xe8` write-to-buffer is accepted; the page does not import the page-buffer contract.
-- A 32-bit status read returns the status byte in both halfwords (the Bridge model splits it into two 16-bit reads); the page does not say what a wider read does. Partial: what the second halfword carries on a 32-bit read.
+Hardware-only gaps:
+
+- Whether `0x50` changes the read mode.
+- Status upload duration, and whether `RP` returns the displayed lock bits to locked.
+- What a word or block holds after an interrupted program or erase, and after a forced failure.
+- Which status bits a low-`VPP` abort or a program or erase of a locked block sets.
+- Queue depth and full-queue behaviour; suspend, abort and sleep latencies; leaving sleep; device information layout;
+  erase-all with locked blocks.
+- How a lock bit is cleared.
+- `0xb0` and `0xd0` out of place; a program that would set a cleared bit; unlisted opcodes; reads at reserved addresses;
+  read mode after an improper erase sequence.
+- `DQ8` to `DQ15` during a status read.
+- Factory lock bits of a new part.
+- Errata and other revisions.
+- Byte lane order on sub-halfword reads through the Bridge.
+- The wiring of `VPP`, `WP`, `RP`, `CE0`, `CE1`, `3/5`, `BYTE` and `RY/BY`.
+- The fitted part and the alternate chip select.
+
+Model approximations (generic `pflash_cfi01`, shaped by the Octane board file):
+
+- `0x50` sets the status register to 0, not `0x80`, and returns to array mode, so a later `0x70` reads not-ready until the
+  next program or erase. IRIX acts on the status only after starting an operation.
+- Program and erase finish at once: no busy window and no `RY/BY`.
+- `0x20` erases the block at the setup address on the first cycle, before `0xd0`; a wrong confirm sets no error bits.
+  IRIX writes setup and confirm at the same address.
+- A program stores the written value, so it can set a cleared bit.
+- `0x71`, `0x77`, `0x97` and the other enhanced commands fall back to array mode, so GSR and BSR reads return array data.
+  The PROM's status request reads and ignores those bytes.
+- `0xb0` and a bare `0xd0` are not modelled.
+- `0x60` is accepted as an Intel block lock, with no lock state and no `WP`.
+- `0x98` answers a CFI query; the datasheet lists no such command.
+- `0xf0` selects array mode, where this part sleeps.
+- `0xe8` write-to-buffer is accepted; this part's buffer commands are `0x74`, `0xe0` and `0x0c`.
+- A 32-bit status read returns the status byte in both halfwords.

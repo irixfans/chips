@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 9ffffa1375b419206bf9c434e3aeb6725486080e3815ddc4aed2d9bab05756a8 */
+/* input sha256 bea2d5b5f744c0a054e0511004e2f8342adc15702bb9ffb68b07fb502f5100dd */
 /* Sharp LH28F800SU 8 Mbit x16 flash: array geometry, command set, identifier
  * and status registers */
 #ifndef LH28F800SU_GEN_H
@@ -100,17 +100,28 @@
 #define LH28F800SU_BLOCK_COUNT                       0x10u /* established */
 #define LH28F800SU_BLOCK_ERASE_TYP_MS                0x2bcu /* established */
 #define LH28F800SU_BLOCK_WORDS                       0x8000u /* established */
+#define LH28F800SU_CMD_ABORT                         0x80u /* established */
 #define LH28F800SU_CMD_BLOCK_LOCK                    0x77u /* established */
 #define LH28F800SU_CMD_CLEAR_STATUS                  0x50u /* established */
 #define LH28F800SU_CMD_CONFIRM                       0xd0u /* established */
+#define LH28F800SU_CMD_ERASE_ALL_UNLOCKED            0xa7u /* established */
 #define LH28F800SU_CMD_ERASE_SETUP                   0x20u /* established */
 #define LH28F800SU_CMD_EXT_STATUS                    0x71u /* established */
 #define LH28F800SU_CMD_IDENTIFY                      0x90u /* established */
+#define LH28F800SU_CMD_PAGE_BUFFER_LOAD              0x74u /* established */
+#define LH28F800SU_CMD_PAGE_BUFFER_READ              0x75u /* established */
+#define LH28F800SU_CMD_PAGE_BUFFER_SEQ_LOAD          0xe0u /* established */
+#define LH28F800SU_CMD_PAGE_BUFFER_SWAP              0x72u /* established */
+#define LH28F800SU_CMD_PAGE_BUFFER_WRITE             0xcu /* established */
 #define LH28F800SU_CMD_PROGRAM                       0x40u /* established */
 #define LH28F800SU_CMD_PROGRAM_ALT                   0x10u /* established */
 #define LH28F800SU_CMD_READ_ARRAY                    0xffu /* established */
 #define LH28F800SU_CMD_READ_STATUS                   0x70u /* established */
+#define LH28F800SU_CMD_RYBY_CONFIG                   0x96u /* established */
+#define LH28F800SU_CMD_SLEEP                         0xf0u /* established */
 #define LH28F800SU_CMD_SUSPEND                       0xb0u /* established */
+#define LH28F800SU_CMD_TWO_BYTE_WRITE                0xfbu /* established */
+#define LH28F800SU_CMD_UPLOAD_DEVICE_INFO            0x99u /* established */
 #define LH28F800SU_CMD_UPLOAD_STATUS                 0x97u /* established */
 #define LH28F800SU_ID_WORD0                          0xb0u /* established */
 #define LH28F800SU_ID_WORD1                          0x66a8u /* established */

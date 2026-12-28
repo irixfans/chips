@@ -2,7 +2,7 @@
 <!-- generated from devices/lh28f800su/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 9ffffa1375b419206bf9c434e3aeb6725486080e3815ddc4aed2d9bab05756a8 -->
+<!-- input sha256 bea2d5b5f744c0a054e0511004e2f8342adc15702bb9ffb68b07fb502f5100dd -->
 <genxml unit="lh28f800su" prefix="LH28F800SU" title="Sharp LH28F800SU 8 Mbit x16 flash: array geometry, command set, identifier and status registers" from="Sharp, LH28F800SU 8M Flash Memory, SMT96107 (May 1996)">
   <doc>The 1 MiB flash part in x16 mode: block geometry, the compatible and extended command opcodes, the identifier words, the typical operation times and the status words read back through the status and extended-status commands. Grades: established means the manufacturer datasheet states the value; inferred means arithmetic on a stated value or a reading of the command table; unknown means the datasheet does not settle it. Which SGI board fits this part, and how its pins are wired, is not stated by the datasheet and is not listed here.</doc>
   <enum name="bsr_op">
@@ -47,17 +47,28 @@
   <constant name="BLOCK_COUNT" value="0x10" grade="established"/>
   <constant name="BLOCK_ERASE_TYP_MS" value="0x2bc" grade="established"/>
   <constant name="BLOCK_WORDS" value="0x8000" grade="established"/>
+  <constant name="CMD_ABORT" value="0x80" grade="established"/>
   <constant name="CMD_BLOCK_LOCK" value="0x77" grade="established"/>
   <constant name="CMD_CLEAR_STATUS" value="0x50" grade="established"/>
   <constant name="CMD_CONFIRM" value="0xd0" grade="established"/>
+  <constant name="CMD_ERASE_ALL_UNLOCKED" value="0xa7" grade="established"/>
   <constant name="CMD_ERASE_SETUP" value="0x20" grade="established"/>
   <constant name="CMD_EXT_STATUS" value="0x71" grade="established"/>
   <constant name="CMD_IDENTIFY" value="0x90" grade="established"/>
+  <constant name="CMD_PAGE_BUFFER_LOAD" value="0x74" grade="established"/>
+  <constant name="CMD_PAGE_BUFFER_READ" value="0x75" grade="established"/>
+  <constant name="CMD_PAGE_BUFFER_SEQ_LOAD" value="0xe0" grade="established"/>
+  <constant name="CMD_PAGE_BUFFER_SWAP" value="0x72" grade="established"/>
+  <constant name="CMD_PAGE_BUFFER_WRITE" value="0xc" grade="established"/>
   <constant name="CMD_PROGRAM" value="0x40" grade="established"/>
   <constant name="CMD_PROGRAM_ALT" value="0x10" grade="established"/>
   <constant name="CMD_READ_ARRAY" value="0xff" grade="established"/>
   <constant name="CMD_READ_STATUS" value="0x70" grade="established"/>
+  <constant name="CMD_RYBY_CONFIG" value="0x96" grade="established"/>
+  <constant name="CMD_SLEEP" value="0xf0" grade="established"/>
   <constant name="CMD_SUSPEND" value="0xb0" grade="established"/>
+  <constant name="CMD_TWO_BYTE_WRITE" value="0xfb" grade="established"/>
+  <constant name="CMD_UPLOAD_DEVICE_INFO" value="0x99" grade="established"/>
   <constant name="CMD_UPLOAD_STATUS" value="0x97" grade="established"/>
   <constant name="ID_WORD0" value="0xb0" grade="established"/>
   <constant name="ID_WORD1" value="0x66a8" grade="established"/>

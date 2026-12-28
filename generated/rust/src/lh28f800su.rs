@@ -1,7 +1,7 @@
 // @generated from devices/lh28f800su/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 9ffffa1375b419206bf9c434e3aeb6725486080e3815ddc4aed2d9bab05756a8
+// input sha256 bea2d5b5f744c0a054e0511004e2f8342adc15702bb9ffb68b07fb502f5100dd
 // Sharp LH28F800SU 8 Mbit x16 flash: array geometry, command set, identifier and status registers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -265,17 +265,28 @@ pub const BLOCK_BYTES: u32 = 0x10000; // inferred
 pub const BLOCK_COUNT: u32 = 0x10; // established
 pub const BLOCK_ERASE_TYP_MS: u32 = 0x2bc; // established
 pub const BLOCK_WORDS: u32 = 0x8000; // established
+pub const CMD_ABORT: u32 = 0x80; // established
 pub const CMD_BLOCK_LOCK: u32 = 0x77; // established
 pub const CMD_CLEAR_STATUS: u32 = 0x50; // established
 pub const CMD_CONFIRM: u32 = 0xd0; // established
+pub const CMD_ERASE_ALL_UNLOCKED: u32 = 0xa7; // established
 pub const CMD_ERASE_SETUP: u32 = 0x20; // established
 pub const CMD_EXT_STATUS: u32 = 0x71; // established
 pub const CMD_IDENTIFY: u32 = 0x90; // established
+pub const CMD_PAGE_BUFFER_LOAD: u32 = 0x74; // established
+pub const CMD_PAGE_BUFFER_READ: u32 = 0x75; // established
+pub const CMD_PAGE_BUFFER_SEQ_LOAD: u32 = 0xe0; // established
+pub const CMD_PAGE_BUFFER_SWAP: u32 = 0x72; // established
+pub const CMD_PAGE_BUFFER_WRITE: u32 = 0xc; // established
 pub const CMD_PROGRAM: u32 = 0x40; // established
 pub const CMD_PROGRAM_ALT: u32 = 0x10; // established
 pub const CMD_READ_ARRAY: u32 = 0xff; // established
 pub const CMD_READ_STATUS: u32 = 0x70; // established
+pub const CMD_RYBY_CONFIG: u32 = 0x96; // established
+pub const CMD_SLEEP: u32 = 0xf0; // established
 pub const CMD_SUSPEND: u32 = 0xb0; // established
+pub const CMD_TWO_BYTE_WRITE: u32 = 0xfb; // established
+pub const CMD_UPLOAD_DEVICE_INFO: u32 = 0x99; // established
 pub const CMD_UPLOAD_STATUS: u32 = 0x97; // established
 pub const ID_WORD0: u32 = 0xb0; // established
 pub const ID_WORD1: u32 = 0x66a8; // established

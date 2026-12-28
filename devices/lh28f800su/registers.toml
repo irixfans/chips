@@ -20,8 +20,19 @@ CMD_PROGRAM_ALT = { value = 0x10, grade = "established", doc = "Second word prog
 CMD_ERASE_SETUP = { value = 0x20, grade = "established", doc = "Block erase setup. Written at any address. The address of this cycle is not used. Printed p. 10." }
 CMD_CONFIRM = { value = 0xd0, grade = "established", doc = "Erase confirm, written after 0x20 at an address in the target block. The block containing this address is the one erased. It also resumes a suspended erase. Printed p. 10." }
 CMD_SUSPEND = { value = 0xb0, grade = "established", doc = "Erase suspend. Resumed by a write of 0xd0. Printed p. 10." }
+CMD_PAGE_BUFFER_SWAP = { value = 0x72, grade = "established", doc = "Swaps the selected page buffer. Printed p. 11." }
+CMD_PAGE_BUFFER_LOAD = { value = 0x74, grade = "established", doc = "Loads one page buffer location; address and data follow. Printed p. 11." }
+CMD_PAGE_BUFFER_READ = { value = 0x75, grade = "established", doc = "Reads the page buffer. Printed p. 11." }
+CMD_PAGE_BUFFER_SEQ_LOAD = { value = 0xe0, grade = "established", doc = "Sequential page buffer load; count low, count high, then data. Printed p. 11." }
+CMD_PAGE_BUFFER_WRITE = { value = 0x0c, grade = "established", doc = "Writes the page buffer to the array; count low, then array address with count high. Printed p. 11." }
+CMD_TWO_BYTE_WRITE = { value = 0xfb, grade = "established", doc = "Two-byte write, x8 mode only. Printed p. 11." }
+CMD_UPLOAD_DEVICE_INFO = { value = 0x99, grade = "established", doc = "Device information upload, confirmed by 0xd0. Printed p. 11." }
+CMD_ERASE_ALL_UNLOCKED = { value = 0xa7, grade = "established", doc = "Erases every unlocked block, confirmed by 0xd0. Printed p. 11." }
+CMD_RYBY_CONFIG = { value = 0x96, grade = "established", doc = "RY/BY mode; followed by 1 (level), 2 (pulse on write), 3 (pulse on erase) or 4 (disable). Printed p. 11." }
+CMD_SLEEP = { value = 0xf0, grade = "established", doc = "Sleep. Printed p. 11." }
+CMD_ABORT = { value = 0x80, grade = "established", doc = "Abort. Printed p. 11." }
 CMD_EXT_STATUS = { value = 0x71, grade = "established", doc = "Extended status mode. The read address that follows, not this write address, selects a GSR or a BSR. Printed pp. 6, 8, 11 to 14." }
-CMD_BLOCK_LOCK = { value = 0x77, grade = "established", doc = "Block lock setup in the enhanced command set, confirmed by 0xd0. Named here for its opcode only; the lock contract is not imported. Printed pp. 6, 8, 11 to 14." }
+CMD_BLOCK_LOCK = { value = 0x77, grade = "established", doc = "Block lock setup in the enhanced command set, confirmed by 0xd0. Sets the stored lock bit of the block; no command that clears it is listed. Printed pp. 6, 8, 11 to 14." }
 CMD_UPLOAD_STATUS = { value = 0x97, grade = "established", doc = "Status upload setup, confirmed by 0xd0. Copies the stored lock bits to the displayed BSR bit 6 fields. Both write addresses are not used. Printed p. 11." }
 
 ID_WORD0 = { value = 0x00b0, grade = "established", doc = "Identifier word read at word address 0 after 0x90, with all other address pins zero. Printed p. 9." }
