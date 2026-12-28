@@ -1,6 +1,7 @@
 # LSI Logic LSISAS1064 PCI-X SAS controller (Altix 330 system disks), under mptbase, mptsas and mptscsih
 
-Also searched as: SAS1064, LSI SAS1064, Fusion-MPT SAS, MPI, `mptbase`, `mptscsih`, `mptsas`.
+Also searched as: SAS1064, LSI SAS1064, LSI 1064, SAS1064 PCI-X, `1000:0050`, Fusion-MPT SAS, MPT SAS, MPI, `mptbase`,
+`mptscsih`, `mptsas`, `mptsas1064`, `drv_lsisas.efi`.
 
 The LSISAS1064 is LSI Logic's four-phy PCI-X SAS/SATA controller, the Altix 330's disk controller. Mode: **no-spec**. No LSI data sheet or MPI specification is held. Everything below is what Linux's Fusion-MPT drivers
 and LSI's own header files (shipped with those drivers) say, plus one boot console captured on a real Altix 330. The
@@ -25,6 +26,10 @@ Sources, each cited where used:
   "LSISAS1064 PCI-X to 4-Port Serial Attached SCSI/SATA Controller Technical Manual, `DB14-000274-xx`" and the same for the
   1068 as "8-Port" (`p.vi`). Cited as `p.N@DB15-000333-02`.
 - `pci.ids` version 2026.09.23 for the names of ids.
+- Published listings and boot logs from SAS1064 PCI-X controllers in other makers' x86 servers: `lspci` output in Red
+  Hat bug 227657 (an IBM server) and Debian bug 390923 (Sun Fire X4100), and a boot log in Debian bug 384156 (also an
+  X4100). What they show is established for those boards and inferred for the Altix 330.
+- Linux commit `82ffb671640` (2005-09-09), the first mainline SAS support (driver 3.03.02).
 
 ## Short answer
 
@@ -36,8 +41,9 @@ Sources, each cited where used:
 | Firmware | the driver neither uploads nor downloads firmware unless IOCFacts sets the download-boot flag. Where the 330's firmware is held (the chip's own flash, or loaded by the node board) is unknown | established for what the driver does; the console shows no firmware error, which does not rule out a silent host-side step, so the flag being clear is inferred; unknown for where the code lives |
 | Firmware version | `FWVersion.Word = 0x00040200` (major 0, minor 4, unit 2, dev 0) | established |
 | Request queue depth | `MaxQ=203` | established; `GlobalCredits = 203` inferred |
-| Chip revision (PCI revision id) | not known | unknown |
-| Class code, subsystem ids, BAR sizes | Linux reads none of them. The PROM's diagnostic expects class `0x010000` and subsystem vendor `0x1000`, which tests a driver's expectation and not a read of the part. Nothing was read from a real 330 | established for the PROM's two values; unknown for what the part reports, and unknown for BAR sizes |
+| Chip revision (PCI revision id) | `0x02` on the SAS1064 boards in the published listings | established for those boards; inferred for the 330 |
+| Class code, BARs | SCSI storage class; 256-byte I/O BAR, 64-bit 16 KB and 64 KB memory BARs | established for those boards; inferred for the 330 |
+| Subsystem ids | they differ from board to board. The PROM expects vendor `0x1000` | established for the PROM's expectation; unknown for the 330 |
 | Doorbell and handshake contract | below | established |
 | What differs from a 1068 | four phys instead of eight, device id `0050` instead of `0054`, the product name string; no other driver path differs | established |
 
@@ -64,20 +70,24 @@ Nothing else about the chip was printed: no PCI revision, no firmware date, no p
   line 580) and the first row of `mptsas_pci_table` (`mptsas.c`, line 5380). The 1068 is `0x0054` and the PCI Express
   parts `0x0056` (1064E) and `0x0058` (1068E); `0x005c` is a 1064A. Established. `0x005a`, `0x005e` and `0x0062` are the 1066E, 1066 and 1078 (`lsi/mpi_cnfg.h`, lines 583, 584 and 588); the PROM's driver binds them too ([binding row](../../software/firmware/snprom/efi-lsisas.md#2-what-stops-the-child-handle)). Established.
 - The driver matches on the ids only (subsystem `PCI_ANY_ID`) and never reads the class code. A model should still
-  report the SCSI storage class. The PROM's PCI test expects class `0x010000` (SCSI, interface byte 0) and the LSI vendor id `0x1000` as the subsystem vendor (established; see the PROM table below). The class and subsystem the real part reports are unknown; an `lspci -nnvv` of a 330 would settle them.
+  report the SCSI storage class. The PROM's PCI test expects class `0x010000` (SCSI, interface byte 0) and the LSI vendor id `0x1000` as the subsystem vendor (established; see the PROM table below). Other SAS1064 boards list as SCSI storage controllers with subsystems `1000:3060` (Sun) and IBM `031a`, so the subsystem device id belongs to the board. The 330's is unknown; an `lspci -nnvv` of a 330 would settle it.
 - Revision: `mpt_get_product_name` names the part by revision, 0x00 to 0x03 as A1 to A4 and any other value plain
-  "LSISAS1064" (`mptbase.c`, lines 1518 to 1536). The 330 console printed the plain name from a driver whose table is
-  unknown to us, so the revision of the 330's part is **unknown**. Any value is acceptable to the driver.
+  "LSISAS1064" (`mptbase.c`, lines 1518 to 1536). Any value is acceptable to the driver. The listed boards report `0x02`
+  (A3). The plain name on the 330 console does not argue against that: the first mainline SAS driver (3.03.02, commit
+  `82ffb671640`) names every SAS1064 plain "LSISAS1064" whatever its revision, and the console's 3.02.18 is older
+  (inferred; its source is not held).
 - Memory BAR: `mpt_mapresources` requests only memory BARs (`pci_select_bars(IORESOURCE_MEM)`), walks the resources in
   index order, and maps the first memory resource it finds with `ioremap(start, len)` (`mpt_mapresources`, `mptbase.c`, line 1636).
   An empty or absent memory BAR fails the probe with `-EINVAL`. On a 1064 the lowest-numbered memory BAR holds the system
   interface register block (inferred: the driver maps that BAR and reads the registers there); the highest register the driver touches is RequestHiPriFifo at `0x48`, so the BAR must cover at least `0x4c` bytes.
-  Its real size and the presence of a second memory BAR (diagnostic memory) are **unknown**. The driver uses a second
-  one only through the diagnostic read/write registers below.
+  The listed boards have a 64-bit, non-prefetchable 16 KB BAR at region 1 (config `0x14` and `0x18`) and a second one of
+  64 KB at region 3 (`0x1c` and `0x20`), with a 2 MB expansion ROM on the Sun board (established for those boards,
+  inferred for the 330). That the 64 KB BAR is the diagnostic memory is inferred; Linux never maps it.
 - I/O BAR: remembered for the download-boot path (`pio_mem_phys`) and otherwise unused. Because the 1064 and 1068 share
   an erratum, `mpt_attach` clears I/O decode in the command register (`errata_flag_1064`, `pci_disable_io_access`;
   `mptbase.c`, lines 1931 to 1934 and 1966). It turns it back on only inside `mpt_downloadboot` (lines 3742 and 3809).
-  A model need not decode I/O space for this part. Established.
+  A model need not decode I/O space for this part. Established. The listed boards have a 256-byte I/O BAR at region 0,
+  shown disabled.
 - DMA mask: 64-bit if the kernel's required mask exceeds 32 bits, else 32-bit (`mpt_mapresources`). With a 64-bit mask
   the driver builds 64-bit simple elements and tells the IOC the upper 32 bits of its request, reply and sense frames
   in IOCInit (`HostMfaHighAddr`, `SenseBufferHighAddr`; `SendIocInit`, `mptbase.c`, line 3327). The IOC must use those
@@ -90,6 +100,11 @@ Nothing else about the chip was printed: no PCI revision, no firmware date, no p
   `0x6a` only for the FC929X, FC919X and 53C1030). The PROM's driver does read a PCI-X status dword, at fixed config offset `0x6c`
   (the status register of a PCI-X capability it assumes at `0x68`; the code reads the constant `0x6c` and follows no capability pointer, so a different capability offset on a real part would not be found, and the `0x68` is inferred, `0x6c` is what the code reads); see
   [the EFI LSI driver page](../../software/firmware/snprom/efi-lsisas.md#1-the-pci-configuration-test). Established.
+- Capabilities on the listed boards, in chain order: power management version 2 at `0x50`, MSI (64-bit) at `0x98`,
+  PCI-X at `0x68`; the Sun listing adds MSI-X at `0xb0`. The PCI-X status reads 64-bit, 133 MHz capable, maximum read
+  byte count 2048, 6 outstanding split transactions, cumulative read size 4. Both listings show 66 MHz and medium
+  DEVSEL in the PCI status. Min grant and max latency decode to `0x40` and `0x0a`, what the PROM's test expects. These
+  put the PROM's `0x6c` read on the real part's PCI-X status. Established for those boards, inferred for the 330.
 - Bus-master enable: the driver calls `pci_set_master` only after the IOC reported READY and facts were read.
 
 ## System interface registers (memory BAR, little-endian 32-bit)
@@ -162,7 +177,7 @@ The driver's own checks and uses, so a model knows which values matter:
 | Field | Driver use | 330 value |
 |---|---|---|
 | `MsgLength` | must be greater than 6 (the dword offset of `RequestFrameSize`), else `Invalid IOC facts reply` | unknown (the header's reply structure is 0x14 dwords) |
-| `MsgVersion` | `>= 0x0105` makes the driver send its own MPI version in IOCInit and handle the host page buffer; `< 0x0102` selects the old 16-bit firmware version | unknown |
+| `MsgVersion` | `>= 0x0105` makes the driver send its own MPI version in IOCInit and handle the host page buffer; `< 0x0102` selects the old 16-bit firmware version | `0x0105` or later, inferred: the SAS config pages entered the MPI headers at 1.05 (`lsi/mpi_cnfg.h` history), and the PROM wants major 1 |
 | `HeaderVersion` | `mptsas`: unit byte below `0x0e` sets `old_sas_discovery_protocal` | unknown |
 | `IOCExceptions` | bit `0x0008` (persistent table full) triggers a persistent-table clear | clear |
 | `MaxChainDepth` | scatter-gather table size in `mptsas_probe` | unknown |
@@ -171,7 +186,7 @@ The driver's own checks and uses, so a model knows which values matter:
 | `Flags` | `0x01` download-boot (see Firmware), `0x04` host page buffer persistent | `0x01` must be clear; see below |
 | `ReplyQueueDepth` | `reply_depth = min(128, this)` | unknown |
 | `RequestFrameSize` | in dwords, must be non-zero; `req_sz = min(128, 4 * this)` | unknown |
-| `ProductID` | `(ProductID & 0x0f00) > 0x0300` sets `ir_firmware` (integrated RAID) | unknown; the 330 disk was a plain disk, not a volume |
+| `ProductID` | `(ProductID & 0x0f00) > 0x0300` sets `ir_firmware` (integrated RAID) | `0x2101` (initiator only) or `0x2701` (integrated RAID), inferred: type SAS `0x2000`, product nibble from the `MPI_FW_HEADER_PID_PROD_*` values, family `0x0001` for the 1064 (`lsi/mpi_ioc.h`). Which one is unknown |
 | `GlobalCredits` | `req_depth = min(1023, this)` | `MaxQ=203` observed, so `GlobalCredits >= 203`; equal to 203 inferred |
 | `NumberOfPorts` | printed, and the loop bound for the initiator check in `mptsas_probe` | **1** (established) |
 | `EventState` | 0 makes the driver send EventNotification | unknown |
@@ -236,6 +251,24 @@ All frames are in host memory; the model reads and writes them by DMA. Establish
   `ReplyFifo` to return the frame. Only successful, error-free SCSI I/O may use a context
   reply; everything with status, sense or a config page uses an address reply.
 - The reply path interrupts through INTx whenever `ReplyFifo` is non-empty and `IntMask` bit 3 is clear.
+
+## Message layouts
+
+Byte offsets in the request and reply frames, from `lsi/mpi.h`, `lsi/mpi_init.h` and `lsi/mpi_cnfg.h`. Established as
+the driver's view.
+
+| Message | Layout |
+|---|---|
+| Any request | `ChainOffset` at `0x02` (in 32-bit words from the frame start, 0 if none), `Function` at `0x03`, `MsgFlags` at `0x07`, `MsgContext` at `0x08` |
+| SCSI IO request | `TargetID` `0x00`, `Bus` `0x01`, `CDBLength` `0x04`, `SenseBufferLength` `0x05`, `LUN` 8 bytes at `0x0c`, `Control` `0x14` (bits 25:24: 0 none, 1 write, 2 read), `CDB` 16 bytes at `0x18`, `DataLength` `0x28`, `SenseBufferLowAddr` `0x2c`, scatter list from `0x30` |
+| Scatter element | a dword of flags (31:24) and length (23:0), then a 32-bit or 64-bit address. Flags: `0x80` last element, `0x40` end of buffer, `0x10` simple, `0x30` chain, `0x04` host to IOC, `0x02` 64-bit address, `0x01` end of list |
+| Chain element | 16-bit length of the next segment, `NextChainOffset` byte, flags byte, address |
+| Default reply | `MsgLength` `0x02`, `Function` `0x03`, `MsgContext` `0x08`, `IOCStatus` `0x0e`, `IOCLogInfo` `0x10` |
+| SCSI IO error reply | the default fields, then `SCSIStatus` `0x0c`, `SCSIState` `0x0d` (`0x01` sense valid, `0x02` autosense failed, `0x04` no status, `0x08` terminated), `TransferCount` `0x14`, `SenseCount` `0x18`, `ResponseInfo` `0x1c`; sense data goes to the request's sense buffer |
+| Config request | `Action` `0x00`, `ExtPageLength` `0x04`, `ExtPageType` `0x06`, page header `0x14` (version, length in dwords, number, type), `PageAddress` `0x18`, one scatter element at `0x1c` |
+| Config reply | `Action` `0x00`, `ExtPageLength` `0x04`, `ExtPageType` `0x06`, `IOCStatus` `0x0e`, page header `0x14` |
+
+Page bodies are the `CONFIG_PAGE_*` structures of `lsi/mpi_cnfg.h`.
 
 ## Config pages `mptbase` and `mptsas` read
 
@@ -344,7 +377,7 @@ The Altix 330 console shows no GSI for the controller's pin (established, "What 
 
 Request frames, reply frames, the 2-bit block count on `RequestFifo` and the context and address reply forms are in
 "Request and reply queues" (established). The scatter-gather element formats and the SCSI I/O request layout
-are in "SCSI and task management".
+are in "Message layouts".
 
 ## Byte order
 
@@ -375,8 +408,8 @@ timings (established).
 
 ## Revision differences
 
-"What differs from a 1068" above gives the 1064 against the 1068 and the product-string revisions A1 to A4. Which
-revision the Altix 330 carries is unknown (see Not known).
+"What differs from a 1068" above gives the 1064 against the 1068 and the product-string revisions A1 to A4. The Altix 330's
+revision is inferred `0x02` from other boards (see "PCI identity and resources").
 
 ## Errata and driver workarounds
 
@@ -424,34 +457,38 @@ Checklist: complete
 
 | What | What would settle it |
 |---|---|
-| PCI revision id, class code, subsystem ids | `lspci -nnvv` of a 330, or an Altix 330 board manual; the chips' PCI-X/PCI data sheet from LSI |
-| Memory BAR sizes and whether a second memory BAR exists | the same `lspci -vv` |
+| The 330's subsystem device id, and confirmation of the revision, BARs and capabilities taken from other boards | `lspci -nnvv` of a 330 |
+| Reset value of `IntMask` and of the other system interface registers | the LSI manual `DB14-000274-xx`, or a read before a driver writes them |
 | Whether the chip holds firmware in its own flash on the 330 | an LSI data sheet or the controller's firmware settings in a 330 PROM log |
-| IOCFacts values apart from the three observed ones (`MsgVersion`, `GlobalCredits`, `ReplyQueueDepth`, `RequestFrameSize`, `BlockSize`) | `/proc/mpt/ioc0/info` from a 330 |
+| IOCFacts values apart from the three observed ones (`MsgVersion`, `GlobalCredits`, `ReplyQueueDepth`, `RequestFrameSize`, `BlockSize`, `MaxChainDepth`) | `/proc/mpt/ioc0/info` from a 330 |
 | SAS IO Unit page 0 and SAS Device page 0 contents (phy rates, handles, target ids) | `/proc/mpt/ioc0/summary` and `lsscsi -t` from a 330; the driver's debug level `mpt_debug_level` set to dump the pages |
-| The PCI-X and power-management capability offsets, IOC Page 0 *TotalNVStore* and BIOS Page 1 *NumberOfDevices* of a real part | a published configuration-space dump or page capture of any SAS1064; the LSI manual `DB14-000274-xx` |
+| IOC Page 0 *TotalNVStore* and BIOS Page 1 *NumberOfDevices* of a real part | a page capture of any SAS1064; the LSI manual `DB14-000274-xx` |
 | How many of the four phys the node board wires out (two internal disk bays plus the external SAS connector, `p.70@007-4790-001`) | the node board schematic (not public); `/sys/class/sas_phy` of a 330 |
-| Whether the 330 runs IT or IR firmware | `ProductID` in `/proc/mpt/ioc0/info` |
+| Whether the 330 runs IT or IR firmware (`ProductID` `0x2101` or `0x2701`) | `ProductID` in `/proc/mpt/ioc0/info` |
 
-The LSISAS1064 technical manual `DB14-000274-xx` is the document that would settle the PCI configuration, BAR and
-register questions above; it is not held and was not found. The one LSI document read, the card guide `DB15-000333-02`,
+The LSISAS1064 technical manual `DB14-000274-xx` is the document that would settle the register and reset-value
+questions above; it is not held and was not found. The one LSI document read, the card guide `DB15-000333-02`,
 says nothing about register contents. Not yet independently reviewed.
 
 ## Cold read
 
-Last read at 2968f71f4f19 on 2026-12-24: 2 gaps fixed, 8 hardware-only, 14 model approximations listed below.
+Last read at bdfe89af4436 on 2026-12-28, against QEMU `sgi-origami` 9cdc774dee56. 8 gaps answered (message and scatter-list
+layouts, PCI revision, BAR layout, capability list and PCI-X status, subsystem ids being per board, `MsgVersion`,
+`ProductID` range), 9 hardware-only. No software-side gap is left open.
 
-- NumberOfPorts 8; the page has 1, established by the 330 console.
-- SAS IO Unit page 0 NumPhys 8; the page has four phys, established.
-- FWVersion 0x01329200; the page has 0x00040200, established.
-- GlobalCredits 128; the page has at least 203, established from MaxQ=203.
-- The disk is an SSP target; the page has a SATA disk over STP, established.
-- ProductID 0x2102; unknown on the page.
-- PCI revision 0x04; unknown on the page.
-- Subsystem device id 0xffff; unknown on the page.
-- BAR sizes: memory BAR 1 0x4000, I/O BAR 0 256 bytes, memory BAR 2 0x10000; unknown on the page.
-- MsgVersion 0x0105, MaxChainDepth 0x22, BlockSize 13 dwords, ReplyQueueDepth 128, RequestFrameSize 128, high-priority queue bit clear; unknown on the page.
-- PCI-X status dword at 0x6c bit 17 clear, so the PROM diagnostic reports not configured at 133 MHz; the page says the PROM expects the bit set and the real value is unknown.
-- Interrupt mask masked after reset; the page says the reset value is unknown.
-- IOC Page 0 TotalNVStore 0x1000 and BIOS Page 1 NumberOfDevices 8; unknown on the page. The PROM's code needs only a non-zero TotalNVStore and a NumberOfDevices no smaller than the disk count.
-- IntStatus write during a reply clears nothing in the model; the page infers that it clears bit 0.
+The model differs from what this page records in these places, which are fixes for the model and not gaps here:
+`NumberOfPorts` 8 (330: 1), eight phys (the part has four), firmware version `0x01329200` (330: `0x00040200`),
+`GlobalCredits` 128 (330: at least 203), an SSP disk (330: SATA over STP), revision `0x04`, `ProductID` `0x2102` (family
+1068), 32-bit memory BARs, no capability list, and an `IntStatus` write during a reply that clears nothing.
+
+Hardware-only gaps, each needing a 330, a board schematic or the LSI manual:
+
+- The 330's subsystem device id, and its own `lspci` to confirm what is taken from other boards.
+- Reset values of the system interface registers, the interrupt mask among them.
+- Where the firmware is held.
+- The IOCFacts values the console does not print (credits beyond `MaxQ`, queue depths, frame and block sizes, chain depth).
+- IT or IR firmware.
+- `TotalNVStore` and `NumberOfDevices`.
+- SAS IO Unit and SAS Device page contents (rates, handles, target ids, SATA bits).
+- How many phys the node board wires out.
+- How the 330 routes the INTA pin to IRQ 62.
