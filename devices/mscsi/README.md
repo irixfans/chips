@@ -7,11 +7,11 @@ with the other classifier prefixes. The controller contract is on [the ISP1040 p
 contract is on [the Bridge page](../bridge/README.md). This page holds the board's composition, its listed
 revisions and placements, what IRIX prints for it and what is unknown.
 
-Also searched as: MSCSI, MSCSI B, 030-0872, 030-1243, 030-1281, "four-channel SCSI XIO board", GIGAchannel SCSI,
-KLTYPE_MSCSI, QL1040B board.
+Also searched as: MSCSI, MSCSI/A, MSCSI B, 030-0872, 030-1243, 030-1281, "four-channel SCSI XIO board", Ultra SCSI
+XIO, XT-SCSI-4P, GIGAchannel SCSI, KLTYPE_MSCSI, QL1040B board.
 
-Status: draft, imported from published sources. The routine behind the `Probing MSCSI` messages was read in the public
-IRIX 6.5.7 source (see Bus type per channel); the shipped 6.5.30 kernel's copy of it was read as strings only.
+Status: the board's software contract is read from the public IRIX source and the 6.5.30 IP27 and IP30 `ql` objects.
+The wiring that only a schematic or a board can show is listed under [Unknown](#unknown).
 
 Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown.
 
@@ -42,9 +42,14 @@ Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown.
 | Fact | Value | Grade and evidence |
 |---|---|---|
 | Bridge revision on the Origin 2000 board | Revision 3 | established: the same listing prints `ASIC BRIDGE Rev 3, (widget 14)`. That thread's IRIX `hinv` prints `Origin MSCSI board, module 1 slot 7: Revision 3` for the same slot |
-| Board line equals Bridge revision | the number after `Revision` on the board line equals the PROM's `ASIC BRIDGE Rev` for the same slot | established on the three board types in that thread's machine: MSCSI at `io7` (3 and 3), BASEIO at `io1` (4 and 4) and PCI XIO at `io2` (3 and 3); the PROM and IRIX listings are in one thread and name the same slots, but it is not stated that they are one boot |
-| Bridge revision on the rev L and rev M boards | Revision 4 | inferred for the reading, observed for the number. The Origin 2000 owner's listing prints `Revision 4` on the board line of both rev M boards, as do the 2016 Origin 200 listing and one rev L board. IRIX 6.5.5 source (`xwidget_inventory_add`, called from the widget walk in `io_init_xswitch_widgets`) builds each I/O board's inventory entry with the revision field of the board's own widget identification word, which for an MSCSI is its Bridge, so the number is the Bridge revision. That `hinv` prints that field as "Revision" on the board line was not read in the source. The match in the row above is the check, on three other boards, and none of the rev L or rev M boards has a PROM Bridge line |
-| The wiki's Origin 200 boards | Revision 3 on the board line | inferred to be the Bridge revision, on the same reading and the match above. No Bridge line for those boards is quoted |
+| Board line equals Bridge revision | the number after `Revision` on the board line is the revision field of the board's widget identification word, which on an MSCSI is its Bridge | established (public IRIX 6.5.7 source): the widget walk reads that word, files the revision field as the board's inventory state, and `hinv` prints the state after `Revision`. The PROM and IRIX listings of one Origin 2000 agree on MSCSI at `io7` (3 and 3), BASEIO at `io1` (4 and 4) and PCI XIO at `io2` (3 and 3) |
+| Bridge revision on the rev L and rev M boards | 4, which IRIX calls Bridge revision D | established for the boards listed: the Origin 2000 owner's rev M pair, the 2016 Origin 200 rev M boards and one rev L board print `Revision 4`. That every rev L or rev M board carries it is inferred |
+| Bridge revision on the wiki's Origin 200 boards | 3 | established (their board lines) |
+
+IRIX treats a revision 4 Bridge differently from 3 (established, public IRIX 6.5.7 source): below 4 it sets the PCI retry
+count to zero at attach and forces word byte order for programmed I/O, and only at 4 does it use the direct Crosstalk
+window onto PCI I/O space. These are the Bridge's rules, on [the family page](../bridge/family.md#differences-in-one-place);
+nothing MSCSI-specific hangs on them.
 
 ## Controller labels
 
@@ -57,13 +62,50 @@ version. The two agree with that page's identification of PCI revision 5 as the 
 
 ## Bus type per channel
 
-| Fact | Value | Grade and evidence |
+Each ISP1040 has four GPIO pins that the MSCSI uses to pick a bus and a terminator. IRIX writes `3` to the pin enable
+register (PCI `0xb6`), so GPIO0 and GPIO1 are outputs, then the mode to the pin data register (PCI `0xb4`). GPIO2 and
+GPIO3 are read. Established: public IRIX 6.5.7 headers and driver, and the same writes and values in the 6.5.30 `ql.o`
+(`qlattach` at `.text+0x4640` in the IP27 object and `.text+0x4714` in the IP30 one).
+
+| Pin | MSCSI (A, `030-0872-`) | MSCSI B (`030-1243-`, `030-1281-`) |
 |---|---|---|
-| IRIX's `Probing MSCSI/A` and `Probing MSCSI/B` messages name an internal single-ended bus on channel 0 and external buses that are single-ended or differential | established for the public IRIX 6.5.7 source; established for 6.5.30 (its strings match, the routine was not re-read) | The QLogic SCSI driver's attach path identifies an MSCSI from the board's NIC string prefix (`030-0872-` MSCSI A, `030-1243-` MSCSI B, `030-1281-` MSCSI B for Octane). Only controller 0, found by its PIO window (the window base's bits 23:20 equal 2), is probed twice, and only on a board in the first XIO slot (its GPIO3 sense clear): external bus first, then the internal single-ended bus when no disks answer. In other slots only controller 0 has its mode pins set before a single probe; controllers 1 to 3 are probed as they come |
-| IRIX learns whether a controller's bus is differential from the chip itself, for every controller | established (public IRIX 6.5.7 source) | The inventory path records the sensed value for each controller, which `hinv` prints as `single ended` or `differential`; the probe path also uses it on MSCSI B and Octane-MSCSI boards. The sense pauses the ISP1040's RISC, switches the register bank with bit 3 of bus configuration 1, and reads bit `0x0200` of the register at `0xf6`: set means differential. On those boards the result selects the external-bus pin setting (differential: GPIO1 and GPIO0, single-ended: GPIO0). MSCSI A is never sensed in the probe and always gets GPIO1 and GPIO0 |
-| On `030-0872-002`, SCSI channel 0 is differential or single-ended (autosensing) and channels 1, 2 and 3 are differential only; all four are Fast-20 | established | SGI 108-0157-001, "Option Components", printed page 1-1. It does not say which PCI device serves which channel |
-| At least two of the MSCSI controllers are differential | inferred | The wiki's one-module Origin 200 listing prints nine of its fifteen QL1040B controllers as differential. At most seven of the fifteen sit off the MSCSI boards (two on the IP29, four in the cabinet's PCI openings, one PCI card on the IP29 Bridge). Nine differential less at most seven leaves at least two on the MSCSI boards. Both counts were re-read in the retained copy |
-| The BaseIO's own two SCSI controllers are single-ended | established | [the BaseIO page](../baseio/README.md#pci-placement-on-a-baseio-g), from an owner's listing. This is a different board and is not evidence for the MSCSI |
+| GPIO0 (out) | 0 internal bus, 1 external bus | low bit of the mode below |
+| GPIO1 (out) | 1 fits the internal terminator | high bit of the mode below |
+| GPIO2 (in) | the bus's differential sense | not connected |
+| GPIO3 (in) | 0 when the board is in the slot the driver calls XIO1 | the same |
+
+On MSCSI B, GPIO1 and GPIO0 together select: `0` internal single-ended, `1` external single-ended, `2` external
+differential without termination, `3` external differential with termination. No shipped path read here writes `2`.
+
+What IRIX writes, by machine and case (`is_channel0` means the controller's registers are mapped at Bridge offset
+`0x200000`, the start of device 0's window; that this is PCI device 0 is inferred from that window layout):
+
+| Case | MSCSI A | MSCSI B |
+|---|---|---|
+| IP27, channel 0, GPIO3 clear | `3`, probe; if no disk answers, `2` and probe again | `3` if differential else `1`, probe; if no disk answers, `0` and probe again |
+| IP27, channel 0, GPIO3 set | `3` | `3` if differential else `1` |
+| IP27, controllers 1 to 3 | nothing | nothing |
+| IP30 (Octane), every controller | `3` | `3` if differential else `1` |
+
+- MSCSI B and the Octane board are sensed before the pins are set. MSCSI A is never sensed in the attach path.
+- The differential sense pauses the ISP1040's RISC, sets bit 3 of bus configuration 1 to switch register banks, and reads
+  bit `0x0200` of register `0xf6`; set means differential ([the ISP1040 access
+  sequence](../isp1040/completions.md#bus-mode-and-gpio-register-accesses-0xf6-0xb4-0xb6)). IRIX also records the sensed
+  value for every controller, which `hinv` prints as `single ended` or `differential`.
+- On an Origin 200, which includes an MSCSI in its GIGAchannel, the driver also writes enable `1`, data `0` and waits
+  100 ms each time it brings a chip up, before the firmware starts (established, 6.5.7 source; [the 6.5.30
+  sequence](../isp1040/completions.md)). Attach then writes the mode above. A later chip reset drives channel 0 back to
+  the internal bus and attach does not run again (inferred from the two paths).
+- The Origin 200 IO PROM does the same write to every QLogic adapter before its bus reset, and if GPIO2 or GPIO3 reads
+  set on the adapter at PCI device 1 it limits that controller to fast narrow transfers (established, public 6.5.7
+  standalone driver; the shipped PROM was not compared). On an MSCSI outside XIO1 that rule catches device 1
+  (inferred). Elsewhere the PROM's driver writes no pin.
+
+| Fact | Grade and evidence |
+|---|---|
+| On `030-0872-002`, channel 0 is differential or single-ended (autosensing) and channels 1, 2 and 3 are differential only; all four are Fast-20 | established: SGI 108-0157-001, "Option Components", printed page 1-1 |
+| At least two of the MSCSI controllers on the wiki's Origin 200 are differential | inferred. That one-module listing prints nine of its fifteen QL1040B controllers as differential, and at most seven of the fifteen sit off the MSCSI boards (two on the IP29, four in the cabinet's PCI openings, one PCI card on the IP29 Bridge) |
+| The BaseIO's own two SCSI controllers are single-ended | established, [the BaseIO page](../baseio/README.md#pci-placement-on-a-baseio-g). It is a different board and no evidence for the MSCSI |
 
 ## Where each behaviour lives
 
@@ -74,17 +116,20 @@ The board has no register set of its own: its programmable parts are the Bridge 
   [DMA addresses and byte order](../isp1040/README.md#dma-addresses-and-byte-order). The Bridge's registers are on
   [the Bridge page](../bridge/README.md#register-inventory).
 - **Interrupts:** each controller raises its PCI interrupt through the Bridge, described on
-  [the ISP1040 interrupt section](../isp1040/README.md#interrupts). Each controller's INTA goes to the Bridge pin
-  matching its device number, the Bridge's ordinary per-slot rule (inferred: the same rule as the BaseIO and IP29
-  ISP1040s; no held source describes other wiring; the QEMU manual page `docs/system/mips/sgi/hardware/mscsi.rst` on the `sgi-origami` branch states the same rule for the model). The board routines program no per-slot enable words of their own (see Board wiring).
+  [the ISP1040 interrupt section](../isp1040/README.md#interrupts). IRIX connects INTA of the controller at device `n` to
+  Bridge interrupt bit `n`, its generic rule (established as what software expects, public IRIX 6.5.7 source; the MSCSI
+  has no override).
 - **Error behaviour, errata, software expectations:** the controller's, in the same ISP1040 page.
 
 ## Revisions
 
-The parts and revisions listed under Composition and part numbers (`030-0872-002`, `030-0872-004`, `030-1243-001`
-revisions A, C, F, G, H, J, L and M, `030-1243-002` rev A, `030-1281-001` revisions D and G) are not compared by any
-held source. What changed between them is unknown; it would be settled by
-comparing the boards' one-wire records and photographs. The board-line number reads 3 for every board up to rev J and 4 for rev L and rev M (rev K not seen), so the Bridge revision, by the reading under Bridge revision on the board, changes between rev J and rev L; no PROM Bridge line for a rev L or rev M board is held. A PROM `hinv -v` of a rev M board would settle it.
+No held source compares the parts and revisions listed above, so what changed between them on the board is unknown. What
+software can tell apart:
+
+- The part prefix selects MSCSI A or B behaviour ([Bus type per channel](#bus-type-per-channel)). The revision letter is
+  only printed.
+- Boards up to rev J carry a revision 3 Bridge and rev L and rev M boards a revision 4 one; rev K is not seen
+  ([Bridge revision on the board](#bridge-revision-on-the-board)).
 
 ## Board wiring
 
@@ -109,17 +154,39 @@ not re-read for this):
   controller's Bridge Device(x) register. On a Bridge revision B the bit is left clear, and on an IP30 the GBR bit
   (`0x4000`) is set with it. Boards without the NIC prefix get no such write. Everything else per slot is the Bridge's
   generic device set-up, which [the Bridge page](../bridge/README.md#register-inventory) covers.
-- The controllers' own pin settings (GPIO mode pins) are under Bus type per channel.
+- The controllers' own pin settings are under [Bus type per channel](#bus-type-per-channel).
+
+### Flash window
+
+On an Octane, IRIX's Bridge flash driver probes every Bridge in PCI mode, so the MSCSI's too (established, public IRIX
+6.5.7 source; the driver is configured only for IP30). It sets Bridge control bit 31, writes `0x9090` to widget offset
+`0xc00000` and reads two halfwords, repeats at `0xe00000` if they are not manufacturer `0x00b0`, device `0x66a8`, then
+clears bit 31. With any other answer it adds no flash device. It has no fault handler, so the accesses must complete
+(inferred). No Origin path was found that reads an MSCSI's flash window: the IP27 PROM's loader reads the BaseIO's or the
+Xbox's.
+
+### Timing and ordering
+
+IRIX orders each controller's set-up as: high priority, differential sense (MSCSI B), pin enable, pin data, then the bus
+scan, with no added delay between the data write and the scan (established, 6.5.30 `ql.o`). The Origin 200 reset path's
+100 ms wait is above. How long the board's bus switch and terminators take to settle is unknown; a schematic would give
+the parts.
 
 ## Unknown
 
-- Which PCI device serves which SCSI channel, and the channels' bus types on parts other than `030-0872-002` (see Bus type per channel). The board schematic, or an `hinv` that lists the four `Integral SCSI controller` lines of a single MSCSI, would settle it.
-- Whether the number on the board line is the Bridge's revision on the rev L, rev M and wiki boards. It holds on the three board types of one Origin 2000 (Bridge revision on the board). A PROM `hinv -v` Bridge line from a rev M board would settle it.
-- What the board's flash window and its second flash select answer. SGI 108-0157-001 draws a 1 KB flash EPROM on the Bridge of `030-0872-002` but gives neither its contents nor its address, and whether the later parts keep it is unknown. A configuration-space dump of the board's Bridge and a read of its widget offset `0xc00000` would settle it.
-- A confirmation of the inferred per-slot interrupt wiring. No held source gives other wiring. A trace of the Bridge
-  interrupt-enable register on a board with a controller raising an interrupt would settle it.
-- Whether `030-0872-004`, `030-1243` and `030-1281` keep the connectors and on-board termination of `030-0872-002` (see
-  Board wiring). Their install guides, board schematics or photographs would settle it.
+All of these need the hardware or its drawings.
+
+- Which of channels 1, 2 and 3 each of PCI devices 1, 2 and 3 serves, and the channels' bus types on parts other than
+  `030-0872-002`. The schematic, or an `hinv` listing four `Integral SCSI controller` lines of one MSCSI with its cabling,
+  would settle it.
+- Which physical XIO slot pulls GPIO3 low (the driver's XIO1). The midplane or board schematic would settle it.
+- What the flash window answers. SGI 108-0157-001 draws a 1 KB flash EPROM on the Bridge of `030-0872-002` but gives
+  neither contents nor address, and whether later parts keep it is unknown. A read of widget offset `0xc00000` would
+  settle it.
+- The state of the GPIO pins before software writes the enable register, and whether a chip reset releases them. A schematic
+  (pull resistors) and the chip's manual would settle it.
+- What changed between the part numbers and revisions, and whether `030-0872-004`, `030-1243` and `030-1281` keep the
+  connectors and termination of `030-0872-002`. Install guides, schematics or photographs would settle it.
 
 ## Sources
 
@@ -132,8 +199,8 @@ Verification note: the parts catalog page, the Origin 2000 listing in Nekochan t
   - the Nekochan forum thread 16727716, "Origin is sick", an Origin 2000 PROM `hinv -v`;
   - the Nekochan forum thread 16731033, a two-module Origin 200 `hinv -vm`, posted 9 September 2016;
   - a December 2001 comp.sys.sgi.hardware owner inventory with an MSCSI `030-1243-001` rev G.
-- The IRIX 6.5.30 IP27 kernel: the three part prefixes and the `Probing MSCSI/A` and `Probing MSCSI/B` messages, read as
-  strings only.
+- IRIX 6.5.30 `ql.o` for IP27 and IP30: `qlattach` read.
+- The public IRIX 6.5.7 source: the `ql` kernel and standalone drivers, the Bridge support and `hinv`.
 - The PROM classifier table in [the Crosstown page](../crosstown-ktown/README.md), which is established from disassembly of the IP27 PROM 6.156.
 - Existing reviewed contracts: [ISP1040](../isp1040/README.md), [Bridge](../bridge/README.md) and [BaseIO](../baseio/README.md).
 
@@ -142,28 +209,46 @@ Verification note: the parts catalog page, the Origin 2000 listing in Nekochan t
 | Section | Answer |
 |---|---|
 | register map | [Where each behaviour lives](#where-each-behaviour-lives) |
-| reset values | [Where each behaviour lives](#where-each-behaviour-lives) |
+| reset values | The chips' pages, from [Where each behaviour lives](#where-each-behaviour-lives). The GPIO pins' state at reset: [Unknown](#unknown) |
 | bring-up sequence | [Where each behaviour lives](#where-each-behaviour-lives) |
-| interrupts | [Where each behaviour lives](#where-each-behaviour-lives), the interrupts bullet: INTA of each controller on the Bridge pin matching its device number, the Bridge's per-slot rule (inferred; no source describes other wiring). Delivery is on [the ISP1040 interrupt section](../isp1040/README.md#interrupts) |
+| interrupts | [Where each behaviour lives](#where-each-behaviour-lives), the interrupts bullet |
 | DMA and descriptor formats | [Where each behaviour lives](#where-each-behaviour-lives) |
 | byte order | [Where each behaviour lives](#where-each-behaviour-lives) |
 | error behaviour | [Where each behaviour lives](#where-each-behaviour-lives) |
-| timing and ordering | Unknown: no held source gives board-level timing; would be settled by the board schematic |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
 | revision differences | [Revisions](#revisions) |
-| software expectations | [Bus type per channel](#bus-type-per-channel) and [Where each behaviour lives](#where-each-behaviour-lives) |
+| software expectations | [Bus type per channel](#bus-type-per-channel), [Flash window](#flash-window) |
 | pixel formats and arithmetic | Not applicable: a SCSI board carries no pixel data |
 | algorithms | Not applicable: the board performs no computation of its own |
 | errata and driver workarounds | [Where each behaviour lives](#where-each-behaviour-lives) |
-| board wiring | [Board wiring](#board-wiring) |
+| board wiring | [Board wiring](#board-wiring) and the pin table under [Bus type per channel](#bus-type-per-channel) |
 
 Checklist: complete
 
 ## Cold read
 
-Last read at c00fd4a6e64b on 2026-12-24: 4 gaps fixed, 7 hardware-only, 5 model approximations listed below.
+Last read at 04c8f2ee0cd3 on 2026-12-28, against this page, the pages it links, QEMU `sgi-origami` 0530deaf1b40
+(`hw/mips/sgi/baseio.c`, `xio-baseio.c`, `hw/scsi/qlogic-isp.c` and the MSCSI manual page). Answered in this pass: the
+GPIO pins and what software writes to them, what MSCSI B changes, which revision IRIX prints and what Bridge revision 4
+changes, the flash probe, the interrupt routing, and the Origin 200 pin writes.
 
-- The model presents Bridge revision 3 and part 030-1243-001 revision F on every board; the rev L and rev M Bridge revision 4 is not modelled.
-- The model does not split controllers into single-ended and differential (on `030-0872-002` channels 1 to 3 are differential only); every controller takes the ISP1040 model's bus type.
-- The model fits no flash part; SGI 108-0157-001 draws a 1 KB flash EPROM on the Bridge of `030-0872-002`.
-- The model does not tell MSCSI from MSCSI B; how the two parts differ is unknown here.
-- The model does not enforce the Origin 2000 rule that XIO slot 2 takes no SCSI board, which this page states as established.
+Where the model differs from what this page supports:
+
+- The ISP1040 model stores the pin registers as plain words that reset to zero, so GPIO3 reads clear and every MSCSI
+  takes the XIO1 path: channel 0 is probed on the external bus, then on the internal one if nothing answers. Return
+  GPIO3 set unless the board is in that slot.
+- Register `0xf6` is not modelled and reads zero, so every channel is single-ended; `030-0872-002` channels 1 to 3 are
+  differential only. The model presents an MSCSI B, on which either is valid.
+- The board is always part `030-1243-001` rev F with a revision 3 Bridge. That is one observed board; a rev L or M board
+  would need revision 4.
+- No flash answers the window, which the Octane probe tolerates.
+- The model lets the board into Origin 2000 slot IO2. The configuration rules forbid it; no software check for it was
+  found (inferred), and what hardware does there is unknown.
+
+Hardware-only:
+
+- The device-to-channel map for devices 1 to 3.
+- Which slot pulls GPIO3 low.
+- What the flash window and its second select answer.
+- GPIO pin state before the first write and after reset.
+- Differences between the parts and revisions, and board-level settle times.
