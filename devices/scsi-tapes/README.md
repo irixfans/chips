@@ -1,11 +1,12 @@
 # Sequential-access SCSI targets: the command contract a tape driver needs
 
-Also searched as: SCSI tape, SSC, sequential-access, `st`, `mt`, TEST UNIT READY, READ BLOCK LIMITS, filemark, BLANK CHECK, ARCHIVE Python.
+Also searched as: SCSI tape, SSC, sequential-access, `st`, `mt`, `tpsc`, DAT, DDS, TEST UNIT READY, READ BLOCK LIMITS, READ POSITION, filemark, setmark, BLANK CHECK, ARCHIVE Python.
 
 Mode: **no-spec** for the Origin 200's drive: no SSC or SPC standard text and no drive data sheet is held. The contract below is what three
 unrelated public drivers (OpenBSD `sys/scsi/st.c` with `scsi_tape.h` and `scsi_all.h`; NetBSD `sys/dev/scsipi/st.c`; Linux
 `drivers/scsi/st.c` with `include/scsi/scsi_proto.h`) require of a target, so every fact in the command and mount sections is **established** (rated inferred for
-the Origin 200's drive until a capture exists). The IRIX sections say what the IRIX 6.5.7 tape driver source states (established for that source). Which drive sits on the Origin 200 and what IRIX makes of its identity is on
+the Origin 200's drive until a capture exists). FreeBSD's `sys/cam/scsi/scsi_sa.c` and `scsi_sa.h` (commit `a0cb04755bae`) are a fourth
+public driver, used only for the READ POSITION long form. The IRIX sections say what the IRIX 6.5.7 tape driver source states (established for that source). Which drive sits on the Origin 200 and what IRIX makes of its identity is on
 [platforms/ip27/scsi-tape-identity.md](../../platforms/ip27/scsi-tape-identity.md). Disks and CD-ROMs are on [scsi-disks](../scsi-disks/README.md).
 
 A tape is a sequential-access target: no block address to seek to. The medium has a current position; records are written and read in
@@ -20,6 +21,8 @@ to manage that position.
   Removable-medium is reported here too.
 - READ BLOCK LIMITS and MODE SENSE tell the initiator the block geometry. A target that answers INQUIRY correctly but returns nonsense block
   limits or an empty mode parameter block is detected and then fails to mount.
+- The IRIX tape driver takes a target only if the device type is 1, the removable bit is set and the INQUIRY version field is not zero.
+  **established** (IRIX 6.5.7 source).
 
 ## Commands
 
@@ -73,16 +76,44 @@ command builder: every opcode in the table below appears, plus RESERVE (`0x16`) 
 | `0x02` REQUEST BLOCK ADDRESS | yes, SCSI-1 drives only | The block-number query where READ POSITION is not used. |
 | `0x0e` vendor locate | yes, one vendor's drives only | Not a DAT. |
 | LOG SELECT | no | Not built by the tape driver in either version. |
-| `0x16` RESERVE, `0x17` RELEASE | not in 6.5.7; builders exist in the 6.5.30 driver object | The 6.5.7 source has a command-name table slot for each but no builder. The 6.5.30 object has a builder for each, reachable from its ioctl routine (disassembly of `tpsc.o`, established). Unknown: which ioctl or drive entry calls them; would be settled by tracing the callers of those builders in `tpsc.o` |
+| `0x16` RESERVE, `0x17` RELEASE | not in 6.5.7; builders exist in the 6.5.30 driver object | The 6.5.7 source has a command-name table slot for each but no builder. In the 6.5.30 object the only callers are two `MTIOCTOP` operations, 22 (reserve) and 23 (release), each refused with `EPERM` unless a device-management capability check passes. No drive-table entry is involved and open and close do not send them (IP35 `tpsc.o`, `tpscioctl` switch, `ctreserve` at `0xde7c`, `ctrelease` at `0xdeb4`; established) |
 
 Short-form READ POSITION reply (Linux sets CDB byte 1 to 1 to ask for the drive's own block position unless the logical position is wanted, and NetBSD's header comment says the same for the low bit; IRIX sets byte 1 bit 0 only for
-drives with a fast-seek capability or in audio mode, so a target must accept byte 1 = 1 as well as 0; Linux and NetBSD request 20 bytes, and IRIX's request length is its position buffer size, not checked; no reading of the three drivers or IRIX found a request for the 32-byte long form, which a standard would select with service action 6 in the low five bits of byte 1; that standard is not held, so that mapping is inferred): byte 0 bit 7 is beginning of partition, bit 6 end of partition, bit 2 block position unknown;
+drives with a fast-seek capability or in audio mode, so a target must accept byte 1 = 1 as well as 0; Linux and NetBSD request 20 bytes, and IRIX's request length is its position buffer size, not checked; none of those three or IRIX asks for the long form): byte 0 bit 7 is beginning of partition, bit 6 end of partition, bit 2 block position unknown;
 byte 1 is the partition number; bytes 4 to 7 are the first-block location, big-endian. IRIX reads those fields from the reply and sets its
 at-beginning-of-tape and early-warning state from bits 7 and 6; Linux treats bit 7 with partition 0 as beginning of tape and bit 2 as an error; NetBSD
 treats bit 2 as position unknown. Established (IRIX 6.5.7 source, Linux `st.c` `get_location`, NetBSD `st.c` `st_rdpos`).
 
+The long form is service action `0x06` in the low five bits of byte 1 and returns 32 bytes: byte 0 bit 7 beginning of partition, bit 6 end of
+partition, bit 3 file number unknown, bit 2 object number unknown, bit 0 past programmable early warning; partition in bytes 4 to 7, logical
+object number in bytes 8 to 15, file number in bytes 16 to 23 and set identifier in bytes 24 to 31. FreeBSD reads it for its position
+ioctl and stops asking a drive that rejects it as an invalid request, so a target may leave it out. **established** (FreeBSD `scsi_sa.c`
+`sagetpos` and `struct scsi_tape_position_long_data`). Service action `0x08` is the extended form, which the same header lists and no driver
+here needs.
+
 READ POSITION and LOCATE depend on the version byte of INQUIRY, so a target that reports a SCSI-1 version is addressed with the older seek command instead. **established**
 (6.5.7 source).
+
+## Command and reply layouts
+
+Six-byte commands unless noted. Counts and addresses are big-endian. **established** (OpenBSD `scsi_tape.h` and `scsi_all.h`, and the IRIX 6.5.7
+command builders).
+
+| Command | Fields |
+|---|---|
+| READ, WRITE | Byte 1 bit 0 fixed blocks, bit 1 suppress incorrect length (read); bytes 2 to 4 length (blocks if fixed, else bytes). |
+| WRITE FILEMARKS | Byte 1 bit 0 immediate, bit 1 setmarks instead of filemarks; bytes 2 to 4 count. A count of zero writes nothing (IRIX treats it as a flush). |
+| SPACE | Byte 1 code: 0 records, 1 filemarks, 2 sequential filemarks, 3 end of data, 4 setmarks; bytes 2 to 4 count, two's complement, negative is backwards. |
+| REWIND, LOAD/UNLOAD | Byte 1 bit 0 immediate. LOAD/UNLOAD byte 4: bit 0 load, bit 1 retension. |
+| ERASE | Byte 1 bit 0 long, bit 1 immediate. |
+| PREVENT/ALLOW | Byte 4 bit 0 prevent. |
+| LOCATE (10 bytes) | Byte 1 bit 1 change partition, bit 2 device-specific address; bytes 3 to 6 address; byte 8 partition. |
+| READ BLOCK LIMITS reply | 6 bytes: byte 0 reserved, bytes 1 to 3 maximum, bytes 4 and 5 minimum. |
+| MODE SENSE, MODE SELECT data | Header: mode data length, medium type, device-specific byte (`0x80` write-protected, `0x70` buffered mode, `0x0f` speed), block descriptor length. Then an 8-byte descriptor: density, 3 bytes block count, 1 reserved, 3 bytes block length. Pages follow. |
+
+IRIX's MODE SELECT sets the page-format bit (byte 1 `0x10`) when the INQUIRY version is above 1 and always sets buffered mode. For a
+variable-block device file with the incorrect-length mode switched on it sends block length `0x010000`, so a target must accept a nonzero block
+length that variable-length reads and writes then ignore. **established** (6.5.7 `ctmodesel`).
 
 ## Mount sequence (OpenBSD `st_mount_tape`)
 
@@ -103,7 +134,20 @@ DDS drives are commonly variable-block by default; what the Origin 200's drive r
 
 ## Mode pages a guest may read
 
-IRIX reads page 0 (the header and block descriptor) on open and, for drives whose table entry asks for them, vendor and compression pages (see the opcode table above). Which other pages the IRIX tools read or require (a target that answers a page the driver then needs, such as the medium partition page `0x11` for a drive with the partition capability) is not established here; it would be settled by reading the mode-sense call sites in the IRIX 6.5.7 tape driver source and `tpsc.o`, or by running `mt` and `oltape` against a target that refuses each page in turn. The generic entry the Origin 200's drive gets has no partition capability, so it needs no partition page.
+The IRIX tape driver reads only these pages (every MODE SENSE call in the 6.5.7 `tpsc.c`; **established**). `mt` and `oltape` work through
+its ioctls.
+
+| Page | When IRIX reads it | What it takes from it |
+|---|---|---|
+| `0x00` | On open, on each state check, after load for drives without partitions, and after a data-protect sense | Header and block descriptor: write protect, density (`0x80` marks DAT audio media), block length. |
+| `0x11` medium partition | After load on a drive with the partition capability, and in the make-partition and set-partition ioctls | Byte 3, additional partitions defined; nonzero means the tape is partitioned. |
+| `0x10` device configuration | The setmark-reporting ioctl on a drive with the setmark capability (read, change byte 8 bit `0x20`, select); DST block-size retry | The whole page, echoed back. |
+| `0x2a` | Ampex get-position only | Vendor data. |
+| `0x00` with a vendor page body | Fujitsu drives only | Disconnect and restore-pointers bits. |
+
+Compression is set with a MODE SELECT of page `0x0f` or `0x10` that is not preceded by a read of it. The generic entry the Origin 200's drive
+gets has no partition or setmark capability, so it only needs page 0; the DDS-1 and DDS-2 entries also need `0x11` at load and `0x10` for the
+setmark ioctl.
 
 ## Boundary conditions and sense
 
@@ -121,7 +165,9 @@ not transferred in fixed mode, bytes in variable mode.
 | Record length differs from the request | NO SENSE (`0x0`) | incorrect length | `0x00` / `0x00` |
 
 The early-warning and write-overflow forms are not rows here: early warning is NO SENSE with the end-of-medium flag, and a write that
-could not complete is VOLUME OVERFLOW with the flag (see the paragraph below). Unknown: their ASC/ASCQ codes, which this page does not give; would be settled by the SSC sense code table or a capture.
+could not complete is VOLUME OVERFLOW with the flag (see the paragraph below). None of the four drivers or IRIX tests an additional sense code
+for these two forms. Linux's sense code table names `0x00`/`0x02` end of partition or medium and `0x00`/`0x07` programmable early warning, so a
+target can send `0x00`/`0x02` (**inferred**). Which one the real drive sends is unknown; a capture at end of tape would settle it.
 
 The filemark, end-of-data and incorrect-length rows are what all three drivers key on. **established**. The other rows are where the
 drivers diverge (reading of the drivers; only OpenBSD re-checked here):
@@ -138,7 +184,8 @@ drivers diverge (reading of the drivers; only OpenBSD re-checked here):
 
 ### What IRIX accepts
 
-Read in the IRIX 6.5.7 tape driver's sense interpreter; the 6.5.30 interpreter was not compared (see below the table). **established** for 6.5.7.
+Read in the IRIX 6.5.7 tape driver's sense interpreter and compared with `ctchkerr` in the 6.5.30 IP35 `tpsc.o` (`0xc750`): the sense-key
+dispatch, the flag, residue and ASC/ASCQ tests and the list of drive types that accept MEDIUM ERROR as end of tape are the same. **established**.
 IRIX keys on the sense key first, then on the filemark, end-of-medium and incorrect-length flags and the residue; a check condition is an error only
 when the residue cannot be handed back as a short transfer.
 
@@ -156,15 +203,25 @@ when the residue cannot be handed back as a short transfer.
 For a DDS drive, then, IRIX's accepted forms are NO SENSE plus the filemark, end-of-medium or ILI flag, and BLANK CHECK (ASC/ASCQ `0x00`/`0x05`, which the other drivers also expect)
 for end of data, with a valid information field. IRIX treats MEDIUM ERROR with the end-of-medium flag as an unrecoverable media error for a DDS drive, not as physical end of tape.
 The Origin 200's recorded drive, `Python 02779-XXX`, matches no table entry and so takes the generic entry ([drive identity page](../../platforms/ip27/scsi-tape-identity.md)); an
-unrecognised drive takes the same sense paths as the DDS entries, except where the paragraphs above name a per-entry flag. What the real drive reports for these conditions is unknown. Unknown: whether the 6.5.30 sense interpreter (`ctchkerr` in `tpsc.o`) matches 6.5.7 line by line; it would be
-settled by tracing its sense-key and flag branches against the table above.
+unrecognised drive takes the same sense paths as the DDS entries, except where the paragraphs above name a per-entry flag. What the real drive reports for these conditions is unknown.
+
+Other sense keys, same source (**established**):
+
+| Sense | IRIX does |
+|---|---|
+| NOT READY `0x04`/`0x01` on a DAT or Sony AIT drive | Treats the drive as becoming ready and retries. |
+| NOT READY, any other | Drops its tape state and returns `EAGAIN`. |
+| UNIT ATTENTION | Marks the media changed. READ, WRITE, WRITE FILEMARKS and SPACE fail with `EIO`; other commands are retried. |
+| DATA PROTECT | `EROFS` (older QIC drives re-read page 0 first and may return `EINVAL`). |
+| RECOVERED ERROR | Counted; reissued if the sense is deferred. |
+| ILLEGAL REQUEST, HARDWARE ERROR, ABORTED COMMAND, any other | `EIO`. |
 
 ## Behaviour checklist
 
 | Section | Answer |
 |---|---|
-| register map | Not applicable: a SCSI tape target has no host-visible registers; the command set is in [Commands](#commands) |
-| reset values | Unknown: the default block size, density code and mode parameters the Origin 200 drive reports after a reset, and the block limits it reports through READ BLOCK LIMITS; would be settled by a capture of READ BLOCK LIMITS and MODE SENSE against the drive, or its manual |
+| register map | Not applicable: a SCSI tape target has no host-visible registers; the command set is in [Commands](#commands) and the byte fields in [Command and reply layouts](#command-and-reply-layouts) |
+| reset values | Unknown: the default block size, density code and mode parameters the Origin 200 drive reports after a reset, the block limits it reports through READ BLOCK LIMITS, and its INQUIRY version and revision; would be settled by a capture of INQUIRY, READ BLOCK LIMITS and MODE SENSE against the drive, or its manual |
 | bring-up sequence | [Mount sequence](#mount-sequence-openbsd-st_mount_tape) |
 | interrupts | Not applicable: a SCSI target signals completion on the bus, and the interrupt belongs to the host adapter |
 | DMA and descriptor formats | Not applicable: the drive has no host-memory DMA; the host adapter's DMA is on its own page, the [ISP1040 page](../isp1040/README.md) for the QLogic controllers of the Origin 200 and the BaseIO |
@@ -182,13 +239,26 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 2968f71f4f19 on 2026-12-24: 0 gaps fixed, 5 hardware-only, 8 model approximations listed below. Partial: whether the 32-byte READ POSITION long form uses service action 6; no SSC text is held.
+Last read at fb701ec1d5b4 on 2026-12-28 against the QEMU model (`hw/scsi/scsi-tape.c`, `sgi-origami` `b9ee65669ee1`): the READ POSITION
+long form, the reserve and release callers, the pages IRIX reads, the 6.5.30 sense interpreter and the command layouts were settled from
+drivers and the IRIX binary. The model's long-form reply matches the FreeBSD layout.
 
-- Reset: the model resets to variable mode, block size 0 and density 0; the drive's reset values are unknown.
-- Version and revision: the model reports INQUIRY version 2 and by default a revision from the QEMU hardware version; the drive's version and revision are unknown.
-- Variable mode: the model starts variable, which the drive identity page says IRIX's generic entry does not support.
-- Mode pages: the model answers pages 0x00, 0x01, 0x0f, 0x10, 0x11 and 0x3f and refuses others; the drive's pages and the pages IRIX reads are unknown.
-- Block limits: the model reports minimum 1, maximum 0xffffff and granularity 0; the drive's limits are unknown.
-- End of medium: the model never sets the end-of-medium flag or VOLUME OVERFLOW; the drive's early-warning and overflow forms are unknown.
-- Beginning of medium: the model reports BLANK CHECK 00/04 on a backward space (the OpenBSD form); the drive's form is unknown.
-- Timing: motion completes at once and no buffered-write delay is modelled; the drive's timing is unknown.
+Hardware-only gaps, each needing the Origin 200 drive or its manual:
+
+- Reset block size, density and mode parameters.
+- INQUIRY version and product revision.
+- Block limits.
+- Which mode pages it answers.
+- Early-warning, overflow and beginning-of-medium sense forms, including ASC/ASCQ.
+- Command durations and when a buffered write reaches the medium.
+- Its DDS generation.
+
+Where the model differs from this page:
+
+- It starts in variable mode, which IRIX's generic entry does not use (drive identity page).
+- It reports INQUIRY version 2 and a revision from the QEMU hardware version.
+- It never reports early warning or VOLUME OVERFLOW, and reports BLANK CHECK `00`/`04` for beginning of medium.
+- SPACE takes codes 0, 1 and 3 only, and WRITE FILEMARKS writes a filemark when setmarks are asked for, so setmarks do not work.
+- RESERVE and RELEASE are rejected, so IRIX's two ioctls fail.
+- LOCATE ignores the partition fields; there is one partition.
+- Motion completes at once.

@@ -1964,7 +1964,11 @@
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":4233,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":4240,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":4264,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#which-opcodes-irix-issues","grade":"named-only","row":4443,"section":"Which opcodes IRIX issues","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#command-and-reply-layouts","grade":"named-only","row":4446,"section":"Command and reply layouts","state":"To do"}
 {"doc":"devices/scsi-tapes/README.md#what-irix-accepts","grade":"named-only","row":4461,"section":"What IRIX accepts","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#which-opcodes-irix-issues","grade":"named-only","row":4467,"section":"Which opcodes IRIX issues","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#which-opcodes-irix-issues","grade":"named-only","row":4468,"section":"Which opcodes IRIX issues","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":4492,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":4494,"section":"IP30 boot set","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":4502,"section":"Byte order in host memory","state":"To do"}
@@ -4159,7 +4163,11 @@
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":16487,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":16494,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":16518,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#which-opcodes-irix-issues","grade":"named-only","row":16697,"section":"Which opcodes IRIX issues","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#command-and-reply-layouts","grade":"named-only","row":16700,"section":"Command and reply layouts","state":"To do"}
 {"doc":"devices/scsi-tapes/README.md#what-irix-accepts","grade":"named-only","row":16715,"section":"What IRIX accepts","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#which-opcodes-irix-issues","grade":"named-only","row":16721,"section":"Which opcodes IRIX issues","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#which-opcodes-irix-issues","grade":"named-only","row":16722,"section":"Which opcodes IRIX issues","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":16746,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":16748,"section":"IP30 boot set","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":16756,"section":"Byte order in host memory","state":"To do"}
@@ -5948,7 +5956,11 @@
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":27673,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":27680,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":27704,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#which-opcodes-irix-issues","grade":"named-only","row":27880,"section":"Which opcodes IRIX issues","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#command-and-reply-layouts","grade":"named-only","row":27883,"section":"Command and reply layouts","state":"To do"}
 {"doc":"devices/scsi-tapes/README.md#what-irix-accepts","grade":"named-only","row":27898,"section":"What IRIX accepts","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#which-opcodes-irix-issues","grade":"named-only","row":27904,"section":"Which opcodes IRIX issues","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#which-opcodes-irix-issues","grade":"named-only","row":27905,"section":"Which opcodes IRIX issues","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":27927,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":27929,"section":"IP30 boot set","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":27937,"section":"Byte order in host memory","state":"To do"}
@@ -7797,7 +7809,11 @@
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":38528,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":38535,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":38559,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#which-opcodes-irix-issues","grade":"named-only","row":38738,"section":"Which opcodes IRIX issues","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#command-and-reply-layouts","grade":"named-only","row":38741,"section":"Command and reply layouts","state":"To do"}
 {"doc":"devices/scsi-tapes/README.md#what-irix-accepts","grade":"named-only","row":38756,"section":"What IRIX accepts","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#which-opcodes-irix-issues","grade":"named-only","row":38762,"section":"Which opcodes IRIX issues","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#which-opcodes-irix-issues","grade":"named-only","row":38763,"section":"Which opcodes IRIX issues","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":38787,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":38789,"section":"IP30 boot set","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":38797,"section":"Byte order in host memory","state":"To do"}
@@ -9610,7 +9626,11 @@
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":49668,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":49675,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":49699,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#which-opcodes-irix-issues","grade":"named-only","row":49875,"section":"Which opcodes IRIX issues","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#command-and-reply-layouts","grade":"named-only","row":49878,"section":"Command and reply layouts","state":"To do"}
 {"doc":"devices/scsi-tapes/README.md#what-irix-accepts","grade":"named-only","row":49893,"section":"What IRIX accepts","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#which-opcodes-irix-issues","grade":"named-only","row":49899,"section":"Which opcodes IRIX issues","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#which-opcodes-irix-issues","grade":"named-only","row":49900,"section":"Which opcodes IRIX issues","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":49922,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":49924,"section":"IP30 boot set","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":49932,"section":"Byte order in host memory","state":"To do"}
@@ -11515,7 +11535,11 @@
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":61112,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":61119,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":61143,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#which-opcodes-irix-issues","grade":"named-only","row":61322,"section":"Which opcodes IRIX issues","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#command-and-reply-layouts","grade":"named-only","row":61325,"section":"Command and reply layouts","state":"To do"}
 {"doc":"devices/scsi-tapes/README.md#what-irix-accepts","grade":"named-only","row":61340,"section":"What IRIX accepts","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#which-opcodes-irix-issues","grade":"named-only","row":61346,"section":"Which opcodes IRIX issues","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#which-opcodes-irix-issues","grade":"named-only","row":61347,"section":"Which opcodes IRIX issues","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":61371,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":61373,"section":"IP30 boot set","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":61381,"section":"Byte order in host memory","state":"To do"}
@@ -13311,7 +13335,11 @@
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":72210,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":72217,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":72241,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#which-opcodes-irix-issues","grade":"named-only","row":72420,"section":"Which opcodes IRIX issues","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#command-and-reply-layouts","grade":"named-only","row":72423,"section":"Command and reply layouts","state":"To do"}
 {"doc":"devices/scsi-tapes/README.md#what-irix-accepts","grade":"named-only","row":72438,"section":"What IRIX accepts","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#which-opcodes-irix-issues","grade":"named-only","row":72444,"section":"Which opcodes IRIX issues","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#which-opcodes-irix-issues","grade":"named-only","row":72445,"section":"Which opcodes IRIX issues","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":72469,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":72471,"section":"IP30 boot set","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":72479,"section":"Byte order in host memory","state":"To do"}
@@ -15192,7 +15220,11 @@
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":82938,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":82945,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":82969,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#which-opcodes-irix-issues","grade":"named-only","row":83148,"section":"Which opcodes IRIX issues","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#command-and-reply-layouts","grade":"named-only","row":83151,"section":"Command and reply layouts","state":"To do"}
 {"doc":"devices/scsi-tapes/README.md#what-irix-accepts","grade":"named-only","row":83166,"section":"What IRIX accepts","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#which-opcodes-irix-issues","grade":"named-only","row":83172,"section":"Which opcodes IRIX issues","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#which-opcodes-irix-issues","grade":"named-only","row":83173,"section":"Which opcodes IRIX issues","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":83197,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":83199,"section":"IP30 boot set","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":83207,"section":"Byte order in host memory","state":"To do"}
@@ -17312,7 +17344,11 @@
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":94261,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":94268,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":94292,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#which-opcodes-irix-issues","grade":"named-only","row":94468,"section":"Which opcodes IRIX issues","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#command-and-reply-layouts","grade":"named-only","row":94471,"section":"Command and reply layouts","state":"To do"}
 {"doc":"devices/scsi-tapes/README.md#what-irix-accepts","grade":"named-only","row":94486,"section":"What IRIX accepts","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#which-opcodes-irix-issues","grade":"named-only","row":94492,"section":"Which opcodes IRIX issues","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#which-opcodes-irix-issues","grade":"named-only","row":94493,"section":"Which opcodes IRIX issues","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":94515,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":94517,"section":"IP30 boot set","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":94525,"section":"Byte order in host memory","state":"To do"}
@@ -30926,7 +30962,11 @@
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":147573,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":147583,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":147609,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#which-opcodes-irix-issues","grade":"named-only","row":147788,"section":"Which opcodes IRIX issues","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#command-and-reply-layouts","grade":"named-only","row":147791,"section":"Command and reply layouts","state":"To do"}
 {"doc":"devices/scsi-tapes/README.md#what-irix-accepts","grade":"named-only","row":147806,"section":"What IRIX accepts","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#which-opcodes-irix-issues","grade":"named-only","row":147812,"section":"Which opcodes IRIX issues","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#which-opcodes-irix-issues","grade":"named-only","row":147813,"section":"Which opcodes IRIX issues","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":147837,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":147839,"section":"IP30 boot set","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":147847,"section":"Byte order in host memory","state":"To do"}
@@ -34623,7 +34663,11 @@
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":161727,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":161737,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":161763,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#which-opcodes-irix-issues","grade":"named-only","row":161942,"section":"Which opcodes IRIX issues","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#command-and-reply-layouts","grade":"named-only","row":161945,"section":"Command and reply layouts","state":"To do"}
 {"doc":"devices/scsi-tapes/README.md#what-irix-accepts","grade":"named-only","row":161960,"section":"What IRIX accepts","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#which-opcodes-irix-issues","grade":"named-only","row":161966,"section":"Which opcodes IRIX issues","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#which-opcodes-irix-issues","grade":"named-only","row":161967,"section":"Which opcodes IRIX issues","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":161991,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":161993,"section":"IP30 boot set","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":162001,"section":"Byte order in host memory","state":"To do"}
@@ -44185,7 +44229,11 @@
 {"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":203525,"section":"Sources","state":"To do"}
 {"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":203527,"section":"Sources","state":"To do"}
 {"doc":"platforms/ip22/beeper.md#what-the-kernel-does-established","grade":"named-only","row":203528,"section":"What the kernel does (established)","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#which-opcodes-irix-issues","grade":"named-only","row":203573,"section":"Which opcodes IRIX issues","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#command-and-reply-layouts","grade":"named-only","row":203576,"section":"Command and reply layouts","state":"To do"}
 {"doc":"devices/scsi-tapes/README.md#what-irix-accepts","grade":"named-only","row":203591,"section":"What IRIX accepts","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#which-opcodes-irix-issues","grade":"named-only","row":203597,"section":"Which opcodes IRIX issues","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#which-opcodes-irix-issues","grade":"named-only","row":203598,"section":"Which opcodes IRIX issues","state":"To do"}
 {"doc":"devices/tpu/README.md#31-identity","grade":"named-only","row":203619,"section":"3.1 Identity","state":"To do"}
 {"doc":"devices/tpu/README.md#43-tpu_run-loading-and-starting-a-job","grade":"named-only","row":203634,"section":"4.3 TPU_RUN: loading and starting a job","state":"To do"}
 {"doc":"devices/tpu/README.md#41-device-nodes","grade":"named-only","row":203657,"section":"4.1 Device nodes","state":"To do"}
@@ -50607,7 +50655,11 @@
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":233198,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":233199,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":233332,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#which-opcodes-irix-issues","grade":"named-only","row":233466,"section":"Which opcodes IRIX issues","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#command-and-reply-layouts","grade":"named-only","row":233469,"section":"Command and reply layouts","state":"To do"}
 {"doc":"devices/scsi-tapes/README.md#what-irix-accepts","grade":"named-only","row":233484,"section":"What IRIX accepts","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#which-opcodes-irix-issues","grade":"named-only","row":233490,"section":"Which opcodes IRIX issues","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#which-opcodes-irix-issues","grade":"named-only","row":233491,"section":"Which opcodes IRIX issues","state":"To do"}
 {"doc":"devices/tpu/README.md#31-identity","grade":"named-only","row":233511,"section":"3.1 Identity","state":"To do"}
 {"doc":"devices/tpu/README.md#43-tpu_run-loading-and-starting-a-job","grade":"named-only","row":233526,"section":"4.3 TPU_RUN: loading and starting a job","state":"To do"}
 {"doc":"devices/tpu/README.md#41-device-nodes","grade":"named-only","row":233549,"section":"4.1 Device nodes","state":"To do"}
@@ -54010,7 +54062,11 @@
 {"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":249536,"section":"Sources","state":"To do"}
 {"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":249538,"section":"Sources","state":"To do"}
 {"doc":"platforms/ip22/beeper.md#what-the-kernel-does-established","grade":"named-only","row":249539,"section":"What the kernel does (established)","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#which-opcodes-irix-issues","grade":"named-only","row":249584,"section":"Which opcodes IRIX issues","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#command-and-reply-layouts","grade":"named-only","row":249587,"section":"Command and reply layouts","state":"To do"}
 {"doc":"devices/scsi-tapes/README.md#what-irix-accepts","grade":"named-only","row":249602,"section":"What IRIX accepts","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#which-opcodes-irix-issues","grade":"named-only","row":249608,"section":"Which opcodes IRIX issues","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#which-opcodes-irix-issues","grade":"named-only","row":249609,"section":"Which opcodes IRIX issues","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":249752,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"","grade":"named-only","row":249753,"section":"","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":249793,"section":"File-system objects in the kernel builds","state":"To do"}
@@ -61922,7 +61978,11 @@
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":283081,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":283082,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":283215,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#which-opcodes-irix-issues","grade":"named-only","row":283349,"section":"Which opcodes IRIX issues","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#command-and-reply-layouts","grade":"named-only","row":283352,"section":"Command and reply layouts","state":"To do"}
 {"doc":"devices/scsi-tapes/README.md#what-irix-accepts","grade":"named-only","row":283367,"section":"What IRIX accepts","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#which-opcodes-irix-issues","grade":"named-only","row":283373,"section":"Which opcodes IRIX issues","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#which-opcodes-irix-issues","grade":"named-only","row":283374,"section":"Which opcodes IRIX issues","state":"To do"}
 {"doc":"devices/tpu/README.md#31-identity","grade":"named-only","row":283394,"section":"3.1 Identity","state":"To do"}
 {"doc":"devices/tpu/README.md#43-tpu_run-loading-and-starting-a-job","grade":"named-only","row":283409,"section":"4.3 TPU_RUN: loading and starting a job","state":"To do"}
 {"doc":"devices/tpu/README.md#41-device-nodes","grade":"named-only","row":283432,"section":"4.1 Device nodes","state":"To do"}
