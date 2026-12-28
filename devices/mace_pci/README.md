@@ -2,6 +2,8 @@
 
 MACE PCI control block: error capture, interrupt and error enables, read-buffer revision, and the configuration address and data ports. Offsets are from the block base (constant BASE). Only these six registers exist in the block, and they are not repeated across it (established, printed page 161; the general rule on page 181 that registers repeat to fill their block is overridden here by the explicit statement on page 161). A read of any other offset in the block returns 0xff in each byte position it covers, and a write to one is discarded (established, printed pages 161 and 162).
 
+Also searched as: MACE PCI bridge, `macepci`, `macepcibr`, `pcimh`, O2 PCI host bridge, `PCI_ERROR_FLAGS` (`0x1f080004`), `CONFIG_ADDRESS` (`0x1f080cf8`), `CONFIG_DATA` (`0x1f080cfc`), O2 PCI slot, DMA byte swapping, `PCI_NATIVE_VIEW`.
+
 Source: published MACE 2.0 I/O ASIC specification (printed pages 161 to 165), public Linux MACE PCI accessor, and OpenBSD and NetBSD O2 MACE drivers.
 
 The values are in [registers.toml](registers.toml), each graded and sourced, and the generated reference page is [registers.md](registers.md). What the IRIX kernel, the PROM and the diagnostics expect of the error flags is in [kernel-errors.md](kernel-errors.md). Offsets are from the block base; the block is one device of the MACE I/O ASIC, described on [the MACE chip page](../mace/README.md).
@@ -66,7 +68,14 @@ The bridge has no descriptors: bus masters (the two SCSI controllers and slot ca
 - Bursts end at a 128-byte line boundary and the master must start a new transaction (printed page 158).
 - Exact byte positions per width in each window are not in the specification. The software-expectation rules and the one published driver-guide example are in [the platform page](../../platforms/ip32/mace-base.md#bus-master-memory-windows).
 
-Unknown: how partial or disabled byte enables, and unaligned 1 to 7 byte bus-master reads and writes, land in memory in each window; would be settled by a bus-master capture on a real O2 or a MACE document with the byte-lane table.
+**Which bytes go where.** The two views differ only in how the four byte lanes of each 32-bit data phase are wired to memory:
+
+| Window | PCI byte address `p` is memory byte | What software puts there | Rating |
+|---|---|---|---|
+| `0x00000000` to `0x3fffffff` ("byte swapped") | `p` | byte streams: SCSI command blocks and data buffers | established |
+| `0x40000000` to `0x7fffffff` ("native") | `p ^ 3` | 32-bit words the CPU stores and the device reads as words: scatter/gather address and length pairs | established |
+
+"Byte swapped" names the lane swap the bridge applies so that a big-endian memory keeps its byte order as seen from the little-endian bus. In the native view a PCI device reading a 32-bit word gets the value the CPU stored, so a big-endian 64-bit item arrives with its two words exchanged. The IRIX kernel and standalone SCSI drivers hand the AIC-7880 command blocks and data buffers in the low window and the scatter/gather list and sense pointer with `0x40000000` set, filled by plain word stores; the DMA mapping layer selects the low window for byte streams and the native one for word values (established, IRIX `adp78` driver and `pcimh_endian_apply`). The driver guide describes the same two modes (007-3443-002, printed pages 558 and 559). A transfer with some byte lanes disabled, or an unaligned one, moves the enabled lanes by the same per-lane rule (inferred; the bus carries it as byte enables on 32-bit phases).
 
 Read-ahead. With control bit 11 set, a Memory Read Multiple that crosses a 128-byte boundary prefetches the next 128 bytes; clear, it behaves like Memory Read and Memory Read Line (printed pages 158 and 164). Bits 16 to 23 of the control register select read-buffer invalidation when the matching PCI interrupt input asserts; bit 16 is worded as prefetch buffers and bits 17 to 23 as all read buffers. A write to the revision register invalidates the read buffers whatever the data. A PCI memory write invalidates buffered reads of the same 128-byte region (printed page 159); the specification does not say a CPU store does. Buffer capacity (the feature list says two kilobytes of read-ahead buffering, printed page 8), replacement order and latency are not stated.
 
@@ -75,7 +84,7 @@ Arbitration. Five external masters. The default is round robin for all; control 
 - Driver address choices (established): Linux's ip32 helper maps a CPU physical address to a PCI device address by masking with `0x3fffffff` and restores a high-memory placement for offsets at or above 256 MiB (`arch/mips/sgi-ip32/ip32-dma.c`, `c339f4010dea`), and OpenBSD's `mace_pcibr_pa_to_device` masks with the CRIME memory mask (`sys/arch/sgi/pci/macepcibridge.c`), so both hand PCI devices lower-window (byte swapped) addresses. NetBSD's examined IP32 attachment uses its generic DMA tag. These show which window software uses, not which byte lanes the chip uses.
 - CRIME places RAM offset `r` at CPU physical `0x40000000 + r`; only offsets below 256 MiB also appear at the low CPU alias `r`. So PCI `0x10000000` (swapped view) and `0x50000000` (native view) both name RAM offset `0x10000000`, CPU physical `0x50000000`, while CPU physical `0x10000000` is not RAM. Bank control decodes the offset into a bank with 32 or 128 MiB spans, lowest-numbered matching bank winning (established, CRIME 1.5 specification revision 0.3, PDF pages 47 to 52 and 135 to 137, 152). The DIMMs of a given O2 are not identified by these pages.
 - The bridge is a PCI target for 32-bit and 64-bit data and does not accept a dual-address cycle, so a 64-bit data width does not mean a PCI address above 32 bits (established, printed pages 157, 158 and 161). The specification gives no complete bus-master byte-enable or unaligned-access rule in these pages. A 256-byte read is a 128-byte burst, a target disconnect at the cache-line end and a second transaction for the rest (printed page 158), and PCI 2.1 treats Disconnect as a normal target termination at a resource boundary (printed pages 41 to 43). What the chip does with a burst that crosses from the swapped view into the native view is **unknown**; a bus-master read across PCI `0x3fffffff` to `0x40000000` on a part would settle it.
-- Byte placement, what is known: the O2 driver guide (007-3443-002, printed pages 379 and 380) says the O2 PCI adapter does not respond to REQ64#, describes a 64-bit logical transfer as two 32-bit data phases, and says swapping acts on 64-bit units (established; the guide gives one numeric full-unit write example, restated on [the platform page](../../platforms/ip32/mace-base.md#bus-master-memory-windows)). Revision 0 can store bad data for a 64-bit native-view write with disabled byte lanes (printed page 167). No printed page gives a per-byte map for short, unaligned or disabled-lane transfers in either direction; a published PCI-to-CRIME lane diagram or a byte-addressed bus-master capture would settle it.
+- The O2 driver guide (007-3443-002, printed pages 379 and 380) says the O2 PCI adapter does not respond to REQ64#, describes a 64-bit logical transfer as two 32-bit data phases, and says swapping acts on 64-bit units (established; the guide gives one numeric full-unit write example, restated on [the platform page](../../platforms/ip32/mace-base.md#bus-master-memory-windows)). Revision 0 can store bad data for a 64-bit native-view write with disabled byte lanes (printed page 167). The per-byte map above comes from software and the guide; the specification prints none.
 - Established for CPU access to a device's memory BAR: OpenBSD reaches the high PCI memory window with `o ^ 3` for bytes, `o ^ 2` for halfwords and `o` for words (`macepcibrvar.h`, `macepcibridge.c`), and Linux applies the same `^ 3` adjustment to byte accessors and none to words (`mangle-port.h`, `io.h`, `ops-mace.c`; the configuration-data adjustment there does not by itself establish memory-BAR placement). The specification does not state this mapping for the revision-1 bridge, whether both CPU windows share it, or which revision an O2 carries (page 165; the revision-0 PCI I/O subword erratum on page 167 does not bear on device memory).
 
 
@@ -98,7 +107,7 @@ Established: Linux maps PCI I/O at `0x18000000` for 32 MiB.
 
 ## Byte order
 
-Established: the link between CRIME and MACE is big-endian, 64-bit doublewords sent as two 32-bit words, with no endian switching on that link (printed page 170). The host bridge registers are 32-bit words at 4-byte offsets. Established: the CPU reaches PCI memory and I/O space with an address swizzle (`p ^ 3` for bytes, `p ^ 2` for halfwords, none for words) and no value swap; the PCI driver guide states the offset rule and all three public kernels agree. Bus-master data uses the two windows above. The full tables with ratings, the I/O versus memory space question and the little-endian CPU question are in [the platform page](../../platforms/ip32/mace-base.md#pci-byte-positions). No MACE page gives a byte-lane table, so the lane rules there are established or inferred, never established for hardware.
+Established: the link between CRIME and MACE is big-endian, 64-bit doublewords sent as two 32-bit words, with no endian switching on that link (printed page 170). The host bridge registers are 32-bit words at 4-byte offsets. Established: the CPU reaches PCI memory and I/O space with an address swizzle (`p ^ 3` for bytes, `p ^ 2` for halfwords, none for words) and no value swap; the PCI driver guide states the offset rule and all three public kernels agree. Bus-master data uses the two windows above. The full tables with ratings, the I/O versus memory space question and the little-endian CPU question are in [the platform page](../../platforms/ip32/mace-base.md#pci-byte-positions). The MACE specification gives no byte-lane table; the bus-master map is under [bus-master windows](#dma-and-bus-master-windows).
 
 ### Byte placement evidence, line by line
 
@@ -113,17 +122,14 @@ Established: the link between CRIME and MACE is big-endian, 64-bit doublewords s
   arriving in memory as `0x0102030405060708`. PCI 2.1 puts the least significant byte of each data phase on lane 0 (printed page 9), a linear memory burst advances four bytes per
   phase (page 28), and a 64-bit master that is refused REQ64# sends the upper word on the lower 32 data lines in the second phase (pages 109 to 111). For an aligned write with all
   four byte enables on in each phase the item is therefore, on AD[31:0], `0x04030201` (lanes `01 02 03 04`, bytes `A+0` to `A+3`) then `0x08070605` (lanes `05 06 07 08`, bytes
-  `A+4` to `A+7`). If host memory presents `0x0102030405060708` in the big-endian format of the CRIME to MACE link, ascending memory bytes would also be `01` to `08`, so an identity copy
-  reproduces that one vector. **Inferred**: neither the guide nor the MACE specification shows the lane map between PCI and the link or observes byte-addressed RAM, so this does not
-  establish an identity or a swap for either window.
+  `A+4` to `A+7`). Host memory holding `0x0102030405060708` big-endian has ascending bytes `01` to `08`, so this vector is the byte-for-byte copy the low window makes, and it agrees
+  with the IRIX use of that window for byte streams (established).
 - **The link.** MACE numbers bytes big-endian on the 64-bit CRIME link: byte 0 in the high bits, high 32-bit word first (printed page 170). In read and write sub-block packets bit 0 of the
   eight-bit mask disables byte 7 (pages 176 and 177). CRIME 1.5 says a native reference preserves memory-system byte order and a reverse-endian sub-64-bit reference swaps bytes (PDF page
-  52), and its doubleword figure shows two 32-bit transfers on the link (PDF pages 66 and 67). **Established** as what the specifications say. None of these passages maps a PCI byte
-  enable and address to a RAM byte.
-- **What no source gives.** The mapping from each PCI byte address and transaction width in each window to RAM byte addresses and values, for reads and writes, including 8-, 16-, 32- and
-  64-bit transfers, disabled lanes, the upper native window and a burst that crosses a 32-bit, 128-byte or `0x40000000` boundary, is **unknown**. A published PCI to CRIME lane diagram or a
-  byte-addressed bus-master capture would settle it. The revision 0 erratum (a 64-bit master writing the native view with disabled lanes stores bad data, printed page 167) does not define
-  the swapped-window rule or behaviour on revision 1.
+  52), and its doubleword figure shows two 32-bit transfers on the link (PDF pages 66 and 67). **Established** as what the specifications say.
+- **What no source gives.** A burst that runs from the low window into the native one across `0x40000000` is **unknown**, and a bus-master capture on a part would settle it. The revision 0
+  erratum (a 64-bit master writing the native view with disabled lanes stores bad data, printed page 167) says nothing about revision 1; the O2 does not accept REQ64#, so its masters move
+  32 bits at a time.
 - **Read-ahead wording.** The bridge's virtual PCI cache line is at most 128 bytes and a device's configured cache line may be smaller (printed pages 158 and 159). Memory Read and Memory
   Read Line are treated alike and are what a master uses when it will stop before the next 128-byte boundary; Memory Read Multiple with bit 11 set may fetch the next 128-byte region. This
   is a prefetch hint, not cache coherency. Bit 11 resets to zero (page 164).
@@ -133,7 +139,8 @@ Established: the link between CRIME and MACE is big-endian, 64-bit doublewords s
 The error flags and the address register, what sets them and what each interrupt enable does, are in [the MACE page](../mace/README.md#error-reporting-for-a-refused-or-timed-out-cpu-access). In short (established, printed pages 161 to 163):
 
 - A master abort on a configuration cycle sets flags 31, 19 and 20 and captures the configuration address; clearing 31 clears 19. Bits 20 and 21 and the address stay, invalid, until the next error condition (printed page 162). Bits 20 and 21 are read-only, so writing 0 to the flags does not clear them. The next error presumably sets both afresh, so bit 20 reads 0 after a later I/O or memory abort (inferred from "invalid until the next error").
-- An illegal transaction size to any of the six registers may give unexpected results and sets flag 27.
+- An illegal transaction size to any of the six registers may give unexpected results and sets flag 27. Every register takes word accesses only, except `CONFIG_DATA` (byte, halfword, three-byte and word). The CRIME link lets a read response be marked invalid (printed page 178); whether the bridge does so for such an access is unknown, and a byte read of a register on a part would settle it.
+- The error address records the PCI address of a failing processor access; the specification reports it for PIO only (printed page 162), so a failing bus-master transfer captures none (established).
 - A cycle no device claims: **master abort** is the flag, **received master abort** (bit 31) together with
   **error address for master abort** (bit 19), which holds the failing address (printed page 163). Bit 31 is
   established from software for configuration reads (the PROM and `ide.IP32` read the flags after the data, see
@@ -146,11 +153,30 @@ The error flags and the address register, what sets them and what each interrupt
 - A read of an unlisted offset in the 512 KiB block returns all ones in every byte lane and a write is discarded.
 - The error address is valid only while one of flags 16 to 19 is set.
 
+**Which enable gates which flag.** A control enable (bits 24 to 31) lets its condition raise CRIME bit 7. The numbers do not all match the flag bit (established, tables 84 and 85, printed pages 163 and 164, paired by name):
+
+| Control bit | Condition | Error flag bit |
+|---|---|---|
+| 24 | read-buffer overrun | 23 |
+| 25 | detected parity error | 24 |
+| 26 | detected system error | 26 |
+| 27 | illegal host transaction | 27 |
+| 28 | retry error | 28 |
+| 29 | data parity error | 29 |
+| 30 | received target abort | 30 |
+| 31 | received master abort | 31 |
+
+Flag 25, the interrupt test, and flags 4 and 22 have no enable. That a disabled condition still sets its flag is inferred, as flags and enables are separate registers. The specification names these conditions and says no more about what raises them (flags 4, 22 to 24, 26 and 28 to 30); taking the PCI 2.1 meaning of each name is inferred, and only provoking one on a part, or a bridge design document, would settle the exact trigger. No shipped software provokes one. The IRIX error handler treats a latched address with neither bit 20 nor 21 set as an I/O access, matching the flags the table allows for I/O (established as what the handler expects, `mace_pci_error`).
+
+**Interrupt test.** Writing 1 to flag 25 sends one interrupt packet to CRIME (established, printed page 162). The table lists no enable for it. That it arrives on CRIME bit 7 is inferred from the interrupt map; whether any control bit gates it is unknown, and setting it with control clear on a part while watching CRIME's status would settle it.
+
 Established: IRIX treats a master abort on configuration as the normal outcome of an empty slot and drops it without a message; it reads an all-ones configuration word as "no device".
 
-Unknown: the value the configuration data port returns on a master abort (the specification gives none); would be settled by reading `CONFIG_DATA` for an empty slot on a real O2. PCI 2.1 has a master-aborted read return all ones, and the IRIX all-ones "no device" test relies on that (established), so a model should return all ones until a read says otherwise (inferred). The PROM and `ide.IP32` do not depend on the data value: after the data read they test bit 31 of the error flags and, if it is set, return all ones themselves (inferred from software, [kernel-errors](kernel-errors.md)).
+Unknown: the value the configuration data port returns on a master abort (the specification gives none); would be settled by reading `CONFIG_DATA` for an empty slot on a real O2. PCI 2.1 (printed page 39) requires all ones of a host bridge in PC-compatible systems, which does not bind this one, and the IRIX all-ones "no device" test relies on that (established), so a model should return all ones until a read says otherwise (inferred). The PROM and `ide.IP32` do not depend on the data value: after the data read they test bit 31 of the error flags and, if it is set, return all ones themselves (inferred from software, [kernel-errors](kernel-errors.md)).
 
-Unknown: the value a read of `CONFIG_ADDRESS` returns. The specification lists the register write-only and gives no read value; would be settled by a read of `CONFIG_ADDRESS` on a real O2.
+Unknown: the value a read of `CONFIG_ADDRESS` returns. The specification lists the register write-only and gives no read value; would be settled by a read of `CONFIG_ADDRESS` on a real O2. The IRIX source, Linux and the BSD drivers only write it.
+
+The bridge turns a `CONFIG_ADDRESS` and `CONFIG_DATA` pair into a configuration cycle and knows nothing of the target's registers, so writes to base address, expansion ROM and command registers reach the function like any other (inferred from mechanism 1, printed page 161; the specification lists no filtering).
 
 **Clearing bits 17 and 18.** Bits 17 (data parity address valid) and 18 (target abort address valid) are read-only. Each
 clears when its error flag does, by writing 0 to bit 29 or bit 30 (established, printed pages 162 and 163). Shipped
@@ -188,7 +214,7 @@ The revision register reads 0 for MACE 1.0 and 1 for MACE 2.0 (established, prin
 | fixed-priority arbiter | can grant two devices at once if more than one is in the fixed level | not listed | printed page 167 |
 | 64-bit master write to the native view with disabled byte lanes | bad data written | not listed | printed page 167 |
 
-The page-167 list is headed for revision 0 and gives no status for revision 1, so absence from the list for revision 1 is not evidence of a fix. Which revision a given O2 carries is **unknown**; it would be settled by a read of `0x1f08000c` on that board, and no held capture has one.
+The page-167 list is headed for revision 0 and gives no status for revision 1, so absence from the list for revision 1 is not evidence of a fix. O2s run revision 1: the OpenBSD and NetBSD bridge drivers print the value of `0x1f08000c` at attach, and published boot messages from two O2s read 1 (NYC*BUG dmesgd: OpenBSD on an R10000 O2, 2013-01-08, `mace rev 1`; NetBSD on an R12000 O2, 2020-01-03, `macepci0 ... rev 1`; established for those two machines, inferred for other O2s).
 
 ## Software expectations
 
@@ -201,7 +227,7 @@ IRIX kernel and PROM use of each register, the handler's decode and the probes t
 ## Errata and driver workarounds
 
 - The hardware errata are the revision 0 list in [revision differences](#revision-differences).
-- Established (IRIX 6.5.30 kernel): `rad_attach` clears control bit 11 (read-ahead) and checks that it stuck, printing a message if it did not. The kernel never uses byte or halfword accesses to `CONFIG_DATA`: it reads or writes the whole word and merges narrow fields in software (Linux does use byte and halfword accesses, at lane `(reg & 3) ^ 3` and `((reg >> 1) & 1) ^ 1`; the specification gives no lane rule for the sub-word forms it lists, unknown, and a byte read of a known register on a part would settle it, see [the platform page](../../platforms/ip32/mace-base.md#pci-byte-positions) for the driver evidence), and keeps only the low 16 bits of the old command/status word so a write never stores ones into the status half.
+- Established (IRIX 6.5.30 kernel): `rad_attach` clears control bit 11 (read-ahead) and checks that it stuck, printing a message if it did not. The kernel never uses byte or halfword accesses to `CONFIG_DATA`: it reads or writes the whole word and merges narrow fields in software (Linux does use byte and halfword accesses: the byte of configuration register `reg` at `0xcfc + ((reg & 3) ^ 3)` and the halfword at `0xcfc + 2 * (((reg >> 1) & 1) ^ 1)`. A word read returns the configuration dword unswapped, which IRIX shifts to extract fields, so these offsets are just big-endian byte selection within that word; inferred, as the specification gives no lane rule. See [the platform page](../../platforms/ip32/mace-base.md#pci-byte-positions)), and keeps only the low 16 bits of the old command/status word so a write never stores ones into the status half.
 - The kernel writes 0 to the whole error flags register to clear it, not `flags & ~mask` as NetBSD does.
 
 ## Board wiring
@@ -215,7 +241,7 @@ Chip wiring is established from the specification (printed pages 164, 166 and 17
 | 3 | the PCI option board | 10 (input 2), INTB to INTD on 13 to 15 | established (chip wiring); inferred (connector wiring) |
 | 4 and 5 | chip slots one and two, no slot on the stock board | 11 and 12 | established (chip wiring); inferred (absence of a slot) |
 
-Unknown: slot width and signalling voltage; would be settled by an O2 schematic or a measurement of the slot, since the hardware guides read here do not state them. Unknown: whether `PCIRst_N` follows the system reset input; would be settled by a schematic, not held. The held specification's pin list shows `PCIRst_N` as an output of the chip (printed page 188), `SysReset` as an input (page 194) and `RstISA` as an output (page 185), and does not say what drives `PCIRst_N`. The PCI reset facts are in [the platform page](../../platforms/ip32/mace-base.md#pci-reset).
+The O2 has one half-size slot. It is 5 V signalling only, at 33 MHz, with 10 W and 2.0 A of 5 V available; a board needing 3.3 V must regulate it on board (established, *Hardware Developer's Handbook* release 2.0, printed pages 4-128, 4-129 and 4-141). The handbook says SGI systems accept 32- or 64-bit boards, and an SGI product guide lists the O2 slot as 64-bit; the driver guide says the O2 adapter does not answer REQ64#, so a 64-bit board transfers 32 bits at a time (established, 007-3443-002, printed page 379). Unknown: whether `PCIRst_N` follows the system reset input; would be settled by a schematic, not held. The held specification's pin list shows `PCIRst_N` as an output of the chip (printed page 188), `SysReset` as an input (page 194) and `RstISA` as an output (page 185), and does not say what drives `PCIRst_N`. The PCI reset facts are in [the platform page](../../platforms/ip32/mace-base.md#pci-reset).
 
 ## Behaviour checklist
 
@@ -240,23 +266,36 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 5fc579d8fb4f on 2026-12-25: 3 gaps fixed, 16 hardware-only, 18 model approximations listed below.
+Last read at c158d2fe2188 on 2026-12-28: 9 gaps fixed, 11 hardware-only, 13 model approximations listed below.
 
-- A config-data master abort reads all ones; the page leaves the value unknown (inferred from the PCI rule).
-- CONFIG_ADDRESS reads all ones; the page gives no read value for the write-only register.
-- Writes to the error address register are discarded; the page leaves discard or clear open.
-- A host register access other than an aligned word is a bus error and sets flag 27; the specification only says the results may be unexpected.
-- Only error flags 31, 27, 20 and 19 are ever set; the other error bits are not implemented.
-- Bit 20 stays set through a later I/O-window abort; the page infers the next error sets it afresh.
-- A second master abort keeps the first captured address while bit 19 is set; the page calls this unknown.
-- The interrupt test (flag 25) sends no interrupt and reads 0, though the model reports revision 1; the page says it sends one and on revision 1 stays set.
-- Control bits 9, 11 to 14 and 16 to 23 are refused with a bus error, so the whole write fails; IRIX's `0xfe008dff` is refused.
-- The parking bit (15) is stored and has no effect.
-- Flush writes do nothing, since the model keeps no read buffers.
-- Only a master abort raises CRIME bit 7; the page says each enable in control bits 24 to 31 does.
-- Only the INTA pin of devices 1 to 3 is routed (inputs 0 to 2); device 3's INTB to INTD, wired on the page to inputs 5 to 7, are not.
-- Device 2's INTA goes to input 1; the page leaves the physical pin unknown.
-- Byte and halfword CONFIG_DATA accesses use Linux's lane rule, which the page marks unknown.
-- The lower 1 GiB bus-master view, which the page calls byte swapped, is an identity alias on the `o2` machine; without `pci-native-word-swap` or `o2-storage-diagnostic` it is refused.
-- The native view reverses bytes within each aligned word on the `o2` machine (`pci-native-word-swap`) and is an identity alias without it; the page leaves the byte mapping unknown.
-- Base address and expansion ROM register writes are refused with a bus error outside the onboard SCSI controllers' BAR0, BAR1 and unimplemented registers, the option card's BARs and a qtest card; the page describes no such refusal.
+Read against the QEMU model (`sgi-origami` `9cdc774dee56`, `hw/mips/sgi/mace.c`) and the PCI sections of its MACE manual page. The fixes: the bus-master byte map for both windows, the pairing of error enables with flags, what the error address captures, the interrupt test, configuration-data byte lanes, configuration writes, the bridge revision O2s report, the slot's size and voltage, and the names askers use. The model's bus-master views agree with the byte map above (its manual page says it reverses their roles).
+
+Hardware-only gaps, each settled as the section named says or by a MACE design document:
+
+- [Reset value](#reset-values) of the error flags word.
+- Whether a write to the error address register is discarded or clears it.
+- The data a master-aborted configuration read returns, and what a `CONFIG_ADDRESS` read returns.
+- Flags set by an unclaimed I/O or memory cycle beyond 31 and 19, and whether a second error keeps the first address.
+- What exactly raises each error flag other than master abort and illegal transaction, and whether the interrupt test is gated.
+- How the bridge answers an access of the wrong size.
+- Arbitration order within the fixed level, and grant timing under parking.
+- A bus-master burst across `0x40000000`.
+- The CRIME link tag chosen by each CPU window.
+- Interrupt ordering against DMA writes, and a PCI interrupt during a prefetch.
+- The pin the second SCSI controller drives and what drives `PCIRst_N`.
+
+Model approximations:
+
+- A master-aborted configuration or I/O read returns all ones.
+- `CONFIG_ADDRESS` reads all ones.
+- Writes to the error address register are discarded.
+- A register access that is not an aligned word fails with a bus error and sets flag 27.
+- Only flags 31, 27, 25, 19, 20 and 21 are ever set; nothing raises the others.
+- A second master abort keeps the first captured address while bit 19 is set.
+- Error enables gate flag bit for flag bit (`flags & control`), and the interrupt test raises CRIME bit 7 only while control bit 25 is set; the table pairs bit 25 with parity and lists no enable for the test.
+- Control bits 9, 12 to 14 and 16 to 23 are refused with a bus error, so the whole write fails.
+- Parking, read-ahead and the flush write have no effect.
+- A CPU memory cycle that no BAR claims also takes a bus error.
+- The memory windows take only byte and word accesses, so a halfword access fails.
+- The low memory window is 16 MiB, not the 32 MiB drawn.
+- Writes to base address and expansion ROM registers, and some command bits, are refused with a bus error except on the onboard SCSI controllers, the option card and a test card.

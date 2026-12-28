@@ -47,8 +47,8 @@ master_abort_addr = { bits = [19, 19], grade = "established", doc = "Error Addre
 config_space_addr = { bits = [20, 20], grade = "established", doc = "Read-only. The failing access was to configuration space (printed page 163, table 84). Stays set when bit 31 is cleared, invalid until the next error condition (printed page 162)." }
 memory_space_addr = { bits = [21, 21], grade = "established", doc = "Read-only. The failing access was to memory space (printed page 163, table 84)." }
 signaled_system_error = { bits = [22, 22], grade = "established", doc = "Read-only, resets to 0 (printed page 163, table 84). The public Linux ip32 header calls bit 22 reserved." }
-read_buffer_overrun = { bits = [23, 23], grade = "established" }
-parity = { bits = [24, 24], grade = "established" }
+read_buffer_overrun = { bits = [23, 23], grade = "established", doc = "Its interrupt enable is control bit 24 (tables 84 and 85)." }
+parity = { bits = [24, 24], grade = "established", doc = "Detected parity error. Its interrupt enable is control bit 25 (tables 84 and 85)." }
 interrupt_test = { bits = [25, 25], grade = "established", doc = "Read/write interrupt test flag (printed page 163, table 84). Setting it sends one interrupt packet to CRIME. Revision 0 of the bridge clears it a clock later, so it always reads zero; revision 1, the MACE 2.0 bridge, leaves it set until software writes zero (printed page 162)." }
 system_error = { bits = [26, 26], grade = "established" }
 illegal_host_transaction = { bits = [27, 27], grade = "established", doc = "Read/write, Illegal Host Transaction (printed page 163, table 84). A bad transaction size may set it; the specification calls that result unexpected." }
@@ -81,7 +81,7 @@ arb_n5 = { bits = [14, 14], grade = "established", doc = "Arbitration level for 
 read_multiple = { bits = [11, 11], grade = "established", doc = "Memory Read Multiple read-ahead. Set, a Memory Read Multiple may fetch the next 128-byte region when the master reads across a 128-byte boundary. Clear, Memory Read Multiple behaves like Memory Read and Memory Read Line (printed pages 158 and 164)." }
 park_last_in_use = { bits = [15, 15], grade = "established", doc = "PCI arbiter parking. Zero parks the bus grant on the host; one parks it on the last master in use (printed page 164, the PCI Control table). Reset zero. The published text gives no grant timing for either value." }
 read_buffer_inval = { bits = [23, 16], grade = "established", doc = "Bit 16 plus n selects read-buffer invalidation when PCI input n asserts. The bit-16 row names prefetch buffers for input 0, and the rows for bits 17 to 23 name all read buffers. The printed text keeps that split, and it is kept here pending review (printed pages 164 and 165)." }
-error_enable = { bits = [31, 24], grade = "established" }
+error_enable = { bits = [31, 24], grade = "established", doc = "Bits 24 to 31 enable, in order: read-buffer overrun (flag 23), detected parity (flag 24), system error (flag 26), illegal transaction (27), retry (28), data parity (29), target abort (30), master abort (31) (printed pages 163 and 164)." }
 
 [registers.rev]
 offset = 0xc

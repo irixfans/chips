@@ -1,7 +1,7 @@
 <!-- generated from devices/mace_pci/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 4f8ba0a40dc19c4aaf88ddd34b008b4f6dd8740eb8b097cee74a1ba4b1768a48 -->
+<!-- input sha256 59a4e097dd754791895326919da7d579d146087e8f106a59249dbcb481b209b4 -->
 
 # O2 MACE PCI host bridge control registers
 
@@ -40,8 +40,8 @@ Error flags. Bits 23 to 31 and bit 4 clear when written as zero; writing one pre
 | 27 | `illegal_host_transaction` | established |  | census: 32 sites, 17 routines | Read/write, Illegal Host Transaction (printed page 163, table 84). A bad transaction size may set it; the specification calls that result unexpected. |
 | 26 | `system_error` | established |  | census: 32 sites, 17 routines |  |
 | 25 | `interrupt_test` | established |  | census: 32 sites, 17 routines | Read/write interrupt test flag (printed page 163, table 84). Setting it sends one interrupt packet to CRIME. Revision 0 of the bridge clears it a clock later, so it always reads zero; revision 1, the MACE 2.0 bridge, leaves it set until software writes zero (printed page 162). |
-| 24 | `parity` | established |  | census: 32 sites, 17 routines |  |
-| 23 | `read_buffer_overrun` | established |  | census: 32 sites, 17 routines |  |
+| 24 | `parity` | established |  | census: 32 sites, 17 routines | Detected parity error. Its interrupt enable is control bit 25 (tables 84 and 85). |
+| 23 | `read_buffer_overrun` | established |  | census: 32 sites, 17 routines | Its interrupt enable is control bit 24 (tables 84 and 85). |
 | 22 | `signaled_system_error` | established |  | census: 32 sites, 17 routines | Read-only, resets to 0 (printed page 163, table 84). The public Linux ip32 header calls bit 22 reserved. |
 | 21 | `memory_space_addr` | established |  | census: 32 sites, 17 routines | Read-only. The failing access was to memory space (printed page 163, table 84). |
 | 20 | `config_space_addr` | established |  | census: 32 sites, 17 routines | Read-only. The failing access was to configuration space (printed page 163, table 84). Stays set when bit 31 is cleared, invalid until the next error condition (printed page 162). |
@@ -60,7 +60,7 @@ Enables for the PCI inputs (bits 0 to 7), SERR_N signalling (bit 8), parity-erro
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31:24 | `error_enable` | established |  | census: 9 sites, 5 routines |  |
+| 31:24 | `error_enable` | established |  | census: 9 sites, 5 routines | Bits 24 to 31 enable, in order: read-buffer overrun (flag 23), detected parity (flag 24), system error (flag 26), illegal transaction (27), retry (28), data parity (29), target abort (30), master abort (31) (printed pages 163 and 164). |
 | 23:16 | `read_buffer_inval` | established |  | census: 9 sites, 5 routines | Bit 16 plus n selects read-buffer invalidation when PCI input n asserts. The bit-16 row names prefetch buffers for input 0, and the rows for bits 17 to 23 name all read buffers. The printed text keeps that split, and it is kept here pending review (printed pages 164 and 165). |
 | 15 | `park_last_in_use` | established |  | census: 9 sites, 5 routines | PCI arbiter parking. Zero parks the bus grant on the host; one parks it on the last master in use (printed page 164, the PCI Control table). Reset zero. The published text gives no grant timing for either value. |
 | 14 | `arb_n5` | established |  | census: 9 sites, 5 routines | Arbitration level for REQ_N[5], 0 round robin, 1 second priority of the fixed level (printed page 164, table 85). |
