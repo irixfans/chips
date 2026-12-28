@@ -2053,7 +2053,7 @@
 {"doc":"devices/bcm5701/README.md#identity","grade":"named-only","row":4822,"section":"Identity","state":"To do"}
 {"doc":"devices/bcm5701/README.md#standard-and-jumbo-receive-rings","grade":"named-only","row":4824,"section":"Standard and jumbo receive rings","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":4835,"section":"Multicast hash","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":4837,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/bcm5701/README.md#send-descriptor-flags","grade":"named-only","row":4837,"section":"Send descriptor flags","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":4841,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":4846,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":4851,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
@@ -2061,6 +2061,7 @@
 {"doc":"devices/bcm5701/README.md#identity","grade":"named-only","row":4857,"section":"Identity","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":4859,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":4860,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":4861,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":4862,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#short-answer","grade":"named-only","row":4864,"section":"Short answer","state":"To do"}
 {"doc":"","grade":"named-only","row":4871,"section":"","state":"To do"}
@@ -2949,7 +2950,7 @@
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":8341,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"software/firmware/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":8343,"section":"1. The test, and what +0x1400150 is","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#what-the-xbridge-diagnostic-expects-of-the-data-paths-established","grade":"named-only","row":8344,"section":"What the XBridge diagnostic expects of the data paths (established)","state":"To do"}
-{"doc":"devices/bcm5701/README.md#cold-read","grade":"named-only","row":8356,"section":"Cold read","state":"To do"}
+{"doc":"devices/crosstalk/README.md#4-the-switch-parts","grade":"named-only","row":8356,"section":"4. The switch parts","state":"To do"}
 {"doc":"devices/crime/README.md#memory-error-status-0x250-address-0x258-ecc-registers","grade":"named-only","row":8370,"section":"Memory error status (`0x250`), address (`0x258`), ECC registers","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":8371,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":8402,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -4954,7 +4955,7 @@
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":20512,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"software/firmware/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":20514,"section":"1. The test, and what +0x1400150 is","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#what-the-xbridge-diagnostic-expects-of-the-data-paths-established","grade":"named-only","row":20515,"section":"What the XBridge diagnostic expects of the data paths (established)","state":"To do"}
-{"doc":"devices/bcm5701/README.md#cold-read","grade":"named-only","row":20527,"section":"Cold read","state":"To do"}
+{"doc":"devices/crosstalk/README.md#4-the-switch-parts","grade":"named-only","row":20527,"section":"4. The switch parts","state":"To do"}
 {"doc":"devices/crime/README.md#memory-error-status-0x250-address-0x258-ecc-registers","grade":"named-only","row":20541,"section":"Memory error status (`0x250`), address (`0x258`), ECC registers","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":20542,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":20573,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -6783,7 +6784,7 @@
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":31690,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"software/firmware/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":31692,"section":"1. The test, and what +0x1400150 is","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#what-the-xbridge-diagnostic-expects-of-the-data-paths-established","grade":"named-only","row":31693,"section":"What the XBridge diagnostic expects of the data paths (established)","state":"To do"}
-{"doc":"devices/bcm5701/README.md#cold-read","grade":"named-only","row":31705,"section":"Cold read","state":"To do"}
+{"doc":"devices/crosstalk/README.md#4-the-switch-parts","grade":"named-only","row":31705,"section":"4. The switch parts","state":"To do"}
 {"doc":"devices/crime/README.md#memory-error-status-0x250-address-0x258-ecc-registers","grade":"named-only","row":31719,"section":"Memory error status (`0x250`), address (`0x258`), ECC registers","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":31720,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":31750,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -8598,7 +8599,7 @@
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":42512,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"software/firmware/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":42514,"section":"1. The test, and what +0x1400150 is","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#what-the-xbridge-diagnostic-expects-of-the-data-paths-established","grade":"named-only","row":42515,"section":"What the XBridge diagnostic expects of the data paths (established)","state":"To do"}
-{"doc":"devices/bcm5701/README.md#cold-read","grade":"named-only","row":42527,"section":"Cold read","state":"To do"}
+{"doc":"devices/crosstalk/README.md#4-the-switch-parts","grade":"named-only","row":42527,"section":"4. The switch parts","state":"To do"}
 {"doc":"devices/crime/README.md#memory-error-status-0x250-address-0x258-ecc-registers","grade":"named-only","row":42541,"section":"Memory error status (`0x250`), address (`0x258`), ECC registers","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":42542,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":42573,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -10425,7 +10426,7 @@
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":53519,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"software/firmware/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":53521,"section":"1. The test, and what +0x1400150 is","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#what-the-xbridge-diagnostic-expects-of-the-data-paths-established","grade":"named-only","row":53522,"section":"What the XBridge diagnostic expects of the data paths (established)","state":"To do"}
-{"doc":"devices/bcm5701/README.md#cold-read","grade":"named-only","row":53534,"section":"Cold read","state":"To do"}
+{"doc":"devices/crosstalk/README.md#4-the-switch-parts","grade":"named-only","row":53534,"section":"4. The switch parts","state":"To do"}
 {"doc":"devices/crime/README.md#memory-error-status-0x250-address-0x258-ecc-registers","grade":"named-only","row":53548,"section":"Memory error status (`0x250`), address (`0x258`), ECC registers","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":53549,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":53579,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -12326,7 +12327,7 @@
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":65130,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"software/firmware/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":65132,"section":"1. The test, and what +0x1400150 is","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#what-the-xbridge-diagnostic-expects-of-the-data-paths-established","grade":"named-only","row":65133,"section":"What the XBridge diagnostic expects of the data paths (established)","state":"To do"}
-{"doc":"devices/bcm5701/README.md#cold-read","grade":"named-only","row":65145,"section":"Cold read","state":"To do"}
+{"doc":"devices/crosstalk/README.md#4-the-switch-parts","grade":"named-only","row":65145,"section":"4. The switch parts","state":"To do"}
 {"doc":"devices/crime/README.md#memory-error-status-0x250-address-0x258-ecc-registers","grade":"named-only","row":65159,"section":"Memory error status (`0x250`), address (`0x258`), ECC registers","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":65160,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":65191,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -14134,7 +14135,7 @@
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":75897,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"software/firmware/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":75899,"section":"1. The test, and what +0x1400150 is","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#what-the-xbridge-diagnostic-expects-of-the-data-paths-established","grade":"named-only","row":75900,"section":"What the XBridge diagnostic expects of the data paths (established)","state":"To do"}
-{"doc":"devices/bcm5701/README.md#cold-read","grade":"named-only","row":75912,"section":"Cold read","state":"To do"}
+{"doc":"devices/crosstalk/README.md#4-the-switch-parts","grade":"named-only","row":75912,"section":"4. The switch parts","state":"To do"}
 {"doc":"devices/crime/README.md#memory-error-status-0x250-address-0x258-ecc-registers","grade":"named-only","row":75926,"section":"Memory error status (`0x250`), address (`0x258`), ECC registers","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":75927,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":75958,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -16019,7 +16020,7 @@
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":86627,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"software/firmware/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":86629,"section":"1. The test, and what +0x1400150 is","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#what-the-xbridge-diagnostic-expects-of-the-data-paths-established","grade":"named-only","row":86630,"section":"What the XBridge diagnostic expects of the data paths (established)","state":"To do"}
-{"doc":"devices/bcm5701/README.md#cold-read","grade":"named-only","row":86642,"section":"Cold read","state":"To do"}
+{"doc":"devices/crosstalk/README.md#4-the-switch-parts","grade":"named-only","row":86642,"section":"4. The switch parts","state":"To do"}
 {"doc":"devices/crime/README.md#memory-error-status-0x250-address-0x258-ecc-registers","grade":"named-only","row":86656,"section":"Memory error status (`0x250`), address (`0x258`), ECC registers","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":86657,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":86688,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -18305,7 +18306,7 @@
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":98262,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"software/firmware/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":98264,"section":"1. The test, and what +0x1400150 is","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#what-the-xbridge-diagnostic-expects-of-the-data-paths-established","grade":"named-only","row":98265,"section":"What the XBridge diagnostic expects of the data paths (established)","state":"To do"}
-{"doc":"devices/bcm5701/README.md#cold-read","grade":"named-only","row":98277,"section":"Cold read","state":"To do"}
+{"doc":"devices/crosstalk/README.md#4-the-switch-parts","grade":"named-only","row":98277,"section":"4. The switch parts","state":"To do"}
 {"doc":"devices/crime/README.md#memory-error-status-0x250-address-0x258-ecc-registers","grade":"named-only","row":98291,"section":"Memory error status (`0x250`), address (`0x258`), ECC registers","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":98292,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":98322,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -20908,7 +20909,7 @@
 {"doc":"devices/bcm5701/README.md#identity","grade":"named-only","row":107701,"section":"Identity","state":"To do"}
 {"doc":"devices/bcm5701/README.md#standard-and-jumbo-receive-rings","grade":"named-only","row":107703,"section":"Standard and jumbo receive rings","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":107714,"section":"Multicast hash","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":107716,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/bcm5701/README.md#send-descriptor-flags","grade":"named-only","row":107716,"section":"Send descriptor flags","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":107720,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":107725,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":107730,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
@@ -20916,6 +20917,7 @@
 {"doc":"devices/bcm5701/README.md#identity","grade":"named-only","row":107736,"section":"Identity","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":107738,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":107739,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":107740,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":107741,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":107742,"section":"Multicast hash","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":107743,"section":"Multicast hash","state":"To do"}
@@ -21915,7 +21917,7 @@
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":111459,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"software/firmware/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":111461,"section":"1. The test, and what +0x1400150 is","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#what-the-xbridge-diagnostic-expects-of-the-data-paths-established","grade":"named-only","row":111462,"section":"What the XBridge diagnostic expects of the data paths (established)","state":"To do"}
-{"doc":"devices/bcm5701/README.md#cold-read","grade":"named-only","row":111474,"section":"Cold read","state":"To do"}
+{"doc":"devices/crosstalk/README.md#4-the-switch-parts","grade":"named-only","row":111474,"section":"4. The switch parts","state":"To do"}
 {"doc":"devices/crime/README.md#memory-error-status-0x250-address-0x258-ecc-registers","grade":"named-only","row":111488,"section":"Memory error status (`0x250`), address (`0x258`), ECC registers","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":111489,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":111520,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -23940,7 +23942,7 @@
 {"doc":"devices/bcm5701/README.md#identity","grade":"named-only","row":120626,"section":"Identity","state":"To do"}
 {"doc":"devices/bcm5701/README.md#standard-and-jumbo-receive-rings","grade":"named-only","row":120628,"section":"Standard and jumbo receive rings","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":120639,"section":"Multicast hash","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":120641,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/bcm5701/README.md#send-descriptor-flags","grade":"named-only","row":120641,"section":"Send descriptor flags","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":120645,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":120650,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":120655,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
@@ -23948,6 +23950,7 @@
 {"doc":"devices/bcm5701/README.md#identity","grade":"named-only","row":120661,"section":"Identity","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":120663,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":120664,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":120665,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":120666,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":120667,"section":"Multicast hash","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":120668,"section":"Multicast hash","state":"To do"}
@@ -24897,7 +24900,7 @@
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":124213,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"software/firmware/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":124215,"section":"1. The test, and what +0x1400150 is","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#what-the-xbridge-diagnostic-expects-of-the-data-paths-established","grade":"named-only","row":124216,"section":"What the XBridge diagnostic expects of the data paths (established)","state":"To do"}
-{"doc":"devices/bcm5701/README.md#cold-read","grade":"named-only","row":124228,"section":"Cold read","state":"To do"}
+{"doc":"devices/crosstalk/README.md#4-the-switch-parts","grade":"named-only","row":124228,"section":"4. The switch parts","state":"To do"}
 {"doc":"devices/crime/README.md#memory-error-status-0x250-address-0x258-ecc-registers","grade":"named-only","row":124242,"section":"Memory error status (`0x250`), address (`0x258`), ECC registers","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":124243,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":124274,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -27517,7 +27520,7 @@
 {"doc":"devices/bcm5701/README.md#identity","grade":"named-only","row":134072,"section":"Identity","state":"To do"}
 {"doc":"devices/bcm5701/README.md#standard-and-jumbo-receive-rings","grade":"named-only","row":134074,"section":"Standard and jumbo receive rings","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":134085,"section":"Multicast hash","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":134087,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/bcm5701/README.md#send-descriptor-flags","grade":"named-only","row":134087,"section":"Send descriptor flags","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":134091,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":134096,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":134101,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
@@ -27525,6 +27528,7 @@
 {"doc":"devices/bcm5701/README.md#identity","grade":"named-only","row":134107,"section":"Identity","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":134109,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":134110,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":134111,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":134112,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":134113,"section":"Multicast hash","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":134114,"section":"Multicast hash","state":"To do"}
@@ -28582,7 +28586,7 @@
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":138189,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"software/firmware/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":138191,"section":"1. The test, and what +0x1400150 is","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#what-the-xbridge-diagnostic-expects-of-the-data-paths-established","grade":"named-only","row":138192,"section":"What the XBridge diagnostic expects of the data paths (established)","state":"To do"}
-{"doc":"devices/bcm5701/README.md#cold-read","grade":"named-only","row":138204,"section":"Cold read","state":"To do"}
+{"doc":"devices/crosstalk/README.md#4-the-switch-parts","grade":"named-only","row":138204,"section":"4. The switch parts","state":"To do"}
 {"doc":"devices/crime/README.md#memory-error-status-0x250-address-0x258-ecc-registers","grade":"named-only","row":138218,"section":"Memory error status (`0x250`), address (`0x258`), ECC registers","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":138219,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":138250,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -31061,7 +31065,7 @@
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":148174,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#standard-and-jumbo-receive-rings","grade":"named-only","row":148176,"section":"Standard and jumbo receive rings","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":148187,"section":"Multicast hash","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":148189,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/bcm5701/README.md#send-descriptor-flags","grade":"named-only","row":148189,"section":"Send descriptor flags","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":148190,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":148195,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":148200,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
@@ -31069,6 +31073,7 @@
 {"doc":"devices/bcm5701/README.md#identity","grade":"named-only","row":148206,"section":"Identity","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":148208,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":148209,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":148210,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":148211,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":148212,"section":"Multicast hash","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":148213,"section":"Multicast hash","state":"To do"}
@@ -31219,7 +31224,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":148624,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":148625,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":148626,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":148627,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/bcm5701/README.md#send-descriptor-flags","grade":"named-only","row":148627,"section":"Send descriptor flags","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":148628,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":148629,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":148630,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -31990,7 +31995,7 @@
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":151898,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"software/firmware/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":151900,"section":"1. The test, and what +0x1400150 is","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#what-the-xbridge-diagnostic-expects-of-the-data-paths-established","grade":"named-only","row":151901,"section":"What the XBridge diagnostic expects of the data paths (established)","state":"To do"}
-{"doc":"devices/bcm5701/README.md#cold-read","grade":"named-only","row":151913,"section":"Cold read","state":"To do"}
+{"doc":"devices/crosstalk/README.md#4-the-switch-parts","grade":"named-only","row":151913,"section":"4. The switch parts","state":"To do"}
 {"doc":"devices/crime/README.md#memory-error-status-0x250-address-0x258-ecc-registers","grade":"named-only","row":151927,"section":"Memory error status (`0x250`), address (`0x258`), ECC registers","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":151928,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":151959,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -34798,7 +34803,7 @@
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":162754,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#standard-and-jumbo-receive-rings","grade":"named-only","row":162756,"section":"Standard and jumbo receive rings","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":162767,"section":"Multicast hash","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":162769,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/bcm5701/README.md#send-descriptor-flags","grade":"named-only","row":162769,"section":"Send descriptor flags","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":162770,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":162775,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":162780,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
@@ -34806,6 +34811,7 @@
 {"doc":"devices/bcm5701/README.md#identity","grade":"named-only","row":162786,"section":"Identity","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":162788,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":162789,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":162790,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":162791,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":162792,"section":"Multicast hash","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":162793,"section":"Multicast hash","state":"To do"}
@@ -34962,7 +34968,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":163631,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":163632,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":163633,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":163634,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/bcm5701/README.md#send-descriptor-flags","grade":"named-only","row":163634,"section":"Send descriptor flags","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":163635,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":163636,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":163637,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -35793,7 +35799,7 @@
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":167196,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"software/firmware/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":167198,"section":"1. The test, and what +0x1400150 is","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#what-the-xbridge-diagnostic-expects-of-the-data-paths-established","grade":"named-only","row":167199,"section":"What the XBridge diagnostic expects of the data paths (established)","state":"To do"}
-{"doc":"devices/bcm5701/README.md#cold-read","grade":"named-only","row":167211,"section":"Cold read","state":"To do"}
+{"doc":"devices/crosstalk/README.md#4-the-switch-parts","grade":"named-only","row":167211,"section":"4. The switch parts","state":"To do"}
 {"doc":"devices/crime/README.md#memory-error-status-0x250-address-0x258-ecc-registers","grade":"named-only","row":167225,"section":"Memory error status (`0x250`), address (`0x258`), ECC registers","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":167226,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":167257,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -38277,7 +38283,7 @@
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":177875,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#standard-and-jumbo-receive-rings","grade":"named-only","row":177877,"section":"Standard and jumbo receive rings","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":177888,"section":"Multicast hash","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":177890,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/bcm5701/README.md#send-descriptor-flags","grade":"named-only","row":177890,"section":"Send descriptor flags","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":177891,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":177896,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":177901,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
@@ -38285,6 +38291,7 @@
 {"doc":"devices/bcm5701/README.md#identity","grade":"named-only","row":177907,"section":"Identity","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":177909,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":177910,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":177911,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":177912,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":177913,"section":"Multicast hash","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":177914,"section":"Multicast hash","state":"To do"}
@@ -38539,7 +38546,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":178456,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":178457,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":178458,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":178459,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/bcm5701/README.md#send-descriptor-flags","grade":"named-only","row":178459,"section":"Send descriptor flags","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":178460,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":178461,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":178462,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -39312,7 +39319,7 @@
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":181796,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"software/firmware/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":181798,"section":"1. The test, and what +0x1400150 is","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#what-the-xbridge-diagnostic-expects-of-the-data-paths-established","grade":"named-only","row":181799,"section":"What the XBridge diagnostic expects of the data paths (established)","state":"To do"}
-{"doc":"devices/bcm5701/README.md#cold-read","grade":"named-only","row":181811,"section":"Cold read","state":"To do"}
+{"doc":"devices/crosstalk/README.md#4-the-switch-parts","grade":"named-only","row":181811,"section":"4. The switch parts","state":"To do"}
 {"doc":"devices/crime/README.md#memory-error-status-0x250-address-0x258-ecc-registers","grade":"named-only","row":181825,"section":"Memory error status (`0x250`), address (`0x258`), ECC registers","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":181826,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":181857,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -40418,7 +40425,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":188767,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":188768,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":188769,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":188770,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/bcm5701/README.md#send-descriptor-flags","grade":"named-only","row":188770,"section":"Send descriptor flags","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":188771,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":188772,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":188773,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -41639,7 +41646,7 @@
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":192104,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#standard-and-jumbo-receive-rings","grade":"named-only","row":192106,"section":"Standard and jumbo receive rings","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":192117,"section":"Multicast hash","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":192119,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/bcm5701/README.md#send-descriptor-flags","grade":"named-only","row":192119,"section":"Send descriptor flags","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":192120,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":192125,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":192130,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
@@ -41647,6 +41654,7 @@
 {"doc":"devices/bcm5701/README.md#identity","grade":"named-only","row":192136,"section":"Identity","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":192138,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":192139,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":192140,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":192141,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":192142,"section":"Multicast hash","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":192143,"section":"Multicast hash","state":"To do"}
@@ -43472,7 +43480,7 @@
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":199787,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"software/firmware/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":199789,"section":"1. The test, and what +0x1400150 is","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#what-the-xbridge-diagnostic-expects-of-the-data-paths-established","grade":"named-only","row":199790,"section":"What the XBridge diagnostic expects of the data paths (established)","state":"To do"}
-{"doc":"devices/bcm5701/README.md#cold-read","grade":"named-only","row":199802,"section":"Cold read","state":"To do"}
+{"doc":"devices/crosstalk/README.md#4-the-switch-parts","grade":"named-only","row":199802,"section":"4. The switch parts","state":"To do"}
 {"doc":"devices/crime/README.md#memory-error-status-0x250-address-0x258-ecc-registers","grade":"named-only","row":199816,"section":"Memory error status (`0x250`), address (`0x258`), ECC registers","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":199817,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":199848,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -45670,7 +45678,7 @@
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":209575,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#standard-and-jumbo-receive-rings","grade":"named-only","row":209577,"section":"Standard and jumbo receive rings","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":209588,"section":"Multicast hash","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":209590,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/bcm5701/README.md#send-descriptor-flags","grade":"named-only","row":209590,"section":"Send descriptor flags","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":209591,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":209596,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":209601,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
@@ -45678,6 +45686,7 @@
 {"doc":"devices/bcm5701/README.md#identity","grade":"named-only","row":209607,"section":"Identity","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":209609,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":209610,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":209611,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":209612,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":209613,"section":"Multicast hash","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":209614,"section":"Multicast hash","state":"To do"}
@@ -45933,7 +45942,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":210157,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":210158,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":210159,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":210160,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/bcm5701/README.md#send-descriptor-flags","grade":"named-only","row":210160,"section":"Send descriptor flags","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":210161,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":210162,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":210163,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -46655,7 +46664,7 @@
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":213336,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"software/firmware/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":213338,"section":"1. The test, and what +0x1400150 is","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#what-the-xbridge-diagnostic-expects-of-the-data-paths-established","grade":"named-only","row":213339,"section":"What the XBridge diagnostic expects of the data paths (established)","state":"To do"}
-{"doc":"devices/bcm5701/README.md#cold-read","grade":"named-only","row":213351,"section":"Cold read","state":"To do"}
+{"doc":"devices/crosstalk/README.md#4-the-switch-parts","grade":"named-only","row":213351,"section":"4. The switch parts","state":"To do"}
 {"doc":"devices/crime/README.md#memory-error-status-0x250-address-0x258-ecc-registers","grade":"named-only","row":213365,"section":"Memory error status (`0x250`), address (`0x258`), ECC registers","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":213366,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":213397,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -47744,7 +47753,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":220611,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":220612,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":220613,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":220614,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/bcm5701/README.md#send-descriptor-flags","grade":"named-only","row":220614,"section":"Send descriptor flags","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":220615,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":220616,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":220617,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -48769,7 +48778,7 @@
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":223702,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#standard-and-jumbo-receive-rings","grade":"named-only","row":223704,"section":"Standard and jumbo receive rings","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":223715,"section":"Multicast hash","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":223717,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/bcm5701/README.md#send-descriptor-flags","grade":"named-only","row":223717,"section":"Send descriptor flags","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":223718,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":223723,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":223728,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
@@ -48777,6 +48786,7 @@
 {"doc":"devices/bcm5701/README.md#identity","grade":"named-only","row":223734,"section":"Identity","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":223736,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":223737,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":223738,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":223739,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":223740,"section":"Multicast hash","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":223741,"section":"Multicast hash","state":"To do"}
@@ -50013,7 +50023,7 @@
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":229976,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"software/firmware/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":229978,"section":"1. The test, and what +0x1400150 is","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#what-the-xbridge-diagnostic-expects-of-the-data-paths-established","grade":"named-only","row":229979,"section":"What the XBridge diagnostic expects of the data paths (established)","state":"To do"}
-{"doc":"devices/bcm5701/README.md#cold-read","grade":"named-only","row":229991,"section":"Cold read","state":"To do"}
+{"doc":"devices/crosstalk/README.md#4-the-switch-parts","grade":"named-only","row":229991,"section":"4. The switch parts","state":"To do"}
 {"doc":"devices/crime/README.md#memory-error-status-0x250-address-0x258-ecc-registers","grade":"named-only","row":230005,"section":"Memory error status (`0x250`), address (`0x258`), ECC registers","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":230006,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":230037,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -51203,7 +51213,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":236748,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":236749,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":236750,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":236751,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/bcm5701/README.md#send-descriptor-flags","grade":"named-only","row":236751,"section":"Send descriptor flags","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":236752,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":236753,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":236754,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -53661,7 +53671,7 @@
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":246530,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"software/firmware/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":246532,"section":"1. The test, and what +0x1400150 is","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#what-the-xbridge-diagnostic-expects-of-the-data-paths-established","grade":"named-only","row":246533,"section":"What the XBridge diagnostic expects of the data paths (established)","state":"To do"}
-{"doc":"devices/bcm5701/README.md#cold-read","grade":"named-only","row":246545,"section":"Cold read","state":"To do"}
+{"doc":"devices/crosstalk/README.md#4-the-switch-parts","grade":"named-only","row":246545,"section":"4. The switch parts","state":"To do"}
 {"doc":"devices/crime/README.md#memory-error-status-0x250-address-0x258-ecc-registers","grade":"named-only","row":246559,"section":"Memory error status (`0x250`), address (`0x258`), ECC registers","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":246560,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":246590,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -55999,7 +56009,7 @@
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":256413,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#standard-and-jumbo-receive-rings","grade":"named-only","row":256415,"section":"Standard and jumbo receive rings","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":256426,"section":"Multicast hash","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":256428,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/bcm5701/README.md#send-descriptor-flags","grade":"named-only","row":256428,"section":"Send descriptor flags","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":256429,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":256434,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":256439,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
@@ -56007,6 +56017,7 @@
 {"doc":"devices/bcm5701/README.md#identity","grade":"named-only","row":256445,"section":"Identity","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":256447,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":256448,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":256449,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":256450,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":256451,"section":"Multicast hash","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":256452,"section":"Multicast hash","state":"To do"}
@@ -56279,7 +56290,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":257137,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":257138,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":257139,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":257140,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/bcm5701/README.md#send-descriptor-flags","grade":"named-only","row":257140,"section":"Send descriptor flags","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":257141,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":257142,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":257143,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -57111,7 +57122,7 @@
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":260765,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"software/firmware/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":260767,"section":"1. The test, and what +0x1400150 is","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#what-the-xbridge-diagnostic-expects-of-the-data-paths-established","grade":"named-only","row":260768,"section":"What the XBridge diagnostic expects of the data paths (established)","state":"To do"}
-{"doc":"devices/bcm5701/README.md#cold-read","grade":"named-only","row":260780,"section":"Cold read","state":"To do"}
+{"doc":"devices/crosstalk/README.md#4-the-switch-parts","grade":"named-only","row":260780,"section":"4. The switch parts","state":"To do"}
 {"doc":"devices/crime/README.md#memory-error-status-0x250-address-0x258-ecc-registers","grade":"named-only","row":260794,"section":"Memory error status (`0x250`), address (`0x258`), ECC registers","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":260795,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":260826,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -58145,7 +58156,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":268164,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":268165,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":268166,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":268167,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/bcm5701/README.md#send-descriptor-flags","grade":"named-only","row":268167,"section":"Send descriptor flags","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":268168,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":268169,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":268170,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -59196,7 +59207,7 @@
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":271886,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#standard-and-jumbo-receive-rings","grade":"named-only","row":271888,"section":"Standard and jumbo receive rings","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":271899,"section":"Multicast hash","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":271901,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/bcm5701/README.md#send-descriptor-flags","grade":"named-only","row":271901,"section":"Send descriptor flags","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":271902,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":271907,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":271912,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
@@ -59204,6 +59215,7 @@
 {"doc":"devices/bcm5701/README.md#identity","grade":"named-only","row":271918,"section":"Identity","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":271920,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":271921,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":271922,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":271923,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":271924,"section":"Multicast hash","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":271925,"section":"Multicast hash","state":"To do"}
@@ -61195,7 +61207,7 @@
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":279696,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"software/firmware/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":279698,"section":"1. The test, and what +0x1400150 is","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#what-the-xbridge-diagnostic-expects-of-the-data-paths-established","grade":"named-only","row":279699,"section":"What the XBridge diagnostic expects of the data paths (established)","state":"To do"}
-{"doc":"devices/bcm5701/README.md#cold-read","grade":"named-only","row":279711,"section":"Cold read","state":"To do"}
+{"doc":"devices/crosstalk/README.md#4-the-switch-parts","grade":"named-only","row":279711,"section":"4. The switch parts","state":"To do"}
 {"doc":"devices/crime/README.md#memory-error-status-0x250-address-0x258-ecc-registers","grade":"named-only","row":279725,"section":"Memory error status (`0x250`), address (`0x258`), ECC registers","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":279726,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":279757,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -62462,7 +62474,7 @@
 {"doc":"","grade":"named-only","row":303142,"section":"","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":303144,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":303147,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
-{"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":303149,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/bcm5701/README.md#station-address-and-eeprom","grade":"named-only","row":303149,"section":"Station address and EEPROM","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":303150,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"","grade":"named-only","row":303161,"section":"","state":"To do"}
 {"doc":"software/firmware/ip27/prom-pod-monitor.md#commands","grade":"named-only","row":303164,"section":"Commands","state":"To do"}
@@ -62658,7 +62670,7 @@
 {"doc":"platforms/ip35/partitioning.md#which-processors-reach-the-loop","grade":"named-only","row":304021,"section":"Which processors reach the loop","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#131-where-the-message-comes-from-and-what-it-asks","grade":"named-only","row":304027,"section":"13.1 Where the message comes from and what it asks","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":304031,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":304033,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/bcm5701/README.md#station-address-and-eeprom","grade":"named-only","row":304033,"section":"Station address and EEPROM","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":304034,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"","grade":"named-only","row":304045,"section":"","state":"To do"}
 {"doc":"software/firmware/ip27/prom-pod-monitor.md#commands","grade":"named-only","row":304048,"section":"Commands","state":"To do"}
