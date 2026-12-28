@@ -2165,7 +2165,6 @@
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":5114,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":5119,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":5129,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
-{"doc":"devices/mace_video_out/mace-video.md#gbe-framelock-and-capture-from-the-gbe-side","grade":"named-only","row":5131,"section":"GBE framelock and capture, from the GBE side","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":5139,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":5145,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":5153,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
@@ -4219,7 +4218,6 @@
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":17355,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":17360,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":17370,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
-{"doc":"devices/mace_video_out/mace-video.md#gbe-framelock-and-capture-from-the-gbe-side","grade":"named-only","row":17372,"section":"GBE framelock and capture, from the GBE side","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":17380,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":17386,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":17394,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
@@ -6041,7 +6039,6 @@
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":28326,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":28331,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":28341,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
-{"doc":"devices/mace_video_out/mace-video.md#gbe-framelock-and-capture-from-the-gbe-side","grade":"named-only","row":28343,"section":"GBE framelock and capture, from the GBE side","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":28351,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":28355,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":28363,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
@@ -7859,7 +7856,6 @@
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":39396,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":39401,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":39411,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
-{"doc":"devices/mace_video_out/mace-video.md#gbe-framelock-and-capture-from-the-gbe-side","grade":"named-only","row":39413,"section":"GBE framelock and capture, from the GBE side","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":39421,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":39427,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":39435,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
@@ -9708,7 +9704,6 @@
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":50364,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":50369,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":50379,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
-{"doc":"devices/mace_video_out/mace-video.md#gbe-framelock-and-capture-from-the-gbe-side","grade":"named-only","row":50381,"section":"GBE framelock and capture, from the GBE side","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":50389,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":50393,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":50401,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
@@ -11579,7 +11574,6 @@
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":61980,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":61985,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":61995,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
-{"doc":"devices/mace_video_out/mace-video.md#gbe-framelock-and-capture-from-the-gbe-side","grade":"named-only","row":61997,"section":"GBE framelock and capture, from the GBE side","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":62005,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":62011,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":62019,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
@@ -13409,7 +13403,6 @@
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":72874,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":72879,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":72889,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
-{"doc":"devices/mace_video_out/mace-video.md#gbe-framelock-and-capture-from-the-gbe-side","grade":"named-only","row":72891,"section":"GBE framelock and capture, from the GBE side","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":72899,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":72905,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":72913,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
@@ -15291,7 +15284,6 @@
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":83602,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":83607,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":83617,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
-{"doc":"devices/mace_video_out/mace-video.md#gbe-framelock-and-capture-from-the-gbe-side","grade":"named-only","row":83619,"section":"GBE framelock and capture, from the GBE side","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":83627,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":83633,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":83641,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
@@ -17460,7 +17452,6 @@
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":94961,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":94966,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":94976,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
-{"doc":"devices/mace_video_out/mace-video.md#gbe-framelock-and-capture-from-the-gbe-side","grade":"named-only","row":94978,"section":"GBE framelock and capture, from the GBE side","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":94986,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":94990,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":94998,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
@@ -20998,7 +20989,6 @@
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":107995,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":108000,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":108010,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
-{"doc":"devices/mace_video_out/mace-video.md#gbe-framelock-and-capture-from-the-gbe-side","grade":"named-only","row":108012,"section":"GBE framelock and capture, from the GBE side","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":108020,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":108026,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":108034,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
@@ -24029,7 +24019,6 @@
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":120920,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":120925,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":120935,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
-{"doc":"devices/mace_video_out/mace-video.md#gbe-framelock-and-capture-from-the-gbe-side","grade":"named-only","row":120937,"section":"GBE framelock and capture, from the GBE side","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":120945,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":120951,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":120959,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
@@ -27605,7 +27594,6 @@
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":134366,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":134371,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":134381,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
-{"doc":"devices/mace_video_out/mace-video.md#gbe-framelock-and-capture-from-the-gbe-side","grade":"named-only","row":134383,"section":"GBE framelock and capture, from the GBE side","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":134391,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":134397,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":134405,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
@@ -31145,7 +31133,6 @@
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":148462,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":148467,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":148477,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
-{"doc":"devices/mace_video_out/mace-video.md#gbe-framelock-and-capture-from-the-gbe-side","grade":"named-only","row":148479,"section":"GBE framelock and capture, from the GBE side","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":148487,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":148493,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":148501,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
@@ -34878,7 +34865,6 @@
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":163042,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":163047,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":163057,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
-{"doc":"devices/mace_video_out/mace-video.md#gbe-framelock-and-capture-from-the-gbe-side","grade":"named-only","row":163059,"section":"GBE framelock and capture, from the GBE side","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":163067,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":163073,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":163081,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
@@ -38357,7 +38343,6 @@
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":178163,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":178168,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":178178,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
-{"doc":"devices/mace_video_out/mace-video.md#gbe-framelock-and-capture-from-the-gbe-side","grade":"named-only","row":178180,"section":"GBE framelock and capture, from the GBE side","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":178188,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":178194,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":178202,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
@@ -45743,7 +45728,6 @@
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":209863,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":209868,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":209878,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
-{"doc":"devices/mace_video_out/mace-video.md#gbe-framelock-and-capture-from-the-gbe-side","grade":"named-only","row":209880,"section":"GBE framelock and capture, from the GBE side","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":209888,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":209894,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":209902,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
@@ -56061,7 +56045,6 @@
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":256701,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":256706,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":256716,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
-{"doc":"devices/mace_video_out/mace-video.md#gbe-framelock-and-capture-from-the-gbe-side","grade":"named-only","row":256718,"section":"GBE framelock and capture, from the GBE side","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":256726,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":256732,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":256740,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
