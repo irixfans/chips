@@ -62479,7 +62479,7 @@
 {"doc":"platforms/ip27/netboot-and-standalone-shell.md#what-sash-is-and-needs","grade":"named-only","row":303073,"section":"What `sash` is and needs","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":303075,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":303079,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
-{"doc":"devices/hpc1/README.md#auxiliary-byte-and-the-serial-eeprom","grade":"named-only","row":303086,"section":"Auxiliary byte and the serial EEPROM","state":"To do"}
+{"doc":"devices/ds1286/README.md#interrupts-and-the-alarm","grade":"named-only","row":303086,"section":"Interrupts and the alarm","state":"To do"}
 {"doc":"devices/shub/shub2.md#the-flash-open-and-the-lbi-byte-registers","grade":"named-only","row":303088,"section":"The flash open and the LBI byte registers","state":"To do"}
 {"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":303095,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
 {"doc":"software/firmware/ip30/prom-console-input.md#what-a-standalone-program-sees-after-the-fallback","grade":"named-only","row":303096,"section":"What a standalone program sees after the fallback","state":"To do"}
@@ -62704,7 +62704,7 @@
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":303998,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":304000,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":304005,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
-{"doc":"devices/hpc1/README.md#auxiliary-byte-and-the-serial-eeprom","grade":"named-only","row":304011,"section":"Auxiliary byte and the serial EEPROM","state":"To do"}
+{"doc":"devices/ds1286/README.md#interrupts-and-the-alarm","grade":"named-only","row":304011,"section":"Interrupts and the alarm","state":"To do"}
 {"doc":"devices/shub/shub2.md#the-flash-open-and-the-lbi-byte-registers","grade":"named-only","row":304013,"section":"The flash open and the LBI byte registers","state":"To do"}
 {"doc":"software/firmware/ip32/prom-sloader.md#addresses-other-code-depends-on-established","grade":"named-only","row":304018,"section":"Addresses other code depends on (established)","state":"To do"}
 {"doc":"platforms/ip22/restart-halt-and-power-off.md#short-answers","grade":"named-only","row":304019,"section":"Short answers","state":"To do"}
