@@ -17666,7 +17666,7 @@
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"understood","row":95200,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"Done"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":95201,"section":"Other rows","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"understood","row":95202,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"Done"}
-{"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":95203,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/mace_i2c/README.md#software-expectations","grade":"named-only","row":95203,"section":"Software expectations","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":95204,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":95206,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":95208,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}

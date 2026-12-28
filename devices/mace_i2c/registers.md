@@ -1,7 +1,7 @@
 <!-- generated from devices/mace_i2c/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 fb0644220b008313cdddb5cbbac8deba5bd7b509608bd0123a2ba25ea8207d84 -->
+<!-- input sha256 10e890e433b12ffb8af5f96d2efc8ee1c0b7e3736604b7f94ea4514835f96a1f -->
 
 # O2 MACE two-wire (I2C) bus interface
 
@@ -40,7 +40,7 @@ Labelled reserved in the register table, typed RW, bits 5:0, with the note that 
 
 ### Register `control`
 
-Control and status, bits 7:0. Bits 0, 1 and 2 are read/write; bits 4, 5 and 7 are read-only status; bits 3 and 6 are reserved read-only, kept for compatibility with the VINO interface (established, printed page 150, table 77). Every bit resets to zero. The shipped IRIX video driver's transfer routines poll the status bits; it writes 1, 3 and 5 as commands, whose meanings the reading of the IRIX kernel's video driver infers.
+Control and status, bits 7:0. Bits 0, 1 and 2 are read/write; bits 4, 5 and 7 are read-only status; bits 3 and 6 are reserved read-only, kept for compatibility with the VINO interface (established, printed page 150, table 77). Every bit resets to zero. The shipped IRIX video driver's transfer routines poll the status bits; it writes 1, 3, 4 and 5 as commands, whose meanings the reading of the IRIX kernel's video driver infers.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -49,7 +49,7 @@ Control and status, bits 7:0. Bits 0, 1 and 2 are read/write; bits 4, 5 and 7 ar
 | 4 | `transfer_busy` | established |  | census: 13 sites, 4 routines | Read-only. One means a transfer is in progress; zero means done (printed page 150). |
 | 2 | `hold` | established |  | census: 13 sites, 4 routines | One keeps the bus for more bytes. Zero is the last byte and releases the bus (printed page 150). |
 | 1 | `direction` | established |  | census: 13 sites, 4 routines | One means read data; zero means write data (printed page 150). |
-| 0 | `force_idle` | established |  | census: 13 sites, 4 routines | Written zero, forces the bus idle. Written one, has no effect. Read one means not idle, read zero means idle (printed page 150). |
+| 0 | `force_idle` | established |  | census: 13 sites, 4 routines | Written zero, forces the bus idle. Written one, has no effect. Read one means not idle, read zero means idle (printed page 150). The write acts once and does not hold the engine idle (inferred: IRIX sends bytes with it clear). |
 
 ### Register `data`
 

@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 fb0644220b008313cdddb5cbbac8deba5bd7b509608bd0123a2ba25ea8207d84 */
+/* input sha256 10e890e433b12ffb8af5f96d2efc8ee1c0b7e3736604b7f94ea4514835f96a1f */
 /* O2 MACE two-wire (I2C) bus interface */
 #ifndef MACE_I2C_GEN_H
 #define MACE_I2C_GEN_H
@@ -59,7 +59,7 @@
  * are read-only status; bits 3 and 6 are reserved read-only, kept for
  * compatibility with the VINO interface (established, printed page 150, table
  * 77). Every bit resets to zero. The shipped IRIX video driver's transfer
- * routines poll the status bits; it writes 1, 3 and 5 as commands, whose
+ * routines poll the status bits; it writes 1, 3, 4 and 5 as commands, whose
  * meanings the reading of the IRIX kernel's video driver infers.
  */
 /* control: rw64, reset 0x0; census: 13 sites, 4 routines */
