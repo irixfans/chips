@@ -1,34 +1,38 @@
 # DP8573A: the Indigo's real-time clock and battery-backed RAM
 
-The Indigo (IP12 with a DP8572A per its schematic; IP20 with an unknown marking, driven as a DP8573A) keeps its time of day in a National Semiconductor DP8573A-family real-time clock: BCD counters from hundredths of a
-second to years, compare RAM for an alarm, time save RAM for a rollover-free read, three interrupt sources and a handful of free
-RAM bytes. It sits behind the first peripheral controller (HPC1) at physical `0x1fb80e00`, on both the R3000 board (IP12) and the
-R4000 board (IP20). The register offsets, bit meanings, grades and `ro`/`w1c` masks are in [`registers.toml`](registers.toml);
-the generated reference is [`registers.md`](registers.md). This page holds what the register file cannot say: which part it is,
-how software reaches it, what the shipped IP20 PROM and kernel do with it, and what a model must provide for the PROM to get past
-its clock check.
+Both Indigo boards, R3000 (IP12) and R4000 (IP20), keep their time of day in a National Semiconductor DP8572A, which software
+drives as its sibling the DP8573A: BCD counters from hundredths of a second to years, compare RAM for an alarm, time save RAM for
+a rollover-free read, three interrupt sources and a handful of free RAM bytes. It sits behind the first peripheral controller
+(HPC1) at physical `0x1fb80e00`. The register offsets, bit meanings, grades and `ro`/`w1c` masks are in
+[`registers.toml`](registers.toml); the generated reference is [`registers.md`](registers.md). This page holds what the register file
+cannot say: which part it is, how it is wired, how software reaches it, what the shipped PROM and kernel do with it, and what a
+model must provide for the PROM to get past its clock check.
+
+Also called: DP8572A, DP8573A, DP8573, "the Indigo RTC", "the real-time clock", "the TOD clock", "the battery clock", "the NVRAM
+clock chip" (the part behind HPC1 at `0x1fb80e00`).
 
 Labels follow [AGENTS.md](../../AGENTS.md): **established** is a data sheet page, or a shipped object or the public IRIX source read in full (the grades in `registers.toml` use it that way);
 **inferred** is reasoned; **unknown** is unsettled. Prose also tags a fact **established** when it states what shipped software does rather than what the chip does; such a fact is established by the
 reading, and its toml grade is `established`. Nothing was measured on a board.
 
-Also called: DP8572A, DP8573, "the Indigo RTC", "the TOD clock", "the battery clock", "the NVRAM clock chip" (the part behind HPC1 at `0x1fb80e00`).
+## Which part (DP8572A fitted, DP8573A contract)
 
-## Which part (established for the software contract, unknown for the board)
+The boards were built with the **DP8572A** (**established**: the R3000 board schematic names U61 `8572APL`, sheet 16, and SGI's
+parts lists give "IC 8572 real time clock PLCC" for every R3000 Indigo board assembly, 030-8044, -8118, -4000 and -4001, and every
+R4000 one, 030-8096-001 to -005). That a particular surviving board carries it is **inferred**: a list is not a unit.
 
-The software contract is the **DP8573A**, although the R3000 board's schematic names a DP8572A:
+The software contract is the **DP8573A**:
 
 - The shipped clock header and structure are named for the 8573 (`dp8573clk.h`, `struct dp8573_clk`), as are the PROM library
   routines. Two kernel comments say "dp8572/8573" without choosing. NetBSD's clock driver for IP12 and IP20 includes `dp8573areg.h`.
 - The 8573A data sheet (National 1993 real-time clock handbook, DP8573A section) lists the same address table the header's
   structure follows: main status at 0, mode and control registers at 1 to 4 under a register-select bit, counters at 5 to 11 with
   day of week at 14, compare RAM at 19 to 24, time save RAM at 25 to 29, RAM at 30 and 31.
-- The DP8572A section of the same handbook differs in ways no Indigo code touches: a second 31-byte RAM page selected by main
-  status bit 7, two Julian-day counters at 12 and 13 (the 8573A has a RAM byte at 12 and an unexplained two-bit byte at 13), two crystal-select
-  bits in the mode register, a low-battery flag in the time save control register, a power-fail delay enable bit there, and a
-  few more selectable crystals. Shipped software leaves bit 7 of main status clear, never selects a crystal and never touches
-  register 12 or 13, so both parts present the same contract to it. A model that implements the 8573A map is sufficient.
-- The part number actually soldered on an Indigo board is not stated by any held file. Unknown. Route: a board photograph or parts list.
+- The DP8572A adds a second 31-byte RAM page selected by main status bit 7, a day-of-year counter at 12 and 13, two
+  crystal-select bits in the mode register, a low-battery flag and a power-fail delay enable in the time save control register.
+  The PROM and kernel never set the page bit, always write the crystal bits as `00` (32.768 kHz) and never touch 12 or 13. Only
+  the [clock diagnostic](#what-the-diagnostic-expects) writes 12 and 13, and it checks neither. A model of the 8573A map is
+  therefore enough for shipped software, though the 8572A is the faithful part.
 
 ## Sources
 
@@ -36,6 +40,9 @@ The software contract is the **DP8573A**, although the R3000 board's schematic n
   time save control, real time mode, output mode and interrupt control registers, functional description) and the DP8572A section for
   the differences. Held in the reference library as the DP8572A handbook; page references are to the handbook's own numbering
   (8573A pages 2-71 to 2-82, 8572A pages 2-51 to 2-68).
+- **Board documents**: the R3000 board schematic 032-8044-003 revision C (31 October 1991), sheets 13 (HPC1), 16 (clock), 21
+  (INT2) and 23 (backplane); and the "Parts Bill Of Maintenance" records on SGI's OASIS III 2.1.1 service CD (March 1995).
+  No R4000 board schematic is held.
 - **IRIX 6.5 public source tree** (read, never copied): the DP8573 clock header (the register structure and the run, register-select
   and time-save masks), `sys/IP20.h` (`RT_CLOCK_ADDR`, physical `0x1fb80e00`), the IP20 kernel board code (kernel clock routines),
   the PROM's standalone library source (DP8573 clock routines) (the PROM library's clock routines of a later release than the 4.0.5D image), and
@@ -66,6 +73,11 @@ turns a word access into the one-byte peripheral cycle is not stated on the [HPC
 lane (a byte or halfword at `4n`, or a halfword at `4n+1`) does is **unknown**: no shipped code makes one and no HPC1 specification is held. A model may refuse it; that is its choice, not a hardware fact.
 A bus measurement or the HPC1 specification would settle it.
 
+On the R3000 board the chip's A0 to A4 are peripheral-bus address bits 2 to 6, D0 to D7 are peripheral-bus data bits 0 to 7, its
+read and write strobes are the bus's and its chip select comes from the HPC1 (**established**, schematic sheets 13 and 16). So the
+four-byte stride and the big-endian lane 3 are wiring: the chip drives only the low byte, and the upper bytes of a word
+read are whatever the HPC1 puts there.
+
 IP12 uses the same address and stride (the IP12 kernel's accessor and NetBSD agree; the kernel uses 32-bit word accesses at `4n`, below).
 
 ## Register map
@@ -82,7 +94,7 @@ All offsets are `4n+3`; `registers.md` has the bits. "Both" means the register a
 | 4 | `0x13` | 0 | time save control | time save enable |
 | 4 | `0x13` | 1 | interrupt control 1 | alarm compare enables, alarm and power-fail enables |
 | 5 to 11 | `0x17` to `0x2f` | both | counters | hundredths, seconds, minutes, hours, day of month, month, year (BCD) |
-| 12, 13 | `0x33`, `0x37` | both | RAM, and a two-bit byte | unused by Indigo software |
+| 12, 13 | `0x33`, `0x37` | both | 8573A: RAM, and a two-bit byte; 8572A: day of year | written only by the [diagnostic](#what-the-diagnostic-expects) |
 | 14 | `0x3b` | both | day of week | 1 to 7, see Counters |
 | 15 to 18 | `0x3f` to `0x4b` | | not present | the structure leaves four unused slots; reads unknown |
 | 19 to 24 | `0x4f` to `0x63` | both | compare RAM | seconds, minutes, hours, day of month, month, day of week |
@@ -101,23 +113,23 @@ All established from the data sheet unless marked.
   writing zero to main status first, which is why that write is always the opening step.
 - **12/24-hour mode.** Real time mode bit 2 set selects 12-hour mode with the AM/PM flag in hours bit 7 (data sheet, DP8573A real time mode register and the note under Table III, handbook page 2-81 to 2-82). The public IRIX header names the 24-hour value `RTC_24H` as `0`, a no-op (bit clear), and IRIX and the PROM write mode `0x18 | leap`, so bit 2 is always clear (24-hour). NetBSD's `DP8573A_RT_MODE_1224` comment reads "12(low)/24(high)", which contradicts the data sheet, but its driver code treats a set bit as 12-hour (it masks the hours with `0x1f` and uses the AM/PM test), i.e. agrees with the data sheet; the header comment is the stale part. No shipped software sets the bit, so the model need only keep bit 2 as plain storage that selects the 12-hour decode. Field width (inferred from the BCD ranges the data sheet gives, 1 to 12 and 0 to 23, and the AM/PM flag in bit 7; NetBSD masks the same way): 12-hour mode uses bits 4:0 for the BCD hour plus bit 7; 24-hour mode uses bits 5:0.
 - **Counters.** BCD, 10 ms per tick, clocked only while real time mode bit 3 is set. Rollovers: hundredths into seconds at 100, seconds and minutes at 60,
-  hours at 24 (or 12 with an AM/PM flag in bit 7), day of week 7 to 1, day of month and month roll to 1. The data sheet gives no weekday for any day-of-week value: software picks which day is 1 and the chip only cycles 1 to 7 (established). IRIX never writes it; NetBSD writes the Unix weekday (0 for Sunday, so it can store 0, outside the counter's range; what the counter does from 0 is unknown). A model needs the cycle, and any day-to-value map it picks is its own choice. Year is a free two-digit counter. The leap-year field (mode bits 1:0)
+  hours at 24 (or 12 with an AM/PM flag in bit 7), day of week 7 to 1, day of month and month roll to 1. The data sheet gives no weekday for any day-of-week value: software picks which day is 1 and the chip only cycles 1 to 7 (established). The IRIX kernel and PROM never write it or take a meaning from it; the diagnostic needs only the 7 to 1 rollover; NetBSD writes the Unix weekday (0 for Sunday, so it can store 0, outside the counter's range; what the counter does from 0 is unknown). Any day-to-value map a model picks is therefore as good as another. Year is a free two-digit counter. The leap-year field (mode bits 1:0)
   counts years since the last leap year; it increments on 31 December and February has 29 days while it reads zero.
 - **Start/stop.** With bit 3 clear the counters hold and are writable. Software clears it, writes the counters and sets it again (both the kernel and
   the PROM do exactly this). Setting bit 3 with the oscillator running also clears the oscillator-fail flag (periodic flag bit 6).
   Power-up state per the data sheet: oscillator-fail flag set, start bit clear, everything else random.
 - **Time save (latched read).** While time save control bit 7 is set, the five time save bytes continuously copy seconds, minutes, hours, day of month and month. A write that clears the bit freezes them. Software
   writes 0x80 then 0x00, then reads the frozen bytes and the year counter. The data sheet says to clear the time save bytes first because only the bits the counters
-  use are latched; the PROM does, the kernel does not. The latched bits are those the counter fields use, so a BCD digit range sets the mask (inferred; the data sheet names no bits): seconds and minutes bits 6:0, hours bits 5:0 and bit 7 (the AM/PM flag), day of month bits 5:0, month bits 4:0. Every other bit keeps its RAM contents.
+  use are latched; the PROM does, the kernel does not. The latched bits are those the counter fields use, so a BCD digit range sets the mask (inferred; the data sheet names no bits): seconds and minutes bits 6:0, hours bits 5:0 and bit 7 (the AM/PM flag), day of month bits 5:0, month bits 4:0. Every other bit keeps its RAM contents. The chip clears bit 7 itself when it switches to the battery supply (not when PFAIL alone goes low), which freezes the time of the power loss there (established, page 2-81). Software writes the bit before every read, so nothing shipped sees that.
 - **Compare RAM.** A compare byte only participates when its enable bit in interrupt control 1 is set; with the bit clear the comparison counts as equal and
-  the byte is plain RAM. All six enables clear (what IRIX and the PROM write) means no alarm ever fires and all six bytes are RAM.
+  the byte is plain RAM. All six enables clear (what IRIX and the PROM write) means all six bytes are RAM, no alarm interrupt is raised and main status bit 3 never sets (established, page 2-82: the enables must all be zero for bit 3 to stay clear).
 - **Periodic flags** (periodic flag bits 0 to 5) set at each rollover whether or not the matching interrupt is enabled, and clear on any read or any write of the register
   (handbook page 2-77; the register description on page 2-81 calls bits 0 to 5 read-only, so a write only clears them). **Established.** The periodic interrupt flag
   (main status bit 2) sets only for a periodic event whose enable bit in interrupt control 0 is set: disabling the periodic interrupts masks it, though not the
   periodic flag register's bits (page 2-77). Once set it stays set, even if the enables are cleared afterwards, until a one is written to it. The alarm flag
   (bit 3) sets when the enabled compares all match, whether or not the alarm interrupt enable is on (page 2-77, and page 2-82 for the unmasked status bits), and also clears
   by writing one. A model that sets bit 2 on every rollover shows a periodic interrupt that never happens on a chip whose enables are clear.
-- **Interrupt output.** Raised by an enabled periodic event, an enabled alarm match or the power-fail input, open-drain; main status bit 0 mirrors it. Whether it goes anywhere on the Indigo is unknown (below).
+- **Interrupt output.** Raised by an enabled periodic event, an enabled alarm match or the power-fail input, open-drain; main status bit 0 mirrors it. On the Indigo it goes to the HPC1 ([Interrupt routing](#interrupt-routing)).
 
 ## What the IRIX kernel does (established, `kernel.o`; header and source agree)
 
@@ -132,6 +144,20 @@ All established from the data sheet unless marked.
 - **Drift check** `chktimedrift` (`0x529c`): the kernel compares `rtodc` to its own time and slews when they differ by more than two seconds.
 
 Nothing in the kernel writes interrupt control 0, the compare enables other than the constant 0x80, or reads main status flags 1 to 3.
+
+## What the diagnostic expects
+
+The IP20 standalone diagnostic's clock test (public source, written for IP12 and reused) is the one shipped consumer beyond the
+PROM and kernel (**established**). It stops the clock, writes zero to the output mode register and to interrupt control 0, `0x80`
+to interrupt control 1 and `0x82` to time save control (bit 1 is plain RAM on either part), and loads registers 5 to 14 with
+31 December of year 99, 23:59:59.50, day of week 7, and `0x66` and `0x03` in 12 and 13. It then zeroes the five time save bytes, starts an 8254 countdown of
+2 s (INT2 counters 2 and 1), starts the clock, waits for the countdown, clears time save bit 7 with a read-modify-write and stops
+the clock. It expects exactly 1 January of year 00, 00:00:01.50, day of week 1, in both the counters (12 and 13 not compared) and
+the time save bytes, then writes back the time it found, about 2 s slow.
+
+So a model needs time save control bit 7 to read back, counters that are writable while stopped, the full rollover chain with a
+day-of-week wrap, and a clock that agrees with the 8254 to within one hundredth over 2 s, which in practice means one time base
+(inferred). No QEMU run of the test was made for this page.
 
 ## What the 4.0.5D PROM does with the clock
 
@@ -201,17 +227,27 @@ with everything zero takes the epoch path once. Either passes.
 - The remaining compare RAM bytes (when their enables are clear), the time save RAM (when time save is off), the RAM bytes at registers 12, 30 and 31 and the RAM bits in the mode and control registers are free battery RAM that no Indigo software
   uses. A model that keeps all of it with the counters across restarts is adequate.
 
-## Interrupt routing (unknown)
+## Interrupt routing
 
-The chip's interrupt output (INTR) and its programmable second output (MFO) are open-drain. Neither the INT2 page nor the interrupt routing table names a clock source. What is known:
+The chip's interrupt output (INTR) and its programmable second output (MFO) are open-drain. On the R3000 board (**established**,
+schematic sheets 13, 16, 21 and 23):
 
-- IRIX and the PROM both write interrupt control 1 as `0x80` (power-fail interrupt enabled, alarm off) and set mode bit 4, which the data sheet says keeps the power-fail enable alive in standby.
-  Nothing writes interrupt control 0, so the periodic interrupts are enabled or not according to a power-up value the data sheet calls random.
-- INT2 local 1 bit 5 is an AC-failure input whose handler prints "Power failure detected" ([the routing table](../../platforms/ip20/interrupts.md)). A power-fail interrupt from this chip
-  is a candidate source, but there is also the case of a separate AC-failure comparator, and no file settles it. Inferred at best; unknown.
-- The clock tick, profiling clock and timers all come from the 8254 (INT2), never from this chip; the 8254 is the time base the diagnostic checks this chip against.
+- INTR is the net `RTC.IRQ` and goes to one input pin of the HPC1. No INT2 input takes it.
+- MFO goes to a test point and nowhere else.
+- PFAIL is the middle of a divider across the board's 5 V supply (51 kohm to VCC, 33 kohm to ground), so it follows that rail and
+  not the AC line. The drawn values give 1.96 V at 5 V, a little under the data sheet's 2.0 V guaranteed high level; a working
+  board must read it as high, since a low locks software out of the chip (**inferred**).
+- INT2's power-failure input, `POWER.FAIL-`, comes from the backplane connector (pin B40). The clock is not its source.
 
-A model that never raises INTR is consistent with every shipped reader. A qtest cannot discriminate routing.
+The HPC1 has one interrupt output to INT2, the line that carries its DSP interrupt (local 1 bit 4). Whether it forwards `RTC.IRQ`
+there, shows it in a status register or hands it to the DSP is **unknown**: no HPC1 specification is held, and no shipped code
+handles a clock interrupt. The R4000 board is assumed to be wired the same way (**inferred**; its schematic is not held).
+
+IRIX and the PROM write interrupt control 1 as `0x80` (power-fail interrupt enabled, alarm off) and set mode bit 4, which keeps
+that enable alive in standby. Only the diagnostic writes interrupt control 0, with zero; otherwise the periodic enables hold their
+random power-up value. The clock tick, profiling clock and timers all come from the 8254, never from this chip.
+
+A model that never raises an interrupt from the clock is consistent with every shipped reader.
 
 ## IP12 and 4.0.5G
 
@@ -231,18 +267,22 @@ A model that never raises INTR is consistent with every shipped reader. A qtest 
 
 ## DP8572A against DP8573A
 
-The HP-1 schematic (R3000 Indigo, sheet 16) names the clock **DP8572A** (U61, 32.768 kHz crystal Y1, battery pin, `RTC.IRQ` sent to the HPC1's sheet). No held file names the part on the R4000 board, so "the IP20 clock is a DP8573A" is the software contract, not an observed fitting. Differences, from the National 1993 RTC handbook (DP8572A pages 2-51 to 2-68, DP8573A pages 2-71 to 2-82), with what the shipped IP12 PROM and kernel do about each (all [binary], read in full for the clock routines):
+Both boards were built with the DP8572A (see [Which part](#which-part-dp8572a-fitted-dp8573a-contract)). Differences, from the National 1993 RTC handbook (DP8572A pages 2-51 to 2-68, DP8573A pages 2-71 to 2-82), with what the shipped PROM, kernel and diagnostic do about each:
 
 | Item | DP8573A | DP8572A | Software on either board |
 |---|---|---|---|
 | Main status bit 7 | general RAM bit | **page select**: 1 maps a second, all-RAM 31-byte page over slots 1 to 31 (main status stays visible) | writes only `0x00` and `0x40` to main status and reads it with word read-modify-write that keeps bit 7 as read; never sets bit 7, so page 1 is never mapped |
-| Slots 12 and 13 | slot 12 RAM, slot 13 a two-bit RAM byte | **day-of-year (Julian date) counter**, BCD: slot 12 the low two digits (0 to 99), slot 13 the hundreds (0 to 3); it rolls from 365, or 366 in a leap year, to 1 (**established**, pages 2-58, 2-59 and 2-64) | never read or written |
+| Slots 12 and 13 | slot 12 RAM, slot 13 a two-bit RAM byte | **day-of-year (Julian date) counter**, BCD: slot 12 the low two digits (0 to 99), slot 13 the hundreds (0 to 3); it rolls from 365, or 366 in a leap year, to 1 (**established**, pages 2-58, 2-59 and 2-64) | only the diagnostic writes them, and checks neither |
 | Real time mode, bits 7:6 | RAM | **crystal select** XT1:XT0 (`00` 32.768 kHz, `01` 4.194304 MHz, `10` 4.9152 MHz, `11` 32.000 kHz); the handbook says the bits power up random | writes `0x18 | leap` always, so the bits are `00`: 32.768 kHz, which is what the board's crystal is. The write is also what makes the part count correctly; a model that never checks this passes |
 | Real time mode, bit 5 | RAM | RAM | never written non-zero |
-| Time save control | bit 6 reads 0, bits 5:0 RAM | bit 6 **low battery flag** (read only, valid when the power-fail interrupt is enabled), bit 5 **power-fail delay enable** (480 us lock-out delay), bits 4:0 RAM | writes only `0x80` (save enable) and `0x00`; the delay enable stays 0, so on a power fail the bus locks out after 30 to 63 us; low battery is never read |
+| Time save control | bit 6 reads 0, bits 5:0 RAM | bit 6 **low battery flag** (read only, valid when the power-fail interrupt is enabled), bit 5 **power-fail delay enable** (480 us lock-out delay), bits 4:0 RAM | the PROM and kernel write only `0x80` (save enable) and `0x00`, the diagnostic `0x82`; the delay enable stays 0, so on a power fail the bus locks out after 30 to 63 us; low battery is never read |
 | Output mode bit 7 (MFO carries the power-fail interrupt when clear, the buffered crystal oscillator when set), compare RAM, time save RAM, periodic flag, interrupt control, start/stop, hundredths, 12/24 hour, leap counter, oscillator-fail and single-supply bit | as the register map | same layout and behaviour | the whole PROM and kernel contract is here |
 
-So the software contract (every access the PROM and the kernel make) is identical on both parts. What a model must still choose is power-up contents: both parts power up with the oscillator-fail flag set and the start bit clear, and the rest random, but the 8572A's random mode byte can have bit 4 set and bits 7:6 anything. A mode byte with bits 3 and 4 clear is what makes the PROM write the epoch; with bit 4 set and bit 3 clear the PROM treats the clock as running, the motion test fails (the counters do not move), and the epoch path is taken anyway, so a model gains nothing by power-up randomness and should start with mode `0x00` or a valid calendar. Interrupt routing differs from what the IP20 notes guessed for the R3000 board only in that the schematic sends the chip's `INTR` to the HPC1, not to an INT2 input (sheet 16 to sheet 13, from the net `RTC.IRQ` and its sheet reference); nothing in the PROM or kernel handles a clock interrupt, so a model that never raises it is consistent with both boards. The clock's MFO pin is not wired to an INT2 input on the sheets read. Grades: differences [public], software behaviour [binary], schematic routing [public, read from the OCR text of the sheets].
+So every access the PROM and the kernel make behaves the same on both parts. What a model must still choose is power-up
+contents: both parts power up with the oscillator-fail flag set and the start bit clear and the rest random, but the 8572A's
+random mode byte can have bit 4 set and bits 7:6 anything. A mode byte with bits 3 and 4 clear is what makes the PROM write the
+epoch; with bit 4 set and bit 3 clear the PROM treats the clock as running, the motion test fails and the epoch path is taken
+anyway, so a model gains nothing by power-up randomness and should start with mode `0x00` or a valid calendar.
 
 ## What a QEMU qtest can discriminate
 
@@ -260,12 +300,18 @@ The register contract tests worth writing (each is one line of the table above):
 
 ## Unknown
 
-- Unknown: the R4000 board's part number (8572A or 8573A) and its crystal; the R3000 board's is the DP8572A with a 32.768 kHz crystal (schematic sheet 16, [public]); would be settled by a board photograph or parts list of an R4000 board.
-- Unknown: what reading registers 15 to 18 (`0x3f` to `0x4b`), the two-bit register 13 or the upper 24 bits of a word read returns; would be settled by a read of the unwritten registers on a board (hardware residue, needs agreement first).
-- Unknown: power-up contents of interrupt control 0 and the periodic flag test bit (the data sheet says random); would be settled by a capture from a flat-battery board.
-- Unknown: INTR, MFO and PFAIL wiring, including whether the power-fail interrupt reaches INT2 local 1 bit 5; would be settled by an IP20 schematic or a boot capture showing INT2 local 1 bit 5 move at power loss.
-- Unknown: reset (power-on) values of the counters on a board whose battery has gone flat; would be settled by the same flat-battery capture.
-- Unknown: on the R3000 board, where the HPC1 sends the clock's `INTR` after schematic sheet 16 (the IP12 PROM and kernel, read in full for the clock, have no clock interrupt handler); would be settled by the HPC1 interrupt wiring on schematic sheet 13.
+All of these are properties of the hardware that no held file states.
+
+- Unknown: what a read returns from registers 1 and 2 with block 0 selected, registers 15 to 18, the other six bits of register 13
+  on an 8573A, and the upper 24 bits of a word read; would be settled by reading them on a board.
+- Unknown: what the HPC1 does with an access that does not end on lane 3; would be settled by an HPC1 specification or a bus
+  measurement.
+- Unknown: power-up contents on a flat-battery board (counters, interrupt control 0, the test-enable bit); would be settled by
+  reading such a board before anything writes the chip.
+- Unknown: what the HPC1 does with `RTC.IRQ`; would be settled by an HPC1 specification, or a board with a periodic clock
+  interrupt enabled.
+- Unknown: how the R4000 board wires INTR, MFO and PFAIL (taken to match the R3000 board); would be settled by its schematic,
+  032-8096-001, which the parts list names and which is not held.
 
 ## Reset values
 
@@ -274,7 +320,7 @@ The chip has no reset pin (pin list, handbook page 2-74), so "reset" is the firs
 start/stop bit (bit 3) is clear. The same bit 6, written, selects single-supply mode when one and battery-backed mode when zero. The handbook says the chip sets it to one on initial power-up and after an oscillator failure (page 2-81, **established**). The data sheet defines a read of bit 6 as the oscillator-fail flag and says nothing of the written select reading back, so a model returns the flag and keeps the select separately (inferred). Interrupt control bits 5:0 of register 3 and 6:7 of register 4 clear on entry to standby when real-time mode bit 4 is clear (page 2-82).
 **Established:** the IP20 PROM reads the mode byte before writing anything (the get-time routine at `0xbfc2c390`) and treats bits 3 and 4
 clear as a stopped clock, so the data-sheet state sends it down the epoch-write path. What a flat-battery Indigo board actually reads is **Unknown**
-(see "Unknown", last list). A model that starts all zero with the oscillator-fail flag set is making a choice within the data sheet's "random"; the board capture above would settle the real values.
+(see [Unknown](#unknown)). A model that starts all zero with the oscillator-fail flag set is making a choice within the data sheet's "random"; a read of such a board would settle the real values.
 
 ## Bring-up sequence
 
@@ -292,7 +338,7 @@ oscillator wait or the fail-flag check; the only liveness test is the PROM's hun
   oscillator running (**established**, handbook pages 2-80 and 2-81). Neither shipped reader reads it; both infer failure from mode bits 3 and 4.
 - **Power failure.** When the power-fail pin goes low the chip locks out CS, RD, WR, A0 to A4 and D0 to D7 after 30 to 63 microseconds and floats the
   data pins; the lock-out ends 30 to 63 microseconds after the pin returns high (**established**, pages 2-74 and 2-78). The power-fail status flag
-  (main status bit 1) cannot be cleared by software. Nothing on the Indigo is known to drive the pin (see "Interrupt routing").
+  (main status bit 1) cannot be cleared by software. On the Indigo the pin follows the board's 5 V supply ([Interrupt routing](#interrupt-routing)).
 - **Invalid values.** The data sheet defines no error for an out-of-range BCD write; the PROM validates what it reads (second, minute, hour, day,
   month and year ranges) and rewrites the epoch on failure (established, "Get the time of day" above). The IRIX kernel's own check is the
   bad-clock flag in battery RAM and a floor on the seconds count.
@@ -317,9 +363,14 @@ hour bit contradicts its own code ("Behaviour a model has to get right").
 
 ## Board wiring
 
-HPC1 window at `0x1fb80e00`, four-byte stride, register `n` on byte lane 3 ("Window and byte lane"). Crystal: 32.768 kHz on the R3000 board
-(schematic sheet 16, public). The chip's `INTR` goes to the HPC1 sheet on the R3000 board; whether `INTR`, `MFO` or `PFAIL` reach INT2 is **Unknown**
-on both boards ("Interrupt routing (unknown)"). The part number on the R4000 board is unknown ("Unknown", below).
+R3000 board (**established**, schematic sheets 13 and 16): the chip is U61, an 8572APL in a 28-pin PLCC. Its registers sit on the
+HPC1's peripheral bus as under [Window and byte lane](#window-and-byte-lane-established). The crystal is 32.768 kHz (Y1, 10 pF
+and 47 pF to ground) and the battery pin is fed from a 3.6 V cell (BT1) through a diode and 1 kohm. INTR, MFO and PFAIL are under
+[Interrupt routing](#interrupt-routing).
+
+R4000 board: the parts list has the same clock chip and a lithium memory-backup cell (**established**). Its only 32.768 entry is
+printed as a 32.768 MHz oscillator; since software selects the 32.768 kHz crystal setting and the clock keeps time, that entry is
+taken to be the kHz crystal misprinted (**inferred**).
 
 ## Behaviour checklist
 
@@ -328,7 +379,7 @@ on both boards ("Interrupt routing (unknown)"). The part number on the R4000 boa
 | register map | [Register map](#register-map) |
 | reset values | [Reset values](#reset-values) |
 | bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
-| interrupts | Unknown: which interrupt input the chip's INTR output reaches on the Indigo boards, and whether a power-fail interrupt is the source of the AC-failure bit; would be settled by the IP20 board schematic or an INT2 status read with the chip's power-fail interrupt forced on a real board, which needs the repository owner's approval. See [Interrupt routing (unknown)](#interrupt-routing-unknown) |
+| interrupts | [Interrupt routing](#interrupt-routing); Unknown: what the HPC1 does with the chip's interrupt line, and the R4000 board's wiring, under [Unknown](#unknown) |
 | DMA and descriptor formats | Not applicable: the chip is a byte-wide peripheral with no bus master or request pin (pin list, handbook page 2-74) |
 | byte order | [Window and byte lane](#window-and-byte-lane-established) |
 | error behaviour | [Error behaviour](#error-behaviour) |
@@ -344,16 +395,25 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 2968f71f4f19 on 2026-12-24: 2 gaps fixed, 8 hardware-only, 11 model approximations listed below.
+Last read at 0e985aedf17b on 2026-12-28, against QEMU `sgi-origami` a92743acb4c0 (`rust/hw/misc/dp8573a`, its qtest and the DP8573A manual
+page). This page with the register reference is enough to implement or review the chip.
 
-- Power-up: by default a running clock on the `-rtc` date, mode `0x18` plus the leap count, interrupt control 1 `0x80`, oscillator-fail flag clear, other registers zero (handbook: random); `battery-flat` starts it as first power-up.
-- Interrupt control 0 powers up zero (the handbook says random; a board capture would settle it).
-- Registers 1 and 2 with block 0 selected read zero and drop writes (the handbook marks them not applicable).
-- Registers 15 to 18 read zero and drop writes.
-- Register 13 returns its two bits with the rest zero.
-- A word read returns zero above the register byte (what the board returns there is unknown).
-- An access that does not cover lane `4n+3` reads zero and is dropped (no source says what the board does).
-- Day of week: Sunday is 1 (the handbook gives no numbering).
-- No INTR or MFO output: status bit 0 mirrors the periodic flag only, power-fail bit 1 reads zero, and the alarm compare never sets bit 3, though on the chip an enabled match does (page 2-77).
-- Time save bit 7 is not cleared on power fail, which the handbook says it is (page 2-81); the power-fail path is not modelled.
-- Test mode (periodic flag bit 7 and register 31) is stored and ignored; the handbook says bit 7 stays clear for normal use (page 2-81).
+Each choice the model makes, against what is known:
+
+- Power-up as a running clock on the `-rtc` date (mode `0x18` plus the leap count, interrupt control 1 `0x80`, other registers
+  zero), with `battery-flat` for first power-up: a board holds whatever its battery kept, so this is a choice, not a gap.
+- Interrupt control 0 powers up zero: the data sheet says random, and only the diagnostic writes it (zero).
+- Day of week, Sunday is 1: no shipped software reads a meaning into the number.
+- No alarm compare: with every enable clear, which is all shipped software writes, the chip never sets the alarm flag.
+- Power-fail status reads zero and no MFO output: correct for a running R3000 board (PFAIL follows the supply, MFO is not
+  connected).
+- Time save bit 7 is not cleared at battery switchover, which the chip does: no shipped read depends on it.
+- No interrupt output: the line goes to the HPC1, and nothing shipped takes an interrupt from it.
+- Test mode is stored and ignored: nothing shipped enables it (the handbook's application note AN-589, written for the DP8570A, covers it).
+- The model is a DP8573A and the boards carry a DP8572A: it has no second RAM page, day-of-year counter or crystal select. The
+  diagnostic writes the day-of-year slots and does not check them. The QEMU manual page still says no file names the part.
+- The diagnostic's 2 s comparison against the 8254 has not been run on the model; the qtest does not cover it.
+
+Gaps only hardware or a vendor document can close (the model picks zero and drops the write for each read listed): registers 1
+and 2 in block 0, registers 15 to 18, the spare bits of register 13, the upper bytes of a word read, accesses off lane 3, flat
+battery power-up contents, the HPC1's handling of `RTC.IRQ`, and the R4000 board's clock wiring.

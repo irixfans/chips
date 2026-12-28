@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 d23fe1eeea842b3c15b13b9f17a45a9c01368a6a04b4091c4e2552818d3c0031 */
+/* input sha256 b4bd6ac05efa43f3eb73325e1d467c139d95d47470255c4199af769b414a0bad */
 /* National DP8573A real-time clock and battery-backed RAM (Indigo, R3000 and
  * R4000 boards) */
 #ifndef DP8573A_GEN_H
@@ -106,15 +106,17 @@
 #define DP8573A_YEAR_OFFSET                          0x2fu /* established */
 
 /*
- * A general RAM byte. Not touched by any shipped Indigo code.
+ * A general RAM byte on the 8573A; the low day-of-year digits on the 8572A.
+ * Only the clock diagnostic writes it, and does not check it.
  */
 /* ram_0c: rw8, space dp8573a_common, reset unknown */
 #define DP8573A_RAM_0C_OFFSET                        0x33u /* established */
 
 /*
  * The data sheet's address table shows only bits 0 and 1 present and gives no
- * function, and the page text does not describe them. No shipped Indigo code
- * touches this byte. Whether the other bits read as zero is not stated.
+ * function, and the page text does not describe them. Only the clock diagnostic
+ * writes this byte, and does not check it; the 8572A keeps the day-of-year
+ * hundreds here. Whether the other bits read as zero is not stated.
  */
 /* reg_0d: rw8, space dp8573a_common, reset unknown */
 #define DP8573A_REG_0D_OFFSET                        0x37u /* unknown */
@@ -318,8 +320,8 @@
 /*
  * Block 1. Bit 7 chooses what the MFO pin carries: the power-fail interrupt
  * (clear) or the buffered crystal oscillator (set). Bits 6:0 are general RAM.
- * IRIX and the PROM write zero while setting the clock. Where MFO is wired on
- * the Indigo is unknown.
+ * IRIX and the PROM write zero while setting the clock. On the R3000 board MFO
+ * goes only to a test point.
  */
 /* output_mode: rw8, space dp8573a_rs1, reset unknown */
 #define DP8573A_OUTPUT_MODE_OFFSET                   0xbu /* established */
@@ -333,10 +335,10 @@
 /*
  * Block 1. Bits 0 to 5 enable the six periodic interrupts (minutes, tens of
  * seconds, seconds, 100 ms, 10 ms, 1 ms), which raise main status bit 2 and the
- * interrupt output; bits 6 and 7 are general RAM. Shipped Indigo code never
- * writes this register (the kernel's clock tick comes from the 8254 timer), so
- * what it holds at power-up decides whether the chip interrupts; the data sheet
- * says its contents are random until written.
+ * interrupt output; bits 6 and 7 are general RAM. Only the clock diagnostic
+ * writes this register, with zero (the kernel's clock tick comes from the 8254
+ * timer), so otherwise what it holds at power-up decides whether the chip
+ * interrupts; the data sheet says its contents are random until written.
  */
 /* int0_ctl: rw8, space dp8573a_rs1, reset unknown */
 #define DP8573A_INT0_CTL_OFFSET                      0xfu /* established */

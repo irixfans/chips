@@ -1,11 +1,11 @@
 <!-- generated from devices/dp8573a/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 d23fe1eeea842b3c15b13b9f17a45a9c01368a6a04b4091c4e2552818d3c0031 -->
+<!-- input sha256 b4bd6ac05efa43f3eb73325e1d467c139d95d47470255c4199af769b414a0bad -->
 
 # National DP8573A real-time clock and battery-backed RAM (Indigo, R3000 and R4000 boards)
 
-The Indigo's time-of-day chip, reached through the first peripheral controller at physical 0x1fb80e00. Offsets here are byte addresses from that base and name the byte a big-endian CPU addresses: each chip register sits in the low byte lane of a 4-byte slot, so register n is at offset 4n+3 (a little-endian CPU addresses the same register 3 bytes lower). Registers 1 to 4 exist twice, selected by the register-select bit of the main status register, which are the dp8573a_rs0 and dp8573a_rs1 spaces below; everything else is in common. IRIX comments call the part a DP8572 or DP8573 and name its header and structure after the 8573; the 8573A data sheet's address table is the layout software uses, and the 8572A adds a second page, two Julian-day counters and a page-select bit that no Indigo software touches. The board's exact part number is not stated by any shipped file. Grades: established means read in the IRIX source, the kernel object or the 4.0.5D PROM (the README cites addresses) or stated by the data sheet; inferred means a reasoned reading; unknown means nothing held settles it. Nothing was measured on a board. The prose and the behaviour a model needs are in devices/dp8573a/README.md.
+The Indigo's time-of-day chip, reached through the first peripheral controller at physical 0x1fb80e00. Offsets here are byte addresses from that base and name the byte a big-endian CPU addresses: each chip register sits in the low byte lane of a 4-byte slot, so register n is at offset 4n+3 (a little-endian CPU addresses the same register 3 bytes lower). Registers 1 to 4 exist twice, selected by the register-select bit of the main status register, which are the dp8573a_rs0 and dp8573a_rs1 spaces below; everything else is in common. IRIX comments call the part a DP8572 or DP8573 and name its header and structure after the 8573; the 8573A data sheet's address table is the layout software uses. The boards were built with the 8572A (R3000 schematic, SGI parts lists), which adds a second page, a day-of-year counter and a page-select bit that the PROM and kernel do not touch. Grades: established means read in the IRIX source, the kernel object or the 4.0.5D PROM (the README cites addresses) or stated by the data sheet; inferred means a reasoned reading; unknown means nothing held settles it. Nothing was measured on a board. The prose and the behaviour a model needs are in devices/dp8573a/README.md.
 
 Unit `dp8573a`, macro prefix `DP8573A`.
 Default source: IRIX 6.5 IP20 clock header and kernel object, PROM 070-8116-004 (4.0.5D), National DP8573A data sheet (1993 RTC handbook).
@@ -100,11 +100,11 @@ Year, BCD 00 to 99. IRIX and the PROM store years since 1970 here, not a century
 
 ### Register `ram_0c`
 
-A general RAM byte. Not touched by any shipped Indigo code.
+A general RAM byte on the 8573A; the low day-of-year digits on the 8572A. Only the clock diagnostic writes it, and does not check it.
 
 ### Register `reg_0d`
 
-The data sheet's address table shows only bits 0 and 1 present and gives no function, and the page text does not describe them. No shipped Indigo code touches this byte. Whether the other bits read as zero is not stated.
+The data sheet's address table shows only bits 0 and 1 present and gives no function, and the page text does not describe them. Only the clock diagnostic writes this byte, and does not check it; the 8572A keeps the day-of-year hundreds here. Whether the other bits read as zero is not stated.
 
 ### Register `day_of_week`
 
@@ -201,7 +201,7 @@ Block 1. Bits 1:0 are the leap-year counter: years since the last leap year, 0 m
 
 ### Register `output_mode`
 
-Block 1. Bit 7 chooses what the MFO pin carries: the power-fail interrupt (clear) or the buffered crystal oscillator (set). Bits 6:0 are general RAM. IRIX and the PROM write zero while setting the clock. Where MFO is wired on the Indigo is unknown.
+Block 1. Bit 7 chooses what the MFO pin carries: the power-fail interrupt (clear) or the buffered crystal oscillator (set). Bits 6:0 are general RAM. IRIX and the PROM write zero while setting the clock. On the R3000 board MFO goes only to a test point.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -210,7 +210,7 @@ Block 1. Bit 7 chooses what the MFO pin carries: the power-fail interrupt (clear
 
 ### Register `int0_ctl`
 
-Block 1. Bits 0 to 5 enable the six periodic interrupts (minutes, tens of seconds, seconds, 100 ms, 10 ms, 1 ms), which raise main status bit 2 and the interrupt output; bits 6 and 7 are general RAM. Shipped Indigo code never writes this register (the kernel's clock tick comes from the 8254 timer), so what it holds at power-up decides whether the chip interrupts; the data sheet says its contents are random until written.
+Block 1. Bits 0 to 5 enable the six periodic interrupts (minutes, tens of seconds, seconds, 100 ms, 10 ms, 1 ms), which raise main status bit 2 and the interrupt output; bits 6 and 7 are general RAM. Only the clock diagnostic writes this register, with zero (the kernel's clock tick comes from the 8254 timer), so otherwise what it holds at power-up decides whether the chip interrupts; the data sheet says its contents are random until written.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -244,7 +244,7 @@ Block 1. Bits 0 to 5 enable the compare of seconds, minutes, hours, day of month
 | `BAD_CLOCK_FLAG` | 0x1 | established | IRIX 6.5 IP20 clock header and kernel object, PROM 070-8116-004 (4.0.5D), National DP8573A data sheet (1993 RTC handbook) | Bit of the hours compare RAM byte the IRIX kernel uses as its software flag that the clock date is not trustworthy. |
 | `EPOCH_YEAR` | 0x7b2 | established | IRIX 6.5 IP20 clock header and kernel object, PROM 070-8116-004 (4.0.5D), National DP8573A data sheet (1993 RTC handbook) | Calendar year the year counter counts from in both IRIX and the PROM: the counter holds BCD years since 1970. |
 | `INT1_INIT` | 0x80 | established | IRIX 6.5 IP20 clock header and kernel object, PROM 070-8116-004 (4.0.5D), National DP8573A data sheet (1993 RTC handbook) | Interrupt control 1 value both IRIX and the PROM write: only the power-fail interrupt enable set, all alarm compares off. |
-| `LANE_OFFSET` | 0x3 | established | IRIX 6.5 IP20 clock header and kernel object, PROM 070-8116-004 (4.0.5D), National DP8573A data sheet (1993 RTC handbook) | Byte of each 4-byte slot that carries the register on a big-endian CPU. The header shifts word accesses by 0 on the R4000 board and by 24 otherwise (its comment names an older board, and NetBSD uses that lane on the older boards); the R3000 Indigo uses 3, per NetBSD. |
+| `LANE_OFFSET` | 0x3 | established | IRIX 6.5 IP20 clock header and kernel object, PROM 070-8116-004 (4.0.5D), National DP8573A data sheet (1993 RTC handbook) | Byte of each 4-byte slot that carries the register on a big-endian CPU. The header shifts word accesses by 0 on the R4000 board and by 24 otherwise (its comment names an older board, and NetBSD uses that lane on the older boards); the R3000 Indigo uses 3 (NetBSD, and its schematic wires the chip to data bits 0 to 7). |
 | `RAM_TEST_A` | 0xa5 | established | IRIX 6.5 IP20 clock header and kernel object, PROM 070-8116-004 (4.0.5D), National DP8573A data sheet (1993 RTC handbook) | Pattern the PROM writes to the hours compare RAM byte in its start-up RAM test. |
 | `RAM_TEST_B` | 0x5a | established | IRIX 6.5 IP20 clock header and kernel object, PROM 070-8116-004 (4.0.5D), National DP8573A data sheet (1993 RTC handbook) | Pattern the PROM writes to the day-of-month compare RAM byte in the same test. |
 | `RT_RS` | 0x40 | established | IRIX 6.5 IP20 clock header and kernel object, PROM 070-8116-004 (4.0.5D), National DP8573A data sheet (1993 RTC handbook) | Main status bit 6, register select, as the header names it. |

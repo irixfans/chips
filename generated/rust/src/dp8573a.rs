@@ -1,7 +1,7 @@
 // @generated from devices/dp8573a/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 d23fe1eeea842b3c15b13b9f17a45a9c01368a6a04b4091c4e2552818d3c0031
+// input sha256 b4bd6ac05efa43f3eb73325e1d467c139d95d47470255c4199af769b414a0bad
 // National DP8573A real-time clock and battery-backed RAM (Indigo, R3000 and R4000 boards)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -127,12 +127,12 @@ pub mod year {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x2f;
 }
-/// A general RAM byte. Not touched by any shipped Indigo code. (established)
+/// A general RAM byte on the 8573A; the low day-of-year digits on the 8572A. Only the clock diagnostic writes it, and does not check it. (established)
 pub mod ram_0c {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x33;
 }
-/// The data sheet's address table shows only bits 0 and 1 present and gives no function, and the page text does not describe them. No shipped Indigo code (unknown)
+/// The data sheet's address table shows only bits 0 and 1 present and gives no function, and the page text does not describe them. Only the clock diagnos (unknown)
 pub mod reg_0d {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x37;
