@@ -1,6 +1,7 @@
 # VIA/IC Ensemble ICE1724 (Envy24HT) PCI audio controller
 
-Also known as: Envy24HT, VT1724, the DM8's audio controller, the "Iris Audio Processor: version MAD" in hinv, the Tezro and Origin 350 PCI audio card, PCI `1412:1724`.
+Also known as: Envy24HT, VT1724, the DM8's audio controller, the "Iris Audio Processor: version MAD" in hinv, the Tezro and Origin 350 PCI audio card, the chip behind the `mad` audio driver (`mad_dd.o`), PCI `1412:1724`. It is
+not the older ICE1712 (Envy24), which has a different register map.
 
 Mode: **no-spec** (the driver-derived facts below come from the binary; the vendor datasheet in the section after them gives the register layout and reset values; the public Linux `sound/pci/ice1712` driver, Linux 7.2-rc7 `envy24ht.h`,
 `ice1724.c` and `revo.c`, was read after the binary and only for names and conflicts). The part is not an SGI chip. It is
@@ -106,10 +107,17 @@ Stream modes (`mad_start_dma`, `0xe48`, selects on the mode word at offset 704):
 output stream, 3 the digital output stream. Mode 2 does not appear. The shadow of `0x18` is written to the hardware in the common
 tail (`0xecc`..`0xee0`). The stop routine (`mad_stop_dma`, `0xff0`) clears the stream's bit in the shadow and writes it back.
 
-Position: `mad_update_dev` (`0x105c`) reads, for mode 0, the capture-size register `MT+0x24` through a PIO flush read
-(`0x10f4`..`0x1104`); for mode 1, `MT+0x10`; for mode 3, `MT+0x40` (`0x1298`, `0x12d8`), subtracts the buffer start and shifts
-right by 2. Capture samples are then arithmetic-shifted right by 8 in place (`0x117c`, `0x11dc`), so the buffer holds 24-bit
-samples in 32-bit words. **Established** for the reads and the shift, **inferred** for "current address register" semantics.
+Position (**established**, `mad_update_dev` `0x105c`, read in full): IRIX reads a different register per direction, so both
+forms must stay live while a stream runs.
+
+- Capture (mode 0): a halfword read of the count, `MT+0x24`, through a PIO flush read. Position in dwords is the buffer size
+  less the count less one, with bit 0 of the count first forced to 1 when the driver's channel shift is above zero. The
+  samples newly passed are then arithmetic-shifted right by 8 in place, so the buffer holds 24-bit samples in 32-bit words.
+- Analog and digital playback (modes 1 and 3): a word read of the current address, `MT+0x10` or `MT+0x40`. Position is that
+  value less the buffer's bus address, shifted right by 2; a negative result has the buffer size added.
+
+The public Linux driver reads the count for every stream (`ice1724.c`, `snd_vt1724_pcm_pointer` and the multichannel
+playback pointer), giving position as size less remaining count less one.
 
 The DMA buffer address passed to these registers is the Bridge's bus-address translation of the kernel buffer
 (`Mem_to_PCI_DMA`, `0x1364`, flags `0x2020`). The ring size and alignment are not established.
@@ -164,6 +172,14 @@ the same as the public `revo.h`; the **bit-banging itself is established from th
   4 `0xff`, then register 0 again `0x0f`. Chip 2, in order: register 1 `0x02`, 0 `0x06`, 2 `0x0e`, 3 `0x01`,
   4 to 9 `0xff` each, 10 `0x00`, then register 1 again `0x03`. The function ends with `mad_i2s_mute(ctx, 0)` and
   `mad_gpio_mute(ctx, 0)`.
+- **What a rate change does when CCS05 bit 7 is clear (established).** `mad_set_rate` still writes the rate code, but skips
+  the mute, the 128x bit, the `PRST#` pulse and every converter write (`0x22bc`, `0x22e4`).
+- **Every converter register is rewritten after the pulse (established, `0x2368` to `0x24f4`).** In order: chip 1 register 0
+  `0x0c`, 1 (speed), 2 `0x00`, 3 and 4 (shadow attenuation), 0 `0x0f`; chip 2 register 1 `0x02`, 0 `0x06`, 2 (speed),
+  3 `0x01`, 4 to 9 (shadow attenuation), 10 `0x00`, 1 `0x03`; then the earlier mute state is restored. So nothing IRIX
+  does depends on a converter register surviving the reset.
+- **Idle levels (established as IRIX's use).** Each frame starts with data low and clock high before the select is
+  asserted, ends with the clock high, and `deassert` leaves all three selects high (`0x28d8`, `0x2a34`).
 - **Mute line polarity (established for the driver, inferred for the board).** `mad_gpio_mute(ctx, m)` writes GPIO 22 as
   `m == 0` (`0x2a64`, `sltiu a2,a1,1`): 1 when unmuting, 0 when muting. The public Linux `revo.h` (commit
   `db2ddb87143519e20a95aa36c60b36107b736a58`) says the same: bit 22 `0 = all mute, 1 = normal operation`. `mad_i2s_mute` (0x2a88)
@@ -188,8 +204,12 @@ the same as the public `revo.h`; the **bit-banging itself is established from th
 ## The AC'97 variant (inferred to be unused by the DM8)
 
 If the sub-device check fails, `mad_create_subsys` writes AC'97 registers `0x18`, `0x1a`, `0x0e` and `0x1c` (`mad_ac97_write`,
-`0x306c`) through MT bytes `0x04` (index), `0x05` (command/status) and halfword `0x06` (data), polling status bits `0x30` and `0x08`
-before and bit `0x20` after, 65536 loops each. **Established** (code read). Which board takes this path is **unknown**; the DM8
+`0x306c`) through MT bytes `0x04` (index), `0x05` (command/status) and halfword `0x06` (data). **Established** (code read):
+before a cycle the driver waits for MT05 bits 4 and 5 to clear and bit 3 (codec ready) to read 1; it writes the AC'97
+register number itself to MT04, then the data, then MT05 with bit 5 set, and waits for bit 5 to clear. A read
+(`mad_ac97_read`, `0x3158`) sets bit 4 instead, waits for it to clear and takes the halfword at MT06, returning `0xffff`
+if it never clears. Each wait is bounded at 65536 counts and a timeout before a cycle is ignored. The only reads are
+`mad_ac97_mute`'s (`0x1adc`), of codec registers 2 and 4, which it writes back with bit 15 changed. Which board takes this path is **unknown**; the DM8
 manual's connector list (mic, line in, three line outs, headphone) is the Revolution 7.1 shape. A photograph or schematic of the card that carries an AC'97 codec would settle it.
 
 ## Tezro placement
@@ -242,17 +262,26 @@ A sibling statement is never **established** for this chip; where the page leans
 - **Established.** `INTA#` is open drain. `REQ#` and `GNT#` are the only arbitration pins (p. 2-3).
 - **Established.** The two register windows are I/O-space BARs.
 - **Established.** CCS registers take byte, word and dword access. The datasheet gives no widths for MT registers. Drivers use byte, word and
-  dword accesses at the map offsets; that is an expectation from the public driver, so the rule itself is unknown. A read and write of an MT register at each width on a real part would settle it.
+  dword accesses at the map offsets; that is an expectation from the public driver. IRIX also uses byte, halfword and word accesses (established, the multitrack table
+  above), so a model has to take all three. Unknown: what a width no driver uses on a given register does; a read and write of
+  each MT register at each width on a real part would settle it.
 
 ### Reset and power
 
 - **Established.** "Default Value" is the value after PCI `RST#` (pp. 3-7, 4-3).
 - **Established.** D3hot to D0 resets the whole chip, configuration space included (p. 3-7): the PCI header (command register, base address registers, interrupt line) goes back to its reset values as well as the CCS and MT registers, so a guest that powers the card down and up must size and assign the BARs again. (Asked by the Tezro model; the datasheet words are "the whole chip", not a list of registers.)
-- **Established.** D2 and D3hot power down the blocks selected by CCS1C. A write of D1 (`01`) is not supported; the response is not stated.
+- **Established.** D2 and D3hot power down the blocks selected by CCS1C. D1 is not supported ([Power states](#power-states)).
 - **Unknown.** What CCS00 bit 7 (soft reset) leaves untouched, and whether the strapped bits reset. The datasheet says nothing about it.
   The VT1720 sibling states that its soft reset keeps the PCI configuration registers, CCS00 and CCS04 to CCS07, rereads the EEPROM and
   pulses `PRST#` (VT1720 datasheet p. 27). That is a different chip, so it stays unknown here; the sibling reading is a working guess
   only (**inferred**). The bit's write-1-then-write-0 use matches the VT1720 text and the public Linux driver, but whether it self-clears is not stated for this chip. Would be settled by a later Envy24HT datasheet or a soft reset on a real part.
+
+### Power states
+
+- **Inferred** (from the PCI Bus Power Management rules the chip's capability claims to follow). Outside D0 the two I/O
+  windows do not answer, only configuration space does; a write of the unsupported state D1 completes and leaves the state
+  unchanged. So there are no register values to reproduce in D2 or D3hot. Which blocks stop in D2 and D3hot is set by CCS1C
+  (established, p. 3-7).
 
 ### MPU-401 UART and power down (CCS0A to CCS0E, CCS1C)
 
@@ -296,9 +325,16 @@ A sibling statement is never **established** for this chip; where the page leans
   value when it reaches zero, so the buffer wraps (p. 4-19).
 - **Inferred.** The buffer limits the field widths imply, assuming the dword unit: about 2 MiB for the interleaved engine and 256 KiB for
   the stereo engines.
-- **Unknown.** Whether the terminal count reloads after zero, and what its register reads back. The datasheet does not say. A read of a terminal-count register on a real part after the count runs out would settle it.
+- **Inferred.** The terminal count reloads and interrupts again every interval: the public Linux driver
+  writes it once, at prepare (`ice1724.c` `snd_vt1724_pcm_prepare`), and expects an interrupt each period. IRIX never writes it.
+- **Unknown.** What a terminal-count register reads back. The datasheet lists it as write-only and neither driver reads it, so
+  nothing depends on the value; a read on a real part would settle it.
 - **Unknown.** The record burst length. The playback stereo burst is eight cycles, and record is assumed to match (inferred). A bus trace of a record burst would settle it.
-- **Unknown.** The converter output while a stream is stopped, and what stopping mid-buffer does to the address and the count. A measurement of the converter output on a real board would settle it.
+- **Unknown.** The converter output while a stream is stopped, and what the address and count read after a stop mid-buffer.
+  No software depends on the latter: IRIX and Linux both write address and count again before a restart. A measurement on a real
+  board would settle both.
+- **Inferred.** A pause (MT1B) holds the position and resume continues from it: Linux pauses and
+  resumes a stream without rewriting its address or count.
 - **Unit (resolved).** The datasheet gives the playback and record counts as dwords less one (pp. 4-19, 4-22). `mad_start_dma` (`0xe48`, read in full) zeroes the buffer with a byte length of `count << 2` and stores `count - 1` in the count register of whichever stream it starts (`0xf48`, `0xf94`, `0xfc8`), so the driver's count is in dwords and the register unit is dwords less one (**established**). That the zeroed length is the whole buffer is **inferred** from the call's argument. Linux (`ice1724.c`, lines 827 to 829 at the commit named under the public-driver cross-check), OpenBSD (`envy.c`, line 2137) and FreeBSD
   (`envy24ht.c`, lines 2082 to 2083) all write dwords less one.
 - **Inferred.** The IRIX driver never writes a terminal-count register and polls the position instead. The notes show no such write.
@@ -328,7 +364,8 @@ A sibling statement is never **established** for this chip; where the page leans
 - **Established (converter datasheets, not the ICE1724).** The converter frame is 16 bits: two chip address bits, a fixed write bit, a
   five-bit register address and eight data bits, most significant bit first. Converters take no reads. A write is latched on the rising
   clock edge and takes effect when the select rises. The minimum clock period is 200 ns. The converters ignore writes while their power-down
-  pin is low or master clock is absent. The idle levels of the clock and select between frames are not stated.
+  pin is low or master clock is absent. The converter datasheets state no idle level for the clock and select between
+  frames; IRIX idles both high (above).
 - **Inferred.** The MT05 bit 7 pulse resets the converters in I2S mode, and the converter reset pins are wired to `PRST#`. The datasheet
   does not say this. Both drivers rewrite every converter register after the pulse.
 - **Expectation (public Linux Revolution board table; IRIX use observed).** GPIO 1 (mask `0x02`) is CCLK, idle high. GPIO 2 (`0x04`) is CDIN, serial data in, unused. GPIO 3 (`0x08`) is CDOUT. GPIO 4 (`0x10`) is CS0, the ADC chip select on the 5.1 board only, deasserted high with the other selects. GPIO 5 (`0x20`) is CS1, the front DAC (AK4381). GPIO 6 (`0x40`) is CS2, the surround DAC (AK4355). GPIO 22 is mute: 0 mutes everything, 1 is normal. IRIX drives bits 1, 3, 5, 6 and 22 and deasserts bit 4 high with the rest. The AK5380 has no control port, which is why bit 4 is not an ADC select on the 7.1 board (inferred). Unknown: whether the DM8 wires GPIO 4 to anything; a DM8 schematic or a board photograph would settle it.
@@ -414,7 +451,18 @@ count) registers? What the driver sends is established; what the chip does is in
 
 ## Output gain table
 
-Established (IRIX 6.5.30 IP35 `mad_dd.o`, SHA-256 above): `mad_revo_logtolin` is a 256-byte table in the `.data` section at offset `0x1fa8`. `mad_set_i2s_analog_gain` (`0x1b84`, read in full) takes the register value that the kernel's DSP gain helper returns for a requested gain, adds `0x9f` modulo 256, uses the sum as the index and writes the byte to chip 1's attenuation registers 3 and 4 (one per channel, at most two). Chip 2 does not use the table: its registers 4 to 9 (channels 3 to 8) get that sum, `(value + 0x9f) & 0xff`, directly. The helper is `kdsp_db_gain_to_regval`, which lives in the kernel's `kdsp.a`, not in `mad_dd.o`. Read as machine code it clamps the requested gain to a per-control range held in a descriptor, takes the offset from the range minimum, adds the control's register base and a one-step adjustment, and reverses the result when the control's direction flag and the request disagree; the DM8 output descriptor's range values were not read, so the dB step per register value is unknown (established; route: read the descriptor `mad_dd.o` registers for the I2S gain control). The contents, indexed by that sum (row is the high nibble; bytes checked against the object's `.data`):
+Established (IRIX 6.5.30 IP35 `mad_dd.o`, SHA-256 above). `mad_set_i2s_analog_gain` (`0x1b84`, read in full) turns a
+requested gain into a register value `v` with the kernel's `kdsp_db_gain_to_regval`, forms `(v + 0x9f) & 0xff`, and uses it
+two ways: chip 1's attenuation registers 3 and 4 get `mad_revo_logtolin[sum]` (the 256-byte table at `.data` `0x1fa8`),
+and chip 2's registers 4 to 9 get the sum itself. The most negative 64-bit gain writes `0x00`, which mutes.
+
+The output gain control runs from -48 dB to 0 dB in 0.5 dB steps: `mad_create_interfaces` (`0x7d8`) builds that range and
+the Revolution path's analog-out gain parameter points at it (`.data` `0x690`, relocated to the third descriptor). So `v`
+is 0 to 96 and the sum 159 to 255, which on the AK4355's `(n - 255) / 2` dB scale is exactly -48 to 0 dB; the table holds
+the same levels as linear amplitude for the AK4381 (inferred from the two converter datasheets). The AC'97 path's ranges are
+0 to 22.5 dB for the inputs and -46.5 to 0 dB for the output, both in 1.5 dB steps.
+
+The contents, indexed by that sum (row is the high nibble; bytes checked against the object's `.data`):
 
 ```
 00: 00 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01
@@ -427,7 +475,8 @@ e0: 2b 2d 30 33 36 39 3c 40 44 48 4c 51 55 5a 60 66
 f0: 6c 72 79 80 87 8f 98 a1 aa b5 bf cb d7 e3 f1 ff
 ```
 
-Index 0 is silence and index 255 is `0xff`. Above about index 0xa0 the values rise geometrically, about 6 percent per step near the top. Inferred, from the converter datasheets: the AK4381's attenuation register is linear in amplitude (`20 log10(ATT / 255)`), so a table that grows exponentially with level turns a roughly logarithmic volume knob into that register. The AK4355's register is a 0.5 dB step count instead ([AK4355 page](../ak4355/README.md#audio-data-and-arithmetic)); the driver does not feed this table to chip 2, which gets the offset value as is (established).
+Index 0 is silence and index 255 is `0xff`. Above about index `0xa0` the values rise about 6 percent per step, which is
+0.5 dB ([AK4355 scale](../ak4355/README.md#audio-data-and-arithmetic)).
 
 ## Questions
 
@@ -489,25 +538,34 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 2968f71f4f19 on 2026-12-24: 1 gaps fixed, 11 hardware-only, 21 model approximations listed below.
-- Soft reset (CCS00 bit 7) keeps CCS04 to CCS07 as the VT1720 sibling does, but unlike it reloads no EEPROM and does not hold the chip in reset; the bit does not self-clear.
-- EEPROM image is Revolution-shaped and invented beyond the subsystem pair; the 49.152 MHz crystal and GPIO bytes have no board evidence.
-- CCS07 bit 6 is held at 0, so the model reports no S/PDIF transmitter on the DM8.
-- PRST# (MT05 bit 7) reaches no converter; the PDN pin wiring is unknown.
-- Every complete converter frame is accepted; writes are not ignored while PDN is low.
-- Converter CCLK and select idle high, which the datasheet does not state (Linux expectation).
-- Rate code 13 (1101) keeps the previous rate.
-- MT01 bit 4 is ignored; the crystal and the 128x/256x ratio do not change timing, and the code 12, 13 and 15 clock paths (code 12 inferred above, 13 and 15 unknown) are not modelled.
-- Terminal-count registers read zero, are write-only, and reload and repeat.
-- Undefined bytes inside a wider access (MT14 bits 31:24, CCS1B) read 0, ignore writes and are not logged.
-- MT register access width: any 1-to-4-byte access is served in one step.
-- Underrun and overrun flags are set only by a failed bus transfer; pacing never underruns, a failed playback fetch plays silence and a failed record write is lost.
-- I2C transfers complete at once; a transfer to a silent address is logged, CCS12 is left alone, and there is no NAK.
-- GPIO input bits read 1 (the pull-up); the input level is inferred only.
-- CCS1C bit 0 stops every DMA engine; register access while a clock is stopped is not modelled.
-- PCI D1 is refused and the I/O BARs close outside D0, so D2 and D3hot register answers are not modelled.
-- MT3C resets to 0000 where the datasheet gives x000 (the register file lists the reset as unknown).
-- The ac97 variant's codec is a zero-reset register file with codec ID 0 only; its part is unknown.
-- The AC'97 index ignores MT04 bit 0 (decode is (MT04 & 0x7e) >> 1).
-- MT2C routing stores its value with no effect, the MPU-401 UART does nothing, and peak meters read zero, against the established MT3F read.
-- A masked MT00 source does not latch, so an event while masked is lost (inferred; nothing states it).
+Last read at fccd98143ace on 2026-12-28, against this page, the pages it links, QEMU `sgi-origami` 470ea4fa985a
+(`hw/audio/sgi-dm8.c`) and the DM8 manual page: 11 gaps fixed (position registers per direction, converter writes without
+the I2S flag, the full rewrite after a rate change, clock and select idle levels, AC'97 cycle handshake, output gain range,
+terminal-count reload, pause and stop, MT access widths, power states and the names), 12
+hardware-only, 7 model approximations listed below.
+
+Hardware-only gaps, each needing a board, a capture or a later datasheet:
+
+- The DM8's EEPROM image, subsystem vendor, crystals and `SPDTX` strap.
+- Which converters the DM8 carries, how `PRST#`, `PDN`, GPIO 4 and the mute line are wired, and the converter output while
+  a stream is stopped.
+- The Tezro tower's codec, subsystem ID and place behind the bridge.
+- What the soft reset (CCS00 bit 7) keeps, rereads or holds.
+- What rate code 13 selects and the clock path for code 15.
+- Terminal-count read-back, and the address and count after a mid-buffer stop.
+- What a stream does after an underrun, overrun or master abort.
+- I2C NAK and silent-device behaviour.
+- Whether a masked interrupt source latches.
+- PCI burst commands and the record burst length.
+- MT access at widths no driver uses, and unassigned MT bytes.
+- What register accesses do while CCS1C has stopped a block's clock.
+
+Model approximations:
+
+- Soft reset follows the VT1720 sibling except that it reloads no EEPROM and does not hold the chip in reset.
+- The EEPROM image is a Revolution-shaped stand-in with a 49.152 MHz crystal; `CCS07` bit 6 reads 0.
+- Every complete converter frame is accepted, and `PRST#`, attenuation, mute and converter reset do not affect the samples.
+- Rate code 13 keeps the previous rate; MT01 bit 4 (external master clock) and the 128x/256x ratio do not change timing.
+- MT2C routing, the MPU-401 UART and the peak meters do nothing, though this page and the register file give their behaviour.
+- Underrun and overrun flags come only from a failed bus transfer, and I2C transfers complete at once with no NAK.
+- The `ac97` variant's codec is a register file that resets to zero, with codec ID 0 only.
