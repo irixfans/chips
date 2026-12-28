@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 bf0f537c529b92d40fc91a76f7ae782d67e8f6290c81ea03dd4ffb5bcac01ec9 */
+/* input sha256 0254cee21807a68f954bedce3c99f5afd95a3dd22152bc6e913a010782733115 */
 /* IOC3 registers outside the census */
 #ifndef IOC3_GEN_H
 #define IOC3_GEN_H
@@ -567,8 +567,8 @@
 
 #define IOC3_GPCR_S_MICROLAN_ROUTE_BIT               0x200000u /* inferred */
 #define IOC3_GPCR_S_NIC_ENABLE_WORD                  0x200000u /* inferred */
-#define IOC3_GPPR_LIGHTBAR_RED_PIN                   0x1u /* inferred */
-#define IOC3_GPPR_LIGHTBAR_WHITE_PIN                 0x0u /* inferred */
+#define IOC3_GPPR_LIGHTBAR_RED_PIN                   0x1u /* established */
+#define IOC3_GPPR_LIGHTBAR_WHITE_PIN                 0x0u /* established */
 #define IOC3_GPPR_MEANINGFUL_MASK                    0x1ffu /* inferred */
 #define IOC3_GPPR_MICROLAN_PIN                       0x8u /* inferred */
 #define IOC3_GPPR_PHY_RESET_PIN                      0x5u /* inferred */
@@ -585,7 +585,7 @@
 #define IOC3_INT_OUT_PIN0_ROUTE_BIT                  0x100000u /* inferred */
 #define IOC3_INT_OUT_PULSE_TICKS                     0x3u /* inferred */
 #define IOC3_INT_OUT_STATE_BIT                       0x80000000u /* inferred */
-#define IOC3_INT_OUT_TICK_NS                         0x1e78u /* inferred */
+#define IOC3_INT_OUT_TICK_NS                         0x1e78u /* established */
 #define IOC3_PORT_CTL_CARRIER_REQ_BIT                0x40000u /* inferred */
 #define IOC3_PORT_CTL_CTS_REQ_BIT                    0x80000u /* inferred */
 #define IOC3_PORT_CTL_FLOW_CTL_BIT                   0x20000u /* inferred */

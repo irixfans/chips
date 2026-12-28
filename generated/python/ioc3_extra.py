@@ -1,7 +1,7 @@
 """generated from devices/ioc3/registers-extra.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 bf0f537c529b92d40fc91a76f7ae782d67e8f6290c81ea03dd4ffb5bcac01ec9
+input sha256 0254cee21807a68f954bedce3c99f5afd95a3dd22152bc6e913a010782733115
 IOC3 registers outside the census"""
 
 UNIT = 'ioc3_extra'

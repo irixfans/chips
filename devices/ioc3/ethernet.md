@@ -73,6 +73,12 @@ error 0, framing 1, code 2, invalid preamble 3, length low three bits 14:12 and 
 enable) set the engine extends any frame it assembles shorter than 60 bytes to 60 with zeros and reports the padded length; two of the three drivers pad in software and leave the bit inert, while the third sets it
 and never pads in software (established).
 
+In MAC loopback (`EMCR` bit 17) the status word reads all zeros apart from the carrier-seen bit, and the byte count is the
+transmitted length with no FCS added; through the PHY or a cable the
+status word reports a good packet and the count includes the FCS (**established**, the IP30 PROM test and IRIX diagnostic
+expectations). The IP30 PROM test writes the receive produce index only after `tx_empty` and then expects every frame, so the
+MAC holds looped frames until buffers are posted (**inferred**).
+
 Overflow of the receive ring or buffer RAM raises `rx_oflo` or `rx_buf_oflo`; the exact condition is **inferred** from the names.
 
 ## MAC control and interrupt bits
@@ -86,15 +92,24 @@ Field tables: `EMCR_FORMAT`, `EISR_FORMAT`. Notes the tables cannot carry:
 - **Receive timer and threshold.** The receive-timer source fires only after software arms the timer with bit 31 of the
   produce-index write. The IRIX driver writes `ERTR` 0 at init ("interrupt at once") and later an adaptive value capped at
   100; the public Linux driver writes 0; OpenBSD says in a comment that it wants an interrupt immediately on reception.
-  **Established** that all three program 0 initially. **Unknown:** the unit of `ERTR` (an 11-bit count) and what the chip does
-  while it counts; settled by the IOC3 specification, or by timing receive interrupts on hardware with `ERTR` non-zero. The
-  serial receive timer is different and is known: see "Serial receive timer" on the [peripherals page](ports.md).
-- **Receive threshold.** `ERCSR` bits 8:0 hold a buffer count. IRIX writes its buffer count divided by a tunable and treats the source only as "go and drain the ring". Driver evidence favours "free buffers fell to the count" over "frames delivered reached the count" (**inferred**): Linux sets 15 of 64 buffers and OpenBSD sets one below the number it supplies, commenting that it fires when the available descriptors reach the limit. The exact at-or-below comparison is **unknown**; the IOC3 specification or a controlled test on hardware would settle it.
+  **Established** that all three program 0 initially. `ERTR` counts in units of 7.68 microseconds (**established**: the IRIX
+  6.5.7 Ethernet driver's tunable `ef_rxdelay`, default 26; 7.68 microseconds is 256 PCI clocks of 30 ns). **Unknown:** what
+  starts the count; settled by timing receive interrupts on hardware with `ERTR` non-zero. The serial receive timer is
+  different: see "Serial receive timer" on the [peripherals page](ports.md).
+- **Receive threshold.** `ERCSR` bits 8:0 hold a buffer count. IRIX writes its buffer count divided by a tunable and treats
+  the source only as "go and drain the ring". Linux sets 15 of 64 buffers and calls it a low watermark; OpenBSD sets one below
+  the number it supplies and says it fires when the available descriptors reach the limit. The shipped IP30 PROM Ethernet test
+  (`pon_enet`; `IP30prom.bin` sha256 `ee4722ca6f9b821ffadf156346c4d69bf5be71fc4b911cee75e36a1f51a49972`, `ercsr` store at
+  `0x9fc3991c`, wait loop at `0x9fc39d64`) sets `0x1ff`, posts 127 buffers, receives 10 looped frames and fails on any status
+  bit but `tx_empty`. So the source is not a level that holds whenever free buffers are at or below the count (**inferred**). A
+  rule that raises it when the free count falls to the value satisfies all of them. The exact rule is **unknown**; a
+  controlled test on hardware would settle it.
 - **Fatal sources.** IRIX reinitialises the interface on `rx_oflo`, `rx_buf_oflo`, `rx_mem_err`, `rx_par_err`,
   `tx_buf_uflo`, `tx_mem_err` and `tx_par_err`. It only counts `tx_rtry`, `tx_ex_def`, `tx_lcol` and `tx_giant`, and reads the
   counter register on `tx_coll_wrap` and `tx_defer_wrap`. **Established.**
-- **`tx_empty`** is never enabled by IRIX, and no shipped software reads it. **Unknown** when it fires beyond its name (ring
-  consume index reaches produce index is the obvious reading, **inferred**).
+- **`tx_empty`** is never enabled by IRIX or Linux. The IP30 PROM's `pon_enet` test and the IP30 loopback diagnostic enable it
+  alone, write the transmit produce index and wait for it (**established**, PROM and IRIX source). So it is raised once the
+  posted descriptors have been sent (**inferred**: consume index has reached produce index).
 - **`ETCDC`** is read by IRIX at reset and on the two wrap interrupts, and the counts are added to running totals, which
   only works if a read clears it (**inferred** from that use; the Linux driver reads it with the comment "clear on read" at reset and adds its collision field into its statistics on the wrap interrupt, `ioc3-eth.c` lines 293 and 731). The write response is **unknown**.
 - **`ETCDC` and `EBIR` while the MAC is stopped.** IRIX 6.5.30's register diagnostic resets MAC control, polls for arbiter idle,

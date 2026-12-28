@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "bf0f537c529b92d40fc91a76f7ae782d67e8f6290c81ea03dd4ffb5bcac01ec9",
+ "input_sha256": "0254cee21807a68f954bedce3c99f5afd95a3dd22152bc6e913a010782733115",
  "schema": "defs-flat/1",
  "source": "devices/ioc3/registers-extra.toml",
  "profile": "public",
@@ -1395,7 +1395,7 @@
    "name": "GPPR_LIGHTBAR_RED_PIN",
    "value": 1,
    "count": 1,
-   "grade": "inferred"
+   "grade": "established"
   },
   {
    "unit": "ioc3_extra",
@@ -1403,7 +1403,7 @@
    "name": "GPPR_LIGHTBAR_WHITE_PIN",
    "value": 0,
    "count": 1,
-   "grade": "inferred"
+   "grade": "established"
   },
   {
    "unit": "ioc3_extra",
@@ -1539,7 +1539,7 @@
    "name": "INT_OUT_TICK_NS",
    "value": 7800,
    "count": 1,
-   "grade": "inferred"
+   "grade": "established"
   },
   {
    "unit": "ioc3_extra",

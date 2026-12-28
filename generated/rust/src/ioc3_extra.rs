@@ -1,7 +1,7 @@
 // @generated from devices/ioc3/registers-extra.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 bf0f537c529b92d40fc91a76f7ae782d67e8f6290c81ea03dd4ffb5bcac01ec9
+// input sha256 0254cee21807a68f954bedce3c99f5afd95a3dd22152bc6e913a010782733115
 // IOC3 registers outside the census
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -1337,8 +1337,8 @@ pub mod micr_format {
 }
 pub const GPCR_S_MICROLAN_ROUTE_BIT: u32 = 0x200000; // inferred
 pub const GPCR_S_NIC_ENABLE_WORD: u32 = 0x200000; // inferred
-pub const GPPR_LIGHTBAR_RED_PIN: u32 = 0x1; // inferred
-pub const GPPR_LIGHTBAR_WHITE_PIN: u32 = 0x0; // inferred
+pub const GPPR_LIGHTBAR_RED_PIN: u32 = 0x1; // established
+pub const GPPR_LIGHTBAR_WHITE_PIN: u32 = 0x0; // established
 pub const GPPR_MEANINGFUL_MASK: u32 = 0x1ff; // inferred
 pub const GPPR_MICROLAN_PIN: u32 = 0x8; // inferred
 pub const GPPR_PHY_RESET_PIN: u32 = 0x5; // inferred
@@ -1355,7 +1355,7 @@ pub const INT_OUT_MODE_SQUARE: u32 = 0x7; // inferred
 pub const INT_OUT_PIN0_ROUTE_BIT: u32 = 0x100000; // inferred
 pub const INT_OUT_PULSE_TICKS: u32 = 0x3; // inferred
 pub const INT_OUT_STATE_BIT: u32 = 0x80000000; // inferred
-pub const INT_OUT_TICK_NS: u32 = 0x1e78; // inferred
+pub const INT_OUT_TICK_NS: u32 = 0x1e78; // established
 pub const PORT_CTL_CARRIER_REQ_BIT: u32 = 0x40000; // inferred
 pub const PORT_CTL_CTS_REQ_BIT: u32 = 0x80000; // inferred
 pub const PORT_CTL_FLOW_CTL_BIT: u32 = 0x20000; // inferred

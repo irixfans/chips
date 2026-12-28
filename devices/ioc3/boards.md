@@ -8,7 +8,7 @@ hardware summary whose underlying capture or table was not re-read here; they ar
 
 IRIX 6.5.30 does not read the PCI subsystem identity (Linux does; see "Board identities by PCI subsystem" on the chip page).
 It keeps an eight-bit enable word per IOC3 and sets it from the board's record. Bit meanings, from the IOC3 header's
-sub-device list and the attach tests on the chip page: 0 Ethernet, 1 generic I/O, 2 one-wire, 3 keyboard and mouse, 4 serial
+sub-device list and the attach tests on the chip page: 0 Ethernet, 1 generic I/O, 2 one-wire (`nic`), 3 keyboard and mouse, 4 serial
 port A, 5 serial port B, 6 parallel port, 7 real-time interrupt. Bits 1 and 2 are not tested on the attach path of the
 objects read. The word comes from the routine that matches the board part prefix. **Established** (IRIX 6.5.30 IP27 kernel
 disassembly for the routines, prefixes and words; the header for the bit names, which is **inferred** to be the same list in 6.5.30).
@@ -22,16 +22,19 @@ disassembly for the routines, prefixes and words; the header for the bit names, 
 | MENET | 030-0873- | devices 0 to 2 `0x31`, device 3 `0x01` | Ethernet, ports A and B (device 3: Ethernet only) | 4, 5, 6 for devices 0 to 2; none for device 3 |
 | Cad Duo PCI card | 030-1155- | the card's slot, `0x09` | Ethernet, keyboard and mouse | the slot's line B rule below |
 | Dual-serial PCI card | 030-1657-, 030-1664- | the card's slot, `0x30` | ports A and B | the slot's line B rule below |
-| Origin 3000 I-brick base I/O | path contains `Ibrick/xtalk/15/pci/4` | path match, `0x91` | Ethernet, port A, real-time (bits 0, 4, 7) | not examined |
-| Origin 300 IO-8 | 030-1673- (Linux) | XBridge device 4 | no IRIX word read; Linux's fall-through enables Ethernet and PS/2 only | 0 |
+| Origin 3000 I-brick base I/O | path contains `Ibrick/xtalk/15/pci/4`, any other board class | path match, `0x91` | Ethernet, port A, real-time (bits 0, 4, 7) | not examined |
+| Fuel | the same path, board class `0x4000` | path match, `0x79` | Ethernet, keyboard and mouse, ports A and B, parallel | not examined |
+| Origin 300 IO-8 | the same path, board class `0x8000`; Linux: 030-1673- | XBridge device 4, `0xb1` | Ethernet, ports A and B, real-time (Linux's fall-through: Ethernet and PS/2) | 0 |
 | Octane system board | 030-0887-, 030-1467- (Linux) | Bridge device 2, IRIX word `0x7f` | IRIX: all but the real-time bit (Ethernet, generic I/O, one-wire, PS/2, ports A and B, parallel), set by the platform startup code with no part-prefix match (IP30 kernel call, `li a2,127`); Linux enables Ethernet, ports A and B, PS/2 and the lightbar | 4 |
 
 Sources and ratings by column:
 
 - **Words and prefixes.** Established for Origin 200, BaseIO, BaseIO-G, MIO, MENET, the two PCI cards and the I-brick path
   (attach and board-record routines of the IP27 kernel, read as stores of the word per matched prefix; the `0x91` path match
-  is in `ioc3_attach`, which is why the Open list no longer lists it). The Origin 300 and Octane rows give Linux's per-identity population, established; what IRIX enables there is **unknown** from the objects read (the IP35 and IP30 attach code builds the word
-  from the same routines, not re-read for this table).
+  is in `ioc3_attach`, which is why the Open list no longer lists it). The IP35 kernel has no part-prefix callback for `030-1673-`; its `ioc3_attach` picks `0x79`, `0xb1` or `0x91` under the path
+  match by the node's board class, bits 15:12 of the word at `0x9000000034000000` plus the node
+  ([the IOC3 masks page](../../platforms/ip34/ioc3-masks-and-driver-expectations.md), established; that the Fuel and Origin 300
+  paths contain `Ibrick` is inferred from the classes it covers). The same build calls `pckm_attach` only for class `0x4000`.
 - **`0x91` is selected by the path `Ibrick/xtalk/15/pci/4`.** That is the IOC3 on PCI device 4 behind XBridge widget 15 of an
   Origin 3000 I-brick (IO7 base I/O). **Established** from the shipped IRIX 6.5.30 kernel objects: the path string is in the
   `ioc3.o` of each of the IP27, IP30 and IP35 builds (file offsets `0x3350`, `0x2f10` and `0x34f8`), and `ioc3_attach` in the IP27
@@ -66,7 +69,7 @@ Sources and ratings by column:
 - **Where the PROM keeps its prefix table.** The IP27 PROM payload shipped with IRIX 6.5.30 holds the board part prefixes the classifier at `0x1fc41538` compares against as sixteen-byte, NUL-padded strings from `0x1fc70fe8` (`030-1250-`, `030-1252-`, `030-0734-`, `030-1124-`, `030-0872-`, `030-1243-`, `030-1281-`, `030-0873-` and on to `030-0956-` at `0x1fc71108`). The classifier forms each pointer as a constant base plus a multiple of sixteen starting at offset `0x3000` from it (established, disassembly; the table is a PROM list, separate from the kernel's callbacks above).
 - **IRIX names a PCI card's vertex `pci/N` whatever its board record holds.** The Cad Duo's Ethernet card and the dual-serial card both sit under `.../xtalk_pci/pci/1` on the model; the dual-serial card's dash number, revision and name reach only the `hinv -mv` text, not the path (established, IRIX 6.5.30; observed on the model).
 - **When the chip's own record is read.** `ioc3_attach` reads the IOC3's own one-wire record, and so reaches the two PCI-card rows, only when the chip's hardware-graph path contains neither `baseio` nor `menet`; a BaseIO's or a MENET's IOC3s are described only by their Bridge's record (established).
-- **Which interrupt the SuperIO function takes.** `ioc3_intb_needed` is true when the word has any bit of `0xfa` set, that is any function but Ethernet and bit 2; only then does `ioc3_attach` allocate the second (SuperIO) interrupt. What bit 2 means is unknown: the parallel-port object `ecpplp.o` has a `plpwtimeout` routine (inventory row only; its bit 2 use was not read), which is where to look. The MENET's device 3 case is on [the MENET page](../menet/README.md). Where the Bridge-record routine declared a second slot (`pcibr_hints_dualslot`), IRIX takes it from the second slot's line, Bridge pin the second slot's number; otherwise from line B of the chip's own slot, except that a chip with no Ethernet and no dual-serial identity string takes line A (the 6.5.30 object; the 6.5.7 source gives line A to every chip without Ethernet, see the line rule above). Line B reaches pin `slot ^ 4` (Linux `bridge_probe` default mapping). The dual-slot pins agree with Linux's overrides for the Origin 200 board (pin 3) and BaseIO (pin 4) and with its `slot ^ 4` default for MENET (established).
+- **Which interrupt the SuperIO function takes.** `ioc3_intb_needed` is true when the word has any bit of `0xfa` set, that is any function but Ethernet and bit 2; only then does `ioc3_attach` allocate the second (SuperIO) interrupt. Bit 2 is the one-wire sub-device (`ioc3_subdev_nic` in the IRIX header, established); no attach path read tests it. The MENET's device 3 case is on [the MENET page](../menet/README.md). Where the Bridge-record routine declared a second slot (`pcibr_hints_dualslot`), IRIX takes it from the second slot's line, Bridge pin the second slot's number; otherwise from line B of the chip's own slot, except that a chip with no Ethernet and no dual-serial identity string takes line A (the 6.5.30 object; the 6.5.7 source gives line A to every chip without Ethernet, see the line rule above). Line B reaches pin `slot ^ 4` (Linux `bridge_probe` default mapping). The dual-slot pins agree with Linux's overrides for the Origin 200 board (pin 3) and BaseIO (pin 4) and with its `slot ^ 4` default for MENET (established).
 - **Where Linux and IRIX disagree.** Linux's `drivers/mfd/ioc3.c` gives BaseIO-G (`0xc300`) and the Origin 200 system board no parallel port, gives the Cad Duo fall-through no serial ports, and treats every unmatched identity, including IO7, IO8 and IO9, as a Cad Duo. IRIX's words are what an IRIX guest brings up; Linux's populations are narrower (established).
 
 

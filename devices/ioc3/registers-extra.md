@@ -1,7 +1,7 @@
 <!-- generated from devices/ioc3/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 bf0f537c529b92d40fc91a76f7ae782d67e8f6290c81ea03dd4ffb5bcac01ec9 -->
+<!-- input sha256 0254cee21807a68f954bedce3c99f5afd95a3dd22152bc6e913a010782733115 -->
 
 # IOC3 registers outside the census
 
@@ -323,8 +323,8 @@ MII management control micr (0x148). Read data is in midr_r (0x14c) and write da
 |---|---|---|---|---|
 | `GPCR_S_MICROLAN_ROUTE_BIT` | 0x200000 | inferred | public mainline Linux IOC3 header; names not re-read in this import | Pin-control bit 21: routes the MicroLAN engine to GPIO pin 8. Nothing on the one-wire bus works until it is set. |
 | `GPCR_S_NIC_ENABLE_WORD` | 0x200000 | inferred | Linux arch/mips/include/asm/sn/ioc3.h: GPCR_MLAN_EN is 0x00200000, enabling the one-wire control register on pin 8. That the IRIX one-wire routine stores exactly this word to gpcr_s was not re-read from the kernel binary | The value the one-wire routine stores to gpcr_s. |
-| `GPPR_LIGHTBAR_RED_PIN` | 0x1 | inferred | public mainline Linux LED and multifunction drivers (Octane system board only) | Pin 1, red fault lamp, active high. |
-| `GPPR_LIGHTBAR_WHITE_PIN` | 0x0 | inferred | public mainline Linux LED and multifunction drivers (Octane system board only) | Pin 0, white lamps. Polarity not measured. |
+| `GPPR_LIGHTBAR_RED_PIN` | 0x1 | established | IRIX source, IP30 lamp routine; public mainline Linux LED driver | Pin 1, fault lamps (red per Linux, amber in IRIX), lit by writing 1 (Octane system board only). |
+| `GPPR_LIGHTBAR_WHITE_PIN` | 0x0 | established | IRIX source, IP30 lamp routine; public mainline Linux LED driver | Pin 0, normal lamps (white per Linux, green in IRIX), lit by writing 1 (Octane system board only). |
 | `GPPR_MEANINGFUL_MASK` | 0x1ff | inferred | public Linux and OpenBSD IOC3 headers; names not re-read in this import | Pin data bits 8:0. Pins 0 to 8 are the meaningful ones on Origin base I/O. |
 | `GPPR_MICROLAN_PIN` | 0x8 | inferred | public Linux and OpenBSD IOC3 headers; names not re-read in this import | Pin the MicroLAN engine drives when pin-control bit 21 is set. |
 | `GPPR_PHY_RESET_PIN` | 0x5 | inferred | public mainline Linux IOC3 header (field name) | Pin 5, ethernet PHY reset. |
@@ -341,7 +341,7 @@ MII management control micr (0x148). Read data is in midr_r (0x14c) and write da
 | `INT_OUT_PIN0_ROUTE_BIT` | 0x100000 | inferred | public mainline Linux IOC3 header (encoding and field position); behaviour from IRIX Device Driver Programmer's Guide 007-0911-180, ch. 6 | Pin-control bit 20 (register 0x34 set, 0x38 clear): routes the interrupt-output block to GPIO pin 0. |
 | `INT_OUT_PULSE_TICKS` | 0x3 | inferred | Linux arch/mips/include/asm/sn/ioc3.h (INT_OUT_TICKS_PER_PULSE); the Device Driver Programmer's Guide 007-0911-180, ch. 6 was a secondary reading, not re-read here | Ticks in one pulse: 23.4 microseconds. |
 | `INT_OUT_STATE_BIT` | 0x80000000 | inferred | public mainline Linux IOC3 header (field name) | Bit 31, the current output state, read back. |
-| `INT_OUT_TICK_NS` | 0x1e78 | inferred | Linux arch/mips/include/asm/sn/ioc3.h (INT_OUT_NS_PER_TICK is 30 ns times 260; the Device Driver Programmer's Guide 007-0911-180, ch. 6 was a secondary reading, not re-read here) | Hardware tick of the interrupt-output timer, in nanoseconds (7.8 microseconds). |
+| `INT_OUT_TICK_NS` | 0x1e78 | established | IRIX source, installed IOC3 header (INT_OUT_NS_PER_TICK is 30 ns times 260); Linux arch/mips/include/asm/sn/ioc3.h agrees | Hardware tick of the interrupt-output timer, in nanoseconds (7.8 microseconds). |
 | `PORT_CTL_CARRIER_REQ_BIT` | 0x40000 | inferred | public Linux and OpenBSD IOC3 headers; names not re-read in this import | Bit 18: post a receive record when carrier detect changes. |
 | `PORT_CTL_CTS_REQ_BIT` | 0x80000 | inferred | public Linux and OpenBSD IOC3 headers; names not re-read in this import | Bit 19: post a receive record when clear-to-send changes. |
 | `PORT_CTL_FLOW_CTL_BIT` | 0x20000 | inferred | public Linux and OpenBSD IOC3 headers; names not re-read in this import | Bit 17: hardware flow control. |
@@ -357,7 +357,7 @@ MII management control micr (0x148). Read data is in midr_r (0x14c) and write da
 | `SIO_IR_SRC_A_CARRIER` | 0x10 | inferred | public Linux and OpenBSD IOC3 headers; names not re-read in this import | Port A carrier-detect changed. |
 | `SIO_IR_SRC_A_CTS` | 0x20 | inferred | public Linux and OpenBSD IOC3 headers; names not re-read in this import | Port A clear-to-send changed. |
 | `SIO_IR_SRC_A_PCI_ERR` | 0x100 | inferred | public Linux and OpenBSD IOC3 headers; names not re-read in this import | PCI error on port A's DMA. |
-| `SIO_IR_SRC_A_RX_FULL` | 0x2 | inferred | public Linux and OpenBSD IOC3 headers; names not re-read in this import | Port A receive ring full: a level that falls once software makes room. |
+| `SIO_IR_SRC_A_RX_FULL` | 0x2 | inferred | public Linux and OpenBSD IOC3 headers; names not re-read in this import | Port A receive ring full. Whether it is a level or a latch is unknown. |
 | `SIO_IR_SRC_A_RX_HIGH` | 0x4 | inferred | public Linux and OpenBSD IOC3 headers; names not re-read in this import | Port A receive high-water mark reached: a level that follows the waiting count. |
 | `SIO_IR_SRC_A_RX_TIMER` | 0x8 | inferred | public Linux and OpenBSD IOC3 headers; names not re-read in this import | Port A receive timer expired. |
 | `SIO_IR_SRC_A_TX_DONE` | 0x80 | inferred | public Linux and OpenBSD IOC3 headers; names not re-read in this import | Port A explicit transmit completion. |
