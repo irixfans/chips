@@ -24,7 +24,7 @@ The values are in [registers.toml](registers.toml), each graded and sourced, and
 | byte order | [Byte order](mace-serial-dma.md#byte-order), [Packet formats](mace-serial-dma.md#packet-formats) |
 | error behaviour | [Error behaviour](mace-serial-dma.md#error-behaviour) |
 | timing and ordering | [Timing and ordering](mace-serial-dma.md#timing-and-ordering), [UART interaction](mace-serial-dma.md#uart-interaction) |
-| revision differences | Unknown: whether serial DMA of MACE 1.0 differs from 2.0 (the 2.0 specification records none); would be settled by a MACE 1.0 specification (none held) or a first-revision O2 capture - see [Revision differences](mace-serial-dma.md#revision-differences) |
+| revision differences | Unknown: whether serial DMA of MACE 1.0 differs from 2.0 (the 2.0 specification records none and IRIX tests no revision); would be settled by a MACE 1.0 specification (none held) or a first-revision O2 capture - see [Revision differences](mace-serial-dma.md#revision-differences) |
 | software expectations (IRIX, PROM, Linux) | [Software expectations](mace-serial-dma.md#software-expectations) |
 | pixel formats and arithmetic | Not applicable: the channels carry serial characters, not pixels |
 | algorithms | Not applicable: the engine packs control and data bytes into pairs ([Packet formats](mace-serial-dma.md#packet-formats)) and computes nothing else |
@@ -35,7 +35,15 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 2968f71f4f19 on 2026-12-24: 10 gaps fixed, 11 hardware-only, 9 model approximations listed below. Partial: whether the threshold output is inactive while DMA enable is clear, what a channel and its pointers do on an invalid DMA address, the effect of a write to an engine-owned pointer, the effect of a ring base change with a channel out of reset, how DMA resumes after a modem-status halt, what triggers a short receive block's publish and the internal FIFO size, the alias pattern inside the 16 KiB register page, what a narrower-than-64-bit access does, whether MACE 1.0 serial DMA differs from 2.0, whether CRIME revisions after 1.1 have the phantom-read bug, the line driver parts and modem-pin wiring.
+Last read at 259d84ed153c on 2026-12-28: 9 gaps fixed, 13 hardware-only, 13 model approximations listed below.
+
+Hardware-only gaps: whether the threshold output is inactive while DMA enable is clear; what a channel and its pointers
+do on an invalid DMA address; the effect of a write to an engine-owned pointer; the effect of a ring base change with
+a channel out of reset; how DMA resumes after a modem-status halt; what triggers a short receive block's publish and
+the internal FIFO size; when the transmit read pointer advances; whether MACE or CRIME translates a ring base below
+`0x40000000`; the alias pattern inside the 16 KiB register page; what a narrower-than-64-bit access does; whether
+MACE 1.0 serial DMA differs from 2.0; whether CRIME revisions after 1.1 have the phantom-read bug; the line driver
+parts and modem-pin wiring.
 
 - Software writes to an engine-owned pointer are ignored and logged.
 - A software pointer write that passes ring capacity is ignored.
@@ -46,3 +54,7 @@ Last read at 2968f71f4f19 on 2026-12-24: 10 gaps fixed, 11 hardware-only, 9 mode
 - Ring base changes are refused while any serial channel is out of reset.
 - Receive publishes a block as soon as it has read what the UART holds.
 - Offsets past 0x3f are not aliased, and accesses narrower than 64 bits are rejected.
+- In DMA mode UART transmit, receive and line-status causes are kept out of peripheral status bits 20 and 26; the modem status cause still sets them.
+- A modem status change with IER bit 3 set halts DMA and raises the device bit whatever MCR bit 3 (OUT2) says.
+- Both channels stop while the external controller reset in the ring base register is set.
+- The transmit read pointer advances after the last of a block's 16 pairs has been processed.

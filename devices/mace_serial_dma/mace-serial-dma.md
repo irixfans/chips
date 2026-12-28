@@ -30,6 +30,7 @@ Sources:
   (6.5.7); it ships in the 6.5.30 standalone `sbin/stand/ide.IP32` (channel
   setup at `0xa00bba98`, transmit-pair handler at `0xa00ba0b0`). It states what
   SGI's software expects, not a measurement.
+- **[symmon]** The IRIX kernel debug monitor `symmon.IP32`, serial DMA stop and restore routines.
 
 ## Register placement
 
@@ -82,17 +83,17 @@ pages 47 to 50), which is established:
 IRIX writes the physical page address of a contiguous eight-page allocation as
 the ring base, with no offset added (established: `isa_dma_buf_init`
 in the IP32 kernel object, 0x9010 to 0x9084; the other writes to the register
-are the reset values 1 and 0). Whether that address falls in the window above
-depends on where the allocation lands, so the shipped software's ring base can
-sit in the reserved low gigabyte. Audio ring IDs 0 to 2 share the block (see
+are the reset values 1 and 0). The allocation asks for direct-mapped memory
+(`VM_DIRECT`, in the flags `0x18000110` passed at 0x9048 to 0x9058) and the
+serial driver reaches the rings through the unmapped uncached segment, so the
+base is always below `0x20000000`, inside the gigabyte the CRIME table reserves
+(established, [irix]). Audio ring IDs 0 to 2 share the block (see
 [mace_audio](../mace_audio/mace-audio.md#dma-rings)).
 
-A ring base below `0x40000000` reaches RAM at the same offset (inferred).
-The IRIX driver reaches its rings through the unmapped kernel segment, which
-covers only the low 512 MB of physical addresses, and [diag] programs the
-physical address of such a buffer; neither adds a prefix, and both move serial
-data by DMA ([irix], [diag]). The CRIME table marks that gigabyte reserved, so
-where the translation happens, in MACE or in CRIME, is unknown; a bus trace of
+A ring base below `0x40000000` therefore reaches RAM at the same offset
+(inferred: IRIX and [diag] program such a base, add no prefix, and move serial
+data by DMA). A model that faults those addresses loses the IRIX console.
+Where the translation happens, in MACE or in CRIME, is unknown; a bus trace of
 a transfer with a low ring base would show it.
 
 ## Channel control
@@ -158,7 +159,9 @@ is `0x400` (established, [mace] 127, table 58).
 - The effect of a software write to an engine-owned pointer is unknown. Page 128
   calls that pointer read-only; the tables say read/write (tables 56 and 57 are
   shared by both directions). [diag] writes zero to all four pointers of a
-  channel after releasing it from reset, when they are already zero.
+  channel after releasing it from reset, when they are already zero. No
+  software read writes any other value to an engine-owned pointer: the IRIX
+  driver writes only the software-owned one of each channel ([irix]).
 
 ## Interrupt causes
 
@@ -269,6 +272,10 @@ control byte and a data byte.
   register ([irix]). It also never sets modem control bit 3, so whether the
   line goes active at all under IRIX is the open OUT2 question on the
   [MACE page](../mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux).
+- Comments in the IRIX driver add two hardware claims that no code tests (inferred, [irix]): the DMA engine
+  enables the UART line-status interrupt itself, so a driver can only control the modem status interrupt; and the
+  port's device interrupt bit (20 or 26) does not reflect a carrier-detect change. The driver therefore reads MSR
+  on every serial interrupt instead of testing that bit.
 - In 16650 mode the UART can do CTS flow control of the transmit stream, stopping and restarting it within one
   character time without software, and RTS flow control of the receive stream, with RTS going active whenever the
   UART FIFO is almost full (established, [mace] 128). "Almost full" follows the receive FIFO trigger level set in the
@@ -303,6 +310,11 @@ The specification gives no sequence. What IRIX does (established, read from the 
    ready, transmit control `0x280` (empty) for output low water. The modem-status interrupt is likewise enabled
    only for modem-signal notifications (see UART interaction).
 
+The hardware mask ends up wider than step 4. The serial interrupt handler finishes by setting every bit of its
+vector mask in the ISA interrupt mask (`mh16550_isr`, `sio_ti16550.o` 0x1354), so after the first serial interrupt
+bits 20 to 24 and 26 to 30 are all unmasked (established). The handler clears neither the pair-request nor the
+memory-error bits (established, [irix]).
+
 A polled transmit path exists for the console before interrupts run: IRIX clears the transmit channel's DMA enable
 and empty-interrupt bits, writes the UART transmit register directly after polling its line status, and writes the
 saved control value back (established).
@@ -321,6 +333,13 @@ saved control value back (established).
 - The IRIX kernel driver never builds a delay or modem-control command pair: it sends modem-control writes directly
   to the UART (established). [diag] does use delay and modem-control pairs, one of them to switch on UART loopback,
   so a model needs both commands.
+- The debug monitor stops serial DMA on entry and restarts it on exit: it reads the four control registers, writes
+  each back with DMA enable clear, and later writes the saved words back (established, [symmon]
+  `_ip32_disable_serial_dma` at `0xa0011414`). The channels must resume where they stopped.
+- The IRIX standalone console code writes zero to the whole ring base register each time it configures a port, to
+  release the external reset (established, IRIX source); a console break reaches that path.
+- Shipped software reaches these registers only with 64-bit accesses at the eight documented offsets (established:
+  the IRIX driver, [diag], [symmon]).
 - Linux does not use serial DMA: it binds both ports as PIO 8250 devices (established; see
   [the MACE page](../mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux)).
 
@@ -339,6 +358,8 @@ saved control value back (established).
   reset is unknown (see Open questions).
 - A received character's own errors travel in the control byte (break, framing, parity, overrun); an overrun pair
   also stops DMA (established, [mace] 130; see Receive pairs).
+- With the receive ring full (127 blocks) the engine has nowhere to publish, so characters back up in the UART
+  FIFO until it overruns (inferred from the 16550; no source describes a full receive ring).
 - IRIX passes the four flags up to its serial layer as notifications and keeps going (established).
 
 ## Timing and ordering
@@ -346,6 +367,9 @@ saved control value back (established).
 - A delay pair holds the channel for the given number of milliseconds (established, [mace] 129, section 5.2.4).
 - The threshold interrupts are levels (established, [mace] 125 and 179), so they follow the threshold condition as the
   depth changes (inferred).
+- When the transmit read pointer advances, on fetching a block or after its last pair has gone to the UART, is
+  unknown; IRIX uses the depth only to compute free space ([irix]). Timing depth reads against a delay pair on an
+  O2 would settle it.
 - Software writes the ring data before it moves the write pointer, as IRIX does (established). The ring
   is 4 KiB and IRIX wraps its software pointers at that size ([mace] 123; established).
 
@@ -353,6 +377,8 @@ saved control value back (established).
 
 - The specification (revision 2.0) has no serial-DMA revision notes and its bug list covers the PCI host bridge of
   revision 0 only ([mace] 167).
+- The IRIX serial driver tests no MACE or CRIME revision, so no shipped serial software depends on a difference
+  (established, [irix]).
 - Unknown: whether the serial DMA block of MACE 1.0 differs; would be settled by the MACE 1.0 specification, which is
   not held.
 
@@ -379,6 +405,8 @@ saved control value back (established).
   8 CTS, 9 RI (established, SGI *O2 Workstation Hardware Reference Guide*, 007-3275-002, 1996, appendix A, table
   A-1, printed page 182). The guide describes optional RS-422 and MIDI converters as external cables on these ports.
 - The UART clock comes from a 22 MHz input through the per-port prescaler (see the MACE page).
+- IRIX reads carrier detect and clear-to-send from the UART modem status register, and uses the part's RTS/CTS
+  autoflow for hardware flow control, so those pins reach the 16550 (inferred, [irix]).
 - Unknown: the line driver and receiver parts and the board's wiring of the modem-status pins to the 16550; would
   be settled by an O2 motherboard schematic (not held).
 
@@ -398,12 +426,15 @@ No held source settles these:
 6. What triggers the publish of a short receive block, and the internal DMA FIFO
    size.
 7. The alias pattern inside the 16 KiB register pages (see Register placement).
+   No shipped software depends on it.
 8. Behaviour of a narrower access than 64 bits to these registers. Page 122
-   requires 64-bit access and does not say what anything narrower does.
+   requires 64-bit access and does not say what anything narrower does. No
+   shipped software makes one.
+9. When the transmit read pointer advances (see Timing and ordering).
 
 What would settle them: items 1, 3, 7 and 8 by programmed I/O on an O2 with a
 channel out of reset (status reads, pointer write-back, narrower accesses, reads
-of an address inside the 16 KiB page); items 2, 4, 5 and 6 by DMA tests on an O2
+of an address inside the 16 KiB page); items 2, 4, 5, 6 and 9 by DMA tests on an O2
 (a ring at an invalid address, a base move, a modem input toggled mid-stream,
 single characters timed into a receive ring). The held specification, printed
 pages 122 to 131, has no logic design and does not give them.

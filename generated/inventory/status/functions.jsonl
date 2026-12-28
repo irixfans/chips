@@ -18004,7 +18004,7 @@
 {"doc":"devices/mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux","grade":"named-only","row":96372,"section":"Serial port interrupts and clock (IP32 `sio_ti16550.o`, MACE specification, public Linux)","state":"To do"}
 {"doc":"devices/mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux","grade":"named-only","row":96378,"section":"Serial port interrupts and clock (IP32 `sio_ti16550.o`, MACE specification, public Linux)","state":"To do"}
 {"doc":"devices/mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux","grade":"named-only","row":96379,"section":"Serial port interrupts and clock (IP32 `sio_ti16550.o`, MACE specification, public Linux)","state":"To do"}
-{"doc":"","grade":"named-only","row":96380,"section":"","state":"To do"}
+{"doc":"devices/mace_serial_dma/mace-serial-dma.md#bring-up-sequence","grade":"named-only","row":96380,"section":"Bring-up sequence","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":96385,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"named-only","row":96386,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":96389,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -53928,7 +53928,7 @@
 {"doc":"devices/mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux","grade":"named-only","row":248387,"section":"Serial port interrupts and clock (IP32 `sio_ti16550.o`, MACE specification, public Linux)","state":"To do"}
 {"doc":"devices/mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux","grade":"named-only","row":248393,"section":"Serial port interrupts and clock (IP32 `sio_ti16550.o`, MACE specification, public Linux)","state":"To do"}
 {"doc":"devices/mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux","grade":"named-only","row":248394,"section":"Serial port interrupts and clock (IP32 `sio_ti16550.o`, MACE specification, public Linux)","state":"To do"}
-{"doc":"","grade":"named-only","row":248395,"section":"","state":"To do"}
+{"doc":"devices/mace_serial_dma/mace-serial-dma.md#bring-up-sequence","grade":"named-only","row":248395,"section":"Bring-up sequence","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":248400,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":248467,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":248468,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
