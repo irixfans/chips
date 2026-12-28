@@ -1,7 +1,7 @@
 """generated from devices/mbcs/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 f09f91236b598944b5330521047544999fb0f24499bb21e14a248aa5b9355ad8
+input sha256 f1f7a4486d258e632518c2870f60ffdab48f7fda571cda9c174635e8644e8639
 RASC Core Services (MBCS): the register block a Core Services FPGA bitstream presents on the TIO FPGA port, as SGI's Linux driver defines it"""
 
 UNIT = 'mbcs'

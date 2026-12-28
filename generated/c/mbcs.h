@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 f09f91236b598944b5330521047544999fb0f24499bb21e14a248aa5b9355ad8 */
+/* input sha256 f1f7a4486d258e632518c2870f60ffdab48f7fda571cda9c174635e8644e8639 */
 /* RASC Core Services (MBCS): the register block a Core Services FPGA bitstream
  * presents on the TIO FPGA port, as SGI's Linux driver defines it */
 #ifndef MBCS_GEN_H
@@ -38,9 +38,9 @@
  * read-DMA-done, write-DMA-done and algorithm-done bits; it reads nothing else.
  * Field names above bit 48 are the header's. The RASC 2.20 design guide's
  * sample test bench instead polls bits 51, 57, 58, 59 and 63 for SRAM bank
- * calibration complete, so the header's names for bits 59:52 and 63 may not
- * describe a 2.20 bitstream; which bitstream revision uses which meaning is
- * unknown.
+ * calibration complete, and a sample error log in the same guide shows them set
+ * after a DMA, so the header's names for bits 59:52 and 63 may not describe a
+ * 2.20 bitstream; which bitstream revision uses which meaning is unknown.
  */
 /* status: r64, reset unknown */
 #define MBCS_STATUS                                  0x000008 /* established */
@@ -143,12 +143,13 @@
 /*
  * Core control. Every driver access is read, change a bit, write back. The go
  * bits start an engine, the clr bits stop one and clear its status,
- * `alg_done_clr` clears the algorithm-done status. Whether the go and clr bits
- * read back as set is unknown. The RASC 2.20 design guide's sample test bench
- * writes the whole register each time with `cm_id` 3, `credit_limit` 15 and
- * `prescalar_byp` set, adding `rearm_stat_regs` to arm, then one of bit 36, 37
- * or 38 to start an engine, and bits 39, 40 and 41 together at the end; it
- * never sets `alg_done_clr`.
+ * `alg_done_clr` clears the algorithm-done status; the design guide says the
+ * algorithm block's reset is controlled by writing `alg_go` and `alg_clr`.
+ * Whether the go and clr bits read back as set is unknown. The RASC 2.20 design
+ * guide's sample test bench writes the whole register each time with `cm_id` 3,
+ * `credit_limit` 15 and `prescalar_byp` set, adding `rearm_stat_regs` to arm,
+ * then one of bit 36, 37 or 38 to start an engine, and bits 39, 40 and 41
+ * together at the end; it never sets `alg_done_clr`.
  */
 /* control: rw64, reset unknown */
 #define MBCS_CONTROL                                 0x000020 /* established */
