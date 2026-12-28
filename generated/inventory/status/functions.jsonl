@@ -43200,7 +43200,7 @@
 {"doc":"devices/ice1724/README.md#the-ac97-variant-inferred-to-be-unused-by-the-dm8","grade":"named-only","row":195852,"section":"The AC'97 variant (inferred to be unused by the DM8)","state":"To do"}
 {"doc":"devices/ice1724/README.md#the-ac97-variant-inferred-to-be-unused-by-the-dm8","grade":"named-only","row":195853,"section":"The AC'97 variant (inferred to be unused by the DM8)","state":"To do"}
 {"doc":"platforms/ip22/beeper.md#the-indy-no-speaker-a-hal2-tune-in-one-prom","grade":"named-only","row":195861,"section":"The Indy: no speaker, a HAL2 tune in one PROM","state":"To do"}
-{"doc":"devices/menet/README.md#menet-the-four-port-fast-ethernet-and-asynchronous-serial-xio-board","grade":"understood","row":195907,"section":"MENET: the four-port Fast Ethernet and asynchronous serial XIO board","state":"Done"}
+{"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":195907,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
 {"doc":"devices/ioc3/boards.md#which-functions-a-board-enables-and-which-bridge-input-its-superio-interrupt-uses","grade":"named-only","row":195909,"section":"Which functions a board enables, and which Bridge input its SuperIO interrupt uses","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":195939,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":195940,"section":"File-system objects in the kernel builds","state":"To do"}
@@ -49816,7 +49816,7 @@
 {"doc":"devices/ice1724/README.md#the-ac97-variant-inferred-to-be-unused-by-the-dm8","grade":"named-only","row":226564,"section":"The AC'97 variant (inferred to be unused by the DM8)","state":"To do"}
 {"doc":"devices/ice1724/README.md#the-ac97-variant-inferred-to-be-unused-by-the-dm8","grade":"named-only","row":226565,"section":"The AC'97 variant (inferred to be unused by the DM8)","state":"To do"}
 {"doc":"platforms/ip22/beeper.md#the-indy-no-speaker-a-hal2-tune-in-one-prom","grade":"named-only","row":226573,"section":"The Indy: no speaker, a HAL2 tune in one PROM","state":"To do"}
-{"doc":"devices/menet/README.md#menet-the-four-port-fast-ethernet-and-asynchronous-serial-xio-board","grade":"understood","row":226596,"section":"MENET: the four-port Fast Ethernet and asynchronous serial XIO board","state":"Done"}
+{"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":226596,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
 {"doc":"devices/ioc3/boards.md#which-functions-a-board-enables-and-which-bridge-input-its-superio-interrupt-uses","grade":"named-only","row":226598,"section":"Which functions a board enables, and which Bridge input its SuperIO interrupt uses","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":226628,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":226629,"section":"File-system objects in the kernel builds","state":"To do"}
@@ -61003,7 +61003,7 @@
 {"doc":"devices/ice1724/README.md#the-ac97-variant-inferred-to-be-unused-by-the-dm8","grade":"named-only","row":276005,"section":"The AC'97 variant (inferred to be unused by the DM8)","state":"To do"}
 {"doc":"devices/ice1724/README.md#the-ac97-variant-inferred-to-be-unused-by-the-dm8","grade":"named-only","row":276006,"section":"The AC'97 variant (inferred to be unused by the DM8)","state":"To do"}
 {"doc":"platforms/ip22/beeper.md#the-indy-no-speaker-a-hal2-tune-in-one-prom","grade":"named-only","row":276014,"section":"The Indy: no speaker, a HAL2 tune in one PROM","state":"To do"}
-{"doc":"devices/menet/README.md#menet-the-four-port-fast-ethernet-and-asynchronous-serial-xio-board","grade":"understood","row":276060,"section":"MENET: the four-port Fast Ethernet and asynchronous serial XIO board","state":"Done"}
+{"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":276060,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
 {"doc":"devices/ioc3/boards.md#which-functions-a-board-enables-and-which-bridge-input-its-superio-interrupt-uses","grade":"named-only","row":276062,"section":"Which functions a board enables, and which Bridge input its SuperIO interrupt uses","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":276092,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":276093,"section":"File-system objects in the kernel builds","state":"To do"}

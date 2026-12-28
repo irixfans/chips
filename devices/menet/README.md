@@ -8,12 +8,13 @@ prefixes. The Bridge and IOC3 contracts are on [the Bridge page](../bridge/READM
 interrupt wiring and its identity record.
 
 Also searched as: MENET, MENET/MSER, 030-0873, "4-port Fast Ethernet adapter with asynchronous serial XIO board",
-`ef0` to `ef3`, `tty_1` to `tty_6`, KLTYPE_MENET.
+IRIS 4-Port Fast Ethernet Adapter with Asynchronous Serial XIO Board, `menet` (the IRIX driver and hardware-graph
+name), `ef0` to `ef3`,
+`tty_1` to `tty_6`, KLTYPE_MENET, INV_O2000MENET.
 
-`menet_vmc` was read in `IP27boot/menet.o` (324 bytes at `.text` `0x20`): it calls `pcibr_hints_dualslot` for devices 0 to 3 with
-slots 4 to 7 and `pcibr_hints_subdevs` with `0x31`, `0x31`, `0x31` and `0x01`, as the table below says. `ioc3_intb_needed` was also re-read in
-`IP27boot/ioc3.o` (6.5.30, `0x13e4`): it returns 1 when no mask is found, otherwise 1 only if mask AND `0xfa` is nonzero, so `0x31` (AND `0xfa` = `0x30`) needs the second interrupt and `0x01` does not (established). `ioc3_attach` was not re-read here; see the [IOC3 page](../ioc3/README.md). The Usenet postings and the
-owner's `hinv` pages cited below were checked only for the Onyx2 deskside posting of 5 June 2004.
+In the IRIX 6.5.30 IP27 kernel, `menet_vmc` (`IP27boot/menet.o`, 324 bytes at `.text` `0x20`) sets the enable words and
+second slots in the table below, and `ioc3_intb_needed` (`IP27boot/ioc3.o`, `0x13e4`) asks for a chip's second
+interrupt only when its word has a bit of `0xfa` set, so `0x31` needs it and `0x01` does not (**established**).
 
 Grades on this page (the labels of [AGENTS.md](../../AGENTS.md), with this page's reading of each): **established** means a manual states it, a real listing shows it, or a routine read in full or a driver states it; **inferred** means a reasoned reading, including what a public driver expects; **unknown** means no held source settles it.
 
@@ -47,12 +48,20 @@ list: bit 0 Ethernet, bit 3 keyboard and mouse, bits 4 and 5 serial A and B. The
 
 The interrupt rows follow from the table.
 
-- The SuperIO interrupt of device `d` (0 to 2) reaches Bridge pin `d + 4`. **Established** from the IRIX source, 6.5.7: `ioc3_attach` allocates the SuperIO interrupt on the chip's second (guest) connection with line A when the chip is dual-slot, and the Bridge interrupt mapper sends a slot's line A to Bridge pin `slot` and line B to pin `slot ^ 4`; IRIX declares slots 4 to 7 as the second slots of devices 0 to 3, so device `d` uses slot `d + 4`, line A, pin `d + 4`. The 6.5.30 IP27 kernel was not re-read, so the 6.5.30 build is not confirmed. Linux's default mapping, `slot ^ 4`, gives the same pins. The QEMU model's `MENET_SUPERIO_PIN` follows this rule. No capture shows a MENET interrupt register.
+- The SuperIO interrupt of device `d` (0 to 2) reaches Bridge pin `d + 4`. **Established** from the IRIX source, 6.5.7: `ioc3_attach` allocates the SuperIO interrupt on the chip's second (guest) connection with line A when the chip is dual-slot, and the Bridge interrupt mapper sends a slot's line A to Bridge pin `slot` and line B to pin `slot ^ 4`; IRIX declares slots 4 to 7 as the second slots of devices 0 to 3, so device `d` uses slot `d + 4`, line A, pin `d + 4`. The 6.5.30 object agrees ([IOC3 boards page](../ioc3/boards.md)). Linux's default mapping, `slot ^ 4`, gives the same pins. The QEMU model's `MENET_SUPERIO_PIN` follows this rule. No capture shows a MENET interrupt register.
 - Device 3 raises no SuperIO interrupt. **Established** from the IRIX source: `ioc3_intb_needed` returns true only when the word has a bit set in generic, keyboard and mouse, serial, parallel or real-time interrupt (the mask `0xfa`), and `0x01` has none, so `ioc3_attach` allocates no second interrupt for it. The pin rule (line A to pin `slot`, line B to pin `slot ^ 4`) is `pcibr_intr_bits` in the same source; see also [the IOC3 interrupt rules](../ioc3/boards.md) and [the IP35 IO9 note](../../questions/ip35-io9-pci-wiring.md).
 - Each IOC3's Ethernet interrupt uses its own line A, Bridge pin `d`. **Inferred**, from the Bridge's ordinary
   per-slot rule.
 
-The manual's serial example (108-0151-001, page 2-9) lists serial vertices under `.../menet/pci/4`, `pci/5` and `pci/6`, and one `tty` under `pci/7`. IRIX hangs a dual-slot chip's SuperIO functions on its second slot's vertex, so device 0's serial functions sit under `pci/4` (devices 1 and 2 under `pci/5` and `pci/6`), which agrees with the device numbers. Device 3 has no SuperIO interrupt, so the `pci/7` line is **unknown**: it may be a typo in the manual, and a real `find /hw/module` listing would settle it. No device answers PCI configuration at 4 to 7, and no real listing shows the serial vertices. **Inferred** for the vertex placement.
+IRIX hangs a dual-slot chip's SuperIO functions on its second slot's vertex, so the serial ports of devices 0, 1 and 2
+appear under `.../menet/pci/4`, `pci/5` and `pci/6` and the Ethernet interfaces under `pci/0` to `pci/3`
+(**established**, IRIX source). The manual's example listing (108-0151-001, page 2-9) shows the same, except that its
+last line reads `pci/7/tty/2`. `ioc3_attach` attaches no serial port to device 3, whose word has no serial bits and who
+gets no second interrupt, so that line is read as a misprint for `pci/6/tty/2` (**inferred**). No device answers PCI
+configuration at 4 to 7.
+
+The words depend on the part prefix `030-0873-` alone: `menet_vmc` sees no dash number or revision letter, so every
+revision of the board gets the same words (**established**).
 
 ## Board identity
 
@@ -68,14 +77,18 @@ The manual's serial example (108-0151-001, page 2-9) lists serial vertices under
 
 ## Other software's view
 
+- **IRIX PROM** types the board from the prefix, records it as an Ethernet board and, in its hardware listing, prints a
+  SuperIO controller for the chips at devices 0 to 2 but not for device 3 (**established**, IRIX source).
+- **IRIX kernel** treats the four chips alike apart from the enable words. It acts on the IOC3 PCI revision only for
+  revision 0 ([IOC3 page](../ioc3/README.md#revision-differences)), so any non-zero revision behaves the same.
 - **Linux** takes each chip's subsystem identity from the Bridge record, as `0xc305` for devices 0 to 2 and `0xc306`
-  for device 3. The subsystem list is on [the IOC3 page](../ioc3/README.md). **Inferred**, from the driver.
-  The value the chip itself returns at configuration offset `0x2c` is **unknown**.
-- **OpenBSD** looks for a DS2505-family record on each IOC3's own one-wire bus and tests it for `030-0873-`. **Inferred**
-  for the driver's behaviour. Whether a real MENET carries such a record on its IOC3 buses is **unknown**. IRIX never
-  reads those buses for a MENET chip, and no real listing shows a per-chip record.
-
-- OpenBSD gives serial ports only to a MENET chip with `pa_device != 3`, which agrees with the IRIX words (inferred, from the driver).
+  for device 3 (**established**, the driver). These are keys Linux makes up: the IOC3 has no subsystem register, and offset
+  `0x2c` repeats the latency word at `0x0c` ([IOC3 page](../ioc3/README.md#octane2-register-reading), **inferred** from
+  one Octane2 chip). A model does not need to present them.
+- **OpenBSD** reads each chip's own one-wire bus for a part number, takes a `030-0873-` record to mean MENET and then
+  gives serial ports to every chip but device 3 (**established**, the driver). IRIX expects no such record on a MENET:
+  `ioc3_attach` skips the manufacturing-record search on a MENET's chips because SGI knew they carry none
+  (**established**, IRIX source). Without one, OpenBSD would report these chips as an unknown type (**inferred**).
 
 ## Where each behaviour lives
 
@@ -95,6 +108,31 @@ record on this page.
   the Bridge's byte rules are in [the Bridge byte-order page](../bridge/byte-order.md).
 - **Error behaviour:** the chips'. The board has no error indication of its own; the panel LEDs show link and activity, not faults.
 
+## DMA, station address and PHY
+
+- **Read response buffers.** `menet_vmc` marks the buffer allocation fixed and writes both of the Bridge's response
+  buffer registers, `0x280` (even devices) and `0x288` (odd devices), with three buffers for each of the two lower
+  devices and one for each of the two upper ones: devices 0 to 3 get three each, and slots 4 to 7 get one each. No
+  virtual channel is used (**established**, the 6.5.30 object's arguments). With the field layout on
+  [the Bridge page](../bridge/README.md#against-the-public-drivers), both registers read `0x888999ab` (**established**,
+  from the IRIX 6.5.7 allocator).
+- **Station address.** `if_efattach` reads the MAC address from the part on that chip's own one-wire bus, for each of
+  the four chips, and the attach fails if it cannot (**established**, `IP27boot/if_ef.o`: the call at `0x484` to
+  `ef_ioc3eaddr` at `0x73c`, which passes the chip's one-wire and pin-control registers to `nic_get_eaddr`). The part
+  families and record layout it accepts are on [the DS2502 page](../ds2502/README.md#what-the-irix-one-wire-reader-reads).
+  The manual's socketed NICs, one MAC address each (108-0151-001, Figure 1-4, page 1-6), are therefore taken to be the
+  parts on the four IOC3 buses (**inferred**).
+- **PHY.** The driver resets the PHY through IOC3 GPIO pin 5 (drive 0, make the pin an output, wait 10 microseconds,
+  drive 1, wait 500 microseconds) and then scans MII addresses 0 to 31 for the first PHY it knows: DP83840, DP83843,
+  ICS1889, ICS1890, ICS1892 or QS6612 (**established**, `if_ef.o`, `ef_phyprobe` at `0xf20`). Any of them at any address
+  satisfies IRIX. That MENET wires pin 5 to each PHY's reset, as the driver assumes for its non-Origin-200 boards, is
+  **inferred**. OpenBSD runs the same reset (**established**, the driver). Which part is fitted is unknown.
+- **Flash.** The IRIX 6.5.30 IP27 kernel has no Bridge flash driver (the `sflash` driver is built for IP30 only), and
+  the IP27 PROM reads its I/O PROM from the flash behind the console board's Bridge (**established**, IRIX source). On an
+  Octane, `sflash` probes every Bridge in PCI mode at `0xc00000` and `0xe00000` with an identify command and adds a
+  `flash` node only when the expected identity answers (**established**, IRIX source). No software needs a MENET flash
+  part; whether one is fitted is unknown.
+
 ## Panel LEDs
 
 Each RJ-45 connector has a yellow and a green LED: yellow is on while the port receives, green while it
@@ -105,27 +143,36 @@ carrier (established, 108-0151-001, section 1.2.5, p. 1-11). The manual does not
 
 Parts `030-0873-003` (board revisions C and J) and `030-0873-004` (revision A) are seen. The manual notes that
 early boards label the Ethernet ports 0 to 3 and the serial ports 0 to 5 where later ones use `ef0` to `ef3` and
-`tty_1` to `tty_6` (established, 108-0151-001, section 1.2.5, p. 1-10). What changed in silicon between
-revisions is unknown; it would be settled by comparing the one-wire records and the board photographs of the
-revisions. The letters C, J and A come from the one-wire record and the `hinv` number 3 or 4 from the Bridge's widget ID, so the two are separate fields and no held source ties a letter to a number (on the owner's machine the C board at slot 7 reads 3 and the J board at slot 8 reads 4; the 6.5.4m board reads 3 with no letter recorded and the A board on an Onyx2 has no number recorded; unknown). Whether either revision differs in any register the QEMU model presents is also unknown; a register dump from boards of different revisions would settle it.
+`tty_1` to `tty_6` (established, 108-0151-001, section 1.2.5, p. 1-10). The letter comes from the one-wire record and the
+`hinv` number 3 or 4 from the Bridge's widget ID, so they are separate fields. On one owner's machine the C board reads
+3 and the J board 4 (established for those two boards); no held source makes that a rule. IRIX sets up every revision
+alike, but its Bridge driver does tell revision 3 from 4: below 4 it sets the PCI retry count to zero, leaves programmed I/O
+in word-value order without asking for byte-stream order, and will not use the PCI I/O window (**established**, IRIX 6.5.7
+source). The last does not touch this board, whose chips are reached through memory space (**inferred**).
 
 ## Errata and driver workarounds
 
-No erratum for the board is recorded in a held source. The Linux and OpenBSD per-chip subsystem handling under
-Other software's view is the only driver-specific treatment of it (inferred, from the drivers).
+No erratum for the board is recorded in a held source. The fixed response-buffer allocation under
+[DMA](#dma-station-address-and-phy) is the one board-specific setting in the IRIX driver beyond the enable words and
+second slots.
 
 ## Unknown
 
-- Whether each IOC3 on a MENET carries its own one-wire record, as the OpenBSD test assumes. A dmesg from a real
-  MENET under OpenBSD, or a one-wire search of the board, would settle it.
-- Which one-wire bus carries each port's MAC address: the socketed NIC that the installation guide says holds it, or the IOC3's own bus. The QEMU model gives each IOC3 a one-wire identity built from the board serial and its device number, a model choice (inferred). A one-wire search of a real board's four IOC3 buses and its four sockets would settle it.
-- Board-level timing: the delay from reset release to the chips answering, and the one-wire read time on the board. No manual or driver states them; a logic analyser capture of a board power-on would settle them.
+All of these need the physical board; no shipped software depends on any of them beyond the text it prints.
+
+- Board-level timing: the delay from reset release to the chips answering, and the one-wire read time. A logic analyser
+  capture of a power-on would settle them.
 - Which chip pin drives each panel LED (the manual gives only the colours): a board photograph or schematic.
-- The configuration-space subsystem value a real IOC3 returns on a MENET. A read-only configuration read on a real
-  board would settle it.
-- Whether the `0x31` and `0x01` words hold for every board revision. Three boards are documented; a hardware-inventory or kernel-log capture from a board of another revision (a part `-004` rev A board in particular) would settle it.
-- The silicon revision of the IOC3 chips on a MENET: no held source reads it from a MENET (unknown; the IOC3 page records revision C silicon on other boards, and a configuration read at offset `0x08` on a MENET would settle it).
-- The MENET board identity record bytes (part `030-0873-`, name `MENET`, revisions C, J and A seen) follow the 64-byte two-page layout of the BaseIO record, whose CRC-16 residue after each page is `0xb001`; the byte-for-byte contents of a real board's record are not captured (unknown; would be settled by a dump of a real MENET's one-wire memory).
+- Which PHY is fitted and at which MII address: a board photograph, or an MII scan of a real board.
+- Whether the board's Bridge has a flash part: a board photograph, or a `find /hw/module` listing from an Octane with a
+  MENET showing whether `menet/flash` exists.
+- The IOC3 chips' PCI and silicon revision on a MENET. A published PROM listing is carried as showing revision 1
+  ([IOC3 boards page](../ioc3/boards.md#pci-revision-and-the-phy), inferred); a configuration read at offset `0x08`
+  would settle it.
+- Which Bridge revision goes with each board revision letter (C, J, A): inventories from more boards showing both.
+- Whether board revisions differ in anything a register dump would show: dumps from boards of different revisions.
+- The byte-for-byte contents of the Bridge's identity record. It is taken to follow the BaseIO record's layout; a dump
+  of a real board's one-wire memory would settle it.
 
 ## Sources
 
@@ -135,10 +182,9 @@ Other software's view is the only driver-specific treatment of it (inferred, fro
   an Origin 2000 `hinv -v` under IRIX 6.5.4m with one board (comp.sys.sgi.admin, 23 August 1999); an Onyx2 deskside
   `hinv -m` (comp.sys.sgi.hardware, 5 June 2004); an Octane `hinv` with a MENET (comp.sys.sgi.hardware, 16 October
   2006); an SGI engineer's statement that GIGAchannel XIO slots take MENET boards (comp.sys.sgi.admin, 18 June 2001).
-- IRIX 6.5.30 IP27 kernel: `menet_vmc`, `ioc3_attach` and `ioc3_intb_needed`, as the [IOC3 page](../ioc3/README.md)
-  and [the Bridge page](../bridge/README.md) record them. Re-read before relying on it.
-- Linux `arch/mips/pci/pci-xtalk-bridge.c` and `drivers/mfd/ioc3.c`; OpenBSD `sys/arch/sgi/pci/ioc.c`. Inferred
-  only.
+- IRIX 6.5.30 IP27 kernel: `menet_vmc`, `if_efattach`, `ef_phyprobe` and `ioc3_intb_needed`.
+- IRIX 6.5.7 source: the MENET, IOC3, Ethernet, Bridge and flash drivers and the IP27 PROM's board discovery.
+- Linux `arch/mips/pci/pci-xtalk-bridge.c` and `drivers/mfd/ioc3.c`; OpenBSD `sys/arch/sgi/pci/ioc.c`.
 
 ## Behaviour checklist
 
@@ -146,12 +192,12 @@ Other software's view is the only driver-specific treatment of it (inferred, fro
 |---|---|
 | register map | [Where each behaviour lives](#where-each-behaviour-lives) |
 | reset values | [Where each behaviour lives](#where-each-behaviour-lives) |
-| bring-up sequence | [Where each behaviour lives](#where-each-behaviour-lives) |
+| bring-up sequence | [Where each behaviour lives](#where-each-behaviour-lives) and [DMA, station address and PHY](#dma-station-address-and-phy) |
 | interrupts | [IRIX enable words and interrupts](#irix-enable-words-and-interrupts) |
-| DMA and descriptor formats | [Where each behaviour lives](#where-each-behaviour-lives) |
+| DMA and descriptor formats | [Where each behaviour lives](#where-each-behaviour-lives) and [DMA, station address and PHY](#dma-station-address-and-phy) |
 | byte order | [Where each behaviour lives](#where-each-behaviour-lives) |
 | error behaviour | [Where each behaviour lives](#where-each-behaviour-lives); the board has no error indication of its own |
-| timing and ordering | Unknown: no held source gives board-level timing (reset release, one-wire read time); would be settled by the board schematic |
+| timing and ordering | [PHY reset delays](#dma-station-address-and-phy); board-level timing is under [Unknown](#unknown) |
 | revision differences | [Revisions](#revisions) |
 | software expectations | [Other software's view](#other-softwares-view) |
 | pixel formats and arithmetic | Not applicable: an Ethernet and serial board carries no pixel data |
@@ -163,11 +209,12 @@ Checklist: complete
 
 ## Cold read
 
-Last read at c00fd4a6e64b on 2026-12-24: 4 gaps fixed, 9 hardware-only, 6 model approximations listed below.
+Last read at 92d882c38f26 on 2026-12-28, against this page, the pages it links, QEMU `sgi-origami` 0530deaf1b40 (the `menet`
+preset in `hw/mips/sgi/baseio.c`, `xio-baseio.c`, the IOC3 model and the IOC3 boards manual page): 6 gaps answered (the
+response-buffer setup, the station-address parts, the PHYs software accepts, the subsystem identity, the flash probe and
+what board and Bridge revisions change), no non-hardware gap left.
 
-- Board revision J and Bridge revision 4 are fixed in the model, the pairing one real board reports; no held source makes it a rule. Partial: whether every revision J board reads 4, and what revision A reads.
-- The model's IOC3 PCI revision is 1, which the [IOC3 boards page](../ioc3/boards.md) carries for a MENET only as inferred; no held source reads it from a MENET. Partial: the IOC3 revision on a real MENET (configuration offset `0x08`).
-- Each chip's one-wire identity is the board serial plus the device number. Partial: whether a real MENET chip's own bus carries a record, and which bus carries each MAC address.
-- The subsystem values `0xc305` and `0xc306` come from Linux, not from a chip read. Partial: the value a real IOC3 returns at configuration offset `0x2c`.
-- The Ethernet PHY part is not taken from a source; the page gives only a 10/100 transceiver. Partial: which PHY a real MENET fits.
-- The Bridge carries no flash part in the model; the page is silent on flash. Partial: whether a real MENET's Bridge has a flash part.
+Hardware-only gaps, listed under [Unknown](#unknown): board timing, LED wiring, the PHY part and address, the flash part,
+the IOC3 revision, the Bridge revision for each board letter, register differences between revisions and the identity
+record bytes. The model fills the ones it needs with choices: Bridge revision 4 with board revision J, IOC3 revision 1,
+a DP83840A at address 31, no flash and a synthetic record.
