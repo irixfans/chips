@@ -2,14 +2,14 @@
 <!-- generated from devices/bedrock_ni/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 f4aeda853297a257d5e046fe0cbc1feb965f2d59f31514b48f92fa0122e79640 -->
+<!-- input sha256 2ecd864922e76f4364c2a50c6f1a67e6e6ddea39e6cb1d9ad2d94ba65feddfb8 -->
 <genxml unit="bedrock_ni" prefix="BEDROCK_NI" title="Bedrock network interface (NI) registers: field layouts, port error bits and routing tables" from="Linux 2.5.40 SN1 register headers: names, offsets and field layouts">
   <doc>Offsets are in the node's local alias, the same offsets the census names in devices/bedrock/registers.toml. Register names, offsets, widths and field positions come from the public Linux 2.5.40 SN1 register headers, read directly from that tag, so they are established as header facts. Behaviour the headers give only in their comments is inferred. No Bedrock specification is held. The headers state no reset value. The reset values on each register come from the stock Origin 300 PROM's register table (established, not a hardware read); the headers name one more, the port parameters default, which is the same word.</doc>
   <struct name="PORT_STATUS" size="8" grade="established" from="Linux 2.5.40 SN1 register headers: names, offsets and field layouts" register="yes" offset="0x680000" access="r" reset="0x0">
     <doc>Link-level protocol status. The header calls bit 1 link up and bit 2 remote power; the header gives no encoding for the two-bit status, so the meaning of bit 1 is inferred from its name.</doc>
     <field name="remote_power" start="2" size="1" type="uint" grade="inferred"/>
     <field name="link_up" start="1" size="1" type="uint" grade="inferred"/>
-    <field name="status_bit0" start="0" size="1" type="uint" grade="unknown"/>
+    <field name="status_bit0" start="0" size="1" type="uint" grade="inferred"/>
   </struct>
   <struct name="PORT_RESET" size="8" grade="established" from="Linux 2.5.40 SN1 register headers: names, offsets and field layouts" register="yes" offset="0x680008" access="w" reset="unknown">
     <doc>Writing this register resets the network interface. The header's comments say bit 0 sends a link reset to the peer, bit 1 sends a warm reset over the link and bit 2 resets the local Bedrock. What the peer does with a link reset is not stated. Reset unknown.</doc>
@@ -18,7 +18,7 @@
     <field name="link_reset_out" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="RESET_ENABLE" size="8" grade="established" from="Linux 2.5.40 SN1 register headers: names, offsets and field layouts" register="yes" offset="0x680010" access="rw" reset="0x0">
-    <doc>Warm reset enable. The header's comment says bit 0 lets a reset arriving over the link reset the Bedrock. The header does not say whether the bit also gates a local reset, so that is unknown.</doc>
+    <doc>Warm reset enable. The header's comment says bit 0 lets a reset arriving over the link reset the Bedrock. The header does not say whether the bit also gates a local reset, so that is unknown; shipped software sets it before every port reset.</doc>
     <field name="reset_ok" start="0" size="1" type="uint" grade="inferred"/>
   </struct>
   <struct name="DIAG_PARMS" size="8" grade="established" from="Linux 2.5.40 SN1 register headers: names, offsets and field layouts" register="yes" offset="0x680018" access="rw" reset="0x0">
@@ -110,7 +110,7 @@
     <field name="sideband" start="0" size="8" type="uint" grade="established"/>
   </struct>
   <struct name="PORT_ERROR_CLEAR" size="8" grade="established" from="Linux 2.5.40 SN1 register headers: names, offsets and field layouts" register="yes" offset="0x680120" access="r" reset="0x0">
-    <doc>The same information as port errors, with the same layout. The header's comment for this register repeats the port-errors comment, including that reads are non-destructive, which conflicts with the register name. The read effect is therefore unknown: the header does not settle whether a read clears the latched errors. Whether the read clears anything is unknown.</doc>
+    <doc>The same information as port errors, with the same layout. The header's comment for this register repeats the port-errors comment, including that reads are non-destructive, which conflicts with the register name. The IRIX kernel's error monitor adds each read's counts to running totals, so software relies on a read clearing them; that the chip does is inferred.</doc>
     <field name="pec_link_reset_in" start="52" size="1" type="uint" grade="established"/>
     <field name="pec_internal_long" start="48" size="4" type="uint" grade="established"/>
     <field name="pec_internal_short" start="44" size="4" type="uint" grade="established"/>
@@ -124,7 +124,7 @@
     <field name="pec_sn_error_count" start="0" size="8" type="uint" grade="established"/>
   </struct>
   <struct name="LOCAL_TABLE" size="8" grade="established" from="Linux 2.5.40 SN1 register headers: names, offsets and field layouts" register="yes" offset="0x681000" access="rw" count="128" stride="8" reset="0x0">
-    <doc>Next-hop table for a local destination, one entry per 7-bit local destination at a stride of eight bytes; entry 0 is at the base. The header names the table and gives no access direction.</doc>
+    <doc>Next-hop table for a local destination, one entry per 7-bit local destination at a stride of eight bytes; entry 0 is at the base. The header names the table and gives no access direction. IRIX partition discovery counts an exit port of 1 to 8 as a route and anything else as none.</doc>
     <field name="next_vch_lsb" start="4" size="1" type="uint" grade="established"/>
     <field name="next_exit_port" start="0" size="4" type="uint" grade="established"/>
   </struct>

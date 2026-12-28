@@ -1,7 +1,7 @@
 // @generated from devices/bedrock_ni/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 f4aeda853297a257d5e046fe0cbc1feb965f2d59f31514b48f92fa0122e79640
+// input sha256 2ecd864922e76f4364c2a50c6f1a67e6e6ddea39e6cb1d9ad2d94ba65feddfb8
 // Bedrock network interface (NI) registers: field layouts, port error bits and routing tables
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -31,7 +31,7 @@ pub mod port_status {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod status_bit0 { // bits 0:0, unknown
+    pub mod status_bit0 { // bits 0:0, inferred
         pub const SHIFT: u32 = 0;
         pub const MASK: u64 = 0x1;
         pub const fn get(v: u64) -> u64 {

@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 f4aeda853297a257d5e046fe0cbc1feb965f2d59f31514b48f92fa0122e79640 */
+/* input sha256 2ecd864922e76f4364c2a50c6f1a67e6e6ddea39e6cb1d9ad2d94ba65feddfb8 */
 /* Bedrock network interface (NI) registers: field layouts, port error bits and
  * routing tables */
 #ifndef BEDROCK_NI_GEN_H
@@ -25,7 +25,7 @@
 #define BEDROCK_NI_PORT_STATUS_LINK_UP_SHIFT         1 /* inferred */
 #define BEDROCK_NI_PORT_STATUS_LINK_UP_MASK          0x1ull
 #define BEDROCK_NI_PORT_STATUS_LINK_UP_INPLACE (BEDROCK_NI_PORT_STATUS_LINK_UP_MASK << BEDROCK_NI_PORT_STATUS_LINK_UP_SHIFT)
-#define BEDROCK_NI_PORT_STATUS_STATUS_BIT0_SHIFT     0 /* unknown */
+#define BEDROCK_NI_PORT_STATUS_STATUS_BIT0_SHIFT     0 /* inferred */
 #define BEDROCK_NI_PORT_STATUS_STATUS_BIT0_MASK      0x1ull
 #define BEDROCK_NI_PORT_STATUS_STATUS_BIT0_INPLACE (BEDROCK_NI_PORT_STATUS_STATUS_BIT0_MASK << BEDROCK_NI_PORT_STATUS_STATUS_BIT0_SHIFT)
 
@@ -51,7 +51,8 @@
 /*
  * Warm reset enable. The header's comment says bit 0 lets a reset arriving over
  * the link reset the Bedrock. The header does not say whether the bit also
- * gates a local reset, so that is unknown.
+ * gates a local reset, so that is unknown; shipped software sets it before
+ * every port reset.
  */
 /* reset_enable: rw64, reset 0x0; Linux 2.5.40 SN1 register headers: names,
  * offsets and field layouts */
@@ -327,9 +328,9 @@
 /*
  * The same information as port errors, with the same layout. The header's
  * comment for this register repeats the port-errors comment, including that
- * reads are non-destructive, which conflicts with the register name. The read
- * effect is therefore unknown: the header does not settle whether a read clears
- * the latched errors. Whether the read clears anything is unknown.
+ * reads are non-destructive, which conflicts with the register name. The IRIX
+ * kernel's error monitor adds each read's counts to running totals, so software
+ * relies on a read clearing them; that the chip does is inferred.
  */
 /* port_error_clear: r64, reset 0x0; Linux 2.5.40 SN1 register headers: names,
  * offsets and field layouts */
@@ -374,7 +375,8 @@
 /*
  * Next-hop table for a local destination, one entry per 7-bit local destination
  * at a stride of eight bytes; entry 0 is at the base. The header names the
- * table and gives no access direction.
+ * table and gives no access direction. IRIX partition discovery counts an exit
+ * port of 1 to 8 as a route and anything else as none.
  */
 /* local_table: rw64, reset 0x0; Linux 2.5.40 SN1 register headers: names,
  * offsets and field layouts */

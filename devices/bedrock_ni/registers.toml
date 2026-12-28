@@ -22,7 +22,7 @@ reset_from = "IP35 PROM 6.210 register table, entry NI_PORT_STATUS at image offs
 doc = "Link-level protocol status. The header calls bit 1 link up and bit 2 remote power; the header gives no encoding for the two-bit status, so the meaning of bit 1 is inferred from its name."
 
 [registers.port_status.fields]
-status_bit0 = { bits = [0, 0], grade = "unknown", doc = "Low bit of the two-bit port status. The header gives no meaning for it." }
+status_bit0 = { bits = [0, 0], grade = "inferred", doc = "Down reason while link up is clear: 1 the link never came out of reset, 0 it failed after reset, from the messages the stock PROM and the IRIX kernel print for the two values. A port with no cable reads 1." }
 link_up = { bits = [1, 1], grade = "inferred", doc = "Named link up by the Linux header. The meaning rests on the name alone. The IRIX source header, which describes an earlier layout, names the first register of this block as a status and revision word with a two-bit port status at bits 29:28, so it does not confirm these bits." }
 remote_power = { bits = [2, 2], grade = "inferred", doc = "Named remote power by the Linux header. The meaning rests on the name alone. The IRIX source header does not confirm it; see link_up." }
 
@@ -46,7 +46,7 @@ grade = "established"
 reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry NI_RESET_ENABLE at image offset 0x1606f0 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
-doc = "Warm reset enable. The header's comment says bit 0 lets a reset arriving over the link reset the Bedrock. The header does not say whether the bit also gates a local reset, so that is unknown."
+doc = "Warm reset enable. The header's comment says bit 0 lets a reset arriving over the link reset the Bedrock. The header does not say whether the bit also gates a local reset, so that is unknown; shipped software sets it before every port reset."
 
 [registers.reset_enable.fields]
 reset_ok = { bits = [0, 0], grade = "inferred", doc = "Lets the link reset the Bedrock. The header comment says so; whether it gates the local reset bit is unknown." }
@@ -219,7 +219,7 @@ grade = "established"
 reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry NI_PORT_ERROR_CLEAR at image offset 0x1607e0 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
-doc = "The same information as port errors, with the same layout. The header's comment for this register repeats the port-errors comment, including that reads are non-destructive, which conflicts with the register name. The read effect is therefore unknown: the header does not settle whether a read clears the latched errors. Whether the read clears anything is unknown."
+doc = "The same information as port errors, with the same layout. The header's comment for this register repeats the port-errors comment, including that reads are non-destructive, which conflicts with the register name. The IRIX kernel's error monitor adds each read's counts to running totals, so software relies on a read clearing them; that the chip does is inferred."
 
 [registers.port_error_clear.fields]
 pec_sn_error_count = { bits = [7, 0], grade = "established" }
@@ -243,7 +243,7 @@ grade = "established"
 reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry NI_LOCAL_TABLE_0 to NI_LOCAL_TABLE_127 at image offset 0x1607f8 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
-doc = "Next-hop table for a local destination, one entry per 7-bit local destination at a stride of eight bytes; entry 0 is at the base. The header names the table and gives no access direction."
+doc = "Next-hop table for a local destination, one entry per 7-bit local destination at a stride of eight bytes; entry 0 is at the base. The header names the table and gives no access direction. IRIX partition discovery counts an exit port of 1 to 8 as a route and anything else as none."
 
 [registers.local_table.fields]
 next_exit_port = { bits = [3, 0], grade = "established" }

@@ -1,7 +1,7 @@
 <!-- generated from devices/bedrock_ni/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 f4aeda853297a257d5e046fe0cbc1feb965f2d59f31514b48f92fa0122e79640 -->
+<!-- input sha256 2ecd864922e76f4364c2a50c6f1a67e6e6ddea39e6cb1d9ad2d94ba65feddfb8 -->
 
 # Bedrock network interface (NI) registers: field layouts, port error bits and routing tables
 
@@ -40,7 +40,7 @@ Link-level protocol status. The header calls bit 1 link up and bit 2 remote powe
 |---|---|---|---|---|---|
 | 2 | `remote_power` | inferred |  | Linux 2.5.40 SN1 register headers: names, offsets and field layouts | Named remote power by the Linux header. The meaning rests on the name alone. The IRIX source header does not confirm it; see link_up. |
 | 1 | `link_up` | inferred |  | Linux 2.5.40 SN1 register headers: names, offsets and field layouts | Named link up by the Linux header. The meaning rests on the name alone. The IRIX source header, which describes an earlier layout, names the first register of this block as a status and revision word with a two-bit port status at bits 29:28, so it does not confirm these bits. |
-| 0 | `status_bit0` | unknown |  | Linux 2.5.40 SN1 register headers: names, offsets and field layouts | Low bit of the two-bit port status. The header gives no meaning for it. |
+| 0 | `status_bit0` | inferred |  | Linux 2.5.40 SN1 register headers: names, offsets and field layouts | Down reason while link up is clear: 1 the link never came out of reset, 0 it failed after reset, from the messages the stock PROM and the IRIX kernel print for the two values. A port with no cable reads 1. |
 
 ### Register `port_reset`
 
@@ -54,7 +54,7 @@ Writing this register resets the network interface. The header's comments say bi
 
 ### Register `reset_enable`
 
-Warm reset enable. The header's comment says bit 0 lets a reset arriving over the link reset the Bedrock. The header does not say whether the bit also gates a local reset, so that is unknown.
+Warm reset enable. The header's comment says bit 0 lets a reset arriving over the link reset the Bedrock. The header does not say whether the bit also gates a local reset, so that is unknown; shipped software sets it before every port reset.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -186,7 +186,7 @@ Sideband data for the header registers and extra error data. The header says thi
 
 ### Register `port_error_clear`
 
-The same information as port errors, with the same layout. The header's comment for this register repeats the port-errors comment, including that reads are non-destructive, which conflicts with the register name. The read effect is therefore unknown: the header does not settle whether a read clears the latched errors. Whether the read clears anything is unknown.
+The same information as port errors, with the same layout. The header's comment for this register repeats the port-errors comment, including that reads are non-destructive, which conflicts with the register name. The IRIX kernel's error monitor adds each read's counts to running totals, so software relies on a read clearing them; that the chip does is inferred.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -204,7 +204,7 @@ The same information as port errors, with the same layout. The header's comment 
 
 ### Register `local_table`
 
-Next-hop table for a local destination, one entry per 7-bit local destination at a stride of eight bytes; entry 0 is at the base. The header names the table and gives no access direction.
+Next-hop table for a local destination, one entry per 7-bit local destination at a stride of eight bytes; entry 0 is at the base. The header names the table and gives no access direction. IRIX partition discovery counts an exit port of 1 to 8 as a route and anything else as none.
 
 Array of 128 registers, stride 8.
 

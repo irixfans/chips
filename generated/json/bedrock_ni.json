@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "f4aeda853297a257d5e046fe0cbc1feb965f2d59f31514b48f92fa0122e79640",
+ "input_sha256": "2ecd864922e76f4364c2a50c6f1a67e6e6ddea39e6cb1d9ad2d94ba65feddfb8",
  "schema": "defs-flat/1",
  "source": "devices/bedrock_ni/registers.toml",
  "profile": "public",
@@ -44,7 +44,7 @@
    "name": "port_status.status_bit0",
    "hi": 0,
    "lo": 0,
-   "grade": "unknown",
+   "grade": "inferred",
    "from": "Linux 2.5.40 SN1 register headers: names, offsets and field layouts"
   },
   {

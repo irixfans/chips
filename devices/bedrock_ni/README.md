@@ -8,6 +8,9 @@ the generated reference is [devices/bedrock_ni/registers.md](registers.md). The 
 [local block](../bedrock_lb/README.md), which holds the node's identity and the vector engine, and the
 [I/O interface](../bedrock_ii/README.md).
 
+Also called: the NI, the Bedrock's NUMAlink (NUMAlink 3) port, `LINK (NI)`, the hub's LLP port (the PROM and kernel
+messages say "LLP"), `NI_PORT_STATUS` and its neighbours (the `hubni.h` names), `sgi-bedrock-ni`.
+
 No Bedrock specification is held, and no read of the port on hardware is recorded. The sources are the public Linux
 2.5.40 SN1 register headers (`include/asm-ia64/sn/sn1/hubni.h` and `hubni_next.h` in the `references/code/linux-2.5.40` pin,
 `7570df54ef8c`; the offsets, field positions and the port-parameters default were re-read there in a later verification pass). They give register names, offsets, widths and
@@ -18,18 +21,29 @@ Reset fetch, the compatibility segment (ckseg1) and the Bedrock node number, as 
 
 ## Link status and reset
 
-- Port status has a two-bit status field. The header names bit 1 link up and bit 2 remote power. It gives no encoding
-  for the status, so bit 0 has no stated meaning. Bit 1 meaning link up rests on the name alone.
+- Port status bits 1:0 are one state, not two flags. Bit 1 is link up (the header's name, and the only bit the PROM's
+  link wait tests). With bit 1 clear, the PROM's `hub_local_link_diag` (`0x1fc5f91c` to `0x1fc5f944`) prints "LLP Link
+  never came out of reset!" for a nonzero field and "LLP Link failed after reset!" for zero, and the IRIX 6.5.30
+  kernel prints "NI LLP error: Link is down, failed after reset" for zero. So 0 is a link that was out of reset and
+  failed, and 1 is a link that never came out of reset (established as the software's reading; that the chip sets the
+  bits this way is inferred). The older Hub has the same split, as a link-up bit and a down-reason bit (0 failed, 1
+  never came up) in its status register (IRIX source).
+- A port with no cable therefore reads 1 (inferred from the encoding). It has to: the kernel's bus-error check treats
+  0 with no latched error as a failed link, and is fatal when reset enable is set, which is how the PROM leaves it.
+- Bit 2 is named remote power. The kernel's port-down routine waits while bits 2:1 read 10b (far end powered, link
+  not yet up), and partition discovery treats either bit as a neighbour at the far end. No shipped software read here
+  depends on bit 2 while bit 1 is set.
 - Port reset is a write-only trigger with three bits: link reset out (bit 0), port reset (bit 1) and local reset (bit 2).
-  The header's comments say bit 1 sends a warm reset over the link and bit 2 resets this Bedrock. What the far end does
-  with a link reset is not stated.
-- Reset enable has one bit. The header's comment says it lets a reset arriving over the link reset the Bedrock. The header
-  does not say whether the same bit gates a local reset, so that is unknown.
-- Diagnostic parameters carry three bits, named send data error, port disable and send error off. The header gives no
-  behaviour for them beyond the names.
-- What a cabled port reads in status bits 1:0 while its link is down or still training is unknown; only the uncabled
-  reading is inferred (see below). Settled by: a read of port status on hardware at a recorded cable and far-end state, or
-  a Bedrock specification.
+  The header's comments say bit 1 sends a warm reset over the link and bit 2 resets this Bedrock. The PROM and IRIX
+  write `0x6`, also on a node with no cable, so the write must be accepted there. OpenBSD writes `0x05`. No shipped
+  software writes bit 0 without bit 2, so none depends on what a link reset does to the far end (inferred from the
+  writers found).
+- Reset enable has one bit. The header's comment says it lets a reset arriving over the link reset the Bedrock. The PROM,
+  IRIX and OpenBSD all set it before a port reset, so no shipped software depends on whether it also gates a local reset.
+- A link reset that arrives with reset enable clear is what the kernel expects to find as port errors bit 52: its
+  NI check then prints "Detected a link reset due to other partition reset" and runs on (inferred for the hardware).
+- Diagnostic parameters carry three bits, named send data error, port disable and send error off. The PROM uses only
+  send data error (see [Errors](#errors-and-the-network-interrupt)); no operating use of the other two was found.
 
 ## Virtual channels and link parameters
 
@@ -44,6 +58,9 @@ Reset fetch, the compatibility segment (ckseg1) and the Bedrock node number, as 
   [Reset values](#reset-values)); that is established, and neither is a hardware reset read.
 - Channel age holds a request injection age (7:0) and a reply injection age (15:8). The header's comment says a higher
   reply age gives replies priority over requests when the network is saturated. That is inferred from the comment.
+- Software writes channel control, channel age and port parameters once at bring-up and reads nothing back that depends
+  on their effect. Channel test is not accessed by the IP35 PROM 6.210 or the IRIX 6.5.30 kernel objects in the census
+  (inferred from the scan), so a model can leave all four as storage.
 
 ## Errors and the network interrupt
 
@@ -53,28 +70,35 @@ Reset fetch, the compatibility segment (ckseg1) and the Bedrock node number, as 
   to 24 assert the network interface interrupt. The interrupt statement is inferred from the comment. The header does
   not say which processor-interface pending bit, if any, receives it.
 - Port header A and port header B hold the captured header of an erroring packet: a valid bit, age, direction,
-  destination, command, prexsel and address fields in A, and supplemental, source and address fields in B.
+  destination, command, prexsel and address fields in A, and supplemental, source and address fields in B. The kernel
+  only prints them, with sideband, on a fatal NI error, so nothing else depends on their contents.
 - Port sideband carries eight sideband bits, eight error flags (bad destination, bad prexsel, receive error, bad
   message, squash, sequence-number status, check-bit status and send error) and four active virtual-channel bits. The
   header says it is not cleared on reset. That is inferred from the comment.
-- Port error clear has the same layout as port errors. Its comment repeats the port-errors comment, including the
-  statement that reads are non-destructive. That conflicts with the register's name. Software reads it to clear: the
-  IRIX 6.5.30 kernel's error-reset routine (kernel `.text` `0x177ac`) does a bare load of it with the result unused, and
-  the same kernel writes 0 to port errors (`0x680100`) after each read of it. The IRIX 6.5.7 source for the Origin 200
-  Hub, where the register has the same role and the header says "clear the error bits", does a bare read in its error
-  reset, reads it for the counts, and loops on its link-reset bit until a read shows it clear. Read-to-clear is
-  established for the Hub and established for the Bedrock; the hardware behaviour is unknown, and so is
-  whether the read or the write to port errors drops the interrupt. Settled by: a Bedrock specification, or a read of
-  the register twice on hardware with a latched error.
+- Port error clear has the same layout as port errors. Its comment repeats the port-errors comment, including that
+  reads are non-destructive, which conflicts with the name. Software relies on a read clearing: the IRIX 6.5.30
+  kernel's `ni_llp_error_monitor` (`.text` `0x1b204`) reads it and adds the three eight-bit counts to running totals,
+  which would count the same errors again if the read left them. Its error-reset and port-down routines also write 0 to
+  port errors, so a model that does both satisfies every consumer. That the chip clears on read is inferred; it is the
+  Hub's behaviour too (IRIX source). No shipped software writes anything but 0 to port errors or sideband, so the effect
+  of a nonzero write does not matter to it.
+- The PROM's `hub_send_data_error` diagnostic (`0x1fc34b70`) reads port error clear on both ends, toggles send data
+  error (diagnostic parameters bit 0), sends a vector write to the neighbour and reads the neighbour's port error
+  clear. It fails if both the sequence-number and check-bit counts are zero (established from disassembly). A model that
+  never counts errors fails this diagnostic; an ordinary boot does not run into it.
 
 ## Routing tables
 
 - The local table has 128 entries at a stride of eight bytes, starting at `0x681000`. Each is indexed by the 7-bit local
   destination and holds a four-bit next exit port and one low virtual-channel bit.
 - The global table at `0x682000` has one entry with the same fields, indexed by the one-bit meta destination.
-- The header names both tables and gives no access direction. The unit records them as read-write, from their use as
-  lookup tables. What an exit port value selects on the port is not stated anywhere in the header. Settled by: a Bedrock
-  specification, or a route-table dump plus packet capture from a cabled pair.
+- The header names both tables and gives no access direction. The unit records them as read-write: the PROM writes them
+  and IRIX partition discovery reads them back.
+- Partition discovery (`part_discovery`, IRIX 6.5.30 `partition.o` `.text` `0x1f6c`) counts an entry as a route only when
+  its value is 1 to 8. So an exit port value of 1 to 8 names a router port, and 0 or 9 to 15 means no route (inferred).
+  The PROM fills all entries with 15 before it computes routes, and on a directly cabled pair leaves no entry in that
+  range; discovery then looks at status bits 2:1 and reads the neighbour's revision by a vector read with route 0.
+- What the port does with a packet whose entry is 0 or 15 is unknown. Settled by: a Bedrock specification.
 
 ## Reset values
 
@@ -83,7 +107,9 @@ of each register after PROM hand-off on an Origin 300 with the PROM-written ones
 One reset fact is stated: the port sideband register is not cleared on reset (the header, inferred from a comment).
 The PROM table nevertheless lists 0 for sideband, as it does for the other registers; that is the table's initial
 value, and the header's statement is the only source on whether a reset clears it.
-The QEMU model (sgi-origami d21ddde88792, the Network interface section of `docs/system/mips/sgi/hardware/bedrock.rst`)
+No shipped software found depends on a hardware reset value: the PROM writes each control register and both tables
+before anything reads them for effect, and reads the port headers only to report an error.
+The QEMU model (sgi-origami a92743acb4c0, the Network interface section of `docs/system/mips/sgi/hardware/bedrock.rst`)
 resets channel control to `0x100` and port parameters to the table's `0x7a3ff1bf0`, keeps the sideband word and zeroes
 every other stored register (port status is computed from the cable on each read). Those zeros are an emulator choice
 made for a deterministic start, not a hardware value. The PROM rewrites channel control and port parameters at bring-up
@@ -117,9 +143,11 @@ not a hardware measurement.
 Port-error bits 52:24 drive the node's network-error pending bit, bank 1 bit 62 of both processor interfaces ([Bedrock
 PI](../bedrock_pi/README.md#interrupt-banks-and-masks) names bit 62 as network error). Rating: inferred; the PI header
 names the pending bit and this unit's header names the error bits, but no source ties them with a sentence. The
-interrupt stays asserted while any of those bits is set (level, inferred); whether a latch holds it is unknown. What ends it
-is under [Errors and the network interrupt](#errors-and-the-network-interrupt). Settled by: a Bedrock specification, or
-a read of PI pending 1 bit 62 on hardware before and after the error counts are cleared.
+interrupt stays asserted while any of those bits is set (level, inferred). The IRIX dispatcher clears a pending bit
+before it calls the handler (IRIX source), and the NI handler then clears the port's errors, so it works whether or not
+the chip latches the line (inferred). Whether it does latch is unknown. What ends the condition is under
+[Errors and the network interrupt](#errors-and-the-network-interrupt). Settled by: a Bedrock specification, or a read of
+PI pending 1 bit 62 on hardware before and after the error counts are cleared.
 
 ## Timing and ordering
 
@@ -132,8 +160,9 @@ a read of PI pending 1 bit 62 on hardware before and after the error counts are 
   console capture of a lone Origin 300 on hardware. A link that comes up later is picked up only by a rediscovery
   pass or the next boot. The manual's advice to reset the L1 if the slave was not discovered fits a link that can miss that
   window (007-4365-002 printed page 38).
-- Link training time, and the far end's port status while it is reset, are unknown; would be settled by a hardware
-  capture timing port status after power-on, with the peer reset and released.
+- Link training time, and the far end's port status while it is reset, are unknown. Software allows 1 s after power-on
+  (the PROM) and 200 ms in the kernel's port-down wait, so a model that brings the link up at once is inside both.
+  Would be settled by a hardware capture timing port status after power-on, with the peer reset and released.
 - Unknown: whether a peer that vanishes mid-run leaves its port down until a link or port reset, or only until the peer
   returns. The architecture guide's sentence above covers a retry limit, not a vanished peer; would be settled by a
   Bedrock specification.
@@ -173,14 +202,12 @@ Rating: established unless marked.
   `func_1fc343bc` returns `status & 3`. Caller `0x1fc5f91c` prints "LLP Link never came out of reset!" for nonzero and "LLP
   Link failed after reset!" for 0, and is reached only with link-up clear and diagnostic argument 3, which the discovery
   caller at `0x1fc34464` does not pass. IRIX 6.5.30 tests bits 1:0 in its bus-error check.
-- An uncabled Tezro PROM prints "Local hub NUMAlink is down", while a Fuel is said to show a PIO bus error with no link
-  message; no held console trace contains that, so the remark is unverified (unknown). Inferred from the Tezro text alone: status bits 1:0 read 1 in that state.
+- An uncabled Tezro PROM prints "Local hub NUMAlink is down", which says only that bit 1 is clear.
 - Port reset: OpenBSD writes `0x05` (local plus link reset) to every other node and then its own (`ip27_machdep.c`
   706-729); the Itanium code defines `0x06` (`ip37.c` 42-47). The Origin 200 used bit 0 local, bit 1 link and bit 7
   port, so the meanings moved. For the Bedrock the route is the shipped Bedrock code: the IP35 PROM and the IRIX 6.5.30 IP35 restart path both write `0x6` (port reset, bit 1, and local reset, bit 2; see the PROM section below), which is the encoding the page's bit list uses; OpenBSD's `0x05` sets link reset and local reset by the same bit list. Which of the two the hardware needs for a node restart is unknown; a port-reset trace on a cabled pair would settle it. Both consumers write reset enable (`hubni_next.h` line 143) = 1 before the reset register.
-- Port error clear: the header comment and the register name conflict. The consumers read it to clear (Itanium
-  `huberror.c` line 89, `hubcounters.c` 146-219; IRIX reads it to "zero the counts" and in its error reset), so
-  read-to-clear is established from consumer use, not header text (details under Errors above).
+- Port error clear: the header comment and the register name conflict. The Itanium consumers also read it to clear
+  (`huberror.c` line 89, `hubcounters.c` 146-219); details under Errors above.
 - Origin 200 NI fields moved (`sn0/hubni.h` 74-93): node number 16:8, chip id and revision 3:0 and 7:4, region size 17,
   link-up 29; link-reset-in moved from bit 37 (line 197) to bit 52.
 - Widget 0 on an Origin 350 reports Bedrock `0xc110` revision 3 in IP53 captures, whereas Linux 2.6.5 `xbow.h`
@@ -277,19 +304,22 @@ against another copy, so treat them as inferred locators.
 
 ## What is unknown
 
-- Reset values of every register. The headers give none.
-- What writes to port errors and to port sideband do. Neither header comment says, although the PROM and the IRIX 6.5.30
-  kernel both write 0 to them (the unit lists both as read-only, from the header). Settled by: a write of a nonzero
-  value then a read on a node controller, or a Bedrock specification.
-- Whether the reset enable also gates a local reset.
-- Whether a read of port error clear clears the latched errors on the Bedrock (software expects it; see Errors).
-- The meaning of port status values 0, 2 and 3, and of status bit 0.
-- What an exit port value means on the port, and what the routing tables do on a direct link.
-- Link training time, and what the far end's port status shows while it is reset.
-- How the IRIX 6.5.30 IP35 kernel uses these registers outside its error-check, port-down and error-reset routines (described under the PROM section above): its link-reset and node-restart writes to port reset and reset enable, and the Origin 350 kernel's differences, if any. Route: read the rest of that kernel's NUMAlink code.
+All of these are hardware behaviour that no shipped software was found to depend on. A Bedrock network interface
+specification would settle them; otherwise a read-only trace of a cabled port with its cable and far-end state
+recorded, plus the named test.
 
-A Bedrock network interface specification would settle most of these. Failing that, a read-only trace of a port on
-hardware, with its cable and far-end state recorded, would settle the port status and reset questions.
+- Reset values of every register. Settled by: reads before firmware touches the port.
+- What bit 2 of port status reads on a live link. Settled by: the trace above.
+- What a link reset (bit 0) does at the far end, and whether reset enable also gates a local reset. Settled by: a write
+  of each on a cabled pair.
+- Whether port error clear really clears on read, and what a nonzero write to port errors or sideband does. Settled by:
+  two reads with a latched error; a write then a read.
+- Whether the error interrupt latches in the processor interface.
+- What channel control, channel age, channel test, port parameters, port disable and send error off do to traffic.
+- When the error counts, headers and sideband are captured. Settled by: injecting errors with send data error on a pair.
+- What the port does with a route entry of 0 or 15.
+- Link training time, and the far end's status while it is reset.
+- How the IRIX 6.5.30 IP35 kernel's Origin 350 paths differ, if they do. Route: read the IP53 kernel's NUMAlink code.
 
 ## Behaviour checklist
 
@@ -314,21 +344,30 @@ Checklist: complete
 
 ## Cold read
 
-Last read at c00fd4a6e64b on 2026-12-24: 3 gaps fixed, 5 hardware-only, 16 model approximations listed below.
+Last read at 5c15b762 on 2026-12-28: the gaps a model can close from software are answered above; hardware-only gaps
+and model approximations are listed below.
 
-- Port status bits 0 and 2 read 0 on a live link (page: unknown). Partial: whether bits 0 and 2 change on a live link.
-- A cabled port that is down or training reads 0 in bits 1:0 (page: unknown). Partial: what bits 1:0 read while the link is down or training.
-- An uncabled port reads bit 0 set and bit 1 clear. The page infers bit 0 from Tezro text; the model header cites a one-node console the page does not hold. Partial: whether an uncabled port reads bit 0 set.
-- The link comes up as soon as a cable is present and both ends are powered (page: training time unknown). Partial: link training time and far-end status during reset.
-- A port reset (bit 1) resets the far Bedrock; a link reset (bit 0) alone does nothing (page: what the peer does with a link reset is not stated). Partial: what the far end does with a port reset and with a link reset.
-- Local reset (bit 2) is not gated by reset enable (page: unknown). Partial: whether reset enable gates local reset.
-- A warm reset arriving with reset enable clear latches link reset in (port errors bit 52) and does not reset (page: refusal unstated). Partial: what a refused link reset does.
-- The port error interrupt follows the register level with no latch, so clearing the errors drops it (page: latch unknown). Partial: whether a latch holds the interrupt.
-- A read of port error clear clears the latched errors (page: unknown). Partial: whether a read clears latched errors on the Bedrock.
-- Nonzero writes to port errors and port sideband are stored (page: unknown). Partial: what those writes do.
-- Reset enable, diagnostic parameters, channel age, port errors, port header A and B and the routing tables reset to zero (page: hardware reset unknown; the PROM table is not a hardware read). Partial: their reset values.
-- Channel test (0x680028) is not modelled; reads return zero and writes are dropped (page gives fields, not behaviour). Partial: channel test behaviour.
-- Port header A and B are never captured and read zero (page: error header capture). Partial: capture contents and timing.
-- Error counters never increment; the only errors are those a register write stores and link reset in from a refused warm reset (no link protocol). Partial: when counts increment on hardware.
-- Channel control, channel age, diagnostic parameters and port parameters are stored with no effect on traffic (page names the fields only). Partial: their behaviour.
-- Routing tables are stored and never consulted (page: exit-port meaning unknown). Partial: what an exit port value selects.
+Hardware-only, or needing a Bedrock specification:
+
+- Reset values.
+- Port status bit 2 on a live link.
+- The far end of a link reset, and reset enable against local reset.
+- Read-to-clear and nonzero writes as the chip does them, and whether the error interrupt latches.
+- The traffic effect of the channel, age, parameter and test registers, and when errors are captured.
+- Route entries 0 and 15, link training time and the far end's status during reset.
+
+Model approximations (QEMU `sgi-bedrock-ni`):
+
+- Status bit 0 is set only for a port with no cable; a cable marked down reads 0, as a failed link does. Bit 2 reads 0.
+- The link is up as soon as a cable is present and both ends are powered.
+- A port reset resets the far Bedrock if its reset enable is set, else latches port errors bit 52; link reset alone does
+  nothing; local reset is not gated by reset enable.
+- The interrupt follows the register level; a read of port error clear clears, and nonzero writes to port errors and
+  sideband are stored.
+- Stored registers reset to 0 except channel control and port parameters.
+- Error counts, headers and sideband are never captured, so the PROM's send-data-error diagnostic would fail.
+- Channel test is not modelled; channel control, age, diagnostic and port parameters have no effect.
+- Routing tables are stored and never consulted.
+
+Read against the QEMU `sgi-bedrock-ni` device and the Network interface section of its Bedrock manual page at
+sgi-origami a92743acb4c0.
