@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 7895ff50576340bb41c57a63b3b06bfca180721ab3ed30a404cea029162f2990 */
+/* input sha256 6bd0d88e968b9725fb9cbf7616454585a175492d31a07c14195258e97094d73d */
 /* O2 MACE PS/2 keyboard and mouse ports */
 #ifndef MACE_PS2_GEN_H
 #define MACE_PS2_GEN_H

@@ -1,7 +1,7 @@
 <!-- generated from devices/mace_ps2/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 7895ff50576340bb41c57a63b3b06bfca180721ab3ed30a404cea029162f2990 -->
+<!-- input sha256 6bd0d88e968b9725fb9cbf7616454585a175492d31a07c14195258e97094d73d -->
 
 # O2 MACE PS/2 keyboard and mouse ports
 
@@ -57,8 +57,8 @@ Transmit and receive status and error flags, bits 7:0 (established, printed page
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7 | `framing_error` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 139 to 146 and 181) | One when the last received byte had a framing error (printed page 142). The specification does not say when this flag is cleared (unknown). |
-| 6 | `parity_error` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 139 to 146 and 181) | One when the last received byte had a parity error (printed page 142). The specification does not say when this flag is cleared (unknown). |
+| 7 | `framing_error` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 139 to 146 and 181) | One when the last received byte had a framing error (printed page 142). The table does not say when it clears; the design source rewrites it at each received frame and nothing else clears it (inferred). |
+| 6 | `parity_error` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 139 to 146 and 181) | One when the last received byte had a parity error (printed page 142). The table does not say when it clears; the design source rewrites it at each received frame and nothing else clears it (inferred). |
 | 5 | `reception_in_progress` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 139 to 146 and 181) | One while the port is receiving a byte (printed page 142). Resets to zero. |
 | 4 | `receive_full` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 139 to 146 and 181) | One when the receive buffer holds a byte waiting to be read (printed page 142). Resets to zero. |
 | 3 | `transmit_empty` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 139 to 146 and 181) | One when the transmit buffer is empty and zero while it holds a byte waiting to be sent (printed page 142). Resets to zero in the table; the design source on printed page 143 defaults it to one and the drivers expect one (see mace-ps2.md). |

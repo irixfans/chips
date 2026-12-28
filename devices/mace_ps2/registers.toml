@@ -76,8 +76,8 @@ transmit_in_progress = { bits = [2, 2], grade = "established", doc = "One while 
 transmit_empty = { bits = [3, 3], grade = "established", doc = "One when the transmit buffer is empty and zero while it holds a byte waiting to be sent (printed page 142). Resets to zero in the table; the design source on printed page 143 defaults it to one and the drivers expect one (see mace-ps2.md)." }
 receive_full = { bits = [4, 4], grade = "established", doc = "One when the receive buffer holds a byte waiting to be read (printed page 142). Resets to zero." }
 reception_in_progress = { bits = [5, 5], grade = "established", doc = "One while the port is receiving a byte (printed page 142). Resets to zero." }
-parity_error = { bits = [6, 6], grade = "established", doc = "One when the last received byte had a parity error (printed page 142). The specification does not say when this flag is cleared (unknown)." }
-framing_error = { bits = [7, 7], grade = "established", doc = "One when the last received byte had a framing error (printed page 142). The specification does not say when this flag is cleared (unknown)." }
+parity_error = { bits = [6, 6], grade = "established", doc = "One when the last received byte had a parity error (printed page 142). The table does not say when it clears; the design source rewrites it at each received frame and nothing else clears it (inferred)." }
+framing_error = { bits = [7, 7], grade = "established", doc = "One when the last received byte had a framing error (printed page 142). The table does not say when it clears; the design source rewrites it at each received frame and nothing else clears it (inferred)." }
 
 [constants]
 BASE = { value = 0x1f320000, grade = "established", doc = "physical base of the keyboard and mouse slice, sub-block 010 of the peripheral controller (printed page 181, table 92)" }
