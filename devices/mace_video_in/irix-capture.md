@@ -129,7 +129,11 @@ The timing table `mvpTimingTable` (`mvp.so` `0x41a538`, 20 records of 38 bytes, 
 - **Established** (`mvp.so` `0x412494` to `0x4124d4`, `0x412c60` to `0x412da8`): the configuration register's start-of-field count is the larger of the two, and each field's vertical clip starts at table start + its own count - that larger count. The end line is the start + the buffer's lines - 1, and the black-fill boundary equals the start. So the even field of code 0 or 6 starts at line 16.
 - The default `VCLIP_ODD` and `VCLIP_EVEN` are `0x10004411` and `0x0ff04010` at 525 lines (240 lines, both sources), and `0x13505816` and `0x13605c17` at 625. The 625 pair is what the kernel's own reset-time words hold; the kernel's 525 words take 243 lines.
 - **Inferred**: both inputs deliver two fields, the odd and even columns taking the field that the D1 field ID bit in the control codes names.
-- **Unknown**: which field leads a frame by default, whether the O2Cam alternates parity, and which value of the D1 field ID is the odd field on input. The route for the first two is the handler of the dominant-field control in `mvp.so` and the camera's interlace control. The specification gives 0 for odd in the frame counter's field bit ([mace] table 25) and in the output next descriptor's field bit (table 13), but states no input polarity; that needs a D1 standard or a capture of a known field.
+- **Inferred**: odd leads a frame by default, since the dominant-field byte of a default interleaved capture is 0 ([path bytes in this mode](#path-bytes-in-this-mode)).
+- **Unknown**: whether the O2Cam alternates parity, and which value of the D1 field ID is the odd field on input. The
+  specification gives 0 for odd in the frame counter's field bit ([mace] table 25) and in the output next descriptor's
+  field bit (table 13), but states no input polarity. A capture of a known field from the camera and from a D1 source
+  would settle both.
 
 ## Enable bits and the other configuration fields
 

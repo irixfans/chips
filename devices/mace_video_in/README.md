@@ -18,6 +18,7 @@ The notes for both video input channels and the output channel are in [mace_vide
 - In the configuration register bits 0 (channel) and 1 (D1 decoder) are enables, not resets: 1 runs, 0 holds in reset, and the channel powers up in reset. The specification says the channel should be in reset while any other field changes. Printed page 37.
 - The alpha registers are defined by the specification (printed page 50, table 19), one copy per field; the IRIX driver writes 0xff to both.
 - Reset values: control and status are all zero (section 2.3.5, printed pages 34 and 36). The reset value of every other register is unknown: the specification gives none and no shipped software reads one before writing it; it would be settled by reading an unwritten register on an O2 before the video driver's first write, which needs the repository owner's approval. A model that zero-fills them is making a policy choice.
+- The O2 PROM loads both input channels the same way when the `videotiming`, `videoinput`, `videooutput` and `videogenlock` variables are all set and both video chips answer: it writes 0 to control and then to configuration, writes both clip banks, the line width, both alpha registers (0xff) and the field offset, then stores the configuration with its enables set, 0x100e3 for 525 lines or 0x100a3 for 625, with the input source ORed in (established: PROM 4.18, sha256 `11230c35...`, block loader `0x81002534`). On the factory environment it touches neither channel ([A/V set-up](../../software/firmware/ip32/prom-firmware-video-i2c.md#part-2-av-timing-and-the-video-chips-0x810018f0-to-0x81002a48)).
 
 ## Behaviour checklist
 
@@ -44,18 +45,21 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 3223e009a651 on 2026-12-24: 7 gaps fixed, 2 hardware-only, 13 model approximations listed below.
+Last read at a2c6a60eb48a on 2026-12-28, against this page, the pages it links and QEMU `sgi-origami` 9cdc774dee56 (`hw/mips/sgi/mace-video.c` and the video section of the MACE manual page). The model now maps the channels, takes IRIX's one-store enable and handles every pixel format, the filter, both scalers, tiled and mipmapped buffers. Software gaps closed in this pass: the PROM's bring-up order and which field leads a frame ([first line and field parity](irix-capture.md#first-line-and-field-parity)). No gap an implementer needs is left that shipped software or the specification could answer.
 
-- Reset: the model zero-fills every channel register; the page gives reset values only for control, status and the channel-reset bit. Partial: reset values of `next_desc`, `fld_offset`, `line_width`, the clip registers, `alpha` and `dma_desc`.
-- Alpha: the model stores `alpha_odd` and `alpha_even` but never applies them, since it captures only 8-bit YUV 4:2:2. Partial: whether format 4 takes the alpha, and how the alpha byte reduces to the one bit of format 1.
-- Enable store: the model refuses a configuration store that sets the channel enable together with other fields, which IRIX makes at `mvpreg_initmace` 0xb7b8 and the page says a model must accept.
-- Formats: the model accepts only 8-bit YUV 4:2:2 in linear memory, with start-of-field count 0, 8-bit D1, no D1 ECC and no dither; other settings are refused. IRIX's default is RGBA 32-bit with a start-of-field count of 2 or 3 ([default pixel packing](irix-capture.md#default-pixel-packing)).
-- Filter and scalers: the model refuses `scale_on` and any non-square filter setting. A default square-pixel analog capture runs through the NTSC or PAL filter ([IRIX capture](irix-capture.md#scalers-and-filters-on-by-default)).
-- Black fill: the model refuses a black-fill boundary above zero and below the start line, or past the end line; the page says a boundary that does not exceed the start adds no black lines.
-- Line width: the model refuses a zero width, a width other than twice the captured pixels, and a captured count that is not a multiple of four. The specification requires a multiple of 8 bytes per line (page 50), so an 8-bit YUV count is a multiple of four, and IRIX crops to it. Partial: what a zero or mismatched width does.
-- Field ID: the model treats field ID 1 as the even field. Partial: which D1 field ID value is the odd field.
-- Configuration writes: the model refuses every store that changes the configuration while a field is captured, including the one that clears the enable. Partial: whether the silicon accepts a configuration write while DMA is enabled.
-- Status bit 9: the model never sets it, though the page says the general-purpose input pin raises it while high.
-- FIFO: the model has no FIFO; overflow (bit 7) is raised only by a test hook. Partial: the FIFO depth and when overflow occurs.
-- DMA window: the model accepts DMA only at physical 0x40000000 to 0xbfffffff. Partial: which physical addresses the DMA engine reaches.
-- Not mapped: no machine maps the block; only `tests/qtest/fixtures/sgi-mace-video.c` wires it (`docs/system/mips/sgi/hardware/mace.rst`, Model limits).
+Hardware-only gaps. The linked pages say what would settle each:
+
+- Reset values of every register but control and status, and the channel reset state of the configuration bits other than the enables.
+- Silicon behaviour outside what software does: a configuration write while DMA is enabled, narrow or 32-bit accesses, a zero or mismatched line width, a clip past the incoming line or field, a filter count one below even.
+- Pixels: the filter's taps and phase, the last scaled line's weight and the rounding, chroma at the line ends, the dither scaling, how alpha becomes one bit, whether ABGR32 and YUVA take the alpha register.
+- DMA: FIFO depth and recovery after an error, what a partly used tile holds, whether a 2 by 1 mipmap level is written, how an address below `0x40000000` reaches RAM.
+- Fields: which D1 field ID value is odd, whether the O2Cam alternates parity, whether MSC bit 0 names the field starting or ending, whether enabling DMA copies a queued descriptor.
+- The general-purpose input: whether its cause returns after a status read while the pin is active, and the camera button's polarity.
+- Loopback with inconsistent input and output timing.
+
+Where the model differs from these pages (model work, not open questions):
+
+- The start-of-field count is ignored. A field starts on the raster's first line and the fed picture sits where IRIX's default clips begin.
+- Mipmap levels are averaged after conversion to RGB. The specification filters in YUV and puts mipmap generation before colour conversion (printed pages 13 and 21).
+- The dither bit is logged and ignored.
+- There is no FIFO, so cause 7 is never raised, and nothing drives the general-purpose input, so status bit 9 is never set.
