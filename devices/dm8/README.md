@@ -1,9 +1,11 @@
 # DMediaPro DM8 PCI audio option
 
+Also known as: DM8, DMediaPro DM8, "SGI DMediaPro DM8 PCI audio option card", the "Iris Audio Processor: version MAD" in hinv (the `mad` driver, `mad_dd.o`), the ICE1724 or Envy24HT audio card, PCI `1412:1724`, an M-Audio Revolution 7.1 under an SGI name, and probably the tower guide's "8-channel Digital Audio I/O board".
+
 ## Identification (read this first)
 
 **The DM8 is a commercial off-the-shelf audio design, not an SGI ASIC board.** Grade: controller **established**; "an M-Audio
-Revolution 7.1 under an SGI name" **inferred** (strong). Other names: DM8, "Iris Audio Processor: version MAD" (the `mad` driver), the ICE1724 (Envy24HT) audio controller, an M-Audio Revolution 7.1 under an SGI name, and the audio function in Tezro tower captures, placed behind the PCI-to-PCI bridge (inferred, [Tezro bridge](../../platforms/ip35/tezro-ti-bridge.md)). Chip detail: [devices/ice1724](../ice1724/README.md). The evidence, in order of weight:
+Revolution 7.1 under an SGI name" **inferred** (strong). The same controller is listed in Tezro tower captures, placed behind the PCI-to-PCI bridge (inferred, [Tezro bridge](../../platforms/ip35/tezro-ti-bridge.md)). Chip detail: [devices/ice1724](../ice1724/README.md). The evidence, in order of weight:
 
 1. **Established.** The IRIX 6.5.30 driver for it, `mad_dd.o` (IP35 build, SHA-256
    `905a72a73b0351378bc32c265ddae66b4f9f696b31e0eb9d65993acba78c1518`), registers for PCI vendor `0x1412`, device `0x1724` in
@@ -31,6 +33,7 @@ IRIX output list (below) argues against that, so the match is expected but unmea
 ## Common questions, answered
 
 - **What are the Tezro ICE1724 card's subsystem ID, EEPROM contents and converter parts?** The Tezro card is the same part the IRIX `mad` driver serves on the DM8. **Unknown** for the card's own subsystem vendor, EEPROM image and fitted converters. The driver's only board test is the subsystem device half at config `0x2e` against `0x3630`; on a match it runs the Revolution 7.1 recipe (AKM AK4381 front and AK4355 six-channel converters on GPIO-bit-banged serial chip selects 5 and 6, mute on GPIO 22) and otherwise four AC'97 register writes. That the recipe ran shows the driver took that path, not what the board holds. Settled by a configuration-space dump (words `0x00` to `0x3f`) and the 19 EEPROM bytes of a real card, or a board photograph. Detail: [Tezro ICE1724 questions](../../questions/tezro-ice1724.md).
+- **Does the Tezro tower's onboard audio take the AC'97 path?** **Inferred**, weakly: the [tower construction page](../../platforms/ip53/tezro-tower-construction.md#option-card-slots-and-audio) reads it that way from the two-in, two-out jacks. The jacks do not decide it, because the driver takes the output channel count from the configuration byte, not from the path (established, `mad_read_configuration` `0x414`). On the AC'97 path with no EEPROM the driver stores `0x40` in that byte, so it offers two output channels, and the converter flag in CCS05 bit 7 decides whether it also writes converters (the AC-link strap leaves it clear: datasheet, inferred for this board). It then writes AC'97 registers `0x18` = `0x0808`, `0x1a` = `0`, `0x0e` = `0x8040` and `0x1c` = `0` (established, `0x3a4` to `0x3d8`). Settled by the subsystem word at config `0x2c` from a Tezro.
 - **What does the DM8 EEPROM image contain?** **Unknown** (no capture of a DM8 or Tezro card's EEPROM exists, and the public Revolution 7.1 driver carries no image of its own: it reads the card's). What software reads is 19 bytes (I2C address `0xa0`, word addresses 0 to `0x12`; absent when CCS13 bit 7 is clear), and by the public driver's layout (**inferred**, established): bytes 0 to 3 subsystem IDs, 4 size, 5 version, 6 to 9 the values copied to CCS04 to CCS07, 10 to 12 the GPIO direction (CCS18), 13 to 15 the GPIO write mask (CCS16 and CCS1F), 16 to 18 the GPIO data (CCS14 and CCS1E). The IRIX `mad_set_eeprom` (`0x2f54`, read in full) stores all of bytes 6 to 18: bytes 6 to 9 one byte each to CCS04 to CCS07, bytes 10 to 12 as one 24-bit word to CCS18, bytes 13 and 14 as a halfword to CCS16 and byte 15 to CCS1F, then bytes 16 and 17 as a halfword to CCS14 and byte 18 to CCS1E, with a 10 microsecond delay after the CCS18 and CCS1F stores (established). Register detail: [ice1724 page](../ice1724/README.md). The QEMU model carries **inferred** (its source says so): a 19-byte image with subsystem pair `0x1412:0x3630`, size and version bytes `0x13 0x02`, byte 6 = `0x43`, bytes 7 to 9 = `0x80 0x01 0x01`, and GPIO bytes chosen to leave the converter lines idle and unmuted. The only bytes the IRIX driver's behaviour constrains are byte 6 bits 1:0 = 3 (eight analog outputs) and the EEPROM-present strap; the rest, including the crystal bit, is an implementer choice with no evidence behind it (see the crystal answer below).
 - **Which Fuel slot does the audio card take, and which way do its DMA words go?** Placement: in the one real Fuel inventory held (an owner-fitted M-Audio Revolution 7.1, the same part, adapter `1412:1724`), the ICE1724 lists at `PCI slot 2`, between the onboard QLogic controller (widget 15, device 1) and a FireWire board at `PCI slot 3`. The adapter lines follow widget order, bus E (widget 14) first, then bus F (widget 15) by ascending device: gigabit card (device 1), SAS board (device 2), then the QLogic (device 1), ICE1724 (device 2), FireWire (device 3), and the onboard IOC3 and USB (devices 4 and 5). Read that way the audio card is on bus F at device 2 and the SAS board is the second bus E card, not the other way round. Inferred from the listing order of one machine; the page [Fuel board](../../platforms/ip34/fuel-board.md#pci-option-slots) carries the slot table. It does not follow that the DM8 itself must use that slot: a 33 MHz card works in either bus. DMA order: `Mem_to_PCI_DMA` in the IP35 `mad_dd.o` (`0x1364`) asks the bridge's DMA address call for each buffer with flags `0x2020`, the data-transfer flag plus the "word values" flag (`0x2000`), so the bridge keeps 32-bit values intact for the little-endian controller; it never asks for byte-stream order. Established (the driver's request, read in full); the flag meaning is the installed header's. Sample words in the buffers are therefore little-endian dwords from the controller's side, big-endian values from the CPU's side. The unit the card's rings count in is on the [ICE1724 page](../ice1724/README.md#interleaved-and-stereo-dma).
 - **Where only the board can answer.** The DM8's own vendor half of the subsystem ID, its EEPROM image and its crystal are not in any held document or capture. Best reading: device half `0x3630` (established: the driver's one test and the Revolution 7.1 recipe it runs), vendor half `0x1412` (inferred: the controller's default and the public list), and an EEPROM like the retail Revolution 7.1's (inferred: the public driver reads the card's own, so no image exists to copy). The model's stand-in image below is that approximation.
@@ -53,6 +56,15 @@ All from 007-4077-001 unless stated. **Established** as SGI's published statemen
   or later (pp. 1, 4). "Recommended that it not be installed in other SGI systems" (p. 1).
 - No digital connector is listed. The driver has a digital output interface (below); with no connector on the panel it is
   inferred to be unpopulated.
+- Channel to jack and converter. The jack numbers are SGI's (established, p. 2 to 3). The wiring is **inferred**: buffer slots keep channel order, the first pair leaves on `PSDOUT0` to the front converter, and the other three pairs feed the six-channel converter, whose attenuator registers carry channels 3 to 8 in order ([AK4355](../ak4355/README.md#register-map)).
+
+  | Channels (slots) | Jack | Data pin | Attenuator registers |
+  |---|---|---|---|
+  | 1, 2 | Front / Phones (green) | `PSDOUT0` | AK4381 3, 4 |
+  | 3, 4 | Center/Subwoofer (orange) | `PSDOUT1` | AK4355 4, 5 |
+  | 5, 6 | Surround (black) | `PSDOUT2` | AK4355 6, 7 |
+  | 7, 8 | Surround Center (silver) | `PSDOUT3` | AK4355 8, 9 |
+
 - Troubleshooting says to check the default input and output settings in the audio panel when two are installed (p. 4).
 
 Machine support, graded separately:
@@ -79,6 +91,7 @@ Register-level tables and byte-lane rule: [devices/ice1724](../ice1724/README.md
 - **DMA.** Three streams. Analog capture at BAR1 `0x20`/`0x24`, multichannel analog playback at `0x10`/`0x14`, digital output at
   `0x40`/`0x44`; start/stop through BAR1 `0x18` with a software shadow. Capture samples are shifted right by 8 after reading.
   A buffer is translated with the Bridge's DMA address call; address limits are not established.
+- **Ring sizes.** `mad_start_subsys` (`0x568`) asks for 2048 dwords for capture, 1024 dwords per channel for analog playback (8192 with eight channels, 2048 with two) and 2048 for digital output, and `mad_create_device` (`0x1500`) allocates four bytes per dword (established): 1024 frames each. That the start routine programs the same length into the count register, as dwords less one, is **inferred**: the field it reads is filled by a kernel audio library routine that was not read.
 - **Rates.** `mad_set_rate` (`0x2268`) clamps and maps to a code in BAR1 `0x01`, sets the "128x" bit in BAR1 `0x02` for 120 kHz and
   above, pulses BAR1 `0x05` bit 7, and reprograms both converters with speed-dependent registers. The rate code is always written; the rest, converter writes included, runs only when CCS05 bit 7 (the I2S converter flag, EEPROM byte 7) is set (`0x22bc`, `0x22e4`), with the converters muted around it and the earlier mute state restored after.
 - **Clocks.** One crystal master clock, named "Internal Clock" (`CrystalMclk`), one clock generator. No external clock sync
@@ -129,12 +142,12 @@ and the controller's clock and DMA rules. Applied to this board:
 | Unknown | Route |
 |---|---|
 | The DM8's own PCI config (sub-vendor, sub-device, revision) and EEPROM image | none in software; any published `lspci -vv`/EEPROM dump of a DM8; a hinv `-vm` capture of a DM8 would give the revision only |
-| ICE1724 DMA size unit (resolved in the ICE1724 notes): the playback count is dwords less one, as the datasheet says and as the driver's zeroing call implies. Left open here: a measured buffer wrap on a DM8 would confirm it | A measured buffer wrap on a DM8 |
-| ICE1724 soft-reset effect on this chip (the sibling part's datasheet differs) | A measurement on a DM8; no published source for this chip |
-| Converter register field meanings | Answered on [the AK4381](../ak4381/README.md#register-map) and [AK4355](../ak4355/README.md#register-map) pages from the held AKM datasheets (MS0152-E-00 and MS0063-E-01). What stays open is whether the DM8 fits those parts at all, rated inferred above |
+| The XIN1 crystal | a board photograph of the crystal markings, or a read of CCS04 |
+| What the soft reset restores on this chip (the sibling part's datasheet differs) | a later Envy24HT datasheet, or a measurement on a DM8 |
+| Whether the DM8 fits the AK4381, AK4355 and AK5380, and whether channels reach the jacks as tabled above | a board photograph of the package markings and traces |
 | SGI part number, and whether SGI changed anything | SGI parts lists, or a board photograph |
 | Whether SGI supports the board on Fuel and Octane (driver present, board unlisted) | an SGI option list naming the DM8 for either; for Octane also a hinv capture that shows the MAD line. Fuel captures with the line exist (13 of 36), but the line does not name the card |
-| The AC'97 path's board | none in these media; could be an earlier or other-OEM board |
+| The codec on a board that takes the AC'97 path, the Tezro tower's included | the subsystem word at config `0x2c`, then a board photograph |
 
 ## Behaviour checklist
 
@@ -161,8 +174,16 @@ Checklist: complete
 
 ## Cold read
 
-Last read at c00fd4a6e64b on 2026-12-24: 6 gaps fixed, 8 hardware-only, 3 model approximations listed below.
+Last read at 2b4d98935deb on 2026-12-28, against this page, the pages it links and QEMU `sgi-origami` a92743acb4c0 (`hw/audio/sgi-dm8.c` and the DM8 manual page): 4 gaps fixed (channel to jack order, ring sizes, the AC'97 path's sequence and Tezro reading, and the no-EEPROM subsystem pair, which is the datasheet default `1412:1724`), 7 hardware-only.
 
-- The EEPROM image is a 19-byte stand-in the model writes with subsystem `0x1412:0x3630`, size and version bytes `0x13 0x02`, byte 6 `0x43` and byte 9 (CCS07) `0x01`, so IRIX creates a digital output the board has no listed connector for; no board image is held.
-- With no EEPROM answering, the model presents subsystem device `0x1724` and the driver takes the AC'97 path; the page leaves the no-EEPROM subsystem unknown.
-- The model's stand-in EEPROM selects the 49.152 MHz XIN1 crystal; the board's crystal is unknown.
+Hardware-only gaps, routes under [Unknowns](#unknowns-and-what-would-settle-them):
+
+- The DM8's EEPROM image and subsystem vendor. The model writes a 19-byte stand-in with subsystem `1412:3630`, size and version `0x13 0x02`, byte 6 `0x43` and byte 9 `0x01`, so IRIX creates a digital output the board has no listed connector for.
+- The XIN1 crystal. The stand-in selects 49.152 MHz.
+- What the soft reset restores, and what the converters do on it.
+- Which converters are fitted, and how they and the jacks are wired.
+- The codec and subsystem ID of the Tezro tower's audio function. The model's `ac97` variant is a register file that resets to zero.
+- How the controller behaves after a failed or late transfer (see [ICE1724 error behaviour](../ice1724/README.md#error-behaviour)).
+- Whether a masked interrupt source latches (see [ICE1724 interrupts](../ice1724/README.md#interrupts)).
+
+The model also passes samples to the host unchanged and ignores the converters' attenuation, mute and reset. That is a model limit: the [AK4381](../ak4381/README.md) and [AK4355](../ak4355/README.md) pages describe them.

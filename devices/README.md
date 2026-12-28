@@ -32,7 +32,7 @@
 | [dm2/](dm2/README.md) | Scoping datasheet: SGI DMediaPro DM2 (XT-DIGVID) XIO video board, with DIVO as the fallback | Status: scoping draft, not independently reviewed. |
 | [dm3/](dm3/README.md) | DMediaPro DM3 (XT-DIGVID on IP35 hosts): overview, identity and how it differs from the DM2 | Also known as: DM3, DMediaPro DM3, XT-DIGVID (on IP35 hosts), "DM3 board"; its parts are the XG crosstalk ASIC, the... |
 | [dm5/](dm5/README.md) | DMediaPro DM5 (graphics to video out for VPro): overview, identity, interfaces and sources | Status: first pass, not independently reviewed. |
-| [dm8/](dm8/README.md) | DMediaPro DM8 PCI audio option | The DM8 is a commercial off-the-shelf audio design, not an SGI ASIC board. |
+| [dm8/](dm8/README.md) | DMediaPro DM8 PCI audio option | Also known as: DM8, DMediaPro DM8, "SGI DMediaPro DM8 PCI audio option card", the "Iris Audio Processor: version... |
 | [dp83843/](dp83843/README.md) | DP83840A and DP83843 Ethernet transceivers | The Ethernet controller on the Origin 200 and Origin 300 base I/O boards reaches its 10/100 Mb/s transceiver only... |
 | [dp8573a/](dp8573a/README.md) | DP8573A: the Indigo's real-time clock and battery-backed RAM | The Indigo (IP12 with a DP8572A per its schematic; IP20 with an unknown marking, driven as a DP8573A) keeps its time... |
 | [ds1286/](ds1286/README.md) | DS1286 Timekeeper (Indy, Indigo2) | The IP22, IP24 and IP28 boards keep their time of day in a Dallas Timekeeper: a clock and a calendar, an alarm, a... |
