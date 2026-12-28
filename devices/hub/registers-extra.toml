@@ -177,7 +177,7 @@ pending = { bits = [4, 1], grade = "inferred", from = "public Linux SN0 Hub I/O 
 
 [registers.iio_wcr]
 offset = 0x400020
-access = "r"
+access = "rw"
 width = 64
 grade = "established"
 from = "census: 2 sites, 2 routines"
@@ -213,7 +213,7 @@ w0oac = { bits = [0, 0], grade = "established", from = "public Linux SN0 Hub I/O
 
 [registers.iio_iiwa]
 offset = 0x400118
-access = "r"
+access = "rw"
 width = 64
 grade = "established"
 from = "census: 2 sites, 2 routines"

@@ -52,6 +52,9 @@ implements it is unknown. Chips has the kernel's poison-copy routine (see the Hu
 - Whether shipped hardware implements directory poisoning, and what a poisoned directory entry
   does to a later access.
 
+No IRIX path arms a zero length: the copy routine returns without touching the engine and the launch asserts at least one
+128-byte line (IRIX 6.5.7 source, established), so what a zero length does on a Hub is unused by software and unknown.
+
 ## Programming, completion and errors
 
 Ratings: every item is established from the shipped IRIX kernel and the IP27 PROM's diagnostic unless a

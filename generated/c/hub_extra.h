@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 14c54fec939b0f46f1a1fa6714e7acd355614d46150f9b935b26f2cba332ab35 */
+/* input sha256 7c4fb37f9e65476997dae9fb1f065f19e180ac7e54aa33cb4869954c9602621f */
 /* Hub block transfer engine registers and control bits outside the census */
 #ifndef HUB_GEN_H
 #define HUB_GEN_H
@@ -63,7 +63,7 @@
 /*
  * The rsvd mask is the structure's rsvd and rsvd1 members; header naming only.
  */
-/* iio_wcr: r64, reset 0x4001; census: 2 sites, 2 routines */
+/* iio_wcr: rw64, reset 0x4001; census: 2 sites, 2 routines */
 #define HUB_IIO_WCR                                  0x400020 /* established */
 #define HUB_IIO_WCR_E_THRESH_SHIFT                   18 /* established */
 #define HUB_IIO_WCR_E_THRESH_MASK                    0x1full
@@ -116,7 +116,7 @@
 /*
  * The rsvd mask is the structure's rsvd and rsvd1 members; header naming only.
  */
-/* iio_iiwa: r64, reset 0x0; census: 2 sites, 2 routines */
+/* iio_iiwa: rw64, reset 0x0; census: 2 sites, 2 routines */
 #define HUB_IIO_IIWA                                 0x400118 /* established */
 #define HUB_IIO_IIWA_WXIAC_SHIFT                     8 /* established */
 #define HUB_IIO_IIWA_WXIAC_MASK                      0xffull

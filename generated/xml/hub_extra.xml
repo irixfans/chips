@@ -2,7 +2,7 @@
 <!-- generated from devices/hub/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 14c54fec939b0f46f1a1fa6714e7acd355614d46150f9b935b26f2cba332ab35 -->
+<!-- input sha256 7c4fb37f9e65476997dae9fb1f065f19e180ac7e54aa33cb4869954c9602621f -->
 <genxml unit="hub_extra" prefix="HUB" title="Hub block transfer engine registers and control bits outside the census">
   <enum name="iio_lnk_stat">
     <value name="working" value="2" grade="established"/>
@@ -22,7 +22,7 @@
     <field name="xt_crd_to" start="5" size="1" type="uint" grade="inferred" from="public Linux SN0 Hub I/O header: field layout and masks"/>
     <field name="pending" start="1" size="4" type="uint" grade="inferred" from="public Linux SN0 Hub I/O header: field layout and masks"/>
   </struct>
-  <struct name="IIO_WCR" size="8" grade="established" from="census: 2 sites, 2 routines" register="yes" offset="0x400020" access="r" reset="0x4001">
+  <struct name="IIO_WCR" size="8" grade="established" from="census: 2 sites, 2 routines" register="yes" offset="0x400020" access="rw" reset="0x4001">
     <doc>The rsvd mask is the structure's rsvd and rsvd1 members; header naming only.</doc>
     <field name="e_thresh" start="18" size="5" type="uint" grade="established" from="public Linux SN0 Hub I/O header: field layout and masks"/>
     <field name="dir_con" start="17" size="1" type="uint" grade="established" from="public Linux SN0 Hub I/O header: field layout and masks"/>
@@ -42,7 +42,7 @@
     <field name="wxoac" start="8" size="8" type="uint" grade="established" from="public Linux SN0 Hub I/O header: field layout and masks"/>
     <field name="w0oac" start="0" size="1" type="uint" grade="established" from="public Linux SN0 Hub I/O header: field layout and masks"/>
   </struct>
-  <struct name="IIO_IIWA" size="8" grade="established" from="census: 2 sites, 2 routines" register="yes" offset="0x400118" access="r" reset="0x0">
+  <struct name="IIO_IIWA" size="8" grade="established" from="census: 2 sites, 2 routines" register="yes" offset="0x400118" access="rw" reset="0x0">
     <doc>The rsvd mask is the structure's rsvd and rsvd1 members; header naming only.</doc>
     <field name="wxiac" start="8" size="8" type="uint" grade="established" from="public Linux SN0 Hub I/O header: field layout and masks"/>
     <field name="w0iac" start="0" size="1" type="uint" grade="established" from="public Linux SN0 Hub I/O header: field layout and masks"/>

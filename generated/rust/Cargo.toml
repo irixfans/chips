@@ -1,7 +1,7 @@
 # generated from devices/ and formats/ by defs-gen - do not edit, change the source
 # SPDX-License-Identifier: BSD-3-Clause
 # defs-gen 5
-# input sha256 64a60f64260c7e148090d985e69d1d57fbceea74f1ccb4f39f79567452fa76bb
+# input sha256 aad9250f92304f4e8d384b0b20b085d1572d3e77f4674e6b328df35c07974404
 [package]
 name = "chips-defs"
 version = "0.1.0"

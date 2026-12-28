@@ -91,6 +91,33 @@ identification read, `IIO_WCR` low four bits, direct connect, base widget number
   crossbar discovery, and a Hub, graphics or other part number has its own arm. Established (6.5.7 source, own words); the 6.156 image was not re-read for this.
   So on a direct Hub-to-Bridge link the widget a device pointer carries is 8 by PROM choice, and nothing in the Hub reports it.
 
+## What the PROM writes in the I/O block at start-up
+
+Asked as: Hub I/O init, `hubii_init`, who sets the widget number, widget access masks, `IIO_IOWA`, `IIO_IIWA`, `IIO_ILAPR`,
+`IIO_WCR`. Established from the CPU PROM 6.156 (`0x1fc56d68` and the routines it calls); the names are those of the IRIX
+6.5.7 PROM source, which does the same. Addresses are node-indexed, so the kernel census does not list these stores.
+
+1. `IIO_ILAPR` (`0x400100`) and `PI_IO_PROTECT` (`0x10`): all ones. `IIO_IOWA` (`0x400110`) and `IIO_IIWA` (`0x400118`):
+   `0xff01`, widget 0 and widgets 8 to 15 (`0x1fc454fc`).
+2. If the link status of `IIO_ILCSR` (`0x400128`, bit 13) is clear, it stops here (`0x1fc45494`).
+3. `0xfffff` to the error clear `0x4001f8`, and `0x28` into bits 14:8 of `IIO_IFDR` (`0x400398`).
+4. In `IIO_WCR` (`0x400020`): direct-connect (bit 17) cleared, then the widget number into bits 3:0 with tag mode (bit 4)
+   cleared (`0x1fc453d0`), then the link enable (bit 10) set in `IIO_ILCSR`.
+5. It reads widget 0's identification. For part `0xc002` or `0xd002` (Bridge, XBridge) it sends a warm reset, sets
+   direct-connect and crossbar credit 3; for `0xc102` or `0xc003` the same with credit 4; a Crossbow takes its own path.
+
+The widget number (`0x1fc450f4`, tables read from the image) comes from the node's slot:
+
+| Case | Slot 1, 2, 3, 4 |
+|---|---|
+| Origin 2000 and Onyx2 midplane (flash word at physical `0x10000090` zero) | `0x9`, `0xa`, `0xa`, `0x9` |
+| Origin 200 (that word nonzero) | `0xa`, `0xa` |
+| Slot class `0x50` | `0xa`, `0x9` |
+
+A Hub on a crossbar port is recognised from the Crossbow's own link status, and the PROM then takes part number `0xc101`
+without reading the peer's widget registers (IRIX 6.5.7 PROM source, established), so no start-up path depends on what a
+peer's Hub widget returns beyond the identification word.
+
 ## IAlias (widget 1) and what answers it
 
 Widget 1 of the little window is the Hub itself, in two 8 MB halves: IAlias (offsets 0x0 to 0x7fffff of the widget, physical
@@ -146,11 +173,10 @@ set; Linux calls it reserved).
 **Widget control (`0x40_0020`).** IRIX's `hub_widget_id` (`0xc00000000001d64c`) reads the low four bits once per node and programs
 that value into every Bridge it masters as the interrupt and DMA target widget, while the node PROM's Bridge setup uses a
 slot-to-widget table that gives `0xa` on an Origin 200, and Linux v7.2-rc7's `xtalk_probe_node` (unchanged since v5.10) hard-codes master widget `0xa` for a direct
-Bridge. The field is therefore read as the Hub's Crossbow widget number (`0xa`; inferred); the reset reading of 1 is inferred from the
-address map (Linux reaches Hub registers through widget 1). The reset in the register file (`0x4001`: widget 1, credit 2) does not
-reconcile with `0xa`, and the 8 that the PROM gives the Bridge ([widget numbers on a direct link](#widget-numbers-on-a-direct-hub-to-bridge-link)) is the Bridge's own
-number, not this field's. No held code writes the field (the census shows two reads), so what sets it to `0xa` on an Origin 200 is unknown. Would be settled by
-reading `0x400020` on a Hub straight after reset and again after the PROM, or by the Hub specification.
+Bridge. The field is therefore the Hub's Crossbow widget number. The reset in the register file (`0x4001`: widget 1, credit 2) is the
+value before the PROM writes it, and the 8 that the PROM gives the Bridge ([widget numbers on a direct link](#widget-numbers-on-a-direct-hub-to-bridge-link)) is the Bridge's own
+number, not this field's. The CPU PROM sets it to `0xa` on an Origin 200 ([what the PROM writes](#what-the-prom-writes-in-the-io-block-at-start-up)), so the reset value of 1 is
+never what an operating system reads.
 
 **Protection and access windows.** Local access protection (`0x40_0100`): the PROM writes all ones. The override (`0x40_0108`) is
 unlocked by `0x5347_4972_756c_6573`, the same string that unlocks the processor, network and memory protection. Outbound widget
