@@ -2,7 +2,7 @@
 <!-- generated from devices/hub_pi/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 4abfda7d1a2f0947edb28b3f702a44f73b6d96a83802fc4b25b20e61152bf412 -->
+<!-- input sha256 6cb64008a76134107019d4612ecaebbbe69740cd5109d2ef397d4ceda4bf8f72 -->
 <genxml unit="hub_pi_extra" prefix="HUB" title="Hub processor interface registers, bit layouts and constants outside the census" from="public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts)">
   <enum name="pi_calias_size">
     <value name="size_none" value="0" grade="established"/>
@@ -251,7 +251,7 @@
     <field name="type" start="0" size="3" type="uint" grade="established" from="public Linux SN0 Hub processor-interface header: field layout and masks"/>
   </struct>
   <struct name="PI_ERR_STATUS0_B_RCLR" size="8" grade="established" register="yes" offset="0x458" access="r" reset="unknown">
-    <doc>Clear-on-read alias of error status 0 for processor B, named PI_ERR_STATUS0_B_RCLR in the header. The header's comment says a read clears the register. The IRIX register table confirms the access. Established by the header's comment 'clear on read' for the whole register: the cor mask is all bits. No held code touches this alias, so its write contract is inferred by symmetry with the processor A alias (a 64-bit zero store); nonzero values and narrower stores: unknown.</doc>
+    <doc>Clear-on-read alias of error status 0 for processor B, named PI_ERR_STATUS0_B_RCLR in the header. The header's comment says a read clears the register. The IRIX register table confirms the access. Established by the header's comment 'clear on read' for the whole register: the cor mask is all bits. PROM 6.156 stores a 64-bit zero to it on processor B's bus-error probe path (0x1fc565e4), as processor A does to its alias; nonzero values and narrower stores: unknown.</doc>
     <field name="valid" start="63" size="1" type="uint" grade="established" from="public Linux SN0 Hub processor-interface header: field layout and masks"/>
     <field name="overrun" start="62" size="1" type="uint" grade="established" from="public Linux SN0 Hub processor-interface header: field layout and masks"/>
     <field name="addr" start="25" size="37" type="uint" grade="established" from="public Linux SN0 Hub processor-interface header: field layout and masks"/>

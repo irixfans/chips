@@ -7,6 +7,9 @@ the interrupt, real-time counter, error and timer registers. The register list w
 [devices/hub_pi/registers-extra.md](registers-extra.md) and [devices/hub/registers.md](../hub/registers.md).
 This page covers what the public Linux SN0 processor-interface header adds, and what stays open.
 
+Also called: PI, Hub PI, SN0 processor interface; the `PI_` registers (`PI_INT_PEND0`, `PI_RT_COUNT`, `PI_GFX_PAGE_A`,
+`PI_ERR_STATUS0_A` and the rest), Linux `hubpi.h`. It is part of the Hub of the Origin 200 (IP29) and Origin 2000 and Onyx2 (IP27).
+
 Mapped uncached accesses, the region-present register and the memory configuration word, as the PROMs and IRIX use them: [platforms/decode-mapped-uncached-and-region.md](../../platforms/decode-mapped-uncached-and-region.md).
 
 ## Sources
@@ -34,8 +37,8 @@ store sites otherwise (see Open below).
 - **Clock filter control** at `0x168`, next to the real-time clock control register. The header gives no fields. The IRIX register table
   gives fields (error counter 40:31, dropout count 30:21, dropout counter 20:11, mask enable 10, mask counter 9:2, offset 1:0, the
   counters read-only), but the IRIX header disables its own layout as changed in a later Hub and implemented only in Hub revision 2, and no
-  IRIX source (kernel or PROM) or OpenBSD code reads or writes the register, and the census finds no access to it in the shipped kernel
-  or PROM (established; Linux's tree was not available to re-read). Its use and the layout on this Hub revision are unknown; a Hub specification
+  IRIX source (kernel or PROM), OpenBSD or Linux v7.2-rc7 code reads or writes the register (Linux only defines the mask and shift
+  names in `hubpi.h`), and the census finds no access to it in the shipped kernel or PROM (established). Its use and the layout on this Hub revision are unknown; a Hub specification
   would settle them.
 - **Built-in self-test** registers at `0x200` to `0x230`. The header names them and says nothing of their use. The IRIX register table gives
   write data (0x200, 64-bit, write-only), read data (0x208, read-only), count and target (0x210, write-only; target bits 7:6, count 5:0), ready
@@ -46,9 +49,11 @@ store sites otherwise (see Open below).
   processor's set is `0x28` above the other's. The interrupt compare at `0x320` and `0x348` is already in
   devices/hub/registers.toml. The header names the counters and gives no field layout beyond the page enable.
 - **Clear aliases** of error status 0 at `0x438` and `0x458`. The header's comment says a read clears
-  the register. PROM 6.156 instead stores a 64-bit zero to `0x438` to discard a stale record (established that the
-  store clears status 0); no held code touches `0x458`, so its write behaviour is inferred by symmetry. Whether a nonzero or
-  a narrower store has the same effect is unknown. The read-to-clear behaviour rests on that header comment alone. The kernel's use of the status 1 alias is recorded in devices/hub/README.md and is not reconciled here.
+  the register, and the IRIX header says the same. PROM 6.156 also stores a 64-bit zero to discard a stale record: processor A
+  to `0x438`, processor B to `0x458` (`0x1fc5660c` and `0x1fc565e4`; established that software relies on the store to clear
+  status 0). Software therefore clears both ways: the PROM loads the status 1 aliases, and the kernel stores zero to them
+  ([hub README](../hub/README.md#pi-error-status-error-stack)). Whether a nonzero or a narrower store has the same effect is
+  unknown.
 - **Spool compare, CRB timeout, forced check bits and negative-acknowledge** registers at `0x470` to `0x4b8`.
 
 The layouts the header gives for registers the census names are these:
@@ -98,11 +103,13 @@ The census in devices/hub/README.md has the bank-to-level table, the levels the 
 dispatcher. This import adds the Cause bit positions above. How a line behaves when its pending bits change, and what the
 kernel writes while it services one, is on [interrupt-delivery.md](../hub/interrupt-delivery.md).
 
-## Not imported
+## Offsets that are not processor-interface registers
 
-- **The second interrupt-modify offset.** A note from another project gave `0x200090` as the offset a processor with slice bit 1 set uses for the pending-modify register. No public source states it and it was not re-read from the kernel binaries, so it is not imported. The window bases and node shift are cited to the Linux address headers.
-- **Stock PROM and IRIX kernel behaviour**: the processor rendezvous, the deliberate bus-error probe, the status-record check and the
-  graphics credit sequences are in [Firmware and driver evidence](#firmware-and-driver-evidence-for-the-processor-interface-established).
+- A note from another project gave `0x200090` as a second interrupt-modify offset for the other processor of a pair. The IRIX
+  headers give one interrupt-modify register, at `0x90`, which both processors use, and give `0x200090` to the memory unit's
+  memory DIMM initialisation register (established). So there is no second offset.
+- Stock PROM and IRIX kernel behaviour (the processor rendezvous, the deliberate bus-error probe, the status-record check and the
+  graphics credit sequences) is in [Firmware and driver evidence](#firmware-and-driver-evidence-for-the-processor-interface-established).
 
 ## Behaviour notes
 
@@ -132,9 +139,10 @@ Ratings: software expectations from the public IRIX, Linux and OpenBSD sources a
   evidence). Rating: established, inferred; not a hardware measurement.
 - **Present and enabled registers.** CPU present (`0x40`, `0x48`) and enable (`0x50`, `0x58`) are read in one place in
   Linux's IP27 code (bit 0 of each, printed). Present is hardware-sensed state that no firmware writes, so it must report
-  the node's real population. The 6.156 IP27 PROM never stores a nonzero value to an enable register and IRIX 6.5.30
-  only reads them; the PROM can disable a processor by clearing its enable (published power-on diagnostics manual
-  108-0161-002, section 2.1.1). Inferred: hardware presents the enable set, by the time firmware runs, for a populated processor, although the IRIX register table gives both enables a reset of 0 ([Hub register reference](../hub/registers.md)).
+  the node's real population. IRIX 6.5.30 only reads the enables. The IP27 PROM disables a processor by clearing its enable
+  (published power-on diagnostics manual 108-0161-002, section 2.1.1). Its one write of 1 is the restart after its flash
+  command has stopped a remote node: 6.156 stores zero to both enables of the node at `0x1fc1d694` and `0x1fc1d69c`, and
+  after flashing stores 1 to both enables and then to both NMI registers at `0x1fc1d76c` to `0x1fc1d780` (established). Inferred: hardware presents the enable set, by the time firmware runs, for a populated processor, although the IRIX register table gives both enables a reset of 0 ([Hub register reference](../hub/registers.md)).
   Unknown: whether a strap or the module controller sets it, and the value hardware holds at reset; settled by a Hub specification or a read
   before any firmware write.
 - **Error handling in Linux.** Its bus-error setup clears the error-pending bits for the faulting processor, zeroes that
@@ -143,7 +151,10 @@ Ratings: software expectations from the public IRIX, Linux and OpenBSD sources a
 
 ## Errata, byte order, revisions and wiring
 
-- Errata: no PI erratum is published; the revision-gated kernel workaround writes a memory-controller register
+- Errata: no PI erratum document is published. The IRIX I/O headers say a bug on the processor-interface side of the Hub is
+  why the top big window is permanently reserved to stand in for the first small window (established; the bug itself is not
+  described). The deliberate bus-error probe at boot is a second Hub workaround (see the error latches below). The
+  revision-gated kernel workaround writes a memory-controller register
   ([hub README, errata](../hub/README.md#errata-and-driver-workarounds)).
 - Byte order: IRIX source accesses every Hub register as a 64-bit value (established), so the register file is 64 bits wide
   and the widths in the next section are field extents inside it, not access widths. No byte-order behaviour is stated. Unknown for
@@ -191,7 +202,9 @@ bank; thirteen bits are fixed by the hardware (seven in the first bank, bits 0 t
 reserves it as the I/O error interrupt that the PROM programs into the I/O interface, so it is a fourteenth fixed bit by software
 convention (IRIX source; established). Also fixed in IRIX's first bank are bits 7 and 8, the cross-processor action for each
 processor, and bit 9, the system-controller message; OpenBSD uses bits 7 to 10 as four inter-processor interrupts, so 7 and 8 agree and
-bit 9 differs. IRIX 6.5.30 and Linux were not re-read for these bit numbers. In the second bank IRIX also fixes bits 39 to 44, 53 to 55
+bit 9 differs. Linux v7.2-rc7 `intr.h` names first-bank bits 1 to 10 and second-bank bits 39 to 63 with the same uses as
+IRIX, except that it calls bits 7 to 10 rescheduling and function-call interrupts for processors A and B (established). The
+IRIX 6.5.30 binaries were not re-read for these bit numbers. In the second bank IRIX also fixes bits 39 to 44, 53 to 55
 and the PROM block 45 to 52 (IRIX source). Second-bank bit 58 is "clock dropout" in the IRIX table and "clock
 error" in Linux and OpenBSD, the same bit. IRIX reserves its hardwired level table only on the node's first processor, only if
 that processor is enabled and on the node, through a once-only flag (IRIX 6.5.30 `0xc000000000039d04`). Interrupt-modify is the
@@ -199,8 +212,15 @@ only way to set or clear software pending bits, and cross-call set and clear als
 per-pin interrupt address register is bits 17:16 top two address bits, 15:8 target node, 7:0 interrupt number: Linux computes
 `0x0180_0090` directly and OpenBSD subtracts the node's crosstalk base and adds the node at bit 38, two derivations that agree.
 
-**Error latches (PROM 6.156 and IRIX 6.5.30).** The PROM stores 64-bit zero to the status 0 clear alias `0x438` at `0x1fc56548`
-to `0x1fc5660c` when status 0 is not already valid for the expected address, then does one 64-bit load from
+**Double reset (PROM 6.156, established).** Early in a cold start the PROM reads `PI_ERR_STACK_ADDR_B`. Unless it holds
+`0x52737430` ("Rst0"), it stores that value, issues `sync` and writes `0x81` to the network port reset register, resetting
+its own Hub once more (`0x1fc00e98` to `0x1fc00ee0`). The second pass finds the value and carries on, so the register must
+survive a Hub reset. IRIX source says the second reset works around reset not propagating cleanly outside a module.
+
+**Error latches (PROM 6.156 and IRIX 6.5.30).** Early in boot the PROM writes all ones to error pending (`0x400`) and loads the
+two status 1 clear-on-read aliases (`0x448` and `0x468`, at `0x1fc572b4` and `0x1fc572b8`, pointer words at `0x1fcddcb8` and
+`0x1fcddcc0`). Later, when the processor's status 0 is not already valid for the expected address, the routine at
+`0x1fc56548` stores 64-bit zero to that processor's status 0 clear alias (A `0x438`, B `0x458`), then does one 64-bit load from
 `0x9200_0000_0240_0208` (physical `0x0240_0208`, the I/O interface bus-error register) inside a fault guard. The Hub fails the
 read itself and nothing goes out on the crosstalk link; it latches status 0 for the issuing processor with valid (bit 63) and
 address bits 61:25 = `0x48_0041` (physical bits 39:3), and the fault handler then writes `0x30_0000` to error pending (`0x400`).
@@ -225,12 +245,15 @@ survive until the reset. Linux's bus-error setup clears error pending, mask, spo
 [the Hub page](../hub/README.md)) and software also stores to it as a debug convention: a logic-analyser macro and a simulation comment,
 IRIX PCI bridge and Hub I/O drivers store markers there, no held code reads a stored marker back, and the PROM
 exception path stores cause, EPC and bad address there (`0x1fc02998`). That explains why the PROM stores there. Unknown: whether a store changes what a
-later read returns; a store then a read on a live Hub would settle it. PROM 6.156 never stores a nonzero value to either processor enable; its only stores are zeros to the partner's
-enable on a pair-liveness failure (`0x1fc58850`) and in the withdraw path (`0x1fc57fc8` to `0x1fc57ff8`, with the I/O interface
-scratch alive bit), and the IP27 PROM manual (108-0161-002 section 2.1.1 step 4) says the PROM disables a processor named
-DisableA or DisableB by turning off its enable. IRIX 6.5.30 only reads the enables. Unknown: why the PROM's processor counts come
-from the present registers (`0x40`, `0x48`) when an enable is clear, whether processor 1 leaves reset with processor 0, and the
-strap or module-controller source of the reset enable; would be settled by a real node with one processor disabled.
+later read returns; a store then a read on a live Hub would settle it. PROM 6.156 stores zero to the partner's enable on a
+pair-liveness failure (`0x1fc58850`) and in the withdraw path (`0x1fc57fc8` to `0x1fc57ff8`, with the I/O interface alive
+bit), and 1 only when it restarts a node after flashing it (see Behaviour notes). The IP27 PROM manual (108-0161-002 section
+2.1.1 step 4) says the PROM disables a processor named DisableA or DisableB by turning off its enable. IRIX 6.5.30 only reads
+the enables. The present registers and the alive bits do different jobs: the PROM's local arbitration reads present only to
+decide whether there is a partner to wait for, clears the enable of a partner that never arrives, and records who is running
+in I/O scratch bits 23 and 22, which is what its count of local processors reads (established, IRIX 6.5.7 PROM library). That
+it waits for the partner at all means both processors leave reset together (inferred). Unknown: the strap or module-controller
+source of the reset enable; a Hub specification or a node with one processor disabled would settle it.
 
 **PROM rendezvous (PROM 6.156, established).** The soft-reset and NMI entry (`0x1fc02510`) uses a block separate from
 the launch block at `0x9600_0000_0000_3000 + (nasid << 32)` (+`0x40` for processor 1): an eight-byte signature at +0, the handler
@@ -253,9 +276,21 @@ scratch-1 bit 51 is used by a later discovery pass (`0x1fc22f94`, `0x1fc23504`) 
 the compare registers (`0x5e`, `0x5f`, `0x60`, `0x5d`, `0x3`, `0x35`, `0x36`, `0x4`, `0x5`, `0xa`, `0xb`, `0xc`, `0x2a`, `0x2b` at
 `0x1fc00850` to `0x1fc020b0`), each paired with a front-panel store; only `0x24` is polled. Front-panel registers are
 `0x22_0050 + 8 * cpu` or `0x22_0080 + 0x20 * cpu`, selected by a word at physical `0x1000_0090`, with extra spin for processor 1.
-Unknown: who stores the NIC into network scratch 0 and who sets scratch-1 bit 22 on a peer (callers `0x1fc5a854`, `0x1fc23740`);
-the meaning of I/O scratch 0 bits 23 and 22; who sets bit 35; the meaning of network scratch-1 bits 47:44 (value `0xc` aborts
-the wait at `0x1fc39124`) and bit 53. Would be settled by reading those callers and a boot trace of a two-node machine.
+
+The scratch registers these use are named by the IRIX headers and PROM source (established; the registers themselves belong to
+the network and I/O units):
+
+- Network scratch 0 (`0x600100`) carries the node's own serial number. Each node's PROM writes all ones at reset entry to say it
+  is still coming up (the store at `0x1fc00e94`), then its NIC in bits 47:0 and, later, the partition in bits 63:48. Zero
+  means a node with no processor running.
+- Network scratch 1 (`0x600108`) advertises the node: bits 15:0 are the object count of its discovery pass, later its node
+  number; bit 16 console; 17 barrier; 18 and 19 local and global POD; 21 global master; 22 discovery done; 23 power on; 39:24
+  the barrier line after arbitration (the PROM version and revision before it); 43:40 slot; 47:44 processor mask; 51 booted;
+  53 exception taken; 63:56 module. Each node sets its own bits, including 22 after its discovery; peers only read them. The
+  PROM's fatal stop writes zero to scratch 0, sets mask bits 47:46 (value `0xc`, which a waiting peer treats as headless)
+  and clears both enables.
+- I/O scratch 0 (`0x400150`): bit 35 global master, 34 I/O disabled, 33 IOC3 present, 32 system controller present, 23
+  processor A alive, 22 processor B alive, 21 front-panel display taken, 20 partition master.
 
 **Graphics flow control (inferred for the register semantics, from SN1-generation headers; established for IRIX
 use).** Two register sets: A at `0x300` to `0x320` and B at `0x328` to `0x348` (B = A + `0x28`), belonging to the node's two
@@ -292,8 +327,10 @@ valid. A wrong count is fatal to the guest: above total kills the pipe and wrap 
 non-counting model satisfies IRIX (inferred, not run). Unknown: the hardware reset of these registers (the table's 0 is established); behaviour below 0 or above `0xfff`; whether a
 store outside the enabled page but to the same widget is counted; clock and rate of the interrupt counter; whether the stall edge is below
 or at-or-below the bias; the interrupt source (bias test or counter reaching compare); what the I/O interface does with a response from a
-widget no valid graphics entry names; whether the IO6 PROM path programs the counter; whether IRIX's page stores are uncached or
-uncached-accelerated. Would be settled by a real Origin 2000 or Onyx2 with an InfiniteReality pipe (attach a flow, set bias above count,
+widget no valid graphics entry names; whether IRIX's user mapping of the pipe is uncached or uncached-accelerated (the credit
+counts doublewords either way, so the count does not depend on it; the mapping the kernel builds in `KONAmapgfx`, IRIX 6.5.30
+IP27, was not traced to its page attribute). The IO board PROM's census finds no access to these registers
+([Hub page](../hub/README.md#open)), so it does not program the counter (inferred, a scan). Would be settled by a real Origin 2000 or Onyx2 with an InfiniteReality pipe (attach a flow, set bias above count,
 stop the pipe draining, read counters at intervals, write count 1 and issue two stores to the page) or a published Hub specification.
 
 **Cache alias and region present writes (established).** `PI_CALIAS_SIZE`: OpenBSD writes zero; Linux zero on the boot node
@@ -308,7 +345,7 @@ Established from the public Linux and OpenBSD sources and IRIX 6.5.30 disassembl
 - **Bridge clear mode.** Linux enables a per-pin mode bit in the Bridge that makes it send a clearing packet when the device's level input falls, and notes that IRIX also sets address bits the Bridge documentation calls reserved. A device level that drops can therefore clear its own pending bit through the interrupt-modify register. How the Bridge splits the per-pin word between the address and the data of the write is the Bridge's contract.
 - **IRIX old-firmware check.** For every processor selected to boot, the IRIX 6.5.30 kernel reads that processor's non-clearing status 0 (`0x430` for A, `0x450` for B) and accepts the PROM only if bit 63 is set and bits 61:25 equal `0x48_0041` (physical `0x0240_0208`). It ignores the error type, request number, supplemental and command fields, status 1 and the error-pending register. A failure for any booting processor selects the conservative programmed-I/O mode and later prints one old-firmware warning. The check is at `0xc000000000044304` to `0xc000000000044380`, with the status load, the compare against `0x48_0041` and the bit 63 test visible in the disassembly.
 - **How the failing address is named publicly.** Linux `hubio.h` names offset `0x140_0208` from the Hub register alias `IIO_IIBUSERR` ("Reads here cause a bus error") and `addrs.h` makes it `ERR_STS_WAR_ADDR`. The alias starts at widget 1's small window, `0x0100_0000` (`IALIAS_BASE`), giving `0x0240_0208`. PROM 6.11's `0xffff_ff00` is the old workaround offset, eight 512 MiB banks minus `0x100` (`OLD_ERR_STS_WAR_OFFSET`). Linux executes neither workaround, and OpenBSD 7.9 does not define them. A PROM stale-state capture can show every processor with Cause ExcCode 7, EPC `0x1fc565f0` and BadVAddr `0x9200_0000_0240_0208`: that is the leftover state of the one deliberate probe (the load is in the delay slot of the jump at `0x1fc565f0`) and not a bus-error loop; Status has EXL clear.
-- **Status register reads in the early PROM.** An earlier datasheet recorded that the PROM's early Hub inspection reads processor A status 0 (`0x430`), B status 0 (`0x450`) and both status 1 clear-on-read aliases (`0x448`, `0x468`); that was not re-read in the PROM image, and the census, which finds only the kernel's stores to the two aliases and no PROM site for them (the PROM builds these addresses at run time), neither confirms nor contradicts it (inferred, unconfirmed). Whether a read of the status 1 alias also ends the status 0 record is unknown, and whether a 32-bit alias access clears a 64-bit report is unknown.
+- **Status register reads in the early PROM.** The PROM loads both status 1 clear-on-read aliases while clearing Hub error state (see [Error latches](#firmware-and-driver-evidence-for-the-processor-interface-established)), and the probe routine reads the running processor's status 0 (`0x430` or `0x450`) before deciding to clear it (established). The census misses these because the addresses come from pointer words. Whether a read of the status 1 alias also ends the status 0 record is unknown, and whether a 32-bit alias access clears a 64-bit report is unknown; a live Hub would settle both.
 - **NI status register.** `NI_STATUS_REV_ID` has the chip revision in bits 7:4 (`NSRI_REV`) and the node number in bits 16:8 (`NSRI_NODEID`), per the public Linux `hubni.h`.
 - **Graphics driver details (established, IRIX 6.5.30 and 6.5.22 disassembly).**
   - The InfiniteReality count readers are the one wait routine, the five pipe-detach paths that compare the count with the bias first (below it they call the wait; at or above it, or while the high-water handler runs, they detach at once), the detach path that copies the counter into the flow's saved count with no test, and a diagnostic query (ioctl `0x2776`) that reports total, bias and count with no test. A direct load that bypasses the accessor was looked for only in the textport, which has none.
@@ -316,9 +353,9 @@ Established from the public Linux and OpenBSD sources and IRIX 6.5.30 disassembl
   - The wait polls once per microsecond, at most 1000 times, while count is below bias; a software flag meaning a high-water handler is running ends it early. Running out of polls does not kill the pipe: it reads the pipe's FIFO level at widget `+0x800208`, compares it with 768 and yields if above. The 6.5.5 header's death code 24, "credit count stuck below bias", is raised by neither build. The only credit-driven death is reason `0x19` (25) when the count in bytes exceeds the total after reaching the bias, and that death resets the adaptor.
   - The totals come from the flow structure, not the Hub registers. The tunable `kona_dwcredits` has initial data 101 in the 6.5.30 kernel, times eight bytes, so the pipe runs with 101 credits and bias 68; a kernel with a different tunable differs (inferred, not checked).
   - The high-water callback decides by the pipe's own FIFO level, not the Hub count. MGRAS's callback waits up to ten microseconds for a board status bit, marks the process suspended, starts a FIFO timer and reschedules. Detach clears pending bit 1 plus the slot through interrupt-modify and reads the first bank back.
-  - A counter that stores a write and returns it satisfies every InfiniteReality reader (inferred, not run); a counter that reads zero does not hang or kill the pipe but costs a full millisecond wait per attach; a wrong count is fatal (above the total kills the pipe, a wrap below zero reads as a large unsigned value). MGRAS's resume path polls with no time limit only when a flag at `+0x44` of a structure is zero and also stops when board-status bit 3 sets, so a counter that stays below the bias would hang it (inferred, not run). Whether the IO6 PROM's InfiniteReality path programs the counter is unknown.
+  - A counter that stores a write and returns it satisfies every InfiniteReality reader (inferred, not run); a counter that reads zero does not hang or kill the pipe but costs a full millisecond wait per attach; a wrong count is fatal (above the total kills the pipe, a wrap below zero reads as a large unsigned value). MGRAS's resume path polls with no time limit only when a flag at `+0x44` of a structure is zero and also stops when board-status bit 3 sets, so a counter that stays below the bias would hang it (inferred, not run).
 - **Compare behind the counter, evidence.** In the two-node IRIX 6.5.30 miniroot, writing the secondary processor's compare to zero with the counter high and depending on the silence that follows was reproduced in two configurations: a two-node boot and a single-node two-CPU installed-disk boot caught under a live debugger (the secondary's compare read zero against a counter near 1.6 billion while the match-at-once model cycled through the timer path). Only a second processor brings a stale compare into play; a single-processor boot uses only the first compare. Linux's post-write `-ETIME` guard is the matching view from the other side. Model-run evidence, not a hardware measurement.
-- **Present and enable registers in Linux.** `ip27-init.c` tests bit 0 of the four registers at `0x40`, `0x48`, `0x50` and `0x58` in exactly one place, two print statements: present decides "a" versus "no" CPU, enabled only appends ", CPU is running". The 6.156 PROM's only stores to the enables are zeros (the partner's on a failed rendezvous at `0x1fc58850`, and its own on a withdraw path at `0x1fc57fc8` to `0x1fc57ff8`); a read of either enable by the PROM was not found.
+- **Present and enable registers in Linux.** `ip27-init.c` tests bit 0 of the four registers at `0x40`, `0x48`, `0x50` and `0x58` in exactly one place, two print statements: present decides "a" versus "no" CPU, enabled only appends ", CPU is running". The 6.156 PROM stores zero to the enables on a failed rendezvous (`0x1fc58850`), on a withdraw path (`0x1fc57fc8` to `0x1fc57ff8`) and when its flash command stops a node, and 1 when that command restarts it; a read of either enable by the PROM was not found.
 - **Processor number register.** The registers at `0x20` are defined once in both IRIX and mainline Linux (found by offset, not name). No held code reads back a value it wrote there (reads return the processor number). IRIX's headers document writing it as a debug convention (a logic-analyser macro and a simulation-log comment); IRIX's PCI bridge and Hub I/O drivers store markers with nothing read back.
 - **IRIX register table anomalies (for the record).** The table marks all four interrupt mask registers read-only and gives them the pending register's field names, probably copied; Linux and OpenBSD write them on every enable, disable and priority change. The counter clock control's maximum-count field is bits 7:1 with a declared reset of `0x100`, which does not fit seven bits; either the field is bits 8:1 or the reset is wrong.
 - **Interrupt service.** OpenBSD's handler reads the pending bank and mask, writes the mask back with every pending bit removed, services and restores it; Linux does the same to stop recursion.
@@ -351,9 +388,6 @@ Checklist: complete
   registers have none, and no hardware read of any reset is held. A read of each register on a live Hub before firmware writes it
   would settle them, or a Hub specification.
 - **Graphics credit semantics** and the page address field: see the graphics section.
-- **Sense of the interrupt-modify write.** Settled: bit 8 set posts the level and bit 8 clear removes it, from the public IRIX
-  source (send is `0x100 | level`, clear is the bare level) and the PROM's paired set and clear stores. See
-  [interrupt-delivery.md](../hub/interrupt-delivery.md).
 - **Access types** are not measured on hardware for any register. Of the 51 registers in
   [devices/hub_pi/registers-extra.toml](registers-extra.toml), 39 take their access from the IRIX register table (established; the four interrupt mask registers, listed in
   the Hub register reference, are marked read-only there although Linux and OpenBSD write them) and 12 from the load and
@@ -363,7 +397,26 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 2968f71f4f19 on 2026-12-24: 6 gaps fixed, 7 hardware-only, 8 model approximations listed below.
+Last read at c808e2a86740 on 2026-12-28, against this page and the Hub model in QEMU `sgi-origami` `470ea4fa985a`: 8 gaps fixed
+(the names line, the second clear alias, the enable writes, the double reset, the PROM scratch registers, the early status
+reads, the second interrupt-modify offset and the PI erratum), 1 software item open, 8 hardware-only, 8 model approximations.
+
+Software item open, outside this unit: the page attribute IRIX gives a user mapping of the graphics pipe
+([Graphics flow control](#firmware-and-driver-evidence-for-the-processor-interface-established)). The credit count does not
+depend on it.
+
+Hardware-only, or needing a Hub specification:
+
+- Reset values, including the counter clock control's divisor field and the source of the enables' reset value.
+- Narrow accesses, and access types beyond what software does.
+- Clear aliases: nonzero, narrow and read accesses, what else a status 1 alias ends, and the PROM-latched record's other fields.
+- What a store to the processor-number register changes.
+- The clock filter control layout and the built-in self-test registers' use.
+- A compare written equal to or behind the counter, and the measured counter rate on other Hub clocks.
+- Graphics credits: the stall edge, behaviour outside 0 to `0xfff`, the interrupt source and the interrupt counter's clock.
+- CRB time-out units.
+
+Model approximations (QEMU `sgi-hub`):
 
 - `PI_RT_LOCAL_CTRL` resets to `0x10000`, so its max-count field resets to 0; the page calls that field's reset unknown.
 - Registers at `0x00` to `0x10`, `0x30`, `0x38`, `0x60`, `0xc8` to `0xe8`, `0x168`, `0x200` to `0x230`, `0x470`, `0x478` and `0x490` to `0x4b8` are unimplemented and read zero, including where the table's reset is not zero (`0x00`, `0x30`).

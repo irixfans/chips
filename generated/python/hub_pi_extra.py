@@ -1,7 +1,7 @@
 """generated from devices/hub_pi/registers-extra.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 4abfda7d1a2f0947edb28b3f702a44f73b6d96a83802fc4b25b20e61152bf412
+input sha256 6cb64008a76134107019d4612ecaebbbe69740cd5109d2ef397d4ceda4bf8f72
 Hub processor interface registers, bit layouts and constants outside the census"""
 
 UNIT = 'hub_pi_extra'

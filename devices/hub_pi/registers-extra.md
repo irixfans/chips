@@ -1,7 +1,7 @@
 <!-- generated from devices/hub_pi/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 4abfda7d1a2f0947edb28b3f702a44f73b6d96a83802fc4b25b20e61152bf412 -->
+<!-- input sha256 6cb64008a76134107019d4612ecaebbbe69740cd5109d2ef397d4ceda4bf8f72 -->
 
 # Hub processor interface registers, bit layouts and constants outside the census
 
@@ -367,7 +367,7 @@ Established by the header's comment 'clear on read' for the whole register: the 
 
 ### Register `pi_err_status0_b_rclr`
 
-Clear-on-read alias of error status 0 for processor B, named PI_ERR_STATUS0_B_RCLR in the header. The header's comment says a read clears the register. The IRIX register table confirms the access. Established by the header's comment 'clear on read' for the whole register: the cor mask is all bits. No held code touches this alias, so its write contract is inferred by symmetry with the processor A alias (a 64-bit zero store); nonzero values and narrower stores: unknown.
+Clear-on-read alias of error status 0 for processor B, named PI_ERR_STATUS0_B_RCLR in the header. The header's comment says a read clears the register. The IRIX register table confirms the access. Established by the header's comment 'clear on read' for the whole register: the cor mask is all bits. PROM 6.156 stores a 64-bit zero to it on processor B's bus-error probe path (0x1fc565e4), as processor A does to its alias; nonzero values and narrower stores: unknown.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

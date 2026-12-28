@@ -3718,6 +3718,7 @@
 {"doc":"","grade":"named-only","row":14162,"section":"","state":"To do"}
 {"doc":"platforms/ip27/graphics-pipe-in-the-kernel.md#answer","grade":"located","row":14166,"section":"Answer","state":"Partial"}
 {"doc":"platforms/ip35/xio-graphics-dma.md#1-facts","grade":"named-only","row":14202,"section":"1. Facts","state":"To do"}
+{"doc":"devices/hub_pi/README.md#firmware-and-driver-evidence-for-the-processor-interface-established","grade":"named-only","row":14215,"section":"Firmware and driver evidence for the processor interface (established)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":14229,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip27/graphics-pipe-in-the-kernel.md#answer","grade":"named-only","row":14231,"section":"Answer","state":"To do"}
 {"doc":"","grade":"named-only","row":14235,"section":"","state":"To do"}
@@ -5543,6 +5544,7 @@
 {"doc":"devices/crosstown-ktown/README.md#widget-identity-and-where-the-pipe-appears","grade":"named-only","row":25449,"section":"Widget identity and where the pipe appears","state":"To do"}
 {"doc":"devices/xbow/family.md#link-reset-who-issues-it-what-the-widget-sees-what-software-expects","grade":"named-only","row":25451,"section":"Link reset: who issues it, what the widget sees, what software expects","state":"To do"}
 {"doc":"platforms/ip35/xio-graphics-dma.md#1-facts","grade":"named-only","row":25487,"section":"1. Facts","state":"To do"}
+{"doc":"devices/hub_pi/README.md#firmware-and-driver-evidence-for-the-processor-interface-established","grade":"named-only","row":25500,"section":"Firmware and driver evidence for the processor interface (established)","state":"To do"}
 {"doc":"platforms/ip27/graphics-pipe-in-the-kernel.md#answer","grade":"named-only","row":25515,"section":"Answer","state":"To do"}
 {"doc":"platforms/ip35/xio-graphics-dma.md#1-facts","grade":"named-only","row":25629,"section":"1. Facts","state":"To do"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":25630,"section":"Register inventory","state":"To do"}
@@ -12922,6 +12924,7 @@
 {"doc":"devices/crosstown-ktown/README.md#widget-identity-and-where-the-pipe-appears","grade":"named-only","row":70084,"section":"Widget identity and where the pipe appears","state":"To do"}
 {"doc":"devices/xbow/family.md#link-reset-who-issues-it-what-the-widget-sees-what-software-expects","grade":"named-only","row":70086,"section":"Link reset: who issues it, what the widget sees, what software expects","state":"To do"}
 {"doc":"platforms/ip35/xio-graphics-dma.md#1-facts","grade":"named-only","row":70122,"section":"1. Facts","state":"To do"}
+{"doc":"devices/hub_pi/README.md#firmware-and-driver-evidence-for-the-processor-interface-established","grade":"named-only","row":70135,"section":"Firmware and driver evidence for the processor interface (established)","state":"To do"}
 {"doc":"platforms/ip27/graphics-pipe-in-the-kernel.md#answer","grade":"named-only","row":70150,"section":"Answer","state":"To do"}
 {"doc":"platforms/ip35/xio-graphics-dma.md#1-facts","grade":"named-only","row":70264,"section":"1. Facts","state":"To do"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":70265,"section":"Register inventory","state":"To do"}
@@ -22598,6 +22601,7 @@
 {"doc":"platforms/ip22/beeper.md#what-the-kernel-does-established","grade":"named-only","row":116746,"section":"What the kernel does (established)","state":"To do"}
 {"doc":"platforms/ip27/graphics-pipe-in-the-kernel.md#answer","grade":"named-only","row":116769,"section":"Answer","state":"To do"}
 {"doc":"platforms/ip35/xio-graphics-dma.md#1-facts","grade":"named-only","row":116805,"section":"1. Facts","state":"To do"}
+{"doc":"devices/hub_pi/README.md#firmware-and-driver-evidence-for-the-processor-interface-established","grade":"named-only","row":116818,"section":"Firmware and driver evidence for the processor interface (established)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":116832,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip27/graphics-pipe-in-the-kernel.md#answer","grade":"named-only","row":116834,"section":"Answer","state":"To do"}
 {"doc":"","grade":"named-only","row":116838,"section":"","state":"To do"}
@@ -29189,6 +29193,7 @@
 {"doc":"platforms/ip22/beeper.md#what-the-kernel-does-established","grade":"named-only","row":143460,"section":"What the kernel does (established)","state":"To do"}
 {"doc":"platforms/ip27/graphics-pipe-in-the-kernel.md#answer","grade":"named-only","row":143483,"section":"Answer","state":"To do"}
 {"doc":"platforms/ip35/xio-graphics-dma.md#1-facts","grade":"named-only","row":143519,"section":"1. Facts","state":"To do"}
+{"doc":"devices/hub_pi/README.md#firmware-and-driver-evidence-for-the-processor-interface-established","grade":"named-only","row":143532,"section":"Firmware and driver evidence for the processor interface (established)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":143546,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip27/graphics-pipe-in-the-kernel.md#answer","grade":"named-only","row":143548,"section":"Answer","state":"To do"}
 {"doc":"","grade":"named-only","row":143552,"section":"","state":"To do"}
@@ -32793,6 +32798,7 @@
 {"doc":"","grade":"named-only","row":157831,"section":"","state":"To do"}
 {"doc":"platforms/ip27/graphics-pipe-in-the-kernel.md#answer","grade":"located","row":157835,"section":"Answer","state":"Partial"}
 {"doc":"platforms/ip35/xio-graphics-dma.md#1-facts","grade":"named-only","row":157871,"section":"1. Facts","state":"To do"}
+{"doc":"devices/hub_pi/README.md#firmware-and-driver-evidence-for-the-processor-interface-established","grade":"named-only","row":157884,"section":"Firmware and driver evidence for the processor interface (established)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":157898,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip27/graphics-pipe-in-the-kernel.md#answer","grade":"named-only","row":157900,"section":"Answer","state":"To do"}
 {"doc":"","grade":"named-only","row":157904,"section":"","state":"To do"}
@@ -36537,6 +36543,7 @@
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":173694,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"","grade":"named-only","row":173695,"section":"","state":"To do"}
 {"doc":"platforms/ip35/xio-graphics-dma.md#1-facts","grade":"named-only","row":173731,"section":"1. Facts","state":"To do"}
+{"doc":"devices/hub_pi/README.md#firmware-and-driver-evidence-for-the-processor-interface-established","grade":"named-only","row":173744,"section":"Firmware and driver evidence for the processor interface (established)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":173758,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip27/graphics-pipe-in-the-kernel.md#answer","grade":"named-only","row":173760,"section":"Answer","state":"To do"}
 {"doc":"","grade":"named-only","row":173764,"section":"","state":"To do"}
@@ -40006,6 +40013,7 @@
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":186854,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"platforms/ip27/graphics-pipe-in-the-kernel.md#answer","grade":"located","row":186858,"section":"Answer","state":"Partial"}
 {"doc":"platforms/ip35/xio-graphics-dma.md#1-facts","grade":"named-only","row":186894,"section":"1. Facts","state":"To do"}
+{"doc":"devices/hub_pi/README.md#firmware-and-driver-evidence-for-the-processor-interface-established","grade":"named-only","row":186907,"section":"Firmware and driver evidence for the processor interface (established)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":186921,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"platforms/ip27/graphics-pipe-in-the-kernel.md#answer","grade":"named-only","row":186923,"section":"Answer","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":186927,"section":"Readings: `IP27/unix`","state":"To do"}
@@ -57753,6 +57761,7 @@
 {"doc":"platforms/ip22/beeper.md#what-the-kernel-does-established","grade":"named-only","row":266205,"section":"What the kernel does (established)","state":"To do"}
 {"doc":"platforms/ip27/graphics-pipe-in-the-kernel.md#answer","grade":"named-only","row":266228,"section":"Answer","state":"To do"}
 {"doc":"platforms/ip35/xio-graphics-dma.md#1-facts","grade":"named-only","row":266264,"section":"1. Facts","state":"To do"}
+{"doc":"devices/hub_pi/README.md#firmware-and-driver-evidence-for-the-processor-interface-established","grade":"named-only","row":266277,"section":"Firmware and driver evidence for the processor interface (established)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":266291,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip27/graphics-pipe-in-the-kernel.md#answer","grade":"named-only","row":266293,"section":"Answer","state":"To do"}
 {"doc":"","grade":"named-only","row":266297,"section":"","state":"To do"}
