@@ -16,7 +16,9 @@ Status: **unknown** for everything below. Every route here ends in a document or
 - **Interrupt routing of conditions.** Which sequencer and DMA conditions raise the sequencer error and the DMA channel error interrupt (the
   assignment on the page is inferred from what the handlers read), and the interrupt enable register's reset value (the driver never writes it).
   Route: the ASIC specification.
-- **Register reset values and unexercised bits.** The driver reads nothing before writing; many status and configuration bits are never tested.
+- **Register reset values and unexercised bits.** Only the crossbar credit default (3) is stated; many status and configuration bits are never tested.
+- **Boot trigger, soft reset and the identity part.** Which flag write starts the bootstrap fetch, what soft reset clears, and the one-wire family of the
+  identification part. Route: ASIC specification or a board.
 - **The board type code history.** The shipped 6.5.30 header and the IP35 PROM use `KLCLASS_IO2 | 0x2`; the 1999 source and public trees use
   `KLCLASS_IO | 0xB`. Route: a 1999 to 2002 IP27 PROM image, to see which value it stores.
 - **The Plus revision.** What changed in the second ASIC revision. Route: release notes or hardware documents for it; none held.

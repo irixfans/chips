@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 162d70e78801a8cf2afed4e789ef8d8108ea662a9434ed7a6806ea9c09b81408 */
+/* input sha256 e3791c005d996bbc97680fea91e72aaec13a11b00bbeb4c1cb60c002c210056e */
 /* SGI Tensor Processing Unit (TPU) XIO board: widget, address translation, DMA
  * and sequencer registers */
 #ifndef TPU_GEN_H
@@ -139,9 +139,9 @@
 /*
  * Interrupt destination, upper word, for the widget (DMA error) interrupt:
  * vector, target widget id and address bits 47:32. Written by the interrupt
- * connect callback for that interrupt.
+ * connect callback for that interrupt and read back only in the register dump.
  */
-/* intdest_upper_addr: w32, reset unknown; shipped register header and shipped
+/* intdest_upper_addr: rw32, reset unknown; shipped register header and shipped
  * driver objects, read in full */
 #define TPU_INTDEST_UPPER_ADDR                       0x000034 /* established */
 #define TPU_INTDEST_UPPER_ADDR_VECTOR_SHIFT          24 /* established */
@@ -156,9 +156,9 @@
 
 /*
  * Interrupt destination, lower 32 address bits, for the widget (DMA error)
- * interrupt.
+ * interrupt. Read back only in the register dump.
  */
-/* intdest_lower_addr: w32, reset unknown; shipped register header and shipped
+/* intdest_lower_addr: rw32, reset unknown; shipped register header and shipped
  * driver objects, read in full */
 #define TPU_INTDEST_LOWER_ADDR                       0x00003c /* established */
 
@@ -530,9 +530,10 @@
  * Holds address bits 47:32 in bits 23:8 (address bits 31:24 are not carried)
  * and the vector in bits 7:0; the target widget is not in this register. The
  * driver programs 0 (barrier), 1 (sequencer error) and 2 (channel error), and
- * leaves 3 to 6 at the invalid value 0x00ffffff written at attach.
+ * leaves 3 to 6 at the invalid value 0x00ffffff written at attach. All seven
+ * are read back in the register dump.
  */
-/* int_addr: w32, reset unknown; shipped register header and shipped driver
+/* int_addr: rw32, reset unknown; shipped register header and shipped driver
  * objects, read in full */
 #define TPU_INT_ADDR                                 0x000134 /* established */
 #define TPU_INT_ADDR_COUNT                           7

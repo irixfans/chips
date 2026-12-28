@@ -1,7 +1,7 @@
 unit = "tpu"
 prefix = "TPU"
 title = "SGI Tensor Processing Unit (TPU) XIO board: widget, address translation, DMA and sequencer registers"
-doc = "Offsets, widths and field positions are the shipped register header; the driver objects read in full confirm every register the driver touches. The header gives names and masks, not behaviour: where a bit's effect is not shown by driver code it is unknown. Reset values are unknown throughout (the driver writes values after its own reset pulse; it reads no register before writing). Access letters record what the driver does, not what the hardware allows. The board is a Crosstalk widget with 32-bit widget registers, each at the odd word of an 8-byte slot (big-endian low word), and 64-bit sequencer registers."
+doc = "Offsets, widths and field positions are the shipped register header; the driver objects read in full confirm every register the driver touches. The header gives names and masks, not behaviour: where a bit's effect is not shown by driver code it is unknown. Reset values are unknown except the crossbar credit count (the driver reads only widget identity and widget control before writing, after its own reset pulse). Access letters record what the driver does, not what the hardware allows. The board is a Crosstalk widget with 32-bit widget registers, each at the odd word of an 8-byte slot (big-endian low word), and 64-bit sequencer registers."
 from = "shipped register header and shipped driver objects, read in full"
 public_from = ["shipped register header"]
 name_source = "public"
@@ -74,7 +74,7 @@ wr_resp_mode = { bits = [17, 17], grade = "established" }
 gbr_mode = { bits = [18, 18], grade = "established" }
 tag_mode = { bits = [19, 19], grade = "established" }
 soft_reset = { bits = [20, 20], grade = "established" }
-llp_xbar_credit = { bits = [31, 24], grade = "established" }
+llp_xbar_credit = { bits = [31, 24], grade = "established", doc = "the IRIX TPU driver source states a hardware default of 3" }
 
 [registers.req_timeout]
 offset = 0x2c
@@ -88,10 +88,10 @@ value = { bits = [19, 0], grade = "established" }
 
 [registers.intdest_upper_addr]
 offset = 0x34
-access = "w"
+access = "rw"
 width = 32
 grade = "established"
-doc = "Interrupt destination, upper word, for the widget (DMA error) interrupt: vector, target widget id and address bits 47:32. Written by the interrupt connect callback for that interrupt."
+doc = "Interrupt destination, upper word, for the widget (DMA error) interrupt: vector, target widget id and address bits 47:32. Written by the interrupt connect callback for that interrupt and read back only in the register dump."
 
 [registers.intdest_upper_addr.fields]
 vector = { bits = [31, 24], grade = "established" }
@@ -100,10 +100,10 @@ addr_upper = { bits = [15, 0], grade = "established" }
 
 [registers.intdest_lower_addr]
 offset = 0x3c
-access = "w"
+access = "rw"
 width = 32
 grade = "established"
-doc = "Interrupt destination, lower 32 address bits, for the widget (DMA error) interrupt."
+doc = "Interrupt destination, lower 32 address bits, for the widget (DMA error) interrupt. Read back only in the register dump."
 
 [registers.err_cmd_word]
 offset = 0x44
@@ -273,12 +273,12 @@ aux_int_0 = { bits = [0, 0], grade = "established" }
 
 [registers.int_addr]
 offset = 0x134
-access = "w"
+access = "rw"
 width = 32
 count = 7
 stride = 0x8
 grade = "established"
-doc = "Auxiliary interrupt destination, one per aux interrupt (0 to 6, stride 8). Holds address bits 47:32 in bits 23:8 (address bits 31:24 are not carried) and the vector in bits 7:0; the target widget is not in this register. The driver programs 0 (barrier), 1 (sequencer error) and 2 (channel error), and leaves 3 to 6 at the invalid value 0x00ffffff written at attach."
+doc = "Auxiliary interrupt destination, one per aux interrupt (0 to 6, stride 8). Holds address bits 47:32 in bits 23:8 (address bits 31:24 are not carried) and the vector in bits 7:0; the target widget is not in this register. The driver programs 0 (barrier), 1 (sequencer error) and 2 (channel error), and leaves 3 to 6 at the invalid value 0x00ffffff written at attach. All seven are read back in the register dump."
 
 [registers.int_addr.fields]
 addr = { bits = [23, 8], grade = "established" }

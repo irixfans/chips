@@ -1,6 +1,6 @@
 # TPU: the SGI Tensor Processing Unit XIO board
 
-Also known as / searched as: TPU, SGI Tensor Processing Unit, XT-TPU-ORIGIN-1, `tpu.o`, `tpureg.h`, `tpudrv.h`, Crosstalk widget part 0xc202, 013-2590 board, signal processing XIO option.
+Also known as / searched as: TPU, SGI Tensor Processing Unit, XT-TPU-ORIGIN-1, `tpu.o`, `tpureg.h`, `tpudrv.h`, Mesa TPU (the register header's name for it), TPU+ or XIO Tensor Processing Unit Plus, `tpusim`, `/hw/tpu`, `INV_TPU`, `KLSTRUCT_TPU`, Crosstalk widget part 0xc202, 013-2590 board, signal processing XIO option.
 
 The SGI Tensor Processing Unit (TPU) is a signal and image processing coprocessor on a Crosstalk I/O (XIO) option board for the Origin 2000
 family. SGI documented it in 1999 and 2000 (the installation guide's copyright years) and kept its IRIX driver in the kernel object
@@ -70,7 +70,7 @@ source copy; the other three headers and one master file differ by the 2002 addi
 | Crosstalk widget part number `0xc202`, manufacturer number `0x24`. The driver registers for exactly this pair (`tpu_reg`, `dli 0xc202` and `addiu 36` in IP27 `tpu.o` at 0x194; the same call in IP30 and IP35) and the IP30 hinv table keys on it. The revision nibble is bits 31:28 of the id register. This upgrades the "inferred" row in [the Crosstalk page](../crosstalk/README.md). | established | `tpu.o` x3 (`tpu_reg`); IP30 PROM table |
 | Manufacturer number 0x24 is shared with Xbridge, PIC and the TIO parts; what it identifies is unknown, as on the Crosstalk page. | unknown | [interconnect naming](../../references/interconnect-naming.md) |
 | The widget is a single function with one set of registers, 4 MB of address space used: widget registers at 0x0, address translation at 0x80000, DMA engine 0 at 0x100000, DMA engine 1 at 0x200000, sequencer at 0x300000. Widget registers are 32-bit, in the low (odd) word of each 8-byte slot; the other blocks are 64-bit except the two translation configuration registers. | established | `tpureg.h`; the driver maps each block separately with the Crosstalk PIO translation call |
-| An identification string (number-in-a-can) is read through the register at widget offset 0x5c, the low half of the 8-byte slot at 0x58. The generic widget layout in [the Crosstalk page](../crosstalk/README.md) lists that slot as the auxiliary error command word for Bridge-class widgets; the shipped TPU header gives it only to the number-in-a-can register and defines no auxiliary error command word, so on this widget the slot is the number-in-a-can. Whether the hardware also has the other function in the slot is unknown: no held software touches it. The PROM stores the string, with its `Laser` and `Name` tokens parsed out, in the board's KLCONFIG record; the kernel keeps a copy and serial numbers are taken from it. The bit protocol is not re-derived here (it is the same device other XIO boards use). | established | IP35 PROM `tpu_widget_discover` at 0x1fc4a324 (NIC read, then the two token parses); `tpu_inventory_add` in `tpu.o` |
+| An identification string (number-in-a-can) is read through the register at widget offset 0x5c, the low half of the 8-byte slot at 0x58. The generic widget layout in [the Crosstalk page](../crosstalk/README.md) lists that slot as the auxiliary error command word for Bridge-class widgets; the shipped TPU header gives it only to the number-in-a-can register and defines no auxiliary error command word, so on this widget the slot is the number-in-a-can. Whether the hardware also has the other function in the slot is unknown: no held software touches it. The PROM stores the string, with its `Laser` and `Name` tokens parsed out, in the board's KLCONFIG record; the kernel keeps a copy and serial numbers are taken from it. The bit protocol is not re-derived here (it is the register fields match the [Bridge's one-wire pin](../bridge/routing-and-diagnostics.md#one-wire-nic-register-fields-commands-and-record-contents), and the part protocol is on the [DS2502 page](../ds2502/README.md)). Which one-wire family the board carries is unknown; the IRIX text reader takes family `0x0b` everywhere and `0x09` everywhere but the IP30 build, so only a board's part marking or a capture would settle it. | established (register use); unknown (part family) | IP35 PROM `tpu_widget_discover` at 0x1fc4a324 (NIC read, then the two token parses); `tpu_inventory_add` in `tpu.o` |
 
 ### 3.2 Registers
 
@@ -90,8 +90,19 @@ sense and test-pin enable), a 128-entry address translation table, two identical
 | DMA engines | Both engines: `config0` and `config1` = `0x100000`, then bits 19:16 replaced by the target widget of the error interrupt; diagnostic 0, timer 0, counter 0, performance config `0x1d`. | established |
 | Sequencer | Register and instruction-memory initialisation and the boot sequence of section 5. | established |
 
-Reset values: **unknown** for every register. The driver writes after its own soft reset and reads no register first. The numbers it writes are listed above and in
-[registers.md](registers.md), not reset values. A read of the registers on a board before the first write, or the ASIC specification (not held), would settle them.
+Reset values: one is stated. The IRIX driver source gives the crossbar credit count (widget control bits 31:24) a hardware default of 3 (**established**, **[source]**).
+Every other reset value is **unknown**: after its own soft reset the driver reads only the widget identity and widget control (keeping the id nibble) before writing, so it
+depends on none. The numbers it writes are listed above and in [registers.md](registers.md), not reset values. A read of the registers on a board before the first write, or
+the ASIC specification (not held), would settle them.
+
+**Soft reset.** After a time-out, a halt, a signal or a sequencer error the driver pulses soft reset and starts the next job by rewriting only the DMA counters, the translation
+configuration and entries, and the sequencer (**established**, the calls made by `tpu_timeout`, `tpu_ioctl_halt`, `tpu_ldiError_intr` and `tpu_ioctl_run`). It therefore expects widget
+control (credit, tag mode, endianness, max transactions, id), the interrupt destination and auxiliary address registers and both engines' configuration to survive the pulse (**inferred**
+from what the driver does not rewrite). What else the pulse clears is unknown; a board read before and after one, or the ASIC specification, would settle it.
+
+**Read-back.** The `TPU_REGS` ioctl reads every widget register except target flush, number-in-a-can and the status reset, including the interrupt destination and all seven auxiliary
+addresses, then the translation block, both DMA engines and all 36 sequencer registers (**established**, `tpu_get_regs`). Instruction memory is read only with read-back and flag override
+set (section 5.2). The flag register's clear bits are pulsed by read-modify-write (`|=` then `^=`), so the driver works whether strobe bits read back as written or as zero.
 
 ### 3.3 Interrupts and errors
 
@@ -104,6 +115,12 @@ error-interrupt flag.
 | Barrier (completion) | auxiliary interrupt 0, status bit 0 | Saves the interrupt status, sequencer status register (register 10) and source register (register 19); pulses the barrier-interrupt clear bit (bit 3 of the B flag register: set, then toggle off); writes 1 to the reset register; ends the run with state INTERRUPTED_B and status OK; copies the DMA counters. | established |
 | Sequencer error | auxiliary interrupt 1, status bit 1 | Resets the board, pulses the error clear bit (bit 6 of the B flag register), writes 2 to the reset register; ends the run with status `TPU_LERROR` (the returned status words are stale, see below). | established |
 | DMA channel error | auxiliary interrupt 2 | Saves status of the sequencer and both engines, pulses channel-error clear (bit 13 of the B flag register), writes the saved status to the reset register; ends the run with status `TPU_CERROR`. | established |
+
+**Where an auxiliary interrupt goes.** Each auxiliary address register holds only the vector and address bits 47:32; it has no target widget and no address bits 31:0. On the Origin 2000 every
+interrupt of a widget goes to the widget's master hub, at one hub register whose address differs between nodes only above bit 31, and on the Octane every interrupt goes to HEART
+widget 8, offset 0x80 (**established**, **[source]**: the IRIX interrupt allocators; [HEART side](../crosstalk/host-ends.md)). So the board must take the target widget and address
+bits 31:0 from the widget interrupt destination registers, and send a write to `(aux bits 23:8) << 32 | interrupt destination lower` on the target in the destination upper register,
+carrying the auxiliary vector (**inferred**; the ASIC specification or a Crosstalk trace from a board would settle it).
 
 Which hardware condition raises the sequencer error and the channel error interrupt is not stated. The header names error bits (sequencer status
 bits for FIFO overflow and underflow, parity, illegal opcode, input IEEE error, overflow, receive and transmit error) and DMA status bits
@@ -210,6 +227,9 @@ The hardware does not check the four parity bits the host writes (**inferred**: 
 register has a parity-force bit and the DMA status a translation parity error bit; neither driver sets the force bit). **Unknown:** what entry bits
 53:50 read back after such a write (zero or the generated parity); a write and read of one entry on a board would settle it.
 
+The driver accepts an `ldi_offset` that is only 4-byte aligned, but the bootstrap's host address is the offset shifted right by 3, so bit 2 is silently dropped and the image is
+fetched from the 8-byte word below (**established**, `tpu_ioctl_run` check and `tpu_boot`).
+
 Byte order: the driver passes the user's pages to the board as they are, with no conversion of the image or the data, and sets the widget's
 system-endianness bit (section 3.2). The image and programmed I/O load the same registers. **Inferred:** DMA moves big-endian 8-byte words, so the
 first byte of an image word lands in bits 63:56 of its register; image words 36 and 37 are the upper and lower words of instruction 0. The driver sets no other
@@ -238,6 +258,9 @@ The driver's start-up sequence (`tpu_boot`, IP27 `tpu.o` at 0x3b40) is, in order
 2. Write `0xfff` to sequencer register 0 and clear registers 1 to 9, 28 to 30 and 35; write the pattern `0xdeadbeefcafefeed` to register 34; set the mask register to "host barrier disable" (bit 38) and T flag 0. Registers 11 to 17 and 20 to 27 are cleared only at attach (`tpu_ldi_init`), which also clears register 0 and the others listed here; registers 10, 18 and 19 are never written.
 3. Load instruction 0 with a bootstrap: class DMA_RESET, destination INST (instruction memory), mask X_DONE (mask field bit 15, the transmit port's done flag; [registers.md](registers.md#constants) calls it `IM_BIT_X_DONE`), register address 92, host address `ldi_offset >> 3`, block 164 words.
 4. Write the B flag in four steps: `boot` with override (`0x300`, bits 9 and 8), `boot` (`0x200`), `receive system go` (`0x1000`, bit 12), 0. The sequencer fetches the image over the DMA engine into registers 92 up and instruction memory, replacing the bootstrap, and runs from instruction 0.
+   Which of these writes, or which bit, starts the fetch is **unknown**: the driver only sleeps for the completion interrupt. A board test or the ASIC specification would settle it.
+   The `system go` and `chain go` pulses at attach, with override held, come before any image exists and before interrupts are connected, so they are not a job start (**inferred**).
+
 5. Completion is a barrier-wait instruction with the barrier-interrupt mask bit: attach fills all 64 instruction slots with it (class 0xa, mask bits 12 and 13, upper word `0x50300000`), so a program that runs off its last instruction raises the barrier interrupt. The handler (section 3.3) reads the sequencer status and timer words and ends the job.
 
 Other pieces of the same code: attach initialisation pulses `system go` then `chain go` in the B flag register with override held (established; the source comment says this clears the transmit data path **[source]**); reading instruction memory sets the read-back bit in the transmit address register and flag override while it reads, then restores both.
@@ -309,6 +332,8 @@ The settled parts are enough to build a **driver-visible stub** and not enough t
 - Register file: every register of [registers.md](registers.md), with the access rules the driver relies on: widget registers are 32-bit at the odd word; the interrupt status reset takes the full defined mask at attach and the barrier and sequencer-error handlers write 1 and 2; the flag registers accept the written patterns of section 5.2; instruction memory and registers 92 to 127 accept the bootstrap DMA; the read-back bit makes instruction memory readable.
 - Interrupts: four sources through one widget destination and three auxiliary address registers; the barrier interrupt is the completion event.
 - A stub that fetches the 164-word image through the translation table when the boot sequence completes and then raises the barrier interrupt (or an error one) would satisfy every held software path. It would not compute anything: the datapath and the instruction semantics are unknown, and no held fact says what the board does between the boot and the barrier, how long it takes, or what lands where in the buffer. A timed run on a board, or the ASIC specification, would settle the time.
+- Keep widget configuration, interrupt addresses and DMA configuration across the soft reset, answer the register dump's reads, and send auxiliary interrupts as in [interrupts and errors](#33-interrupts-and-errors). Starting the fetch on the last of the four boot writes satisfies the driver.
+- The barrier interrupt alone ends a job with status OK: the driver tests no bit of the sequencer status, source or DMA status words.
 - Do not use the simulator as a behaviour source (section 7).
 - Do not model a distinct Origin 3000 TPU, 3D or "matrix" versions: nothing held shows one. The Plus revision is the only variant shown.
 
@@ -345,22 +370,31 @@ the stub functions the master files define for a kernel built without the driver
 | Section | Answer |
 |---|---|
 | register map | [Registers](#32-registers) and [registers.md](registers.md#registers) |
-| reset values | Unknown: no reset value is established (the driver writes only after its own soft reset and reads no register first, see [registers](#32-registers)); would be settled by the TPU ASIC specification (not held) or a read of the board's registers before first write (needs the owner's approval and a board) |
+| reset values | Crossbar credit default 3, see [registers](#32-registers). Unknown: every other reset value; would be settled by the TPU ASIC specification (not held) or a read of the board's registers before first write (needs the owner's approval and a board) |
 | bring-up sequence | [Boot firmware and KLCONFIG](#34-boot-firmware-and-klconfig) and [TPU_RUN: loading and starting a job](#43-tpu_run-loading-and-starting-a-job) |
-| interrupts | [Interrupts and errors](#33-interrupts-and-errors) |
+| interrupts | [Interrupts and errors](#33-interrupts-and-errors). Unknown: the conditions behind the sequencer and channel error interrupts and the meaning of a zero error mask; would be settled by the ASIC specification or a board with each condition forced |
 | DMA and descriptor formats | [DMA and the program image](#5-dma-and-the-program-image) and [chaining and starting a job](#52-chaining-and-starting-a-job) |
 | byte order | [Identity](#31-identity) (widget registers are 32-bit in the low word of each 8-byte slot, the other blocks 64-bit) and [address form](#51-address-form) (DMA words are big-endian, inferred). Unknown: which half of a DMA word is the first 32-bit sample to the datapath; would be settled by the programming guide, a chain image with known data or a board test (which needs an agreed proposal) |
 | error behaviour | [Interrupts and errors](#33-interrupts-and-errors) |
 | timing and ordering | [TPU_RUN](#43-tpu_run-loading-and-starting-a-job) (time-out timer, barrier completion) and [chaining and starting a job](#52-chaining-and-starting-a-job) |
 | revision differences | [The three builds compared, and 6.5.7 against 6.5.30](#9-the-three-builds-compared-and-657-against-6530) |
 | software expectations | [The host programming model](#4-the-host-programming-model) and [for anyone modelling the board](#10-for-anyone-modelling-the-board) |
-| pixel formats and arithmetic | [What the TPU computed](#2-what-the-tpu-computed) (function units, chain primitives, applications); datapath formats are unknown, see [what would settle the rest](#what-would-settle-the-rest) |
-| algorithms | [What the TPU computed](#2-what-the-tpu-computed) and [the program format](#6-the-program-format) |
-| errata and driver workarounds | [What it is](#1-what-it-is) (the 6.5.3 and 6.5.17 release-note driver fixes), the stale status after a sequencer error in [interrupts and errors](#33-interrupts-and-errors), and [the three builds compared](#9-the-three-builds-compared-and-657-against-6530) |
+| pixel formats and arithmetic | No pixels. [What the TPU computed](#2-what-the-tpu-computed) (function units, chain primitives, applications). Unknown: number formats, precision and rounding in the datapath; would be settled by the programming guide, the TPU library or the ASIC specification |
+| algorithms | [What the TPU computed](#2-what-the-tpu-computed) and [the program format](#6-the-program-format). Unknown: instruction semantics and datapath microcode; would be settled by a chain image, the TPU library or the ASIC specification |
+| errata and driver workarounds | [What it is](#1-what-it-is) (the 6.5.3 and 6.5.17 release-note driver fixes), the stale status after a sequencer error in [interrupts and errors](#33-interrupts-and-errors), the truncated image offset in [chaining and starting a job](#52-chaining-and-starting-a-job), and [the three builds compared](#9-the-three-builds-compared-and-657-against-6530) |
 | board wiring | [What it is](#1-what-it-is) (slot rules per chassis, panel LEDs, power) and [identity](#31-identity). The four interrupts leave the board as Crosstalk interrupts through the interrupt destination and auxiliary address registers ([section 3.3](#33-interrupts-and-errors)), not as board pins. Unknown: which board signal each of the eight external test pins (the [sense](registers.md#register-sense) and [leds](registers.md#register-leds) registers) reaches; would be settled by the board schematic (not held) |
 
 Checklist: complete
 
 ## Cold read
 
-Last read at 2968f71f4f19 on 2026-12-24: 4 gaps fixed, 5 hardware-only, 0 model approximations listed below. Partial: which sequencer and DMA status bits raise the sequencer error interrupt and which the DMA channel error interrupt, and whether a zero in register 15 masks or enables a source; what translation entry bits 53:50 read back after the driver writes zero; which half of a DMA word is the first 32-bit sample to the datapath.
+Last read at 6082b08535d7 on 2026-12-28: 9 gaps fixed, 7 hardware-only, 0 model approximations listed below. No emulator model of the board exists.
+
+Fixed: where an auxiliary interrupt is sent; what must survive the soft reset; which registers software reads back (and their access letters); the flag read-back;
+the unstated boot trigger; the dropped bit of a 4-byte aligned image offset; the crossbar credit default; the identification part's register and protocol links; names.
+
+Hardware-only gaps, each needing a board (with an agreed plan) or the ASIC specification: which conditions raise the sequencer error and channel error interrupts and what
+a zero in register 15 does; what translation entry bits 53:50 read back; which half of a DMA word is the first sample; what else soft reset clears; which boot write
+starts the fetch; the one-wire family of the identification part; reset values other than the credit count.
+
+Not a board question and still open: instruction semantics, datapath microcode and arithmetic need the TPU library, a chain image or the programming guide, none held.

@@ -1,11 +1,11 @@
 <!-- generated from devices/tpu/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 162d70e78801a8cf2afed4e789ef8d8108ea662a9434ed7a6806ea9c09b81408 -->
+<!-- input sha256 e3791c005d996bbc97680fea91e72aaec13a11b00bbeb4c1cb60c002c210056e -->
 
 # SGI Tensor Processing Unit (TPU) XIO board: widget, address translation, DMA and sequencer registers
 
-Offsets, widths and field positions are the shipped register header; the driver objects read in full confirm every register the driver touches. The header gives names and masks, not behaviour: where a bit's effect is not shown by driver code it is unknown. Reset values are unknown throughout (the driver writes values after its own reset pulse; it reads no register before writing). Access letters record what the driver does, not what the hardware allows. The board is a Crosstalk widget with 32-bit widget registers, each at the odd word of an 8-byte slot (big-endian low word), and 64-bit sequencer registers.
+Offsets, widths and field positions are the shipped register header; the driver objects read in full confirm every register the driver touches. The header gives names and masks, not behaviour: where a bit's effect is not shown by driver code it is unknown. Reset values are unknown except the crossbar credit count (the driver reads only widget identity and widget control before writing, after its own reset pulse). Access letters record what the driver does, not what the hardware allows. The board is a Crosstalk widget with 32-bit widget registers, each at the odd word of an 8-byte slot (big-endian low word), and 64-bit sequencer registers.
 
 Unit `tpu`, macro prefix `TPU`.
 Default source: shipped register header and shipped driver objects, read in full.
@@ -22,8 +22,8 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `err_lower_addr` | 0x1c | r | 32 |  |  | unknown | established | shipped register header and shipped driver objects, read in full |
 | `control` | 0x24 | rw | 32 |  |  | unknown | established | shipped register header and shipped driver objects, read in full |
 | `req_timeout` | 0x2c | r | 32 |  |  | unknown | established | shipped register header and shipped driver objects, read in full |
-| `intdest_upper_addr` | 0x34 | w | 32 |  |  | unknown | established | shipped register header and shipped driver objects, read in full |
-| `intdest_lower_addr` | 0x3c | w | 32 |  |  | unknown | established | shipped register header and shipped driver objects, read in full |
+| `intdest_upper_addr` | 0x34 | rw | 32 |  |  | unknown | established | shipped register header and shipped driver objects, read in full |
+| `intdest_lower_addr` | 0x3c | rw | 32 |  |  | unknown | established | shipped register header and shipped driver objects, read in full |
 | `err_cmd_word` | 0x44 | r | 32 |  |  | unknown | established | shipped register header and shipped driver objects, read in full |
 | `llp_cfg` | 0x4c | r | 32 |  |  | unknown | established | shipped register header and shipped driver objects, read in full |
 | `tflush` | 0x54 | rw | 32 |  |  | unknown | established | shipped register header and shipped driver objects, read in full |
@@ -32,7 +32,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `int_status` | 0x104 | r | 32 |  |  | unknown | established | shipped register header and shipped driver objects, read in full |
 | `int_enable` | 0x10c | r | 32 |  |  | unknown | established | shipped register header and shipped driver objects, read in full |
 | `int_status_reset` | 0x114 | w | 32 |  |  | unknown | established | shipped register header and shipped driver objects, read in full |
-| `int_addr` | 0x134 | w | 32 | 7 |  | unknown | established | shipped register header and shipped driver objects, read in full |
+| `int_addr` | 0x134 | rw | 32 | 7 |  | unknown | established | shipped register header and shipped driver objects, read in full |
 | `sense` | 0x184 | r | 32 |  |  | unknown | established | shipped register header and shipped driver objects, read in full |
 | `leds` | 0x18c | rw | 32 |  |  | unknown | established | shipped register header and shipped driver objects, read in full |
 | `att_config` | 0x80004 | rw | 32 |  |  | unknown | established | shipped register header and shipped driver objects, read in full |
@@ -119,7 +119,7 @@ Crosstalk widget control. The driver pulses soft_reset (set, clear, read back) t
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31:24 | `llp_xbar_credit` | established |  | shipped register header and shipped driver objects, read in full |  |
+| 31:24 | `llp_xbar_credit` | established |  | shipped register header and shipped driver objects, read in full | the IRIX TPU driver source states a hardware default of 3 |
 | 20 | `soft_reset` | established |  | shipped register header and shipped driver objects, read in full |  |
 | 19 | `tag_mode` | established |  | shipped register header and shipped driver objects, read in full |  |
 | 18 | `gbr_mode` | established |  | shipped register header and shipped driver objects, read in full |  |
@@ -141,7 +141,7 @@ Request time-out value. Read only in the register dump; the driver never writes 
 
 ### Register `intdest_upper_addr`
 
-Interrupt destination, upper word, for the widget (DMA error) interrupt: vector, target widget id and address bits 47:32. Written by the interrupt connect callback for that interrupt.
+Interrupt destination, upper word, for the widget (DMA error) interrupt: vector, target widget id and address bits 47:32. Written by the interrupt connect callback for that interrupt and read back only in the register dump.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -151,7 +151,7 @@ Interrupt destination, upper word, for the widget (DMA error) interrupt: vector,
 
 ### Register `intdest_lower_addr`
 
-Interrupt destination, lower 32 address bits, for the widget (DMA error) interrupt.
+Interrupt destination, lower 32 address bits, for the widget (DMA error) interrupt. Read back only in the register dump.
 
 ### Register `err_cmd_word`
 
@@ -304,7 +304,7 @@ Interrupt status reset: writing a bit acknowledges it. The driver writes the ful
 
 ### Register `int_addr`
 
-Auxiliary interrupt destination, one per aux interrupt (0 to 6, stride 8). Holds address bits 47:32 in bits 23:8 (address bits 31:24 are not carried) and the vector in bits 7:0; the target widget is not in this register. The driver programs 0 (barrier), 1 (sequencer error) and 2 (channel error), and leaves 3 to 6 at the invalid value 0x00ffffff written at attach.
+Auxiliary interrupt destination, one per aux interrupt (0 to 6, stride 8). Holds address bits 47:32 in bits 23:8 (address bits 31:24 are not carried) and the vector in bits 7:0; the target widget is not in this register. The driver programs 0 (barrier), 1 (sequencer error) and 2 (channel error), and leaves 3 to 6 at the invalid value 0x00ffffff written at attach. All seven are read back in the register dump.
 
 Array of 7 registers, stride 8.
 

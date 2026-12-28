@@ -1,7 +1,7 @@
 // @generated from devices/tpu/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 162d70e78801a8cf2afed4e789ef8d8108ea662a9434ed7a6806ea9c09b81408
+// input sha256 e3791c005d996bbc97680fea91e72aaec13a11b00bbeb4c1cb60c002c210056e
 // SGI Tensor Processing Unit (TPU) XIO board: widget, address translation, DMA and sequencer registers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -312,7 +312,7 @@ pub mod intdest_upper_addr {
         }
     }
 }
-/// Interrupt destination, lower 32 address bits, for the widget (DMA error) interrupt. (established)
+/// Interrupt destination, lower 32 address bits, for the widget (DMA error) interrupt. Read back only in the register dump. (established)
 pub mod intdest_lower_addr {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x3c;
