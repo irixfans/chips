@@ -1,6 +1,6 @@
 # AKM AK5380 stereo ADC (DMediaPro DM8, unverified)
 
-Also known as: the DM8's line and microphone input converter, AK5380VT (16-pin TSSOP).
+Also known as: the DM8 ADC, the Revolution 7.1 ADC, the DM8's line and microphone input converter, AK5380VT (16-pin TSSOP).
 
 Mode: **spec-backed** for the part (AKM datasheet MS0100-E-01, 2001/7, 18 pages; page numbers below are the printed ones); **no-spec** for the board: no shipped software touches this part and its presence on the DM8 is unverified.
 
@@ -30,7 +30,7 @@ Not applicable: the part has no interrupt output (pin list, datasheet p. 3).
 
 ## DMA and descriptor formats
 
-Not applicable: the part is a serial data source (SDTO with SCLK and LRCK); it has no bus master or descriptors. The controller's capture DMA is on [the ICE1724 page](../ice1724/README.md#interleaved-and-stereo-dma).
+Not applicable: the part is a serial data source (SDTO with SCLK and LRCK); it has no bus master or descriptors. The controller's capture DMA is on [the ICE1724 page](../ice1724/README.md#interleaved-and-stereo-dma). The capture buffer should hold left then right words (inferred: the IRIX driver only shifts each word in place, so the buffer order is the order an application reads, and IRIX audio frames are left first).
 
 ## Byte order
 
@@ -50,11 +50,17 @@ The datasheet states the differences from the AK5353, with which it is pin compa
 
 ## Software expectations
 
-None: no shipped software reads or writes this part, and the IRIX driver reports a fixed input gain range of zero (first paragraph).
+No shipped software reads or writes this part, and the IRIX driver reports a fixed input gain range of zero (first paragraph). It does keep capture at 96 kHz or below on the Revolution path, although playback goes to 192 kHz (established, code read: IRIX 6.5.30 IP35 `mad_dd.o`; the IP27 and IP30 builds carry the same test):
+
+- `mad_commit_clockgen_params` (`0x20d8`) compares the requested rate with 96000. While the analog capture DMA runs, a higher request is cut to 96000.
+- While capture is stopped, the higher rate is accepted and the input stream is switched to the driver's null interface. `mad_start_dma` (`0xe48`) then returns without starting capture.
+- While the input is disconnected, `mad_set_device_params` (`0xd18`) reports success for an input selection and does nothing. The next rate of 96 kHz or below restores the saved input.
+
+This agrees with SGI's statement that the board records 24-bit up to 96 kHz (007-4077-001, p. 3). At 96 kHz and below the controller runs a 256 fs master clock (its 128x bit is set only from 120 kHz up), which the part accepts (inferred: the clock ratio is from [the ICE1724 page](../ice1724/README.md)).
 
 ## Audio data and arithmetic
 
-Established (datasheet pp. 1, 5, 6, 11 and 15). The sampling rate is 4 kHz to 96 kHz (p. 1); the master clock is 256, 384, 512 or 768 fs up to 48 kHz and 256 or 384 fs up to 96 kHz, so a controller running one 128 fs clock at 176.4 or 192 kHz gives this part no valid capture data (inferred for the DM8: the IRIX driver sets the 128x master-clock bit for every rate of 120 kHz and above in `mad_set_rate`, `0x2268`, and snaps requests of 136200 Hz and above to 176400 or 192000, so the controller would run capture at those rates too; the driver was not seen to refuse them for capture, and no source states what the part outputs outside its rated clocks). The part samples at 64 fs and decimates; the output word is 24 bits, two's complement. A digital high-pass filter removes DC offset: -3 dB at 1 Hz (fs 48 kHz) or 2 Hz (96 kHz). The decimation filter passband is flat to 0.4479 fs (-0.005 dB), stopband from 0.552 fs at 80 dB, group delay 27.6 sample periods, zero group-delay distortion. The input range is nominally 0.6 times the analog supply, peak to peak, and inputs are single-ended biased to half supply through 15 kohm (48 kHz). Output is 24-bit data: the IRIX driver shifts each captured 32-bit word right by 8 in place (`mad_update_dev`, `0x117c` and `0x11dc`; see [the ICE1724 page](../ice1724/README.md)).
+Established (datasheet pp. 1, 5, 6, 11 and 15). The sampling rate is 4 kHz to 96 kHz (p. 1); the master clock is 256, 384, 512 or 768 fs up to 48 kHz and 256 or 384 fs up to 96 kHz. The part samples at 64 fs and decimates; the output word is 24 bits, two's complement. A digital high-pass filter removes DC offset: -3 dB at 1 Hz (fs 48 kHz) or 2 Hz (96 kHz). The decimation filter passband is flat to 0.4479 fs (-0.005 dB), stopband from 0.552 fs at 80 dB, group delay 27.6 sample periods, zero group-delay distortion. The input range is nominally 0.6 times the analog supply, peak to peak, and inputs are single-ended biased to half supply through 15 kohm (48 kHz). Output is 24-bit data: the IRIX driver shifts each captured 32-bit word right by 8 in place (`mad_update_dev`, `0x117c` and `0x11dc`; see [the ICE1724 page](../ice1724/README.md)).
 
 ## Errata and driver workarounds
 
@@ -62,7 +68,7 @@ No erratum is published in the datasheet held, and there is no driver, hence no 
 
 ## Board wiring
 
-Unknown: how the DM8 wires DIF, TTL, PDN and the line and microphone inputs, and whether the part is fitted; would be settled by a board photograph, the DM8 service parts list or a schematic. The controller is expected to take its data on the capture data pin ([DM8 page](../dm8/README.md#checks-against-the-controller-datasheet)); the input range check there is inferred.
+Unknown: how the DM8 wires DIF, TTL, PDN and the line and microphone inputs, and whether the part is fitted; would be settled by a board photograph, the DM8 service parts list or a schematic. DIF is expected to be tied high, for I2S: the driver programs both DACs for 24-bit I2S ([AK4381](../ak4381/README.md), [AK4355](../ak4355/README.md)), and the controller's input is taken to use the same framing (inferred). Whether PDN is on the controller's `PRST#`, which `mad_set_rate` pulses at each rate change, is also unknown; if it is, each change is followed by 4129 periods of zeros. The controller is expected to take its data on the capture data pin ([DM8 page](../dm8/README.md#checks-against-the-controller-datasheet)); the input range check there is inferred.
 
 ## Behaviour checklist
 
@@ -87,7 +93,14 @@ Checklist: complete
 
 ## Cold read
 
-Last read at c00fd4a6e64b on 2026-12-24: 6 gaps fixed, 3 hardware-only, 2 model approximations listed below.
+Last read at e333b37e408b on 2026-12-28, against this page and QEMU's `sgi-dm8`: 2 gaps fixed (the 96 kHz capture limit, channel order), 3 hardware-only, 1 model approximation.
 
-- QEMU `sgi-dm8` has no ADC model: capture passes host samples straight through, with no 4129-period zero output, high-pass filter or group delay.
-- QEMU captures at any programmed rate, including 176.4 and 192 kHz, which this part is not rated for.
+The approximation: `sgi-dm8` has no ADC. Host samples reach the capture buffer unchanged, with no zero output for 4129 periods, no high-pass filter and no group delay. No shipped software programs or times the part, so none needs these, and when the zeros would appear depends on the PDN wiring.
+
+The model also captures at 176.4 and 192 kHz if a guest programs them. IRIX does not: its driver keeps capture at 96 kHz or below ([Software expectations](#software-expectations)).
+
+Hardware-only:
+
+- Whether the DM8 carries this part; a board photograph or parts list would settle it.
+- How DIF, TTL, PDN and the two inputs are wired; a schematic or board measurement would settle it.
+- What SDTO carries if the part is clocked above 96 kHz, which the datasheet does not rate; a measurement on a real part would settle it.

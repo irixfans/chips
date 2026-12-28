@@ -21065,12 +21065,14 @@
 {"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":108108,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
 {"doc":"devices/ice1724/README.md#error-behaviour","grade":"named-only","row":108110,"section":"Error behaviour","state":"To do"}
 {"doc":"devices/ak5380/README.md#akm-ak5380-stereo-adc-dmediapro-dm8-unverified","grade":"named-only","row":108113,"section":"AKM AK5380 stereo ADC (DMediaPro DM8, unverified)","state":"To do"}
-{"doc":"devices/ice1724/README.md#multitrack-registers-bar1-mt","grade":"named-only","row":108126,"section":"Multitrack registers (BAR1, \"MT\")","state":"To do"}
+{"doc":"devices/ak5380/README.md#software-expectations","grade":"named-only","row":108124,"section":"Software expectations","state":"To do"}
+{"doc":"devices/ak5380/README.md#software-expectations","grade":"named-only","row":108126,"section":"Software expectations","state":"To do"}
 {"doc":"devices/ice1724/README.md#multitrack-registers-bar1-mt","grade":"named-only","row":108127,"section":"Multitrack registers (BAR1, \"MT\")","state":"To do"}
 {"doc":"devices/ak5380/README.md#audio-data-and-arithmetic","grade":"named-only","row":108128,"section":"Audio data and arithmetic","state":"To do"}
 {"doc":"","grade":"named-only","row":108131,"section":"","state":"To do"}
 {"doc":"devices/ak4355/README.md#audio-data-and-arithmetic","grade":"named-only","row":108139,"section":"Audio data and arithmetic","state":"To do"}
 {"doc":"devices/ak5380/README.md#akm-ak5380-stereo-adc-dmediapro-dm8-unverified","grade":"named-only","row":108140,"section":"AKM AK5380 stereo ADC (DMediaPro DM8, unverified)","state":"To do"}
+{"doc":"devices/ak5380/README.md#software-expectations","grade":"named-only","row":108144,"section":"Software expectations","state":"To do"}
 {"doc":"devices/ak4355/README.md#akm-ak4355-six-channel-dac-dmediapro-dm8-inferred","grade":"named-only","row":108145,"section":"AKM AK4355 six-channel DAC (DMediaPro DM8, inferred)","state":"To do"}
 {"doc":"devices/ak4381/README.md#bring-up-sequence","grade":"named-only","row":108146,"section":"Bring-up sequence","state":"To do"}
 {"doc":"devices/ak4355/README.md#board-wiring","grade":"named-only","row":108147,"section":"Board wiring","state":"To do"}
@@ -24100,12 +24102,14 @@
 {"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":121034,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
 {"doc":"devices/ice1724/README.md#error-behaviour","grade":"named-only","row":121036,"section":"Error behaviour","state":"To do"}
 {"doc":"devices/ak5380/README.md#akm-ak5380-stereo-adc-dmediapro-dm8-unverified","grade":"named-only","row":121039,"section":"AKM AK5380 stereo ADC (DMediaPro DM8, unverified)","state":"To do"}
-{"doc":"devices/ice1724/README.md#multitrack-registers-bar1-mt","grade":"named-only","row":121052,"section":"Multitrack registers (BAR1, \"MT\")","state":"To do"}
+{"doc":"devices/ak5380/README.md#software-expectations","grade":"named-only","row":121050,"section":"Software expectations","state":"To do"}
+{"doc":"devices/ak5380/README.md#software-expectations","grade":"named-only","row":121052,"section":"Software expectations","state":"To do"}
 {"doc":"devices/ice1724/README.md#multitrack-registers-bar1-mt","grade":"named-only","row":121053,"section":"Multitrack registers (BAR1, \"MT\")","state":"To do"}
 {"doc":"devices/ak5380/README.md#audio-data-and-arithmetic","grade":"named-only","row":121054,"section":"Audio data and arithmetic","state":"To do"}
 {"doc":"","grade":"named-only","row":121057,"section":"","state":"To do"}
 {"doc":"devices/ak4355/README.md#audio-data-and-arithmetic","grade":"named-only","row":121065,"section":"Audio data and arithmetic","state":"To do"}
 {"doc":"devices/ak5380/README.md#akm-ak5380-stereo-adc-dmediapro-dm8-unverified","grade":"named-only","row":121066,"section":"AKM AK5380 stereo ADC (DMediaPro DM8, unverified)","state":"To do"}
+{"doc":"devices/ak5380/README.md#software-expectations","grade":"named-only","row":121070,"section":"Software expectations","state":"To do"}
 {"doc":"devices/ak4355/README.md#akm-ak4355-six-channel-dac-dmediapro-dm8-inferred","grade":"named-only","row":121071,"section":"AKM AK4355 six-channel DAC (DMediaPro DM8, inferred)","state":"To do"}
 {"doc":"devices/ak4381/README.md#bring-up-sequence","grade":"named-only","row":121072,"section":"Bring-up sequence","state":"To do"}
 {"doc":"devices/ak4355/README.md#board-wiring","grade":"named-only","row":121073,"section":"Board wiring","state":"To do"}
@@ -27678,12 +27682,14 @@
 {"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":134495,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
 {"doc":"devices/ice1724/README.md#error-behaviour","grade":"named-only","row":134497,"section":"Error behaviour","state":"To do"}
 {"doc":"devices/ak5380/README.md#akm-ak5380-stereo-adc-dmediapro-dm8-unverified","grade":"named-only","row":134500,"section":"AKM AK5380 stereo ADC (DMediaPro DM8, unverified)","state":"To do"}
-{"doc":"devices/ice1724/README.md#multitrack-registers-bar1-mt","grade":"named-only","row":134513,"section":"Multitrack registers (BAR1, \"MT\")","state":"To do"}
+{"doc":"devices/ak5380/README.md#software-expectations","grade":"named-only","row":134511,"section":"Software expectations","state":"To do"}
+{"doc":"devices/ak5380/README.md#software-expectations","grade":"named-only","row":134513,"section":"Software expectations","state":"To do"}
 {"doc":"devices/ice1724/README.md#multitrack-registers-bar1-mt","grade":"named-only","row":134514,"section":"Multitrack registers (BAR1, \"MT\")","state":"To do"}
 {"doc":"devices/ak5380/README.md#audio-data-and-arithmetic","grade":"named-only","row":134515,"section":"Audio data and arithmetic","state":"To do"}
 {"doc":"","grade":"named-only","row":134518,"section":"","state":"To do"}
 {"doc":"devices/ak4355/README.md#audio-data-and-arithmetic","grade":"named-only","row":134526,"section":"Audio data and arithmetic","state":"To do"}
 {"doc":"devices/ak5380/README.md#akm-ak5380-stereo-adc-dmediapro-dm8-unverified","grade":"named-only","row":134527,"section":"AKM AK5380 stereo ADC (DMediaPro DM8, unverified)","state":"To do"}
+{"doc":"devices/ak5380/README.md#software-expectations","grade":"named-only","row":134531,"section":"Software expectations","state":"To do"}
 {"doc":"devices/ak4355/README.md#akm-ak4355-six-channel-dac-dmediapro-dm8-inferred","grade":"named-only","row":134532,"section":"AKM AK4355 six-channel DAC (DMediaPro DM8, inferred)","state":"To do"}
 {"doc":"devices/ak4381/README.md#bring-up-sequence","grade":"named-only","row":134533,"section":"Bring-up sequence","state":"To do"}
 {"doc":"devices/ak4355/README.md#board-wiring","grade":"named-only","row":134534,"section":"Board wiring","state":"To do"}
@@ -38445,12 +38451,14 @@
 {"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":178276,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
 {"doc":"devices/ice1724/README.md#error-behaviour","grade":"named-only","row":178278,"section":"Error behaviour","state":"To do"}
 {"doc":"devices/ak5380/README.md#akm-ak5380-stereo-adc-dmediapro-dm8-unverified","grade":"named-only","row":178281,"section":"AKM AK5380 stereo ADC (DMediaPro DM8, unverified)","state":"To do"}
-{"doc":"devices/ice1724/README.md#multitrack-registers-bar1-mt","grade":"named-only","row":178294,"section":"Multitrack registers (BAR1, \"MT\")","state":"To do"}
+{"doc":"devices/ak5380/README.md#software-expectations","grade":"named-only","row":178292,"section":"Software expectations","state":"To do"}
+{"doc":"devices/ak5380/README.md#software-expectations","grade":"named-only","row":178294,"section":"Software expectations","state":"To do"}
 {"doc":"devices/ice1724/README.md#multitrack-registers-bar1-mt","grade":"named-only","row":178295,"section":"Multitrack registers (BAR1, \"MT\")","state":"To do"}
 {"doc":"devices/ak5380/README.md#audio-data-and-arithmetic","grade":"named-only","row":178296,"section":"Audio data and arithmetic","state":"To do"}
 {"doc":"","grade":"named-only","row":178299,"section":"","state":"To do"}
 {"doc":"devices/ak4355/README.md#audio-data-and-arithmetic","grade":"named-only","row":178307,"section":"Audio data and arithmetic","state":"To do"}
 {"doc":"devices/ak5380/README.md#akm-ak5380-stereo-adc-dmediapro-dm8-unverified","grade":"named-only","row":178308,"section":"AKM AK5380 stereo ADC (DMediaPro DM8, unverified)","state":"To do"}
+{"doc":"devices/ak5380/README.md#software-expectations","grade":"named-only","row":178312,"section":"Software expectations","state":"To do"}
 {"doc":"devices/ak4355/README.md#akm-ak4355-six-channel-dac-dmediapro-dm8-inferred","grade":"named-only","row":178313,"section":"AKM AK4355 six-channel DAC (DMediaPro DM8, inferred)","state":"To do"}
 {"doc":"devices/ak4381/README.md#bring-up-sequence","grade":"named-only","row":178314,"section":"Bring-up sequence","state":"To do"}
 {"doc":"devices/ak4355/README.md#board-wiring","grade":"named-only","row":178315,"section":"Board wiring","state":"To do"}
@@ -43126,12 +43134,14 @@
 {"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":195801,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
 {"doc":"devices/ice1724/README.md#error-behaviour","grade":"named-only","row":195803,"section":"Error behaviour","state":"To do"}
 {"doc":"devices/ak5380/README.md#akm-ak5380-stereo-adc-dmediapro-dm8-unverified","grade":"named-only","row":195806,"section":"AKM AK5380 stereo ADC (DMediaPro DM8, unverified)","state":"To do"}
-{"doc":"devices/ice1724/README.md#multitrack-registers-bar1-mt","grade":"named-only","row":195819,"section":"Multitrack registers (BAR1, \"MT\")","state":"To do"}
+{"doc":"devices/ak5380/README.md#software-expectations","grade":"named-only","row":195817,"section":"Software expectations","state":"To do"}
+{"doc":"devices/ak5380/README.md#software-expectations","grade":"named-only","row":195819,"section":"Software expectations","state":"To do"}
 {"doc":"devices/ice1724/README.md#multitrack-registers-bar1-mt","grade":"named-only","row":195820,"section":"Multitrack registers (BAR1, \"MT\")","state":"To do"}
 {"doc":"devices/ak5380/README.md#audio-data-and-arithmetic","grade":"named-only","row":195821,"section":"Audio data and arithmetic","state":"To do"}
 {"doc":"devices/ice1724/README.md#multitrack-registers-bar1-mt","grade":"named-only","row":195824,"section":"Multitrack registers (BAR1, \"MT\")","state":"To do"}
 {"doc":"devices/ak4355/README.md#audio-data-and-arithmetic","grade":"named-only","row":195832,"section":"Audio data and arithmetic","state":"To do"}
 {"doc":"devices/ak5380/README.md#akm-ak5380-stereo-adc-dmediapro-dm8-unverified","grade":"named-only","row":195833,"section":"AKM AK5380 stereo ADC (DMediaPro DM8, unverified)","state":"To do"}
+{"doc":"devices/ak5380/README.md#software-expectations","grade":"named-only","row":195837,"section":"Software expectations","state":"To do"}
 {"doc":"devices/ak4355/README.md#akm-ak4355-six-channel-dac-dmediapro-dm8-inferred","grade":"named-only","row":195838,"section":"AKM AK4355 six-channel DAC (DMediaPro DM8, inferred)","state":"To do"}
 {"doc":"devices/ak4381/README.md#bring-up-sequence","grade":"named-only","row":195839,"section":"Bring-up sequence","state":"To do"}
 {"doc":"devices/ak4355/README.md#board-wiring","grade":"named-only","row":195840,"section":"Board wiring","state":"To do"}
@@ -45843,12 +45853,14 @@
 {"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":209977,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
 {"doc":"devices/ice1724/README.md#error-behaviour","grade":"named-only","row":209979,"section":"Error behaviour","state":"To do"}
 {"doc":"devices/ak5380/README.md#akm-ak5380-stereo-adc-dmediapro-dm8-unverified","grade":"named-only","row":209982,"section":"AKM AK5380 stereo ADC (DMediaPro DM8, unverified)","state":"To do"}
-{"doc":"devices/ice1724/README.md#multitrack-registers-bar1-mt","grade":"named-only","row":209995,"section":"Multitrack registers (BAR1, \"MT\")","state":"To do"}
+{"doc":"devices/ak5380/README.md#software-expectations","grade":"named-only","row":209993,"section":"Software expectations","state":"To do"}
+{"doc":"devices/ak5380/README.md#software-expectations","grade":"named-only","row":209995,"section":"Software expectations","state":"To do"}
 {"doc":"devices/ice1724/README.md#multitrack-registers-bar1-mt","grade":"named-only","row":209996,"section":"Multitrack registers (BAR1, \"MT\")","state":"To do"}
 {"doc":"devices/ak5380/README.md#audio-data-and-arithmetic","grade":"named-only","row":209997,"section":"Audio data and arithmetic","state":"To do"}
 {"doc":"","grade":"named-only","row":210000,"section":"","state":"To do"}
 {"doc":"devices/ak4355/README.md#audio-data-and-arithmetic","grade":"named-only","row":210008,"section":"Audio data and arithmetic","state":"To do"}
 {"doc":"devices/ak5380/README.md#akm-ak5380-stereo-adc-dmediapro-dm8-unverified","grade":"named-only","row":210009,"section":"AKM AK5380 stereo ADC (DMediaPro DM8, unverified)","state":"To do"}
+{"doc":"devices/ak5380/README.md#software-expectations","grade":"named-only","row":210013,"section":"Software expectations","state":"To do"}
 {"doc":"devices/ak4355/README.md#akm-ak4355-six-channel-dac-dmediapro-dm8-inferred","grade":"named-only","row":210014,"section":"AKM AK4355 six-channel DAC (DMediaPro DM8, inferred)","state":"To do"}
 {"doc":"devices/ak4381/README.md#bring-up-sequence","grade":"named-only","row":210015,"section":"Bring-up sequence","state":"To do"}
 {"doc":"devices/ak4355/README.md#board-wiring","grade":"named-only","row":210016,"section":"Board wiring","state":"To do"}
@@ -49729,12 +49741,14 @@
 {"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":226513,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
 {"doc":"devices/ice1724/README.md#error-behaviour","grade":"named-only","row":226515,"section":"Error behaviour","state":"To do"}
 {"doc":"devices/ak5380/README.md#akm-ak5380-stereo-adc-dmediapro-dm8-unverified","grade":"named-only","row":226518,"section":"AKM AK5380 stereo ADC (DMediaPro DM8, unverified)","state":"To do"}
-{"doc":"devices/ice1724/README.md#multitrack-registers-bar1-mt","grade":"named-only","row":226531,"section":"Multitrack registers (BAR1, \"MT\")","state":"To do"}
+{"doc":"devices/ak5380/README.md#software-expectations","grade":"named-only","row":226529,"section":"Software expectations","state":"To do"}
+{"doc":"devices/ak5380/README.md#software-expectations","grade":"named-only","row":226531,"section":"Software expectations","state":"To do"}
 {"doc":"devices/ice1724/README.md#multitrack-registers-bar1-mt","grade":"named-only","row":226532,"section":"Multitrack registers (BAR1, \"MT\")","state":"To do"}
 {"doc":"devices/ak5380/README.md#audio-data-and-arithmetic","grade":"named-only","row":226533,"section":"Audio data and arithmetic","state":"To do"}
 {"doc":"devices/ice1724/README.md#multitrack-registers-bar1-mt","grade":"named-only","row":226536,"section":"Multitrack registers (BAR1, \"MT\")","state":"To do"}
 {"doc":"devices/ak4355/README.md#audio-data-and-arithmetic","grade":"named-only","row":226544,"section":"Audio data and arithmetic","state":"To do"}
 {"doc":"devices/ak5380/README.md#akm-ak5380-stereo-adc-dmediapro-dm8-unverified","grade":"named-only","row":226545,"section":"AKM AK5380 stereo ADC (DMediaPro DM8, unverified)","state":"To do"}
+{"doc":"devices/ak5380/README.md#software-expectations","grade":"named-only","row":226549,"section":"Software expectations","state":"To do"}
 {"doc":"devices/ak4355/README.md#akm-ak4355-six-channel-dac-dmediapro-dm8-inferred","grade":"named-only","row":226550,"section":"AKM AK4355 six-channel DAC (DMediaPro DM8, inferred)","state":"To do"}
 {"doc":"devices/ak4381/README.md#bring-up-sequence","grade":"named-only","row":226551,"section":"Bring-up sequence","state":"To do"}
 {"doc":"devices/ak4355/README.md#board-wiring","grade":"named-only","row":226552,"section":"Board wiring","state":"To do"}
@@ -56195,11 +56209,13 @@
 {"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":256889,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
 {"doc":"devices/ice1724/README.md#error-behaviour","grade":"named-only","row":256891,"section":"Error behaviour","state":"To do"}
 {"doc":"devices/ak5380/README.md#akm-ak5380-stereo-adc-dmediapro-dm8-unverified","grade":"named-only","row":256894,"section":"AKM AK5380 stereo ADC (DMediaPro DM8, unverified)","state":"To do"}
-{"doc":"devices/ice1724/README.md#multitrack-registers-bar1-mt","grade":"named-only","row":256907,"section":"Multitrack registers (BAR1, \"MT\")","state":"To do"}
+{"doc":"devices/ak5380/README.md#software-expectations","grade":"named-only","row":256905,"section":"Software expectations","state":"To do"}
+{"doc":"devices/ak5380/README.md#software-expectations","grade":"named-only","row":256907,"section":"Software expectations","state":"To do"}
 {"doc":"devices/ice1724/README.md#multitrack-registers-bar1-mt","grade":"named-only","row":256908,"section":"Multitrack registers (BAR1, \"MT\")","state":"To do"}
 {"doc":"devices/ak5380/README.md#audio-data-and-arithmetic","grade":"named-only","row":256909,"section":"Audio data and arithmetic","state":"To do"}
 {"doc":"devices/ak4355/README.md#audio-data-and-arithmetic","grade":"named-only","row":256919,"section":"Audio data and arithmetic","state":"To do"}
 {"doc":"devices/ak5380/README.md#akm-ak5380-stereo-adc-dmediapro-dm8-unverified","grade":"named-only","row":256920,"section":"AKM AK5380 stereo ADC (DMediaPro DM8, unverified)","state":"To do"}
+{"doc":"devices/ak5380/README.md#software-expectations","grade":"named-only","row":256924,"section":"Software expectations","state":"To do"}
 {"doc":"devices/ak4355/README.md#akm-ak4355-six-channel-dac-dmediapro-dm8-inferred","grade":"named-only","row":256925,"section":"AKM AK4355 six-channel DAC (DMediaPro DM8, inferred)","state":"To do"}
 {"doc":"devices/ak4381/README.md#bring-up-sequence","grade":"named-only","row":256926,"section":"Bring-up sequence","state":"To do"}
 {"doc":"devices/ak4355/README.md#board-wiring","grade":"named-only","row":256927,"section":"Board wiring","state":"To do"}
@@ -60885,12 +60901,14 @@
 {"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":275954,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
 {"doc":"devices/ice1724/README.md#error-behaviour","grade":"named-only","row":275956,"section":"Error behaviour","state":"To do"}
 {"doc":"devices/ak5380/README.md#akm-ak5380-stereo-adc-dmediapro-dm8-unverified","grade":"named-only","row":275959,"section":"AKM AK5380 stereo ADC (DMediaPro DM8, unverified)","state":"To do"}
-{"doc":"devices/ice1724/README.md#multitrack-registers-bar1-mt","grade":"named-only","row":275972,"section":"Multitrack registers (BAR1, \"MT\")","state":"To do"}
+{"doc":"devices/ak5380/README.md#software-expectations","grade":"named-only","row":275970,"section":"Software expectations","state":"To do"}
+{"doc":"devices/ak5380/README.md#software-expectations","grade":"named-only","row":275972,"section":"Software expectations","state":"To do"}
 {"doc":"devices/ice1724/README.md#multitrack-registers-bar1-mt","grade":"named-only","row":275973,"section":"Multitrack registers (BAR1, \"MT\")","state":"To do"}
 {"doc":"devices/ak5380/README.md#audio-data-and-arithmetic","grade":"named-only","row":275974,"section":"Audio data and arithmetic","state":"To do"}
 {"doc":"devices/ice1724/README.md#multitrack-registers-bar1-mt","grade":"named-only","row":275977,"section":"Multitrack registers (BAR1, \"MT\")","state":"To do"}
 {"doc":"devices/ak4355/README.md#audio-data-and-arithmetic","grade":"named-only","row":275985,"section":"Audio data and arithmetic","state":"To do"}
 {"doc":"devices/ak5380/README.md#akm-ak5380-stereo-adc-dmediapro-dm8-unverified","grade":"named-only","row":275986,"section":"AKM AK5380 stereo ADC (DMediaPro DM8, unverified)","state":"To do"}
+{"doc":"devices/ak5380/README.md#software-expectations","grade":"named-only","row":275990,"section":"Software expectations","state":"To do"}
 {"doc":"devices/ak4355/README.md#akm-ak4355-six-channel-dac-dmediapro-dm8-inferred","grade":"named-only","row":275991,"section":"AKM AK4355 six-channel DAC (DMediaPro DM8, inferred)","state":"To do"}
 {"doc":"devices/ak4381/README.md#bring-up-sequence","grade":"named-only","row":275992,"section":"Bring-up sequence","state":"To do"}
 {"doc":"devices/ak4355/README.md#board-wiring","grade":"named-only","row":275993,"section":"Board wiring","state":"To do"}
