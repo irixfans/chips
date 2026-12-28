@@ -12,12 +12,12 @@ doc = "Byte offsets from the start of the HPC3 register window."
 [registers.rx_cbp]
 offset = 0x14000
 space = "hpc3"
-access = "r"
+access = "rw"
 width = 32
 reset = "unknown"
 grade = "established"
-from = "HPC3 Chip Specification, revision 1.4, p. 33 (address map) and p. 39 (field definitions)"
-doc = "Receive current buffer pointer. HPC3 loads it when it fetches a descriptor, so it names the buffer being filled."
+from = "HPC3 Chip Specification, revision 1.4, pp. 33 and 39; Indy PROM 5.3 Rev B10 power-on register test"
+doc = "Receive current buffer pointer. HPC3 loads it when it fetches a descriptor, so it names the buffer being filled. The specification's address map calls it read only, but the Indy PROM's power-on test writes all 32 bits and reads them back."
 
 [registers.rx_nbdp]
 offset = 0x14004
@@ -27,7 +27,7 @@ width = 32
 reset = "unknown"
 grade = "established"
 from = "HPC3 Chip Specification, revision 1.4, pp. 33 and 39"
-doc = "Receive next descriptor pointer. Software writes the physical address of the first descriptor here before it sets the channel active."
+doc = "Receive next descriptor pointer. Software writes the physical address of the first descriptor here before it sets the channel active. All 32 bits read back (Indy PROM power-on test)."
 
 [registers.rx_bc]
 offset = 0x15000
@@ -94,7 +94,7 @@ from = "HPC3 Chip Specification, revision 1.4, p. 41"
 doc = "Reset and interrupt control, shared by both Ethernet channels. The specification calls it misc."
 
 [registers.enet_reset.fields]
-ch_reset = { bits = [0, 0], grade = "established", doc = "Resets both Ethernet DMA channels and the SEEQ, by driving the SEEQ reset pin. Set at power-on. It must be zero before either channel is set active; what a store of the active bit does while it is still set is unknown." }
+ch_reset = { bits = [0, 0], grade = "established", doc = "Resets both Ethernet DMA channels and the SEEQ, by driving the SEEQ reset pin. Set at power-on. It must be zero before either channel is set active; a store of the active bit while it is still set is inferred to leave that bit clear." }
 clrint = { bits = [1, 1], grade = "established", doc = "Read: the current state of the Ethernet interrupt. Written one: clears every Ethernet interrupt source except receive buffer overflow." }
 loopback = { bits = [2, 2], grade = "established", doc = "Drives the loopback pin of the Manchester encoder. Diagnostic." }
 
@@ -178,7 +178,7 @@ doc = "Transmit byte count and flags of the current descriptor. The count and th
 
 [registers.tx_bc.fields]
 count = { bits = [13, 0], grade = "established", doc = "Bytes to send from the current buffer." }
-eox_sampled = { bits = [28, 28], grade = "established", from = "HPC3 Chip Specification, revision 1.4, p. 43", doc = "Read only. One once HPC3 has sampled the end-of-chain flag for the frame in progress, so software can tell whether clearing that flag on the old last descriptor came too late." }
+eox_sampled = { bits = [28, 28], grade = "established", from = "HPC3 Chip Specification, revision 1.4, p. 43", doc = "Read only. One once HPC3 has sampled the end-of-chain flag for the frame in progress, so software can tell whether clearing that flag on the old last descriptor came too late. Clears while the channel is inactive." }
 xie = { bits = [29, 29], grade = "established", doc = "Interrupt after the frame is sent." }
 eoxp = { bits = [30, 30], grade = "established", doc = "End of packet: the last buffer of a frame." }
 eox = { bits = [31, 31], grade = "established", doc = "End of chain. After the descriptor carrying it, the channel stops." }
@@ -229,7 +229,7 @@ width = 32
 reset = "unknown"
 grade = "inferred"
 from = "IRIX 6.5 base-release Ethernet driver object (initialisation and interrupt handler). Not in the HPC3 specification."
-doc = "Receive current descriptor pointer. The specification does not list it. The IRIX driver writes it at initialisation with the descriptor it marks end-of-chain (the PROM with the first descriptor of the ring), and reads it after the receive channel stops. How the hardware updates it is not settled; see devices/hpc3_enet/README.md."
+doc = "Receive current descriptor pointer. The specification does not list it. The IRIX driver writes it at initialisation with the descriptor it marks end-of-chain (the PROM with the first descriptor of the ring), and reads it after the receive channel stops. Inferred: HPC3 loads it with the address of each descriptor it fetches. Software ignores bits 3:0."
 
 [registers.tx_first_cur]
 offset = 0x1a000
@@ -239,7 +239,7 @@ width = 32
 reset = "unknown"
 grade = "inferred"
 from = "IRIX 6.5 base-release Ethernet driver object (transmit path and interrupt handler); the Indy PROM 5.3 Rev B10 writes it in its Ethernet set-up. Not in the HPC3 specification."
-doc = "First descriptor of the packet in progress. The specification does not list it. The IRIX driver reads it and the PROM reads and writes it. Its update rule is unknown."
+doc = "First descriptor of the current or the previous packet: this register and the one after it ping-pong between the two (IRIX source). The specification does not list it. Software ignores bits 3:0."
 
 [registers.tx_first_prev]
 offset = 0x1a004
@@ -249,7 +249,7 @@ width = 32
 reset = "unknown"
 grade = "inferred"
 from = "IRIX 6.5 base-release Ethernet driver object (transmit path and interrupt handler); the Indy PROM 5.3 Rev B10 writes it in its Ethernet set-up. Not in the HPC3 specification."
-doc = "First descriptor of the previous packet. The specification does not list it. The IRIX driver reads it while the transmit channel is active, to reclaim transmit descriptors, and the PROM reads and writes it. Its update rule is unknown."
+doc = "The other of the two ping-pong packet pointers; see the register before it. The specification does not list it. The IRIX driver reads both while the transmit channel is active, to reclaim descriptors, and the PROM reads and writes both."
 
 [words.RX_DESC_CTL]
 width = 32

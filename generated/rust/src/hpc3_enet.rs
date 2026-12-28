@@ -1,18 +1,18 @@
 // @generated from devices/hpc3_enet/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 f0a182cc6c7f1695b4043835de63ce43424db2acc0b88aeb7a3ba1aa634eb489
+// input sha256 9647732fc9140aef1f9cce41d4e07cc043bd9afdb92ea9b4426f9e531c7af365
 // SGI HPC3 Ethernet DMA channels (Indy)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
 #![cfg_attr(rustfmt, rustfmt_skip)]
 
-/// Receive current buffer pointer. HPC3 loads it when it fetches a descriptor, so it names the buffer being filled. (established)
+/// Receive current buffer pointer. HPC3 loads it when it fetches a descriptor, so it names the buffer being filled. The specification's address map calls (established)
 pub mod rx_cbp {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x14000;
 }
-/// Receive next descriptor pointer. Software writes the physical address of the first descriptor here before it sets the channel active. (established)
+/// Receive next descriptor pointer. Software writes the physical address of the first descriptor here before it sets the channel active. All 32 bits read (established)
 pub mod rx_nbdp {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x14004;
@@ -447,12 +447,12 @@ pub mod rx_cur_desc {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x18000;
 }
-/// First descriptor of the packet in progress. The specification does not list it. The IRIX driver reads it and the PROM reads and writes it. Its update  (inferred)
+/// First descriptor of the current or the previous packet: this register and the one after it ping-pong between the two (IRIX source). The specification  (inferred)
 pub mod tx_first_cur {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x1a000;
 }
-/// First descriptor of the previous packet. The specification does not list it. The IRIX driver reads it while the transmit channel is active, to reclaim (inferred)
+/// The other of the two ping-pong packet pointers; see the register before it. The specification does not list it. The IRIX driver reads both while the t (inferred)
 pub mod tx_first_prev {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x1a004;

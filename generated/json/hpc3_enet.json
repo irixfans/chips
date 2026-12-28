@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "f0a182cc6c7f1695b4043835de63ce43424db2acc0b88aeb7a3ba1aa634eb489",
+ "input_sha256": "9647732fc9140aef1f9cce41d4e07cc043bd9afdb92ea9b4426f9e531c7af365",
  "schema": "defs-flat/1",
  "source": "devices/hpc3_enet/registers.toml",
  "profile": "public",
@@ -11,14 +11,14 @@
    "kind": "register",
    "name": "rx_cbp",
    "offset": 81920,
-   "access": "r",
+   "access": "rw",
    "width": 32,
    "count": 1,
    "stride": 4,
    "space": "hpc3",
    "reset": "unknown",
    "grade": "established",
-   "from": "HPC3 Chip Specification, revision 1.4, p. 33 (address map) and p. 39 (field definitions)"
+   "from": "HPC3 Chip Specification, revision 1.4, pp. 33 and 39; Indy PROM 5.3 Rev B10 power-on register test"
   },
   {
    "unit": "hpc3_enet",

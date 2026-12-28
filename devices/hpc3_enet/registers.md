@@ -1,7 +1,7 @@
 <!-- generated from devices/hpc3_enet/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 f0a182cc6c7f1695b4043835de63ce43424db2acc0b88aeb7a3ba1aa634eb489 -->
+<!-- input sha256 9647732fc9140aef1f9cce41d4e07cc043bd9afdb92ea9b4426f9e531c7af365 -->
 
 # SGI HPC3 Ethernet DMA channels (Indy)
 
@@ -22,7 +22,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `rx_cbp` | 0x14000 | r | 32 |  | hpc3 | unknown | established | HPC3 Chip Specification, revision 1.4, p. 33 (address map) and p. 39 (field definitions) |
+| `rx_cbp` | 0x14000 | rw | 32 |  | hpc3 | unknown | established | HPC3 Chip Specification, revision 1.4, pp. 33 and 39; Indy PROM 5.3 Rev B10 power-on register test |
 | `rx_nbdp` | 0x14004 | rw | 32 |  | hpc3 | unknown | established | HPC3 Chip Specification, revision 1.4, pp. 33 and 39 |
 | `rx_bc` | 0x15000 | rw | 32 |  | hpc3 | unknown | established | HPC3 Chip Specification, revision 1.4, pp. 33 and 39-40 |
 | `rx_cntl` | 0x15004 | rw | 32 |  | hpc3 | unknown | established | HPC3 Chip Specification, revision 1.4, pp. 39-40 |
@@ -43,11 +43,11 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 ### Register `rx_cbp`
 
-Receive current buffer pointer. HPC3 loads it when it fetches a descriptor, so it names the buffer being filled.
+Receive current buffer pointer. HPC3 loads it when it fetches a descriptor, so it names the buffer being filled. The specification's address map calls it read only, but the Indy PROM's power-on test writes all 32 bits and reads them back.
 
 ### Register `rx_nbdp`
 
-Receive next descriptor pointer. Software writes the physical address of the first descriptor here before it sets the channel active.
+Receive next descriptor pointer. Software writes the physical address of the first descriptor here before it sets the channel active. All 32 bits read back (Indy PROM power-on test).
 
 ### Register `rx_bc`
 
@@ -89,7 +89,7 @@ Reset and interrupt control, shared by both Ethernet channels. The specification
 |---|---|---|---|---|---|
 | 2 | `loopback` | established |  | HPC3 Chip Specification, revision 1.4, p. 41 | Drives the loopback pin of the Manchester encoder. Diagnostic. |
 | 1 | `clrint` | established |  | HPC3 Chip Specification, revision 1.4, p. 41 | Read: the current state of the Ethernet interrupt. Written one: clears every Ethernet interrupt source except receive buffer overflow. |
-| 0 | `ch_reset` | established |  | HPC3 Chip Specification, revision 1.4, p. 41 | Resets both Ethernet DMA channels and the SEEQ, by driving the SEEQ reset pin. Set at power-on. It must be zero before either channel is set active; what a store of the active bit does while it is still set is unknown. |
+| 0 | `ch_reset` | established |  | HPC3 Chip Specification, revision 1.4, p. 41 | Resets both Ethernet DMA channels and the SEEQ, by driving the SEEQ reset pin. Set at power-on. It must be zero before either channel is set active; a store of the active bit while it is still set is inferred to leave that bit clear. |
 
 ### Register `dmacfg`
 
@@ -134,7 +134,7 @@ Transmit byte count and flags of the current descriptor. The count and the end-o
 | 31 | `eox` | established |  | HPC3 Chip Specification, revision 1.4, pp. 33, 43 | End of chain. After the descriptor carrying it, the channel stops. |
 | 30 | `eoxp` | established |  | HPC3 Chip Specification, revision 1.4, pp. 33, 43 | End of packet: the last buffer of a frame. |
 | 29 | `xie` | established |  | HPC3 Chip Specification, revision 1.4, pp. 33, 43 | Interrupt after the frame is sent. |
-| 28 | `eox_sampled` | established |  | HPC3 Chip Specification, revision 1.4, p. 43 | Read only. One once HPC3 has sampled the end-of-chain flag for the frame in progress, so software can tell whether clearing that flag on the old last descriptor came too late. |
+| 28 | `eox_sampled` | established |  | HPC3 Chip Specification, revision 1.4, p. 43 | Read only. One once HPC3 has sampled the end-of-chain flag for the frame in progress, so software can tell whether clearing that flag on the old last descriptor came too late. Clears while the channel is inactive. |
 | 13:0 | `count` | established |  | HPC3 Chip Specification, revision 1.4, pp. 33, 43 | Bytes to send from the current buffer. |
 
 ### Register `tx_cntl`
@@ -160,15 +160,15 @@ Transmit FIFO head pointer, diagnostic.
 
 ### Register `rx_cur_desc`
 
-Receive current descriptor pointer. The specification does not list it. The IRIX driver writes it at initialisation with the descriptor it marks end-of-chain (the PROM with the first descriptor of the ring), and reads it after the receive channel stops. How the hardware updates it is not settled; see devices/hpc3_enet/README.md.
+Receive current descriptor pointer. The specification does not list it. The IRIX driver writes it at initialisation with the descriptor it marks end-of-chain (the PROM with the first descriptor of the ring), and reads it after the receive channel stops. Inferred: HPC3 loads it with the address of each descriptor it fetches. Software ignores bits 3:0.
 
 ### Register `tx_first_cur`
 
-First descriptor of the packet in progress. The specification does not list it. The IRIX driver reads it and the PROM reads and writes it. Its update rule is unknown.
+First descriptor of the current or the previous packet: this register and the one after it ping-pong between the two (IRIX source). The specification does not list it. Software ignores bits 3:0.
 
 ### Register `tx_first_prev`
 
-First descriptor of the previous packet. The specification does not list it. The IRIX driver reads it while the transmit channel is active, to reclaim transmit descriptors, and the PROM reads and writes it. Its update rule is unknown.
+The other of the two ping-pong packet pointers; see the register before it. The specification does not list it. The IRIX driver reads both while the transmit channel is active, to reclaim descriptors, and the PROM reads and writes both.
 
 ## Words
 

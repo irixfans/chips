@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 f0a182cc6c7f1695b4043835de63ce43424db2acc0b88aeb7a3ba1aa634eb489 */
+/* input sha256 9647732fc9140aef1f9cce41d4e07cc043bd9afdb92ea9b4426f9e531c7af365 */
 /* SGI HPC3 Ethernet DMA channels (Indy) */
 #ifndef HPC3_ENET_GEN_H
 #define HPC3_ENET_GEN_H
@@ -12,15 +12,18 @@
 
 /*
  * Receive current buffer pointer. HPC3 loads it when it fetches a descriptor,
- * so it names the buffer being filled.
+ * so it names the buffer being filled. The specification's address map calls it
+ * read only, but the Indy PROM's power-on test writes all 32 bits and reads
+ * them back.
  */
-/* rx_cbp: r32, space hpc3, reset unknown; HPC3 Chip Specification, revision
- * 1.4, p. 33 (address map) and p. 39 (field definitions) */
+/* rx_cbp: rw32, space hpc3, reset unknown; HPC3 Chip Specification, revision
+ * 1.4, pp. 33 and 39; Indy PROM 5.3 Rev B10 power-on register test */
 #define HPC3_ENET_RX_CBP_OFFSET                      0x14000u /* established */
 
 /*
  * Receive next descriptor pointer. Software writes the physical address of the
- * first descriptor here before it sets the channel active.
+ * first descriptor here before it sets the channel active. All 32 bits read
+ * back (Indy PROM power-on test).
  */
 /* rx_nbdp: rw32, space hpc3, reset unknown; HPC3 Chip Specification, revision
  * 1.4, pp. 33 and 39 */
@@ -243,8 +246,8 @@
  * Receive current descriptor pointer. The specification does not list it. The
  * IRIX driver writes it at initialisation with the descriptor it marks
  * end-of-chain (the PROM with the first descriptor of the ring), and reads it
- * after the receive channel stops. How the hardware updates it is not settled;
- * see devices/hpc3_enet/README.md.
+ * after the receive channel stops. Inferred: HPC3 loads it with the address of
+ * each descriptor it fetches. Software ignores bits 3:0.
  */
 /* rx_cur_desc: rw32, space hpc3, reset unknown; IRIX 6.5 base-release Ethernet
  * driver object (initialisation and interrupt handler). Not in the HPC3
@@ -252,9 +255,9 @@
 #define HPC3_ENET_RX_CUR_DESC_OFFSET                 0x18000u /* inferred */
 
 /*
- * First descriptor of the packet in progress. The specification does not list
- * it. The IRIX driver reads it and the PROM reads and writes it. Its update
- * rule is unknown.
+ * First descriptor of the current or the previous packet: this register and the
+ * one after it ping-pong between the two (IRIX source). The specification does
+ * not list it. Software ignores bits 3:0.
  */
 /* tx_first_cur: rw32, space hpc3, reset unknown; IRIX 6.5 base-release Ethernet
  * driver object (transmit path and interrupt handler); the Indy PROM 5.3 Rev
@@ -262,10 +265,10 @@
 #define HPC3_ENET_TX_FIRST_CUR_OFFSET                0x1a000u /* inferred */
 
 /*
- * First descriptor of the previous packet. The specification does not list it.
- * The IRIX driver reads it while the transmit channel is active, to reclaim
- * transmit descriptors, and the PROM reads and writes it. Its update rule is
- * unknown.
+ * The other of the two ping-pong packet pointers; see the register before it.
+ * The specification does not list it. The IRIX driver reads both while the
+ * transmit channel is active, to reclaim descriptors, and the PROM reads and
+ * writes both.
  */
 /* tx_first_prev: rw32, space hpc3, reset unknown; IRIX 6.5 base-release
  * Ethernet driver object (transmit path and interrupt handler); the Indy PROM
