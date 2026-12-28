@@ -1,6 +1,6 @@
 # TIO
 
-Also known as / searched as: TIO, Altix I/O ASIC, Prism TIO, TIO node, ionode, SN2 I/O node, `tio.h`, `TIO_` registers, coretalk, corelet, chiplet, ICE and LB blocks, odd NASID.
+Also known as / searched as: TIO, Altix I/O ASIC, Prism TIO, TIO node, ionode, SN2 I/O node, `tio.h`, `TIO_` registers, coretalk, corelet, chiplet, ICE and LB blocks, odd NASID, TIO AEGIS, `tio_01`, ITTE, `TIO_INT`, `TIO_RTC`, `SGI_TIO_ERROR`.
 
 Mode: **no-spec**. No TIO programmer's reference or silicon capture is held; SGI's design register table is (see [the IST table](#sgis-ist-register-table)). The sources are SGI's
 own Linux platform code for the Altix (linux-5.3 pin 4d856f72c10e, the last release that carries it) and the SHub 1 and
@@ -65,7 +65,7 @@ Quick answers about how the Prism PROM attaches, numbers, counts and drives a TI
 
 ## What the SHub 2 firmware decodes for SN_SAL_HUB_ERROR_INTERRUPT (established)
 
-Read in `shub2snprom.bin` (snprom 10.54, SAL 1.54, sha256 `3ea833181fda8968a5297043f2260d2fc255983ecca1d418292ee008b5e2c793`), decompiler listing only; offsets and the loop are read, meanings are inferred from the image's own message strings. The call (`0x02000060`) runs the TIO provider's `+0x40` method (`0xff594a00`; table `0xff651128`) with the TIO's NASID. All accesses are 8 bytes through the TIO's global window ([how the PROM addresses a TIO](prom-access.md#how-the-prom-addresses-a-tio-established)).
+Read in `shub2snprom.bin` (snprom 10.54, SAL 1.54, sha256 `3ea833181fda8968a5297043f2260d2fc255983ecca1d418292ee008b5e2c793`), decompiler listing only; offsets and the loop are read, meanings are inferred from the image's own message strings. The call (`0x02000060`) runs the TIO provider's `+0x40` method (`0xff594a00`; table `0xff651128`) with the TIO's NASID. All accesses are 8 bytes through the TIO's global window ([how the PROM addresses a TIO](prom-access.md#how-the-prom-addresses-a-tio-established)). The registers are `event_occurred` (`0x9001_0000`), `event_overflow` (`0x9001_0080`) and `ice_gms_error_summary` (`0xb000_0000`); bit 0 of `event_occurred` is the ICE hardware interrupt ([the TIO's own interrupts](#the-tios-own-interrupts-and-error-registers)).
 
 **Not re-derived in this repository.** The SHub 2 PROM image named above is held in the reference root as `sn2/snprom-10.54-70399/boot/efi/efi/sgi/snprom/shub2snprom.bin` (sha256 above, SAL 1.54), but only a spot check was made against it (2026-12-18): the slot `+0x40` of the table at `0xff651128` points to a function descriptor whose entry is `0xff594a00`, the first 64 slots of the table at `0xff651178` are descriptor pointers (nine of them zero), and the strings `Fatal ICE HW error` and `CMA ct single bit error` are in the image. No other address, offset or immediate on this page has been re-derived; each is carried over from the original reading. Route: disassemble it flat at `0xff400000` and compare the cited addresses.
 
@@ -74,9 +74,9 @@ Read in `shub2snprom.bin` (snprom 10.54, SAL 1.54, sha256 `3ea833181fda8968a5297
 3. When the handler result is not 1, write the two values read in step 1 back to `0x9001_0008` and `0x9001_0088` (inferred: write-back clears the pending bits; the `0x9001_0008` write is also the one the early init and the interrupt setup make). A result of 1 skips this write, so the error stays pending, and the call returns 1, which the kernel treats as fatal.
 4. The call returns the handler result, or 0 when bit 0 was clear.
 
-Bits of `0xb000_0000` with a routine, by the names the messages carry (inferred meaning): 0 to 6 NPA XN request and response faults; 8 to 12 WRC XN write-response faults; 13 to 15 WRC CRB timeout, NACK and overflow; 16 to 19 coretalk write-request faults; 22 to 26 RRC XN read-response faults; 27 to 29 RRC CRB timeout and NACK; 30 coretalk read request; 32 to 44 FRZ request, graphics, PRB, coretalk-response and translation-table faults; 48 to 54 PMI receive and transmit faults; 56 to 60 CMA coretalk buffer, protocol, single-bit, uncorrectable and tail-timeout faults; 62 and 63 ICE MMR address and access faults. Bits 7, 20, 21, 31, 45 to 47, 55 and 61 have no routine, so a set bit there is not reported and does not make the call fail. The all-ones stores to `0xb000_0008`, `0xb000_0018` and the neighbouring words in the [early-init tables](prom-access.md#early-init-tables-established-1054-0xff6004d8-and-0xff600a00) are probably the matching masks (inferred).
+SGI's register table names and describes every bit of `0xb000_0000` ([`ice_gms_error_summary`](registers.md#register-ice_gms_error_summary), established), and its names agree with the messages the routines print. By group: 0 to 6 NPA XN request and response faults; 8 to 12 WRC XN write-response faults; 13 to 15 write CRB timeout, NACK limit and overflow; 16 to 19 coretalk write-request faults (19 is bad byte enables); 22 to 26 XN read-response faults; 27 to 29 read CRB timeout, NACK limit and overflow; 30 coretalk read request too long; 32 to 44 freezer XN request, graphics, PRB, coretalk response and translation-table faults; 48 to 54 PMI receive and transmit faults; 56 to 60 coretalk buffer overflow, protocol, single-bit, uncorrectable and tail-timeout faults; 62 and 63 ICE MMR address and access errors. Bit 20 is named `SCRATCH0` and bits 7, 21, 31, 45 to 47, 55 and 61 are reserved; none of those has a routine.
 
-Registers the routines dump: `0xb000_2040` and `0xb000_2048` (request header capture: command, supplemental, source node and chiplet, destination chiplet, header-error bit, echo, valid; address from the second word), `0xb000_4040` and `0xb000_4048` (write-response capture, same fields with a data-error bit), and the 32-entry CRB table from `0xb000_4800` (an entry is shown when bits 63 and 39 are both set). The other dumpers use further ICE and XN registers not read here. The image's error-name tables use three unit prefixes, `TIO_ICE`, `TIO_XN` and `TIO_LB`; the routines above cover ICE and XN faults, and the LB unit's registers (`0x9001_0000` and neighbours) are only read for the pending test. What each status bit means in hardware is unknown.
+Registers the routines dump: `0xb000_2040` and `0xb000_2048` (request header capture: command, supplemental, source node and chiplet, destination chiplet, header-error bit, echo, valid; address from the second word), `0xb000_4040` and `0xb000_4048` (write-response capture, same fields with a data-error bit), and the 32-entry CRB table from `0xb000_4800` (an entry is shown when bits 63 and 39 are both set). The other dumpers use further ICE and XN registers not read here. The image's error-name tables use three unit prefixes, `TIO_ICE`, `TIO_XN` and `TIO_LB`; the routines above cover ICE faults and the XN traffic the ICE sees. What condition in the silicon raises each bit, beyond SGI's one-line description, is unknown.
 
 ## The link to the SHub
 
@@ -118,7 +118,7 @@ The widget table in the kernel has sixteen slots (`HUB_WIDGET_ID_MAX` 0xf) becau
 
 ### Big-window entry in short (PROM-software expectation; hardware decode inferred)
 
-Eight entries, `0xb000_8800 + 8 i` (`TIO_ITTE`), written as 8-byte stores. The format the PROM writes: valid at bit 16, target widget (corelet) at bits 13:12, offset field at bits 7:0 (address bits 37:30 of the PCI-side target). A big window is 1 GiB (node-offset bits 32:30 pick window w = 0 to 7); window w from 1 to 7 uses entry w - 1, entry 7 is the high window, and window 0 has no entry. A CPU physical address `NASID << 38 | w << 30 | x` reaches the TIOCA as widget address `offset << 30 | x`, which `tioca.h` places in PCI memory space from `0x4000_0000` ([the TIOCA window page](../tioca/pio-windows.md#2-the-path-of-one-load) walks one load through it). Whether hardware decodes an entry that way, and what an invalid entry does, are unknown; a TIO register specification or a read-only probe of a real TIO's big-window access (owner approval needed) would settle them.
+Eight entries, `0xb000_8800 + 8 i` (`TIO_ITTE`), written as 8-byte stores. The format the PROM writes: valid at bit 16, target widget (corelet) at bits 13:12, offset field at bits 7:0 (address bits 37:30 of the PCI-side target). A big window is 1 GiB (node-offset bits 32:30 pick window w = 0 to 7); window w from 1 to 7 uses entry w - 1, entry 7 is the high window, and window 0 has no entry. A CPU physical address `NASID << 38 | w << 30 | x` reaches the TIOCA as widget address `offset << 30 | x`, which `tioca.h` places in PCI memory space from `0x4000_0000` ([the TIOCA window page](../tioca/pio-windows.md#2-the-path-of-one-load) walks one load through it). SGI's register table gives the high-window entry (`0xb000_8838`) a valid bit (16) and a corelet index (13:12) and no offset field (established, table), so which corelet address it produces is unknown. Whether hardware decodes an entry that way, and what an invalid entry does, are unknown; a TIO register specification or a read-only probe of a real TIO's big-window access (owner approval needed) would settle them.
 
 ### How the SHub 1 PROM allocates big windows (established for the PROM)
 
@@ -157,8 +157,22 @@ The kernel also declares a Crosstalk widget configuration structure (`struct wid
 - **Error interrupt.** At node setup (`sn_common_hubdev_init`) a TIO calls `ice_error_init`, which requests vector 0x36 as a shared, level-handled interrupt named "SN_TIO_error" with the node's hub-device record as the cookie, and pins its affinity to the boot CPU when the PROM advertises CPU-disable support on a SHub 2. The handler calls `SN_SAL_HUB_ERROR_INTERRUPT` (0x02000060) with the NASID and panics on a nonzero first result (the firmware's decode is [above](#what-the-shub-2-firmware-decodes-for-sn_sal_hub_error_interrupt-established)). The SHub's own BTE and CRB handling is skipped for a TIO.
 - **Allocation.** A bridge's interrupt is allocated by firmware: `SN_SAL_IOIF_INTERRUPT` (0x0200004a) with operation 1 (alloc), 2 (free) or 3 (redirect), the TIO NASID, the widget number, the physical address of an `sn_irq_info` record to fill, a requested vector, and a target NASID and slice. The record the firmware fills holds the vector, the bridge pin (`irq_int_bit`, negative for MSI), the target CPU, and `irq_xtalkaddr`, the Crosstalk address the bridge must write to raise the interrupt. The kernel never computes that address. The TIOCX path uses the same call (`tiocx_irq_alloc`) and refuses even NASIDs.
 - **Delivery word (established for the TIOCE).** The bridge's per-pin destination register holds the vector shifted left by 56 ORed with `irq_xtalkaddr`; the kernel masks the pin, stores the word, then unmasks. TIOCP uses its own destination register with the address alone. See the [TIOCE](../tioce/README.md) and [TIOCP](../tiocp/README.md) pages for the registers.
-- **Forced interrupt on TIOCE rev A (workaround PV945826).** When the pin is pending, the kernel stores `(1 << 8) | vector` at the TIO address that the Crosstalk address names (NASID from bits 53:40, offset from bits 37:0, through the normal TIO accessor). The NASID there is the one in the Crosstalk address the firmware gave the bridge. On the SHub 2 firmware that address names the bridge's own TIO: `tio_nasid << 40 | 1 << 38 | 0x9000_1000 + 0x100 n` ([bridge interrupts](bridge-interrupts-prom.md#the-address-one-slot-of-the-tios-own-interrupt-block-established)). The kernel masks the node offset to 38 bits, which drops the chiplet bit, and the SHub 2 TIO accessor sets it again, so the store lands on the TIO's interrupt slot register `0x9000_1000 + 0x100 n` (inferred, by composing the two reads). The data is `1 << 8 | vector`; the slot register's meaning and the role of bit 8 are unknown. The SHub 1 PROM gives bridges the same address form, chiplet bit included ([interrupt slots](prom-access-shub1.md#2-route-rows-itte-and-error-interrupt-rows-early-init-stores)); on a SHub 1 system the kernel's accessor is the global MMR window.
+- **Forced interrupt on TIOCE rev A (workaround PV945826).** When the pin is pending, the kernel stores `(1 << 8) | vector` at the TIO address that the Crosstalk address names (NASID from bits 53:40, offset from bits 37:0, through the normal TIO accessor). The NASID there is the one in the Crosstalk address the firmware gave the bridge. On the SHub 2 firmware that address names the bridge's own TIO: `tio_nasid << 40 | 1 << 38 | 0x9000_1000 + 0x100 n` ([bridge interrupts](bridge-interrupts-prom.md#the-address-one-slot-of-the-tios-own-interrupt-block-established)). The kernel masks the node offset to 38 bits, which drops the chiplet bit, and the SHub 2 TIO accessor sets it again, so the store lands on the TIO's interrupt slot register `0x9000_1000 + 0x100 n` (inferred, by composing the two reads). The data is `1 << 8 | vector`: SGI's register table gives a slot's trigger register `SEND` in bit 8 ("initiate an interrupt") and the vector in bits 7:0 (established, table). The SHub 1 PROM gives bridges the same address form, chiplet bit included ([interrupt slots](prom-access-shub1.md#2-route-rows-itte-and-error-interrupt-rows-early-init-stores)); on a SHub 1 system the kernel's accessor is the global MMR window.
 - **No lost-interrupt check for TIO bridges** (`sn_check_intr`): the check applies to the PIC only, because bridges behind a TIO "do not target SHub II interrupt registers". That sentence says the TIO delivers interrupts by a different path from the PIC. The path, read from the SHub 2 firmware ([bridge interrupts](bridge-interrupts-prom.md)): the firmware reserves one of eight interrupt slots in the TIO's own local block, programs it with the target NASID and processor id, and gives the bridge the slot's register address as its interrupt address; the bridge's store to it raises the interrupt for that processor with the vector in the data or the bridge's address word (established for the address and slot layout, inferred for the delivery; the TIO's translation of the write into a message to the SHub is not in the firmware). The same firmware also programs `0x9000_0300`, `0x9000_0480`, `0x9000_0500` for the TIO's own error interrupt ([PROM access](prom-access.md#interrupt-delivery-established-access-inferred-meaning)), and `0x9000_0980` for [its controller link](prom-access.md#the-controller-link-interrupt-vector-0xe9). The SHub 1 firmware reserves slots the same way ([SHub 1 firmware](prom-access-shub1.md#quick-answers-how-the-prism-prom-finds-and-drives-a-tio)). SGI's register table names the slot's registers `TIO_INTn`, `TIO_INTn_CONFIG` and `TIO_INTn_ENABLE`; how the write becomes an interrupt on a SHub 2 is [inferred from their fields](bridge-interrupts-prom.md#delivery-to-a-shub-2-processor).
+
+## The TIO's own interrupts and error registers
+
+From SGI's [register table](#sgis-ist-register-table), whose field descriptions and one-line notes are design data (established as the table's statement; no behaviour here has been measured). Some PROM pages of this device call these inferred or unknown; this section is the later reading.
+
+**Events.** `event_occurred` (`0x9001_0000`) holds a pending bit per source: ICE hardware 0, XN hardware 2, LB hardware 3, XN correctable 7, XN uncorrectable 10, system shutdown 19, L1 to ASIC 20, stop clock 22, ASIC to L1 23. `event_overflow` (`0x9001_0080`) has the same layout. Writing ones to the aliases at `+8` (`0x9001_0008`, `0x9001_0088`) clears them: the PROMs do so to acknowledge (inferred, from the writes).
+
+**Six local interrupts.** Interrupt n = 0 to 5 has a destination at `0x9000_0480 + 0x100 n` (vector 59:52, processor id 19:4, agent 3, type 2:0) and an enable word at `0x9000_0500 + 0x100 n`. The enable bits are ICE 0, XN 2, LB 3, correctable 7, uncorrectable 10, shutdown 12, L1 to ASIC 13, stop clock 15, ASIC to L1 16; the last four sit seven bits below their pending bits. That an enabled pending bit sends that interrupt is inferred from the names. `int_node_id_config` (`0x9000_0300`) holds the destination node (13:0) and a vector for "remote interrupt messages" (38:32) that no software read here uses. The PROMs use two of the six: interrupt 0 for the TIO's error interrupt (vector `0x36`; enable `0xd`, ICE, XN and LB, in early init and `1`, ICE only, from the SHub 2 late init) and interrupt 5 for the controller link (vector `0xe9`).
+
+**Device interrupt slots.** Eight of them: trigger `0x9000_1000 + 0x100 n` (`SEND` 8, vector 7:0), destination `+0x80` (node 63:50, base 49:20, processor id 19:4, agent 3, type 2:0), enable `0x9000_1800 + 0x80 n` (bit 0). What a bridge puts in the data of its interrupt write, and whether a write with `SEND` clear does anything, are unknown; the TIO specification or a bus capture would settle them.
+
+**Error registers.** Each ICE, LB, XN and port block repeats one set. For the ICE summary at `0xb000_0000`: the alias at `+8` clears a bit written as one (established, table); the overflow register at `+0x10` records an error that recurs before the summary is cleared; the first-error register at `+0x20` holds the first one until the summary is cleared; and a set bit in the mask at `+0x28` keeps that source out of the first-error register. The table goes on to say the mask does not prevent setting something and is cut off there; that the summary bit still sets is inferred. So the SHub 2 PROM's [first early-init table](prom-access.md#early-init-tables-established-1054-0xff6004d8-and-0xff600a00) clears every summary and overflow (ones to the aliases) and zeroes the first-error, detail and time-stamp words, and its second table writes zero to the error masks of the ICE summary, the LB, XN and the two ports.
+
+**Clock.** `gc_src_ctrl` (`0x9006_0700`) has the source select in 33:32 (0 external, 1 internal, 2 "TIO", the network), a toggle bit 28, a counter 25:16, a maximum count 13:4 and a counter enable in bit 0. `rtc` is 55 bits and wraps to zero. A Prism's TIOs count with bit 0 clear ([readings](#read-on-a-real-prism)), so counting on the external or network source does not need it (inferred).
 
 ## Firmware and controller interface (established, `sn_sal.h`, `l1.h`, `klconfig.h`)
 
@@ -234,9 +248,9 @@ which takes its revision from the TIO, holds a revision below 2 ([corelet probin
 
 No register of the TIO's local block (LB) is named by any Linux file read except `node_id`, the TIO's own identification word. The PROM readings give offsets and
 mostly inferred roles for the local block, the two network ports, the interrupt slots, the counter and the ICE stores ([SHub 2](prom-access.md#local-block-map-established-offsets-inferred-roles),
-[SHub 1](prom-access-shub1.md), [bridge interrupts](bridge-interrupts-prom.md), [counter](rtc.md)). Their hardware meaning, the link protocol, the error registers and
+[SHub 1](prom-access-shub1.md), [bridge interrupts](bridge-interrupts-prom.md), [counter](rtc.md)). Their measured behaviour, the link protocol and
 the response to any access width other than the ones the software uses are **unknown**; the route is a TIO
-register specification or the controller firmware's register tables (sysco holds readings of the latter). The L1 firmware strings of IRIX 6.5.29 (`l1.bin`) were searched for the ICE, XN, NPA, WRC, RRC, FRZ and PMI unit names and hold none of them (only brick-name strings such as "Opus TIO"), so the hardware meaning of each ICE and XN bit stays unknown until a TIO register specification is found.
+register specification or the controller firmware's register tables (sysco holds readings of the latter). The L1 firmware strings of IRIX 6.5.29 (`l1.bin`) were searched for the ICE, XN, NPA, WRC, RRC, FRZ and PMI unit names and hold none of them (only brick-name strings such as "Opus TIO"), so what is known of the error bits is SGI's table of names and descriptions ([above](#the-tios-own-interrupts-and-error-registers)).
 
 No reset value or hardware behaviour is established from the Linux header. PROM facts read from one build only are a single reading, and most PROM addresses on these pages have not been re-derived in this repository (each page says so).
 
@@ -245,12 +259,12 @@ No reset value or hardware behaviour is established from the Linux header. PROM 
 | Section | Answer |
 |---|---|
 | register map | [Registers](registers.md#registers), [local block map from the PROM](prom-access.md#local-block-map-established-offsets-inferred-roles) and [registers and constants the code names](#registers-and-constants-the-code-names) |
-| reset values | Cold-reset values unknown ([warm-restart readings](#read-on-a-real-prism) exist for some words); the PROM reads are tolerance, not reset state; would be settled by a TIO register specification (the header cites a "TIO AEGIS Programmers' Reference"; not held, Library search 2026-12-13 found only the Linux headers) or a read of an unwritten register on real hardware (needs the owner's approval) |
+| reset values | Cold-reset values unknown ([warm-restart readings](#read-on-a-real-prism) exist for some words); the PROM reads are tolerance, not reset state; the [IST table](#sgis-ist-register-table)'s reset column is zero throughout and is no source; would be settled by a TIO register specification (the header cites a "TIO AEGIS Programmers' Reference"; not held, Library search 2026-12-13 found only the Linux headers) or a read of an unwritten register on real hardware (needs the owner's approval) |
 | bring-up sequence | [Order of events in the SHub 2 PROM](prom-access.md#order-of-events-established-unless-marked), [SHub 1 PROM quick answers](prom-access-shub1.md#quick-answers-how-the-prism-prom-finds-and-drives-a-tio) and [discovery and ownership](#discovery-and-ownership-established) |
-| interrupts | [Interrupts](#interrupts-established-unless-marked) and [the address a bridge interrupt writes](bridge-interrupts-prom.md#the-address-one-slot-of-the-tios-own-interrupt-block-established) |
+| interrupts | [Interrupts](#interrupts-established-unless-marked), [the TIO's own interrupts](#the-tios-own-interrupts-and-error-registers) and [the address a bridge interrupt writes](bridge-interrupts-prom.md#the-address-one-slot-of-the-tios-own-interrupt-block-established) |
 | DMA and descriptor formats | [Address views](#address-views-established) (coretalk address and `PHYS_TO_TIODMA`); descriptors are the bridges' translation entries, in [TIOCA](../tioca/README.md#gart-established-the-provider), [TIOCE](../tioce/README.md#dma-modes-established-provider) and [TIOCP](../tiocp/registers-extra.md#word-ate) |
 | byte order | [Byte order](../shub/README.md#posted-writes-dma-completion-error-reporting-and-byte-order-published-driver-guides) (little-endian Itanium, 64-bit registers, no swap on register access); per-bridge data swap controls are on the [TIOCA](../tioca/README.md#what-the-code-says-it-is) and [TIOCP](../tiocp/README.md#field-layouts-reads-and-reset-sgi-linux-v53-provider-prom-names) pages |
-| error behaviour | [Error interrupt 0x36 and what its handler does](#interrupts-established-unless-marked); the firmware's decode of the ICE and XN error bits is [above](#what-the-shub-2-firmware-decodes-for-sn_sal_hub_error_interrupt-established); their hardware meaning is unknown, see [not covered](#not-covered) |
+| error behaviour | [Error interrupt 0x36 and what its handler does](#interrupts-established-unless-marked); the firmware's decode of the ICE error bits is [above](#what-the-shub-2-firmware-decodes-for-sn_sal_hub_error_interrupt-established) and the [summary, overflow, first-error and mask registers](#the-tios-own-interrupts-and-error-registers) after it; responses to a bad access are unknown, see [not covered](#not-covered) |
 | timing and ordering | [Posted writes and DMA completion](../shub/README.md#posted-writes-dma-completion-error-reporting-and-byte-order-published-driver-guides) and [the read-ordering flush through the ITTE](#widget-numbering-and-windows-established-addrsh-v53); [free-running counter](rtc.md#answer-in-short) |
 | revision differences | [Workaround that depends on the TIO revision](#workaround-that-depends-on-the-tio-revision) and [what really differs between the SHub 1 and SHub 2 firmware views](prom-access-shub1.md#differences-between-our-two-pages-and-what-really-differs-in-the-firmware) |
 | software expectations | [What a model must answer, SHub 2 firmware](prom-access.md#ready-to-model-list) and [SHub 1 firmware](prom-access-shub1.md#6-what-a-model-must-answer); Linux in [discovery and ownership](#discovery-and-ownership-established) |
@@ -260,21 +274,6 @@ No reset value or hardware behaviour is established from the Linux header. PROM 
 | board wiring | [Which products carry a TIO](#what-the-chip-is), [Prism quick answers](../../platforms/sn2/prism.md#quick-answers-prism-xg2n-tio-tioca) and [firmware and controller interface (board types)](#firmware-and-controller-interface-established-sn_salh-l1h-klconfigh) |
 
 Checklist: complete
-
-## Cold read
-
-Last read at 2968f71f4f19 on 2026-12-24: 3 gaps fixed, 8 hardware-only, 10 model approximations listed below.
-
-- `0x901c_0000` is plain storage, so it reads back the stored value; the PROM needs a counter that advances ([counter page](rtc.md)).
-- `node_id` resets to `revision << 28` with part and manufacturer 0; a real TIO reads `0x2442_2049` in its low half ([readings](#read-on-a-real-prism)).
-- The identity word reads manufacturer and bit 0 as 0, and the revision is a property (2 on the Prism).
-- A read of `0x901d_0188` takes the lock; plain storage and read-to-take both fit the PROM.
-- Unwritten registers reset to 0, except `node_id` (above) and the two warm-reset enables, which read 1.
-- An interrupt trigger takes its vector from data bits 63:56; what a bridge sends is unknown.
-- A trigger address refuses access through the global window, where the TIOCE revision A forced interrupt and a plain-storage reading would put it.
-- An absent corelet reads 0; an invalid ITTE entry and the high window are refused; hardware is unknown for all three.
-- The node-die routine's offsets (`0x1_5003_15xx`, `0x1_101d_0080`, `0x1_2000_0000`) are refused, although a model meets them if a controller request times out.
-- The SN2 L1 model answers `0x100b` on the TIO's link with status 0; the controller inferred to be there sends no reply.
 
 ## SGI's IST register table
 
@@ -291,3 +290,32 @@ and `0x1000_0000` ([TIOCP](../tiocp/README.md)), the AGP bridge block at `0x2000
 node's own registers: 806 compared, none missing on either side, names differing for 10 (the window translation entries and the
 link reset enables keep their names here). Three field rows differ: the conveyor-disable bit of `ice_frz_cfg`, and the offset
 field the table omits from the huge-window entry, both kept from the Linux header.
+
+## Cold read
+
+Last read at 2f79fd5ae8e6 on 2026-12-28 against the QEMU `sgi-origami` model at 5fb15d52a5cb (`hw/ia64/sgi-tio.c`): 6 gaps
+fixed (a slot's trigger data, the six local interrupts, the error register set, the ICE error bits, the clock control
+fields, the high-window entry), 7 hardware-only.
+
+Hardware-only gaps that remain, with what would settle each:
+
+- Cold-reset values: a TIO register specification, or a read of an unwritten register on real hardware (owner approval).
+- The NUMAlink link protocol: a TIO or NUMAlink specification.
+- What a bridge writes to a slot's trigger, and whether a write with `SEND` clear does anything: the specification or a bus capture.
+- What an absent corelet, an invalid window entry and the high window answer: the specification or a probe.
+- Whether a read of the lock status takes the lock, and what a write to a scratch alias does: the specification or a probe.
+- What a TIO does with the node-die routine's SHub offsets and with access widths software never uses: the same.
+- Whether the system controller answers request `0x100b` on a TIO's link: the controller firmware's TIO path, or a console capture.
+
+Where the model differs from this page (approximations for its owner):
+
+- The TIO's own error interrupt is not raised: no event is ever pending and the local interrupt words are storage.
+- The error summary and overflow aliases are plain storage, so a write does not clear the summary.
+- A one written to a scratch alias clears the bit; no source says the TIO's scratch aliases do that.
+- A trigger takes its vector from data bits 63:56, where SGI's table has it in 7:0 with `SEND` in 8, and ignores the slot enable.
+- A trigger refuses a global-window store, which is how the TIOCE revision A forced interrupt reaches it on a SHub 1.
+- An absent corelet reads 0; an invalid entry and the high window are refused.
+- A read of `0x901d_0188` takes the lock.
+- Registers with no dump reset to 0, and reset clears the counter, which a real warm restart keeps.
+- The node-die routine's offsets are refused.
+- The SN2 L1 model answers `0x100b` on a TIO's link from a compute L1.
