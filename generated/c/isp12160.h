@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 2fb2e82a3b5d0e16e8a9229792591273e1043d0c73d8f29b2d032b65cfa93952 */
+/* input sha256 5c1e4c81b2b8bf3e5a152294b704b5da788cd11e6026d01188842519f660dca1 */
 /* QLogic ISP12160 dual-channel Ultra3 SCSI host adapter (PCI 1077:1216), host
  * registers, mailbox protocol and queue entry formats */
 #ifndef ISP12160_GEN_H
@@ -291,6 +291,7 @@
 #define ISP12160_OP_DUMP_RAM_A64                     0xau /* inferred */
 #define ISP12160_OP_EXEC_FIRMWARE                    0x2u /* established */
 #define ISP12160_OP_GET_FIRMWARE_STATUS              0x1fu /* established */
+#define ISP12160_OP_GET_TARGET_PARAMETERS            0x28u /* established */
 #define ISP12160_OP_INIT_REQ_QUEUE                   0x10u /* established */
 #define ISP12160_OP_INIT_REQ_QUEUE_A64               0x52u /* established */
 #define ISP12160_OP_INIT_RSP_QUEUE                   0x11u /* established */
@@ -304,9 +305,9 @@
 #define ISP12160_OP_SET_DATA_OVERRUN_RECOVERY        0x5au /* inferred */
 #define ISP12160_OP_SET_FIRMWARE_FEATURES            0x4au /* established */
 #define ISP12160_OP_SET_INITIATOR_ID                 0x30u /* established */
-#define ISP12160_OP_SET_PCI_CONTROL                  0x37u /* inferred */
+#define ISP12160_OP_SET_PCI_CONTROL                  0x37u /* established */
 #define ISP12160_OP_SET_SELECTION_TIMEOUT            0x31u /* inferred */
-#define ISP12160_OP_SET_SYSTEM_PARAMETER             0x45u /* inferred */
+#define ISP12160_OP_SET_SYSTEM_PARAMETER             0x45u /* established */
 #define ISP12160_OP_VERIFY_CHECKSUM                  0x7u /* established */
 #define ISP12160_OP_WRITE_RAM_WORD                   0x4u /* established */
 #define ISP12160_PCI_BUS_WIDTH_BITS                  0x40u /* established */

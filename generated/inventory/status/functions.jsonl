@@ -1999,6 +1999,7 @@
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":4649,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/isp1040/README.md#firmware-download-checksum-and-ram-commands","grade":"named-only","row":4653,"section":"Firmware download, checksum and RAM commands","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":4655,"section":"Byte order in host memory","state":"To do"}
+{"doc":"devices/isp12160/README.md#mailbox-protocol","grade":"named-only","row":4657,"section":"Mailbox protocol","state":"To do"}
 {"doc":"software/firmware/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":4668,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":4672,"section":"Byte order in host memory","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#the-five-controls","grade":"named-only","row":4673,"section":"The five controls","state":"To do"}
@@ -2007,6 +2008,7 @@
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":4681,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":4682,"section":"Byte order in host memory","state":"To do"}
 {"doc":"devices/isp1040/completions.md#init-sequence","grade":"named-only","row":4686,"section":"Init sequence","state":"To do"}
+{"doc":"devices/isp12160/README.md#bus-mode","grade":"named-only","row":4689,"section":"Bus mode","state":"To do"}
 {"doc":"software/firmware/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":4690,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":4697,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":4698,"section":"Mailbox commands","state":"To do"}
@@ -20903,6 +20905,7 @@
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":107617,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/isp1040/README.md#firmware-download-checksum-and-ram-commands","grade":"named-only","row":107621,"section":"Firmware download, checksum and RAM commands","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":107623,"section":"Byte order in host memory","state":"To do"}
+{"doc":"devices/isp12160/README.md#mailbox-protocol","grade":"named-only","row":107625,"section":"Mailbox protocol","state":"To do"}
 {"doc":"software/firmware/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":107636,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":107640,"section":"Byte order in host memory","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#the-five-controls","grade":"named-only","row":107641,"section":"The five controls","state":"To do"}
@@ -20911,6 +20914,7 @@
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":107649,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":107650,"section":"Byte order in host memory","state":"To do"}
 {"doc":"devices/isp1040/completions.md#init-sequence","grade":"named-only","row":107654,"section":"Init sequence","state":"To do"}
+{"doc":"devices/isp12160/README.md#bus-mode","grade":"named-only","row":107657,"section":"Bus mode","state":"To do"}
 {"doc":"software/firmware/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":107658,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":107665,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":107666,"section":"Mailbox commands","state":"To do"}
@@ -23941,6 +23945,7 @@
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":120528,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/isp1040/README.md#firmware-download-checksum-and-ram-commands","grade":"named-only","row":120532,"section":"Firmware download, checksum and RAM commands","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":120534,"section":"Byte order in host memory","state":"To do"}
+{"doc":"devices/isp12160/README.md#mailbox-protocol","grade":"named-only","row":120536,"section":"Mailbox protocol","state":"To do"}
 {"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":120544,"section":"Mailbox commands","state":"To do"}
 {"doc":"software/firmware/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":120548,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":120552,"section":"Byte order in host memory","state":"To do"}
@@ -23950,6 +23955,7 @@
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":120561,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":120562,"section":"Byte order in host memory","state":"To do"}
 {"doc":"devices/isp1040/completions.md#init-sequence","grade":"named-only","row":120566,"section":"Init sequence","state":"To do"}
+{"doc":"devices/isp12160/README.md#bus-mode","grade":"named-only","row":120569,"section":"Bus mode","state":"To do"}
 {"doc":"software/firmware/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":120570,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":120577,"section":"Mailbox commands","state":"To do"}
 {"doc":"devices/isp12160/README.md#channels-and-bus-resets","grade":"named-only","row":120579,"section":"Channels and bus resets","state":"To do"}
@@ -27500,6 +27506,7 @@
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":133713,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/isp1040/README.md#firmware-download-checksum-and-ram-commands","grade":"named-only","row":133717,"section":"Firmware download, checksum and RAM commands","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":133719,"section":"Byte order in host memory","state":"To do"}
+{"doc":"devices/isp12160/README.md#mailbox-protocol","grade":"named-only","row":133721,"section":"Mailbox protocol","state":"To do"}
 {"doc":"software/firmware/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":133732,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":133736,"section":"Byte order in host memory","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#the-five-controls","grade":"named-only","row":133737,"section":"The five controls","state":"To do"}
@@ -27508,6 +27515,7 @@
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":133745,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":133746,"section":"Byte order in host memory","state":"To do"}
 {"doc":"devices/isp1040/completions.md#init-sequence","grade":"named-only","row":133750,"section":"Init sequence","state":"To do"}
+{"doc":"devices/isp12160/README.md#bus-mode","grade":"named-only","row":133753,"section":"Bus mode","state":"To do"}
 {"doc":"software/firmware/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":133754,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":133761,"section":"Mailbox commands","state":"To do"}
 {"doc":"devices/isp12160/README.md#channels-and-bus-resets","grade":"named-only","row":133763,"section":"Channels and bus resets","state":"To do"}
@@ -31043,6 +31051,7 @@
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":147995,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/isp1040/README.md#firmware-download-checksum-and-ram-commands","grade":"named-only","row":147999,"section":"Firmware download, checksum and RAM commands","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":148001,"section":"Byte order in host memory","state":"To do"}
+{"doc":"devices/isp12160/README.md#mailbox-protocol","grade":"named-only","row":148003,"section":"Mailbox protocol","state":"To do"}
 {"doc":"software/firmware/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":148014,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":148018,"section":"Byte order in host memory","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#the-five-controls","grade":"named-only","row":148019,"section":"The five controls","state":"To do"}
@@ -31051,6 +31060,7 @@
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":148027,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":148028,"section":"Byte order in host memory","state":"To do"}
 {"doc":"devices/isp1040/completions.md#init-sequence","grade":"named-only","row":148032,"section":"Init sequence","state":"To do"}
+{"doc":"devices/isp12160/README.md#bus-mode","grade":"named-only","row":148035,"section":"Bus mode","state":"To do"}
 {"doc":"software/firmware/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":148036,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":148043,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":148044,"section":"Mailbox commands","state":"To do"}
@@ -34749,6 +34759,7 @@
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":162273,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/isp1040/README.md#firmware-download-checksum-and-ram-commands","grade":"named-only","row":162277,"section":"Firmware download, checksum and RAM commands","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":162279,"section":"Byte order in host memory","state":"To do"}
+{"doc":"devices/isp12160/README.md#mailbox-protocol","grade":"named-only","row":162281,"section":"Mailbox protocol","state":"To do"}
 {"doc":"software/firmware/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":162292,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":162296,"section":"Byte order in host memory","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#the-five-controls","grade":"named-only","row":162297,"section":"The five controls","state":"To do"}
@@ -34757,6 +34768,7 @@
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":162305,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":162306,"section":"Byte order in host memory","state":"To do"}
 {"doc":"devices/isp1040/completions.md#init-sequence","grade":"named-only","row":162310,"section":"Init sequence","state":"To do"}
+{"doc":"devices/isp12160/README.md#bus-mode","grade":"named-only","row":162313,"section":"Bus mode","state":"To do"}
 {"doc":"software/firmware/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":162314,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":162321,"section":"Mailbox commands","state":"To do"}
 {"doc":"devices/isp12160/README.md#channels-and-bus-resets","grade":"named-only","row":162323,"section":"Channels and bus resets","state":"To do"}
@@ -38300,6 +38312,7 @@
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":177790,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/isp1040/README.md#firmware-download-checksum-and-ram-commands","grade":"named-only","row":177794,"section":"Firmware download, checksum and RAM commands","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":177796,"section":"Byte order in host memory","state":"To do"}
+{"doc":"devices/isp12160/README.md#mailbox-protocol","grade":"named-only","row":177798,"section":"Mailbox protocol","state":"To do"}
 {"doc":"software/firmware/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":177809,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":177813,"section":"Byte order in host memory","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#the-five-controls","grade":"named-only","row":177814,"section":"The five controls","state":"To do"}
@@ -38308,6 +38321,7 @@
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":177822,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":177823,"section":"Byte order in host memory","state":"To do"}
 {"doc":"devices/isp1040/completions.md#init-sequence","grade":"named-only","row":177827,"section":"Init sequence","state":"To do"}
+{"doc":"devices/isp12160/README.md#bus-mode","grade":"named-only","row":177830,"section":"Bus mode","state":"To do"}
 {"doc":"software/firmware/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":177831,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":177838,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":177839,"section":"Mailbox commands","state":"To do"}
@@ -44024,6 +44038,7 @@
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":200818,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/isp1040/README.md#firmware-download-checksum-and-ram-commands","grade":"named-only","row":200822,"section":"Firmware download, checksum and RAM commands","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":200824,"section":"Byte order in host memory","state":"To do"}
+{"doc":"devices/isp12160/README.md#mailbox-protocol","grade":"named-only","row":200826,"section":"Mailbox protocol","state":"To do"}
 {"doc":"software/firmware/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":200837,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":200841,"section":"Byte order in host memory","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#the-five-controls","grade":"named-only","row":200842,"section":"The five controls","state":"To do"}
@@ -44032,6 +44047,7 @@
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":200850,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":200851,"section":"Byte order in host memory","state":"To do"}
 {"doc":"devices/isp1040/completions.md#init-sequence","grade":"named-only","row":200855,"section":"Init sequence","state":"To do"}
+{"doc":"devices/isp12160/README.md#bus-mode","grade":"named-only","row":200858,"section":"Bus mode","state":"To do"}
 {"doc":"software/firmware/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":200859,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":200867,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":200868,"section":"Mailbox commands","state":"To do"}
@@ -45706,6 +45722,7 @@
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":209401,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/isp1040/README.md#firmware-download-checksum-and-ram-commands","grade":"named-only","row":209405,"section":"Firmware download, checksum and RAM commands","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":209407,"section":"Byte order in host memory","state":"To do"}
+{"doc":"devices/isp12160/README.md#mailbox-protocol","grade":"named-only","row":209409,"section":"Mailbox protocol","state":"To do"}
 {"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":209417,"section":"Mailbox commands","state":"To do"}
 {"doc":"software/firmware/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":209421,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":209425,"section":"Byte order in host memory","state":"To do"}
@@ -45715,6 +45732,7 @@
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":209434,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":209435,"section":"Byte order in host memory","state":"To do"}
 {"doc":"devices/isp1040/completions.md#init-sequence","grade":"named-only","row":209439,"section":"Init sequence","state":"To do"}
+{"doc":"devices/isp12160/README.md#bus-mode","grade":"named-only","row":209442,"section":"Bus mode","state":"To do"}
 {"doc":"software/firmware/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":209443,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":209450,"section":"Mailbox commands","state":"To do"}
 {"doc":"devices/isp12160/README.md#channels-and-bus-resets","grade":"named-only","row":209452,"section":"Channels and bus resets","state":"To do"}
@@ -50508,6 +50526,7 @@
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":230924,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/isp1040/README.md#firmware-download-checksum-and-ram-commands","grade":"named-only","row":230928,"section":"Firmware download, checksum and RAM commands","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":230930,"section":"Byte order in host memory","state":"To do"}
+{"doc":"devices/isp12160/README.md#mailbox-protocol","grade":"named-only","row":230932,"section":"Mailbox protocol","state":"To do"}
 {"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":230940,"section":"Mailbox commands","state":"To do"}
 {"doc":"software/firmware/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":230944,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":230948,"section":"Byte order in host memory","state":"To do"}
@@ -50517,6 +50536,7 @@
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":230957,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":230958,"section":"Byte order in host memory","state":"To do"}
 {"doc":"devices/isp1040/completions.md#init-sequence","grade":"named-only","row":230962,"section":"Init sequence","state":"To do"}
+{"doc":"devices/isp12160/README.md#bus-mode","grade":"named-only","row":230965,"section":"Bus mode","state":"To do"}
 {"doc":"software/firmware/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":230966,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":230974,"section":"Mailbox commands","state":"To do"}
 {"doc":"devices/isp12160/README.md#channels-and-bus-resets","grade":"named-only","row":230976,"section":"Channels and bus resets","state":"To do"}
@@ -56017,6 +56037,7 @@
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":256026,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/isp1040/README.md#firmware-download-checksum-and-ram-commands","grade":"named-only","row":256030,"section":"Firmware download, checksum and RAM commands","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":256032,"section":"Byte order in host memory","state":"To do"}
+{"doc":"devices/isp12160/README.md#mailbox-protocol","grade":"named-only","row":256034,"section":"Mailbox protocol","state":"To do"}
 {"doc":"software/firmware/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":256045,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":256049,"section":"Byte order in host memory","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#the-five-controls","grade":"named-only","row":256050,"section":"The five controls","state":"To do"}
@@ -56025,6 +56046,7 @@
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":256058,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":256059,"section":"Byte order in host memory","state":"To do"}
 {"doc":"devices/isp1040/completions.md#init-sequence","grade":"named-only","row":256063,"section":"Init sequence","state":"To do"}
+{"doc":"devices/isp12160/README.md#bus-mode","grade":"named-only","row":256066,"section":"Bus mode","state":"To do"}
 {"doc":"software/firmware/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":256067,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":256074,"section":"Mailbox commands","state":"To do"}
 {"doc":"devices/isp12160/README.md#channels-and-bus-resets","grade":"named-only","row":256076,"section":"Channels and bus resets","state":"To do"}
@@ -61813,6 +61835,7 @@
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":280738,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/isp1040/README.md#firmware-download-checksum-and-ram-commands","grade":"named-only","row":280742,"section":"Firmware download, checksum and RAM commands","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":280744,"section":"Byte order in host memory","state":"To do"}
+{"doc":"devices/isp12160/README.md#mailbox-protocol","grade":"named-only","row":280746,"section":"Mailbox protocol","state":"To do"}
 {"doc":"software/firmware/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":280757,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":280761,"section":"Byte order in host memory","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#the-five-controls","grade":"named-only","row":280762,"section":"The five controls","state":"To do"}
@@ -61821,6 +61844,7 @@
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":280770,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":280771,"section":"Byte order in host memory","state":"To do"}
 {"doc":"devices/isp1040/completions.md#init-sequence","grade":"named-only","row":280775,"section":"Init sequence","state":"To do"}
+{"doc":"devices/isp12160/README.md#bus-mode","grade":"named-only","row":280778,"section":"Bus mode","state":"To do"}
 {"doc":"software/firmware/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":280779,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":280787,"section":"Mailbox commands","state":"To do"}
 {"doc":"devices/isp12160/README.md#channels-and-bus-resets","grade":"named-only","row":280789,"section":"Channels and bus resets","state":"To do"}
@@ -62530,6 +62554,9 @@
 {"doc":"devices/pic/README.md#reset-expectations","grade":"understood","row":299844,"section":"Reset expectations","state":"Done"}
 {"doc":"devices/pic/facts-outside-census.md#direct64-dma-what-the-irix-6530-ip35-kernel-builds-and-what-it-programs-for-dma","grade":"named-only","row":300384,"section":"Direct64 DMA: what the IRIX 6.5.30 IP35 kernel builds, and what it programs for DMA","state":"To do"}
 {"doc":"software/firmware/ip35/prom-tod-clock.md#established","grade":"named-only","row":301154,"section":"Established","state":"To do"}
+{"doc":"devices/isp12160/README.md#mailbox-protocol","grade":"named-only","row":302130,"section":"Mailbox protocol","state":"To do"}
+{"doc":"devices/isp12160/README.md#mailbox-protocol","grade":"named-only","row":302131,"section":"Mailbox protocol","state":"To do"}
+{"doc":"devices/isp12160/README.md#mailbox-protocol","grade":"named-only","row":302134,"section":"Mailbox protocol","state":"To do"}
 {"doc":"software/firmware/ip35/prom-assets.md#hardware-id-logo-selection-ip35prom-6210","grade":"named-only","row":302993,"section":"Hardware-ID logo selection (`ip35prom` `6.210`)","state":"To do"}
 {"doc":"devices/shub/prom-reset.md#slot-5-after-the-permission-set-up-slot-by-slot","grade":"located","row":303064,"section":"Slot 5 after the permission set-up, slot by slot","state":"Partial"}
 {"doc":"software/firmware/ip32/prom-software.md#boot-menu-and-monitor-commands","grade":"named-only","row":303072,"section":"Boot menu and monitor commands","state":"To do"}

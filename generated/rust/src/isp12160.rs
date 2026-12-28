@@ -1,7 +1,7 @@
 // @generated from devices/isp12160/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 2fb2e82a3b5d0e16e8a9229792591273e1043d0c73d8f29b2d032b65cfa93952
+// input sha256 5c1e4c81b2b8bf3e5a152294b704b5da788cd11e6026d01188842519f660dca1
 // QLogic ISP12160 dual-channel Ultra3 SCSI host adapter (PCI 1077:1216), host registers, mailbox protocol and queue entry formats
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -312,6 +312,7 @@ pub const OP_DUMP_RAM: u32 = 0x3; // established
 pub const OP_DUMP_RAM_A64: u32 = 0xa; // inferred
 pub const OP_EXEC_FIRMWARE: u32 = 0x2; // established
 pub const OP_GET_FIRMWARE_STATUS: u32 = 0x1f; // established
+pub const OP_GET_TARGET_PARAMETERS: u32 = 0x28; // established
 pub const OP_INIT_REQ_QUEUE: u32 = 0x10; // established
 pub const OP_INIT_REQ_QUEUE_A64: u32 = 0x52; // established
 pub const OP_INIT_RSP_QUEUE: u32 = 0x11; // established
@@ -325,9 +326,9 @@ pub const OP_SET_CLOCK_RATE: u32 = 0x34; // established
 pub const OP_SET_DATA_OVERRUN_RECOVERY: u32 = 0x5a; // inferred
 pub const OP_SET_FIRMWARE_FEATURES: u32 = 0x4a; // established
 pub const OP_SET_INITIATOR_ID: u32 = 0x30; // established
-pub const OP_SET_PCI_CONTROL: u32 = 0x37; // inferred
+pub const OP_SET_PCI_CONTROL: u32 = 0x37; // established
 pub const OP_SET_SELECTION_TIMEOUT: u32 = 0x31; // inferred
-pub const OP_SET_SYSTEM_PARAMETER: u32 = 0x45; // inferred
+pub const OP_SET_SYSTEM_PARAMETER: u32 = 0x45; // established
 pub const OP_VERIFY_CHECKSUM: u32 = 0x7; // established
 pub const OP_WRITE_RAM_WORD: u32 = 0x4; // established
 pub const PCI_BUS_WIDTH_BITS: u32 = 0x40; // established

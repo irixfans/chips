@@ -370,17 +370,23 @@ grade = "established"
 from = "IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
 doc = "Mailbox 1 is the clock in MHz. IRIX sends 80 for the ISP12160 (and 100 for the 1080 and 1280, 60 for the 1040 and 1240); OpenBSD and NetBSD send 100 for the ISP12160, so the part's accepted range is not settled."
 
+[constants.OP_GET_TARGET_PARAMETERS]
+value = 0x28
+grade = "established"
+from = "IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header"
+doc = "Mailbox 1 is the channel in bit 15 and the target in bits 11:8. IRIX reads the bus mode of this part from reply mailbox 7 bits 15:10 (1 single-ended, 2 HVD, 4 LVD)."
+
 [constants.OP_SET_PCI_CONTROL]
 value = 0x37
-grade = "inferred"
+grade = "established"
 from = "IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
-doc = "IRIX sends it with mailboxes 1 and 2 both 2 (one per bus); Linux names it and sends nothing. What the value selects is unknown."
+doc = "Burst enable, bit 1 of mailbox 1 (data DMA channel) and of mailbox 2 (command DMA channel). Linux sends 2 in both; IRIX sends the command-channel setting in both for a two-channel part."
 
 [constants.OP_SET_SYSTEM_PARAMETER]
 value = 0x45
-grade = "inferred"
+grade = "established"
 from = "IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
-doc = "IRIX sends it with mailbox 1 equal to 1; Linux names it. What the parameter is is unknown."
+doc = "Mailbox 1 bit 0 enables fast memory: IRIX sends its fast-memory flag, the PROM sends 1 and Linux sends the NVRAM parameter word, 1 by default under the same name. Other bits are unknown."
 
 [constants.OP_SET_FIRMWARE_FEATURES]
 value = 0x4a
