@@ -23,7 +23,7 @@ The Config layout is the one the VR10000 manual gives for the R10000 and R12000 
 - **Bit 24.** On the R12000 this bit is the delayed speculative dirty mode bit, DSD. The manual makes it read-only and settable only at boot. Established for the R12000 (printed page 182, footnote to Table 8-1, and page 230). On the R10000 the bit is reserved. Whether the R14000 has the bit is unknown. All 29 words of the IP35 PROM's speed table clear bit 24 and the flash tool never writes it, so no shipped configuration drives it on an R14000 or R16000 board (established); that does not show the bit absent.
 - **Bit 23.** The VR10000 manual lists bits 23 and 22 as reserved on the R12000 (Table 8-1, printed p. 181). The IP35 PROM and flash tool call bit 23 DDR: the speed table sets it in every row at 500 MHz and above except two 600 MHz rows (13 and 14), and clears it at 400 MHz and below. The PROM's configuration-entry builder takes the secondary-cache clock as half the CPU clock when the implementation byte is `0x0f`, bit 23 is set and SCClkDiv is 1 to 4, and as twice the CPU clock over SCClkDiv plus 1 otherwise. Established (PROM 6.210, `0x1fc53e88` to `0x1fc53f9c`). What the bit does inside an R14000 is unknown; settled by an R14000 manual.
 - **Secondary-cache fields.** Bits 18:16 (SS) and bit 13 (SB) are in [devices/r10000_identity/README.md](../r10000_identity/README.md), with the Linux reading of them.
-- **Write rule.** The manual names bit 24 as read-only and the hardwired fields as fixed. It gives no full write mask for the other fields. So the set of bits that software may change after reset is not established for any family member, the R14000 included.
+- **Write rule.** The manual names bit 24 as read-only and the hardwired fields as fixed. It gives no full write mask for the other fields, so what silicon stores is not established for any family member. The IP35 PROM writes the board's mode word to Config, reads it back and disables the processor when bits 15:0 or 24:16 differ ([bring-up](#bring-up)). That check can only catch a wrong word if the processor ignores writes to those bits, so a model should let software change K0 (bits 2:0) alone and keep bits 31:3 as loaded at reset: **inferred**.
 - **Soft reset.** A soft reset does not reinitialize the general purpose, CP0 and CP1 registers, or the primary and secondary caches. The manual gives this in its soft reset section (printed page 179). Established for the R10000 and R12000. Inferred for the R14000. A soft reset is a different entry from a cold reset, so a cold reset value does not settle this.
 
 ## Uncached narrow stores, big-endian
@@ -47,7 +47,7 @@ The SB lane carries the source register's bits 7:0. The SH lanes carry bits 15:8
 
 LWR loads the high part of an unaligned word. When the word's sign bit (bit 31) is not among the loaded bytes, the manual leaves bits 63:32 implementation specific. Those bits are either unchanged or take the value of the unloaded bit 31 (instruction manual, LWR section and Table 1-36, printed page 126). In big-endian mode this happens at address offsets 0 to 2. In little-endian mode it happens at offsets 1 to 3.
 
-The manual permits both results and names neither as the R14000's. Established that the manual permits both. The R14000 choice is unknown.
+The manual permits both results and names neither as the R14000's. Established that the manual permits both. The R14000 choice is unknown. Keeping the old upper half is the safer choice for a model (inferred: it is one of the two permitted results).
 
 ## Config words at 500 and 600 MHz in the IP35 PROM
 
@@ -89,37 +89,38 @@ No manual for the R14000 or R16000 is held, so two behaviours rest on lineage al
 
 ## CP1 identity
 
-CP1 control register 0 reads `0x00000900` on two R14000 revision 2.4 processors of an Octane, in a Linux 4.18.20 boot print whose wording and format match the upstream path that prints the unmodified word. The exact kernel source is not retained, so this holds for that part and kernel print path only, and is not an Origin 300 read. The OpenBSD 4.6 report of FPU revision 7.5 on an Origin 300 does not conflict: OpenBSD read it from a firmware configuration record and copied the displayed FPU type from the CPU type; it did not read CP1 control register 0. IRIX's printed FPU revision (2.4 on an Origin 300) is likewise the PRId copied, not the raw word. Neither number may be reconstructed into a raw FIR value (for example `0x00000f75` is wrong). Established for the Octane part; inferred for other revisions.
+CP1 control register 0 reads `0x00000900` in Linux boot prints of the unmodified word, on a dual 600 MHz revision 2.4 Octane and on a four-processor 500 MHz revision 1.4 IP27 ([raw register prints](../r10000_identity/README.md#raw-register-prints-per-part)). Neither is an Origin 300 or Fuel read. The OpenBSD 4.6 report of FPU revision 7.5 on an Origin 300 does not conflict: OpenBSD read it from a firmware configuration record and copied the displayed FPU type from the CPU type; it did not read CP1 control register 0. IRIX's printed FPU revision (2.4 on an Origin 300) is likewise the PRId copied, not the raw word. Neither number may be reconstructed into a raw FIR value (for example `0x00000f75` is wrong). Established for those two parts; inferred for other revisions and boards.
 
 ## Reset values
 
 - Config bits 24:0 load from the boot mode word at power-on or cold reset (see the Config section above); IC and DC read 3; reserved bits read zero. Established for the R10000 and R12000, inferred for the R14000.
+- Cache and TLB contents are undefined after a cold reset; the processor runs from the uncached reset vector until software initialises them. Established for the R10000 (R10000 manual printed p. 336), inferred for the R14000. A model may clear them.
 - A cold reset also sets Random to 63, Wired and FrameMask to zero, Status.ERL and BEV, clears TS, SR and the CacheErr EW bit, and clears pending cache errors and interrupts; every other register is undefined until written. Established for the R10000 (R10000 manual printed pp. 336 to 337), inferred for the R14000.
 - Count and Compare are not in that list, so they too are undefined until written: established for the R10000, inferred for the R14000. What a real R14000 holds in them after reset is unknown; settled by a read of both straight after reset on a part.
 - The performance control Event field is set to zero by a cold reset and branch-prediction bits are cleared; the counters, enable bits and interrupt enable are not listed, so they are undefined. Established for the R10000 and R12000 (NEC UM4 p. 306, the cold-reset list), inferred for the R14000; [the counters page](../r14000_perf_counters/README.md#interrupt-reset-and-errors) has the detail. Public software writes the controls to zero before use. Whether the Diagnostic register has a defined reset value is not stated.
 
 ## Bring-up
 
-- The IP35 PROM loads a reference word from the node's boot flash header (the packaged 6.210 image carries `0x5219a785` at header offset `0x64`: 400 MHz, 1 MiB, EC 3, SS 1), writes it to Config, reads Config back and compares the low 16 bits and then bits 24:16 against it. A mismatch disables the processor: the PROM branches into a compiled routine that dereferences `gp` while it is still zero, takes an unrecovered TLB-load fault, and no processor completes initialisation (seen on a stock-PROM emulator run, not on hardware). Mixing the 400 MHz 1 MiB word `0x0019a785` with the 500 MHz 2 MiB word `0x009aa985` fails both compares: the low halves differ in EC (3 against 4) and bits 24:16 differ in SS (1 against 2). Established (read from the PROM). The reference word and the mode word the board drives at reset must agree for the part and clock fitted; the table below lists the words the PROM's speed table holds.
+- The IP35 PROM loads a reference word from the node's boot flash header (the packaged 6.210 image carries `0x5219a785` at header offset `0x64`: 400 MHz, 1 MiB, EC 3, SS 1), writes it to Config, reads Config back and compares the low 16 bits and then bits 24:16 against it. A mismatch disables the processor: the PROM branches into a compiled routine that dereferences `gp` while it is still zero, takes an unrecovered TLB-load fault, and no processor completes initialisation (seen on a stock-PROM emulator run, not on hardware). Mixing the 400 MHz 1 MiB word `0x0019a785` with the 500 MHz 2 MiB word `0x009aa985` fails both compares: the low halves differ in EC (3 against 4) and bits 24:16 differ in SS (1 against 2). Established (read from the PROM). The reference word and the mode word the board drives at reset must agree for the part and clock fitted; the [speed-table words](#config-words-at-500-and-600-mhz-in-the-ip35-prom) are the ones the PROM holds.
 - Secondary processors take no separate start path in the PROM: they run the same code and wait on the master's release, and IRIX later launches them through the PROM's launch routine ([multiprocessor start](../../software/firmware/ip35/prom-multiprocessor-start.md)). Established for the PROM code.
 - After Config, the PROM runs the R10000-family cache set-up (primary and secondary index-invalidate loops) that every part uses. Established. The secondary-cache index writes carry check bits ([secondary-cache ECC page](../r10000_secondary_cache_ecc/README.md)).
 
 ## Interrupts
 
-The interrupt model is the R10000's: Cause IP[1:0] are the two software interrupts, IP[6:2] are five hardware interrupts that the external agent sets by writing a 5-bit value (SysAD[4:0]) with per-bit write enables (SysAD[20:16]) over the system interface, and IP[7] is an internal timer interrupt set when Count equals Compare or when a performance counter overflows. A non-maskable interrupt comes in on SysNMI*. Established for the R10000 (R10000 manual chapter 6, Figure 6-5, and the Cause register section), inferred for the R14000. Because IP[7] is shared, software polls each source. A Compare write clears the timer source ("reset whenever the Compare register is written", R10000 manual section 14.8), but IP[7] stays set while a counter overflow is still pending (NEC UM4 p. 325, the interrupt servicing text), so the two statements describe one rule: a Compare write clears only the timer's contribution. The timer cannot be disabled without disabling the counter interrupt (R10000 manual, Cause register section; the R12000 has four counters, NEC UM4 pp. 238, 247, 250). The performance-counter overflow route is on [the counters page](../r14000_perf_counters/README.md#interrupts).
+The interrupt model is the R10000's: Cause IP[1:0] are the two software interrupts, IP[6:2] are five hardware interrupts that the external agent sets by writing a 5-bit value (SysAD[4:0]) with per-bit write enables (SysAD[20:16]) over the system interface, and IP[7] is an internal timer interrupt set when Count equals Compare or when a performance counter overflows. A non-maskable interrupt comes in on SysNMI*. Established for the R10000 (R10000 manual chapter 6, Figure 6-5, and the Cause register section), inferred for the R14000. Because IP[7] is shared, software polls each source. A Compare write clears the timer source ("reset whenever the Compare register is written", R10000 manual section 14.8), but IP[7] stays set while a counter overflow is still pending (NEC UM4 p. 325, the interrupt servicing text), so the two statements describe one rule: a Compare write clears only the timer's contribution. A model has to raise the counter overflow on IP[7] too: IRIX 6.5.30's IP35 kernel arms counter 3 with its interrupt enable to catch secondary-cache single-bit errors ([counters page](../r14000_perf_counters/README.md#software-expectations-irix-on-the-ip35-board)). The timer cannot be disabled without disabling the counter interrupt (R10000 manual, Cause register section; the R12000 has four counters, NEC UM4 pp. 238, 247, 250). The performance-counter overflow route is on [the counters page](../r14000_perf_counters/README.md#interrupts).
 
 ## Error behaviour
 
 - Cache errors, correctable-error signalling and the secondary ECC rules are on [the secondary-cache ECC page](../r10000_secondary_cache_ecc/README.md), inferred unchanged for the R14000.
 - A Cache Error sets Status.ERL, writes ErrorEPC, takes the uncached cache-error vector and ignores a second Cache Error while ERL is set; inferred from the R10000 and R12000 manuals.
-- Soft Reset and NMI set Status.SR, differ in the NMI bit, clear TS, set ERL and BEV and write ErrorEPC; a Soft Reset keeps Config and the CP0 registers. Established for the R10000 and R12000 (NEC UM4 pp. 307 to 309), inferred for the R14000.
+- Soft Reset and NMI set Status.SR, differ in the NMI bit, clear TS, set ERL and BEV and write ErrorEPC; a Soft Reset keeps Config and the CP0 registers, WatchLo and WatchHi included. Established for the R10000 and R12000 (NEC UM4 pp. 307 to 309; R10000 manual printed p. 338), inferred for the R14000.
 - An exception between LL and SC makes the SC fail (NEC UM4 p. 46). The R10000 manual lists other link-breaking events (an intervening load, store, SYNC, CACHE or PREF, and external intervention on the linked block). Inferred for the R14000.
 - Uncached stores to an address nothing answers complete at the processor; a load from it takes a data bus error. Inferred (see the lineage section above).
 - Reserved bits and side effects not named by the manual remain unknown (see below).
 
 ## Floating-point arithmetic
 
-Nothing in a held document describes R14000 floating-point arithmetic. The R12000 rules (denormal and quiet-NaN inputs flushed when FCSR.FS is set, conversion traps) are the nearest source and are carried over as inferred; see [the R12000 page](../r12000a_variant/README.md#floating-point-arithmetic) and [the FPU page](../r10000_fpu/README.md). Unknown for the R14000 itself, settled by an R14000 manual or register tests on a part.
+Nothing in a held document describes R14000 floating-point arithmetic. The R12000 rules are the nearest source and are carried over as inferred: with FCSR.FS set, a denormal input is flushed to zero before the operation and a quiet-NaN input gives the standard quiet NaN, with no Unimplemented Operation trap. IRIX starts MIPS IV processes with FS set by default, so software reaches this. See [the R12000 page](../r12000a_variant/README.md#floating-point-arithmetic) and [the FPU page](../r10000_fpu/README.md). Unknown for the R14000 itself, settled by an R14000 manual or register tests on a part.
 
 ## Timing and ordering
 
@@ -145,24 +146,21 @@ No R14000 errata list is held (title and part-number searches of the Library fou
 
 ## Board wiring
 
-The processor's boot mode word comes from the board: the Origin 300's 500 MHz and 600 MHz words are in the table above, no Fuel word is held (the nearest is the Origin 300's 500 MHz row, `0x009aa985`, Config readback `0x6c9aa985`, a table value and not a Fuel measurement), and the Octane takes its word from the processor module. The packaged 6.210 image's own reference word `0x5219a785` (Config readback `0x6c19a785`) is a 400 MHz, 1 MiB profile. Physical reset inputs of a 500 MHz Origin 300, of the 600 MHz Origin 300 and Origin 350 boards, and of every Fuel are not held (see the unknowns).
+The processor's boot mode word comes from the board: the Origin 300's 500 MHz and 600 MHz words are in the table above, no Fuel word is held (the nearest rows are `0x009aa985` for a 500 MHz, 2 MiB part, Config readback `0x6c9aa985`, and `0x009bab85` for a 600 MHz, 4 MiB part; a model should use the row for its clock and cache size, inferred), and the Octane takes its word from the processor module. The packaged 6.210 image's own reference word `0x5219a785` (Config readback `0x6c19a785`) is a 400 MHz, 1 MiB profile. Physical reset inputs of a 500 MHz Origin 300, of the 600 MHz Origin 300 and Origin 350 boards, and of every Fuel are not held (see the unknowns).
 
 ## Unknown, and what would settle it
 
 - **R14000 Config write mask.** The VR10000 manual gives the read-only bit and the hardwired fields, and no full write mask. Settled by an R14000 processor manual, or by a write test on a part that writes each field and reads it back after a cold reset.
 - **Whether the R14000 has Config bit 24 as DSD.** Settled by an R14000 processor manual, or a boot-mode test on a part.
-- **Soft reset preservation on the R14000.** The manual's rule is for the R10000 and R12000. Whether the R14000 keeps WatchLo across a soft reset is also unknown. Settled by an R14000 manual, or by reading the Config and CP0 registers after a soft reset (not after a cold reset) on a part.
+- **Soft reset preservation on the R14000.** The manual's keep-everything rule is for the R10000 and R12000; its use on the R14000, WatchLo included, is inferred. Settled by an R14000 manual, or by reading the Config and CP0 registers after a soft reset (not after a cold reset) on a part.
 - **R14000 narrow big-endian store lanes.** The table above is the family rule. Settled by an R14000 manual, or a bus capture of an uncached byte or halfword store on a part with MemEnd set.
 - **R14000 partial LWR upper word.** The manual permits both results. Settled by an R14000 manual's instruction description, or a register test on a part that loads a partial word with bit 31 clear and reads bits 63:32 before and after.
-
 - **Reserved bits and side effects** that the VR10000 manual does not name for any family member. Settled by an R14000 manual or write-and-readback tests.
 - **Power-on and reset values of the four performance controls and counters beyond the Event field.** The Event field resets to zero for the R10000 and R12000 (inferred for the R14000). Settled by a read before any write after power-on, on a part.
 - **R14000-specific cache diagnostics, error injection and CacheErr differences.** Settled by an R14000 manual or a CacheErr capture after a known fault.
 - **The reset mode word of a 600 MHz Origin 300 or an Origin 350.** No `flash` or `ip27conf` dump from either has been found posted anywhere searched. Settled by such a dump.
 - **How the processor itself resets and latches its mode word in a multiprocessor node.** The PROM side is read: no PROM store starts the other processors, all fitted ones leave reset together and run the same PROM, and the lowest present one is elected master ([multiprocessor start](../../software/firmware/ip35/prom-multiprocessor-start.md), established for the stores, inferred that they leave reset on the same clock). What drives each processor's mode word and reset input on the board is not recorded. Settled by a processor reset specification or a board schematic.
-- **Origin 300 diagnostics.** The public Origin 300 inventory names `scct`, `nmem` and `System_Level_Test` (IP45 standalone diagnostics) and `scantest`, `slit` and `scan_speedo2` (processor-to-cache and selected scan checks); their processor, memory, coherency and pass criteria are not extracted. Settled by the diagnostics' source or binaries.
 - **Fuel reset word.** No Fuel word is held; the nearest is the Origin 300's 500 MHz table row. Settled by a Fuel `flash` dump.
-- **Which R12000 revision and cache size an Origin 3000 C-brick carries in production.** The closure record names the R12000 360 MHz and R12000A 400 MHz without cache sizes; the listed IP35 PIMM parts (`030-1616-002`, R12000 400 MHz 8 MB; `030-1734-002`, R14000 600 MHz 8 MB) name no 360 MHz variant. Settled by a product boot inventory naming processor revision and PIMM identity, or an Origin 3000 configuration guide.
 - **R14000 raw PRId, FIR and Config reads** from an Origin 300 or Fuel. The Origin 300 PROM banner prints `f24` (community captures of three machines, secondhand; [identity page](../r10000_identity/README.md)), which is the PRId low halfword if the PROM prints a CP0 read as [the R16000 page](../r16000/README.md#identity-word-and-printed-revisions) shows for PROM 6.210. No FIR or Config print exists: the Linux and NetBSD trees held here carry no IP35 board port, so no kernel boot line of theirs prints them. Settled by a PROM or diagnostic print of CP1 control register 0 and Config on an Origin 300 or Fuel.
 
 ## Behaviour checklist
@@ -188,21 +186,22 @@ Checklist: complete
 
 ## Cold read
 
-Last read at c00fd4a6e64b on 2026-12-24: 4 gaps fixed, 5 hardware-only, 16 model approximations listed below.
+Last read at 3ac9022307b6 on 2026-12-28, against QEMU `sgi-origami` 0530deaf1b40 (`target/mips` and the R10000 family manual page). This page with the counters and secondary-cache ECC pages is enough to implement or review the processor.
 
-- Count advances every other processor clock; the page leaves the rate unknown.
-- No counter-overflow interrupt on IP7 for the R14000; the page's interrupt text allows one (inferred).
-- Performance counters update at once, with no two-cycle delay; the page says that delay is the rule to model (inferred).
-- Only event 0 (Cycles) counts; other events hold their value. Event semantics on the R14000 are unknown.
-- Partial LWR in big-endian 64-bit mode keeps the old upper half; the page leaves the choice unknown.
-- Soft Reset clears WatchLo; the page says a soft reset keeps the CP0 registers (inferred).
-- Secondary-cache check bits are never generated or checked, and no Cache Error is posted; the page carries the error rules as inferred.
-- The secondary-cache syndrome (performance control 0, bits 31:23) reads zero outside tests; the page says IRIX reads it on this part.
-- Floating point uses the R12000 input and result rules, with NaN and infinity traps in place of Invalid; the page leaves R14000 arithmetic unknown.
-- FS-set flushing of input denormals and quiet NaNs is not modelled; the page carries the R12000 rule over as inferred.
-- Without a reset-mode word the R14000 keeps a 2 MiB fallback cache; the page says the board words for Fuel and the 600 MHz Origin 300 are unknown.
-- Config bit 24 is a plain mode bit with no delayed-speculative-dirty behaviour; the page leaves whether the R14000 has DSD unknown.
-- Byte order follows the machine's big-endian property, not Config bit 15 from the word; the page ties narrow store lanes to MemEnd.
-- Count reads 1 and Compare reads 0 after reset; the page calls both undefined.
-- Caches read zero after reset; the page does not state cache contents after a cold reset.
-- CP1 control register 0 reads 0x900 on Origin 300 and Fuel: the QEMU manual page says no raw FIR has been read on any R14000, while this page reads one on an Octane (second-hand). Partial: whether the 2019 Octane FIR print is genuine, since that posting was not re-read.
+The model differs from the page here:
+
+- The R14000 raises no counter-overflow interrupt, which IRIX's secondary-cache error check expects.
+- Only event 0 (cycles) counts, and counters update with no two-cycle delay.
+- Soft Reset clears WatchLo; the page has it preserved (inferred).
+- Secondary-cache check bits are never generated or checked, no Cache Error is posted, and the syndrome field reads zero outside tests.
+- FCSR.FS does not flush denormal inputs or replace quiet NaNs, and NaN, infinity and out-of-range conversions trap where the architecture gives Invalid.
+- Byte order comes from the machine, not from the mode word's bit 15.
+- The model's manual page says no raw FIR has been read on an R14000; this page has two Linux prints, both matching the model's `0x900`.
+
+Hardware-only gaps, each needing an R14000 manual or a part:
+
+- What Config stores on a write, and whether bit 24 is delayed speculative dirty and what bit 23 does inside the part.
+- The partial `LWR` upper word, the narrow store lanes, the Count rate and FCSR arithmetic on the R14000 itself.
+- Count, Compare and the performance controls and counters straight after reset.
+- Soft-reset preservation, reserved bits and their side effects, and R14000 differences in CacheErr and cache diagnostics.
+- PRId, FIR and Config reads from an Origin 300 or Fuel, the reset mode words those boards and the Origin 350 drive, and how the board drives them in a multiprocessor node.
