@@ -148,7 +148,7 @@
 | [tpu/](tpu/README.md) | TPU: the SGI Tensor Processing Unit XIO board | Also known as / searched as: TPU, SGI Tensor Processing Unit, XT-TPU-ORIGIN-1, `tpu.o`, `tpureg.h`, `tpudrv.h`... |
 | [tsb12lv22/](tsb12lv22/README.md) | TI TSB12LV22 PCI-to-IEEE 1394 link controller | The TSB12LV22 is Texas Instruments' PCI-to-1394 link controller. |
 | [tvo/](tvo/README.md) | TVO option board (HD GVO) of the InfiniteReality DG5-2: overview, identity, interfaces and sources | Status: first pass, not independently reviewed. |
-| [upd720101/](upd720101/README.md) | NEC µPD720101 USB 2.0 host controller (the Altix 330's "NEC USB Host Controller"), under ohci-pci and ehci-pci | Also searched as: NEC USB OHCI/EHCI, NEC USB Host Controller, uPD72010x, `ohci-pci`, `ehci-pci`. |
+| [upd720101/](upd720101/README.md) | NEC µPD720101 USB 2.0 host controller (the Altix 330's "NEC USB Host Controller"), under ohci-pci and ehci-pci | Also searched as: NEC USB OHCI/EHCI, NEC USB Host Controller, uPD720101, uPD72010x, upd720100, `1033:0035`... |
 | [uv1/](uv1/README.md) | UV1 (UV 1000 generation) hub registers | Also known as / searched as: UV1, UV 1000, UV1000, UV100, IP93 blade, hub part 0x88a5, `uv_mmrs.h` UV1 section. |
 | [uv2/](uv2/README.md) | UV2 (UV 2000 and 3000 generation) hub registers | Also known as / searched as: UV2, UV 2000, UV 3000 (UV2 generation), UV2000, HARP (the ASIC that holds two hubs), UV... |
 | [uv3/](uv3/README.md) | UV3 (UV 300 generation) hub registers | Also known as / searched as: UV3, UV 300, UV300, hub part 0x9578 or 0x4321, `uv_mmrs.h` UV3 section, HARP (the... |
