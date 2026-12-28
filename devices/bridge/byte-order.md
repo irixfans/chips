@@ -252,4 +252,4 @@ Unknown: whether real XBridge revision 2 hardware produces these permutations fo
 
 - Unknown: where a 1 to 3 byte trailing DMA transfer lands for word-value data-in. Would be settled by a bus capture or a
   Bridge DMA test with swap clear at a word-aligned base.
-- Unknown: reset-time Control bits 23:22 beyond the specification (no shipped code reads them).
+- Control bits 23:22 reset clear on the Bridge (the IP27 PROM's `bridge_sanity` expects `0x7f0033ff`; established). On the XBridge only the specification says so.

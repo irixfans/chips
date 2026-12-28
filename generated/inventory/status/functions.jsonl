@@ -1530,7 +1530,7 @@
 {"doc":"","grade":"named-only","row":3333,"section":"","state":"To do"}
 {"doc":"devices/bridge/README.md#arrays","grade":"named-only","row":3334,"section":"Arrays","state":"To do"}
 {"doc":"devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach","grade":"named-only","row":3335,"section":"What an OPbrick PIC must answer at the end of the attach","state":"To do"}
-{"doc":"software/firmware/ip35/ip35-board-word-and-config-block.md#4-other-node-set-up-reads","grade":"named-only","row":3336,"section":"4. Other node set-up reads","state":"To do"}
+{"doc":"devices/bridge/README.md#what-identifies-the-chip-and-what-irix-does-with-the-answer","grade":"named-only","row":3336,"section":"What identifies the chip, and what IRIX does with the answer","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"located","row":3337,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"Partial"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":3338,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/bridge/README.md#how-irix-6523-picks-a-dma-translation","grade":"named-only","row":3340,"section":"How IRIX 6.5.23 picks a DMA translation","state":"To do"}
@@ -20300,7 +20300,7 @@
 {"doc":"","grade":"named-only","row":106203,"section":"","state":"To do"}
 {"doc":"devices/bridge/README.md#arrays","grade":"named-only","row":106204,"section":"Arrays","state":"To do"}
 {"doc":"devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach","grade":"named-only","row":106205,"section":"What an OPbrick PIC must answer at the end of the attach","state":"To do"}
-{"doc":"software/firmware/ip35/ip35-board-word-and-config-block.md#4-other-node-set-up-reads","grade":"named-only","row":106206,"section":"4. Other node set-up reads","state":"To do"}
+{"doc":"devices/bridge/README.md#what-identifies-the-chip-and-what-irix-does-with-the-answer","grade":"named-only","row":106206,"section":"What identifies the chip, and what IRIX does with the answer","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"located","row":106207,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"Partial"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":106208,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/bridge/README.md#how-irix-6523-picks-a-dma-translation","grade":"named-only","row":106209,"section":"How IRIX 6.5.23 picks a DMA translation","state":"To do"}
@@ -23417,7 +23417,7 @@
 {"doc":"","grade":"named-only","row":119317,"section":"","state":"To do"}
 {"doc":"devices/bridge/README.md#arrays","grade":"named-only","row":119318,"section":"Arrays","state":"To do"}
 {"doc":"devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach","grade":"named-only","row":119319,"section":"What an OPbrick PIC must answer at the end of the attach","state":"To do"}
-{"doc":"software/firmware/ip35/ip35-board-word-and-config-block.md#4-other-node-set-up-reads","grade":"named-only","row":119320,"section":"4. Other node set-up reads","state":"To do"}
+{"doc":"devices/bridge/README.md#what-identifies-the-chip-and-what-irix-does-with-the-answer","grade":"named-only","row":119320,"section":"What identifies the chip, and what IRIX does with the answer","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"located","row":119321,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"Partial"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":119322,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/bridge/README.md#how-irix-6523-picks-a-dma-translation","grade":"named-only","row":119323,"section":"How IRIX 6.5.23 picks a DMA translation","state":"To do"}
@@ -26453,14 +26453,14 @@
 {"doc":"","grade":"named-only","row":131768,"section":"","state":"To do"}
 {"doc":"software/firmware/ip35/readings/IP35-eeprom.o.md#readings-ip35usrcpusysgenip35booteepromo","grade":"named-only","row":131769,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/eeprom.o`","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":131770,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
-{"doc":"devices/pic/readings/IP35-pic.o.md#readings-ip35usrcpusysgenip35bootpico","grade":"named-only","row":131771,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/pic.o`","state":"To do"}
+{"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":131771,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1_command.o.md#readings-ip35usrcpusysgenip35bootl1_commando","grade":"named-only","row":131772,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1_command.o`","state":"To do"}
 {"doc":"software/firmware/ip35/readings/IP35-eeprom.o.md#readings-ip35usrcpusysgenip35booteepromo","grade":"named-only","row":131773,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/eeprom.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":131774,"section":"","state":"To do"}
 {"doc":"software/firmware/ip35/readings/IP35-eeprom.o.md#readings-ip35usrcpusysgenip35booteepromo","grade":"named-only","row":131775,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/eeprom.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":131776,"section":"","state":"To do"}
 {"doc":"platforms/ip35/ioc3-ethernet-address-source.md#2-what-ibrick_mac_addr_get-reads-eepromo-0x1444","grade":"located","row":131777,"section":"2. What `ibrick_mac_addr_get` reads (`eeprom.o` 0x1444)","state":"Partial"}
-{"doc":"devices/pic/readings/IP35-pic.o.md#readings-ip35usrcpusysgenip35bootpico","grade":"named-only","row":131778,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/pic.o`","state":"To do"}
+{"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":131778,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
 {"doc":"software/firmware/ip35/readings/IP35-eeprom.o.md#readings-ip35usrcpusysgenip35booteepromo","grade":"named-only","row":131779,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/eeprom.o`","state":"To do"}
 {"doc":"software/firmware/ip35/readings/IP35-eeprom.o.md#readings-ip35usrcpusysgenip35booteepromo","grade":"named-only","row":131780,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/eeprom.o`","state":"To do"}
 {"doc":"software/firmware/ip35/readings/IP35-eeprom.o.md#readings-ip35usrcpusysgenip35booteepromo","grade":"named-only","row":131781,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/eeprom.o`","state":"To do"}
@@ -26735,7 +26735,7 @@
 {"doc":"","grade":"named-only","row":132062,"section":"","state":"To do"}
 {"doc":"devices/bridge/README.md#arrays","grade":"named-only","row":132063,"section":"Arrays","state":"To do"}
 {"doc":"devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach","grade":"named-only","row":132064,"section":"What an OPbrick PIC must answer at the end of the attach","state":"To do"}
-{"doc":"software/firmware/ip35/ip35-board-word-and-config-block.md#4-other-node-set-up-reads","grade":"named-only","row":132065,"section":"4. Other node set-up reads","state":"To do"}
+{"doc":"devices/bridge/README.md#what-identifies-the-chip-and-what-irix-does-with-the-answer","grade":"named-only","row":132065,"section":"What identifies the chip, and what IRIX does with the answer","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"located","row":132066,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"Partial"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":132067,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/bridge/README.md#how-irix-6523-picks-a-dma-translation","grade":"named-only","row":132068,"section":"How IRIX 6.5.23 picks a DMA translation","state":"To do"}
@@ -30426,7 +30426,7 @@
 {"doc":"","grade":"named-only","row":146567,"section":"","state":"To do"}
 {"doc":"devices/bridge/README.md#arrays","grade":"named-only","row":146568,"section":"Arrays","state":"To do"}
 {"doc":"devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach","grade":"named-only","row":146569,"section":"What an OPbrick PIC must answer at the end of the attach","state":"To do"}
-{"doc":"software/firmware/ip35/ip35-board-word-and-config-block.md#4-other-node-set-up-reads","grade":"named-only","row":146570,"section":"4. Other node set-up reads","state":"To do"}
+{"doc":"devices/bridge/README.md#what-identifies-the-chip-and-what-irix-does-with-the-answer","grade":"named-only","row":146570,"section":"What identifies the chip, and what IRIX does with the answer","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"located","row":146571,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"Partial"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":146572,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/bridge/README.md#how-irix-6523-picks-a-dma-translation","grade":"named-only","row":146573,"section":"How IRIX 6.5.23 picks a DMA translation","state":"To do"}
@@ -33683,14 +33683,14 @@
 {"doc":"","grade":"named-only","row":160245,"section":"","state":"To do"}
 {"doc":"software/firmware/ip35/readings/IP35-eeprom.o.md#readings-ip35usrcpusysgenip35booteepromo","grade":"named-only","row":160246,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/eeprom.o`","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":160247,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
-{"doc":"devices/pic/readings/IP35-pic.o.md#readings-ip35usrcpusysgenip35bootpico","grade":"named-only","row":160248,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/pic.o`","state":"To do"}
+{"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":160248,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1_command.o.md#readings-ip35usrcpusysgenip35bootl1_commando","grade":"named-only","row":160249,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1_command.o`","state":"To do"}
 {"doc":"software/firmware/ip35/readings/IP35-eeprom.o.md#readings-ip35usrcpusysgenip35booteepromo","grade":"named-only","row":160250,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/eeprom.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":160251,"section":"","state":"To do"}
 {"doc":"software/firmware/ip35/readings/IP35-eeprom.o.md#readings-ip35usrcpusysgenip35booteepromo","grade":"named-only","row":160252,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/eeprom.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":160253,"section":"","state":"To do"}
 {"doc":"platforms/ip35/ioc3-ethernet-address-source.md#2-what-ibrick_mac_addr_get-reads-eepromo-0x1444","grade":"located","row":160254,"section":"2. What `ibrick_mac_addr_get` reads (`eeprom.o` 0x1444)","state":"Partial"}
-{"doc":"devices/pic/readings/IP35-pic.o.md#readings-ip35usrcpusysgenip35bootpico","grade":"named-only","row":160255,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/pic.o`","state":"To do"}
+{"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":160255,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
 {"doc":"software/firmware/ip35/readings/IP35-eeprom.o.md#readings-ip35usrcpusysgenip35booteepromo","grade":"named-only","row":160256,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/eeprom.o`","state":"To do"}
 {"doc":"software/firmware/ip35/readings/IP35-eeprom.o.md#readings-ip35usrcpusysgenip35booteepromo","grade":"named-only","row":160257,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/eeprom.o`","state":"To do"}
 {"doc":"software/firmware/ip35/readings/IP35-eeprom.o.md#readings-ip35usrcpusysgenip35booteepromo","grade":"named-only","row":160258,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/eeprom.o`","state":"To do"}
@@ -33976,7 +33976,7 @@
 {"doc":"","grade":"named-only","row":160552,"section":"","state":"To do"}
 {"doc":"devices/bridge/README.md#arrays","grade":"named-only","row":160553,"section":"Arrays","state":"To do"}
 {"doc":"devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach","grade":"named-only","row":160554,"section":"What an OPbrick PIC must answer at the end of the attach","state":"To do"}
-{"doc":"software/firmware/ip35/ip35-board-word-and-config-block.md#4-other-node-set-up-reads","grade":"named-only","row":160555,"section":"4. Other node set-up reads","state":"To do"}
+{"doc":"devices/bridge/README.md#what-identifies-the-chip-and-what-irix-does-with-the-answer","grade":"named-only","row":160555,"section":"What identifies the chip, and what IRIX does with the answer","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"located","row":160556,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"Partial"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":160557,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/bridge/README.md#how-irix-6523-picks-a-dma-translation","grade":"named-only","row":160558,"section":"How IRIX 6.5.23 picks a DMA translation","state":"To do"}
@@ -37673,7 +37673,7 @@
 {"doc":"","grade":"named-only","row":176484,"section":"","state":"To do"}
 {"doc":"devices/bridge/README.md#arrays","grade":"named-only","row":176485,"section":"Arrays","state":"To do"}
 {"doc":"devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach","grade":"named-only","row":176486,"section":"What an OPbrick PIC must answer at the end of the attach","state":"To do"}
-{"doc":"software/firmware/ip35/ip35-board-word-and-config-block.md#4-other-node-set-up-reads","grade":"named-only","row":176487,"section":"4. Other node set-up reads","state":"To do"}
+{"doc":"devices/bridge/README.md#what-identifies-the-chip-and-what-irix-does-with-the-answer","grade":"named-only","row":176487,"section":"What identifies the chip, and what IRIX does with the answer","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"located","row":176488,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"Partial"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":176489,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/bridge/README.md#how-irix-6523-picks-a-dma-translation","grade":"named-only","row":176490,"section":"How IRIX 6.5.23 picks a DMA translation","state":"To do"}
@@ -45152,7 +45152,7 @@
 {"doc":"","grade":"named-only","row":208170,"section":"","state":"To do"}
 {"doc":"devices/bridge/README.md#arrays","grade":"named-only","row":208171,"section":"Arrays","state":"To do"}
 {"doc":"devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach","grade":"named-only","row":208172,"section":"What an OPbrick PIC must answer at the end of the attach","state":"To do"}
-{"doc":"software/firmware/ip35/ip35-board-word-and-config-block.md#4-other-node-set-up-reads","grade":"named-only","row":208173,"section":"4. Other node set-up reads","state":"To do"}
+{"doc":"devices/bridge/README.md#what-identifies-the-chip-and-what-irix-does-with-the-answer","grade":"named-only","row":208173,"section":"What identifies the chip, and what IRIX does with the answer","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"located","row":208174,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"Partial"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":208175,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/bridge/README.md#how-irix-6523-picks-a-dma-translation","grade":"named-only","row":208176,"section":"How IRIX 6.5.23 picks a DMA translation","state":"To do"}
@@ -54929,14 +54929,14 @@
 {"doc":"","grade":"named-only","row":253924,"section":"","state":"To do"}
 {"doc":"software/firmware/ip35/readings/IP35-eeprom.o.md#readings-ip35usrcpusysgenip35booteepromo","grade":"named-only","row":253925,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/eeprom.o`","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":253926,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
-{"doc":"devices/pic/readings/IP35-pic.o.md#readings-ip35usrcpusysgenip35bootpico","grade":"named-only","row":253927,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/pic.o`","state":"To do"}
+{"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":253927,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1_command.o.md#readings-ip35usrcpusysgenip35bootl1_commando","grade":"named-only","row":253928,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1_command.o`","state":"To do"}
 {"doc":"software/firmware/ip35/readings/IP35-eeprom.o.md#readings-ip35usrcpusysgenip35booteepromo","grade":"named-only","row":253929,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/eeprom.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":253930,"section":"","state":"To do"}
 {"doc":"software/firmware/ip35/readings/IP35-eeprom.o.md#readings-ip35usrcpusysgenip35booteepromo","grade":"named-only","row":253931,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/eeprom.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":253932,"section":"","state":"To do"}
 {"doc":"platforms/ip35/ioc3-ethernet-address-source.md#2-what-ibrick_mac_addr_get-reads-eepromo-0x1444","grade":"located","row":253933,"section":"2. What `ibrick_mac_addr_get` reads (`eeprom.o` 0x1444)","state":"Partial"}
-{"doc":"devices/pic/readings/IP35-pic.o.md#readings-ip35usrcpusysgenip35bootpico","grade":"named-only","row":253934,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/pic.o`","state":"To do"}
+{"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":253934,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
 {"doc":"software/firmware/ip35/readings/IP35-eeprom.o.md#readings-ip35usrcpusysgenip35booteepromo","grade":"named-only","row":253935,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/eeprom.o`","state":"To do"}
 {"doc":"software/firmware/ip35/readings/IP35-eeprom.o.md#readings-ip35usrcpusysgenip35booteepromo","grade":"named-only","row":253936,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/eeprom.o`","state":"To do"}
 {"doc":"software/firmware/ip35/readings/IP35-eeprom.o.md#readings-ip35usrcpusysgenip35booteepromo","grade":"named-only","row":253937,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/eeprom.o`","state":"To do"}
@@ -55211,7 +55211,7 @@
 {"doc":"","grade":"named-only","row":254218,"section":"","state":"To do"}
 {"doc":"devices/bridge/README.md#arrays","grade":"named-only","row":254219,"section":"Arrays","state":"To do"}
 {"doc":"devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach","grade":"named-only","row":254220,"section":"What an OPbrick PIC must answer at the end of the attach","state":"To do"}
-{"doc":"software/firmware/ip35/ip35-board-word-and-config-block.md#4-other-node-set-up-reads","grade":"named-only","row":254221,"section":"4. Other node set-up reads","state":"To do"}
+{"doc":"devices/bridge/README.md#what-identifies-the-chip-and-what-irix-does-with-the-answer","grade":"named-only","row":254221,"section":"What identifies the chip, and what IRIX does with the answer","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"located","row":254222,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"Partial"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":254223,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/bridge/README.md#how-irix-6523-picks-a-dma-translation","grade":"named-only","row":254224,"section":"How IRIX 6.5.23 picks a DMA translation","state":"To do"}

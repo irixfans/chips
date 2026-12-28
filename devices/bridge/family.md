@@ -76,11 +76,11 @@ facts that matter for these chips:
 |---|---|---|---|
 | `0x00` | widget identification | above | established |
 | `0x08` | widget status | Bridge: bit 5 set means PCI mode (IRIX refuses a Bridge part that reports GIO), bit 6 flash select, bits 4:0 pending reads. Xbridge: bits 15:12 and 11:8 credits, 7:0 input pins. PIC: PCI-X mode bit 33, PCI-X speed bits 35:34 (OpenBSD). | established for each chip's fields where named; the fields move between chips |
-| `0x10` / `0x18` | widget error address, upper / lower | 48-bit crosstalk address of the first error; PIC reads as one 64-bit register | inferred |
+| `0x10` / `0x18` | widget error address, upper / lower | 48-bit crosstalk address of the first error (Bridge specification rev 4.0, Tables 9 and 54); PIC reads as one 64-bit register | established for the Bridge, inferred for PIC |
 | `0x20` | widget control | page size bit 21 (4 KB vs 16 KB translation pages), flash write enable bit 31, PCI reset pins 27:24, SSRAM size 18:17 (Bridge only); I/O and memory byte-swap bits 23 and 22 (OpenBSD); a crossbar credit field 15:12 and an outstanding-transaction limit 8:4 (PROM field table, Bridge specification transcription). Bits 5:4 are the PCI speed on Xbridge and on PIC outside PCI-X mode (OpenBSD); on Bridge they fall inside the transaction-limit field, so they are not a speed field there. PIC adds no-snoop bit 62 and relaxed-ordering bit 61 and fields at 55:48 and 47:40 (IRIX attach writes a caller-supplied value into 55:48 after clearing both; roles and reset values unknown. Settling test, a binary read: find the routine in the PIC attach path that applies the clear mask `0xff00ffffffffffff` to widget control (devices/pic/README.md names the two literal-pool masks) and follow the value it ORs in at bits 55:48 back to where the caller sets it, to see whether it is a constant, a tunable or a record field; the second route is a published PIC register list, none of which is held). | established for the bits named; reset values unknown |
 | `0x28` | request timeout | IRIX writes `0x750` on PIC revision 1 only | established (that write), inferred (role) |
 | `0x30` / `0x38` | interrupt destination, upper / lower | target widget plus address of the chip's own error interrupt, see interrupts | established |
-| `0x40` | error command word | decoded by the PROM into destination and source identifiers, packet type, transaction number and attribute and error flags | inferred |
+| `0x40` | error command word | command word of the first rejected request (Bridge specification rev 4.0, Tables 15 and 54), decoded by the PROM into destination and source identifiers, packet type, transaction number and attribute and error flags | established for the Bridge |
 | `0x48` | LLP configuration | link-level protocol configuration | inferred |
 | `0x50` | target flush | read after posted register writes to force them out | established (use), inferred (name) |
 | `0x58` | auxiliary error command word | link-side error | inferred |
@@ -339,11 +339,11 @@ All three chips present the same three PCI-visible DMA views (established: Linux
   widget from a slot-code table and offset zero (established).
 - Page-mapped target widget comes from the entry's bits 11:8, filled from the Crosstalk address's port or the map's recorded port ([translation entries](routing-and-diagnostics.md#translation-entries)).
 - Byte swap: Bridge selects swapping per device in the device register (DMA direct and DMA mapped bits), Xbridge and PIC
-  encode it in the PCI address (bit 29 for translated; bit 55 for 64-bit) and Xbridge also in the entry. Which DMA
-  address bit means swap, and the default state of the swap controls, are unknown for the chip reset state (no shipped code
-  reads a reset value).
+  encode it in the PCI address (bit 29 for translated; bit 55 for 64-bit) and Xbridge also in the entry. The Bridge's
+  swap bits reset clear (the IP27 PROM diagnostic expects control `0x7f0033ff` and device-register bits 19, 20 and 13 clear;
+  established). What silicon resets the XBridge's to is unmeasured.
 - The Bridge Linux driver clears the I/O and memory swap bits in control at probe; IRIX does not touch them (established).
-  The Bridge (rev 4.0) and XBridge (rev 0.5, Table 42) specifications print 0 for both; what silicon resets to is unmeasured. Settling test: an early-boot read of the Bridge control register before any software write, from a PROM monitor on a halted boot (hardware, not assumed); no held code reads one before writing.
+  The Bridge (rev 4.0) and XBridge (rev 0.5, Table 42) specifications print 0 for both; the IP27 PROM diagnostic expects 0 for both on the Bridge (control `0x7f0033ff` before `bridge_init`; established). What an XBridge resets to is unmeasured; a read of its control register before any software write would settle it.
 - DMA reaches memory through Crosstalk without translation by Crossbow (inferred, project xbow datasheet statement; the Hub
   translates widget-relative addresses).
 - PIC 64-bit direct DMA in PCI mode uses virtual channel 0 for function 0 and channel 1 for other functions (Linux IP35,

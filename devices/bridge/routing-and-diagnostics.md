@@ -154,7 +154,7 @@ this page). Unless the diagnostic is told to skip reset checks it requires, in o
   pending bit raised, then group-clear bit 3 written to `0x110`.
 
 So the store to offset `0x7c` is not a register write that should complete. The Bridge treats the unlisted offset as an invalid
-address and raises the error interrupt (whether it also captures the address in the error-address registers is inferred; see
+address and raises the error interrupt and stores the address and command word (see
 "Undefined addresses in the register block" below); a store that ends in a bus error instead of the error
 interrupt fails the diagnostic at that step. Whether the real Origin 200 PROM treats a failure there as fatal (stop at the menu) or continues is
 a question of the PROM's own result handling and is not settled from the source: the diagnostic returns a failure code
@@ -206,9 +206,9 @@ and the caller decides. Unknown; a boot of a real Origin 200 with a deliberately
   exception).
 - The store posts. The R10000 raises no precise bus error on an uncached store because there is no completion channel, and a
   store that reaches no device at all completes silently on the processor side. The error-address registers (`0x10` and
-  `0x18`) are read-only and hold the address "when any error occurs", logging nothing more until cleared (specification
-  Table 9). The specification does not name the invalid-address error there, so capture of this error is inferred; the
-  layout (47:32 upper, 31:0 lower) is unverified and the captured value for a reserved-slot store is unknown.
+  `0x18`) are read-only. For an invalid address the Bridge stores the 48-bit Crosstalk address there and the command word
+  in `0x40`, and logs nothing more until the group is cleared (Bridge specification rev 4.0, Table 54, printed p. 80, and
+  Table 9; established).
 - Slots `0x170` to `0x1f8` are undefined on the Bridge (the XBridge defines `0x170`, `0x178`, `0x180` and `0x1c0`). With the
   slot + 4 data-half convention, byte address `0x19c` is the data half of undefined slot `0x198`. The Origin 200 processor
   PROM issues one 32-bit zero store to `0x19c` after partition setup, and rejecting it raises a processor exception and stops
