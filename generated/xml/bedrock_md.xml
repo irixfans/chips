@@ -2,7 +2,7 @@
 <!-- generated from devices/bedrock_md/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 b7ef3939620b94779ff8840d40eb2c4fd413cc94452072c6d6ad02425e9f2400 -->
+<!-- input sha256 774bbc3f56b19b00fa770513acdd94565285f3a04c1698343c6343fccff6bece -->
 <genxml unit="bedrock_md" prefix="BEDROCK_MD" title="Bedrock memory and directory (MD) registers: field layouts, reset statements, error records and backdoor carriers" from="Linux 2.5.40 SN1 memory-directory register header">
   <doc>The memory and directory unit starts 7.5 MiB into the node's register space and holds the registers from the current-cell vector through the debug selector. Field positions, access widths and reset statements come from the public Linux 2.5.40 SN1 memory-directory header and its companion, so they are established as header facts. Where the companion header is marked as partly carried over from an earlier machine, its claims are graded inferred. Behaviour the header gives only in comments is graded as the comment's own claim, and behaviour it leaves open is unknown. No Bedrock specification is held, so no reset value is established where the header is silent. Diagnostic and PROM code tables are software expectations and graded inferred.</doc>
   <enum name="dir_format">

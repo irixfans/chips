@@ -6,9 +6,12 @@ layouts, with a grade on each field, are in [devices/bedrock_md/registers.toml](
 reference is [devices/bedrock_md/registers.md](registers.md). The register names and offsets are in the
 [chip page](../bedrock/README.md), which this page extends and does not repeat.
 
+Also searched as: MD, memory/directory unit, `MD_*` registers, directory memory controller, Bedrock memory
+controller, SN1 and IP34, IP35, IP45 or IP53 memory and directory.
+
 No Bedrock specification is held. Field positions, access widths and the reset statements that the header gives come from the public
 Linux 2.5.40 SN1 memory-directory header and its companion. The other reset values come from the IP35 PROM
-register table ([Reset](#reset)). The public Linux v2.5.0 SN1 address header gives the
+register table ([Reset](#reset)), and software behaviour from the IRIX 6.5.30 IP35 kernel. The public Linux v2.5.0 SN1 address header gives the
 backdoor formulas. Coherence behaviour comes from the Origin 2000 paper and the MIPS and NEC processor manuals,
 and the self-test and ECC code tables come from the shipped boot firmware and its memory diagnostic. Every fact
 below carries a grade. Established means read in full from a public header, a published document or a shipped binary; a
@@ -54,20 +57,17 @@ emulator's access log names it; `outgoing_request_queue_size` in [registers.md](
 - Established (public SN1 header): the register is three 3-bit fields, one per request queue: processor interface 0
   at 10:8, interface 1 at 18:16 and the third queue at 26:24. Each defaults to four, which is also the maximum, so
   the reset value is `0x0000000004040400`. A request header occupies one entry.
-- Inferred, from a trace summary only: a boot of a four-processor Tezro (IP35 PROM 6.210 and IRIX 6.5.30) is reported to
-  write this register during bring-up with a value equal to the reset default. The raw access log is not held and the
-  write count per boot was not recorded, so this is not re-checkable here and is not graded established. Inferred: the write
-  restores the default and changes nothing.
-- Established: no read-back and no completion wait follows the write in anything examined, so a model
-  that stores the value is sufficient. Unknown: whether a write above four, or a write while requests are
-  queued, resizes the queue or is ignored; the header says neither. A readback after writing values 1 to 7 on a
-  Bedrock would settle it.
-- Unknown: the instruction that issues the store. The PROM's register table lists the offset (a descriptor
-  record, not a store). A constant-tracking scan of the PROM 6.210 code (lui, ori, daddiu, shift and add forms, with
-  base-plus-displacement stores) finds no formation of the local address `0x17c0050` or `0x7c0050`; the same scan finds the
-  known read of `0x7c0018` at `0x1fc05b1c` and bases of `0x7c0000` at `0x1fc1ab8c`, `0x1fc69dec`, `0x1fc6a3b4` and `0x1fc6a7f8`, none
-  with displacement `0x50`. So any store is through a computed address (a table-driven or indexed access), which was not
-  traced. The program counter of the store in a boot trace would settle it.
+- Established (IRIX 6.5.30 IP35 kernel): IRIX writes this register on every node at network start-up, by
+  read-modify-write (the store is at `0xc000000000052644`). It puts one depth in all three fields. The depth is the
+  `md_rq_depth` tunable, whose shipped value of 5 means choose automatically: up to 128 processors gives 4, the reset
+  value; 129 to 512 gives 1 when every processor on the node runs at 500 MHz or below and 0 otherwise (the
+  compared value is read as half the clock, since `add_cpuboard` doubles it for the inventory: inferred);
+  more than 512 gives 0. A depth other than 5 is used as it stands, with a console warning.
+- Established: nothing waits for the write to take effect. Unknown: whether a write above four, or a write while
+  requests are queued, resizes the queue or is ignored, and what depth 0 means; a readback after writing values 0 to 7
+  on a Bedrock would settle it.
+- The PROM's register table lists the offset; a constant-tracking scan of the PROM 6.210 code finds no store to it
+  by a literal address. Unknown: whether the PROM stores it through a computed one; a boot trace would settle it.
 - The earlier-generation Hub keeps the same idea in `MD_MOQ_SIZE` at `0x2000a0`, with reply-queue size at 13:8 and
   request-queue size at 4:0; IRIX source for that Hub writes the default `0x3212` from the boot PROM
   (`MMS_RESET_DEFAULTS`) and the kernel's per-node init later writes `0x3012`, with the comment that the reply queue
@@ -85,7 +85,10 @@ emulator's access log names it; `outgoing_request_queue_size` in [registers.md](
   from an earlier machine, so the code table is inferred.
 - The bank-select field maps locational banks to software banks by exclusive-or.
 - The header says software must ask the system controller whether a DIMM is x4 or x8/x16 before it sets the
-  width. The header gives no encoding of the width bit.
+  width, and gives no encoding. Established (PROM 6.210): the PROM sets the bit (8l+3 for pair l) to 1 when its
+  self-test marks the pair premium, and, when the test decides nothing, when SPD byte 13 of the pair says 4-bit
+  devices; 8 or 16 leaves it 0 (`0x1fc66358` to `0x1fc66444`). So one bit carries both "x4" and the PROM's
+  "premium".
 
 - IA-64 view (established, SGI's Linux port for the Itanium node, Linux v2.5.0; [platforms/sn1-ia64](../../platforms/sn1-ia64/README.md)):
   the same eight 1 GB software banks per node and the same size codes (1 to 5 for 64 MB to 1 GB, two banks per size
@@ -105,15 +108,15 @@ loads and stores. The formulas are established as header facts. What the carrier
   gives its address and says that counter and protection entries use four interleaves at a 16-byte stride. It
   gives no counter fields, increment or saturation rules, and no alias rule. Its contents are unknown.
 - **Protection entry.** The protection accessor adds 0x408 to the seven-eighths base. It selects one entry per
-  16 KiB page, using bits 8:7 of the physical address for one of four interleaves. The SN1 header gives no meaning for
-  the entry's bits, so access enforcement is unknown. The IRIX page-migration code places per-page reference counts
-  and a migration mode in the protection entry ([Page migration](#page-migration)); whether the page counter entry
-  above is separate storage from it is unknown (a hardware read of both after remote accesses would settle it).
+  16 KiB page and region pair, using bits 8:7 of the physical address for one of four interleaves; see
+  [Access protection](#access-protection). The IRIX page-migration code places per-page reference counts and a
+  migration mode in the same word ([Page migration](#page-migration)); whether the page counter entry above is
+  separate storage from it is unknown (a hardware read of both after remote accesses would settle it).
 - **Memory ECC entry.** Five eighths of the node space holds one check byte per doubleword:
   `(pa & NASID_MASK) | 5/8 * 8 GiB | (((pa >> 3) & 0x3fffffff) ^ 7)`. The halfword form uses `^ 6` and covers two
   bytes. The header states the formula only.
 - **Scrub carrier.** Four eighths of the node space uses the same index transform as the ECC entry. The header
-  names it and says nothing more. The boot firmware's memory test reads check bytes through it, so a byte read
+  names it and says nothing more. The sMDK memory diagnostic reads check bytes through it, so a byte read
   must return the check byte. What a store there does is unknown.
 
 Directory word formats (both flavors use bits 1:0 for the format):
@@ -133,6 +136,27 @@ Directory word formats (both flavors use bits 1:0 for the format):
 - Shared-fine format: first tag in bits 4:2 (premium adds 23:22) and first vector in bits 15:8 (premium adds 31:24).
   A vector bit stands for one processor interface, not one processor. That reading is inferred from the
   diagnostics that exercise the format.
+
+## Access protection
+
+Established as software expectations (public Linux 2.5.40 companion header and the IRIX 6.5.30 IP35 kernel's
+`memory_read_accessible`, `memory_write_accessible` and `check_dir_access`); no hardware read.
+
+- The entry for page address `pa` and region `r` is at `0x9000_0001_c000_0408`, plus the node bits, plus
+  `(pa >> 3) & 0x3ffff800` (the page), plus `(r & 0x1e) << 5` (the region pair, 64 bytes each), plus
+  `(pa >> 3) & 0x30` (the interleave). The header says software must read and write all four interleaves.
+- A region's processor byte is `0xff` for read and write, `0x0f` for read only and 0 for no access. In a standard
+  entry the byte is bits 7:0 for an even region and 23:16 for an odd one; in a premium entry bits 7:0 and 39:32,
+  moved up 16 for regions 32 to 63. The header's macro also places an I/O byte 16 bits above the processor byte and
+  puts regions 32 to 63 elsewhere, so the two disagree for the high regions (unknown; a Bedrock specification or a
+  denied access on a premium machine would settle it).
+- When memory configuration bit 44 (cell protection enable) is set, a region with its bit set in the current-cell
+  register skips the entry. The header adds that writebacks and write replies from outside the cell always check it.
+- `check_dir_access` reads the directory word's local-protection bit (38 premium, 22 standard) and allows access
+  when it is clear.
+- A protection failure or protection-ECC error is recorded in the directory error register, with a 4-bit bad value
+  and the index (0 to 7) of the value in the word. Unknown: what the requesting processor receives; a denied access
+  on hardware would settle it.
 
 ## Directory state and the protocol
 
@@ -168,9 +192,28 @@ three kinds. The kinds are read correctable, write uncorrectable and read uncorr
 belong to the earliest error of the highest priority. A kind's overrun is set when its address could not be
 recorded. Bit 63 is set when uncorrectable errors reached different cache lines. The header's description puts
 the valid bit at bit 0 of each pair and the overrun bit at bit 1, so the pairs are 53:52, 57:56 and 61:60 with valid
-below overrun. The directory error
+below overrun. The header adds that
+a valid bit is set whenever its error occurs, whether or not a higher-priority one holds the address. A partial write
+is a read-modify-write of its line, so on a bad line it latches a read uncorrectable and, at write-back, a write
+uncorrectable, without setting bit 63. The directory error
 record follows the same rule. Its valid bits are explicit in the header: 63 uncorrectable, 62 double-bit
 protection, 61 correctable and 60 correctable protection, with the overrun bits 59 to 56 in the same order.
+
+**Protocol and miscellaneous errors.** The protocol error register records a request that finds no valid protocol
+table entry: a valid bit at 63, initiator, message type, access, priority, directory state and format, a node
+address, and overrun at bit 0 (header). The two miscellaneous error words hold a message header and address, with a
+flag pair each for illegal revision, illegal message, long packet, short packet, missing data valid and bad partial
+data, and a crossbar-error field (header). IRIX's `log_md_errors` saves a miscellaneous record when any of those
+flags or the field is nonzero and a protocol record when its valid bit is set. It panics when too many records
+accumulate, or when a protocol record shows overrun (IRIX 6.5.30 IP35 kernel, `0xc000000000059348`).
+Which request produces each on Bedrock is unknown; injecting a bad message on
+hardware would settle it.
+
+**Clear aliases.** IRIX reads the directory, memory, protocol and miscellaneous clear aliases (`0x7c0018`,
+`0x7e0018`, `0x7c0028`, `0x780058`) and discards the values when it clears hub error state (`hub_error_clear`,
+`0xc00000000005792c`); its correctable-error handler takes the valid bits from the same reads
+(`memerror_sbe_intr`, `0xc00000000006bce8`). Software therefore expects a read of the alias to return the record and
+clear it. That the read itself clears is inferred, from the register names and because no software writes them.
 
 **Memory and directory check codes.** The unit stores one check byte per doubleword and checks it on reads, and the
 directory word carries check bits (premium flavor: seven bits at 37:32 and 48; standard flavor: six bits at 21:16). The
@@ -206,7 +249,10 @@ where the block is 64 bytes and the first 8 bytes are the variable:
   A load at 24 fetches and clears.
 - A store at 0 stores. A store at 8 or 16 increments or decrements and ignores the data. A store at 24 ands and a
   store at 32 ors.
-- A store at 56 clears a cache entry. No consumer issues it, and the offsets 40 and 48 are never issued.
+- Offset 56 clears a cache entry. The SN2 header defines it as a store. IRIX 6.5.30 on IP35 issues it as a load:
+  `fetchop_flush` (`0xc0000000000502e0`) reads both status registers (`0x780020`, `0x780028`), and for each with bit
+  63 set whose block address (bits 32:6) lies in the page it is given, loads offset 56 of that block through the
+  memory special space. The diagnostics never issue 40, 48 or 56. Established for what software issues.
 - Bit 2 of the address selects a 32-bit word of the variable. An operation then acts on that word only.
 - The fetch-and-op test in the boot diagnostic confirms the 32-bit form and the word-wise increment and decrement.
   That is established, not a hardware read.
@@ -223,8 +269,10 @@ are unknown.
   that raises it is inferred. The diagnostics wait on the bit through the monitor's interrupt path.
 - The per-processor uncached-uncorrectable pair, bits 20 and 21, is in the processor-interface header. Whether the
   MD unit raises them is unknown.
-- The error line follows pending bits under the mask, as the processor-interface page records. Which interface
-  each error reaches is unknown.
+- The error line follows pending bits under the mask, as the processor-interface page records. IRIX masks and
+  unmasks bit 24 per processor, in `0x408` or `0x410` by slot (`md_int_block` at `0xc00000000005bb4c`;
+  established). Which interface's pending register each error reaches is unknown; an injected error on a node with
+  processors on both interfaces would settle it.
 
 ## Self-test (established)
 
@@ -263,6 +311,12 @@ header say; what the silicon does has not been measured.** Also searched as: pag
 | Threshold sense | software stores a down-counted difference threshold (`0x7fff` minus the wanted difference) in the IRIX 6.5.10 to 6.5.16 IP35 kernel; the Origin 2000's kernel source says a Hub 2.1 and later compares against the mask minus the register value. So the IP35 compare is probably down-counted too | inferred |
 | Does silicon increment the count on a remote access and raise the interrupt | nothing independent of the headers and kernels was found: no hardware read, no manual page. A backdoor page-counter address block exists (counters interleaved at four addresses 0x10 apart, per the header) | unknown; settled by a Bedrock reference or a measurement on an Origin 350 with migration enabled |
 
+The register header's comments add two behaviours. A difference threshold loads the candidate when the difference
+is greater than or equal to it and the valid bit is set, with an interrupt if the page's migration mode asks for
+one; a value threshold has a local-interrupt enable that decides whether the home node's own count also
+interrupts. When the candidate's overrun bit is set, the register holds the latest candidate, not the first
+(established as header statements).
+
 The IRIX 6.5.10 to 6.5.16 IP35 kernel reads the candidate through its clear alias and arms the thresholds with bit 63 set. The clear
 alias removes the candidate only by inference. The [chip page](../bedrock/README.md) covers the IRIX side of the same sequence.
 Whether our emulation model implements the counters is a statement about the model, not the chip, and is not recorded here.
@@ -270,14 +324,14 @@ Whether our emulation model implements the counters is a statement about the mod
 ## Refresh
 
 The header gives the threshold as 3125 Bedrock clocks, which is 4096 refreshes per 64 ms (15.6 microseconds each).
-The Origin 3000 architecture book says the interface refreshes about every 8 microseconds. At the 200 MHz clock the PROM
-prints these are not a clock-rate disagreement: 3125 clocks is 64 ms over 4096 refreshes, 8 microseconds is 64 ms over 8192.
-Inferred: they belong to DRAM parts with 4096 and 8192 refreshes per window. Refresh progression is not a property the header
-describes beyond the threshold and the enable bit.
-The stock PROM writes `7810 * clock / 1e9` (7.81 us, 1562 at 200 MHz) with bit 63, and doubles it to 15.62 us (3125 at 200 MHz)
-for smaller DIMMs (see [memory bring-up](../../software/firmware/ip35/prom-memory-bringup.md)), so both the book's roughly 8 us
-figure and the header's 3125-clock figure appear in firmware. Which DIMMs need which is inferred from that choice; a
-refresh-rate figure from a DIMM data sheet at each size, or a measurement of refresh traffic, would settle it.
+The Origin 3000 architecture book says the interface refreshes about every 8 microseconds (8192 per 64 ms). The
+hardware refreshes all banks in free cycles; if the window expires with banks still waiting, it stops other
+transactions until they are done (header statement).
+
+The stock PROM writes 7.81 microseconds (1562 clocks at 200 MHz) with the enable bit, then doubles it to 15.62
+(3125) unless a populated pair holds a 1 GB bank, or a 512 MB bank whose width bit is clear
+(`0x1fc2d044`; see [memory bring-up](../../software/firmware/ip35/prom-memory-bringup.md)). Established. So the
+denser parts get the faster rate; that the reason is their 8192-row refresh requirement is inferred.
 
 ## Bring-up and software expectations
 
@@ -287,20 +341,21 @@ refresh-rate figure from a DIMM data sheet at each size, or a measurement of ref
   bits around a per-processor table check) and the Itanium port uses it the same way. The register is plain storage for
   that purpose; nothing counts into it. Rating: established from PROM disassembly. The PROM's read-modify-write
   of the lock word is itself bracketed by a test-and-set of the hub-wide lock in local-block scratch 3 (PROM routines
-  `0x1fc066f8` and `0x1fc066dc`; established). The scratch-3 lock is broken after a bounded poll
+  `0x1fc066f8`, which takes it, and `0x1fc066dc`, which releases it; established). The scratch-3 lock is broken after a bounded poll
   ([local block, scratch words](../bedrock_lb/README.md#scratch-words-as-the-prom-uses-them)), so a peer that holds a
-  lock-word bit across that bound can have the PROM proceed anyway. Which of the two routines takes and which releases
-  was not recorded: unknown.
-- The current-cell register selects which regions may reach the node's Hub-special registers; with a region's bit clear
-  the local and remote register windows are denied. The PROM's register table gives all ones (established; no hardware read), so every region starts inside the cell and the L1 UART
+  lock-word bit across that bound can have the PROM proceed anyway.
+- The current-cell register selects which regions may reach the node's Hub-special spaces. With a region's bit clear
+  the local and remote register windows are denied, and the directory and boot spaces are read-only to it (header;
+  it does not cover the uncached alias or the ECC backdoor). It is also the cell vector of
+  [access protection](#access-protection). The PROM's register table gives all ones (established; no hardware read), so every region starts inside the cell and the L1 UART
   stays reachable through the remote window OpenBSD uses; a zero reset would make it unreachable. A read after a hardware reset
   would confirm it; a trace of the PROM's writes to `0x780000` would show whether the PROM changes it.
-- The queue-size register's write during bring-up with its default value is described above.
+- IRIX rewrites the [request queue size](#the-outgoing-request-queue-size-register-hub-offset-0x7c0050) of each node at
+  network start-up.
 
 ## Timing and ordering
 
-- Refresh: the header's threshold is 3125 clocks; see [Refresh](#refresh) for the unresolved disagreement with the
-  architecture book.
+- Refresh: see [Refresh](#refresh) for the threshold and what happens when the window expires.
 - Self-test: the firmware's deadline for done is inferred at about 625 ms; no source gives the engine's duration.
 - Directory and ECC backdoors take effect on the write; nothing held states a settling time. Unknown; would be settled by a
   hardware trace of a backdoor write followed by a read.
@@ -315,14 +370,17 @@ engine. Rating: inferred (the datasheet's statement; no public source says other
 - Register and backdoor words are 64-bit. The backdoor ECC carriers are accessed in byte lanes whose addressing follows the
   big-endian layout (`^ 7` byte carriers); the details are in [Backdoors into the directory and the ECC](#backdoors-into-the-directory-and-the-ecc).
 - Unknown: what an access narrower than 64 bits does to a register. The header gives 64-bit widths only; would be settled by a Bedrock specification or a narrow-access read on hardware.
-- Revisions. Unknown: whether the unit differs between Bedrock revisions; the revision register is in the
-  [local block](../bedrock_lb/README.md); would be settled by a Bedrock specification or reads on two revisions.
+- Revisions. PROM 6.210 prints that it is built for Bedrock revision 1.1 or greater (established). Unknown: how the
+  unit differs between revisions; the revision register is in the [local block](../bedrock_lb/README.md). A Bedrock
+  revision guide, or reads on two revisions, would settle it.
 
 ## Errata and driver workarounds
 
 - The header's issue-block debug selector width conflict (prose says three bits, both endian layouts declare two) is
   recorded under [Known gaps](#known-gaps-and-what-would-settle-them).
-- No Bedrock MD erratum is published. Unknown: whether any exists; would be settled by a Bedrock revision guide.
+- PROM 6.210's recorded compiler line enables a Bedrock backdoor-ECC workaround (established from the string). No
+  Bedrock erratum is published. Unknown: which defect it works around and whether the unit has others; comparing its
+  backdoor ECC accesses with a build without the flag, or a Bedrock revision guide, would settle it.
 
 ## Role, consumers and special windows
 
@@ -551,8 +609,8 @@ Rating: established (Origin 300 sMDK diagnostics) unless marked.
   deadline it writes stop `0x2`, reports a hang and returns -2 without reading the error-capture registers. The caller walks
   DIMMs 0-3 and banks 0-1, retrying each selection once after a negative return (two hang/-2 pairs per selection). The lower
   routine returns a nonzero error count even when every detail register is zero, while its caller treats an all-zero
-  error-address word as premium memory; error-address bit 48 or 49 is the minimum detail that avoids that classification
-  (branch shape only; the code address is unrecorded, unverified). The selector identifies locational bank 2 * DIMM + bank
+  error-address word as premium memory; error-address bit 48 or 49 (or nonzero bits 46:32) is what steers it away from
+  that classification (branches at `0x1fc2d6a0` to `0x1fc2d7a8`). The selector identifies locational bank 2 * DIMM + bank
   (inferred from the start-word encoding); the bank-select XOR then maps it to a software bank.
 - Directory protocol as `ndir` section 4 expects (routine `0x10006f84`, checker `0x10009964`): each line starts with a cached
   store of zero followed by index writeback-invalidate on the primary D-cache set (`cache 1`, both ways) and secondary set
@@ -610,9 +668,8 @@ The stored values and sequence are established as what the software does; the ha
   frame and 16 groups of 64 bytes selected by bits 4:1 of c, so NASIDs 2k and 2k+1 share a group. The count is `(word >> 5)`
   masked to 11 bits (`0x7ff`, standard) or 19 bits (`0x7ffff`, premium), the width coming from the counting node's memory
   kind, not the page's. Write-back stores `(offset << 5) | mode | 0xffff`; for an 11-bit counter the stored value is
-  exactly `0xffff`. What the low 16 bits mean on write is unknown. Established for what software computes. The base `0x408`
-  is the protection-entry offset, not `+8`, and selector bits 9:6 do not match the protection accessor's physical bits
-  8:7, so either another alias exists or this code was never run on hardware (unknown).
+  exactly `0xffff`. What the low 16 bits mean on write is unknown. Established for what software computes. This is the
+  region's [protection entry](#access-protection), not the `+8` counter slot: c stands where the region number does.
 - Compare sense: IRIX stores `0x7fff` minus the desired difference. The header says the threshold is reached when the
   difference is at least the threshold. For a desired difference of 0 the stored value is the largest 15-bit value, which
   is never reached under the header's reading and always under an inverted one. A down-counted compare is hinted
@@ -628,8 +685,8 @@ The stored values and sequence are established as what the software does; the ha
 
 ## Known gaps and what would settle them
 
-- Meaning of the miscellaneous error and protocol error record fields. Positions are in the defs file (from the public
-  header); the header gives names only. Route: a Bedrock specification, or an injected error read back on hardware.
+- Which bus events set the miscellaneous and protocol error records, and the crossbar-error encoding. Route: a
+  Bedrock specification, or an injected error read back on hardware.
 - Hardware reset values. The PROM register table lists one for each register (established, never a hardware
   read); a read of a running machine after firmware hand-off settles only the registers firmware never writes, and
   physical tests need the repository owner's agreement.
@@ -637,9 +694,8 @@ The stored values and sequence are established as what the software does; the ha
   so the header cannot settle it. Route: the design specification the header cites (not held), or a readback after writing
   ones on hardware.
 - Whether the page counter at the `+8` offset counts, whether it is separate storage from the protection entry, and
-  what the protection entry's bits mean. Route: a hardware counter specification or a matching-revision measurement.
-- Refresh interval: which DIMMs need the 7.8 us and which the 15.6 us threshold (inferred above). Route: DIMM data
-  sheets, or a measurement of refresh traffic.
+  how the count field shares the word with the region bytes. Route: a hardware counter specification or a
+  matching-revision measurement.
 
 ## Behaviour checklist
 
@@ -651,9 +707,9 @@ The stored values and sequence are established as what the software does; the ha
 | interrupts | [Interrupts](#interrupts) |
 | DMA and descriptor formats | [DMA](#dma) |
 | byte order | [Byte order and revisions](#byte-order-and-revisions) |
-| error behaviour | [Error records and check codes](#error-records-and-check-codes) |
+| error behaviour | [Error records and check codes](#error-records-and-check-codes) and [Access protection](#access-protection) |
 | timing and ordering | [Timing and ordering](#timing-and-ordering) |
-| revision differences | Unknown: whether the unit differs between Bedrock revisions; would be settled by a Bedrock specification or reads of one register on two revisions |
+| revision differences | [Byte order and revisions](#byte-order-and-revisions) |
 | software expectations | [Bring-up and software expectations](#bring-up-and-software-expectations) |
 | pixel formats and arithmetic | Not applicable: the unit holds memory, directory and ECC state, not pixel data |
 | algorithms | [Error records and check codes](#error-records-and-check-codes) for the SECDED codes, and [Directory state and the protocol](#directory-state-and-the-protocol) |
@@ -664,23 +720,37 @@ Checklist: complete
 
 ## Cold read
 
-Last read at c00fd4a6e64b on 2026-12-24: 1 gaps fixed, 1 hardware-only, 16 model approximations listed below.
+Last read at 2fc2928c53fb on 2026-12-28: 15 gaps fixed, 10 hardware-only, 17 model approximations listed below.
 
-The approximations are against `hw/misc/sgi-bedrock-md.c` at QEMU sgi-origami d21ddde88792.
+Read against `hw/misc/sgi-bedrock-md.c` and the memory sections of the Bedrock manual page at QEMU sgi-origami
+a92743acb4c0.
 
-- Reply credit queue (`0x780060`): writes are ignored and reads return the reset word, since no credits are tracked. The page has a read return the counters' current values and a write reset them.
-- Request queue size (`0x7c0050`): writes are ignored and reads return 4, 4, 4. Partial: whether a write above four, or one made with requests queued, resizes the queue.
-- Fetch-and-op status 0 and 1 (`0x780020`, `0x780028`): read `0xc0` and no cache entry is ever captured. Partial: whether Bedrock captures entries and what sets their valid bit.
-- Miscellaneous error words (`0x780040`, `0x780048`, `0x780058`): read zero, writes ignored, no message recorded. Partial: which errors fill these words and their fields.
-- Protocol error record and clear alias (`0x7c0020`, `0x7c0028`): read zero, and no protocol error is raised. Partial: which request raises one on Bedrock.
-- Migration candidate and clear alias (`0x7c0030`, `0x7c0038`): read zero. Page counters are stored but no access increments them, so no candidate and no migration interrupt. Partial: whether silicon counts remote references and raises the interrupt.
-- Error clear aliases (`0x7c0018`, `0x7e0018`): reading clears the record, while the base registers do not. Partial: whether reading or writing the alias clears it on Bedrock.
-- Self-test: completes 1 us after start, with the result taken from whether the selected bank fits installed memory. It never reports a directory-block failure, and the captured data registers read zero. Partial: the test duration (the 625 ms deadline is inferred), the algorithm, and what a failing bank reports.
-- LED registers (`0x7a0010` to `0x7a0028`) and self-test control (`0x7a0030`) read zero, and LED writes are ignored. Partial: the LED bank values and whether a window write drives them; the self-test control readback.
-- Refresh live counter (bits 23:12): reads zero, and refresh never advances. Partial: what the live counter counts, since the page gives only its name.
-- Issue debug selector: stores two bits. Partial: whether the selector is two or three bits wide.
-- Migration value threshold: keeps bits 14:0 and drops bits 18:15. Partial: whether bits 18:15 are ignored on hardware.
-- Memory configuration bits 58:56: read back as written. Partial: what a read of them returns.
-- Registers the page leaves without a reset (memory configuration, performance selects, self-test control and status) reset to zero. Partial: their reset values.
-- Soft reset keeps the directory, page-counter and check-byte tables. A power-on reset clears them and the protection entries. Partial: whether a soft reset clears the directory or check bytes, and the power-on protection values.
-- Register accesses are accepted at 8 bytes only; a narrower access is refused as invalid rather than given a register result. Partial: what a narrower access does on hardware.
+Left for hardware or a specification: reset values the PROM table does not give; what a soft reset does to the
+directory and check bytes; narrow accesses; what a denied access returns and the protection bytes of regions 32 to
+63; whether the unit counts page references and how counts share the protection word; the self-test engine's timing
+and failure reports; which interface and exception an error reaches, including a cached uncorrectable read;
+directory busy, wait and I/O transitions; request queue resizing; revision differences and the backdoor-ECC defect.
+
+Model approximations:
+
+- Access protection is not enforced: protection entries, the cell protection bits and the directory's local-protection
+  bit are plain storage, and no protection error is recorded.
+- The current-cell vector is checked only for the L1 UART, against the window owner's region.
+- Reply credit queue (`0x780060`): writes are ignored and reads return the reset word; no credits are tracked.
+- Request queue size (`0x7c0050`): writes are ignored and reads return 4, 4, 4. IRIX writes 1 or 0 above 128 processors.
+- Fetch-and-op status 0 and 1 read `0xc0` and no entry is captured, so IRIX never flushes; a load at offset 56 would
+  fail with a bus error.
+- Miscellaneous error and protocol error records read zero and are never raised.
+- Migration candidate reads zero; page counters are storage, nothing counts and no migration interrupt is raised.
+- Self-test completes 1 us after start from the fitted population, never reports a directory failure, and its
+  captured data registers read zero.
+- LED registers and self-test control read zero and LED writes are ignored.
+- Refresh never runs and the live counter reads zero.
+- The issue debug selector stores two bits.
+- The migration value threshold drops bits 18:15.
+- Memory configuration bits 58:56 read back as written; registers without a known reset value reset to zero.
+- Soft reset keeps the directory, counter and check-byte tables; power-on clears them and the protection entries.
+- Error interrupts set the pending bits of both interfaces, a cached uncorrectable read completes without an
+  exception, and write uncorrectable errors are never latched.
+- Directory words follow the protocol only on watched pages, and busy, wait and poisoned states are not modelled.
+- Register accesses narrower than 8 bytes are refused.

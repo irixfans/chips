@@ -109,7 +109,7 @@
 {"doc":"software/firmware/ip35/prom-restart-blocks.md#what-the-irix-kernel-does-with-it","grade":"located","row":244,"section":"What the IRIX kernel does with it","state":"Partial"}
 {"doc":"devices/hpc1/README.md#evidence-and-its-limits","grade":"named-only","row":246,"section":"Evidence and its limits","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":249,"section":"Graded register table","state":"To do"}
-{"doc":"platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows","grade":"named-only","row":250,"section":"Parts that vary between boards (settled as far as software shows)","state":"To do"}
+{"doc":"devices/bedrock_md/README.md#the-outgoing-request-queue-size-register-hub-offset-0x7c0050","grade":"named-only","row":250,"section":"The outgoing request queue size register (hub offset `0x7c0050`)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":252,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"platforms/ip20/vme.md#what-decides-it-established","grade":"named-only","row":253,"section":"What decides it (established)","state":"To do"}
 {"doc":"platforms/ip22/eisa-slots.md#eisaprobe-eisao-0x6f0-to-0x890-the-only-per-slot-read","grade":"named-only","row":254,"section":"`eisaprobe` (`eisa.o` `0x6f0` to `0x890`): the only per-slot read","state":"To do"}
@@ -371,7 +371,7 @@
 {"doc":"devices/hub/README.md#pi-processor-interface","grade":"named-only","row":1122,"section":"PI: processor interface","state":"To do"}
 {"doc":"devices/hpc1/README.md#evidence-and-its-limits","grade":"named-only","row":1124,"section":"Evidence and its limits","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":1126,"section":"Graded register table","state":"To do"}
-{"doc":"platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows","grade":"named-only","row":1127,"section":"Parts that vary between boards (settled as far as software shows)","state":"To do"}
+{"doc":"devices/bedrock_md/README.md#the-outgoing-request-queue-size-register-hub-offset-0x7c0050","grade":"named-only","row":1127,"section":"The outgoing request queue size register (hub offset `0x7c0050`)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":1129,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"platforms/ip20/vme.md#what-decides-it-established","grade":"named-only","row":1130,"section":"What decides it (established)","state":"To do"}
 {"doc":"platforms/ip22/eisa-slots.md#eisaprobe-eisao-0x6f0-to-0x890-the-only-per-slot-read","grade":"named-only","row":1131,"section":"`eisaprobe` (`eisa.o` `0x6f0` to `0x890`): the only per-slot read","state":"To do"}
@@ -1061,7 +1061,7 @@
 {"doc":"","grade":"named-only","row":2476,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":2477,"section":"","state":"To do"}
 {"doc":"software/kernel/ip35/processor-inventory.md#irix-6530-ip35-when-hinv-groups-the-processors","grade":"named-only","row":2482,"section":"IRIX 6.5.30 IP35: when `hinv` groups the processors","state":"To do"}
-{"doc":"platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows","grade":"named-only","row":2483,"section":"Parts that vary between boards (settled as far as software shows)","state":"To do"}
+{"doc":"devices/bedrock_md/README.md#the-outgoing-request-queue-size-register-hub-offset-0x7c0050","grade":"named-only","row":2483,"section":"The outgoing request queue size register (hub offset `0x7c0050`)","state":"To do"}
 {"doc":"software/firmware/sn1-ia64/fake-prom.md#4-what-the-kernel-touches-at-boot","grade":"named-only","row":2486,"section":"4. What the kernel touches at boot","state":"To do"}
 {"doc":"software/kernel/ip27/hub-register-expectations.md#the-one-pi-error-register-that-must-not-read-zero-on-a-revision-20-hub","grade":"named-only","row":2487,"section":"The one PI error register that must not read zero on a revision 2.0 Hub","state":"To do"}
 {"doc":"software/firmware/ip35/prom-restart-blocks.md#what-the-irix-kernel-does-with-it","grade":"located","row":2488,"section":"What the IRIX kernel does with it","state":"Partial"}
@@ -4022,7 +4022,7 @@
 {"doc":"platforms/ip30/dual-processor.md#g8-nmi","grade":"named-only","row":15700,"section":"G8. NMI","state":"To do"}
 {"doc":"","grade":"named-only","row":15707,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":15709,"section":"","state":"To do"}
-{"doc":"platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows","grade":"named-only","row":15724,"section":"Parts that vary between boards (settled as far as software shows)","state":"To do"}
+{"doc":"devices/bedrock_md/README.md#the-outgoing-request-queue-size-register-hub-offset-0x7c0050","grade":"named-only","row":15724,"section":"The outgoing request queue size register (hub offset `0x7c0050`)","state":"To do"}
 {"doc":"","grade":"named-only","row":15725,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":15726,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":15727,"section":"","state":"To do"}
@@ -5758,7 +5758,7 @@
 {"doc":"devices/hpc1/README.md#evidence-and-its-limits","grade":"named-only","row":26753,"section":"Evidence and its limits","state":"To do"}
 {"doc":"platforms/ip20/audio.md#does-every-ip20-board-carry-the-dsp","grade":"named-only","row":26754,"section":"Does every IP20 board carry the DSP?","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":26755,"section":"Graded register table","state":"To do"}
-{"doc":"platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows","grade":"named-only","row":26756,"section":"Parts that vary between boards (settled as far as software shows)","state":"To do"}
+{"doc":"devices/bedrock_md/README.md#the-outgoing-request-queue-size-register-hub-offset-0x7c0050","grade":"named-only","row":26756,"section":"The outgoing request queue size register (hub offset `0x7c0050`)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":26758,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"platforms/ip20/vme.md#what-decides-it-established","grade":"named-only","row":26759,"section":"What decides it (established)","state":"To do"}
 {"doc":"platforms/ip22/eisa-slots.md#eisaprobe-eisao-0x6f0-to-0x890-the-only-per-slot-read","grade":"named-only","row":26760,"section":"`eisaprobe` (`eisa.o` `0x6f0` to `0x890`): the only per-slot read","state":"To do"}
@@ -7667,7 +7667,7 @@
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":37783,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":37784,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":37785,"section":"","state":"To do"}
-{"doc":"platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows","grade":"named-only","row":37799,"section":"Parts that vary between boards (settled as far as software shows)","state":"To do"}
+{"doc":"devices/bedrock_md/README.md#the-outgoing-request-queue-size-register-hub-offset-0x7c0050","grade":"named-only","row":37799,"section":"The outgoing request queue size register (hub offset `0x7c0050`)","state":"To do"}
 {"doc":"","grade":"named-only","row":37800,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":37801,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":37802,"section":"","state":"To do"}
@@ -9410,7 +9410,7 @@
 {"doc":"software/firmware/ip35/prom-restart-blocks.md#what-the-irix-kernel-does-with-it","grade":"located","row":48674,"section":"What the IRIX kernel does with it","state":"Partial"}
 {"doc":"devices/hpc1/README.md#evidence-and-its-limits","grade":"named-only","row":48676,"section":"Evidence and its limits","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":48679,"section":"Graded register table","state":"To do"}
-{"doc":"platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows","grade":"named-only","row":48680,"section":"Parts that vary between boards (settled as far as software shows)","state":"To do"}
+{"doc":"devices/bedrock_md/README.md#the-outgoing-request-queue-size-register-hub-offset-0x7c0050","grade":"named-only","row":48680,"section":"The outgoing request queue size register (hub offset `0x7c0050`)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":48682,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"platforms/ip20/vme.md#what-decides-it-established","grade":"named-only","row":48683,"section":"What decides it (established)","state":"To do"}
 {"doc":"platforms/ip22/eisa-slots.md#eisaprobe-eisao-0x6f0-to-0x890-the-only-per-slot-read","grade":"named-only","row":48684,"section":"`eisaprobe` (`eisa.o` `0x6f0` to `0x890`): the only per-slot read","state":"To do"}
@@ -11377,7 +11377,7 @@
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":60284,"section":"Graded register table","state":"To do"}
 {"doc":"","grade":"named-only","row":60287,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":60288,"section":"","state":"To do"}
-{"doc":"platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows","grade":"named-only","row":60302,"section":"Parts that vary between boards (settled as far as software shows)","state":"To do"}
+{"doc":"devices/bedrock_md/README.md#the-outgoing-request-queue-size-register-hub-offset-0x7c0050","grade":"named-only","row":60302,"section":"The outgoing request queue size register (hub offset `0x7c0050`)","state":"To do"}
 {"doc":"","grade":"named-only","row":60303,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":60304,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":60305,"section":"","state":"To do"}
@@ -13143,7 +13143,7 @@
 {"doc":"software/firmware/ip35/prom-restart-blocks.md#what-the-irix-kernel-does-with-it","grade":"located","row":71415,"section":"What the IRIX kernel does with it","state":"Partial"}
 {"doc":"devices/hpc1/README.md#evidence-and-its-limits","grade":"named-only","row":71417,"section":"Evidence and its limits","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":71418,"section":"Graded register table","state":"To do"}
-{"doc":"platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows","grade":"named-only","row":71419,"section":"Parts that vary between boards (settled as far as software shows)","state":"To do"}
+{"doc":"devices/bedrock_md/README.md#the-outgoing-request-queue-size-register-hub-offset-0x7c0050","grade":"named-only","row":71419,"section":"The outgoing request queue size register (hub offset `0x7c0050`)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":71421,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"platforms/ip20/vme.md#what-decides-it-established","grade":"named-only","row":71422,"section":"What decides it (established)","state":"To do"}
 {"doc":"platforms/ip22/eisa-slots.md#eisaprobe-eisao-0x6f0-to-0x890-the-only-per-slot-read","grade":"named-only","row":71423,"section":"`eisaprobe` (`eisa.o` `0x6f0` to `0x890`): the only per-slot read","state":"To do"}
@@ -15012,7 +15012,7 @@
 {"doc":"devices/hub/README.md#pi-processor-interface","grade":"named-only","row":82088,"section":"PI: processor interface","state":"To do"}
 {"doc":"devices/hpc1/README.md#evidence-and-its-limits","grade":"named-only","row":82090,"section":"Evidence and its limits","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":82092,"section":"Graded register table","state":"To do"}
-{"doc":"platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows","grade":"named-only","row":82093,"section":"Parts that vary between boards (settled as far as software shows)","state":"To do"}
+{"doc":"devices/bedrock_md/README.md#the-outgoing-request-queue-size-register-hub-offset-0x7c0050","grade":"named-only","row":82093,"section":"The outgoing request queue size register (hub offset `0x7c0050`)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":82095,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"platforms/ip20/vme.md#what-decides-it-established","grade":"named-only","row":82096,"section":"What decides it (established)","state":"To do"}
 {"doc":"platforms/ip22/eisa-slots.md#eisaprobe-eisao-0x6f0-to-0x890-the-only-per-slot-read","grade":"named-only","row":82097,"section":"`eisaprobe` (`eisa.o` `0x6f0` to `0x890`): the only per-slot read","state":"To do"}
@@ -16883,7 +16883,7 @@
 {"doc":"","grade":"named-only","row":93112,"section":"","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":93113,"section":"Graded register table","state":"To do"}
 {"doc":"","grade":"named-only","row":93114,"section":"","state":"To do"}
-{"doc":"platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows","grade":"named-only","row":93115,"section":"Parts that vary between boards (settled as far as software shows)","state":"To do"}
+{"doc":"devices/bedrock_md/README.md#the-outgoing-request-queue-size-register-hub-offset-0x7c0050","grade":"named-only","row":93115,"section":"The outgoing request queue size register (hub offset `0x7c0050`)","state":"To do"}
 {"doc":"platforms/ip12/ethernet.md#answer","grade":"named-only","row":93116,"section":"Answer","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":93117,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#early-stop-routine-early_gbe_stop-ip32-kernelo","grade":"named-only","row":93118,"section":"Early stop routine (`early_gbe_stop`, IP32 `kernel.o`)","state":"To do"}
@@ -19856,7 +19856,7 @@
 {"doc":"","grade":"named-only","row":105298,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":105299,"section":"","state":"To do"}
 {"doc":"software/kernel/ip35/processor-inventory.md#irix-6530-ip35-when-hinv-groups-the-processors","grade":"named-only","row":105304,"section":"IRIX 6.5.30 IP35: when `hinv` groups the processors","state":"To do"}
-{"doc":"platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows","grade":"named-only","row":105305,"section":"Parts that vary between boards (settled as far as software shows)","state":"To do"}
+{"doc":"devices/bedrock_md/README.md#the-outgoing-request-queue-size-register-hub-offset-0x7c0050","grade":"named-only","row":105305,"section":"The outgoing request queue size register (hub offset `0x7c0050`)","state":"To do"}
 {"doc":"software/firmware/sn1-ia64/fake-prom.md#4-what-the-kernel-touches-at-boot","grade":"named-only","row":105308,"section":"4. What the kernel touches at boot","state":"To do"}
 {"doc":"software/kernel/ip27/hub-register-expectations.md#the-one-pi-error-register-that-must-not-read-zero-on-a-revision-20-hub","grade":"named-only","row":105309,"section":"The one PI error register that must not read zero on a revision 2.0 Hub","state":"To do"}
 {"doc":"software/firmware/ip35/prom-restart-blocks.md#what-the-irix-kernel-does-with-it","grade":"located","row":105310,"section":"What the IRIX kernel does with it","state":"Partial"}
@@ -22889,7 +22889,7 @@
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"located","row":118184,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"named-only","row":118185,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":118186,"section":"Graded register table","state":"To do"}
-{"doc":"platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows","grade":"named-only","row":118187,"section":"Parts that vary between boards (settled as far as software shows)","state":"To do"}
+{"doc":"devices/bedrock_md/README.md#the-outgoing-request-queue-size-register-hub-offset-0x7c0050","grade":"named-only","row":118187,"section":"The outgoing request queue size register (hub offset `0x7c0050`)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":118189,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":118190,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"named-only","row":118191,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"To do"}
@@ -26200,7 +26200,7 @@
 {"doc":"","grade":"named-only","row":131050,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":131051,"section":"","state":"To do"}
 {"doc":"software/kernel/ip35/processor-inventory.md#irix-6530-ip35-when-hinv-groups-the-processors","grade":"named-only","row":131056,"section":"IRIX 6.5.30 IP35: when `hinv` groups the processors","state":"To do"}
-{"doc":"platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows","grade":"named-only","row":131057,"section":"Parts that vary between boards (settled as far as software shows)","state":"To do"}
+{"doc":"devices/bedrock_md/README.md#the-outgoing-request-queue-size-register-hub-offset-0x7c0050","grade":"named-only","row":131057,"section":"The outgoing request queue size register (hub offset `0x7c0050`)","state":"To do"}
 {"doc":"software/firmware/sn1-ia64/fake-prom.md#4-what-the-kernel-touches-at-boot","grade":"named-only","row":131060,"section":"4. What the kernel touches at boot","state":"To do"}
 {"doc":"software/kernel/ip27/hub-register-expectations.md#the-one-pi-error-register-that-must-not-read-zero-on-a-revision-20-hub","grade":"named-only","row":131061,"section":"The one PI error register that must not read zero on a revision 2.0 Hub","state":"To do"}
 {"doc":"software/firmware/ip35/prom-restart-blocks.md#what-the-irix-kernel-does-with-it","grade":"located","row":131062,"section":"What the IRIX kernel does with it","state":"Partial"}
@@ -29975,7 +29975,7 @@
 {"doc":"","grade":"named-only","row":145685,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":145686,"section":"","state":"To do"}
 {"doc":"software/kernel/ip35/processor-inventory.md#irix-6530-ip35-when-hinv-groups-the-processors","grade":"named-only","row":145691,"section":"IRIX 6.5.30 IP35: when `hinv` groups the processors","state":"To do"}
-{"doc":"platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows","grade":"named-only","row":145692,"section":"Parts that vary between boards (settled as far as software shows)","state":"To do"}
+{"doc":"devices/bedrock_md/README.md#the-outgoing-request-queue-size-register-hub-offset-0x7c0050","grade":"named-only","row":145692,"section":"The outgoing request queue size register (hub offset `0x7c0050`)","state":"To do"}
 {"doc":"software/firmware/sn1-ia64/fake-prom.md#4-what-the-kernel-touches-at-boot","grade":"named-only","row":145695,"section":"4. What the kernel touches at boot","state":"To do"}
 {"doc":"software/kernel/ip27/hub-register-expectations.md#the-one-pi-error-register-that-must-not-read-zero-on-a-revision-20-hub","grade":"named-only","row":145696,"section":"The one PI error register that must not read zero on a revision 2.0 Hub","state":"To do"}
 {"doc":"software/firmware/ip35/prom-restart-blocks.md#what-the-irix-kernel-does-with-it","grade":"located","row":145697,"section":"What the IRIX kernel does with it","state":"Partial"}
@@ -33425,7 +33425,7 @@
 {"doc":"","grade":"named-only","row":159556,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":159557,"section":"","state":"To do"}
 {"doc":"software/kernel/ip35/processor-inventory.md#irix-6530-ip35-when-hinv-groups-the-processors","grade":"named-only","row":159562,"section":"IRIX 6.5.30 IP35: when `hinv` groups the processors","state":"To do"}
-{"doc":"platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows","grade":"named-only","row":159563,"section":"Parts that vary between boards (settled as far as software shows)","state":"To do"}
+{"doc":"devices/bedrock_md/README.md#the-outgoing-request-queue-size-register-hub-offset-0x7c0050","grade":"named-only","row":159563,"section":"The outgoing request queue size register (hub offset `0x7c0050`)","state":"To do"}
 {"doc":"software/firmware/sn1-ia64/fake-prom.md#4-what-the-kernel-touches-at-boot","grade":"named-only","row":159566,"section":"4. What the kernel touches at boot","state":"To do"}
 {"doc":"software/kernel/ip27/hub-register-expectations.md#the-one-pi-error-register-that-must-not-read-zero-on-a-revision-20-hub","grade":"named-only","row":159567,"section":"The one PI error register that must not read zero on a revision 2.0 Hub","state":"To do"}
 {"doc":"software/firmware/ip35/prom-restart-blocks.md#what-the-irix-kernel-does-with-it","grade":"located","row":159568,"section":"What the IRIX kernel does with it","state":"Partial"}
@@ -37240,7 +37240,7 @@
 {"doc":"","grade":"named-only","row":175541,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":175542,"section":"","state":"To do"}
 {"doc":"software/kernel/ip35/processor-inventory.md#irix-6530-ip35-when-hinv-groups-the-processors","grade":"named-only","row":175547,"section":"IRIX 6.5.30 IP35: when `hinv` groups the processors","state":"To do"}
-{"doc":"platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows","grade":"named-only","row":175548,"section":"Parts that vary between boards (settled as far as software shows)","state":"To do"}
+{"doc":"devices/bedrock_md/README.md#the-outgoing-request-queue-size-register-hub-offset-0x7c0050","grade":"named-only","row":175548,"section":"The outgoing request queue size register (hub offset `0x7c0050`)","state":"To do"}
 {"doc":"software/firmware/sn1-ia64/fake-prom.md#4-what-the-kernel-touches-at-boot","grade":"named-only","row":175551,"section":"4. What the kernel touches at boot","state":"To do"}
 {"doc":"software/kernel/ip27/hub-register-expectations.md#the-one-pi-error-register-that-must-not-read-zero-on-a-revision-20-hub","grade":"named-only","row":175552,"section":"The one PI error register that must not read zero on a revision 2.0 Hub","state":"To do"}
 {"doc":"software/firmware/ip35/prom-restart-blocks.md#what-the-irix-kernel-does-with-it","grade":"located","row":175553,"section":"What the IRIX kernel does with it","state":"Partial"}
@@ -42651,7 +42651,7 @@
 {"doc":"","grade":"named-only","row":193976,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":193977,"section":"","state":"To do"}
 {"doc":"software/kernel/ip35/processor-inventory.md#irix-6530-ip35-when-hinv-groups-the-processors","grade":"named-only","row":193982,"section":"IRIX 6.5.30 IP35: when `hinv` groups the processors","state":"To do"}
-{"doc":"platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows","grade":"named-only","row":193983,"section":"Parts that vary between boards (settled as far as software shows)","state":"To do"}
+{"doc":"devices/bedrock_md/README.md#the-outgoing-request-queue-size-register-hub-offset-0x7c0050","grade":"named-only","row":193983,"section":"The outgoing request queue size register (hub offset `0x7c0050`)","state":"To do"}
 {"doc":"software/firmware/sn1-ia64/fake-prom.md#4-what-the-kernel-touches-at-boot","grade":"named-only","row":193986,"section":"4. What the kernel touches at boot","state":"To do"}
 {"doc":"software/kernel/ip27/hub-register-expectations.md#the-one-pi-error-register-that-must-not-read-zero-on-a-revision-20-hub","grade":"named-only","row":193987,"section":"The one PI error register that must not read zero on a revision 2.0 Hub","state":"To do"}
 {"doc":"software/firmware/ip35/prom-restart-blocks.md#what-the-irix-kernel-does-with-it","grade":"located","row":193988,"section":"What the IRIX kernel does with it","state":"Partial"}
@@ -44636,7 +44636,7 @@
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"located","row":207026,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"named-only","row":207027,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":207028,"section":"Graded register table","state":"To do"}
-{"doc":"platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows","grade":"named-only","row":207029,"section":"Parts that vary between boards (settled as far as software shows)","state":"To do"}
+{"doc":"devices/bedrock_md/README.md#the-outgoing-request-queue-size-register-hub-offset-0x7c0050","grade":"named-only","row":207029,"section":"The outgoing request queue size register (hub offset `0x7c0050`)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":207031,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":207032,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"named-only","row":207033,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"To do"}
@@ -49236,7 +49236,7 @@
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"located","row":224697,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"named-only","row":224698,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":224699,"section":"Graded register table","state":"To do"}
-{"doc":"platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows","grade":"named-only","row":224700,"section":"Parts that vary between boards (settled as far as software shows)","state":"To do"}
+{"doc":"devices/bedrock_md/README.md#the-outgoing-request-queue-size-register-hub-offset-0x7c0050","grade":"named-only","row":224700,"section":"The outgoing request queue size register (hub offset `0x7c0050`)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":224702,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":224703,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"named-only","row":224704,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"To do"}
@@ -52728,7 +52728,7 @@
 {"doc":"","grade":"named-only","row":240939,"section":"","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":240940,"section":"Graded register table","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"understood","row":240941,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Done"}
-{"doc":"platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows","grade":"named-only","row":240942,"section":"Parts that vary between boards (settled as far as software shows)","state":"To do"}
+{"doc":"devices/bedrock_md/README.md#the-outgoing-request-queue-size-register-hub-offset-0x7c0050","grade":"named-only","row":240942,"section":"The outgoing request queue size register (hub offset `0x7c0050`)","state":"To do"}
 {"doc":"platforms/ip12/ethernet.md#answer","grade":"named-only","row":240943,"section":"Answer","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":240944,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"understood","row":240945,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Done"}
@@ -54691,7 +54691,7 @@
 {"doc":"","grade":"named-only","row":253192,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":253193,"section":"","state":"To do"}
 {"doc":"software/kernel/ip35/processor-inventory.md#irix-6530-ip35-when-hinv-groups-the-processors","grade":"named-only","row":253198,"section":"IRIX 6.5.30 IP35: when `hinv` groups the processors","state":"To do"}
-{"doc":"platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows","grade":"named-only","row":253199,"section":"Parts that vary between boards (settled as far as software shows)","state":"To do"}
+{"doc":"devices/bedrock_md/README.md#the-outgoing-request-queue-size-register-hub-offset-0x7c0050","grade":"named-only","row":253199,"section":"The outgoing request queue size register (hub offset `0x7c0050`)","state":"To do"}
 {"doc":"software/firmware/sn1-ia64/fake-prom.md#4-what-the-kernel-touches-at-boot","grade":"named-only","row":253202,"section":"4. What the kernel touches at boot","state":"To do"}
 {"doc":"software/kernel/ip27/hub-register-expectations.md#the-one-pi-error-register-that-must-not-read-zero-on-a-revision-20-hub","grade":"named-only","row":253203,"section":"The one PI error register that must not read zero on a revision 2.0 Hub","state":"To do"}
 {"doc":"software/firmware/ip35/prom-restart-blocks.md#what-the-irix-kernel-does-with-it","grade":"located","row":253204,"section":"What the IRIX kernel does with it","state":"Partial"}
@@ -60222,7 +60222,7 @@
 {"doc":"","grade":"named-only","row":273890,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":273891,"section":"","state":"To do"}
 {"doc":"software/kernel/ip35/processor-inventory.md#irix-6530-ip35-when-hinv-groups-the-processors","grade":"named-only","row":273896,"section":"IRIX 6.5.30 IP35: when `hinv` groups the processors","state":"To do"}
-{"doc":"platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows","grade":"named-only","row":273897,"section":"Parts that vary between boards (settled as far as software shows)","state":"To do"}
+{"doc":"devices/bedrock_md/README.md#the-outgoing-request-queue-size-register-hub-offset-0x7c0050","grade":"named-only","row":273897,"section":"The outgoing request queue size register (hub offset `0x7c0050`)","state":"To do"}
 {"doc":"software/firmware/sn1-ia64/fake-prom.md#4-what-the-kernel-touches-at-boot","grade":"named-only","row":273900,"section":"4. What the kernel touches at boot","state":"To do"}
 {"doc":"software/kernel/ip27/hub-register-expectations.md#the-one-pi-error-register-that-must-not-read-zero-on-a-revision-20-hub","grade":"named-only","row":273901,"section":"The one PI error register that must not read zero on a revision 2.0 Hub","state":"To do"}
 {"doc":"software/firmware/ip35/prom-restart-blocks.md#what-the-irix-kernel-does-with-it","grade":"located","row":273902,"section":"What the IRIX kernel does with it","state":"Partial"}

@@ -1,7 +1,7 @@
 <!-- generated from devices/bedrock_md/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 b7ef3939620b94779ff8840d40eb2c4fd413cc94452072c6d6ad02425e9f2400 -->
+<!-- input sha256 774bbc3f56b19b00fa770513acdd94565285f3a04c1698343c6343fccff6bece -->
 
 # Bedrock memory and directory (MD) registers: field layouts, reset statements, error records and backdoor carriers
 
@@ -629,7 +629,7 @@ Directory word in the shared-fine format. In this format a vector bit stands for
 | `INTR_UNCORRECTABLE_MEM_BIT` | 0x18 | established | Linux 2.5.40 SN1 memory-directory register header | Error-interrupt pending bit that the processor-interface header assigns to memory and directory errors (the header comment says it must be cleared in the MD unit). The line that raises it on Bedrock is inferred. |
 | `PAGE_COUNTER_OFFSET` | 0x8 | established | Linux 2.5.40 SN1 memory-directory register header | Offset of the page-counter entry from the directory word, per the public SN1 address header. The counter's fields are not given. |
 | `PHYSICAL_BANKS_PER_DIMM` | 0x2 | established | Linux 2.5.40 SN1 memory-directory register header | Physical banks in each DIMM position. |
-| `PROTECTION_ENTRY_OFFSET` | 0x408 | established | Linux 2.5.40 SN1 memory-directory register header | Offset of the protection entry from the directory base, per the public SN1 address header. Its meaning is not given. |
+| `PROTECTION_ENTRY_OFFSET` | 0x408 | established | Linux 2.5.40 SN1 memory-directory register header | Offset of the protection entry from the directory base, per the public SN1 address header, which gives no meaning; the page's access protection section has what the other header and the kernel show. |
 | `PTR_DEVICE_MASK` | 0x7 | established | Linux 2.5.40 SN1 memory-directory register header | Mask of the three device bits in a directory pointer. Device bit 1 marks an I/O owner; a processor's slice is device bit 0 plus device bit 2 shifted down. |
 | `PTR_NODE_SHIFT` | 0x3 | established | Linux 2.5.40 SN1 memory-directory register header | A directory pointer carries the node number above three device bits. |
 | `REFRESH_CYCLES_PER_4096` | 0xc35 | established | Linux 2.5.40 SN1 memory-directory register header | Threshold in Bedrock clocks that the header's comment gives for 4096 refreshes per 64 ms. The header gives this as the comment's own arithmetic. |
