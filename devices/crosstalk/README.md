@@ -25,7 +25,9 @@ where to look.
 page carried is gone. That does not make everything settled. The host-ends page still
 carries its own provisional label, and several facts here rest on one source (marked
 *spec* below). The remaining unknowns are listed with a test in
-section 10, and the ones only a bus capture can settle are in section 11.
+section 10, and the ones only a bus capture can settle are in section 11. Where a component
+page still calls a reset value, the HEART timeout unit, HEART's switch credit or a timeout
+condition unknown and this page does not, this page has the later reading.
 
 **Grades.** Every fact is **established** (a binary read in full, a published page, a
 public driver file, or a captured value), **inferred** (a reasoned reading, reasoning
@@ -61,25 +63,23 @@ directly. A switch fans one host port out to several widget links.
 | Training time | no measured value; software polls bound it at about a millisecond | unknown | [xbow-family.md](../xbow/family.md) section 6 |
 
 **LLP tunables** sit in the common widget LLP configuration register (slot `0x48`):
-maximum micropacket retry count, null-micropacket timeout, maximum burst. Reset values on
-the widget side are retry `0x3ff`, null timeout `0x06`, burst `0x010`. The Hub has its own
-link control and status register at hub-relative `0x400128`; its reset values are
-**unknown** (no public header, manual or table gives them). Field layout: established
-(Bridge and Crossbow register tables, IRIX and Linux headers). The widget-side reset
-values rest on the ASIC register tables alone: *spec*. The shipped 6.5.30 header's own
-defaults differ from the reset values, so a software default is not a reset value
+maximum micropacket retry count, null-micropacket timeout, maximum burst. Reset values on a
+Crossbow are retry `0x3ff`, null timeout `0x06`, burst `0x010` (ASIC register tables, *spec*, and
+the register table in SGI's IP27 PROM, IRIX source; established). The Hub has its own link control
+and status register at hub-relative `0x400128` ([reset values](#34-reset-values)). Field layout:
+established (Bridge and Crossbow register tables, IRIX and Linux headers). The shipped 6.5.30
+header's own defaults differ from the reset values, so a software default is not a reset value
 ([xbow-family.md](../xbow/family.md) section 5).
 
-**Link error log.** The Hub's I/O interface has an LLP log word at hub-relative
-`0x400130` (named in the Linux Hub header). Register existence at that address: established (Linux). The 6.5.30 kernel reads it and
-evaluates an error rate (inferred from the census). Re-read: the link-error monitor routine (the same 104-byte routine in the
-Origin 200 generation kernel, sha256 `567474674eaa83d36431e70f079a35819d0bc3ce1d4b4a2758b8e891b5acc463`, and in the Origin 350 generation kernel
-object, sha256 `2e847fdcadfdb958f84acf54ac91325980a0bfcce282f89b6df70da1043b47c4`) loads the doubleword, stores zero back to it (read and
-clear), isolates the 16 bits at 15:0 and the 16 bits at 31:16, compares each with `0xffff`, and adds one to a separate byte counter in the
-caller's record for each field that equals `0xffff`. Established: those two 16-bit fields, the read-and-clear use and the `0xffff` test.
-Inferred: that they are saturating link error counters (the test against all ones is the only evidence). Unknown: what each counter
-counts and whether bits 63:32 are used; settled by a published Hub register reference or by reading the register before and after
-injected link errors, neither held.
+**Link error log.** The Hub's I/O interface has an LLP log register at hub-relative `0x400130`.
+Bits 31:16 count check-bit errors and bits 15:0 sequence-number errors; bits 63:32 are unused;
+both fields are read/write and reset to 0 (IRIX source, the SN0 Hub header and the IP27 PROM
+register table; established). The 6.5.30 link-error monitor (the same 104-byte routine in the
+Origin 200 generation kernel, sha256 `567474674eaa83d36431e70f079a35819d0bc3ce1d4b4a2758b8e891b5acc463`,
+and in the Origin 350 generation kernel object, sha256
+`2e847fdcadfdb958f84acf54ac91325980a0bfcce282f89b6df70da1043b47c4`) loads the doubleword, writes
+zero back and counts each 16-bit field that equals `0xffff`. That the fields saturate at `0xffff`
+is inferred from that test.
 
 ---
 
@@ -150,9 +150,12 @@ Crossbow or Bridge register; other sizes are errors there. Whether the enable wo
 access is `0x0f` or `0xf0` depends on byte numbering the two specifications state from
 opposite ends: unknown.
 
-Fetch-and-op and store-and-op are packet types, not widget operations. Neither a Crossbow
-nor a Bridge supports them (logged as invalid packet type). They belong to memory-side
-atomic operations; whether they cross a Crossbow toward a Hub is unknown. Settling test: the Crossbow specification's input-port decode and routing-lookup text (the sections around its link controller description) to see whether the packet-type check precedes the destination lookup. The error table that lists these types sits under the register-access error row, which reads as a check on packets addressed to the Crossbow itself; that is an inference from one table row, not a settled answer.
+Fetch-and-op and store-and-op are packet types, not widget operations. A Bridge logs one as
+unsupported, and so does the Crossbow's widget 0 for one addressed to it (the specification's
+widget 0 error table, *spec*). The link controllers route by the destination field alone, their
+error table has no packet-type check, and the micropacket-count table gives both types a length
+to forward. Inferred: a Crossbow passes them on to a Hub or any other destination; they belong
+to memory-side atomic operations.
 
 ### 2.3 Transaction numbers
 
@@ -188,8 +191,8 @@ Both are called a credit and run in opposite directions.
   widget may have in the switch. The Crossbow has four input buffers per link; a sender
   starts with that count and gets one back for each free-buffer signal in the sideband.
   Over-sending drops the packet and sets the link's input-overallocation error. Field:
-  bits 15:12 in the Bridge (reset 3, *spec*), bits 15:13 in the Hub and Bedrock (Hub
-  reset unknown). Firmware writes 4 behind a Crossbow of revision code above 2
+  bits 15:12 in the Bridge (reset 3, *spec*) and in HEART, bits 15:13 in the Hub and
+  Bedrock (Hub reset 2, IRIX source). Firmware writes 4 behind a Crossbow of revision code above 2
   and 3 behind codes 1 and 2 (IRIX PROM, established; that early silicon has three usable
   buffers is inferred and is a capture item).
 - **Widget credit**, stored in the Crossbow link control (bits 22:18, reset 2, *spec*):
@@ -214,11 +217,11 @@ longest, so the host must give up before the processor does.
 |---|---|---|---|
 | Crossbow packet timeout (destination, source, max request, connection) | widget 0 `0x28`, 19:0 | 1.28 us per tick, reset `0x0fffff` | established (*spec*) |
 | Bridge read-response timeout | widget `0x28`, 19:0 | 960 ns per tick (32 PCI clocks), reset `0xf_ffff`; expiry sets interrupt-status bit 9 | established (*spec*) |
-| HEART widget request timeout | widget `0x28`; the kernel writes 40000 and 128 (see the host-ends page) | unit unknown; a timed read of an unclaimed widget address at two programmed values would give it | unknown |
-| Hub II request-buffer ("CRB") timeout and prescale | `0x4003b8` (7:0), `0x4003c0` (23:0) | IRIX writes `0xff` and `0x1000`; Linux writes `0xff` and `0x800` (a 5 ms intent, below the 10 ms processor-interface timeout) | values established; unit unknown. Settling test: the timed unclaimed-widget read at two prescale values, as for the HEART timeout above (hardware, not assumed) |
-| Hub PI request-buffer timeout and scale | PI `0x30`, `0x38` | IRIX writes `0xd0`/`0xd400` or `0xfe`/`0xc000` under conditions not read | established (values) |
-| Hub II tail timeout | `0x4001f0` (25:0) | — | register named in Linux; layout inferred |
-| Hub II credit-count timeout | `0x4001e0` | — | register named in Linux; layout unknown. Settled by: the public Linux SN0 hub register header's field definitions for this register (the `linux` submodule is not checked out here); no held Hub-era object writes it, and the Bedrock layout on the next row is a sibling, so it is a hypothesis for the Hub and not a fact |
+| HEART widget request timeout | widget `0x28` | 1.28 us per count. The IP30 PROM writes 40 (51.2 us) on revisions after A, the kernel 40000 (about 50 ms) or 128 (about 163 us) | established (IRIX source) |
+| Hub II request-buffer ("CRB") timeout and prescale | `0x4003b8` (7:0), `0x4003c0` (23:0), both reset 0 | IRIX writes `0xff` and `0x1000` and calls it 10 ms (`0xfffe` prescale on the very-large-system build); Linux writes `0xff` and `0x800` for 5 ms. So one timeout step is the prescale count times about 10 ns | values established; the 10 ns tick is inferred from the two stated intervals |
+| Hub PI request-buffer timeout and scale | PI `0x30` (reset `0x80`), `0x38` (reset 0) | the PROM writes 128 and 100, then scale `0x2000`; the kernel rewrites them only on a system with a metarouter, to `0xd0`/`0xd400`, or `0xfe`/`0xfffe` on the very-large-system build | established (IRIX source); unit unknown, settled by a Hub specification |
+| Hub II tail timeout | `0x4001f0` (25:0), reset 0 | — | established (IRIX source, the IP27 PROM register table) |
+| Hub II credit-count timeout | `0x4001e0` | — | unknown layout. The IRIX and Linux SN0 headers give the address only, and the IP27 PROM register table marks it as having no definition; the Bedrock layout on the next row is a sibling, so only a hypothesis. A Hub register specification would settle it |
 | Bedrock II | same pair at `0x4003b8`/`0x4003c0`; credit-count `0x4001e0`; tail `0x4001f0` 25:0; read-response prescaler 54:32 and timeout 59:55 | 128-clock ticks for credit-count | established (layout) |
 
 The Hub and Bedrock `0x4003b8`/`0x4003c0` pair times entries in the I/O interface's
@@ -242,6 +245,12 @@ are bits 6 and 5 on the Hub and bits 5 and 4 on Bedrock. Established
 - **Destination link failed or stalled (was alive).** The packet waits until the packet
   timeout, then is redirected to widget 0, logged and dropped, and the source link's
   destination-timeout bit is set. Established (*spec*).
+- **Widget 0's own timeout.** When widget 0 cannot deliver its response or interrupt packet
+  within the packet timeout, it sets connection timeout, bit 1 of widget-0 status, and logs
+  the address and command word; bit 1 of widget-0 control enables the interrupt, and the
+  read-and-clear alias clears it (specification error table and control table, *spec*; IRIX
+  Crossbow header for the status bit, which the specification's status table marks reserved;
+  established).
 - **Destination link that never came up.** Unknown. The [packets page](packets.md#7-routing-by-widget-number) notes
   that the timeout path above does not match the earlier contract, which says the request is dropped with nothing
   recorded; no source settles which. Test: a
@@ -305,7 +314,8 @@ A widget's own number is written by firmware into the low four bits of its contr
 (slot `0x20`) on the Hub, Bedrock and Bridge-class widgets; HEART instead reports its
 number as the low four bits of a processor-interface status register (8 on Octane). On the
 Hub and Bedrock that field names **the switch port the node chip occupies**, not the
-number 1; the "1" is the Little Window slot. The Hub's reset value is unknown.
+number 1; the "1" is the Little Window slot. The Hub's field resets to 1 (IRIX source) and
+firmware then writes the port.
 Established placements: Octane has the Crossbow at 0, HEART at 8, option quadrants at 9
 to 12, a PCI cage Bridge at 13, the base-I/O Bridge at 15; an Origin 2000 or Onyx2
 midplane Crossbow has Hubs on links 9 and A; an Origin 200 base board has no Crossbow and
@@ -316,8 +326,20 @@ its control register (reset value 0xF in the Bridge specification rev 4.0), so a
 picks 8 on an Origin 200 and avoids 0 (established, see [the Crossbow page](../xbow/README.md#behaviour-notes)); no
 read of that nibble on an Origin 200 is held (unknown, settled by one read of the Bridge control register's low four bits from
 the PROM monitor). With no switch between, the Hub's packets reach the Bridge whatever number they carry, so the Bridge
-answers at 0 and 8 alike. The mapping from a physical connector
-or slot to a link number is unknown ([xbow-family.md](../xbow/family.md) section 6).
+answers at 0 and 8 alike.
+
+The IRIX kernel's widget-to-slot tables for the IP27 family give the physical XIO slot behind
+each link (IRIX source; established). `n1` to `n4` are node slots, `io1` is the BaseIO slot:
+
+| Crossbow | 8 | 9 | A | B | C | D | E | F |
+|---|---|---|---|---|---|---|---|---|
+| Origin 2000 midplane, first | io1 | n1 | n3 | io4 | io2 | io6 | io5 | io3 |
+| Origin 2000 midplane, second | io11 | n4 | n2 | io8 | io10 | io12 | io7 | io9 |
+| Onyx2 deskside | io4 | n2 | n1 | io2 | io6 | io5 | io3 | io1 |
+| Origin 200 expansion cabinet | io7 | io1 | n1 | io2 | io3 | io4 | io5 | io6 |
+
+Later bricks are on the [platform pages](../../platforms/bricks/graphics-topology.md); connector
+wiring on Origin 300 and 350 is unknown, settled by their PROM or kernel slot tables.
 
 ### 3.2 Address = widget number + offset
 
@@ -403,14 +425,41 @@ section 2):
 | `0xc002` | `0x36` | Bridge | established (the Xbridge/Bridge registration routine in the IP27 kernel passes part `0xc002`, manufacturer `0x36`) |
 | `0xd002` | `0x24` | Xbridge | established (same routine, part `0xd002`, manufacturer `0x24`) |
 | `0xd102`, `0xd112` | `0x24` | PIC, bus 0 and bus 1 (`0xd112` unseen in a shipped system) | established for `0xd102` and manufacturer `0x24` (the PIC registration routine in the IP35 object); inferred for `0xd112` (published tables only, no shipped routine registers it) |
-| `0xc101` | `0x36` published | Hub (Linux `xwidget.h` and OpenBSD both say `0x36`; one vendor register listing says `0x24`; no hardware read, so not established) | inferred (published headers only; the IP27 kernel registers no widget driver under this number in the routines read) |
+| `0xc101` | `0x24` or `0x36` | Hub. SGI's IP27 PROM register table gives `0x24` and the IRIX Hub header names the maker IBM; Linux `xwidget.h` and OpenBSD say `0x36` | inferred `0x24`; a read of `0x400000` on a Hub settles it |
 | `0xc110` | `0x36` published | Bedrock (Linux `xwidget.h` and OpenBSD both say `0x36`; no hardware read; no consumer found that tests it) | inferred (published headers only; no consumer in anything held) |
 | `0xc003` / `0xc102` | `0x2aa` | MardiGras (HQ4) / Kona (XG) graphics | inferred (published headers only, not re-read in a binary) |
 | `0xc013` | `0x23` | Odyssey graphics | inferred (published table only, not re-read in a binary) |
 | `0xc202` | `0x24` | TPU | established (the shipped TPU driver registers for this pair in the IP27, IP30 and IP35 kernels; see [the TPU page](../tpu/README.md)) |
 
-What the manufacturer numbers identify (a design group or a fab) is unknown; test: a
-published Crosstalk specification page defining the field.
+The field names the chip's maker: the IRIX Hub header calls the Hub's `0x24` IBM, which also
+built the Xbridge, PIC and TPU (inferred). Who `0x36` stands for is unknown; a Crosstalk
+specification page defining the field would settle it.
+
+### 3.4 Reset values
+
+SGI's IP27 PROM carries a register table with a reset value for each field (IRIX source;
+established as SGI's statement, not measured). A dash means no held source gives one.
+
+| Register | Reset |
+|---|---|
+| Hub widget control `0x400020` | crossbar credit 15:13 = 2, widget number 3:0 = 1, all else 0 |
+| Hub link control `0x400128` | maximum burst 41:32 = `0x3fc`, maximum retry 25:16 = `0x3ff`, null timeout 5:0 = `0xa`, enable (bit 10) and 8-bit mode (bit 11) 0 |
+| Hub link log `0x400130`, II timeouts `0x4001f0`, `0x4003b8`, `0x4003c0` | 0 |
+| Hub widget access masks `0x400110`, `0x400118` | 0 |
+| Hub local-access protection `0x400100`, device error mask `0x400120` | all ones |
+| Hub PI `0x30` / `0x38` | `0x80` / 0 |
+| Crossbow packet timeout `0x28`, LLP config `0x48` | `0xfffff`; retry `0x3ff`, null timeout 6, burst `0x10` |
+| Crossbow arbitration reload `0x58`, NIC `0x70` | 2; 2 (data-valid bit) |
+| Crossbow performance counters `0x60`, `0x68` | `0x800000` (field 23:20 = 8, count 0); an Octane2 reads the same after firmware |
+| Crossbow link control | widget credit 22:18 = 2, all else 0 |
+| Crossbow link arbitration, widget 0 control, interrupt destination, status | 0 |
+| Bridge-class widgets | see [bridge-family.md](../bridge/family.md) |
+| HEART, Bedrock | — |
+
+The Hub link state field (13:12: 0 failed, 1 never came up, 2 or 3 working) is live status, so
+its table value means nothing after training. A Hub that has been through the PROM holds other
+credit and widget-number values. For HEART and Bedrock, a register dump before firmware's first
+write would settle the rest.
 
 ---
 
@@ -424,12 +473,15 @@ Full treatment: [xbow-family.md](../xbow/family.md).
   the other fails. Found on Octane and Octane2, on Origin 2000 and Onyx2 midplanes (two on
   a deskside midplane), and in the Origin 200 GIGAchannel expansion cabinet (007-3708-002
   p7, Figure 1-5). Revision codes 1 to 5
-  are 1.0, 1.1, 1.2, 1.3 and 2.0 in IRIX; the Octane PROM labels the same codes 1.2 to 1.4
-  (a naming difference or a tool error: unknown, test in section 10). Code 5 adds
+  are 1.0, 1.1, 1.2, 1.3 and 2.0 in IRIX. The IP30 PROM's chip listing prints `1.(code-1)`
+  for codes up to 5 and `2.(code-5)` above (IRIX source), so it calls 3 and 4 "1.2" and "1.3"
+  and calls code 5 "1.4": an off-by-one against IRIX's own 2.0 (inferred). Code 5 adds
   per-destination reset fences and a resource lock.
 - **XXBOW**, part `0xd000`: the crossbar section inside the Xbridge, the single I/O chip
   of the Origin 300 and Fuel. Established that Origin 300 has no separate crossbar chip.
-  Whether it carries all eight link register sets is unknown.
+  Its crossbar has nine ports: widget 0, six external links and the two internal PCI
+  bridges, which power up as E and F, and the per-link register sets and fences are numbered
+  8 to F (XBridge specification rev 0.5, pp. 45-46 and 81, *spec*).
 - **PXBOW**, part `0xd100`: the widget-0 crossbar face on PIC-based Bedrock machines
   (Origin 350, Onyx 350, Tezro; the PROM accepts parts 0, `0xd000` and `0xd100` at widget
   0 and public captures do not print which one a Tezro has). That it is a PIC crossbar
@@ -469,18 +521,18 @@ and interrupt writes.
 
 | Aspect | HEART (Octane, Octane2; IP30) | Hub (Origin 200/2000, Onyx2; IP29/IP27) | Bedrock (Origin 300/350/3000, Fuel, Tezro; IP34/IP35/IP45/IP53) |
 |---|---|---|---|
-| Identity | `0xc001` / `0x36` | `0xc101`; manufacturer `0x36` in Linux and OpenBSD, no hardware read | `0xc110`; manufacturer `0x36` in Linux and OpenBSD, no hardware read |
+| Identity | `0xc001` / `0x36` | `0xc101`; manufacturer `0x24` in SGI's register table, `0x36` in Linux and OpenBSD | `0xc110`; manufacturer `0x36` in Linux and OpenBSD, no hardware read |
 | Own widget number | PI status bits 3:0; 8 | widget control bits 3:0, the switch port the Hub occupies | same field; an Origin 350 capture shows port `0xa` |
 | Widget face | physical `0x18000000` | hub-relative `0x400000` | hub-relative `0x400000` |
 | Processor interfaces | 1 | 1 (two CPUs A, B) | 2 (PI0, PI1), two CPUs each |
 | Processor to widget | fixed decodes (section 3.2) | Little Window plus seven big windows | same; node field one bit higher |
-| Interrupt landing | widget face `+0x80` | PI interrupt-modify, node-explicit `0x0180_0090` | PI0 `0x0180_0090`, PI1 `0x01A0_0090` |
+| Interrupt landing | widget face `+0x80`, a 64-bit register (IRIX source) | PI interrupt-modify, node-explicit `0x0180_0090` | PI0 `0x0180_0090`, PI1 `0x01A0_0090` |
 | Interrupt data | vector 0-63 (6 bits used), bit 8 set/clear | number 0-127 in 6:0, bit 8 | level 0-127 in 6:0, bit 8 |
 | Pending model | 64 sources in 5 levels, 4 per-CPU masks | two 64-bit banks, per-CPU masks | same, per PI |
 | Host's own error interrupt | HEART vectors 63 and 59-62 | II destination `0x400138`: node 16:8, level 6:0, enable 24, sent 28 (established from the kernel's `hubii_eint_init`; Linux's own masks say node 15:8, level 5:0, see below) | same, node 16:9, PI-select bit 8, forwarded-pending 32/33 |
 | Request-buffer timeout | none visible | `0x4003b8`/`0x4003c0` | same pair |
 | Widget request timeout (`0x28`) | implemented | none defined | none defined |
-| Credits toward the switch | not seen in the shipped binaries' census; unknown (route: the PROM's HEART bring-up routine, host-ends page section 2.6) | widget control 15:13; reset unknown (early-boot read before the PROM writes it) and the IP27 PROM's write unknown (route in the host-ends page; the IRIX header defines credit constants 3 and 4, established) | same field; PROM writes 4 for an integrated crossbar or code 3 and later |
+| Credits toward the switch | widget control 15:12; the PROM writes 4, or 3 behind a revision code of 2 or less, with widget number 8 in 3:0 (IRIX source; an Octane2 reads `0x4218`) | widget control 15:13, reset 2; the IP27 PROM writes 4 behind Crossbow code 3 and later, else 3, 3 behind a direct Bridge, and 3 on a switch carrying MardiGras graphics (IRIX source) | same field; PROM writes 4 for an integrated crossbar or code 3 and later |
 | Block-transfer engines | not covered | 2 (`0x410000`, `0x420000`) | 2 (same offsets) |
 
 What is common: a widget interrupt is a Crosstalk write the host turns into a pending bit
@@ -503,7 +555,7 @@ Hub-only or unsettled points worth stating: a Hub's local window form (`0x0100_0
 field unchecked) reaches the local Hub; whether Bedrock's local form reaches the
 requester's own PI is unknown. A Hub qualifies widget accesses with outbound and inbound
 16-bit masks (`0x400110`, `0x400118`) and a local-access-protection word (`0x400100`);
-reset values are unknown.
+the masks reset to 0 and the protection word to all ones ([reset values](#34-reset-values)).
 
 ---
 
@@ -520,7 +572,8 @@ port into PCI; they are not one chip at three revisions.
 
 **PIC is the PCI interface chip of the IX-brick** (007-4377-001 p67) and is not the
 Xbridge. Three PICs make an IX-brick or PX-brick: two Xtown2 XIO ports and six PCI-X
-buses. Graphics widgets (HQ4/MardiGras, XG/Kona, Odyssey) and the TPU plug into a widget
+buses. A PIC's two buses are one widget: the second bus's registers repeat the first at
+`+0x800000`, with part `0xd112` ([PIC page](../pic/README.md)). Graphics widgets (HQ4/MardiGras, XG/Kona, Odyssey) and the TPU plug into a widget
 port directly. TIO-family parts (TIOCP and others) belong to the later Altix generation
 and are outside this page. Established.
 
@@ -603,7 +656,6 @@ KTOWN, and the letters in HQ4, XG and TIO, stand for is unknown.
 |---|---|---|
 | Part `0xd100` is a PIC crossbar face; the Tezro and Origin 350 widget 0 reports it | PROM-monitor read of the identification word at slot `0x00` (offset 4) on an Origin 350; read links 8-F and `0x78`-`0xc8` | inferred |
 | HEART honours a deassert interrupt packet | Bridge pin with clear mode on; watch HEART's pending bit when the pin drops | inferred |
-| HEART request timeout is 1.28 us per count | timed uncached read to an unclaimed widget at two programmed values | inferred |
 | Early Crossbow revisions have three usable input buffers | four back-to-back packets with crossbar credit 4; watch input overallocation | inferred |
 | Fences and lock are independent across a warm reset on code 5 | write the lock and a fence, warm-reset from a second host, re-read | inferred |
 | Converters in Crosstown are transparent | `hinv` and port status of a rack slot with an XTOWN, cable attached and detached | inferred |
@@ -612,18 +664,16 @@ KTOWN, and the letters in HQ4, XG and TIO, stand for is unknown.
 
 | Unknown | Test |
 |---|---|
-| Whether the Hub and Bedrock really read manufacturer `0x36` (published in Linux and OpenBSD) | read the local identification word at `0x400000` on each |
-| Hub widget-control reset value and who writes it | read `0x400020` before any firmware write |
-| Units of the Hub and Bedrock timeouts | program two values and time a forced timeout |
+| The manufacturer number a Hub (`0x24` or `0x36`) and a Bedrock really read | read the local identification word at `0x400000` on each |
+| Units of the Hub PI and Bedrock timeouts | a Hub or Bedrock specification |
+| Layout of the Hub's credit-count timeout `0x4001e0` | a Hub register specification |
 | Whether the Hub's request timeout slot `0x28` exists in silicon | read it on a Hub |
-| IP30 PROM revision-label arithmetic (codes 3-5 labelled 1.2-1.4) | disassemble the PROM's chip-listing routine: its format strings `xbow(rev 1.%d)` and `xbow(rev 2.%d)` are at image offsets `0x925f0` and `0x92608` of `IP30prom.bin` (6.5.30), next to `heart(rev %c)` and `bridge(rev %c)`; the routine that uses them was not located by address search, so how it turns the revision field into 1.2 to 1.4 is unread |
-| Whether PXBOW or XXBOW has all eight link sets | PROM-monitor dump of widget 0 on an Origin 350 and an Origin 300 |
+| Whether PXBOW has all eight link sets | PROM-monitor dump of widget 0 on an Origin 350 |
 | Whether Bedrock's local window reaches the requester's own PI | PIO from a PI1 processor to the local form; see which pending bank changes |
-| Reset values of most host and widget registers | register dump at power-on before firmware writes |
+| Cold reset values of HEART and Bedrock registers ([3.4](#34-reset-values) has the rest) | register dump before firmware writes |
 | Packet to an empty port that never came up | request to an empty port; read widget-0 and source-link status |
-| Whether the second PIC head is a separate widget or an offset in one widget | walk the widget table on an Origin 350 |
-| Physical connector to link number mapping | midplane continuity, or a PROM trace printing both |
-| What the manufacturer field and the letters K, X, HQ4, XG, TIO denote | a published Crosstalk or ASIC specification page |
+| Connector-to-link wiring on Origin 300 and 350 | their PROM or kernel slot tables, or a PROM trace printing both |
+| What manufacturer `0x36` and the letters K, X, HQ4, XG, TIO denote | a published Crosstalk or ASIC specification page |
 
 ---
 
@@ -655,7 +705,7 @@ KTOWN, and the letters in HQ4, XG and TIO, stand for is unknown.
 | Section | Answer |
 |---|---|
 | register map | [Common widget register block](#33-common-widget-register-block) and [Addressing](#3-addressing) |
-| reset values | Unknown: reset values of most host and widget registers (the list is in [section 10](#10-grade-summary-and-discriminating-tests)); would be settled by a register dump at power-on before firmware writes |
+| reset values | [Reset values](#34-reset-values); HEART and Bedrock cold values are unknown, settled by a register dump before firmware writes |
 | bring-up sequence | [Physical link](#1-physical-link) (width negotiation) and [reset micropatterns](packets.md#26-reset-micropatterns) |
 | interrupts | [Interrupts are write packets](#24-interrupts-are-write-packets) and [packets.md](packets.md#5-interrupts-are-write-packets) |
 | DMA and descriptor formats | [Transfers](packets.md#4-transfers) (the link carries read and write packets; no descriptors exist at this level, the chips on the far side own them: [section 6](#6-chips-on-the-far-side-of-a-link)) |
@@ -686,22 +736,37 @@ Checklist: complete
   `asm/sn/sn0/hubio.h` (LLP log at `0x400130`, block-transfer engines at `0x410000` and
   `0x420000`, credit-count and tail timeouts at `0x4001e0` and `0x4001f0`), `asm/sgi/heart.h`, `sgi-ip27`, `sgi-ip30`
   and `sgi-ip35` xtalk files; OpenBSD `sys/arch/sgi/xbow/`.
+- IRIX source (6.5.5 and 6.5.7): the HEART, Hub and Crossbow headers, Hub and HEART setup in the
+  kernel and the IP27 and IP30 PROMs, the widget-to-slot tables and the IP27 PROM's register
+  tables.
 - Restricted, restated in own words: Crossbow ASIC Specification rev 12.0, Bridge ASIC
   Specification rev 4.0, Xbridge ASIC Specification rev 0.5 (all *spec*).
 
 ## Cold read
 
-Last read at cb5c97047cc0 on 2026-12-24: 5 gaps fixed, 26 hardware-only, 12 model approximations listed below.
+Last read at ccf4d88fa1f0 on 2026-12-28 against the QEMU models (`hw/misc/sgi-xbow.c`,
+`sgi-hub.c`, `sgi-heart.c`, `sgi-origami` `a92743acb4c0`). An implementer has from this page
+and its component pages the register block, packet fields and types, routing and error rules,
+interrupts, credits, timeouts and reset values.
 
-- Link layer: the model passes packets whole, with no CRC, sequence numbers, retry, sideband, null micropackets or width-negotiation exchange (the width is computed from the two ends). Partial: CRC polynomial, sideband bit positions, null pattern and width encoding (section 11, items 1-4).
-- Training: links come up alive or dead by a configured startup policy, not by training. Partial: training duration, and what a never-up link does with a packet (section 2.7; [packets.md](packets.md#11-only-a-bus-capture-could-settle-these) item 15).
-- Crossbow fences keep their programmed values across an accepted warm reset. Partial: whether fences survive an accepted warm reset (section 2.7).
-- Crossbow resource lock acquires only while zero and clears unconditionally. Partial: the Crossbow's own acquire and release behaviour; the model follows the XBridge specification's text ([Crossbow page](../xbow/family.md)).
-- Crossbow NIC (0x70) and arbitration reload (0x58) reset to the specification default 2, performance counters to 0. Partial: what the silicon holds at reset; one Octane2 read the counters as `0x800000` after firmware ([Crossbow page](../xbow/README.md#measured-on-an-octane2)).
-- Crossbow connection-timeout enable (control bit 1) is stored but enables nothing and raises no status, though [packets.md](packets.md#81-timeout-ladder) says widget-0 status reports a connection timeout. Partial: which widget-0 status bit, if any, reports a connection timeout.
-- Hub widget control resets to widget number 1 and crossbar credit 2, though the page says a reset of 1 disagrees with the PROM's 0xa on an Origin 200. Partial: reset value and writer of the widget-number and credit fields (host-ends section 3.1).
-- Hub link control resets to max burst 0x3fc, retry 0x3ff, null timeout 0xa, link enable clear. Partial: Hub link reset values (packets section 2.3).
-- Hub request-buffer timeout at 0x4003b8 resets to 0. Partial: reset value and units ([host-ends.md](host-ends.md#34-timeout-and-prescale) section 3.4).
-- HEART request timeout at 0x28 is stored and never fires; a dropped request is reported at once. Partial: HEART timeout unit, and whether a timed-out read is the only trigger ([host-ends.md](host-ends.md#24-timeout-and-prescale) section 2.4).
-- A widget error raises HEART interrupt bit 63 whether or not mode bit 13 is set. Partial: whether mode bit 13 gates bit 63 for widget errors ([host-ends.md](host-ends.md#25-error-registers) section 2.5).
-- HEART 0x80 interrupt slot accepts only 8-byte packets with vector below 64, bit 8 set or clear. Partial: width and neighbours of the 0x80 slot ([host-ends.md](host-ends.md#23-interrupt-landing-and-encoding) section 2.3).
+The page's sources now settle these, where the model differs:
+
+- The Crossbow reports widget 0's connection timeout in status bit 1; the model stores the
+  enable and never raises it.
+- The Crossbow performance counters reset to `0x800000`; the model resets them to 0.
+- A HEART request timeout is 1.28 us per count; the model reports a dropped request at once.
+- SGI's register table gives Hub manufacturer `0x24`; the model defaults to `0x36`.
+- Hub widget control, link control and II timeout resets agree with the model. The model's
+  link state of 2 at reset stands for a trained link.
+
+Hardware-only gaps that remain (a capture, a measurement or a specification we do not hold):
+
+- Link wire format: CRC parameters, sideband bit positions, null and reset patterns, width
+  negotiation and training time. The models pass whole packets.
+- What a switch does with a packet for a port that never came up.
+- Whether Crossbow reset fences keep their values across an accepted warm reset.
+- How the Crossbow's (not the Xbridge's) resource lock is acquired and released.
+- Whether HEART mode bit 13 gates interrupt 63 for widget errors.
+- What HEART does with a narrower or out-of-range write to its `0x80` interrupt register.
+- Which manufacturer number a Hub or Bedrock reads.
+- HEART and Bedrock cold reset values, and the Hub PI and Bedrock timeout units.
