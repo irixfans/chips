@@ -9,7 +9,8 @@ registers at `0x220000`. The register list, the census reach and the reset-value
 [devices/hub_md/registers-extra.toml](registers-extra.toml).
 
 Also searched as: Hub MD, memory controller, directory controller, DIMM or SIMM bank sizing, back door, boot flash
-controller, microlan NIC, `MD_MEMORY_CONFIG`, `MD_SLOTID_USTAT`, `MD_MLAN_CTL`. How the IP27 PROM probes the banks, starts
+controller, microlan NIC, `MD_MEMORY_CONFIG`, `MD_SLOTID_USTAT`, `MD_MLAN_CTL`, `MD_IO_PROTECT`, directory protection
+entry, page migration, fetch-and-op flush, PIMM code. How the IP27 PROM probes the banks, starts
 refresh and fills the directory: [memory-sizing-and-init.md](memory-sizing-and-init.md).
 
 Mapped uncached accesses, the region-present register and the memory configuration word, as the PROMs and IRIX use them: [platforms/decode-mapped-uncached-and-region.md](../../platforms/decode-mapped-uncached-and-region.md).
@@ -74,9 +75,11 @@ reset of every register is unknown.
   The candidate register has valid, type and overrun bits at 63, 30 and 29. Its initiator and
   node-number masks overlap at 28:20, so the node field (28:20) and the page field (17:0, from the
   address mask; the header's comment says the address starts at bit 14) are graded inferred.
-- **Performance counters.** The select register has an enable bit at 3 and a three-bit event select
-  at 2:0. Each counter holds twenty bits at 19:0. These bit positions follow the order in which the
-  header's structures list fields, so they are inferred.
+- **Performance counters.** The select register has an enable bit at 3 and a three-bit set number
+  at 2:0; each counter holds twenty bits at 19:0. IRIX's performance code uses that layout, zeroes all six counters,
+  then writes enable plus the set number, and writes 0 to stop (established, IRIX source). It defines six sets, 0 to 5,
+  listed in the [Hub register table](../hub/README.md). Whether silicon counts as the set names say is unknown; a run on a
+  machine would settle it.
 - **DIMM initialisation.** Both registers have a four-bit select at 35:32 and a twelve-bit mode field
   at 11:0.
 - **DIMM initialisation sweep.** The IP27 PROM writes each of the two registers sixteen times, with the select running 0
@@ -190,12 +193,63 @@ Ratings: software expectations from IRIX source, shipped binaries and public Lin
   for the first processor and `0x2200a0` for the second, a spacing of `0x20` per processor against `8` on SN0 (established, IRIX source: the kernel and PROM indicator routines test the board type and pick the address).
 - **Flash ready.** Software that polls the flash-ready bit of `MD_SLOTID_USTAT` before a flash access waits forever if it
   reads clear (inferred); the IRIX flash programmer does not use the bit (see [Boot flash access](#boot-flash-access)).
-- **Interrupts and errors.** Memory and directory single-bit errors, the error latches and the interrupt levels they use are
-  in the [Hub error handling](../hub/README.md#md-error-latches); the memory-controller sizing and refresh sequence is
+- **Interrupts and errors.** The interrupt levels are under
+  [error interrupts](#register-protection-fetch-and-op-flush-migration-and-error-interrupts), the error latches in
+  [Hub error handling](../hub/README.md#md-error-latches); the memory-controller sizing and refresh sequence is
   [memory-sizing-and-init.md](memory-sizing-and-init.md).
 - **Banks.** A node has memory banks sized by `MD_MEMORY_CONFIG` fields; the PROM probes each bank and trusts the register
   only after probing (see [memory-sizing-and-init.md](memory-sizing-and-init.md#the-bank-size-probe-mdir_config)). What an
   access beyond a bank's populated size does once sizes are final is open (below).
+
+## Register protection, fetch-and-op flush, migration and error interrupts
+
+Established from IRIX 6.5.7 source unless stated.
+
+**Protection registers.** `MD_IO_PROTECT` (`0x200000`) guards the memory-unit and core registers and
+`MD_HSPEC_PROTECT` (`0x200010`) the directory back door and the two boot-flash windows (header comments). Each is a
+mask with one bit per [region](../../platforms/decode-mapped-uncached-and-region.md#21-what-a-region-is). Partition setup
+stores the partition's region mask in both on every node, and the PROM library's register reset stores all ones. That a
+clear bit refuses the region is inferred from those uses; how a refusal is reported is on the
+[Hub page](../hub/README.md#error-reporting-for-a-refused-or-timed-out-uncached-write-and-read). `MD_IO_PROT_OVRRD`
+(`0x200008`) is write-special; its table value is `0x5347_4972_756c_6573` (`SGIrules`), and the header says the write
+clears the writer's bit. No shipped code writes it, so its effect is unknown; a Hub specification would settle it. Bit 31
+of `MD_MEMORY_CONFIG` is named I/O protection enable, but no code in that source tree sets or tests it, so whether the
+masks are enforced with it clear is unknown (same route).
+
+**Page protection** lives in directory memory, one entry per region, reached through the back door. Bits 2:0 are the
+access code: 0 none, 3 read only, 6 read and write, 5 bad. Bits 4:3 are the migration mode: 0 off, and 1 to 3 the armed modes the
+header names `PREL`, `IABS` and `IREL`. The reference count starts at bit 5 and is 19 bits in a premium entry (23:5), 11 bits in a
+standard one (15:5). A premium entry also has an I/O access code at 47:45.
+
+**Fetch-and-op status** (`MD_FANDOP_CAC_STAT`, `0x200028`) has valid at bit 63 and the node-local address of the cached
+line at 31:6; the IRIX table resets it to `0xc0`, valid clear. Before reusing a page, IRIX reads it and, if valid and the
+address is in the page, makes one uncached load from the fetch-and-op space at that address plus 32 to flush it. With
+valid clear it does nothing.
+
+**Page migration.** IRIX connects the interrupt, level 3 of pending register 0, only on systems with more than one node.
+The first-level handler reads `MD_MIG_CANDIDATE_CLR`, then clears bit 63 of both thresholds; the main handler keeps reading
+the alias until a candidate has bit 63 clear or repeats the previous page. A source comment says that from Hub 2.1 the
+effective difference threshold is `0xfffff` minus the value written. The exact comparison of the counts against the two
+thresholds that latches a candidate is unknown; a Hub specification would settle it.
+
+**Error interrupts.** A correctable memory or directory error raises level 61 of pending register 1, which IRIX connects
+on the node's first processor; an uncorrectable one raises bit 24 of the processor error pending register
+([Hub error handling](../hub/README.md#md-error-latches)). The handler reads the directory and memory clear aliases and
+treats an error as correctable when only bit 61 of the directory word, or bit 62 of the memory word, is set of the valid
+bits. The miscellaneous latch's five two-bit fields are illegal message 9:8, illegal revision 7:6, long packet 5:4,
+short packet 3:2 and bad data 1:0; IRIX panics on any of them except bad data.
+
+**Refresh counter.** The IP27 PROM's random-number routine takes bits 23:12 of `MD_REFRESH_CONTROL`, so it expects a
+value that changes while refresh runs. Nothing else reads the counter, and a constant only makes that number less random
+(inferred).
+
+**Slot status on processor modules.** Bits 7:4 of `MD_SLOTID_USTAT` are a module code only on IP31 node boards (the
+node's one-wire record names IP31); `0xf` means no module. The PROM and IRIX flash tools pick the node's flash
+configuration from it: code 6 is a 350 MHz processor with a
+233 MHz secondary cache (4 MB), 8 is 400/267 (8 MB), 9 is 300/200 (8 MB), `0xa` is 250/250 (4 MB) and `0xe` is a
+390/258 (8 MB) fallback; every other code is rejected as unknown. On an Origin 200 the register table names bit 1
+processor speed and bit 5 a PCI fault signal, and bit 3 is the I2C interrupt; no shipped code tests any of them, so a
+model may read them clear (inferred).
 
 ## Byte order, DMA, revisions, errata and wiring
 
@@ -572,7 +626,7 @@ The four pairs `0x4e`/`0xa1`, `0x4f`/`0x9d`, `0x50`/`0x9e` and `0x51`/`0x9f` are
 | register map | [registers-extra.md](registers-extra.md#registers) and [the Hub register reference](../hub/registers.md) |
 | reset values | IRIX table values only, not silicon. The memory configuration resets to `0x001e_7fbc_3fff_ffff` in the IRIX register table, and the table's other values are in [the Hub register reference](../hub/registers.md) (see [Firmware evidence](#firmware-evidence-for-the-memory-and-directory-unit-established-unless-stated)); no value is read from hardware, and the header states none. Unknown for silicon: settled by a Hub specification or a read of each register before firmware writes it ([What stays open](#what-stays-open)) |
 | bring-up sequence | [memory-sizing-and-init.md](memory-sizing-and-init.md) |
-| interrupts | [Behaviour notes](#behaviour-notes) |
+| interrupts | [Error and migration interrupts](#register-protection-fetch-and-op-flush-migration-and-error-interrupts) |
 | DMA and descriptor formats | [Byte order, DMA, revisions, errata and wiring](#byte-order-dma-revisions-errata-and-wiring) |
 | byte order | [Boot flash access](#boot-flash-access) |
 | error behaviour | [Hub error handling: MD error latches](../hub/README.md#md-error-latches) |
@@ -603,7 +657,10 @@ Checklist: complete
   [memory-sizing-and-init.md](memory-sizing-and-init.md); the probe as the PROM 6.156 binary performs it is in
   [software/firmware/ip27/prom-memory-sizing.md](../../software/firmware/ip27/prom-memory-sizing.md)). Would be settled by a load and store past a
   small bank's populated size, and into an empty bank's window, on a machine after firmware sizing.
-- The meaning of the candidate initiator and node fields, which overlap in the header.
+- The meaning of the candidate initiator and node fields, which overlap in the header, and the comparison that latches a
+  candidate. A Hub specification would settle both.
+- What `MD_IO_PROT_OVRRD` does, and whether the protection masks need bit 31 of the memory configuration. A Hub
+  specification, or a test on a machine, would settle both.
 - Whether the header's default constants match a hardware reset. They describe what software writes.
 
 ## The part on the Hub's one-wire line (MD_MLAN_CTL, `0x2000a8`)
@@ -648,14 +705,30 @@ up, and the rest stay unwritten.
 
 ## Cold read
 
-Last read at c00fd4a6e64b on 2026-12-24: 6 gaps fixed, 8 hardware-only, 9 model approximations listed below.
+Last read at c75362433ac8 on 2026-12-28: 7 gaps fixed, 9 hardware-only, 8 model approximations listed below.
 
-- QEMU `hw/misc/sgi-hub.c` at `d21ddde88792` resets `MD_MLAN_CTL` with the done bit clear; the IRIX table says set. Partial: whether the done bit resets set on silicon, which a read of a freshly reset Hub settles.
-- The model drops stores to `MD_MLAN_CTL` bits 1:0. Partial: whether a guest store to bits 1:0 sticks.
-- The model completes a one-wire slot one virtual microsecond after its write; the page leaves slot time unknown and accepts completion at any later time.
-- The model resets `MD_MEMORY_CONFIG` to the Linux default and stores writes, but no write resizes memory or changes access past a bank's size. Partial: the silicon reset, and what an access past a bank's populated size does.
-- The model's memory and directory error latches read zero and never latch. Partial: whether an absent-bank back-door read sets an error latch.
-- The model's performance counters store 20 bits, never count, ignore `MD_PERF_SEL` and reset to 0. Partial: the silicon reset of counters 0 to 5.
-- The model does not store `MD_IO_PROTECT`, `MD_HSPEC_PROTECT`, the protection override, `MD_REFRESH_CONTROL`, `MD_MOQ_SIZE` or the page-migration registers; they read zero and log. The page gives resets of all ones, `0x400` and `0x3212`.
-- The model's IP27 back doors (`hw/mips/sgi/sn0.c`) keep only the low two bytes of each eight-byte entry of a fitted bank, so the bank probe finds standard directory memory, never premium; an absent bank drops writes and reads a fixed `0xa5` pattern, where real data lines float.
-- The model's `MD_SLOTID_USTAT` reads bits 0 and 2 set on an Origin 200, bit 7 set on the master module, and bits 1, 3, 5 and 6 clear. Partial: the values of bits 1, 3, 5 and 6, which the page does not give.
+Read against QEMU `sgi-origami` at `470ea4fa985a`: `hw/misc/sgi-hub.c`, the back doors in `hw/mips/sgi/sn0.c` and the
+memory section of the Hub manual page.
+
+Left for hardware or a specification: register resets on silicon (including the one-wire done bit and counters); whether
+one-wire bits 1:0 take a store and what the timing fields shape; what an access past a bank's populated size does, and
+what an absent-bank back-door read latches; bit 30, the DIMM select and the second timing pair of the memory
+configuration; the protection override and the I/O protection enable; the refusal a protected region gets on the wire;
+the migration candidate comparison and field overlap; performance counting; revision differences.
+
+Model approximations:
+
+- `MD_MLAN_CTL` resets with the done bit clear; the IRIX table says set. Stores to bits 1:0 are dropped, and a slot
+  completes one virtual microsecond after its write.
+- `MD_MEMORY_CONFIG` resets to the public header's constant and stores writes, but no write resizes memory or changes
+  access past a bank's size.
+- The error latches and their aliases read zero; no memory or directory error is ever raised.
+- The performance counters store 20 bits, never count and ignore `MD_PERF_SEL`.
+- `MD_IO_PROTECT`, `MD_HSPEC_PROTECT` and the override are not stored and nothing is refused. `MD_REFRESH_CONTROL`
+  (reset `0x400`), `MD_MOQ_SIZE` (`0x3212`), `MD_FANDOP_CAC_STAT` (`0xc0`) and the migration registers read zero and log,
+  so the refresh counter never moves.
+- Page protection entries are not enforced, and no page is counted or migrated.
+- The IP27 back doors keep two bytes of each eight-byte directory entry, or six on racks above 16 node boards, which get
+  premium directory memory; an absent bank drops writes and reads `0xa5`, where real data lines float.
+- `MD_SLOTID_USTAT` reads bits 0 and 2 set on an Origin 200, bit 7 set on the master module, and on an Origin 2000 `0x90`
+  plus the slot code. No IP31 module code is modelled.
