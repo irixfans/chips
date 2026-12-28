@@ -6,7 +6,7 @@ Also known as / searched as: SHub, SHub 1, SHub 2, SN2 hub, Altix node controlle
 
 **Register list checked against SGI's IST table.** [registers.toml](registers.toml) and [registers-extra.toml](registers-extra.toml) (the SHub 1 registers the SHub 2 overlay must not inherit) are compared with `shub_01_mmrs.pm` from SGI's IST 3.24 disc, sha256 `f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3` (design revision 01). Of its 822 registers 821 match by name or address; the other, `SH_LB_ERROR_DETAIL_5`, is element 4 of `lb_error_detail`, and the four reported address differences are that array counting from 0 where SGI counts from 1. The 25 field differences left are deliberate: 8 are the 40-bit pattern of the DQLS and DQRS memory-test words against one 32-bit array field; 4 are the second purge word (`PTC_1`); 13 are fields the PROM analysis split differently in the scratch and slice-presence words. The table gives zero as the reset of every register, here and in the other tables on the disc, so no reset was taken from it; the 52 differences keep the values from the 2.4 header's `_INIT` macros (inferred). Its addresses and every field position that the 2.4 header also defines agree with that header.
 
-**Mode: no-spec.** No SHub specification is held, and none is public. SGI's SN2 PROM images are held (SAL 1.11, 1.40, 4.90 and 5.04 among them, listed in [snprom images](../../software/firmware/snprom/images.md)) and the sections marked PROM view are read from them; every other fact here comes from SGI's own Linux platform code for SN2 (Linux v5.3: `arch/ia64/include/asm/sn/` and `arch/ia64/sn/`; the real-time clock driver at v4.9; the SN2 platform was removed in v5.4). That code is the vendor's software source: what it defines is **established** (an offset, a field position, a call sequence), what it implies about hardware behaviour is **inferred**, and what it leaves out is **unknown**. The only chip documents held are the Altix user's guides, which are not register specifications. Reset values are unknown throughout except where SGI's 2.4 header gives a register an `_INIT` macro: 179 of the 197 registers in [registers.md](registers.md) and 3 of the 146 in [registers.shub2.md](registers.shub2.md) carry such a value (most are 0). Each is graded inferred, because no source states a power-on default and the macro is the only value. `pio_write_status` is left unknown on purpose (below). A SHub register reference, or a read of an unconfigured chip before the PROM runs (owner approval needed), would settle them.
+**Mode: no-spec.** No SHub specification is held, and none is public. SGI's SN2 PROM images are held (SAL 1.11, 1.40, 4.90 and 5.04 among them, listed in [snprom images](../../software/firmware/snprom/images.md)) and the sections marked PROM view are read from them; every other fact here comes from SGI's own Linux platform code for SN2 (Linux v5.3: `arch/ia64/include/asm/sn/` and `arch/ia64/sn/`; the real-time clock driver at v4.9; the SN2 platform was removed in v5.4). That code is the vendor's software source: what it defines is **established** (an offset, a field position, a call sequence), what it implies about hardware behaviour is **inferred**, and what it leaves out is **unknown**. The only chip documents held are the Altix user's guides, which are not register specifications. Reset values are unknown throughout except where SGI's 2.4 header gives a register an `_INIT` macro: 179 of the 197 registers in [registers.md](registers.md) and 3 of the 1177 in [registers.shub2.md](registers.shub2.md) carry such a value (most are 0). Each is graded inferred, because no source states a power-on default and the macro is the only value. `pio_write_status` is left unknown on purpose (below). A SHub register reference, or a read of an unconfigured chip before the PROM runs (owner approval needed), would settle them.
 
 **PROM view.** The SHub 2 first-stage firmware (SAL_A, SAL 1.40 and 1.11) writes `SH2_IPI_ACCESS0` to 1 and `SH2_IPI_ACCESS1..3` to 0 at reset, among other registers the kernel header does not name: [software/firmware/snprom](../../software/firmware/snprom/README.md#shub-registers-the-first-stage-writes-shub-2-sal_a-established). `SN_SAL_GET_SN_INFO` in the SHub 2 build derives the NASID mask and shift from the register at `0x2_2011_0000` and the sharing-domain size from bit 54 of `0x2_1006_0f00` (established by reading the function). The SHub 1 build reads five bits (52:48) of `0x81_1006_0580` for the region size and returns mask 0x7ff, shift 38 as constants. Reads of these after the firmware ran are not reset values.
 
@@ -27,7 +27,7 @@ The header does not say which unit holds a register. The unit named below is inf
 | Processor interface (PI) | PIO write status, one per processor slice; CRB CAM access control (SHub 1 only) | `pio_write_status`, `pio_write_status_alias`, `pi_cam_control`; TLB purge registers (`ptc`) are in the local-block address block but act on the processor side (inferred) |
 | Memory and directory (MD) | two privilege vectors named for the "DQLP" and "DQRP" queue ports, no use by the kernel | `md_dqlp_dir_privilege_vector`, `md_dqrp_dir_privilege_vector` (SHub 1) |
 | I/O interface (II) | the Crosstalk port, access protection, the CRBs and two block transfer engines on SHub 1 | [shub_ii](../shub_ii/README.md); on SHub 2 the BTEs move to their own block (below) |
-| Network interface (NI) | the LLP link registers and flow limits the PROM sets before memory discovery, one-node values in [prom-reset.md](prom-reset.md#the-ni-port-set-up-before-memory-discovery-0xffa483d0-and-slot-55-0xffa5d850) | `ni_llp_stat`, `ni_llp_reset`, `ni_llp_reset_en` (the partition fence, [prom-reset.md](prom-reset.md#partition-fences-0xffa51200-intcon_pttn_erect_reset_fences)), `ni_llp_chan_mode`, `ni_llp_config`, `ni_llp_test_ctl`, `ni_llp_err`, `xnni*_link_flow`, `xnni_*_flow`; router and vector-route registers unknown |
+| Network interface (NI) | the LLP link registers and flow limits the PROM sets before memory discovery, one-node values in [prom-reset.md](prom-reset.md#the-ni-port-set-up-before-memory-discovery-0xffa483d0-and-slot-55-0xffa5d850) | `ni_llp_stat`, `ni_llp_reset`, `ni_llp_reset_en` (the partition fence, [prom-reset.md](prom-reset.md#partition-fences-0xffa51200-intcon_pttn_erect_reset_fences)), `ni_llp_chan_mode`, `ni_llp_config`, `ni_llp_test_ctl`, `ni_llp_err`, `xnni*_link_flow`, `xnni_*_flow`; the vector engine the PROM sends router requests through: [neighbours](../../software/firmware/snprom/numalink-neighbours.md), [SHub 2 routing tables](shub2-ni-routing-tables.md) |
 | Local block (LB) | identification, interrupt event and send, IPI access, the real-time clock and its comparators | `shub_id`, `event_occurred`, `ipi_int`, `ipi_access`, `rtc`, `rtc_int_*`, `int_cmp` |
 | Junk bus | four LED registers; a UART whose interrupt is an event bit | `junk_bus_led` |
 
@@ -49,7 +49,7 @@ The header does not say which unit holds a register. The unit named below is inf
 | PIO write status | two registers; idle when the count field reads all ones | four registers, slices mapped to instances 0, 2, 1, 3; idle when the count is zero; the recovery code reads the alias instead of writing 7 to it |
 | TLB purge (PTC) | two registers per node written back to back; region id and address in data | one register per node; region id added to the address; address in the data |
 | BTE | two engines inside the I/O interface, started by writing length then control | four engines in their own block; one store to the control register starts a transfer with busy, mode and length together; six-bit error code in the status |
-| Interrupt events | bits 20, 24 to 26, 28, 29, 30 | adds bits 33 and 34 (external I/O interrupts 2 and 3) |
+| Interrupt events | bits 20, 24 to 26, 28, 29, 30 | adds 31 and 32 (L1 link, [console interrupt](shub2.md#the-console-interrupt)), 33 and 34 (external I/O interrupts 2 and 3), 35 to 38 (block transfer engines 0 to 3) and 39 to 42 (notification memory); names from SGI's IST table ([`event_occurred`](registers.shub2.md#register-event_occurred)) |
 | Workarounds | SHub 1.1 (revision 2 or lower): PI CAM write on every timer tick, a global lock round IPI stores; lost-interrupt check from the timer for PIC | none named ("none yet" in the kernel) |
 | Cached-address requirement for cache flush | the flush needs a cached address (uncached ones are converted) | not needed |
 | Error handling | hub error interrupt: PROM call, then CRB scan in the kernel | PROM call only for TIO errors; BTE errors handled by the kernel through a PROM BTE recovery call |
@@ -57,7 +57,7 @@ The header does not say which unit holds a register. The unit named below is inf
 | AMO cache | none | the kernel flushes four AMO lines through a scratch page before a BTE zero fill |
 | IA-64 simulator I/O base | `0xc0000087cc000000` | `0xc00000028c000000` |
 
-The SHub 2 contract is therefore thinner than SHub 1's: its offsets for the SHub 1 registers come from the same header, and what the Linux header adds for SHub 2 alone is the purge register, the four BTE engines' four registers, two more PIO write status instances and three more IPI access registers; and there is no II block layout to give for SHub 2: the SHub 2 firmware prints "SHUB2 does not support XIO I/O." (established string), has no II windows, and I/O sits behind the TIO chips ([shub2.md](shub2.md)); that SHub 2 therefore has no II block at all is inferred from that string and the missing `SH2_II` names in the firmware's register-name table. The kernel uses neither the II registers nor the CRBs on SHub 2 except through firmware. A SHub 2 programmer's reference would settle the inference.
+Linux's view of SHub 2 is therefore thinner than of SHub 1 (SGI's IST table and the PROM supply the rest, [registers.shub2.md](registers.shub2.md)): its offsets for the SHub 1 registers come from the same header, and what the Linux header adds for SHub 2 alone is the purge register, the four BTE engines' four registers, two more PIO write status instances and three more IPI access registers; and there is no II block layout to give for SHub 2: the SHub 2 firmware prints "SHUB2 does not support XIO I/O." (established string), has no II windows, and I/O sits behind the TIO chips ([shub2.md](shub2.md)); that SHub 2 therefore has no II block at all is inferred from that string and the missing `SH2_II` names in the firmware's register-name table. The kernel uses neither the II registers nor the CRBs on SHub 2 except through firmware. A SHub 2 programmer's reference would settle the inference.
 
 ## Interrupts and IPIs
 
@@ -116,7 +116,7 @@ The PROM resets a node by storing 1 to `SH2_HARD_RESET` (`0x1006_0780`): the POD
 
 ## Block transfer engines on SHub 2
 
-Four engines, one per interface, at 0x30040000 + engine x 0x10000: control and status, then source (+0x80), destination (+0x100), notify address (+0x180). The kernel writes source, destination and notify address, then one 64-bit store to the control register with busy (bit 20), mode (shifted left 24) and the length in cache lines. Completion is written to the notify address like on SHub 1. Errors appear as a six-bit code in bits 41:36, which the kernel decodes both from the control and status register (error handler) and from the notification word the engine writes (`bte_copy`); inferred. The kernel's names for the bit values are 0x1 short response, 0x2 long response, 0x4 (the kernel's name is RESP_DSP), 0x8 access, 0x10 CRB timeout and 0x20 NACK limit. When the field is non-zero the kernel's status decode treats the transfer as failed and ORs the error flag in itself. Source, destination and notification addresses are written in the network address form ([address map](../../platforms/sn2/address-map.md)). Error recovery asks firmware to reset the BTEs (`SN_SAL_BTE_RECOVER`).
+Four engines, one per interface, at 0x30040000 + engine x 0x10000: control and status, then source (+0x80), destination (+0x100), notify address (+0x180). The kernel writes source, destination and notify address, then one 64-bit store to the control register with busy (bit 20), mode (shifted left 24) and the length in cache lines. Completion is written to the notify address like on SHub 1. Errors appear as a six-bit code in bits 41:36, which the kernel decodes both from the control and status register (error handler) and from the notification word the engine writes (`bte_copy`); inferred. The kernel's names for the bit values are 0x1 short response, 0x2 long response, 0x4 (the kernel's name is RESP_DSP), 0x8 access, 0x10 CRB timeout and 0x20 NACK limit. When the field is non-zero the kernel's status decode treats the transfer as failed and ORs the error flag in itself. Source, destination and notification addresses are written in the network address form ([address map](../../platforms/sn2/address-map.md)). Error recovery asks firmware to reset the BTEs (`SN_SAL_BTE_RECOVER`). The control word, address fields (bits 53:7) and the per-engine error and busy bits of `SH2_BT_ENG_ERROR_STAT` (`0x3002_0100`, engine n from bit 8n) are laid out in [registers.shub2.md](registers.shub2.md#register-bt_eng_csr).
 
 ## Junk-bus window at 0x7_ff80_0000: the PROM flash
 
@@ -280,7 +280,15 @@ TIO read their identity there, so a real SHub 2 probably does not read 0 in the 
 
 ## Unknown
 
-Everything the PROM programs beyond the register names the 2.4 header gives; the network interface; the memory controller and directory beyond those names; reset values (the header INIT values are macro defaults); the meaning of the SHub 2 chip word and node-id fields beyond what [shub2.md](shub2.md#2-the-identification-register) reads from the firmware; what the PTC and PIO status do in hardware beyond the kernel's use. Routes: a Linux ia64 PROM or ProPack kernel image would settle the PROM's register programming; an SGI SHub programmer's reference, if one is ever found, would settle the rest. See [questions](../../questions/shub-registers-unnamed.md).
+No SHub reference manual is held, and the PROM and kernel only show what software expects. What is left needs that manual, or a read of a real chip (owner approval needed):
+
+- Reset values. The 2.4 header's `_INIT` words are macro defaults, and a read after the PROM has run is not a reset value. A read before the first PROM write would settle them.
+- What a purge does in the target node: which processors, when it completes, what sets `DEADLOCK`, and on SHub 1 what start bit 63 does. A purge on hardware with the status read back would settle it.
+- Whether `ipi_int_enable` gates delivery, whether a comparator fires for a value already passed, and whether the UART event bit follows the line or its edge ([quick answers](#quick-answers-where-the-common-shub-1-questions-are-settled)).
+- NUMAlink link training, flow control and routing: software writes the tables and counts but never shows what the chip does with them. A SHub specification would settle it.
+- On SHub 2, the address mode, chip revision, lock and election-alias behaviour, memory-test engine side effects and flash status byte ([open questions](../../questions/shub2-reset-open.md)).
+
+Registers the PROMs touch without naming a role, and the II block's unused registers, are in [questions](../../questions/shub-registers-unnamed.md) and [SHub II](../../questions/shub-ii-reset-and-roles.md).
 
 ## Sources
 
@@ -294,17 +302,17 @@ The offsets and field positions of the registers Linux defines, in [registers.to
 
 Statements about the Itanium architecture itself rest on the Intel Itanium Architecture Software Developer's Manual rev 2.3, held in the Library: the `psr.i`, `psr.dt` and `psr.ic` bits in volume 2 (245318) section 3.3.2, printed p. 2:23; the `cr.lid` and `cr.ivr` registers in volume 2, printed pp. 2:122 and 2:123; `st8.rel` ordering and the memory ordering rules in volume 1 (245317) section 4.4.7, printed p. 1:73, and the `st` page of volume 3 (323207); the global purge instruction `ptc.ga` in volume 3, the `ptc.g, ptc.ga` page (printed pp. 3:230 to 3:231) and volume 2 section 4, where global purges follow release semantics on the local processor. The rows themselves come from the Linux code and the PROM and have not been compared line by line with those pages.
 
-Not covered: the unit column and every role text (inferred by design), the SHub 2 BTE field layout beyond offsets and the error code position, and absence of other uses in the kernel (checked only in the SN2 directories and the drivers that include the SN SAL header).
+Not covered: the unit column and every role text (inferred by design), what the SHub 2 BTE fields do beyond the kernel's use, and absence of other uses in the kernel (checked only in the SN2 directories and the drivers that include the SN SAL header).
 
 ## Behaviour checklist
 
 | Section | Answer |
 |---|---|
 | register map | [Registers](registers.md#registers), SHub 2 overlay [registers.shub2.md](registers.shub2.md), I/O interface [shub_ii](../shub_ii/registers.md#registers) |
-| reset values | [Reset values](prom-reset.md#reset-values) (what the PROM tolerates; no hardware reset value is established, header initial values are inferred) |
-| bring-up sequence | [PROM accesses from reset](prom-reset.md#accesses-in-the-order-the-prom-issues-them) and [memory bring-up](memory-init.md#what-runs-in-order-on-a-2-gib-node) |
-| interrupts | [Interrupts and IPIs](#interrupts-and-ipis) and [interrupt delivery](interrupts.md#what-reaches-the-cpu-in-one-view) |
-| DMA and descriptor formats | [Inbound DMA path](../shub_ii/inbound-dma.md#the-path-in-one-table) and [block transfer engines](../shub_ii/README.md#block-transfer-engines) |
+| reset values | [Reset values](prom-reset.md#reset-values) (what the PROM tolerates; no hardware reset value is established, header initial values are inferred); SHub 2: [model rows](shub2-model-rows.md) |
+| bring-up sequence | [PROM accesses from reset](prom-reset.md#accesses-in-the-order-the-prom-issues-them) and [memory bring-up](memory-init.md#what-runs-in-order-on-a-2-gib-node); SHub 2: [reset path](shub2.md#3-reset-path-accesses-sal_a-the-sal_b-reset-entry-and-the-start-of-main), [memory controller](shub2-memctl-init.md), [memory test to shell](shub2-to-shell.md) |
+| interrupts | [Interrupts and IPIs](#interrupts-and-ipis) and [interrupt delivery](interrupts.md#what-reaches-the-cpu-in-one-view); SHub 2: [processor id and message](shub2.md#processor-id-and-the-interrupt-register), [console interrupt](shub2.md#the-console-interrupt) |
+| DMA and descriptor formats | [Inbound DMA path](../shub_ii/inbound-dma.md#the-path-in-one-table) and [block transfer engines](../shub_ii/README.md#block-transfer-engines); SHub 2: [engines](#block-transfer-engines-on-shub-2) |
 | byte order | [Byte order](#posted-writes-dma-completion-error-reporting-and-byte-order-published-driver-guides) and [widget register halves](../shub_ii/README.md#how-the-itanium-sees-widget-registers) |
 | error behaviour | [Error reporting](#posted-writes-dma-completion-error-reporting-and-byte-order-published-driver-guides); [CRBs and error capture](../shub_ii/README.md#crbs-and-error-capture) |
 | timing and ordering | [PIO write ordering](#pio-write-ordering) and [posted writes and DMA completion](#posted-writes-dma-completion-error-reporting-and-byte-order-published-driver-guides) |
@@ -319,35 +327,33 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 5fc579d8 on 2026-12-25: 2 gaps fixed, 10 hardware-only, 25 model approximations listed below.
+Last read at 80c5a144c5b1 on 2026-12-28, against this page and QEMU `sgi-origami` e5a0d98b808a: 4 gaps fixed (SHub 2 event bits and engine status, SHub 2 entries in the checklist, a stale unknowns list), 8 hardware-only.
 
-Model approximations (QEMU `sgi-origami` 21d94fe2eb65). SHub 1:
+Hardware-only gaps (each needs the SHub manual or a read of a real chip): reset values; purge scope, completion and `DEADLOCK`; `ipi_int_enable` gating; comparators set to a past value; level or edge UART event; link training, flow control and routing; SHub 2 address mode, revision, lock and alias behaviour; memory-test and block-transfer timing and error reporting.
+
+Model approximations. SHub 1:
 
 - `shub_id` resets to NASID 0, revision 3; the chip word takes its revision from it.
-- `SH_SCRATCH1` and its alias are one word, first writer wins.
-- PIO writes complete at once, so the write status always reads idle and `DEADLOCK` is never set.
-- A purge lands when the target processor next runs queued work; region id taken as 24 bits, bit 63 and regions 4 to 7 ignored.
-- The IPI enable register and local interrupt destinations (UART aside) are stored but gate nothing.
+- `SH_SCRATCH1` and its alias are one word, first writer wins; lock reads take the lock.
+- PIO writes complete at once; `DEADLOCK` is never set.
+- A purge lands when the target processor next runs queued work; bit 63 and regions 4 to 7 are ignored.
+- The IPI enable register and local interrupt destinations (UART aside) gate nothing.
 - IPI and PIC delivery pick the processor by pid slice, ignoring NASID bits; an unwritten `ii_int_config` means processor 0.
-- A comparator already passed when programmed fires at once.
-- The alias clears the UART event bit even while the line is high; `LOCAL_INT5_ENABLE` bit 13 is taken as the UART enable.
-- The real-time counter starts at 0.
-- Block transfers finish inside the control write; the notify word of 0 is inferred.
-- Every memory test operation passes at once, and directory reads return 0.
-- A linked port's `LLP_STAT` reads exactly 9 and its flow words `0x1_0000`; `LLP_ERR` reads 0. A real Altix 350 reads other flow words ([readings](#read-on-a-real-altix-350)).
-- `llp_control_status` bits other than 13 read back as written on an empty port.
-- The PI-to-memory credit count reads 8 and the `0x88c` write has no effect.
-- Error, mask, directory vector and link-buffer cells are plain storage with no write-one-to-clear.
-- `SH_JUNK_BUS_LED0` reads 0 and `SH_JTAG_CONFIG` reads 0 (200 MHz).
+- A comparator already passed when programmed fires at once; the counter starts at 0; a slave node reads the lowest-NASID master's counter.
+- The alias clears the UART event bit even while the line is high.
+- Block transfers finish inside the control write and write a notify word of 0.
+- Every memory test passes at once, and directory reads return 0.
+- Link status is 9 or 3 and the credit words are fixed; a real Altix 350's move ([readings](#read-on-a-real-altix-350)).
+- The remote region applies no routing tables or coherence, and drops the PROM's scrub stores to unclaimed memory.
+- Most error, mask, tag, performance and debug words are plain storage that nothing counts or raises; unread reset values are 0.
+- The PI-to-memory credit count reads 8, and `SH_JTAG_CONFIG` reads 0 (200 MHz).
 
-SHub 2 (the `altix4700` machine and the `x-shub2-test` fixture):
+SHub 2:
 
-- The address mode `V` defaults to 0.
-- The processor-type word `0x2011_0010` reads 0 and the chip word revision is 0.
-- The node id word resets to 0.
-- Slice presence follows the linked processors.
-- The election alias is first writer wins.
-- The lock words at `0x188` and `0x208` are read-to-set.
-- The front-side bus configuration reads 0 (200 MHz).
-- Plain rows reset to 0; the rack and slot word and the UART event words read 0, and the L1 transmitter is never busy.
-- The purge register, the Linux interrupt and event rows and the vector engine are not modelled: an access is refused.
+- Address mode and processor type read 0, the chip word revision 0, the node id word resets to 0.
+- Plain and named rows reset to 0 and named registers do nothing.
+- Lock words are read-to-set and the election alias is first writer wins.
+- The front-side bus configuration and flash status byte read 0; the L1 transmitter is never busy and the rack and slot word reads 0.
+- Interrupt pairs raise nothing but the L1 receive interrupt, so the comparator timer Linux uses does not fire.
+- PIO writes always read complete, the memory self-test always passes and block transfers finish inside the control write.
+- Link words read 14 up or 3 down with fixed credits, and nothing is routed.
