@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 be7be5a3c9355542789633e66f32117def2bd5749b10b080c819738e292bca4a */
+/* input sha256 2d9298447343bae68545f6099feb9ea6351a2e12fd7edc1f8cc458730a68fc34 */
 /* Atmel AT29C040A 4-megabit 5-volt flash (512K x 8, 256-byte sectors): command
  * cycles, product identification, polling and timing (O2 system ROM) */
 #ifndef AT29C040A_GEN_H
@@ -20,6 +20,7 @@
  * software command sequences. The unlock sequences use cycle 1 = 0xaa to
  * address 0x5555, cycle 2 = 0x55 to address 0x2aaa and then the third and later
  * cycles below (datasheet pages 10 and 12). */
+#define AT29C040A_COMMAND_BYTE_CHIP_ERASE            16 /* established */
 #define AT29C040A_COMMAND_BYTE_SDP_DISABLE           32 /* established */
 #define AT29C040A_COMMAND_BYTE_BOOT_LOCKOUT          64 /* established */
 #define AT29C040A_COMMAND_BYTE_ERASE_PREFIX          128 /* established */
@@ -46,8 +47,9 @@
  * disable is aa 55 80 aa 55 20 followed by a sector load; product
  * identification entry is aa 55 90 and exit is aa 55 f0; boot block lockout is
  * aa 55 80 aa 55 40, then data 00 at address 0x00000 (lower block) or ff to
- * address 0x7ffff (upper block), then 10 ms. All software program commands obey
- * the sector program timing (datasheet page 3).
+ * address 0x7ffff (upper block), then 10 ms; chip erase is aa 55 80 aa 55 10.
+ * All software program commands obey the sector program timing (datasheet page
+ * 3).
  */
 /* cmd_5555: w8, space command, reset unknown */
 #define AT29C040A_CMD_5555_OFFSET                    0x5555u /* established */
@@ -147,6 +149,7 @@
 #define AT29C040A_T_BLC_MAX_US                       0x96u /* established */
 #define AT29C040A_T_DH_MIN_NS                        0xau /* established */
 #define AT29C040A_T_DS_MIN_NS                        0x32u /* established */
+#define AT29C040A_T_EC_MAX_US                        0x4e20u /* established */
 #define AT29C040A_T_ID_PAUSE_US                      0x2710u /* established */
 #define AT29C040A_T_OEHP_MIN_NS                      0x96u /* established */
 #define AT29C040A_T_WC_MAX_US                        0x2710u /* established */

@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "be7be5a3c9355542789633e66f32117def2bd5749b10b080c819738e292bca4a",
+ "input_sha256": "2d9298447343bae68545f6099feb9ea6351a2e12fd7edc1f8cc458730a68fc34",
  "schema": "defs-flat/1",
  "source": "devices/at29c040a/registers.toml",
  "profile": "public",
@@ -46,6 +46,13 @@
    "name": "cmd_5555.data",
    "hi": 7,
    "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "at29c040a",
+   "kind": "enum_value",
+   "name": "cmd_5555.data.chip_erase",
+   "value": 16,
    "grade": "established"
   },
   {
@@ -487,6 +494,14 @@
    "kind": "constant",
    "name": "T_DS_MIN_NS",
    "value": 50,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "at29c040a",
+   "kind": "constant",
+   "name": "T_EC_MAX_US",
+   "value": 20000,
    "count": 1,
    "grade": "established"
   },

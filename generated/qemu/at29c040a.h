@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 be7be5a3c9355542789633e66f32117def2bd5749b10b080c819738e292bca4a */
+/* input sha256 2d9298447343bae68545f6099feb9ea6351a2e12fd7edc1f8cc458730a68fc34 */
 /* Atmel AT29C040A 4-megabit 5-volt flash (512K x 8, 256-byte sectors): command
  * cycles, product identification, polling and timing (O2 system ROM) */
 /* Names are AT29C040A_*; name source: ours (each register names its own source,
@@ -11,8 +11,8 @@
  * toggle bit, boot block lockout, software data protection, product
  * identification) to our prefixes; the command register names are our coinage
  * from their addresses; the size, address and timing names join AT29C040A_ to
- * the data sheet's tBLC, tWC, tWP, tAS, tAH, tDS, tDH, tWPH, tOEHP and tACC
- * with _MIN, _MAX, _US and _NS added by us). */
+ * the data sheet's tBLC, tWC, tWP, tAS, tAH, tDS, tDH, tWPH, tOEHP, tACC and
+ * the application note's tEC with _MIN, _MAX, _US and _NS added by us). */
 #ifndef HW_AT29C040A_REGS_H
 #define HW_AT29C040A_REGS_H
 
@@ -23,6 +23,7 @@ FIELD(AT29C040A_CMD_2AAA, DATA, 0, 8) /* established */
 
 REG8(AT29C040A_CMD_5555, 0x5555) /* established; name source: ours */
 FIELD(AT29C040A_CMD_5555, DATA, 0, 8) /* established */
+#define AT29C040A_CMD_5555_DATA_CHIP_ERASE 16 /* established */
 #define AT29C040A_CMD_5555_DATA_SDP_DISABLE 32 /* established */
 #define AT29C040A_CMD_5555_DATA_BOOT_LOCKOUT 64 /* established */
 #define AT29C040A_CMD_5555_DATA_ERASE_PREFIX 128 /* established */
@@ -98,6 +99,7 @@ FIELD(AT29C040A_POLL, IO6_TOGGLE, 6, 1) /* established */
 #define AT29C040A_T_BLC_MAX_US 0x96u /* established */
 #define AT29C040A_T_DH_MIN_NS 0xau /* established */
 #define AT29C040A_T_DS_MIN_NS 0x32u /* established */
+#define AT29C040A_T_EC_MAX_US 0x4e20u /* established */
 #define AT29C040A_T_ID_PAUSE_US 0x2710u /* established */
 #define AT29C040A_T_OEHP_MIN_NS 0x96u /* established */
 #define AT29C040A_T_WC_MAX_US 0x2710u /* established */

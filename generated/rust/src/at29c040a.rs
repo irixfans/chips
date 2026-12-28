@@ -1,7 +1,7 @@
 // @generated from devices/at29c040a/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 be7be5a3c9355542789633e66f32117def2bd5749b10b080c819738e292bca4a
+// input sha256 2d9298447343bae68545f6099feb9ea6351a2e12fd7edc1f8cc458730a68fc34
 // Atmel AT29C040A 4-megabit 5-volt flash (512K x 8, 256-byte sectors): command cycles, product identification, polling and timing (O2 system ROM)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -35,6 +35,7 @@ pub mod enums {
         }
     }
     pub mod command_byte {
+        pub const CHIP_ERASE: u32 = 16; // established
         pub const SDP_DISABLE: u32 = 32; // established
         pub const BOOT_LOCKOUT: u32 = 64; // established
         pub const ERASE_PREFIX: u32 = 128; // established
@@ -44,6 +45,7 @@ pub mod enums {
         pub const ID_EXIT: u32 = 240; // established
         #[derive(Debug, Clone, Copy, PartialEq, Eq)]
         pub enum Value {
+            ChipErase,
             SdpDisable,
             BootLockout,
             ErasePrefix,
@@ -56,6 +58,7 @@ pub mod enums {
         impl Value {
             pub const fn from_raw(v: u32) -> Self {
                 match v {
+                    16 => Self::ChipErase,
                     32 => Self::SdpDisable,
                     64 => Self::BootLockout,
                     128 => Self::ErasePrefix,
@@ -68,6 +71,7 @@ pub mod enums {
             }
             pub const fn raw(self) -> u32 {
                 match self {
+                    Self::ChipErase => 16,
                     Self::SdpDisable => 32,
                     Self::BootLockout => 64,
                     Self::ErasePrefix => 128,
@@ -216,6 +220,7 @@ pub const T_AS_MIN_NS: u32 = 0xa; // established
 pub const T_BLC_MAX_US: u32 = 0x96; // established
 pub const T_DH_MIN_NS: u32 = 0xa; // established
 pub const T_DS_MIN_NS: u32 = 0x32; // established
+pub const T_EC_MAX_US: u32 = 0x4e20; // established
 pub const T_ID_PAUSE_US: u32 = 0x2710; // established
 pub const T_OEHP_MIN_NS: u32 = 0x96; // established
 pub const T_WC_MAX_US: u32 = 0x2710; // established

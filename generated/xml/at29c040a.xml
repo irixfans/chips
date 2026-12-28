@@ -2,9 +2,9 @@
 <!-- generated from devices/at29c040a/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 be7be5a3c9355542789633e66f32117def2bd5749b10b080c819738e292bca4a -->
+<!-- input sha256 2d9298447343bae68545f6099feb9ea6351a2e12fd7edc1f8cc458730a68fc34 -->
 <genxml unit="at29c040a" prefix="AT29C040A" title="Atmel AT29C040A 4-megabit 5-volt flash (512K x 8, 256-byte sectors): command cycles, product identification, polling and timing (O2 system ROM)" from="Atmel AT29C040A 4-megabit (512K x 8) 5-volt Only 256-Byte Sector Flash Memory datasheet, revision 0333I-FLASH-05/02">
-  <doc>The AT29C040A is a byte-wide parallel flash with no register file: its control surface is a set of unlock cycles written to two array addresses, one byte-load program cycle that erases and programs a 256-byte sector, a software product identification mode that overlays the identity bytes on the array, and two read-only status bits that report a running program cycle. This unit holds those as four byte spaces. The array space is the 19-bit address of the part, the command space is the 15-bit address (A14 to A0) that the unlock cycles decode, the id space is the array address seen while product identification mode is on, and the poll space is any address read during a program cycle. Grades: established means the Atmel data sheet states the value on the cited page; inferred means arithmetic on a stated value or the shipped IRIX O2 kernel's use of the part; unknown means no source read states it. The O2 flash controller bit and the flash window in the CPU's ROM region are in the MACE ISA unit, not here. Chip erase is an optional six-byte command whose sequence the data sheet defers to an application note that is not held, so no chip erase command is recorded.</doc>
+  <doc>The AT29C040A is a byte-wide parallel flash with no register file: its control surface is a set of unlock cycles written to two array addresses, one byte-load program cycle that erases and programs a 256-byte sector, a software product identification mode that overlays the identity bytes on the array, and two read-only status bits that report a running program cycle. This unit holds those as four byte spaces. The array space is the 19-bit address of the part, the command space is the 15-bit address (A14 to A0) that the unlock cycles decode, the id space is the array address seen while product identification mode is on, and the poll space is any address read during a program cycle. Grades: established means the Atmel data sheet states the value on the cited page; inferred means arithmetic on a stated value or the shipped IRIX O2 kernel's use of the part; unknown means no source read states it. The O2 flash controller bit and the flash window in the CPU's ROM region are in the MACE ISA unit, not here. Chip erase is an optional six-byte command whose sequence the data sheet defers to Atmel's Software Chip Erase application note, 0544B.</doc>
   <space name="array" unit="byte"/>
   <space name="command" unit="byte"/>
   <space name="id" unit="byte"/>
@@ -14,6 +14,7 @@
     <value name="locked" value="255" grade="established"/>
   </enum>
   <enum name="command_byte">
+    <value name="chip_erase" value="16" grade="established"/>
     <value name="sdp_disable" value="32" grade="established"/>
     <value name="boot_lockout" value="64" grade="established"/>
     <value name="erase_prefix" value="128" grade="established"/>
@@ -27,7 +28,7 @@
     <field name="data" start="0" size="8" type="uint" grade="established"/>
   </struct>
   <struct name="CMD_5555" size="1" grade="established" register="yes" offset="0x5555" access="w" space="command" reset="unknown">
-    <doc>The first, third, fourth and sixth cycle address of every software command, A14 to A0 = 5555. The cycle's data byte is the command. Each sequence starts with 0xaa here, then 0x55 to address 0x2aaa, then the third-cycle byte here. Enable software data protection is aa 55 a0 followed by a sector load; disable is aa 55 80 aa 55 20 followed by a sector load; product identification entry is aa 55 90 and exit is aa 55 f0; boot block lockout is aa 55 80 aa 55 40, then data 00 at address 0x00000 (lower block) or ff to address 0x7ffff (upper block), then 10 ms. All software program commands obey the sector program timing (datasheet page 3).</doc>
+    <doc>The first, third, fourth and sixth cycle address of every software command, A14 to A0 = 5555. The cycle's data byte is the command. Each sequence starts with 0xaa here, then 0x55 to address 0x2aaa, then the third-cycle byte here. Enable software data protection is aa 55 a0 followed by a sector load; disable is aa 55 80 aa 55 20 followed by a sector load; product identification entry is aa 55 90 and exit is aa 55 f0; boot block lockout is aa 55 80 aa 55 40, then data 00 at address 0x00000 (lower block) or ff to address 0x7ffff (upper block), then 10 ms; chip erase is aa 55 80 aa 55 10. All software program commands obey the sector program timing (datasheet page 3).</doc>
     <field name="data" start="0" size="8" type="command_byte" grade="established"/>
   </struct>
   <struct name="MANUFACTURER_CODE" size="1" grade="established" register="yes" offset="0x0" access="r" space="id" reset="0x1f">
@@ -82,6 +83,7 @@
   <constant name="T_BLC_MAX_US" value="0x96" grade="established"/>
   <constant name="T_DH_MIN_NS" value="0xa" grade="established"/>
   <constant name="T_DS_MIN_NS" value="0x32" grade="established"/>
+  <constant name="T_EC_MAX_US" value="0x4e20" grade="established"/>
   <constant name="T_ID_PAUSE_US" value="0x2710" grade="established"/>
   <constant name="T_OEHP_MIN_NS" value="0x96" grade="established"/>
   <constant name="T_WC_MAX_US" value="0x2710" grade="established"/>

@@ -201,7 +201,6 @@ Each entry carries a settled-unknown line naming what would settle it. They are 
 | O2 system ROM: which flash part and wiring each O2 revision uses. | README.md:382 | document or source audited: searched the Library for AT29C040A and O2 PROM documents (only our own O2 PROM datasheet and a stub). |
 | O2 system ROM: protection and boot-block lock state of a fitted flash. | README.md:384 | document or source audited: searched the Library for AT29C040A and O2 PROM documents (only our own O2 PROM datasheet and a stub). |
 | O2 system ROM: offset of a programmed image. | README.md:386 | document or source audited: searched the Library for AT29C040A and O2 PROM documents (only our own O2 PROM datasheet and a stub). |
-| AT29C040A chip erase. | README.md:388 | document or source audited: searched the Library for AT29C040A (no Atmel datasheet held). |
 | O2 system ROM: first fetch after reset. | README.md:390 | hardware audited: searched the Library for R10000 and O2 reset documents (none held; hardware only). |
 | Origin 300 NUMAlink module: the router chip identity and revision. | README.md:392 | document or source audited: searched the Library for Origin 300 NUMAlink module documents (none held). |
 | Origin 300 PCI expansion module: the BIC's silicon, slot data width and EEPROM. | README.md:394 | document or source audited: searched the Library for Origin 300 PCI expansion documents (none held). |

@@ -1,11 +1,11 @@
 <!-- generated from devices/at29c040a/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 be7be5a3c9355542789633e66f32117def2bd5749b10b080c819738e292bca4a -->
+<!-- input sha256 2d9298447343bae68545f6099feb9ea6351a2e12fd7edc1f8cc458730a68fc34 -->
 
 # Atmel AT29C040A 4-megabit 5-volt flash (512K x 8, 256-byte sectors): command cycles, product identification, polling and timing (O2 system ROM)
 
-The AT29C040A is a byte-wide parallel flash with no register file: its control surface is a set of unlock cycles written to two array addresses, one byte-load program cycle that erases and programs a 256-byte sector, a software product identification mode that overlays the identity bytes on the array, and two read-only status bits that report a running program cycle. This unit holds those as four byte spaces. The array space is the 19-bit address of the part, the command space is the 15-bit address (A14 to A0) that the unlock cycles decode, the id space is the array address seen while product identification mode is on, and the poll space is any address read during a program cycle. Grades: established means the Atmel data sheet states the value on the cited page; inferred means arithmetic on a stated value or the shipped IRIX O2 kernel's use of the part; unknown means no source read states it. The O2 flash controller bit and the flash window in the CPU's ROM region are in the MACE ISA unit, not here. Chip erase is an optional six-byte command whose sequence the data sheet defers to an application note that is not held, so no chip erase command is recorded.
+The AT29C040A is a byte-wide parallel flash with no register file: its control surface is a set of unlock cycles written to two array addresses, one byte-load program cycle that erases and programs a 256-byte sector, a software product identification mode that overlays the identity bytes on the array, and two read-only status bits that report a running program cycle. This unit holds those as four byte spaces. The array space is the 19-bit address of the part, the command space is the 15-bit address (A14 to A0) that the unlock cycles decode, the id space is the array address seen while product identification mode is on, and the poll space is any address read during a program cycle. Grades: established means the Atmel data sheet states the value on the cited page; inferred means arithmetic on a stated value or the shipped IRIX O2 kernel's use of the part; unknown means no source read states it. The O2 flash controller bit and the flash window in the CPU's ROM region are in the MACE ISA unit, not here. Chip erase is an optional six-byte command whose sequence the data sheet defers to Atmel's Software Chip Erase application note, 0544B.
 
 Unit `at29c040a`, macro prefix `AT29C040A`.
 Default source: Atmel AT29C040A 4-megabit (512K x 8) 5-volt Only 256-Byte Sector Flash Memory datasheet, revision 0333I-FLASH-05/02.
@@ -43,11 +43,11 @@ The second and fifth cycle address of every software command, A14 to A0 = 2aaa, 
 
 ### Register `cmd_5555`
 
-The first, third, fourth and sixth cycle address of every software command, A14 to A0 = 5555. The cycle's data byte is the command. Each sequence starts with 0xaa here, then 0x55 to address 0x2aaa, then the third-cycle byte here. Enable software data protection is aa 55 a0 followed by a sector load; disable is aa 55 80 aa 55 20 followed by a sector load; product identification entry is aa 55 90 and exit is aa 55 f0; boot block lockout is aa 55 80 aa 55 40, then data 00 at address 0x00000 (lower block) or ff to address 0x7ffff (upper block), then 10 ms. All software program commands obey the sector program timing (datasheet page 3).
+The first, third, fourth and sixth cycle address of every software command, A14 to A0 = 5555. The cycle's data byte is the command. Each sequence starts with 0xaa here, then 0x55 to address 0x2aaa, then the third-cycle byte here. Enable software data protection is aa 55 a0 followed by a sector load; disable is aa 55 80 aa 55 20 followed by a sector load; product identification entry is aa 55 90 and exit is aa 55 f0; boot block lockout is aa 55 80 aa 55 40, then data 00 at address 0x00000 (lower block) or ff to address 0x7ffff (upper block), then 10 ms; chip erase is aa 55 80 aa 55 10. All software program commands obey the sector program timing (datasheet page 3).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7:0 | `data` | established | command_byte (sdp_disable=32, boot_lockout=64, erase_prefix=128, id_enter=144, sdp_enable=160, unlock=170, id_exit=240) | Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, pages 10 and 12 | The command byte written in a command cycle. |
+| 7:0 | `data` | established | command_byte (chip_erase=16, sdp_disable=32, boot_lockout=64, erase_prefix=128, id_enter=144, sdp_enable=160, unlock=170, id_exit=240) | Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, pages 10 and 12 | The command byte written in a command cycle. |
 
 ### Register `manufacturer_code`
 
@@ -99,6 +99,7 @@ Data bytes written to the command address 0x5555 in the software command sequenc
 
 | Label | Value | Grade | Source |
 |---|---|---|---|
+| `chip_erase` | 16 | established | Atmel Software Chip Erase application note, 0544B, page 1 |
 | `sdp_disable` | 32 | established | Atmel AT29C040A 4-megabit (512K x 8) 5-volt Only 256-Byte Sector Flash Memory datasheet, revision 0333I-FLASH-05/02 |
 | `boot_lockout` | 64 | established | Atmel AT29C040A 4-megabit (512K x 8) 5-volt Only 256-Byte Sector Flash Memory datasheet, revision 0333I-FLASH-05/02 |
 | `erase_prefix` | 128 | established | Atmel AT29C040A 4-megabit (512K x 8) 5-volt Only 256-Byte Sector Flash Memory datasheet, revision 0333I-FLASH-05/02 |
@@ -144,6 +145,7 @@ Data bytes written to the command address 0x5555 in the software command sequenc
 | `T_BLC_MAX_US` | 0x96 | established | Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, pages 2 and 9 | Byte load cycle time: each byte must have its write-low edge within 150 us of the previous byte's write-high edge, or the load period ends and the internal programming period starts. |
 | `T_DH_MIN_NS` | 0xa | established | Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, pages 8, 9 and 11 | Data and OE hold, at least 10 ns. |
 | `T_DS_MIN_NS` | 0x32 | established | Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, pages 8 and 9 | Data setup, at least 50 ns. |
+| `T_EC_MAX_US` | 0x4e20 | established | Atmel Software Chip Erase application note, 0544B, page 1 | Chip erase cycle time, at most 20 ms. |
 | `T_ID_PAUSE_US` | 0x2710 | established | Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, page 12 | Pause after the product identification entry or exit sequence, and after each lockout write: 10 ms. |
 | `T_OEHP_MIN_NS` | 0x96 | established | Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, page 11 | OE high pulse for toggle bit polling, at least 150 ns, met by the toggling input. |
 | `T_WC_MAX_US` | 0x2710 | established | Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, pages 1 and 9 | Write cycle time: the sector erase and program completes within 10 ms of the last byte load (page 9 waveform). Reads during the cycle are polls. |

@@ -1,6 +1,8 @@
 # AT29C040A: byte-load program cycle, polling and block locks
 
-Status: transcribed from the published Atmel datasheet and checked against the PDF (SHA-256 `7ab4ab1a1f0ab72b9b868464a53df8dea64dbeadda2d56a676d6beef7e7c92a7`, the digikey-hosted copy, now held in the Library under the same hash). Every page citation below was checked. Also called the O2 system PROM flash, the boot flash, the 29C040A or "flash PROM" (512 KiB, 4 Mbit, socketed at U203 on the photographed boards). The part has no register file, but its command cycles, identity bytes, polling bits and
+Names askers use: AT29C040A, 29C040A, the O2 system PROM flash, boot flash, boot ROM, "flash PROM", the Atmel flash at U203, QEMU `sgi-o2-rom` and `rom-at29c040a`. It is 4 Mbit (512 KiB).
+
+Status: transcribed from the published Atmel datasheet and checked against the PDF (SHA-256 `7ab4ab1a1f0ab72b9b868464a53df8dea64dbeadda2d56a676d6beef7e7c92a7`, the digikey-hosted copy, now held in the Library under the same hash). Every page citation below was checked. The part has no register file, but its command cycles, identity bytes, polling bits and
 timing are mapped in `devices/at29c040a/registers.toml` (reference `devices/at29c040a/registers.md`, QEMU header `generated/qemu/at29c040a.h`). Two published O2 board photographs show it at U203 (inferred; see
 [prom-rom.md](../../software/firmware/ip32/prom-rom.md)). The base board note in [baseio.md](../baseio/README.md) records an AMD AM29LV800B
 on a different board instead.
@@ -41,7 +43,7 @@ Source: Atmel, *AT29C040A: 4-megabit (512K x 8), 5-volt only, 256-byte sector Fl
 
 The datasheet therefore gives no single guaranteed result for a sector that is only partly loaded. A
 measurement on a physical part, or a later revision of the datasheet that resolves the contradiction,
-would settle it. No O2 software depends on it: the kernel writer loads all 256 positions of each sector and the
+would settle it; `0333E` and `0333K` do not ([revision differences](#revision-differences)). No O2 software depends on it: the kernel writer loads all 256 positions of each sector and the
 diagnostic writes a whole sector back. The one partial load found is the last sector of the PROM's writes of a `0x3f0`
 `env` segment, which leaves 16 bytes unloaded past the segment end and below `post1` at `0x4400`
 ([pacing](#how-the-o2-prom-paces-its-sector-loads)). Anything that models the
@@ -75,17 +77,25 @@ choice, not a measured result.
   address bits A14 to A0. Once enabled, protection survives power transitions. The prefix is drawn on page 10. Page 3 says a protected write without the command sequence still polls and leaves
   the data unchanged.
 - Disable: write `0xaa` to `0x5555`, `0x55` to `0x2aaa`, `0x80` to `0x5555`, `0xaa` to `0x5555`, `0x55` to
-  `0x2aaa` and `0x20` to `0x5555`, then a sector load (p. 10).
+  `0x2aaa` and `0x20` to `0x5555`, then a load of all 256 bytes of a sector (p. 10).
+- Protection covers every sector and stays on until the disable sequence (p. 3).
 
 ## Software identification (established, transcribed)
 
 - Enter: write `0xaa` to `0x5555`, `0x55` to `0x2aaa` and `0x90` to `0x5555`, then wait 10 milliseconds (pp. 5
   and 12).
 - Reads at `0x00000` and `0x00001` return manufacturer `0x1f` and device `0xa4`.
-- Exit: write `0xf0` to `0x5555`, then wait 10 milliseconds (pp. 5 and 12).
+- Exit: write `0xaa` to `0x5555`, `0x55` to `0x2aaa` and `0xf0` to `0x5555`, then wait 10 milliseconds
+  (p. 12).
 - The board photographs do not show this mode or its use on an O2.
 - Hardware mode (established, p. 5): with `A1` to `A18` low and 12.0 V (plus or minus 0.5 V) on `A9`, `A0` selects the manufacturer code (low) or the device code (high). An external programmer can use it (p. 3).
 - Device code use (established, p. 3): system software can read the device code and pick the sector size for program operations, so one board can take 256 Kbit to 4 Mbit parts.
+
+## Boot block lockout sequence (established, p. 12)
+
+Write `0xaa` to `0x5555`, `0x55` to `0x2aaa`, `0x80` to `0x5555`, `0xaa` to `0x5555`, `0x55` to `0x2aaa` and `0x40` to
+`0x5555`. The seventh write picks the block: `0x00` to address `0x00000` locks the lower one, `0xff` to `0x7ffff` the
+upper. Then wait 10 milliseconds. The datasheet gives no command that unlocks a block.
 
 ## Register map
 
@@ -177,12 +187,23 @@ The loop therefore does not reach 150 microseconds: reaching it would take 13 to
 
 **DATA polling and the toggle bit** (established for the code): the only poll is the whole-byte equality of the one read-back after a full sector, which acts as DATA polling on the last loaded byte once the cycle has started (inferred, as for the kernel above: the part returns I/O7 complemented until done). The code never reads twice at one address for the toggle bit I/O6, and it has no minimum wait other than the spin. A partial last sector gets no read-back at all.
 
-## Chip erase (unknown)
+## Chip erase
 
-- Atmel calls chip erase an optional six-byte command and refers its details to a separate application note
-  (p. 3). This datasheet does not give the sequence, so none is recorded here. Atmel adds that a boot block lockout on
-  either block disables chip erase (p. 4). None of the O2 flash-writing code read (kernel routine, PROM writer, diagnostic) issues it. Unknown: the six bytes; would be settled by
-  the Atmel Software Chip Erase application note, which no Library search found.
+The datasheet calls chip erase an optional six-byte command and refers to Atmel's *Software Chip Erase* application
+note (p. 3). The note read is `0544B`, 10/98, 3 pages (SHA-256
+`7ea4b89afad826ed5fc63c34492e6dd17af98cfb0a22abf1e7dc4b6e2cae0a0c`, Microchip-hosted `doc0544.pdf`). It is written for
+Atmel's byte-wide parallel parts and does not name the AT29C040A. flashrom's `AT29C040A` entry erases the part with the
+same JEDEC chip erase (`flashchips/atmel.c` at commit `a0e66b88`, marked untested there).
+
+- **Sequence** (established): `0xaa` to `0x5555`, `0x55` to `0x2aaa`, `0x80` to `0x5555`, `0xaa` to `0x5555`, `0x55` to
+  `0x2aaa`, `0x10` to `0x5555` (note p. 1).
+- **Effect** (established): every byte becomes `0xff`. The erase times itself, at most 20 ms (`tEC`), and no byte may
+  be loaded until it ends. Software data protection stays enabled afterwards (note p. 1).
+- **Locks** (established, datasheet p. 4): a lockout on either boot block disables chip erase.
+- **Polling** (established, datasheet p. 3): I/O6 toggles on successive reads during an erase. What I/O7 reads is
+  unknown; a read of a physical part would settle it.
+
+None of the O2 flash-writing code read (kernel routine, PROM writer, diagnostic) issues it.
 
 ## Reset and power-on state
 
@@ -230,6 +251,13 @@ The loop therefore does not reach 150 microseconds: reaching it would take 13 to
 - With the MACE write enable clear, byte writes never reach the part (MACE specification, Table 54, p. 124 and section 5.5,
   p. 133; established).
 
+Cases no revision of the datasheet covers, each unknown and settled only by trying it on a physical part:
+
+- A wrong address or data in the second or third prefix byte: whether the bytes already written are lost, loaded or
+  programmed. The prefix bytes obey the byte-load timing (p. 3), but what a late one does is not stated.
+- A load after the enable prefix with fewer than 256 bytes: whether protection still turns on.
+- A byte of `0xaa` to `0x5555` in the middle of a sector load: data or the start of a command.
+
 ## Timing and ordering
 
 - Byte loads: write pulse at least 90 ns, pulse high at least 100 ns, address setup 10 ns and hold 50 ns, data setup 50 ns and
@@ -244,14 +272,20 @@ The loop therefore does not reach 150 microseconds: reaching it would take 13 to
 
 ## Revision differences
 
-- The datasheet revision held, `0333I-FLASH-05/02`, is the only one. Four speed grades (90, 120, 150, 200 ns), commercial and
+- `0333I-FLASH-05/02` is the revision cited on this page. `0333E` (9/97, SHA-256
+  `75fe308b266b4c45d16a88fc90b23e24eb0d6b827aaa62c8d0223bb8c460ca53`) and `0333K` (2/05, SHA-256
+  `cd3d9ccbb2db644857dd6cc77fba81ce8f87b13500d7a546ee60c85b6beecdea`) give the same 150 microsecond window, 10 ms
+  write cycle, identity bytes, command sequences and unloaded-byte contradiction (established). `0333E` offers 100, 120
+  and 150 ns grades and prints the upper lockout addresses as `0xfffff` and `0xffff2`, outside a 19-bit part; later
+  revisions read `0x7ffff` and `0x7fff2`.
+- Four speed grades (90, 120, 150, 200 ns), commercial and
   industrial ranges and three packages (PLCC, PDIP, TSOP) differ in access time, standby current and package only (pp. 6 and 13).
   The photographed O2 parts are the 120 ns and 150 ns TSOP grades: the markings on two published board photographs read `12TC` and `15TC`, and the ordering table (p. 13) gives those suffixes as the 120 ns and 150 ns TSOP parts (inferred from the photograph readings, see [prom-rom.md](../../software/firmware/ip32/prom-rom.md)). The datasheet gives one identity pair for all grades (p. 5).
 - The "not recommended for new designs" footnote on pp. 5, 6 and 13 marks the 200 ns grade only (`AT29C040A-20`, shaded in the
   operating-range table, the AC read table and the ordering table; read from the page images). The 90, 120 and 150 ns grades,
   including the photographed `-12TC` and `-15TC` parts, are not marked. (established)
-- Unknown: differences between this revision and the earlier datasheets or an older die; would be settled by an earlier Atmel
-  datasheet revision or a product change notice, none of which is held.
+- Unknown: behaviour differences between die revisions; would be settled by an Atmel product change notice, none of
+  which is held.
 
 ## Errata and driver workarounds
 
@@ -295,7 +329,7 @@ The loop therefore does not reach 150 microseconds: reaching it would take 13 to
 | register map | [Register map](#register-map) |
 | reset values | [Reset and power-on state](#reset-and-power-on-state) |
 | bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
-| interrupts | Not applicable: the part has no interrupt or ready pin (pin list, Atmel AT29C040A datasheet 0333I-FLASH-05/02, p. 1, Library `library/cache/asic/at29c040a-datasheet.pdf`: no ready or interrupt pin among the pins); the end of a program cycle is found by polling |
+| interrupts | Not applicable: the part has no interrupt or ready pin (pin list, Atmel AT29C040A datasheet 0333I-FLASH-05/02, p. 1: no ready or interrupt pin among the pins); the end of a program cycle is found by polling |
 | DMA and descriptor formats | Not applicable: a byte-wide memory part with no bus master; any DMA to the ROM window is MACE's |
 | byte order | Not applicable: the part is 512K by 8 and moves one byte per cycle (p. 1); MACE splits the CPU's wider reads into byte cycles and accepts only single-byte writes (MACE p. 133; [prom-rom.md](../../software/firmware/ip32/prom-rom.md#flash-access-established-mace-p-133)). What it does with a wider write is unknown ([Board wiring](#board-wiring)) |
 | error behaviour | [Error behaviour](#error-behaviour) |
@@ -311,7 +345,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 2968f71f4f19 on 2026-12-24: 7 gaps fixed, 15 hardware-only, 15 model approximations listed below. Partial: whether a read inside a byte-load window also ends the window; whether a write during a program cycle is ignored, corrupts it or restarts the load; what a load to another sector does to a partly loaded sector; whether a locked block's program attempt polls; whether I/O7 at other addresses is true data during a cycle; the wiring of CE, OE, WE and the upper address lines on any board; the upper boot block lockout state of a fitted part.
+Last read at b113a32a2558 on 2026-12-28: 5 gaps fixed, 19 hardware-only, 17 model approximations listed below. Hardware only: whether a read inside a byte-load window also ends the window; whether a write during a program cycle is ignored, corrupts it or restarts the load; what a load to another sector does to a partly loaded sector; a repeated or `0xff` load; unloaded bytes of a partial load; a broken or late command prefix; a partial load after the enable prefix; a command byte during a load; whether a locked block's program attempt polls; which data a protected write polls; whether I/O7 at other addresses is true data during a cycle, and during a chip erase; whether A15 to A18 matter in a command cycle; identity reads at other addresses; the read mode at power-up; die differences and errata; MACE's handling of a wide write; the wiring of CE, OE, WE, the upper address lines and the write gate on any board; the protection and lockout state of a fitted part.
 
 - Unloaded bytes of a partly loaded sector read `0xff`; the datasheet says `0xff` on p. 2 and indeterminate on p. 9.
 - The 150 microsecond load gap is not timed; a load ends only on a guest read, a byte for another sector or an emulator exit with the write enable clear.
@@ -323,7 +357,9 @@ Last read at 2968f71f4f19 on 2026-12-24: 7 gaps fixed, 15 hardware-only, 15 mode
 - A protected write without the prefix polls with I/O7 the complement of the written byte.
 - During a cycle, reads at addresses other than the last loaded byte return the stored array bytes with I/O6 toggling.
 - A locked boot block drops programs, logged as a guest error, and does not poll.
-- Software identification, the disable sequence and the lockout sequence are refused at their third byte with a bus error, and the identity reads are not modelled.
+- Software identification, chip erase, the disable sequence and the lockout sequence are refused at their third byte with a bus error, and the identity reads are not modelled.
+- A multi-byte read during a cycle flips I/O6 once and shows one level in every byte; a part read a byte at a time would alternate.
+- A byte of `0xaa` to `0x5555` during a load is stored as data.
 - The 12 V hardware identification mode, the OE, CE and WE program inhibits and the 15 ns noise filter are not modelled.
 - A partial load that follows the enable prefix turns protection on when it completes, and a prefix mismatch loses the prefix bytes already written.
 - A multi-byte write to the flash window is refused with a bus error.
