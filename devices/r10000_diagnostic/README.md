@@ -2,7 +2,7 @@
 
 This page covers the CP0 register 22 of the MIPS R10000 family, the branch diagnostic register: its field positions as the R10000 and R12000 manuals give them, the R12000 changes, what the Linux driver does with it, and what is unknown for the R14000 and R16000. The constants are in [devices/r10000_diagnostic/registers.toml](registers.toml), generated to [devices/r10000_diagnostic/registers.md](registers.md). Nothing here was read from silicon or from a running machine.
 
-Also searched as: CP0 register 22, branch diagnostic register, branch prediction table, BPT, branch return cache, BRC, BTAC, branch target address cache, global history, ghistory, R12K branch diagnostic, `r12k_bdiag`, ITLB miss counter, branch prediction mode.
+Also searched as: CP0 register 22, C0_Diag, C0_BRDIAG, BrDiag, COP_0_DIAG (that name in the BSD headers, used there for Loongson), branch diagnostic register, branch prediction table, BPT, branch return cache, BRC, BTAC, branch target address cache, global history, ghistory, R12K branch diagnostic, `r12k_bdiag`, ITLB miss counter, branch prediction mode.
 
 The family covers the R10000, R12000, R14000 and R16000. The identity word that tells the R14000 from the R16000 is in [devices/r10000_identity/README.md](../r10000_identity/README.md).
 
@@ -60,6 +60,7 @@ No cited manual describes the Diagnostic register on the R14000 or R16000. What 
 
 Every access to CP0 register 22 in the held images was found by scanning all executable sections for `mfc0`, `mtc0`, `dmfc0` and `dmtc0` of register 22. The scan included the compressed segments of the IP27 6.156, IP35 6.210 and IO6 6.156 PROMs and the three CPU PROM payloads (IP19, IP21, IP25) of the 1996 IO4 PROM 4.21. Established for all of it (disassembly, not a hardware measurement).
 
+- **Standalone diagnostics.** The held IP30 and IP32 `ide` and `symmon` programs have no access to register 22 in their ELF code; the same scan finds their Status register moves. So no diagnostic there writes and reads back the register (established, instruction scan).
 - **IRIX 6.5.30 IP27 and IP30 kernels.** One read routine, one write routine and four setters that change BPMode only (bits 17:16 read, cleared and set to 1, 0, 2 or 3 for `branch_prediction_off`, `_on`, `_taken` and `_fwd_not_taken`). The only writer of other bits is the `r12k_bdiag` handler described above, which touches the bits in `0x0f830000` and keeps the rest. In the IP27 kernel the machine-level reset routine (`mlreset`) calls one of the four setters according to a kernel variable (`r10k_bpmode`, zero in the shipped image, which selects `_on`, BPMode 0; values 1, 2 and 3 select `_fwd_not_taken`, `_off` and `_taken`) at its end, for the first processor (argument zero, after the master set-up) and for every later one (nonzero argument, which skips the set-up and goes straight to the dispatch). The dispatch has no other guard (established, disassembly of the IP27 kernel `mlreset` at `0xc0000000000260e0`, the dispatch at `0x26158` and `0x26184`; the argument's meaning matches the public IRIX 6.5.7 source). Earlier in the same routine it clears performance counters 2 and 3 when the processor implementation is `0x0e` or `0x0f`. Nothing in the IP30 kernel calls the four setters. No path writes BPOp, BPIdx, BPState or DBRC, and no other bit of the register is written.
 - **IRIX 6.5.30 IP35 kernel.** In the `IP35boot` objects and archives the only writes of register 22 are in `kernel.o`: `write_branch_diag` and the four BPMode setters described under [R14000 and R16000](#r14000-and-r16000). The `r12k_bdiag` handler's call in `os.a` member `subr.o` (`0xd30`) is the only relocation against `write_branch_diag`, and no relocation names a setter, so unlike the IP27 kernel nothing here calls them (established, instruction scan and relocation tables).
 - **PROMs.** The IP27 and IP35 PROMs each hold one 64-bit move to and from register 22 as an entry in a table of per-register accessors (one entry for every CP0 register number), not a use specific to this register. In the IP35 PROM (build 6.210) all twelve calls to the read accessor pass a constant, 9, 12, 13, 15, 16 or 30, and both calls to the write accessor pass 9 and 12; no call passes 22. In the IP27 PROM (build 6.156) the read accessor has fourteen direct calls, all constants 9, 12, 13, 15, 16 or 30 except two that pass a register number received as an argument, and the write accessor has two, register 12 and one passing a received number. Those two wrappers are reached only through a function pointer (no direct call to them exists), so the numbers they receive were not traced further, and whether the IP27 PROM can ever pass 22 is unknown; a trace of that pointer's callers, or a PROM console session that reads register 22 by number, would settle it (established for the constants, disassembly). The IP30 and IP32 PROMs, the IO6 PROM and the IO4 PROM's three CPU payloads contain no access to register 22.
@@ -67,7 +68,7 @@ Every access to CP0 register 22 in the held images was found by scanning all exe
 
 ## Field map
 
-The register is 64 bits wide (bits 63:52 and 47:32 reserved zero) and is read and written with the 64-bit coprocessor moves. Fields from the NEC manual's Figure 11-21 and Table 11-18 (printed pp. 235-236), established for the R10000 and R12000 unless marked:
+The register is 64 bits wide (bits 63:52 and 47:32 reserved zero). See [Moves and access](#moves-and-access) for the move instructions. Fields from the NEC manual's Figure 11-21 and Table 11-18 (printed pp. 235-236), established for the R10000 and R12000 unless marked:
 
 | Bits | Field | Meaning |
 | --- | --- | --- |
@@ -96,9 +97,17 @@ Reserved bits read zero and must be written zero.
 - **Table size.** The branch prediction table has 512 two-bit entries on the R10000 (NEC manual, Appendix A.12, p. 342) and 2,048 on the R12000 (Appendix B.9, p. 351). Established; the nine- and eleven-bit index fields match these sizes.
 - **R12000 global history.** Bit 26 set uses all eight bits of the global-history register; clear, bits 25:23 give how many bits are used, and all four bits zero disables it. The history records taken or not taken for recent branches and is XOR-ed with the branch PC to index the table. Bit 27 set disables the BTAC, which supplies the target of fixed-address branches and jumps to cut the fetch penalty. Established (p. 237).
 
+## Moves and access
+
+- **32-bit and 64-bit moves.** IRIX and Linux both use the 32-bit `mfc0` and `mtc0`. Every field a write can change is below bit 32, so nothing is lost on the write side. ITLBM, at bits 51:48, is visible only to `dmfc0`; `mfc0` returns bits 31:0 sign-extended, as for other 64-bit CP0 registers, so a set BSIdx bit 31 fills the upper half. Inferred.
+- **Privilege.** It is a CP0 register: a move in User or Supervisor mode with Status CU0 clear takes a Coprocessor Unusable exception. Established (R10000 manual p. 352).
+- **Which writes operate on the table.** BPOp has no idle value and the format has no start bit, so each write of the register runs the operation its BPOp bits name: 00 loads BPState from the entry, overwriting the BPState value written with it, and 01 to 11 change the table. That includes a read-modify-write that only means to change BPMode or bits 27:23, as IRIX does, if BPOp reads back as stored. Inferred from the field layout; the manual does not say. On a part, writing an entry, then writing only a new BPMode with BPOp still 01 and another BPState, then reading the entry would settle it.
+- **State encoding.** 00 is strongly not taken and 11 strongly taken (the line operations say so, NEC p. 236, established). The other two states are weakly not taken and weakly taken (NEC Appendix A.12, p. 342, names the four); 01 being the weakly-not-taken one is inferred from a 2-bit counter's ordering.
+
 ## Reset, access order and the table-read delay
 
 - **Reset.** A cold reset sets the branch prediction bits to 0 (R10000 manual p. 336, the Cold Reset exception's list of defined registers). BPMode is 00 at reset (NEC p. 236); ITLBM is undefined during reset. Established for the R10000 and R12000; the R14000 and R16000 are unknown, as below. The same list leaves every other register field undefined at cold reset, so the reset state of DBRC, BSIdx, BRCV, BRCW, BRCH and MP is unknown, and so is that of BPOp, BPIdx and BPState unless the list's "branch prediction bits" covers them, which it does not say; a read at cold reset, before any firmware write, on an R10000 or R12000 part would settle it.
+- **Soft reset and NMI.** The manual's Soft Reset exception (R10000 manual p. 337) initialises only the state needed to run the handler and lists no Diagnostic field, so the register and the table keep their contents. Inferred. Reading BPMode and a written table entry after a soft reset would settle it.
 - **Two ways to read the table.** (1) Put `mfc0` of the register in the delay slot of the conditional branch: it returns the predicted next state from the branch stacks before the table updates. (2) Write the index and the read operation with `mtc0`; the write graduates once complete, but the data can arrive late because the register has lower priority for the table than instruction fetch, so the value read may not match the table. To read the real table state, follow the write with a register jump (to a register other than r31) to a following label, then `mfc0`; the jump gives the register priority. Established (NEC manual p. 237).
 - **Errors.** The manual names no exception for this register. Reserved bits must be written as zero and return zero when read (NEC p. 236, Table 11-18, established), so a one written to a reserved bit does not read back; the manual names no other effect of such a write. It also says the functions are local and subject to change without notice.
 
@@ -111,9 +120,9 @@ Reserved bits read zero and must be written zero.
 | bring-up sequence | The manual gives no start-up sequence; its only sequence is the table access in [Reset, access order and the table-read delay](#reset-access-order-and-the-table-read-delay). What software writes at start-up is in [What shipped code writes](#what-shipped-code-writes) (IRIX `mlreset`) and [R14000 and R16000](#r14000-and-r16000) (Linux and IRIX control-bit writes) |
 | interrupts | Not applicable: the register raises no interrupt and has no interrupt bit |
 | DMA and descriptor formats | Not applicable: a processor register, not a bus master |
-| byte order | Not applicable: a 64-bit coprocessor register moved with mfc0 and mtc0, with no memory byte order |
-| error behaviour | [Reset, access order and the table-read delay](#reset-access-order-and-the-table-read-delay) (the Errors item) |
-| timing and ordering | [Reset, access order and the table-read delay](#reset-access-order-and-the-table-read-delay) |
+| byte order | Not applicable: a coprocessor register with no memory byte order; [Moves and access](#moves-and-access) gives the 32-bit and 64-bit views |
+| error behaviour | [Reset, access order and the table-read delay](#reset-access-order-and-the-table-read-delay) (the Errors item), [Moves and access](#moves-and-access) (privilege) |
+| timing and ordering | [Reset, access order and the table-read delay](#reset-access-order-and-the-table-read-delay), [Moves and access](#moves-and-access) |
 | revision differences | [Changes on the R12000](#changes-on-the-r12000), [R14000 and R16000](#r14000-and-r16000) |
 | software expectations | [R14000 and R16000](#r14000-and-r16000) |
 | pixel formats and arithmetic | Not applicable: the register holds branch-predictor control and state, not pixels or numbers |
@@ -125,12 +134,25 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 2968f71f4f19 on 2026-12-24: 4 gaps fixed, 3 hardware-only, 7 model approximations listed below. Partial: whether DBRC is writable on an R10000 or R12000; whether R12000 bits 27:23 read back as written; the R14000 branch-table index width and whether it keeps bit 27; the R16000 branch-table index width; the R16000 reset value.
+Last read at 80c5a144c5b1 on 2026-12-28: 5 gaps fixed, 6 hardware-only, 9 model approximations listed below.
 
-- R10000 and R14000 DBRC (bit 22) is read-only in the QEMU model; the page leaves its writability unknown.
-- R12000 bits 27, 25:23 and 22 are read-only in the QEMU model, though the manual defines 27:23 as controls and IRIX writes them.
-- R14000 has a 512-entry table and writable bit 26 in the QEMU model; its layout is unknown.
-- R16000 has a 512-entry table and write mask 0x0403CFFB in the QEMU model; its index width is unknown.
-- R16000 resets to zero in the QEMU model; no source gives its reset value.
-- The QEMU model returns a table read at once; the manual says the data can arrive late (printed p. 237).
-- The QEMU model never updates ITLBM, BSIdx, BRCV, BRCW, BRCH or MP, which the manual says the processor updates.
+Hardware-only gaps, each with the test or document that would settle it in the text above:
+
+- which of BPOp, BPIdx, BPState, DBRC and the R12000 bits 27:23 a write changes on an R10000 or R12000;
+- the R14000 branch-table index width, and whether it keeps bit 27 and the history count;
+- the R16000 branch-table index width and writable bits;
+- reset values the manual leaves undefined, and the R14000 and R16000 reset value;
+- whether every write runs the table operation;
+- what survives a soft reset.
+
+The QEMU model (`sgi-origami` at b9ee65669ee1) differs or assumes as follows.
+
+- R10000 and R14000 DBRC (bit 22) is read-only in the model; the page leaves its writability unknown.
+- R12000 bits 27, 25:23 and 22 are read-only in the model, though the manual defines 27:23 as controls and IRIX writes them.
+- R14000 has a 512-entry table and writable bit 26 in the model; its layout is unknown.
+- R16000 has a 512-entry table and write mask 0x0403CFFB in the model; its index width is unknown.
+- R16000 resets to zero in the model; no source gives its reset value.
+- The model returns a table read at once; the manual says the data can arrive late (printed p. 237).
+- The model never updates ITLBM, BSIdx, BRCV, BRCW, BRCH or MP, which the manual says the processor updates.
+- The model runs the BPOp operation on every write, which is inferred.
+- The model predicts no branches, so BPMode, DBRC, the history bits and BTAC disable are stored only, where writable, with no effect.
