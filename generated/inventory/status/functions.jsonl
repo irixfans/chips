@@ -76,7 +76,7 @@
 {"doc":"","grade":"named-only","row":190,"section":"","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":191,"section":"Graded register table","state":"To do"}
 {"doc":"devices/pic1/README.md#parity-and-errors","grade":"named-only","row":192,"section":"Parity and errors","state":"To do"}
-{"doc":"devices/r3000/README.md#identity","grade":"named-only","row":194,"section":"Identity","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":194,"section":"What software keys on (established)","state":"To do"}
 {"doc":"devices/r3000/README.md#reset-values","grade":"named-only","row":195,"section":"Reset values","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":196,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":197,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -225,6 +225,7 @@
 {"doc":"devices/crime/README.md#probe-sequence-how-the-kernel-learns-that-an-uncached-access-failed","grade":"named-only","row":719,"section":"Probe sequence (how the kernel learns that an uncached access failed)","state":"To do"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":720,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":721,"section":"1. What the shipped kernel does (established code)","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#behaviour-by-part-refused-uncached-stores-and-cache-operations","grade":"named-only","row":722,"section":"Behaviour by part: refused uncached stores and CACHE operations","state":"To do"}
 {"doc":"","grade":"named-only","row":723,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":728,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":730,"section":"","state":"To do"}
@@ -339,7 +340,7 @@
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":1075,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":1076,"section":"Graded register table","state":"To do"}
 {"doc":"devices/pic1/README.md#parity-and-errors","grade":"named-only","row":1077,"section":"Parity and errors","state":"To do"}
-{"doc":"devices/r3000/README.md#identity","grade":"named-only","row":1079,"section":"Identity","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":1079,"section":"What software keys on (established)","state":"To do"}
 {"doc":"devices/r3000/README.md#reset-values","grade":"named-only","row":1080,"section":"Reset values","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":1081,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":1082,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -470,6 +471,7 @@
 {"doc":"devices/divo/README.md#1-identity","grade":"named-only","row":1374,"section":"1. Identity","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":1378,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":1381,"section":"1. What the shipped kernel does (established code)","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#behaviour-by-part-refused-uncached-stores-and-cache-operations","grade":"named-only","row":1382,"section":"Behaviour by part: refused uncached stores and CACHE operations","state":"To do"}
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":1383,"section":"1. What the shipped kernel does (established code)","state":"To do"}
 {"doc":"devices/r3000/README.md#software-expectations","grade":"named-only","row":1393,"section":"Software expectations","state":"To do"}
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":1409,"section":"1. What the shipped kernel does (established code)","state":"To do"}
@@ -644,7 +646,7 @@
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":1897,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":1899,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":1900,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"devices/r3000/README.md#identity","grade":"named-only","row":1905,"section":"Identity","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":1905,"section":"What software keys on (established)","state":"To do"}
 {"doc":"devices/r3000/README.md#reset-values","grade":"named-only","row":1906,"section":"Reset values","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":1909,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/config-write-timing.md#21-irix-mlreset0-6530-and-6522-e","grade":"named-only","row":1910,"section":"2.1 IRIX: `mlreset(0)`, 6.5.30 and 6.5.22 (E)","state":"To do"}
@@ -1178,6 +1180,7 @@
 {"doc":"devices/hub/README.md#interrupts-to-the-processor","grade":"named-only","row":2680,"section":"Interrupts to the processor","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":2684,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":2687,"section":"1. What the shipped kernel does (established code)","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#behaviour-by-part-refused-uncached-stores-and-cache-operations","grade":"named-only","row":2688,"section":"Behaviour by part: refused uncached stores and CACHE operations","state":"To do"}
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":2689,"section":"1. What the shipped kernel does (established code)","state":"To do"}
 {"doc":"devices/r3000/README.md#software-expectations","grade":"named-only","row":2699,"section":"Software expectations","state":"To do"}
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":2724,"section":"1. What the shipped kernel does (established code)","state":"To do"}
@@ -2984,7 +2987,7 @@
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":8469,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":8471,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":8473,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"devices/r3000/README.md#bring-up-sequence","grade":"named-only","row":8476,"section":"Bring-up sequence","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":8476,"section":"What software keys on (established)","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":8481,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":8484,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":8485,"section":"Real-time clock use and header cites","state":"To do"}
@@ -3987,7 +3990,7 @@
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":15498,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":15500,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":15501,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
-{"doc":"devices/r3000/README.md#identity","grade":"named-only","row":15502,"section":"Identity","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":15502,"section":"What software keys on (established)","state":"To do"}
 {"doc":"devices/r3000/README.md#reset-values","grade":"named-only","row":15503,"section":"Reset values","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":15506,"section":"Graded register table","state":"To do"}
 {"doc":"platforms/ip20/README.md#processor","grade":"named-only","row":15507,"section":"Processor","state":"To do"}
@@ -4088,6 +4091,7 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":15859,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":15860,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":15863,"section":"","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#behaviour-by-part-refused-uncached-stores-and-cache-operations","grade":"named-only","row":15865,"section":"Behaviour by part: refused uncached stores and CACHE operations","state":"To do"}
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":15866,"section":"1. What the shipped kernel does (established code)","state":"To do"}
 {"doc":"devices/r3000/README.md#software-expectations","grade":"named-only","row":15876,"section":"Software expectations","state":"To do"}
 {"doc":"","grade":"named-only","row":15910,"section":"","state":"To do"}
@@ -4937,7 +4941,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":20261,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/dm2/README.md#4-dma-dm2","grade":"named-only","row":20263,"section":"4. DMA (DM2)","state":"To do"}
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"named-only","row":20282,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"To do"}
-{"doc":"devices/r3000/README.md#bring-up-sequence","grade":"named-only","row":20286,"section":"Bring-up sequence","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":20286,"section":"What software keys on (established)","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":20291,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":20294,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":20295,"section":"Real-time clock use and header cites","state":"To do"}
@@ -5740,7 +5744,7 @@
 {"doc":"","grade":"named-only","row":26706,"section":"","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":26707,"section":"Graded register table","state":"To do"}
 {"doc":"devices/pic1/README.md#parity-and-errors","grade":"named-only","row":26708,"section":"Parity and errors","state":"To do"}
-{"doc":"devices/r3000/README.md#identity","grade":"named-only","row":26710,"section":"Identity","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":26710,"section":"What software keys on (established)","state":"To do"}
 {"doc":"devices/r3000/README.md#reset-values","grade":"named-only","row":26711,"section":"Reset values","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":26712,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":26713,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -5909,6 +5913,7 @@
 {"doc":"devices/crime/README.md#probe-sequence-how-the-kernel-learns-that-an-uncached-access-failed","grade":"named-only","row":27246,"section":"Probe sequence (how the kernel learns that an uncached access failed)","state":"To do"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":27247,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":27248,"section":"1. What the shipped kernel does (established code)","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#behaviour-by-part-refused-uncached-stores-and-cache-operations","grade":"named-only","row":27249,"section":"Behaviour by part: refused uncached stores and CACHE operations","state":"To do"}
 {"doc":"","grade":"named-only","row":27250,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":27255,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":27257,"section":"","state":"To do"}
@@ -6831,7 +6836,7 @@
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":31917,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":31919,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":31921,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"devices/r3000/README.md#bring-up-sequence","grade":"named-only","row":31924,"section":"Bring-up sequence","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":31924,"section":"What software keys on (established)","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":31929,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":31932,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":31933,"section":"Real-time clock use and header cites","state":"To do"}
@@ -7647,7 +7652,7 @@
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":37642,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":37644,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":37645,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
-{"doc":"devices/r3000/README.md#identity","grade":"named-only","row":37646,"section":"Identity","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":37646,"section":"What software keys on (established)","state":"To do"}
 {"doc":"devices/r3000/README.md#reset-values","grade":"named-only","row":37647,"section":"Reset values","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":37650,"section":"Graded register table","state":"To do"}
 {"doc":"platforms/ip20/README.md#processor","grade":"named-only","row":37651,"section":"Processor","state":"To do"}
@@ -8587,7 +8592,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":42293,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/dm2/README.md#4-dma-dm2","grade":"named-only","row":42295,"section":"4. DMA (DM2)","state":"To do"}
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"named-only","row":42314,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"To do"}
-{"doc":"devices/r3000/README.md#bring-up-sequence","grade":"named-only","row":42318,"section":"Bring-up sequence","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":42318,"section":"What software keys on (established)","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":42323,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":42326,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":42327,"section":"Real-time clock use and header cites","state":"To do"}
@@ -9391,7 +9396,7 @@
 {"doc":"","grade":"named-only","row":48620,"section":"","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":48621,"section":"Graded register table","state":"To do"}
 {"doc":"devices/pic1/README.md#parity-and-errors","grade":"named-only","row":48622,"section":"Parity and errors","state":"To do"}
-{"doc":"devices/r3000/README.md#identity","grade":"named-only","row":48624,"section":"Identity","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":48624,"section":"What software keys on (established)","state":"To do"}
 {"doc":"devices/r3000/README.md#reset-values","grade":"named-only","row":48625,"section":"Reset values","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":48626,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":48627,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -9558,6 +9563,7 @@
 {"doc":"devices/crime/README.md#probe-sequence-how-the-kernel-learns-that-an-uncached-access-failed","grade":"named-only","row":49201,"section":"Probe sequence (how the kernel learns that an uncached access failed)","state":"To do"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":49202,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":49203,"section":"1. What the shipped kernel does (established code)","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#behaviour-by-part-refused-uncached-stores-and-cache-operations","grade":"named-only","row":49204,"section":"Behaviour by part: refused uncached stores and CACHE operations","state":"To do"}
 {"doc":"","grade":"named-only","row":49205,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":49210,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":49212,"section":"","state":"To do"}
@@ -10477,7 +10483,7 @@
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":53746,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":53748,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":53750,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"devices/r3000/README.md#bring-up-sequence","grade":"named-only","row":53753,"section":"Bring-up sequence","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":53753,"section":"What software keys on (established)","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":53757,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":53760,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":53761,"section":"Real-time clock use and header cites","state":"To do"}
@@ -11365,7 +11371,7 @@
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":60153,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":60155,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":60156,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
-{"doc":"devices/r3000/README.md#identity","grade":"named-only","row":60157,"section":"Identity","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":60157,"section":"What software keys on (established)","state":"To do"}
 {"doc":"devices/r3000/README.md#reset-values","grade":"named-only","row":60158,"section":"Reset values","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":60161,"section":"Graded register table","state":"To do"}
 {"doc":"platforms/ip20/README.md#processor","grade":"named-only","row":60162,"section":"Processor","state":"To do"}
@@ -12322,7 +12328,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":64878,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/dm2/README.md#4-dma-dm2","grade":"named-only","row":64880,"section":"4. DMA (DM2)","state":"To do"}
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"named-only","row":64899,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"To do"}
-{"doc":"devices/r3000/README.md#bring-up-sequence","grade":"named-only","row":64903,"section":"Bring-up sequence","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":64903,"section":"What software keys on (established)","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":64908,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":64911,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":64912,"section":"Real-time clock use and header cites","state":"To do"}
@@ -13132,7 +13138,7 @@
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":71369,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":71370,"section":"Graded register table","state":"To do"}
 {"doc":"devices/pic1/README.md#parity-and-errors","grade":"named-only","row":71371,"section":"Parity and errors","state":"To do"}
-{"doc":"devices/r3000/README.md#identity","grade":"named-only","row":71373,"section":"Identity","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":71373,"section":"What software keys on (established)","state":"To do"}
 {"doc":"devices/r3000/README.md#reset-values","grade":"named-only","row":71374,"section":"Reset values","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":71375,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":71376,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -14195,7 +14201,7 @@
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":76145,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":76147,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":76149,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"devices/r3000/README.md#bring-up-sequence","grade":"named-only","row":76152,"section":"Bring-up sequence","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":76152,"section":"What software keys on (established)","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":76157,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":76160,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":76161,"section":"Real-time clock use and header cites","state":"To do"}
@@ -15001,7 +15007,7 @@
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":82041,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":82042,"section":"Graded register table","state":"To do"}
 {"doc":"devices/pic1/README.md#parity-and-errors","grade":"named-only","row":82043,"section":"Parity and errors","state":"To do"}
-{"doc":"devices/r3000/README.md#identity","grade":"named-only","row":82045,"section":"Identity","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":82045,"section":"What software keys on (established)","state":"To do"}
 {"doc":"devices/r3000/README.md#reset-values","grade":"named-only","row":82046,"section":"Reset values","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":82047,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":82048,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -15143,6 +15149,7 @@
 {"doc":"devices/divo/README.md#1-identity","grade":"named-only","row":82333,"section":"1. Identity","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":82337,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":82340,"section":"1. What the shipped kernel does (established code)","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#behaviour-by-part-refused-uncached-stores-and-cache-operations","grade":"named-only","row":82341,"section":"Behaviour by part: refused uncached stores and CACHE operations","state":"To do"}
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":82342,"section":"1. What the shipped kernel does (established code)","state":"To do"}
 {"doc":"devices/r3000/README.md#software-expectations","grade":"named-only","row":82352,"section":"Software expectations","state":"To do"}
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":82368,"section":"1. What the shipped kernel does (established code)","state":"To do"}
@@ -16086,7 +16093,7 @@
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":86878,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":86880,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":86882,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"devices/r3000/README.md#bring-up-sequence","grade":"named-only","row":86885,"section":"Bring-up sequence","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":86885,"section":"What software keys on (established)","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":86890,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":86893,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":86894,"section":"Real-time clock use and header cites","state":"To do"}
@@ -17038,7 +17045,7 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":93359,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":93360,"section":"What a model may do","state":"To do"}
 {"doc":"platforms/ip20/vme.md#what-decides-it-established","grade":"named-only","row":93361,"section":"What decides it (established)","state":"To do"}
-{"doc":"devices/r3000/README.md#identity","grade":"named-only","row":93363,"section":"Identity","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":93363,"section":"What software keys on (established)","state":"To do"}
 {"doc":"devices/r3000/README.md#reset-values","grade":"named-only","row":93364,"section":"Reset values","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":93365,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":93366,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -17090,6 +17097,7 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":93458,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#interrupts-to-the-processor","grade":"named-only","row":93459,"section":"Interrupts to the processor","state":"To do"}
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":93461,"section":"1. What the shipped kernel does (established code)","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#behaviour-by-part-refused-uncached-stores-and-cache-operations","grade":"named-only","row":93462,"section":"Behaviour by part: refused uncached stores and CACHE operations","state":"To do"}
 {"doc":"","grade":"named-only","row":93465,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":93497,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":93503,"section":"","state":"To do"}
@@ -18378,7 +18386,7 @@
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":98492,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":98494,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":98496,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"devices/r3000/README.md#bring-up-sequence","grade":"named-only","row":98499,"section":"Bring-up sequence","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":98499,"section":"What software keys on (established)","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":98503,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":98506,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":98507,"section":"Real-time clock use and header cites","state":"To do"}
@@ -19472,7 +19480,7 @@
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":104719,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":104721,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":104722,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"devices/r3000/README.md#identity","grade":"named-only","row":104727,"section":"Identity","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":104727,"section":"What software keys on (established)","state":"To do"}
 {"doc":"devices/r3000/README.md#reset-values","grade":"named-only","row":104728,"section":"Reset values","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":104731,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/config-write-timing.md#21-irix-mlreset0-6530-and-6522-e","grade":"named-only","row":104732,"section":"2.1 IRIX: `mlreset(0)`, 6.5.30 and 6.5.22 (E)","state":"To do"}
@@ -20006,6 +20014,7 @@
 {"doc":"devices/hub/README.md#interrupts-to-the-processor","grade":"named-only","row":105502,"section":"Interrupts to the processor","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":105506,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":105509,"section":"1. What the shipped kernel does (established code)","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#behaviour-by-part-refused-uncached-stores-and-cache-operations","grade":"named-only","row":105510,"section":"Behaviour by part: refused uncached stores and CACHE operations","state":"To do"}
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":105511,"section":"1. What the shipped kernel does (established code)","state":"To do"}
 {"doc":"devices/r3000/README.md#software-expectations","grade":"named-only","row":105521,"section":"Software expectations","state":"To do"}
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":105546,"section":"1. What the shipped kernel does (established code)","state":"To do"}
@@ -21997,7 +22006,7 @@
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":111587,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":111589,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":111591,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"devices/r3000/README.md#bring-up-sequence","grade":"named-only","row":111594,"section":"Bring-up sequence","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":111594,"section":"What software keys on (established)","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":111599,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":111602,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":111603,"section":"Real-time clock use and header cites","state":"To do"}
@@ -22920,7 +22929,7 @@
 {"doc":"platforms/ip12/ethernet.md#answer","grade":"named-only","row":118164,"section":"Answer","state":"To do"}
 {"doc":"devices/int2/README.md#serial-controller-interrupt-on-the-indy-and-indigo2-ip22-ip24","grade":"named-only","row":118165,"section":"Serial controller interrupt on the Indy and Indigo2 (IP22, IP24)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":118166,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
-{"doc":"devices/r3000/README.md#identity","grade":"named-only","row":118167,"section":"Identity","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":118167,"section":"What software keys on (established)","state":"To do"}
 {"doc":"devices/r3000/README.md#reset-values","grade":"named-only","row":118168,"section":"Reset values","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":118169,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":118170,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -23103,6 +23112,7 @@
 {"doc":"devices/hub/README.md#interrupts-to-the-processor","grade":"named-only","row":118567,"section":"Interrupts to the processor","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":118571,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":118574,"section":"1. What the shipped kernel does (established code)","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#behaviour-by-part-refused-uncached-stores-and-cache-operations","grade":"named-only","row":118575,"section":"Behaviour by part: refused uncached stores and CACHE operations","state":"To do"}
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":118576,"section":"1. What the shipped kernel does (established code)","state":"To do"}
 {"doc":"devices/r3000/README.md#software-expectations","grade":"named-only","row":118586,"section":"Software expectations","state":"To do"}
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":118611,"section":"1. What the shipped kernel does (established code)","state":"To do"}
@@ -24909,7 +24919,7 @@
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":123317,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":123325,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":123331,"section":"Behaviour summary","state":"To do"}
-{"doc":"devices/r3000/README.md#bring-up-sequence","grade":"named-only","row":123382,"section":"Bring-up sequence","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":123382,"section":"What software keys on (established)","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":123387,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":123390,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":123391,"section":"Real-time clock use and header cites","state":"To do"}
@@ -25924,7 +25934,7 @@
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":130594,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":130596,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":130597,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"devices/r3000/README.md#identity","grade":"named-only","row":130602,"section":"Identity","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":130602,"section":"What software keys on (established)","state":"To do"}
 {"doc":"devices/r3000/README.md#reset-values","grade":"named-only","row":130603,"section":"Reset values","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":130606,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/config-write-timing.md#21-irix-mlreset0-6530-and-6522-e","grade":"named-only","row":130607,"section":"2.1 IRIX: `mlreset(0)`, 6.5.30 and 6.5.22 (E)","state":"To do"}
@@ -28694,7 +28704,7 @@
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":138316,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":138318,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":138320,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"devices/r3000/README.md#bring-up-sequence","grade":"named-only","row":138323,"section":"Bring-up sequence","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":138323,"section":"What software keys on (established)","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":138328,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":138331,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":138332,"section":"Real-time clock use and header cites","state":"To do"}
@@ -29623,7 +29633,7 @@
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":145102,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":145104,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":145105,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"devices/r3000/README.md#identity","grade":"named-only","row":145110,"section":"Identity","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":145110,"section":"What software keys on (established)","state":"To do"}
 {"doc":"devices/r3000/README.md#reset-values","grade":"named-only","row":145111,"section":"Reset values","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":145114,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/config-write-timing.md#21-irix-mlreset0-6530-and-6522-e","grade":"named-only","row":145115,"section":"2.1 IRIX: `mlreset(0)`, 6.5.30 and 6.5.22 (E)","state":"To do"}
@@ -30162,6 +30172,7 @@
 {"doc":"devices/hub/README.md#interrupts-to-the-processor","grade":"named-only","row":145891,"section":"Interrupts to the processor","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":145895,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":145898,"section":"1. What the shipped kernel does (established code)","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#behaviour-by-part-refused-uncached-stores-and-cache-operations","grade":"named-only","row":145899,"section":"Behaviour by part: refused uncached stores and CACHE operations","state":"To do"}
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":145900,"section":"1. What the shipped kernel does (established code)","state":"To do"}
 {"doc":"devices/r3000/README.md#software-expectations","grade":"named-only","row":145910,"section":"Software expectations","state":"To do"}
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":145935,"section":"1. What the shipped kernel does (established code)","state":"To do"}
@@ -32115,7 +32126,7 @@
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":152029,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":152031,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":152033,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"devices/r3000/README.md#bring-up-sequence","grade":"named-only","row":152036,"section":"Bring-up sequence","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":152036,"section":"What software keys on (established)","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":152041,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":152044,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":152045,"section":"Real-time clock use and header cites","state":"To do"}
@@ -33170,7 +33181,7 @@
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":159096,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":159098,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":159099,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"devices/r3000/README.md#identity","grade":"named-only","row":159104,"section":"Identity","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":159104,"section":"What software keys on (established)","state":"To do"}
 {"doc":"devices/r3000/README.md#reset-values","grade":"named-only","row":159105,"section":"Reset values","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":159108,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/config-write-timing.md#21-irix-mlreset0-6530-and-6522-e","grade":"named-only","row":159109,"section":"2.1 IRIX: `mlreset(0)`, 6.5.30 and 6.5.22 (E)","state":"To do"}
@@ -35931,7 +35942,7 @@
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":167326,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":167328,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":167330,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"devices/r3000/README.md#bring-up-sequence","grade":"named-only","row":167333,"section":"Bring-up sequence","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":167333,"section":"What software keys on (established)","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":167338,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":167341,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":167342,"section":"Real-time clock use and header cites","state":"To do"}
@@ -36910,7 +36921,7 @@
 {"doc":"devices/hub/README.md#clock-timer-and-processor-identity","grade":"understood","row":174958,"section":"Clock, timer and processor identity","state":"Done"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":174960,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":174961,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"devices/r3000/README.md#identity","grade":"named-only","row":174966,"section":"Identity","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":174966,"section":"What software keys on (established)","state":"To do"}
 {"doc":"devices/r3000/README.md#reset-values","grade":"named-only","row":174967,"section":"Reset values","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":174970,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/config-write-timing.md#21-irix-mlreset0-6530-and-6522-e","grade":"named-only","row":174971,"section":"2.1 IRIX: `mlreset(0)`, 6.5.30 and 6.5.22 (E)","state":"To do"}
@@ -37449,6 +37460,7 @@
 {"doc":"devices/hub/README.md#interrupts-to-the-processor","grade":"named-only","row":175747,"section":"Interrupts to the processor","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":175751,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":175754,"section":"1. What the shipped kernel does (established code)","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#behaviour-by-part-refused-uncached-stores-and-cache-operations","grade":"named-only","row":175755,"section":"Behaviour by part: refused uncached stores and CACHE operations","state":"To do"}
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":175756,"section":"1. What the shipped kernel does (established code)","state":"To do"}
 {"doc":"devices/r3000/README.md#software-expectations","grade":"named-only","row":175766,"section":"Software expectations","state":"To do"}
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":175791,"section":"1. What the shipped kernel does (established code)","state":"To do"}
@@ -39467,7 +39479,7 @@
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":181927,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":181929,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":181931,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"devices/r3000/README.md#bring-up-sequence","grade":"named-only","row":181934,"section":"Bring-up sequence","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":181934,"section":"What software keys on (established)","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":181939,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":181942,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":181943,"section":"Real-time clock use and header cites","state":"To do"}
@@ -42333,7 +42345,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":193393,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":193395,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":193396,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"devices/r3000/README.md#identity","grade":"named-only","row":193401,"section":"Identity","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":193401,"section":"What software keys on (established)","state":"To do"}
 {"doc":"devices/r3000/README.md#reset-values","grade":"named-only","row":193402,"section":"Reset values","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":193405,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/config-write-timing.md#21-irix-mlreset0-6530-and-6522-e","grade":"named-only","row":193406,"section":"2.1 IRIX: `mlreset(0)`, 6.5.30 and 6.5.22 (E)","state":"To do"}
@@ -42872,6 +42884,7 @@
 {"doc":"devices/hub/README.md#interrupts-to-the-processor","grade":"named-only","row":194182,"section":"Interrupts to the processor","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":194186,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":194189,"section":"1. What the shipped kernel does (established code)","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#behaviour-by-part-refused-uncached-stores-and-cache-operations","grade":"named-only","row":194190,"section":"Behaviour by part: refused uncached stores and CACHE operations","state":"To do"}
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":194191,"section":"1. What the shipped kernel does (established code)","state":"To do"}
 {"doc":"devices/r3000/README.md#software-expectations","grade":"named-only","row":194201,"section":"Software expectations","state":"To do"}
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":194226,"section":"1. What the shipped kernel does (established code)","state":"To do"}
@@ -43481,7 +43494,7 @@
 {"doc":"software/kernel/ip27/xconn.md#the-xconno-pairing-driver-of-the-ip27-build","grade":"named-only","row":198605,"section":"The `xconn.o` pairing driver of the IP27 build","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":198622,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":198648,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
-{"doc":"devices/r3000/README.md#bring-up-sequence","grade":"named-only","row":198665,"section":"Bring-up sequence","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":198665,"section":"What software keys on (established)","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":198670,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":198673,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":198674,"section":"Real-time clock use and header cites","state":"To do"}
@@ -44736,7 +44749,7 @@
 {"doc":"platforms/ip12/ethernet.md#answer","grade":"named-only","row":207006,"section":"Answer","state":"To do"}
 {"doc":"devices/int2/README.md#serial-controller-interrupt-on-the-indy-and-indigo2-ip22-ip24","grade":"named-only","row":207007,"section":"Serial controller interrupt on the Indy and Indigo2 (IP22, IP24)","state":"To do"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"understood","row":207008,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"Done"}
-{"doc":"devices/r3000/README.md#identity","grade":"named-only","row":207009,"section":"Identity","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":207009,"section":"What software keys on (established)","state":"To do"}
 {"doc":"devices/r3000/README.md#reset-values","grade":"named-only","row":207010,"section":"Reset values","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":207011,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":207012,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -44921,6 +44934,7 @@
 {"doc":"devices/hub/README.md#interrupts-to-the-processor","grade":"named-only","row":207411,"section":"Interrupts to the processor","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":207415,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":207418,"section":"1. What the shipped kernel does (established code)","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#behaviour-by-part-refused-uncached-stores-and-cache-operations","grade":"named-only","row":207419,"section":"Behaviour by part: refused uncached stores and CACHE operations","state":"To do"}
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":207420,"section":"1. What the shipped kernel does (established code)","state":"To do"}
 {"doc":"devices/r3000/README.md#software-expectations","grade":"named-only","row":207430,"section":"Software expectations","state":"To do"}
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":207455,"section":"1. What the shipped kernel does (established code)","state":"To do"}
@@ -46759,7 +46773,7 @@
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":212390,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":212398,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":212404,"section":"Behaviour summary","state":"To do"}
-{"doc":"devices/r3000/README.md#bring-up-sequence","grade":"named-only","row":212456,"section":"Bring-up sequence","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":212456,"section":"What software keys on (established)","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":212461,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":212464,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":212465,"section":"Real-time clock use and header cites","state":"To do"}
@@ -49346,7 +49360,7 @@
 {"doc":"platforms/ip12/ethernet.md#answer","grade":"named-only","row":224677,"section":"Answer","state":"To do"}
 {"doc":"devices/int2/README.md#serial-controller-interrupt-on-the-indy-and-indigo2-ip22-ip24","grade":"named-only","row":224678,"section":"Serial controller interrupt on the Indy and Indigo2 (IP22, IP24)","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"located","row":224679,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Partial"}
-{"doc":"devices/r3000/README.md#identity","grade":"named-only","row":224680,"section":"Identity","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":224680,"section":"What software keys on (established)","state":"To do"}
 {"doc":"devices/r3000/README.md#reset-values","grade":"named-only","row":224681,"section":"Reset values","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":224682,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":224683,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -49531,6 +49545,7 @@
 {"doc":"devices/hub/README.md#interrupts-to-the-processor","grade":"named-only","row":225082,"section":"Interrupts to the processor","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":225086,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":225089,"section":"1. What the shipped kernel does (established code)","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#behaviour-by-part-refused-uncached-stores-and-cache-operations","grade":"named-only","row":225090,"section":"Behaviour by part: refused uncached stores and CACHE operations","state":"To do"}
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":225091,"section":"1. What the shipped kernel does (established code)","state":"To do"}
 {"doc":"devices/r3000/README.md#software-expectations","grade":"named-only","row":225101,"section":"Software expectations","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"understood","row":225126,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Done"}
@@ -50066,7 +50081,7 @@
 {"doc":"software/kernel/ip27/xconn.md#the-xconno-pairing-driver-of-the-ip27-build","grade":"named-only","row":228877,"section":"The `xconn.o` pairing driver of the IP27 build","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":228893,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":228919,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
-{"doc":"devices/r3000/README.md#bring-up-sequence","grade":"named-only","row":228936,"section":"Bring-up sequence","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":228936,"section":"What software keys on (established)","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":228941,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":228944,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":228945,"section":"Real-time clock use and header cites","state":"To do"}
@@ -53000,7 +53015,7 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"understood","row":241186,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Done"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"understood","row":241187,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Done"}
 {"doc":"platforms/ip20/vme.md#what-decides-it-established","grade":"named-only","row":241188,"section":"What decides it (established)","state":"To do"}
-{"doc":"devices/r3000/README.md#identity","grade":"named-only","row":241190,"section":"Identity","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":241190,"section":"What software keys on (established)","state":"To do"}
 {"doc":"devices/r3000/README.md#reset-values","grade":"named-only","row":241191,"section":"Reset values","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":241192,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":241193,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -53052,6 +53067,7 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":241285,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#interrupts-to-the-processor","grade":"named-only","row":241286,"section":"Interrupts to the processor","state":"To do"}
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":241288,"section":"1. What the shipped kernel does (established code)","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#behaviour-by-part-refused-uncached-stores-and-cache-operations","grade":"named-only","row":241289,"section":"Behaviour by part: refused uncached stores and CACHE operations","state":"To do"}
 {"doc":"","grade":"named-only","row":241292,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":241324,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":241330,"section":"","state":"To do"}
@@ -53724,7 +53740,7 @@
 {"doc":"software/kernel/ip27/xconn.md#the-xconno-pairing-driver-of-the-ip27-build","grade":"named-only","row":245391,"section":"The `xconn.o` pairing driver of the IP27 build","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":245408,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":245434,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
-{"doc":"devices/r3000/README.md#bring-up-sequence","grade":"named-only","row":245454,"section":"Bring-up sequence","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":245454,"section":"What software keys on (established)","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":245458,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":245461,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":245462,"section":"Real-time clock use and header cites","state":"To do"}
@@ -54499,7 +54515,7 @@
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":252732,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":252734,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":252735,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"devices/r3000/README.md#identity","grade":"named-only","row":252740,"section":"Identity","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":252740,"section":"What software keys on (established)","state":"To do"}
 {"doc":"devices/r3000/README.md#reset-values","grade":"named-only","row":252741,"section":"Reset values","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":252744,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/config-write-timing.md#21-irix-mlreset0-6530-and-6522-e","grade":"named-only","row":252745,"section":"2.1 IRIX: `mlreset(0)`, 6.5.30 and 6.5.22 (E)","state":"To do"}
@@ -57342,7 +57358,7 @@
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":260895,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":260897,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":260899,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"devices/r3000/README.md#bring-up-sequence","grade":"named-only","row":260902,"section":"Bring-up sequence","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":260902,"section":"What software keys on (established)","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":260907,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":260910,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":260911,"section":"Real-time clock use and header cites","state":"To do"}
@@ -60057,7 +60073,7 @@
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":273430,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":273432,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":273433,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"devices/r3000/README.md#identity","grade":"named-only","row":273438,"section":"Identity","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":273438,"section":"What software keys on (established)","state":"To do"}
 {"doc":"devices/r3000/README.md#reset-values","grade":"named-only","row":273439,"section":"Reset values","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":273442,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/config-write-timing.md#21-irix-mlreset0-6530-and-6522-e","grade":"named-only","row":273443,"section":"2.1 IRIX: `mlreset(0)`, 6.5.30 and 6.5.22 (E)","state":"To do"}
@@ -61290,7 +61306,7 @@
 {"doc":"software/kernel/ip27/xconn.md#the-xconno-pairing-driver-of-the-ip27-build","grade":"named-only","row":278562,"section":"The `xconn.o` pairing driver of the IP27 build","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":278578,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":278604,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
-{"doc":"devices/r3000/README.md#bring-up-sequence","grade":"named-only","row":278621,"section":"Bring-up sequence","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":278621,"section":"What software keys on (established)","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":278626,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":278629,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":278630,"section":"Real-time clock use and header cites","state":"To do"}

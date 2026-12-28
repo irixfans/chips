@@ -7,7 +7,7 @@
 {"doc":"platforms/ip22/restart-halt-and-power-off.md#indy-and-indigo2-ip22-ip24-how-irix-restarts-halts-and-powers-off","grade":"named-only","row":6,"section":"Indy and Indigo2 (IP22, IP24): how IRIX restarts, halts and powers off","state":"To do"}
 {"doc":"references/irix-files.md#irix-files-this-repository-reads","grade":"named-only","row":7,"section":"IRIX files this repository reads","state":"To do"}
 {"doc":"references/irix-files.md#irix-files-this-repository-reads","grade":"named-only","row":8,"section":"IRIX files this repository reads","state":"To do"}
-{"doc":"references/irix-files.md#irix-files-this-repository-reads","grade":"named-only","row":9,"section":"IRIX files this repository reads","state":"To do"}
+{"doc":"devices/r10000_identity/README.md#prid-words-by-part-as-the-printed-revisions-imply-them-inferred","grade":"named-only","row":9,"section":"PRId words by part, as the printed revisions imply them (inferred)","state":"To do"}
 {"doc":"devices/mace_isa/README.md#register-layout","grade":"named-only","row":10,"section":"Register layout","state":"To do"}
 {"doc":"software/firmware/ip27/prom-node-numbering.md#what-was-read","grade":"named-only","row":11,"section":"What was read","state":"To do"}
 {"doc":"devices/bridge/README.md#how-irix-6523-picks-a-dma-translation","grade":"named-only","row":12,"section":"How IRIX 6.5.23 picks a DMA translation","state":"To do"}
