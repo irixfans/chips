@@ -2,11 +2,11 @@
 
 This page covers what the NEC VR12000A user's manual says differs from the R12000: three boot-mode fields, the HSTL output mode, and a 9-bit syndrome register that the variant puts in CP0 register 25. The constants are in [devices/r12000a_variant/registers.toml](registers.toml), generated to [devices/r12000a_variant/registers.md](registers.md). Nothing here was read from silicon or from a running machine.
 
-Also searched as: R12000, R12000L, R12000A, VR12000, VR12000A, VR12000L, uPD30710, R12K, R12KS, last secondary-cache error syndrome, performance control 0 syndrome, SysClkDiv code 12, divide by 7, HSTL output mode, DSD, delay speculative dirty, Diagnostic register global history, O2 R12000 module, O2+ CPU, Octane2 R12000, IRIX hinv R12000 R12010.
+Also searched as: R12000, R12000L, R12000A, VR12000, VR12000A, VR12000L, uPD30710, R12K, R12KS, last secondary-cache error syndrome, performance control 0 syndrome, R12KS, PRId 0x0e3x, DK0SyndrmP syndrome equations, syndrome matrix, L2 cache SBE, SysClkDiv code 12, divide by 7, HSTL output mode, DSD, delay speculative dirty, Diagnostic register global history, O2 R12000 module, O2+ CPU, Octane2 R12000, IRIX hinv R12000 R12010.
 
 ## Source and grades
 
-- NEC, *VR10000 Series 64-/32-bit Microprocessor User's Manual*, fourth edition, March 2001, U10278EJ4V0UM00. Appendix C (printed pages 357 and 358) lists the R12000A differences. Printed page 247 gives the performance control register layout, with a footnote that bits 31:23 are syndrome bits on the R12000A. The page numbers are the printed numbers.
+- NEC, *VR10000 Series 64-/32-bit Microprocessor User's Manual*, fourth edition, March 2001, U10278EJ4V0UM00. Appendix C (printed pages 357 and 358) lists the R12000A differences. Printed pages 254 to 257 give the nine syndrome equations. Printed page 247 gives the performance control register layout, with a footnote that bits 31:23 are syndrome bits on the R12000A. The page numbers are the printed numbers.
 
 Established means the manual states the fact. Inferred means a reasoned reading that the manual does not state in those words. Unknown items are listed at the end with what would settle them.
 
@@ -61,7 +61,8 @@ The mode word is read at reset. Only its low 25 bits are copied into CP0 Config 
 - The R12000 and R12000L leave these bits unused, and their figure shows them as zero. Established (figure, printed p. 247).
 - The bits are read only. A write to the control register does not change them. Established (section C.2).
 - The register is not writable by any other means. Established (section C.2).
-- Bit 31 of control 0 is not a counter overflow bit. The overflow interrupt is on counter bit 31, and the manual's text on IP[7] refers to the counter (printed p. 247). Inferred: the manual states the counter rule and the syndrome placement separately, not this contrast. Whether the syndrome bit can assert an interrupt is not stated in the manual. Unknown.
+- The syndrome cannot raise an interrupt, and its bit 31 is not an overflow bit. The manual gives two sources for IP[7]: a counter's bit 31 with that control's interrupt enable, and the Count/Compare match; a handler that finds neither counter responsible must treat it as the timer (printed pp. 247, 250). Inferred. A syndrome that asserted an interrupt could not be cleared, because no write changes it.
+- The control register is 32 bits, so MFC0 of control 0 with syndrome bit 8 set returns a sign-extended, negative value. Inferred from the MFC0 rule. IRIX shifts right by 23 and masks to nine bits.
 
 ### What fills it
 
@@ -71,12 +72,23 @@ The mode word is read at reset. Only its low 25 bits are copied into CP0 Config 
 - It is not written for CacheOp reads from the secondary cache. Established (section C.2).
 - After a qualifying error it holds that error's syndrome. Established (section C.2: "always contain the syndrome bits generated for the most recent error").
 - Error-free traffic does not clear it. Inferred from the "most recent error" wording. The manual does not say it explicitly.
-- The manual describes the variant's error indication as a new mechanism for received secondary cache data. Established (section C.3, printed p. 358). The manual gives no check matrix for it, so the syndrome-to-bit map is not in this page.
+
+### What the nine bits mean
+
+The manual prints an equation for each bit (printed pp. 254 to 257): syndrome bit n, which is control 0 bit 23 + n, is the parity of a fixed set of the 128 secondary data bits, SCData[127:0], together with check bit SCDataChk[n]. Established. Compared term by term, all nine data sets equal the R10000's secondary data check matrix, row ECC[n], on [the secondary-cache ECC page](../r10000_secondary_cache_ecc/README.md#syndrome-classification). Established. So:
+
+- The value is the stored check bits exclusive-ORed with the check bits computed from the data; a good quadword gives zero. Inferred (parity taken as exclusive-OR, as IRIX decodes it).
+- A single bad data bit gives that bit's column of the matrix (three or five ones); a single bad check bit n gives 1 << n. Inferred from the equations.
+- The parity bit ECC[9] is in no equation. Established.
+- IRIX decodes the field with the R10000 matrix to name the failing bit. Its table has no entry for check bit 8, so syndrome 0x100 names no bit. Established (IRIX 6.5.7 source).
+
+SCData numbers the bits of the cache data bus. Which half of a quadword a CACHE operation's TagHi and TagLo reach is a separate question, on the ECC page.
 
 ### Reset state
 
 - At power-up the register is uninitialized. Established (section C.2). The manual gives no value for it, and zero is not a documented reset value. An emulator that reads zero until the first capture is making an assumption, an approximation; software cannot rely on it, and IRIX reads the field only after an error.
-- The manual does not say what a reset does to the captured value. Unknown, settled by a capture of the register after each reset kind on a part.
+- A soft reset keeps the CP0 registers, so the captured value is expected to survive it. Inferred from the reset text (printed pp. 176 to 179), which does not name this register.
+- Whether a cold reset of a powered part clears it is unknown; software must not rely on it.
 
 ## Part identity
 
@@ -107,12 +119,12 @@ The Diagnostic register (CP0 register 22) is "designed for local use and subject
 
 - The external agent supplies the boot mode bits on SysAD[63:0] during a power-on or cold reset while SysGnt* is asserted, and SysAD[24:0] is written into Config bits 24:0. Established (NEC UM4 p. 180, section 8.5). The cold-reset exception text says instead that Config takes bits "read from the serial input" (NEC UM4 p. 306; R10000 manual printed p. 336). That is the R4400's wording carried over: SGI's comparison of the two parts gives the R10000 mode bits "entered in parallel" and the R4400's "entered serially" (*Differences between R10000 and R4400*, p. 5, `r4000-vs-r10000-diff.ps` in the Library), and the reset sequences drive them on SysAD[63:0] (R10000 manual sections 8.2 and 8.3). Inferred: the processor has no serial mode input. The O2 reference design reads them from a 64-bit serial ROM on the CPU board (CRIME 1.5 pp. 8-2 to 8-5). Which words the O2, Octane2 and Origin boards drive is in [the O2 CPU module page](../../platforms/ip32/cpu-modules.md#the-four-modules-in-one-table) and the platform pages.
 - DSD, in the manual's words: with it set, the processor does not set a secondary block's dirty bit until the store is the oldest in the active list, and a store that misses refills the block clean exclusive. Config bit 24 selects it from boot and is read only; Status bit 24 turns it on in kernel mode. Independently of DSD, the R12000 delays a cached noncoherent load until it is the oldest instruction, so that a speculative xkphys access cannot pull in data without coherency checks. Established (NEC UM4 pp. 182, 183, 221, 224, 347).
-- Software must put a delay instruction between a performance-control write and the first counter write. Established (NEC UM4 p. 238).
+- Software must put a delay instruction between a performance-control write and the first counter write. Established (NEC UM4 p. 247).
 - Linux sets the Diagnostic global-history enable at start-up on the R12000 and R14000 (`arch/mips/kernel/cpu-probe.c` lines 1225 to 1251, see [the Diagnostic page](../r10000_diagnostic/README.md#r14000-and-r16000)); OpenBSD sets Status.DSD on the O2 for implementation 0x0e (`sys/arch/sgi/sgi/ip32_machdep.c:151-156`). Established as driver behaviour; neither shows what the part does with the bit.
 
 ## Interrupts
 
-The only interrupt connection is the performance counters: counter bit 31 overflow raises IP7 when the control's interrupt-enable bit is set, and IP7 is shared with Count and Compare. Established (NEC UM4 pp. 238, 247, 250). Bit 31 of control 0, where the syndrome field ends, is not a counter overflow bit (inferred: the manual states the counter rule and the syndrome placement separately); whether the syndrome can assert an interrupt is not stated ([syndrome section](#syndrome-register-in-cp0-register-25)). Cache errors and the secondary ECC behaviour are on the [secondary-cache ECC page](../r10000_secondary_cache_ecc/README.md). A counter's IP7 request is a level: it is cleared by writing 0 to the counter's bit 31, and a Compare write may leave IP7 set while a counter is overflowing. Established for the R10000 text (NEC UM4 p. 325); inferred for the R12000 (Appendix B lists no change to how the request clears).
+The only interrupt connection is the performance counters: counter bit 31 overflow raises IP7 when the control's interrupt-enable bit is set, and IP7 is shared with Count and Compare. Established (NEC UM4 pp. 238, 247, 250). The syndrome field raises no interrupt (inferred; see [the syndrome section](#syndrome-register-in-cp0-register-25)). Cache errors and the secondary ECC behaviour are on the [secondary-cache ECC page](../r10000_secondary_cache_ecc/README.md). A counter's IP7 request is a level: it is cleared by writing 0 to the counter's bit 31, and a Compare write may leave IP7 set while a counter is overflowing. Established for the R10000 text (NEC UM4 p. 325); inferred for the R12000 (Appendix B lists no change to how the request clears).
 
 ## Byte order
 
@@ -130,7 +142,7 @@ With FCSR.FS set, an R12000 no longer takes the unimplemented-operation exceptio
 ## Timing and ordering
 
 - Appendix B lists the structure changes: a branch table of 2,048 two-bit entries with an 8-bit history, a 32-entry two-way branch target cache, an indirect-branch fetch stall of at least five cycles (four on the R10000), a 48-entry active list, two 8-entry banks per issue queue, load and store address calculation in the integer queue, loads issued ahead of unresolved stores with soft-exception recovery, a relaxed primary-data set lock, a 16K-entry way-prediction table, and one more processor clock on every system-interface transaction. These change timing and throughput, not architectural results. Established (NEC UM4 pp. 349 to 354).
-- Performance counters count two cycles later than on the R10000. Established (NEC UM4 p. 238).
+- Performance counters count two cycles later than on the R10000. Established (NEC UM4 p. 247).
 - Count increments every other PClk cycle. The manual's text says so (NEC UM4 p. 218; R10000 manual section 14.8) and a figure caption on the same page says every cycle. The O2 PROM doubles the Count rate it measures against the CRIME timer to get the processor clock it reports (PROM 4.18, `0x81003314` and `0x81017e1c`), and the O2's R12000 modules print their sold clocks of 270, 300 and 400 MHz ([module table](../../platforms/ip32/cpu-modules.md#the-four-modules-in-one-table)), which a Count running at PClk would double. Inferred for the R12000 and R12000A.
 - Cache operations: Index Writeback Invalidate (D) also clears the primary data tag, visible to a following Index Load Tag. Established (NEC UM4 p. 353, B.20). The same text says the state bits are set to zero (invalid). Unknown: whether the other primary data tag fields (state modifier, LRU, way and parity bits; NEC UM4 Figure 11-30, p. 269) change; would be settled by an Index Load Tag read-back on a part. No R12000 cache-op list is held; the R10000's is the starting point. Inferred.
 
@@ -171,6 +183,7 @@ NEC *VR10000 Series User's Manual* U10278EJ4V0UM00 (UM4), printed pages as cited
 ## Software expectations
 
 - IRIX on IP27 and IP35 reads the syndrome from control 0 bits 31:23 when the PRId is `0x0e3x` (R12000 major revision 3, any minor) or the implementation is `0x0f`; older revisions take the CacheErr path or rescan the secondary cache. The IP30 kernel and the IP32 objects contain no such read. Established (the identity page records the binary reading; the IRIX source has the same revision test, `0xe30`).
+- To catch single-bit errors IRIX 6.5.7 arms performance control 0 with event 8 (correctable secondary data error), the user and kernel enables and the interrupt enable, and loads the counter with 0x7fffffff so the first event interrupts. The handler stops counting, zeroes the counter, then reads the syndrome on an R12000 of major revision 3, or rescans the secondary cache for a nonzero syndrome on others. Established.
 - IRIX describes one counter set for the R12000 and R14000. Established.
 - The O2 PROM 4.18 names implementation `0x0e` `MIPS-R12000` and `0x09` `MIPS-R10000` (name table jump at `0x81003694`, entries `0x810036d0` and `0x810036c0`) and sends both to one cache initialiser, `0x810062b0` ([the firmware start page](../../software/firmware/ip32/prom-firmware-start.md#cpu-family-and-caches-established-r10000-read-in-full)). The first stage sets K0 to 3 on every CPU (`0xbfc0063c`, [the PROM Config writes](../../software/firmware/ip32/prom-r5000.md#where-the-prom-writes-config)). Established.
 - The PROM does not follow SB (Config bit 13) consistently in its secondary-cache loops. The first-stage Index Store Tag loop at `0xbfc009c0` steps 128 bytes with SB set and 64 with it clear. The later tag loop at `0xbfc01c80` tests bit 13 of the cache size instead of Config, so it always steps 64. The firmware initialiser stores 64 as the line size with SB clear and, with SB set, the cache size (`0x81006354` to `0x81006380`), which its flush loop at `0x810065dc` then uses as the stride. Established (PROM 4.18 disassembly); not run with SB set.
@@ -185,13 +198,11 @@ No R12000 or R12000A errata list is held (searched in the Library by title and p
 
 ## Unknown, and what would settle it
 
-- **Syndrome decoder and check matrix for the R12000A secondary data array.** The manual names the syndrome but not the matrix that produces it. Settled by a matrix published for the part, or a fault-injection capture on a real R12000A under a stated plan.
-- **Which error sources fill the register beyond refills and writebacks.** The manual names those two paths. Whether other secondary data events fill it is not stated. Settled by the same fault-injection capture.
-- **Interrupt effect of syndrome bit 31.** The manual does not say whether bit 31 of control 0 can assert or acknowledge an interrupt. Settled by the manual's signal description or a test on the part.
-- **Value after reset, and reset behaviour.** The manual gives only the power-up state. Settled by a capture of the register after each reset kind on a part.
-- **R12000 behaviour on SysClkDiv code 12.** The manual lists the code as reserved. What the part does when it is set is not stated. Settled by a boot-mode test on an R12000 part.
-- **R14000 and R16000.** This manual does not cover them, and no manual for either is held. The IP27 and IP35 kernels read the field on every implementation `0x0f` part, so software expects it there (established, from the identity page). Whether the silicon has it is unknown; an emulator that gives the field to both parts follows that software expectation, an approximation. Settled by their own manuals or a capture.
-- **Physical measurements.** No capture from a real R12000A part exists in this repository for any field here. The manual states the rules, and a capture would show what a part does.
+- **Which other secondary data traffic fills the syndrome.** The manual names refills and writebacks and excludes CacheOp reads; it does not mention data supplied to an intervention. Settled by a fault-injection capture on a real R12000A under a stated plan.
+- **Value after a cold reset of a powered part.** The manual says only that the register is uninitialised at power-up. Settled by reading it after each reset kind on a part.
+- **R12000 behaviour on SysClkDiv code 12.** The manual lists the code as reserved and not what the part does. Settled by a boot-mode test on an R12000 part.
+- **R14000 and R16000.** This manual does not cover them, and no manual for either is held. The IP27 and IP35 kernels read the field on every implementation `0x0f` part, so software expects it there (established, from the identity page). Whether the silicon has it, and with these equations, is unknown; an emulator that gives the field to both parts follows that software expectation. Settled by their own manuals or a capture.
+- **The A part's secondary-cache clock limit.** The 1998 data sheet's 200 MHz SSRAM limit predates the A part. Settled by a VR12000A data sheet, or the SCClkDiv a 400 MHz module reads back.
 
 ## Behaviour checklist
 
@@ -216,14 +227,19 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 2968f71f4f19 on 2026-12-24: 3 gaps fixed, 7 hardware-only, 9 model approximations listed below.
+Last read at f1959712632e on 2026-12-28, against QEMU 0530deaf1b40: the syndrome equations, the interrupt question and the IRIX arming sequence were added, and two page numbers corrected. No gap is left that a source held here would close.
 
-- Code 12 is accepted only on the vr12000a profile; a plain R12000 refuses it, which the manual's table calls reserved.
-- Syndrome reads zero until a capture; the model posts no cache error, so it captures nothing outside the qtests.
-- The syndrome field is also on the R14000 and R16000, which the page leaves unknown.
-- Only event 0 (Cycles) counts; other events hold the value written.
-- Counters update with no two-cycle delay, but the page says the R12000 counts two cycles later.
-- With FS set the model takes no trap on a denormal input but does not flush it to zero first, unlike the rule in the floating-point section.
-- Soft reset clears WatchLo on the R12000, but the page's soft-reset rule keeps CP0 registers (inferred for the R12000).
-- Index Writeback Invalidate (D) invalidates the line and clears the tag address but keeps other tag fields, such as LRU; the manual does not say whether they change.
+Hardware-only gaps: the five under [Unknown](#unknown-and-what-would-settle-it), plus the die and module questions the linked pages own (whether a module's die is the A part, its DSD bit, the other primary data tag fields after Index Writeback Invalidate (D)).
+
+Where the model differs from this page (model work, not missing facts):
+
+- Code 12 is accepted only on the vr12000a profile; a plain R12000 refuses it.
+- Syndrome reads zero until a capture, and no cache model reports an error, so only the qtests load it; no equation is evaluated.
+- The syndrome field is also given to the R14000 and R16000.
+- Only event 0 (Cycles) counts, so IRIX's event 8 interrupt never fires.
+- Control bits 16:10 (conditional count, triggers) are not stored.
+- Counters update with no two-cycle delay.
+- With FS set, denormal inputs are not flushed and a quiet NaN input is not replaced by the standard one.
+- Soft reset clears WatchLo on the R12000.
+- Index Writeback Invalidate (D) keeps tag fields other than the address.
 - The O2 model sets Config[24] (DSD) by choice, while [the O2 CPU module page](../../platforms/ip32/cpu-modules.md#dsd-delay-speculative-dirty) rates the module's bit unknown.
