@@ -2,7 +2,7 @@
 <!-- generated from devices/pic1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 deb3ad7d430e19d14f90d5f3bd4f6c38152bfa1f1158bada87d2efa2765844aa -->
+<!-- input sha256 16112a2199b7208fc7e736b5b371e8bae941e718f3adb467ff4c09efef0dd3a4 -->
 <genxml unit="pic1" prefix="PIC1" title="PIC1 processor interface controller (R3000 Indigo and Personal IRIS 4D/3x)">
   <doc>The memory, bus and graphics-DMA interface chip of the R3000 Indigo board family: it sits between the R3000, the three or four main-memory banks and the GIO32 bus, and replaces the MC of the R4000 Indigo. Offsets are byte offsets from physical 0x1fa00000 and name the word a big-endian CPU addresses; every register is a 32-bit word. Established means the shipped IRIX 5.3 header for the board names the item and its bits, and shipped code (the IRIX 5.3 kernel objects and field diagnostic for the board, or the 4.0.1 Rev C PROM) agrees or the code alone shows it in a whole function; inferred means a reasoned reading or a name that only the public NetBSD driver supplies; unknown means nothing held settles it. Names follow the public NetBSD sgimips driver where it has one, else are written here. Nothing was measured on a board. The prose is in devices/pic1/README.md.</doc>
   <struct name="CPUCTRL" size="4" grade="established" register="yes" offset="0x0" access="rw" reset="unknown">
@@ -31,7 +31,7 @@
     </test>
   </struct>
   <struct name="MODE" size="4" grade="established" register="yes" offset="0x4" access="r" reset="unknown">
-    <doc>System mode, which the header calls the reset configuration register and marks read-only: block sizes and cache options of the R3000, presumably strapped at reset. Only the low eight bits are used. No held software writes it; the PROM reads it once to print it and the diagnostic saves it. A qtest can discriminate: a word read returns without a bus error and a write does not change it.</doc>
+    <doc>System mode, which the header calls the reset configuration register and marks read-only: block sizes and cache options of the R3000, presumably strapped at reset. Only the low eight bits are used. Published hinv listings decode to 0x4a (R3000 Indigo, 8-word refills) and 0x49 (4D/35, 8 and 16 words) in bits 6 and 4 to 0, inferred from the printed text. No held software writes it; the PROM reads it once to print it and the diagnostic saves it. A qtest can discriminate: a word read returns without a bus error and a write does not change it.</doc>
     <field name="busdrive" start="7" size="1" type="uint" grade="established"/>
     <field name="storepartial" start="6" size="1" type="uint" grade="established"/>
     <field name="nocache" start="5" size="1" type="uint" grade="established"/>
@@ -87,11 +87,11 @@
     <field name="dma" start="1" size="1" type="uint" grade="established"/>
     <field name="gdma" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="PARITY_ADDR_CPU" size="4" grade="inferred" register="yes" offset="0x10204" access="r" reset="unknown">
-    <doc>Address latched with a CPU error. IRIX treats the word as the physical address of a 4 MiB unit: it shifts it left 22 bits to find the bank, prints the range from that to that plus 0x3fffff, and so prints 'Physical Addresses 0x%x and 0x%x'. The PROM prints the raw word as an address. The two uses disagree about whether the low 22 bits are present; this register is graded inferred for that reason, and the first reading (a 4 MiB unit) is the kernel's.</doc>
+  <struct name="PARITY_ADDR_CPU" size="4" grade="established" register="yes" offset="0x10204" access="r" reset="unknown">
+    <doc>The 4 MiB unit of a CPU parity error: physical address bits 27:22 in bits 5:0, the rest zero. The diagnostic parity test compares the whole word with that value and IRIX shifts it left 22 bits to print the range. The PROM prints the raw word.</doc>
   </struct>
   <struct name="PARITY_ADDR_DMA" size="4" grade="inferred" register="yes" offset="0x10208" access="r" reset="unknown">
-    <doc>Address latched with a DMA error. For the HPC1 case the PROM prints bits 27:0 as the address and bits 31:28 as the 'device' number. IRIX instead shifts the whole word left 22 bits, as it does for parity_addr_cpu, which drops bits 31:10 and so cannot also be reading a 28-bit address. The two readings conflict; see parity_addr_cpu.</doc>
+    <doc>Address latched with a DMA or VME error. IRIX shifts the whole word left 22 bits, as for parity_addr_cpu, so reads it as a 4 MiB unit. The PROM and the field diagnostic print an HPC1 error as bits 27:0 address and bits 31:28 device number. The two readings conflict.</doc>
   </struct>
   <struct name="PARITY_CLEAR" size="4" grade="established" register="yes" offset="0x10210" access="w" reset="unknown">
     <doc>Any write clears parity_error and the latched addresses (the header calls the address a write strobe). Both a word store of zero and a byte store of zero are used. The PROM, the kernel's bus-error paths, the badaddr and wbadaddr probes and the diagnostics write zero here before and after an access that may fail, followed by a dummy read of cpuctrl. Whether the same write drops a pending INT5 request is not shown by any code: the kernel's wait-for-interrupt test (0x2794) writes this register first and then polls Cause bit 15 for up to 100 rounds. A qtest can discriminate: the write drops parity_error.</doc>

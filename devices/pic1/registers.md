@@ -1,7 +1,7 @@
 <!-- generated from devices/pic1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 deb3ad7d430e19d14f90d5f3bd4f6c38152bfa1f1158bada87d2efa2765844aa -->
+<!-- input sha256 16112a2199b7208fc7e736b5b371e8bae941e718f3adb467ff4c09efef0dd3a4 -->
 
 # PIC1 processor interface controller (R3000 Indigo and Personal IRIS 4D/3x)
 
@@ -23,7 +23,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `memcfg1` | 0x10004 | rw | 32 |  |  | unknown | established | IP12.h MEM_CONF_ADDR1; same code as memcfg0 |
 | `refresh_timer` | 0x10100 | w | 32 |  |  | unknown | inferred | IP12.h WRITEONLY_REFRESH_TIMER (write-only); NetBSD picreg.h |
 | `parity_error` | 0x10200 | r | 32 |  |  | unknown | established | IP12.h PAR_ERR_ADDR and PAR_*; PROM 0xbfc0e9d4 (read, low byte saved) and decode 0xbfc1f6f0-0xbfc1f920 with the %R name table at 0xbfc37b98; kernel.o dobuserre 0x35c4, log_perr 0x349c, wd93dma_flush 0x42e0 |
-| `parity_addr_cpu` | 0x10204 | r | 32 |  |  | unknown | inferred | IP12.h CPU_PAR_ADDR (read-only); kernel.o dobuserre 0x35c4 and log_perr 0x349c (shifts the value left by 22 before looking up a bank); PROM 0xbfc0ea3c and 0xbfc1f7b4 (prints the raw word) |
+| `parity_addr_cpu` | 0x10204 | r | 32 |  |  | unknown | established | IP12.h CPU_PAR_ADDR (read-only); kernel.o dobuserre 0x35c4 and log_perr 0x349c (shifts the value left by 22 before looking up a bank); IRIX 5.3 field diagnostic 0x800b808c and 0x800b81c0 (compares the word with address bits 27:22); PROM 0xbfc0ea3c and 0xbfc1f7b4 (prints the raw word) |
 | `parity_addr_dma` | 0x10208 | r | 32 |  |  | unknown | inferred | IP12.h DMA_PAR_ADDR (read-only, 'DMA slave parity error address'); PROM 0xbfc1f7d4-0xbfc1f820 (HPC1 case splits the word), 0xbfc0ea4c; kernel.o dobuserre prints it raw as 'DMA addr', wd93dma_flush 0x42e0 reads it and shifts it left 22 |
 | `parity_clear` | 0x10210 | w | 32 |  |  | unknown | established | IP12.h PAR_CL_ADDR (write strobe); kernel.o mlreset 0x2624, dobuserre (byte store), baerror 0x8bd0, badaddr_val 0x8838, hpcplp.o plp_stop_dma; PROM 0xbfc00250, 0xbfc00274, 0xbfc00408, 0xbfc0ea64 |
 | `gio_slot0` | 0x20000 | rw | 32 |  |  | unknown | established | IP12.h GIO_SLOT0_ADDR, GIO_CONFIG_SLAVE and GIO_CONFIG_LONG; kernel.o setgioconfig 0x2be8 (raw store of the argument); IRIX 5.3 field diagnostic 0x800ad8c0 (two-bit pattern test); GIO bus specification 1.1 section 2.11.2 |
@@ -69,7 +69,7 @@ Board control word. Software changes single bits by read-modify-write and follow
 
 ### Register `mode`
 
-System mode, which the header calls the reset configuration register and marks read-only: block sizes and cache options of the R3000, presumably strapped at reset. Only the low eight bits are used. No held software writes it; the PROM reads it once to print it and the diagnostic saves it. A qtest can discriminate: a word read returns without a bus error and a write does not change it.
+System mode, which the header calls the reset configuration register and marks read-only: block sizes and cache options of the R3000, presumably strapped at reset. Only the low eight bits are used. Published hinv listings decode to 0x4a (R3000 Indigo, 8-word refills) and 0x49 (4D/35, 8 and 16 words) in bits 6 and 4 to 0, inferred from the printed text. No held software writes it; the PROM reads it once to print it and the diagnostic saves it. A qtest can discriminate: a word read returns without a bus error and a write does not change it.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -89,7 +89,7 @@ Status and chip identity. Bit 0 is the R3010's FPPRES- pin level (set means no F
 | 8:6 | `rev` | established |  | IP12.h SYSID and SID_* (read-only); kernel.o fp_find 0x39c0; PROM 0xbfc0a840 and 0xbfc00f48 (revision), 0xbfc06ea4 (DMA done poll); gr2_init.o _Gr2ProbeChipRev; light_init.o lightInitInfo; gr2_dma.o _Gr2DMAtrigger | Chip revision, extracted as (word >> 6) & 7 by the PROM, the GR2 and LG1 drivers and the diagnostic; the header names the three bits. NetBSD prints a letter, 64 plus the field. |
 | 5 | `vme_rmw` | inferred |  | IP12.h SYSID and SID_* (read-only); kernel.o fp_find 0x39c0; PROM 0xbfc0a840 and 0xbfc00f48 (revision), 0xbfc06ea4 (DMA done poll); gr2_init.o _Gr2ProbeChipRev; light_init.o lightInitInfo; gr2_dma.o _Gr2DMAtrigger | Asserted during a VME read-modify-write (header, bit 5). NetBSD gives bit 4 for this. No held code reads the bit, so neither position is tested by software; the header is the shipped definition and is taken over the public driver. |
 | 3 | `gdma_done` | established |  | IP12.h SYSID and SID_* (read-only); kernel.o fp_find 0x39c0; PROM 0xbfc0a840 and 0xbfc00f48 (revision), 0xbfc06ea4 (DMA done poll); gr2_init.o _Gr2ProbeChipRev; light_init.o lightInitInfo; gr2_dma.o _Gr2DMAtrigger | Asserted at the end of a graphics DMA (header). The PROM, kernel graphics drivers and diagnostics start a DMA and poll this bit for set: the PROM up to 100 times with a delay call between polls, the GR2 driver up to 500001 times one microsecond apart, the LG1 driver up to 50000. Whether it clears itself on the next start or by a write to parity_clear is unknown. |
-| 2 | `gdma_err` | established |  | IP12.h SYSID and SID_* (read-only); kernel.o fp_find 0x39c0; PROM 0xbfc0a840 and 0xbfc00f48 (revision), 0xbfc06ea4 (DMA done poll); gr2_init.o _Gr2ProbeChipRev; light_init.o lightInitInfo; gr2_dma.o _Gr2DMAtrigger | Error in graphics DMA (header). No held software reads it; software polls bit 3 only. |
+| 2 | `gdma_err` | established |  | IP12.h SYSID and SID_* (read-only); kernel.o fp_find 0x39c0; PROM 0xbfc0a840 and 0xbfc00f48 (revision), 0xbfc06ea4 (DMA done poll); gr2_init.o _Gr2ProbeChipRev; light_init.o lightInitInfo; gr2_dma.o _Gr2DMAtrigger | Error in graphics DMA (header). The field diagnostic LIGHT graphics DMA test reads it after polling bit 3 and reports an error when set (0x800a1268); the PROM and the drivers poll bit 3 only. |
 | 0 | `fp_pin` | established |  | IP12.h SYSID and SID_* (read-only); kernel.o fp_find 0x39c0; PROM 0xbfc0a840 and 0xbfc00f48 (revision), 0xbfc06ea4 (DMA done poll); gr2_init.o _Gr2ProbeChipRev; light_init.o lightInitInfo; gr2_dma.o _Gr2DMAtrigger | The R3010 FPPRES- pin level, so set means no FPU. The header comment says 'FP coprocessor present', which the code contradicts: the IRIX 5.3 kernel's fp_find (address 0x39c0 in the kernel object) reads the FPU implementation register only when the bit is clear and records no FPU when it is set, and the field diagnostic (0x800abd20, 0x800b3ee4) enables coprocessor 1 in Status only when the bit is clear. Established from two shipped programs; the active-low pin name on schematic sheet 8 agrees. Not measured on a board. |
 
 ### Register `memcfg0`
@@ -135,11 +135,11 @@ Latched cause of a memory parity or bus error. Only the low byte is used (the he
 
 ### Register `parity_addr_cpu`
 
-Address latched with a CPU error. IRIX treats the word as the physical address of a 4 MiB unit: it shifts it left 22 bits to find the bank, prints the range from that to that plus 0x3fffff, and so prints 'Physical Addresses 0x%x and 0x%x'. The PROM prints the raw word as an address. The two uses disagree about whether the low 22 bits are present; this register is graded inferred for that reason, and the first reading (a 4 MiB unit) is the kernel's.
+The 4 MiB unit of a CPU parity error: physical address bits 27:22 in bits 5:0, the rest zero. The diagnostic parity test compares the whole word with that value and IRIX shifts it left 22 bits to print the range. The PROM prints the raw word.
 
 ### Register `parity_addr_dma`
 
-Address latched with a DMA error. For the HPC1 case the PROM prints bits 27:0 as the address and bits 31:28 as the 'device' number. IRIX instead shifts the whole word left 22 bits, as it does for parity_addr_cpu, which drops bits 31:10 and so cannot also be reading a 28-bit address. The two readings conflict; see parity_addr_cpu.
+Address latched with a DMA or VME error. IRIX shifts the whole word left 22 bits, as for parity_addr_cpu, so reads it as a 4 MiB unit. The PROM and the field diagnostic print an HPC1 error as bits 27:0 address and bits 31:28 device number. The two readings conflict.
 
 ### Register `parity_clear`
 

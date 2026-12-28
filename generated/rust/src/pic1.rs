@@ -1,7 +1,7 @@
 // @generated from devices/pic1/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 deb3ad7d430e19d14f90d5f3bd4f6c38152bfa1f1158bada87d2efa2765844aa
+// input sha256 16112a2199b7208fc7e736b5b371e8bae941e718f3adb467ff4c09efef0dd3a4
 // PIC1 processor interface controller (R3000 Indigo and Personal IRIS 4D/3x)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -472,12 +472,12 @@ pub mod parity_error {
         }
     }
 }
-/// Address latched with a CPU error. IRIX treats the word as the physical address of a 4 MiB unit: it shifts it left 22 bits to find the bank, prints the (inferred)
+/// The 4 MiB unit of a CPU parity error: physical address bits 27:22 in bits 5:0, the rest zero. The diagnostic parity test compares the whole word with  (established)
 pub mod parity_addr_cpu {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x10204;
 }
-/// Address latched with a DMA error. For the HPC1 case the PROM prints bits 27:0 as the address and bits 31:28 as the 'device' number. IRIX instead shift (inferred)
+/// Address latched with a DMA or VME error. IRIX shifts the whole word left 22 bits, as for parity_addr_cpu, so reads it as a 4 MiB unit. The PROM and th (inferred)
 pub mod parity_addr_dma {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x10208;

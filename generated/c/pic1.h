@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 deb3ad7d430e19d14f90d5f3bd4f6c38152bfa1f1158bada87d2efa2765844aa */
+/* input sha256 16112a2199b7208fc7e736b5b371e8bae941e718f3adb467ff4c09efef0dd3a4 */
 /* PIC1 processor interface controller (R3000 Indigo and Personal IRIS 4D/3x) */
 #ifndef PIC1_GEN_H
 #define PIC1_GEN_H
@@ -75,10 +75,12 @@
 /*
  * System mode, which the header calls the reset configuration register and
  * marks read-only: block sizes and cache options of the R3000, presumably
- * strapped at reset. Only the low eight bits are used. No held software writes
- * it; the PROM reads it once to print it and the diagnostic saves it. A qtest
- * can discriminate: a word read returns without a bus error and a write does
- * not change it.
+ * strapped at reset. Only the low eight bits are used. Published hinv listings
+ * decode to 0x4a (R3000 Indigo, 8-word refills) and 0x49 (4D/35, 8 and 16
+ * words) in bits 6 and 4 to 0, inferred from the printed text. No held software
+ * writes it; the PROM reads it once to print it and the diagnostic saves it. A
+ * qtest can discriminate: a word read returns without a bus error and a write
+ * does not change it.
  */
 /* mode: r32, reset unknown */
 #define PIC1_MODE_OFFSET                             0x4u /* established */
@@ -221,23 +223,19 @@
 #define PIC1_PARITY_ERROR_GDMA_INPLACE (PIC1_PARITY_ERROR_GDMA_MASK << PIC1_PARITY_ERROR_GDMA_SHIFT)
 
 /*
- * Address latched with a CPU error. IRIX treats the word as the physical
- * address of a 4 MiB unit: it shifts it left 22 bits to find the bank, prints
- * the range from that to that plus 0x3fffff, and so prints 'Physical Addresses
- * 0x%x and 0x%x'. The PROM prints the raw word as an address. The two uses
- * disagree about whether the low 22 bits are present; this register is graded
- * inferred for that reason, and the first reading (a 4 MiB unit) is the
- * kernel's.
+ * The 4 MiB unit of a CPU parity error: physical address bits 27:22 in bits
+ * 5:0, the rest zero. The diagnostic parity test compares the whole word with
+ * that value and IRIX shifts it left 22 bits to print the range. The PROM
+ * prints the raw word.
  */
 /* parity_addr_cpu: r32, reset unknown */
-#define PIC1_PARITY_ADDR_CPU_OFFSET                  0x10204u /* inferred */
+#define PIC1_PARITY_ADDR_CPU_OFFSET                  0x10204u /* established */
 
 /*
- * Address latched with a DMA error. For the HPC1 case the PROM prints bits 27:0
- * as the address and bits 31:28 as the 'device' number. IRIX instead shifts the
- * whole word left 22 bits, as it does for parity_addr_cpu, which drops bits
- * 31:10 and so cannot also be reading a 28-bit address. The two readings
- * conflict; see parity_addr_cpu.
+ * Address latched with a DMA or VME error. IRIX shifts the whole word left 22
+ * bits, as for parity_addr_cpu, so reads it as a 4 MiB unit. The PROM and the
+ * field diagnostic print an HPC1 error as bits 27:0 address and bits 31:28
+ * device number. The two readings conflict.
  */
 /* parity_addr_dma: r32, reset unknown */
 #define PIC1_PARITY_ADDR_DMA_OFFSET                  0x10208u /* inferred */

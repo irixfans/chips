@@ -38,7 +38,7 @@ So, on the continuing path, the first PIC1 register store is the `dabr` probe at
   `parity_clear`, `gio_burst` and `gio_delay` (its `cpuctrl` stores use a base the scan did not follow). It runs after the PROM has written all of these, so its reads show the PROM's values, not reset values.
 - **Diagnostic.** `hw_field.ide` reads `mode` once (`0x800a5278`, the save before its test), reads `cpuctrl` 49 times, and reads `memcfg0` and `memcfg1` (`0x800b38f0`, `0x800c4c1c`).
   Every one of these follows PROM initialisation. A read after firmware initialisation is not a reset value; it can only rule values out.
-- **Registers never written by held software.** `refresh_timer` (`0x1fa10100`), `gio_slot0` and `gio_slot1` (`0x1fa20000`, `0x1fa20004`) are written by no PROM or kernel path found; only the diagnostic touches `gio_slot1` (`0x800ad8e8`). `mode` is never written (the header marks it read-only and calls it the reset configuration). **Inferred**: refresh works from `cpuctrl.refresh` and the register's reset
+- **Registers never written by held software.** `refresh_timer` (`0x1fa10100`), `gio_slot0` and `gio_slot1` (`0x1fa20000`, `0x1fa20004`) are written by no PROM path found, and `refresh_timer` by no kernel path either (the kernel's `setgioconfig` stores the slot registers); the diagnostic's pattern test writes both slot registers (`0x800ad8e8`). `mode` is never written (the header marks it read-only and calls it the reset configuration). **Inferred**: refresh works from `cpuctrl.refresh` and the register's reset
   state, since no software programs the timer; the GIO option slots work for the PROM's probes in their reset state. The reset values themselves stay unknown; the constraint is only that they permit that.
 
 ## What the first writes imply
@@ -66,7 +66,7 @@ away. Rev C addresses unless named; Rev D repeats the order at shifted addresses
 | `dabr` | word store `0xf` at `0xbfc00214`, then byte load at `0xbfc00218` (absent from 070-8086-002: its first access is the store at `0xbfc06ea4`) | **written first**; the byte read returns what was stored | unknown, never seen |
 | `gdma_start` | store of 0 at `0xbfc06e90` | write-only | not applicable |
 | `gio_burst`, `gio_delay` | stores 1 and `0xf2` (`0xbfc00f1c`, `0xbfc00f2c`) | **written first**; no PROM or kernel path reads them (the kernel stores them in `intrnorm` and `elocore_exl_1`) | unknown, never seen |
-| `gio_slot0`, `gio_slot1` | none in any PROM; the kernel's `setgioconfig` stores them (`kernel.o 0x2c08`, `0x2c0c`) | never read by the PROM or kernel; only the diagnostic reads `gio_slot1` | unknown; the PROM's probes work in the reset state |
+| `gio_slot0`, `gio_slot1` | none in any PROM; the kernel's `setgioconfig` stores them (`kernel.o 0x2c08`, `0x2c0c`) | never read by the PROM or kernel; the diagnostic's pattern test writes before it reads | unknown; the PROM's probes work in the reset state |
 | `refresh_timer` | none anywhere | never accessed | unknown |
 | `tw_trig`, `tw_status`, `tw_start`, `tw_mask`, `tw_subs` | none in the PROM or kernel | never accessed (diagnostic only) | unknown |
 | `vme_rmw` | none in the PROM; the kernel's byte read-modify-write helpers read it | a read with a side effect, after the PROM | not applicable |
