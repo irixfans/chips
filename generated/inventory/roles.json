@@ -1442,7 +1442,6 @@
 "PM20600MHZ":["id # # # rev c with id and r"],
 "POD":["pod device state mderr altregs x the three digit nasid is zero padded"],
 "PORT_CONFIG":["the byte at id id id with the byte lane offset # on the indigo fullhouse board has besides the serial port bits the indigo uses", "the header comments call the id bits slot # and the id bits slot # the logical numbering of the indigo guides"],
-"POSITION":["id reads id ordinary router"],
 "PR2":["id and id as above", "id figure # # draws the i o rack with five u positions and the middle one units # to # labelled id which agrees with the configuration guide layout", "id is a draft", "id table # # gives the i o cable as a # m cable from the c brick xio ii port to the xio # or xio # port of an i p or x brick in the same rack or an adjacent rack within # u the table is titled invalid information needs updating so the # u figure is unreliable"],
 "PROM":["err epc the string and its place after the module number line are established"],
 "PROMOP_REG":["id holds a magic id mask id plus a command in bits # # and options in bits # #"],

@@ -1,7 +1,7 @@
 # NUMAlink 4 router (R-brick, CR-brick, Dense router module, IRU routers)
 
 Also called: NL4 router, the R-brick, CR-brick and dense router module router, the Altix 350, 3700 Bx2 and 4700 router,
-the NUMAlink 4 router ASIC (`R4_` register table).
+the NUMAlink 4 router ASIC (`R4_` register table), NL4R, `nl4rtr`, `sgi-nl4-router`.
 
 The NUMAlink 4 router is the eight-port crossbar that joins SHub 2 and TIO nodes in the later Altix machines. It has no
 memory window: a node reaches its registers only by sending a "vector" request along a route, through the vector
@@ -54,7 +54,8 @@ not a reading, and their access is **unknown** (a PROM store to or load from an 
 | Origin 3000 router (IP35 family) | `0x3017` | Origin 3000 R-brick; the SHub 1 PROM also carries a match function for this value, and the PROM has an `NL3router` name | the value established in both sets of binaries; that the Altix 3000 R-brick carries the same chip is inferred from the identical value and the guide's "router chip, eight-port crossbar" (007-4579-001 p.135). SAL 5.04's accepted part numbers, its NL3 method table and every register it reaches on one: [the NL3 section](../../software/firmware/snprom/numalink-neighbours.md#numalink-3-router-part-0x3017-what-the-prom-accepts-and-does-to-one) |
 | NUMAlink 4 router | `0x239` (569) | Altix 350 router option, 3700 Bx2 CR-brick, 4700 and 450 IRU routers, Dense router module | established: the PROM's per-chip match function compares the identification halfword with 569 and its name entry is `NL4router` |
 
-Which of the two a 3700 R-brick carries is unknown, and the SHub 1 PROM cannot tell: it accepts both `0x3017` and `0x239` (see
+A 3700 R-brick probably carries the older `0x3017` chip: a JTAG scan of one Altix 3000 rack read that part from all
+four R-bricks (inferred, [the NUMAlink 3 router page](../router_nl3/README.md)). The SHub 1 PROM accepts both parts (see
 [the Altix 3000 short answers](../../platforms/sn2/altix-3000.md#short-answers-3300-and-3700-node-chip-internal-channel-router-generation-smallest-cabling)).
 The Altix 350 router option, the 3700 Bx2 CR-brick and the 4700 and 450 IRU routers are NUMAlink 4 (`0x239`).
 
@@ -88,7 +89,9 @@ as `LLP3` when either end is an NL3 router and `LLP4` otherwise; the kernel's ow
 configuration registers, because a NUMAlink 4 router can be configured to speak the NUMAlink 3 protocol.
 Router locations use the same geoid text as nodes (`rack`, brick-type letter, bay, with `^slot` on bladed systems).
 `SN_HWPERF_GET_MMRS` and `SET_MMRS` take an object id and an array of {address, data} pairs and are executed by the
-firmware; what an address means for a router object is not defined in the kernel. **unknown**.
+firmware; the kernel does not define what an address means for a router object. A router has no window, so the firmware
+can only turn it into a vector request for that register number (inferred); a router model needs nothing beyond vector
+reads and writes for it.
 
 `SN_SAL_IROUTER_OP` (`0x02000043`) is not the NUMAlink router. "IRouter" there is the generalised system controller
 channel (open, close, send and receive subchannel packets to the L1 and L2). Do not read the name as router
@@ -97,7 +100,8 @@ registers (`sn_sal.h`, established).
 **Kernel's view of brick type (established, `klconfig.h` and `module.h`, v5.3).** Router boards are class `0x30`:
 `KLTYPE_ROUTER 0x31`, `KLTYPE_META_ROUTER 0x33`, `KLTYPE_REPEATER_ROUTER 0x34`; the module brick-type list has
 `MODULE_RBRICK` as type 1. Whether SN2 kernels use these classes for the Altix routers: no use was found in the files
-read; the header is shared with the Origin 3000 era. **unknown** for SN2.
+read; the header is shared with the Origin 3000 era. **unknown** for SN2 (the ProPack kernel patches would settle it;
+no router behaviour depends on it).
 
 **Firmware (established, SHub 2 PROM).** The PROM sends vector requests with its own routine, described in
 [node-access.md](node-access.md). One routine does both a node-local read (route 0, a plain read of the node's own
@@ -148,10 +152,12 @@ field (`DIR0`, bits 4:0, in the port tables); the local-block tables use `DIR1`;
 a 14-bit `NEIGHBOR_ID` (bits 13:0), which is as wide as a NASID the Altix address map allows. What a direction value
 selects is partly known: in the PROM's tables a router or SHub entry is a turn count (0 to 7 for a router, 0 or 1 for a
 SHub), `0xf` is "no route", and 0 and 4 are terminal codes at the last hop (Short answers below; established as what the SHub 1
-route programmer writes, inferred for the SHub 2 route calculation). Unknown: how the router chip decodes a value
-(the codes for the local block and for "no route"), and the SHub 2 route calculation `0xff4663d0` itself (its SHub 1
-counterpart `0xffa5a670` was read); the loops that write the tables were read ([global-config.md](global-config.md)). Reading the SHub 2 routine, or a
-router register document, would settle them.
+route programmer writes, inferred for the SHub 2 route calculation `0xff4663d0`, which was not read). So for traffic
+routed by table, a router looks the destination up in the table of the port the packet came in on, and the entry is the
+turn the next router applies: it sends the packet out `turn` ports after the one it came in on, counting modulo 8
+(inferred from that arithmetic). Vector requests
+do not use the tables: each nibble of the route names the output port. How the chip treats bit 4 of `DIR0` and `DIR1`,
+and the terminal codes, is unknown; a router specification would settle it.
 
 ## Identity and link reads
 
@@ -175,10 +181,14 @@ router register document, would settle them.
   router's number comes from a request to its L1 ([router_sn1](../router_sn1/README.md)), and the geoid of a NUMAlink 4
   router comes from its L1 over the mailbox (Short answers), so the L1 is inferred as the source. The code that stores
   the fields was not read; reading it in SHub 2 SAL 10.54 would settle it.
-- **Link state seen from a node.** A node's link is up when its LLP state field `LINK_RESET_STATE` reads 9 (inferred
-  from the SHub 1 PROM's use: it is the only value that lets the port continue; the field is named in the PROM
-  table). The router's own view is `LLP_STATE` in each port block (send and receive finite-state machine states and
-  `LINK_RESET_STATE`) and the link-up bits in register 0. **The encodings of the state fields are unknown** beyond the one value 9 above; the send and receive state values and the other `LINK_RESET_STATE` values would be settled by the chip-error and link-retrain code in the SN2 PROM ("Link retrained after %d ms", `intcon_chklink`), not read here, or by a router register document.
+- **Link state.** A node's own link is up when its `LINK_RESET_STATE` reads 9 (inferred from the SHub 1 PROM's use; the
+  field is named in the PROM table). The router's view is `LLP_STATE` in each port block and the link-up bits in register
+  0, and the PROM's router insert routine tests only the link-up bits and the error summary
+  ([global-config.md](global-config.md#router-access-from-a-shub-1-node-sal-504)). Splitting the
+  [words read from a real router](#read-on-a-real-r-brick) by the field positions gives: with a neighbour, send state
+  `0x14`, receive state `0x14`, reset state `0xe`; without one, send state 1 or 2, receive state `0x3f`, reset state 3
+  (inferred). The meaning of the other state values is unknown; a router specification or reads across a link
+  retrain would settle it.
 
 ## Router addressing (what a node puts in the request)
 
@@ -192,7 +202,9 @@ absolute ports in the vector route, inferred that the router reads them so; the 
 the PROM's "path 0x%lx" and "Max vector length 16 exceeded" messages agree: sixteen nibbles are sixteen hops). The
 direction values in the routing tables are a different thing: turn counts, below in "Short answers". When only the first nibble is set, the route register would be zero
 and the routine puts `0xf` in nibble 8 of it (bits 35:32); what that terminator means is **unknown** (it is a route-register
-value, not the table entry `0xf` meaning "no route"; no source ties the two). What would settle it: the router's vector
+value, not the table entry `0xf` meaning "no route"; no source ties the two). A model can ignore it: the route has
+already ended at the zero nibble (inferred). The sixteen nibbles include the node's own network port choice, so a route
+crosses at most fifteen routers (inferred from the format). What would settle it: the router's vector
 decode, which no held image shows, or a route-register capture from a real router. The port letters
 A to H in the router's tables are port numbers 0 to 7; the PROM prints router ports as a number (`router %d port %d`)
 and the R-brick's rear connectors as 1 to 8 or A to H (007-4579-001 p.140), so the 1 to 8 numbering of the Origin
@@ -220,16 +232,50 @@ middle routine, `nl4r_config_global`, is read in [global-config.md](global-confi
 `nl4r_init_global`, and sets the real-time-clock source select of each connected port; it writes no routing table.
 The tables are written by a separate routine, also described there.
 
+## What SGI's register table adds about behaviour
+
+SGI's table (`nl4rtr_01_mmrs.pm`, IST 3.24) carries a short description of each register and field. In our words,
+established as that table's statement unless marked:
+
+- **Register 0.** Bit 0 is a fixed 1 and bits 11:1 the manufacturer, `0x24` (IBM). `LOCAL_POK` shows a power-good pin.
+  `INPORT` is the port the request came in on. The eight error bits and `LB_ERROR` belong to the ports and the local
+  block; that each is the roll-up of that block's error summary after its report mask is inferred.
+- **Ports.** The table's port A is bit 0 of each per-port group and the port block at `0x8000000`, which the PROM
+  numbers 1. That port A is the connector the manuals label A (or 1) is inferred from the L1's connection tables
+  ([multi-node.md](../../software/firmware/snprom/multi-node.md)).
+- **Port errors.** `ERROR_SUMMARY` collects every error since the last write to `ERROR_CLEAR`; `FIRST_ERROR` keeps the
+  first; `ERROR_REPORT_MASK` stops a set bit from being reported further up. Bits: 0 power not OK, 1 warm reset
+  received, 2 link reset received, 3 retry timeout, then per virtual channel buffer, FIFO and credit overflows, illegal
+  direction, dateline (channels 1 and 3), invalid local or global table lookup, input, send and tail timeouts, the four
+  link error counts being non-zero, and bit 46 an extended-turn error (positions in registers.toml). Writing 1 to
+  `ERROR_DETAIL_CLEAR` clears the error detail words.
+- **Local block errors.** `LB_ERROR_SUMMARY` records bad or oversize request and reply messages, a bad MMR address, a
+  failed address decode, an invalid direction, gather and multicast timeouts and per-channel deadlock timeouts.
+  `LB_ERROR_CLEAR` is its write-one-to-clear alias, and `LB_ERROR_REPORT_MASK` keeps a masked error out of the other
+  error registers. `ASIC_FIRST_ERROR` has one bit per port and one for the local block, with the clock value in
+  `ASIC_FIRST_ERROR_TIMESTAMP`.
+- **No interrupts.** Neither the PROM's table nor SGI's names an interrupt enable, status or destination register
+  (established). Software learns of errors by reading; that the router sends nothing unasked is inferred.
+- **Resets.** `HARD_RESET` and `SOFT_RESET` bit 0 reset the chip. `PORT_RESET` bit 0 resets the local block, bits 8:1
+  reset the link of ports H to A and bit 9 sends a warm reset to the ports. Each port's `RST_MASK` says which ports may
+  warm-reset it, and `PROTECTION_CONFIG` bits 7:0 enable local reset per port. What each reset returns registers to is
+  unknown (a router specification, or reads around a reset, would settle it).
+- **Protection.** `PROTECTION_CONFIG` holds the force-local-table bits, the node ID and the local reset enables. It has
+  no access-permission field (established), unlike the older routers' access masks.
+- **Mailbox.** Both mailbox status registers define one bit, bit 0 (established: both tables).
+- **Link errors and messages in progress.** `LLP_ERR1` counts retries, check-byte errors and sequence-number errors.
+  `PORT_PARMS` bit 4, message-in-progress reset enable, is what the PROM's `nl4r_mip_clear` name refers to (inferred).
+
 ## Short answers: direction nibble, reply types, lock sequence, mailbox and identity
 
 Questions asked by people modelling a router for the Altix 350 and Bx2 PROMs (SHub 1 SAL 5.04, SHub 2 SAL 10.54). Details, addresses and grades are on the linked pages.
 
 - **What direction nibble does the PROM write for a NUMAlink 4 router port?** The value in a routing-table entry is a *turn count*, not a port number: for each router on a route, the entry in the previous chip's table is `(output port - input port) modulo the next chip's port count` (8 for a router, 2 for a SHub), and `0xf` in a table entry means "no route". This is the table direction field; the nibbles of the vector route a node sends (above) are absolute output ports. The two end-of-route values are 4 when the next object is a node and 0 when it is a router, written by the node method (`0xffa5e510` in the SHub 1 image, `0xff46a580` in the SHub 2 image, same first instructions) and the router method (`0xffa67650`, `0xff471420`), which stores nothing in its own local or global tables for a neighbouring router and files the destination in its neighbour table instead. The SHub 1 route calculation is `0xffa5a670` ("Calculating routes", 3,936 bytes); its SHub 2 counterpart `0xff4663d0` is 3,920 bytes and was not read for the turn arithmetic, so equality with SHub 1 there is **inferred**. What the receiving chip does with 4 and 0 is **unknown**. Detail: [the terminal hop values](global-config.md#the-terminal-hop-values-0-and-4).
-- **Which reply types does a router return to a vector request?** The node's vector status reports `TYPE` 0 for a good read, 1 for a good write, and 4, 5 or 6 for failures. The SHub PROMs treat 4 and 5 as link errors ("Hub NI saw too many link errors", results -4 and -5) and 6 as a protection error ("Hub got protection err from rtr", -6); any other type, an overrun or a mismatch of address or tag is -2 or -3, and no reply after eight attempts is -7. Which of 4, 5 and 6 a route error produces is unknown: the PROM only maps each type to a message. It would be settled by the SHub 2 image's vector-status decoder (not in this checkout), or by a capture of a vector request with a bad route (a physical read, which needs owner approval). Established as the PROM's own decoding; the hardware names of the types are not in any image. Full table: [node-access.md](node-access.md).
+- **Which reply types does a router return to a vector request?** The node's vector status reports `TYPE` 0 for a good read, 1 for a good write, and 4, 5 or 6 for failures. The SHub PROMs treat 4 and 5 as link errors ("Hub NI saw too many link errors", results -4 and -5) and 6 as a protection error ("Hub got protection err from rtr", -6); any other type, an overrun or a mismatch of address or tag is -2 or -3, and no reply after eight attempts is -7. Type 4 is an address error, 5 a command error and 6 a protection error (inferred: the Origin 2000 Hub's vector status codes, in the public IRIX source, use those values, and the IRIX vector routines return them as -4, -5 and -6, the same result numbers the SN2 PROM uses; the PROM's "link errors" text for 4 and 5 does not describe them). A request for a register the router cannot decode should therefore answer 4 (inferred, from the address-decode bits of the local block's error summary). What a bad route produces, an error reply or silence, is unknown; a router specification or a capture of such a request would settle it. Full table: [node-access.md](node-access.md).
 - **What lock sequence precedes a router access?** A plain vector read or write needs no router lock. The node side takes its own software vector lock first (lock number 9 with a 5,000,000 tick limit on SHub 1; the SHub 2 routine takes the equivalent in `0xff419e80`) and polls the node's vector busy bit. Changing a router is done under the router lock: repeat a vector read of `SCRATCH3_ALIAS` (`0x1038`) until bit 0 reads clear, then do the reads and writes, then write 0 to `SCRATCH3` (`0x1030`); the limit is 10,000,000 time units, and a failure prints `router lock of %I failed`. A read of the alias probably sets bit 0 (inferred; the PROM
   cannot tell a test-and-set from plain storage, so either gets a model through). Details: [the router lock](global-config.md#the-router-lock).
 - **What is the router mailbox handshake and what does a reply look like?** The router's L1 mailbox is four registers: `0x30` (transmit status; the PROM waits while bit 0 is set, read as busy, inferred), `0x38` (transmit data), `0x40` (receive status, bit 0 set means a word is waiting; the PROM writes 0 to it at start and after taking each word) and `0x48` (receive data). Bytes go eight to a word, first byte in bits 7:0, padded with `0x7e`. The frame is the L1 request frame (flag `0x7e`, header, address word, request code, argument count, arguments, FCS-16 with escapes for `0x7e` and `0x7d`). A reply frame carries header byte `0x20 | subchannel`, a four-byte big-endian status (0 good, negative failure), a one-byte argument count and then the arguments (integer: tag 0 and four bytes big-endian; raw bytes: tag `0x80 | n` and n bytes; string: tag 1 and text with a NUL). For the three requests the PROM makes, a good reply has status 0 and one integer (`0x0003` gives two: the rack and bay word, then the brick type character; `0x0013` the slot; `0x000e` the slab). Silence for 3 s parks the boot processor. An emulator run saw the SHub 1 PROM send `0x0003`, `0x000e`, `0x0013`,
-  `0x000e` (the first `0x000e` comes from the module-id step, which asks for the slab only for some brick type letters). Established for the access sequence and the requests; **established** for the reply framing, which comes from our notes on the SN2 L1 PROM 1.62.1, not from a capture of a router answering; status bits of `0x30` and `0x40` other than bit 0 are unknown. Sources: [the mailbox section](../../software/firmware/snprom/numalink-neighbours.md#the-routers-l1-mailbox-s2-row-6) and, for each request's reply, the sysco repository's `software/firmware/l1/sn2-prom-link-1.62.1.md`.
+  `0x000e` (the first `0x000e` comes from the module-id step, which asks for the slab only for some brick type letters). Established for the access sequence and the requests; **established** for the reply framing, which comes from our notes on the SN2 L1 PROM 1.62.1, not from a capture of a router answering; the register tables define no status bit but bit 0 in `0x30` and `0x40`. Sources: [the mailbox section](../../software/firmware/snprom/numalink-neighbours.md#the-routers-l1-mailbox-s2-row-6) and, for each request's reply, the sysco repository's `software/firmware/l1/sn2-prom-link-1.62.1.md`.
 - **Where does a NL4 router's slot and geoid come from during discovery?** From the router's own system controller, not from the router ASIC and not from its port or position: the PROM sends request `0x0003` (module: rack and bay and brick type, packed into bits 31:0), `0x0013` (slot, low 4 bits into bits 45:42) and `0x000e` (slab, low 4 bits into bits 35:32) through the mailbox above and builds the geoid from them with kind 3. The only things taken from the ASIC are the part number, the entry port and `POSITION` (which picks the router's role, not its identity). A non-zero `SCRATCH0` (`0x1000`) read first means "already advertised": the PROM then uses that word instead of asking. Established; see [the object-count page](../../software/firmware/snprom/numalink-object-count.md#where-a-routers-identity-comes-from-established).
 
 ## Read on a real R-brick
@@ -305,33 +351,42 @@ registers the PROM table lacks. Its names differ only where this map folds the e
 | register map | [Router address space](#router-address-space-established-as-a-map-roles-inferred-from-names) and [registers.md](registers.md) (names, numbers and bit ranges are read from the SN2 PROM's register description table: established, cited per row in the Source column; the grade column takes only established, inferred or unknown) |
 | reset values | Unknown: no source gives a cold-reset value (a real router gives [running values](#read-on-a-real-r-brick)); the SHub 1 PROM reads a few registers before writing them ([what it relies on](#what-an-emulator-author-can-rely-on)); would be settled by a router register document or a read of an unconfigured router with the owner's approval ([questions](../../questions/numalink4-router-open.md)) |
 | bring-up sequence | [global-config.md](global-config.md) |
-| interrupts | Unknown: whether the router raises any interrupt or unsolicited message; none of the PROM, the node-access path or the kernel reads one, so it is polled through vector requests and the router's L1 mailbox ([How software reaches the router](#how-software-reaches-the-router)); would be settled by a router register document or the SAL error-handling code |
+| interrupts | None in the register set (established: neither register table has one); that the router sends nothing unasked is inferred ([what SGI's table adds](#what-sgis-register-table-adds-about-behaviour)) |
 | DMA and descriptor formats | Not applicable: the router carries packets and mailbox words and holds no descriptors or DMA engine |
 | byte order | [Vector registers](node-access.md#vector-registers-established-names-numbers-field-positions-from-the-prom-tables-both-generations) and [Route format](node-access.md#route-format-route-layout-established-hop-semantics-inferred): registers are 64-bit vector reads and writes; the one byte order stated is the L1 mailbox's, first byte in bits 7:0 ([Short answers](#short-answers-direction-nibble-reply-types-lock-sequence-mailbox-and-identity)) |
-| error behaviour | [Short answers](#short-answers-direction-nibble-reply-types-lock-sequence-mailbox-and-identity) (reply types 4, 5 and 6; which type a route error produces is unknown, settled by the SHub 2 vector-status decoder or a capture) |
+| error behaviour | Error registers and resets: [what SGI's table adds](#what-sgis-register-table-adds-about-behaviour). Reply types 4, 5 and 6: [Short answers](#short-answers-direction-nibble-reply-types-lock-sequence-mailbox-and-identity). What a bad route returns is unknown; a router specification or a capture of one would settle it |
 | timing and ordering | [The router lock](global-config.md#the-router-lock) and [Short answers](#short-answers-direction-nibble-reply-types-lock-sequence-mailbox-and-identity) (lock sequence) |
 | revision differences | [Generations](#generations-what-the-r-brick-family-is) and [global-config.md](global-config.md#shub-1-against-shub-2) |
 | software expectations | [What an emulator author can rely on](#what-an-emulator-author-can-rely-on) |
 | pixel formats and arithmetic | Not applicable: the router carries packets, never pixel data |
 | algorithms | [The table writer](global-config.md#the-table-writer-method-slot-0x1d8-0xff471a80) and [the route entry a hop writes](global-config.md#the-route-entry-a-hop-writes-method-slot-0x1e0-0xff4733a0) for the turn-count arithmetic |
-| errata and driver workarounds | Unknown: no workaround or erratum is found in the PROMs read; would be settled by a router revision guide or the ProPack kernel's `sn_hwperf` code ([questions](../../questions/numalink4-router-open.md)) |
+| errata and driver workarounds | Unknown: no workaround or erratum is found in the PROMs read; Linux's `sn_hwperf` reads no router register; would be settled by a router revision guide ([questions](../../questions/numalink4-router-open.md)) |
 | board wiring | [Altix 350: how modules attach to routers](global-config.md#altix-350-how-modules-attach-to-routers-007-4660-002) and [Generations](#generations-what-the-r-brick-family-is) |
 
 Checklist: complete
 
 ## Cold read
 
-Last read at 5fc579d8 on 2026-12-25: 1 gaps fixed, 4 hardware-only, 10 model approximations listed below.
+Last read at c11ffd0c on 2026-12-28: 7 gaps fixed (reply types, table routing, link state words, mailbox status bits,
+error and reset registers, interrupts, the R-brick's chip), 6 hardware-only, the model approximations listed below.
 
-- Revision reads 1; the page had no value. The contributor's unpublished reads show a real router's register 0 [reads revision 1](#read-on-a-real-r-brick) (inferred).
-- `POSITION` reads `0xf` (ordinary router); the R-brick's pin values are unknown.
-- Bits 0 and 57 read 1 and bits 11:1 and 56:48 read 0; only the name `FORCE1` suggests a value (bit 0).
+Hardware-only, or needing a router specification:
+
+- Reset values, and what hard, soft, local-block and warm reset each restore.
+- The `POSITION` pin value of a router in each plane.
+- What a write to a 64-bit scratch alias does.
+- What a bad route returns: an error reply or silence.
+- How the chip decodes the terminal codes 0 and 4, bit 4 of a direction, the `0xf` nibble and address bit 32.
+- Link state values other than those read from one router.
+
+Model approximations:
+
+- Revision reads 1 and `POSITION` `0xf`, from one router brick.
 - Registers read 0 until written and reset clears them; most read-only and self-clearing fields are plain storage.
 - The other scratch aliases, and writes to `0x1038`, are refused, although the table marks the one-bit aliases writable.
-- A refused access gets no reply and no reply type; the hardware's types are unknown.
+- A refused access gets no reply, where an address error reply is the likelier answer.
 - Route tables are stored and unused; requests forward by route nibbles.
-- The mailbox transmit status always reads idle, and the L1's answers (both CR-brick routers alike) are configured stand-ins.
-- Ports 1 to 8 are taken as connectors A to H in order.
-- A route is limited to 15 hops, the model's network port limit.
+- No error is raised: apart from `POWER_NOT_OK`, the error, first-error and reset registers are storage.
+- The L1's answers, both CR-brick routers alike, are configured stand-ins.
 
-Read against the QEMU `sgi-nl4-router` device and its manual page at sgi-origami 632d1149b12c.
+Read against the QEMU `sgi-nl4-router` device and its manual page at sgi-origami e5a0d98b808a.

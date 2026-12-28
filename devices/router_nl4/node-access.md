@@ -49,7 +49,8 @@ code (below).
 What a reply `TYPE` of 4, 5 and 6 mean is not stated in what was read (the SHub 1 image's mapping of the three to its messages is [below](#shub-1-sal-504-the-vector-request-as-the-image-sends-it)). The PROM's error decoder has the strings
 "Vector Request Route Error", "Vector Reply Route Error", "VERRA, Vector address error", "VERRC, Vector command
 error" and "VERAC, Vector address/command error", and the SHub error text "Hub got invalid vector err from rtr",
-"Hub got protection err from rtr", "Hub got HW err accessing rtr". Mapping codes 4, 5 and 6 onto them is **unknown**.
+"Hub got protection err from rtr", "Hub got HW err accessing rtr". Codes 4, 5 and 6 are address, command and protection
+errors, inferred from the Origin 2000 Hub's codes ([README.md](README.md#short-answers-direction-nibble-reply-types-lock-sequence-mailbox-and-identity)).
 
 The same routine with a route of 0 does not use the vector registers at all: it reads the register straight from the
 node's global MMR window (`0x3_0000_0000` plus the NASID shifted up by 40 minus the node-configuration value read from
@@ -123,8 +124,8 @@ So reply type 6 is a protection error; types 4 and 5 are grouped with link error
 for the three codes are not in the image: the "VERRA", "VERRC" and "VERAC" strings it carries (vector address error,
 command error, address and command error) are names in a message-type table (the same table that has "BFLSH" and
 "BERSE"), not reply types. The strings "Vector Request Route Error" and "Vector Reply Route Error" are bits 14 and 15 of
-one error-summary decode table at `0xffbd96b8` (bit names, the register that table decodes was not identified), so no
-reply type is tied to them. **Unknown** remains: which of types 4, 5 and 6 a route error produces.
+one error-summary decode table at `0xffbd96b8` (bit names, the register that table decodes was not identified), so the
+image ties no reply type to them. **Unknown** remains: what a route error produces.
 
 **Chip identification word and its sibling fields.** The read of register 0 of any chip at the end of a route, which the
 crawl does first, is issued with address `0x1_0000_0000` in SHub 1 (the SHub 2 image uses 0). For a node the word has the
