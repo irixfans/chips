@@ -157,8 +157,12 @@ captures specially. A corrupt field is counted and `vc_dmavideo` is cleared and 
   replaces. **Unknown**: whether writing 1 sets them; a specification of the write behaviour would settle it.
 - **Established** (spec section 2.12.5): GBE examines the `VC_3` descriptor pointer only at the start of vertical
   blanking.
-- **Unknown**: when `VC_4` to `VC_8` are latched, and whether `vc_field` is latched with the pointer. The
-  specification says nothing about them, and IRIX writes them from the retrace interrupt, after blanking has started
-  and before the next field, which does not tell a latch at blank start from use when capture begins. A model can read
-  them when the first captured line is reached, which may not be what the chip does. Would be settled by a specification statement, or
-  by a full reading of the driver's buffer completion order showing which field it credits to a tile list.
+- **Established** (`mvp.o` screen interrupt, `0x19e0`, and the routines it calls at `0x524`, `0xf54`, `0x12a4` and
+  `0x15bc`): at each retrace interrupt the driver reads `VC_3`, writes the tile addresses and field bit of the next
+  buffer, and credits the buffer it wrote at the previous interrupt with the `vc_eof` it has just read.
+- **Inferred**: `VC_4` to `VC_8` and `vc_field`, written 4 lines into vertical blanking, therefore apply to the field
+  captured next. A chip that latched them at the start of blanking would fill each buffer one field after the driver
+  had returned it.
+- **Unknown**: the latch point between that write and the first captured line, or whether the words are read as used.
+  No shipped software depends on it; a hardware capture that rewrites a tile address during the field would settle
+  it. A model can read them when the first captured line is reached.

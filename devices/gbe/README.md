@@ -6,7 +6,7 @@ Mode: **spec-backed** (see [references/documents/specs.md](../../references/docu
 
 O2 display back end. Spec: GBE ASIC spec, revision 1.1 (18 July 1996). Builds: IP32.
 
-Also known as: the O2 graphics back end, the O2 display engine, the O2 video-out and framebuffer chip. Linux calls the driver `gbefb`, NetBSD and OpenBSD `crmfb` and `gbe`. The revision 2 part is named Arsenic in the IRIX 6.5.7 source (names from public source are fine here). Pair it with CRIME, which carries the GBE interrupt latches and the drawing engine that writes the same frame buffer: [crime repository, GBE pages](https://github.com/jamesbraid/crime/tree/main/devices/gbe).
+Also known as: GBE, the Graphics Back End, the O2 graphics back end, the O2 display engine, the O2 video-out and framebuffer chip, and CRM in IRIX's names for the O2 graphics as a whole (`crm.so`, shared with CRIME). Linux calls the driver `gbefb`, NetBSD and OpenBSD `crmfb` and `gbe`. The revision 2 part is named Arsenic in the IRIX 6.5.7 source (names from public source are fine here). Pair it with CRIME, which carries the GBE interrupt latches and the drawing engine that writes the same frame buffer: [crime repository, GBE pages](https://github.com/jamesbraid/crime/tree/main/devices/gbe).
 
 Census config: [`tools/configs/gbe.json`](../../tools/configs/gbe.json) (a stub; no census has been run, so there is no `census/` directory).
 
@@ -32,8 +32,11 @@ the purpose is to stop scan-out at a blanking boundary, with the shadow copies t
   touched. The register table leaves bit 20 without a name (`20 - - -`); the field figure on p. 32 labels that position BYP,
   "bypass/power down" (section 2.13.1: the PLL powers down and the clock to the pixel logic stops, and re-enabling needs 10 ms).
   Linux, OpenBSD and the IRIX loader call it RUN and set it to start the clock, with an 11 ms wait after the set, which fits the
-  specification's 10 ms re-enable wait and so reads as set = clock running (inferred). Whether the hardware's sense matches the name
-  BYP is unknown; a measurement of the dot clock with the bit clear and set would settle it.
+  specification's 10 ms re-enable wait and so reads as set = clock running (inferred). The PROM's timing set-up does the
+  same in two stores: the old word with bits 31:16 cleared, so the clock stops, then M, N and P with bit 20 set and the
+  11 ms wait (established, IRIX 6.5.7 source). So set = run is what every SGI and public driver expects; whether the
+  silicon's sense matches the specification's name BYP is unknown, and no shipped software depends on the name. A
+  measurement of the dot clock with the bit clear and set would settle it.
 
 - `0x16010000` (`0x10000`): VT_0, video timing x and y counters (spec section 3.2.2, p. 38). Established. Linux and the IRIX kernel call it VT_XY; this page uses the specification's name.
   `early_gbe_stop` stores 0x80000000 at `kernel.o` 0x86cc. Bit 31 is `vt_freeze`, which the specification gives a
@@ -83,6 +86,32 @@ Added so the interrupt registers below can be modelled from this page alone. The
 - **Edge or level (unknown).** The specification says only that a match raises the interrupt. CRIME treats what GBE sends as edge sensitive and clears a latch by writing 0 to its Hardware Interrupt register (CRIME 1.5 specification p. 5-22). That describes CRIME's latch, not the compare on the GBE side. The kernel never programs a line equal to the line the beam is on, so no software separates an edge on the counter's step into the line from a level on equality. Model it as one latch set per frame on the step into the line. Settled by a hardware test that writes a line equal to the beam line and watches CRIME `+0x28`, or by a specification text on the compare.
 - **Shadow copy edge (the specification text is established; the reading of which edge is inferred).** The specification says the live words follow `FRM_3`, `OVR_2` and `DID_SHADOW` "at the beginning of blanking" and that the tile-pointer lists are fetched at the start of vertical blanking. `crimePreblankHandler` writes the next `FRM_3` (`+0x3000c`) and `OVR_2` (`+0x20008`) words only when the beam is more than 4 lines short of `F20`, and moves its own line earlier when it is not, which only makes sense if the copy happens once per frame at line `F20`, not at every horizontal blanking start. `gbeStop` waits up to 20,000 polls of 10 microseconds for the live words to follow, which fits a frame-long wait. Unknown: whether the copy fires on the first horizontal blanking start of vertical blanking, on the counter reaching `F20` at any x, or at the first blanked pixel of that line, and whether a shadow written in the same clock as the edge is taken. A silicon test would settle it: with timing running, write `FRM_3` at a known line and read `FRM_2` every line to find where it changes. Model guidance: copy once per frame at the first pixel of line `F20`, that is, the line in `VT_4` bits 23:12.
 
+## What SGI software writes to the timing registers
+
+The PROM (IRIX 6.5.7 source, its graphics set-up) and the 6.5.30 kernel compute the same words from a mode's timing
+record (established). `htotal`, `hbs`, `hbe` and so on are the record's total dots, blank start and blank end; `width`
+is the active width; each pair is written `bits 23:12 | bits 11:0`, and a horizontal result below zero has `htotal`
+added.
+
+| Register | Bits 23:12 | Bits 11:0 |
+|---|---|---|
+| VT_1 | `vtotal` | `htotal` (the totals, not one less) |
+| VT_2, VT_3 | sync start | sync end |
+| VT_4 | `vbs` | `vbe` |
+| VT_5 | `(hbs - 5 + htotal) mod htotal` | `hbe - 3` |
+| VT_13 | `hbe - 19` | `(VT_13 on + width - 2) mod htotal` |
+| VT_14 | `vbe` | `vbs` |
+| VT_15, VT_16 | `hbs`, `vbs` | `hbe`, `vbe` |
+| VT_17 | `-(vbe - vbs + 1)` in 12 bits | `hbe - 20` |
+| VT_18 | VT_17's high field plus 1 | `hbe - 54` |
+| VT_19 | VT_17's high field | `hbe - 4` |
+
+In the PROM's built-in modes `vbe` equals `vtotal`, so `VT_14` opens at the frame's end and closes where blank begins.
+The order the PROM uses: stop the dot clock, write `VT_1` as zero, then the sync, blank and colour-map windows and the
+flat-panel words, the `VT_17` to `VT_19` presets and the plane shape, load the PLL and wait 11 ms, park `VT_13` and
+`VT_14` at `0xffffff`, write `VT_1`, pulse the two FIFO reset bits with DMA off (its turn-off routine ran first), enable
+the frame plane, wait for the live word to follow and for blanking, open the pixel windows, then write `CTRLSTAT`.
+
 ## Display register map (published specification)
 
 Each entry below records one register of the GBE rev 1.1 map as the published specification describes it, with the
@@ -97,18 +126,35 @@ routine reads them, and is otherwise not part of this page.
   above it. Bit 26 (half_phase) sets the flat panel clock phase against the falling edge of blank_n, and bit 27 makes
   csync active low. Bits 29:28 choose the dot clock: 00 external TTL pclk, 01 external differential pclk, 11 the internal
   dot clock PLL.
+  Bit 4 is wired from the DAC's sense output (spec p. 11). No SGI graphics software reads it (established, the 6.5.7
+  source and the 6.5.30 graphics objects), so which level means a monitor is present is unknown and nothing depends on
+  it; the DAC data sheet or an O2 schematic would settle it.
+  SGI software writes only these words (established, IRIX 6.5.7 source; the 6.5.30 kernel writes the same families).
+  Bits 13, 15, 17 and 19 are the output disables of `io_3` to `io_6`; every pin whose disable bit is clear is driven to
+  its data bit, which is 0 in all of them.
+
+  | Word | Clock | What it is used for |
+  |---|---|---|
+  | `0x30000000` | PLL | the kernel's probe; all ten pins outputs |
+  | `0x300aa000` | PLL | display running; `io_3` to `io_6` inputs (the board strap) |
+  | `0x000aa000` | external TTL | screen blanked or display turned off (the PROM also clears the cursor enable) |
+  | `0x020aa000` | external TTL | PROM initial state and serial console; `io_9` also an input |
+  | `0x340aa000` | PLL, half phase | the 1600SW flat panel |
+
+  Blanking is therefore a change of clock source, not a register that blanks the pixels. Whether a fitted board feeds
+  the TTL input is unknown (route under [board wiring](#behaviour-summary)).
 
 - `0x16000004` (`0x4`): DOTCLK, dot clock PLL control (references/documents/specs/gbe-specification.pdf, section 3.2.1, p. 36). Established.
   Bits 7:0 hold M, 13:8 N and 15:14 P, reset to zero. Bit 22 (oor) and bit 23 (ool) are PLL out-of-range and out-of-lock
   status, and bits 25:24 (tdwni, tupi) are the PLL test inputs, reset to zero. The specification gives no reset for bits 22 and 23 (p. 36). Bit 20 is BYP in the field figure and RUN in
   the drivers, see the early stop routine above; the other bits 21:16 are unnamed. The specification's lock table (p. 32) reads oor = 1 and ool = 1 as
   "in range and phase locked", oor = 1 and ool = 0 as "in range, out of lock" and oor = 0 and ool = 0 as "out of range and out of lock",
-  the reverse of what the names suggest; the polarity is unconfirmed (the range and lock thresholds are TBD in the specification) and no IRIX code tests the bits. Unknown: the polarity, the reset of bits 22 and 23 and the lock thresholds; would be settled by reading DOTCLK after power-on and by a dot-clock measurement with the PLL out of range, then locked.
+  the reverse of what the names suggest; the polarity is unconfirmed (the range and lock thresholds are TBD in the specification) and no IRIX code tests the bits or waits for lock (established, the 6.5.7 source and 6.5.30 kernel), so no SGI software can tell which value a model returns. Unknown: the polarity, the reset of bits 22 and 23 and the lock thresholds; would be settled by reading DOTCLK after power-on and by a dot-clock measurement with the PLL out of range, then locked.
 
 - `0x16000008` (`0x8`): I2C, CRT I2C control (references/documents/specs/gbe-specification.pdf, sections 2.11 and 3.2.1, p. 37). Established.
   Bit 0 is sda and bit 1 is sdc, both open-drain with reset state 1. A write drives the sda_out and sdc_out pins, and a
   read returns the level actually on the bus, which can differ from the output state. Section 2.11 says the CPU
-  drives this interface directly for DDC2 monitor reads, and that it is the only I2C master on the bus. The outputs drive external open-collector drivers (p. 22), and the specification gives reset states but not the bus level a 1 bit produces. Unknown: that level; would be settled by a scope on SDA and SCL with the bits set and clear, or by the board schematic.
+  drives this interface directly for DDC2 monitor reads, and that it is the only I2C master on the bus. The outputs drive external open-collector drivers (p. 22); the polarity software uses is under `I2CFP` below.
 
 - `0x1600000c` (`0x0c`): SYSCLK, system clock PLL control (references/documents/specs/gbe-specification.pdf, section 3.2.1, p. 37). Established.
   Bits 0 to 3 are the PLL test and mode inputs tdwni, tupi, tm(1) and tm(0), reset to 0, 0, 0 and 1. Bits 9:8 hold vgain,
@@ -117,6 +163,9 @@ routine reads them, and is otherwise not part of this page.
 - `0x16000010` (`0x10`): I2CFP, flat panel I2C control (references/documents/specs/gbe-specification.pdf, section 3.2.1, p. 37). Established.
   The layout matches I2C: bit 0 is the flat panel sda line and bit 1 the flat panel sdc line, both open-drain and reset
   to 1. This bus is separate from the CRT bus that I2C controls.
+  Both buses are driven the same way (established, IRIX 6.5.7 source; NetBSD agrees): software writes a 1 to pull a
+  line low and a 0 to release it, and a read returns 1 for a low line. That fits the inverting open-collector driver the
+  specification names (inferred for the wire), so the reset value holds both lines low until the first write.
 
 - `0x16000014` (`0x14`): DEVICE_ID, device id and chip revision (references/documents/specs/gbe-specification.pdf, section 3.2.1, p. 37). Established.
   Bits 31:0 read 0x00000666 after reset. The specification says this is the same identifier the device exposes through
@@ -148,14 +197,18 @@ routine reads them, and is otherwise not part of this page.
   equals vt_hblank_off and begins when vt_x equals vt_hblank_on.
 
 - `0x16010018` (`0x10018`): VT_6, sync polarity and forced sync levels (references/documents/specs/gbe-specification.pdf, section 3.2.2, p. 39). Established.
-  All seven bits reset to zero. Bit 0 (vt_vdrv_invert) inverts vsync, and bit 1 (vt_vdrv_low) holds vsync at 0, or at 1
-  when the invert bit is set; the spec says this is the DPMS power-saving path. Bits 2 and 3 do the same for hsync.
+  All seven bits reset to zero. Bit 0 (vt_vdrv_invert) inverts vsync, and bit 1 (vt_vdrv_low) holds vsync at its idle level: the output equals the
+  invert bit, so 0 with invert clear and 1 with invert set (the p. 19 listing tests it before the sync compares). The spec says this is the DPMS power-saving path. Bits 2 and 3 do the same for hsync.
   Bits 4 and 5 (vt_sync_high, vt_sync_low) force sync_n to 1 or 0 to disable sync on green. Bit 6 (vt_f2rf_high) forces
   f2rf to 1, which the spec describes as the left and right synchronisation signal.
+  IRIX writes 0 for a CRT, keeps every bit but 1 and 7 when it power-saves a monitor, and writes bit 1 to stop vsync
+  (established, 6.5.30 kernel). No SGI software sets bits 4 or 5, or `CTRLSTAT` bit 27.
 
 - `0x1601001c` (`0x1001c`): VT_7, field toggle point and frame lock preset (references/documents/specs/gbe-specification.pdf, section 3.2.2, p. 39). Established.
   Bits 11:0 hold vt_f2rf, which toggles f2rf when vt_y equals it, and bits 23:12 hold vt_frmlock, the value vt_y takes
   on the rising edge of frmlock. Both reset to zero. The spec says the frame-lock preset takes effect at the next vt_x equal to vt_maxx after the rising edge (p. 20).
+  IRIX programs `vt_frmlock` to the vertical blank start line, and `vt_f2rf` to `0xfff` (never) unless the format is
+  stereo, when it is the same line (established, 6.5.30 kernel), so no SGI mode has `vt_frmlock` at or past `vt_maxy`.
 
 - `0x16010020` (`0x10020`): VT_8, interrupt lines 0 and 1 (references/documents/specs/gbe-specification.pdf, section 3.2.2, p. 39). Established.
   Bits 11:0 hold vt_intr1 and bits 23:12 hold vt_intr0, both reset to zero. GBE raises interrupt 1 when vt_y equals
@@ -179,7 +232,13 @@ routine reads them, and is otherwise not part of this page.
 
 - `0x16010034` (`0x10034`): VT_13, horizontal internal pixel enable (references/documents/specs/gbe-specification.pdf, section 3.2.2, p. 40). Established.
   Bits 11:0 hold vt_hpixen_off and bits 23:12 hold vt_hpixen_on, both reset to zero. The internal pixel enable clears
-  when vt_x equals vt_hpixen_off and sets when vt_x equals vt_hpixen_on. The horizontal and vertical pixel enables are logically OR'ed to form the pixel enable (p. 20). Unknown: whether the silicon combines them that way; the signal is internal, so a hardware test of which dots and lines scan out under given windows would settle it.
+  when vt_x equals vt_hpixen_off and sets when vt_x equals vt_hpixen_on. The specification says the horizontal and vertical pixel enables are logically OR'ed (p. 20). Inferred: they are
+  ANDed (or the signals are active low). SGI's programmed windows cover exactly the active width and lines and the frame
+  buffer holds exactly width by height pixels, which a true OR would not line up with. The horizontal window as
+  programmed starts 19 dots before the end of horizontal blank and is `width - 2` long, so the pixel pipeline delays
+  its start by about 19 dots and its end by about 21 (inferred from
+  [the programmed values](#what-sgi-software-writes-to-the-timing-registers)); a hardware test that moves the window
+  edges would settle the exact delay.
 
 - `0x16010038` (`0x10038`): VT_14, vertical internal pixel enable (references/documents/specs/gbe-specification.pdf, section 3.2.2, p. 40). Established.
   Bits 11:0 hold vt_vpixen_off and bits 23:12 hold vt_vpixen_on, both reset to zero. The internal pixel enable clears
@@ -201,7 +260,9 @@ routine reads them, and is otherwise not part of this page.
 - `0x16010048` (`0x10048`): VT_18, cursor position preset (references/documents/specs/gbe-specification.pdf, section 3.2.2, p. 40). Established.
   Bits 11:0 hold crs_startx. When vt_x equals it, crs_x is preset to binary 111111100000 (0xfe0). Bits 23:12 hold
   crs_starty, which presets crs_y when vt_x minus crs_x_offset and vt_y equals vt_vblank_on (p. 40). The table gives no compare value for the x term. Unknown: that compare; would be settled by a hardware test that moves the cursor preset. The spec defines
-  crs_x_offset as vt_hblank_on plus binary 100000 (32). Both fields reset to zero.
+  crs_x_offset as vt_hblank_on plus binary 100000 (32). Both fields reset to zero. SGI software presets `crs_startx`
+  54 dots before the end of horizontal blank, 22 more than the 32 the counter starts below zero (established for the
+  value, inferred for the split).
 
 - `0x1601004c` (`0x1004c`): VT_19, video capture origin preset (references/documents/specs/gbe-specification.pdf, section 3.2.2, p. 41). Established.
   Bits 11:0 hold vc_startx. When vt_x equals it, vc_x is preset to zero. Bits 23:12 hold vc_starty, which presets vc_y
@@ -256,7 +317,11 @@ routine reads them, and is otherwise not part of this page.
 
 - `0x16058000` (`0x58000`): CMFIFO, colour map FIFO status (references/documents/specs/gbe-specification.pdf, section 3.2.6, p. 45). Established.
   Bits 5:0 hold cm_fifo, the number of free entries in the colour map FIFO, reset to zero. The table names no field
-  above bit 5. An empty 64-entry FIFO has 64 free entries, which six bits cannot hold, and the specification does not say what an empty FIFO reads; it only says the true free count may be greater than the value read, never less (p. 18, p. 45). Unknown: that value; would be settled by a hardware read after the FIFO drains.
+  above bit 5. The true free count may be greater than the value read, never less (p. 18, p. 45).
+  An empty revision 1 FIFO reads 0: 64 free entries do not fit in six bits, so 0 means empty or full (established, IRIX
+  6.5.7 source; the diagnostics' waits agree). IRIX waits for room until the field is 0 or above 16, and for an empty
+  FIFO until it reads 0. Revision 2 holds 63 entries, so 0 means full and `0x3f` empty, and IRIX waits for above 16 or
+  for `0x3f` (established, same sources).
 
 - `0x16060000` (`0x60000`): GMAP, gamma map RAM, 256 words (references/documents/specs/gbe-specification.pdf, section 3.2.6, p. 45). Established.
   Each word holds blue in bits 15:8, green in bits 23:16 and red in bits 31:24. The table names no field in bits 7:0.
@@ -264,6 +329,10 @@ routine reads them, and is otherwise not part of this page.
 
 - `0x16070000` (`0x70000`): CRS_0, cursor position (references/documents/specs/gbe-specification.pdf, section 3.2.7, p. 46). Established.
   Bits 15:0 hold crs_posx, the cursor x position, and bits 31:16 hold crs_posy, the cursor y position. Both reset to zero. The table gives 16-bit fields, but the text on p. 21 gives the position as 12 bits. Unknown: the width the silicon decodes; would be settled by a hardware write of a position with bits above 11 set. The position is offset by (31, 31), so that (0, 0) shows only the glyph's lower-right pixel at the screen's upper left (p. 21).
+  SGI software does not add 31: the IRIX kernel and NetBSD write the pointer position less the glyph's hot spot, so with the
+  presets above the position is the glyph's top-left corner on screen (inferred). The IRIX kernel masks each
+  coordinate to 12 bits, so a cursor off the left or top edge is a 12-bit two's-complement value with bits 15:12 and
+  31:28 zero (established for the masking, inferred for the sign reading).
 
 - `0x16070004` (`0x70004`): CRS_1, cursor mode (references/documents/specs/gbe-specification.pdf, section 3.2.7, p. 46). Established.
   Bit 0 is crs_enable, where 1 enables the cursor. Bit 1 is crs_crosshair, where 1 selects crosshair mode. Both reset to zero. In crosshair mode the glyph is ignored, the crosshair is drawn in cursor colour index 1 about the position, and the cursor should be disabled while the glyph RAM is written (p. 22).
@@ -324,84 +393,67 @@ Short answers with ratings; the crime repository ([GBE page](https://github.com/
 - **Interrupts.** Four line-compare interrupts, one per `vt_intr0` to `vt_intr3` field of `VT_8` and `VT_9`, fire on a `vt_y` match and are one-shot latches in CRIME (CRIME interrupt status bits 16 to 19); GBE has no clear register (established, [spec] pp. 7 and 20). Edge or level on the compare is [unknown](#line-compare-interrupts-and-the-shadow-copy-what-shipped-software-arms). The detail is in that section.
 - **DMA and descriptors.** GBE is a bus master. It reads pixel, tile-list and DID-table data from system memory and writes captured video back to it (spec pp. 6 to 7, 23; CRIME 1.5 specification p. 4-25). The normal and overlay planes use tile-pointer lists of 16-bit entries (the upper 16 bits of a 64 KiB tile's physical address, raster order), read into on-chip RAM at the start of vertical blanking; a tile is 128 rows of 512 bytes. The video-capture block's descriptor list in memory has 16 entries, pointed to by `VC_3`; `VC_4` to `VC_8` hold ten of them by programmed I/O, and the list DMA enable does not work on revision 1.1 (established, [spec] pp. 4 to 7, 13 to 17, 28, 29, 47 and 48). IRIX writes only the ten ([field sizes and the ten-tile limit](video-capture.md#field-sizes-and-the-ten-tile-limit)). The overlay list starts on a 32-byte boundary, must not cross an 8 KiB boundary, and an entry of 0x0000 fetches nothing and gives 0x00 pixels (spec p. 14). The normal fetch is described as behaving nearly identically (p. 16), so those rules are inferred for its list. The address view is CRIME's: the CRIME 1.5 table (pp. 3-5 to 3-6, Table 3-3) gives GBE 1 GB of memory at 0x40000000 to 0x7fffffff and reserves 0x00000000 to 0x3fffffff and 0x80000000 and up. Unknown: whether a fitted O2's CRIME answers the low gigabyte for GBE; would be settled by a hardware read through it. The request limits disagree: p. 6 gives 256-bit alignment, a 16-entry request queue and one outstanding DMA write, and p. 7 gives 512-byte alignment and eight outstanding requests while saying both that one DMA write is outstanding and that two may be pending. Unknown: which limits the silicon enforces, and the bus response to a fetch outside populated memory; both would be settled by a hardware test. The display-ID table is one 64 KiB block at did_base (bits 15:0 of DID, enabled by bit 16), packed with 32-bit frame-table entries (block in 25:19, offset in 18:11, yend in 10:0) and 16-bit line-table entries (did in 15:11, xend in 10:0). A line table starts at did_base + 512 x block + 2 x offset, must not cross a 512-byte boundary and holds at most 256 entries; its last entry should have xend 2047 (spec pp. 15 to 16). The did field indexes a 32-entry window table of 13-bit entries (p. 16). Unknown: whether the hardware fetches past the line-table entry it consumes; would be settled by a hardware trace of DID reads. Layout by depth: [tile and pixel layout](https://github.com/jamesbraid/crime/blob/main/devices/gbe/gbe.md#tile-and-pixel-layout-by-depth-and-what-a-little-endian-processor-stores-2026-11-27).
 - **Byte order.** Register and RAM access is 32 bits, uncached, big-endian on the bus (established, [spec] pp. 5, 7 and 34); pixels in a tile are big-endian within the 256-bit word with the lowest-address word leftmost, read from the specification's wording and agreed by IRIX, Linux and NetBSD (established for the layout, inferred for the reading of the specification's sentence). In bus bit numbering the leftmost pixel is the first bytes of the 32-byte group, at the most significant end of the word, and pixel x of a row sits at byte x times bytes per pixel. The specification's literal sentence (least significant word is leftmost) would put it at the other end; software that displays correctly on O2 silicon contradicts that reading (inferred). Little-endian CPU access swaps lanes; the crime repository records the rule.
-- **Error behaviour.** The registers define no display-DMA underrun or error status. The status bits are the dot-clock out-of-range and out-of-lock bits, the colour-map FIFO count, the capture bits `vc_fieldcorrupt` and `vc_eof` in `VC_3` (set by hardware, cleared by software) and the read-only `vc_oddeven` field type (spec p. 47), the monitor sense input, and the revision 2 `bist` word, whose layout is unknown (established: no IRIX code tests the dot-clock bits). Unknown: what an unmapped offset inside the 16 MiB window returns, and what a read of the write-only `VC_8` returns (spec p. 48); both would be settled by hardware reads. The effect of writing the FIFO reset bits while DMA runs is unknown; would be settled by a hardware test. The crime repository has the full list ([board strap and errors](https://github.com/jamesbraid/crime/blob/main/devices/gbe/README.md#board-strap-and-errors)).
+- **Error behaviour.** The registers define no display-DMA underrun or error status. The status bits are the dot-clock out-of-range and out-of-lock bits, the colour-map FIFO count, the capture bits `vc_fieldcorrupt` and `vc_eof` in `VC_3` (set by hardware, cleared by software) and the read-only `vc_oddeven` field type (spec p. 47), the monitor sense input, and the revision 2 `bist` word, whose layout is unknown (established: no IRIX code tests the dot-clock bits). Unknown: what an unmapped offset inside the 16 MiB window returns, and what a read of the write-only `VC_8` returns (spec p. 48); both would be settled by hardware reads. The effect of writing the FIFO reset bits while DMA runs is unknown and would be settled by a hardware test; SGI software pulses them only while the timing is being set up. The crime repository has the full list ([board strap and errors](https://github.com/jamesbraid/crime/blob/main/devices/gbe/README.md#board-strap-and-errors)).
 - **Timing and ordering.** Shadow words (`FRM_3`, `OVR_2`, `DID_SHADOW`) are copied into their live twins at the start of blanking (established, [spec] pp. 42 to 44); the exact edge is unknown and is the first section's open question, with a model guidance of once per frame at the first pixel of the vertical blank line (inferred). The counter period equals the programmed totals (inferred; the counter sketch on p. 19 resets at the maximum, one count more than the programmed total). A model should use the programmed totals (inferred, the reading the rest of the page follows). Which of the two the silicon counts is unknown; a scope of the line and frame period on a real part against the programmed totals would settle it. Unknown: whether `vt_freeze` changes the clock phase or interrupts; p. 38 says only that vt_x counts while vt_freeze is 0, and a hardware test that freezes and resumes the counters would settle it. Colour-map writes drain through a 64-entry FIFO during horizontal and vertical blanking, and software must keep no more than 64 writes pending; reading the colour map during active video disturbs the picture (p. 18).
+- **Composite sync.** `sync_n` is the composite, active low, of the two syncs (p. 19). How it combines them, and what `CTRLSTAT` bit 27 does to it, are unknown; a later specification or a scope on `sync_n` would settle them.
 - **Revision differences.** Revision 1.1 is the specified part. Revision 2 (Arsenic) has a 63-entry colour-map FIFO that reads 63 when empty, a larger colour map (6144 entries against 4608: the public Linux `gbe.h` declares `cmap[6144]`, and the IRIX window tables are consistent with it; established for the header, inferred for the hardware), `config` at `+0x18` and `bist` at `+0x1c` (the same Linux header gives both those offsets and marks them "revision 2 and later"; established for the header, inferred for the hardware, and the revision nibble comes from the low bits of `ctrlstat`), a 1024-entry `gmap10`, possibly window types 6 and 7 and a different reference crystal; none of those has a specification. The list is in the crime repository ([revision 2 additions](https://github.com/jamesbraid/crime/blob/main/devices/gbe/gbe.md#revision-2-additions-and-differences)).
 - **Software expectations.** IRIX 6.5.30 kernel and X module, the PROM, Linux `gbefb` and NetBSD or OpenBSD `crmfb` all program the same registers; their agreements and differences (the colour-map FIFO sense, the pixel-clock reference) are in the crime repository's driver tables and the [early stop routine](#early-stop-routine-early_gbe_stop-ip32-kernelo) above.
 - **Pixel formats.** Window-ID types 0 to 5 (I8, I12, RG3B2, RGB4, RGB5, RGB8), gamma and aux bits, overlay and cursor pixels, colour-map and gamma word layouts: [register map](#display-register-map-published-specification) (`WID`, `CMAP`, `GMAP`, `CRS_*`) and the crime repository's pixel layout table. Per pixel, the cursor wins when opaque, then the overlay when non-zero, then the normal planes (spec p. 17). Cursor pixels bypass the gamma map, overlay pixels always pass it, and other pixels pass unless the gm bit of their window entry is set (pp. 17 to 18). Normal layouts (p. 13): RGB8 red 31:24, green 23:16, blue 15:8, with an 8-bit alpha field in 7:0 (the alpha pins are marked for future use, p. 3); RGB5 red 14:10, green 9:5, blue 4:0; RGB4 red 15:12, green 11:8, blue 7:4; RG3B2 red 7:5, green 4:2, blue 1:0. I12 is a 12-bit index in 11:0 and I8 an 8-bit index in 7:0. I12 pixels index colour-map entries 0 to 4095, and I8 pixels index a 13-bit entry made of the 5-bit cm field and the 8-bit index (p. 17). Components of 2 to 5 bits widen by bit replication (p. 18). Dither, rounding and the rest of the compositing arithmetic are not described by the specification: unknown; would be settled by a revision 2 or implementation-level specification.
 - **Algorithms.** The window-ID matching key and the dot-clock PLL coefficients (read from the shipped format files; the equation is below) are in the crime repository ([coefficients](https://github.com/jamesbraid/crime/blob/main/devices/gbe/gbe.md#dot-clock-coefficients-of-the-shipped-formats), [matching key](https://github.com/jamesbraid/crime/blob/main/devices/gbe/gbe.md#the-window-id-matching-key)); the specification states the equation, output = input x M / (N x 2^P), the 20 MHz crystal and that M and N are dividers, and the registers hold each one less (section 2.13.1, pp. 30 and 31; established). With register values m and n the output is 20 MHz x (m + 1) / ((n + 1) x 2^P), and the register P holds the exponent itself. The maximum dot clock is 140 MHz (spec pp. 1 and 10; established). The shipped coefficient table lists dividers, not register values: the IRIX loader writes M - 1 and N - 1 (established, crime repository), and the table's values give each format's clock within 1.3 percent.
-- **Errata and workarounds.** One workaround is known: the IRIX kernel and the PROM load a bit-reversed gamma table when the board strap reads 0. In the kernel, `crimeInitInfo` combines `CTRLSTAT` bits 12, 14, 16 and 18 and, while the flag `gbe_gammawar` is set, replaces it with 1 if all four read 0 and with 0 otherwise (`IP32boot/crime.a(crime_init.o)` 0x148 to 0x190); `crimeSetGammaRamp` passes each byte through a bit-reversal table when the flag is set (`crime_retrace.o` 0x28b8 to 0x2914); and `crime_init` clears the flag when the board-record byte at +0x2e is 0x82 to 0x84 (`crime.o` 0x5388 to 0x56ac). Established. The PROM's version, which differs for one panel code, is in [board strap and the gamma ramp](../../software/firmware/ip32/prom-firmware-gbe.md#board-strap-and-the-gamma-ramp). No erratum sheet is held. Unknown: workarounds in other drivers; would be settled by SGI revision notes for the part.
-- **Board wiring.** The ten I/O pins `io_0` to `io_9` carry a four-bit board strap on `io_3` to `io_6` (bits 12, 14, 16, 18 of `CTRLSTAT`); 56 of 56 published `gfxinfo` captures show board number 2 (established on that population, fixed wiring inferred). `io_0` to `io_2` and `io_7` to `io_9` are unknown; would be settled by a board schematic. The flat-panel bus and the dual-channel option port are described in [the crime repository](https://github.com/jamesbraid/crime/blob/main/devices/gbe/flat-panel-1600sw.md) and in the register entries for `I2CFP` above.
+- **Errata and workarounds.** One workaround is known: the IRIX kernel and the PROM load a bit-reversed gamma table when the board strap reads 0. In the kernel, `crimeInitInfo` combines `CTRLSTAT` bits 12, 14, 16 and 18 and, while the flag `gbe_gammawar` is set, replaces it with 1 if all four read 0 and with 0 otherwise (`IP32boot/crime.a(crime_init.o)` 0x148 to 0x190); `crimeSetGammaRamp` passes each byte through a bit-reversal table when the flag is set (`crime_retrace.o` 0x28b8 to 0x2914); and `crime_init` clears the flag when the board-record byte at +0x2e is 0x82 to 0x84 (`crime.o` 0x5388 to 0x56ac). Established. The PROM's version, which differs for one panel code, is in [board strap and the gamma ramp](../../software/firmware/ip32/prom-firmware-gbe.md#board-strap-and-the-gamma-ramp). A second one is in the IRIX 6.5.7 source: clearing the horizontal or vertical blank windows hangs register access to the chip, so a monitor is powered down with `VT_6` instead (established as SGI's warning; the mechanism and whether both revisions do it are unknown, a hardware test would settle it). No erratum sheet is held. Unknown: workarounds in other drivers; would be settled by SGI revision notes for the part.
+- **Board wiring.** The ten I/O pins `io_0` to `io_9` carry a four-bit board strap on `io_3` to `io_6` (bits 12, 14, 16, 18 of `CTRLSTAT`); 56 of 56 published `gfxinfo` captures show board number 2 (established on that population, fixed wiring inferred). SGI software drives `io_0` to `io_2`, `io_7` and `io_8` (and `io_9` once the display runs) low and never reads them; what they connect to is unknown and would be settled by a board schematic. The monitor's DDC pair is `I2C`, the flat-panel pair `I2CFP`, `sense_n` comes from the DAC and `framelock` from MACE (spec pp. 11, 20, 37). The flat-panel bus and the dual-channel option port are described in [the crime repository](https://github.com/jamesbraid/crime/blob/main/devices/gbe/flat-panel-1600sw.md) and in the register entries for `I2CFP` above.
 
 ## Behaviour checklist
 
 | Section | Answer |
 |---|---|
 | register map | [Display register map](#display-register-map-published-specification) |
-| reset values | Unknown: revision 2 reset values (revision 1.1 is in the [display register map](#display-register-map-published-specification) and the [behaviour summary](#behaviour-summary)); settled by a revision 2 specification or errata |
-| bring-up sequence | [Behaviour summary](#behaviour-summary) and the [early stop routine](#early-stop-routine-early_gbe_stop-ip32-kernelo) |
+| reset values | Revision 1.1: [display register map](#display-register-map-published-specification) and [behaviour summary](#behaviour-summary). Unknown: revision 2's; settled by a revision 2 specification or errata |
+| bring-up sequence | [Timing register writes](#what-sgi-software-writes-to-the-timing-registers), [behaviour summary](#behaviour-summary) and the [early stop routine](#early-stop-routine-early_gbe_stop-ip32-kernelo) |
 | interrupts | [Line-compare interrupts and the shadow copy](#line-compare-interrupts-and-the-shadow-copy-what-shipped-software-arms) |
 | DMA and descriptor formats | [Behaviour summary](#behaviour-summary) |
 | byte order | [Behaviour summary](#behaviour-summary) |
-| error behaviour | Unknown: the bus response to a display fetch outside populated memory and the effect of the FIFO reset bits during DMA (known parts in the [behaviour summary](#behaviour-summary)); settled by a hardware test or a revision 1.1 page on read errors |
+| error behaviour | [Behaviour summary](#behaviour-summary): the status bits there are and the errata. Unknown: the bus response to a display fetch outside populated memory and the effect of the FIFO reset bits during DMA; settled by a hardware test |
 | timing and ordering | [Line-compare interrupts and the shadow copy](#line-compare-interrupts-and-the-shadow-copy-what-shipped-software-arms) and [behaviour summary](#behaviour-summary) |
 | revision differences | [Behaviour summary](#behaviour-summary) |
 | software expectations | [Behaviour summary](#behaviour-summary) and [early stop routine](#early-stop-routine-early_gbe_stop-ip32-kernelo) |
 | pixel formats and arithmetic | [Behaviour summary](#behaviour-summary) and [display register map](#display-register-map-published-specification) |
 | algorithms | [Behaviour summary](#behaviour-summary) |
 | errata and driver workarounds | [Behaviour summary](#behaviour-summary) |
-| board wiring | Unknown: what `io_0` to `io_2` and `io_7` to `io_9` drive (the rest is in the [behaviour summary](#behaviour-summary)); settled by a board schematic |
+| board wiring | [Behaviour summary](#behaviour-summary) and [`CTRLSTAT`](#display-register-map-published-specification). Unknown: what `io_0` to `io_2` and `io_7` to `io_9` connect to, and which clock inputs are fed; settled by a board schematic |
 
 Checklist: complete
 
 ## Cold read
 
-Last read at 3223e009a651 on 2026-12-24: 2 gaps fixed, 18 hardware-only, 47 model approximations listed below.
+Last read at 03f7084b9797 on 2026-12-28, against QEMU `sgi-origami` 470ea4fa985a (`hw/display/sgi/gbe.c` and the GBE manual
+page). This page and [GBE video capture](video-capture.md), with their links to the crime repository, are enough to implement or
+review the display path.
 
-- CTRLSTAT bit 4 (sense_n) reads 1 after reset; the spec gives no reset. Partial: the level sense_n takes at reset.
-- DOTCLK bit 20 starts the clock when set, the drivers' sense, not the BYP name. Partial: which sense bit 20 has.
-- DOTCLK oor and ool: out of range sets both bits and locked clears both, the reverse of the p. 32 table. Partial: the sense the silicon uses.
-- DOTCLK oor and ool reset to 1; the spec gives no reset. Partial: their power-on values.
-- PLL lock window is the Linux VCO range, 80 to 220 MHz; the spec leaves the thresholds TBD. Partial: the lock thresholds.
-- No 140 MHz limit: rates above the spec's maximum run. Partial: what the silicon does above 140 MHz.
-- Counter period is the programmed total, one count fewer than the p. 19 sketch. Partial: which period the silicon counts.
-- Freeze keeps the counters and clock phase, credits no frozen time and raises no interrupt on unfreeze. Partial: the freeze effect on phase and interrupts.
-- VT_6 bits 1 and 3 force the sync low even when the invert bit is set; the spec gives the invert level (pp. 19, 39).
-- Composite sync ignores CTRLSTAT bit 27 (p. 36) and is the XOR of the syncs unless VT_6 forces it.
-- Each vertical event pulses once when its line starts. Partial: edge or level on the compare.
-- vt_frmlock at or above vt_maxy: above is ignored, equal selects line 0. Partial: that case on the silicon.
-- A rising frame-lock edge leaves at most one preset pending until the next line wrap, with no input synchroniser modelled. Partial: the synchroniser delay, so which wrap takes an edge that arrives near one.
-- Shadow copies and the list fetch happen on the first dot of the vt_vblank_on line. Partial: which edge copies the shadows.
-- Pixel enable ANDs the horizontal and vertical windows, not the OR of p. 20. Partial: how the silicon combines them.
-- The horizontal pixel-enable window starts 19 dots after the VT_13 on value and runs 2 dots longer than programmed. Partial: the pipeline offset.
-- Plane pixels are one stream through the pixel-enable window, so a window of another length from the plane width wraps rows. Partial: how the silicon maps the window to plane rows.
-- Dots outside the pixel-enable window show the colour of pixel value 0 for their DID, and the cursor is still drawn. Partial: what the silicon outputs outside the window.
-- DID presets follow p. 40, with DID x 0 falling 20 dots after the VT_17 x match and 1 added to DID y. Partial: which preset and offset the silicon uses.
-- DID fetch reads only the consumed prefix of each line table. Partial: whether hardware reads further.
-- FIFO-reset bits hold a plane at zero and discard its fetched list. Partial: assert time and effect during DMA.
-- Live writes to OVR_1, FRM_2 and DID change the live word at once and are overwritten at the next blank; before then only the OVR_1 and FRM_2 enable bits affect the picture. Partial: the silicon's response to a live write.
-- Normal-plane tile lists use the overlay entry rules (32-byte start, 8 KiB limit, zero entry). Partial: whether the normal fetch shares them.
-- A plane row at or past the FRM_1 height latches a plane fault that gives zero pixels for that plane until the next list fetch. Partial: whether the silicon latches anything.
-- A plane list crossing an 8 KiB boundary, a depth field of 3 or an rhs above 15 gives zero pixels until the next fetch. Partial: the silicon's response to those values.
-- Refused DMA gives zero pixels and nothing past the refusal. Partial: the bus response to a fetch outside populated memory.
-- Legacy DMA window accepts 0x00000000 to 0x0fffffff, which the CRIME table lists as reserved for GBE. Partial: whether the O2's CRIME answers it.
-- No DMA queue or burst model. Partial: the outstanding-request limit, 8 or 16.
-- Cursor drawn without the spec's (31, 31) offset, with a fixed 54-dot horizontal lead. Partial: what lead the silicon uses.
-- Cursor position decoded as 12-bit two's complement from each 16-bit half. Partial: the field width the silicon decodes.
-- WID, CMAP, GMAP and cursor RAM read zero before any write. Partial: their power-on contents.
-- CMFIFO reads 0 at revision 1 and 63 at revision 2, with no FIFO behind it. Partial: the value an empty FIFO reads.
-- Colour-map writes take effect at once, not during blanking through the 64-entry FIFO.
-- A window half supplies the low bits of the type's input; a half too narrow for its type is refused. Partial: the half layout.
-- Undefined register bits read as zero. Partial: the value those bits read.
-- Unmapped offsets inside the 16 MiB window read 0xffffffff and writes are dropped. Partial: what an unmapped offset returns.
-- Register accesses that are not aligned 32-bit words get a bus error. The spec says only that accesses must be 32 bits. Partial: the bus response the silicon gives to a narrower access.
-- VC_8 reads return 0. Partial: the value a read of VC_8 returns.
-- Capture DMA enables are stored and logged as unsupported; no capture runs and the model never sets vc_fieldcorrupt or vc_eof itself. Partial: what capture does and when those bits set.
-- DOTCLK writes that set bits 25:24 are refused, and the whole write is dropped, M, N and P included. The page gives no effect for those bits. Partial: their effect on the silicon.
-- SYSCLK reads 8 always and no write is stored; a write that changes bits 14:8 or 3:0 from reset logs LOG_UNIMP. The page lists vgain, cgain and divsel as reset-zero fields. Partial: whether the silicon latches them.
-- CTRLSTAT pclksel value 2 is stored and logs LOG_UNIMP; the page lists only 00, 01 and 11. Partial: what source 2 selects.
-- An on/off pair with a field outside the counter period, or a zero period, holds its signal low until a related register changes. Partial: the silicon's output for such pairs.
-- While the counters are not frozen, writes to VT_0 or VT_1 reduce the stored counters modulo the new periods. Partial: the silicon's counter state after a period change.
-- The o2 machine supplies a 20 MHz TTL pixel clock. Partial: which clock input a fitted board uses.
-- Ten auxiliary pins read from model inputs, with no board wiring. Partial: wiring of io_0 to io_2 and io_7 to io_9.
-- I2C reset writes drive both lines low, a set bit pulling its line low. Partial: the bus level a 1 bit produces.
+Where the model differs from what the page supports:
+
+- `VT_6` forced low: the model drives the sync line low whatever the invert bit says; the output holds the invert level.
+- `CTRLSTAT` bit 27 is ignored on composite sync; the specification says it makes it active low. No SGI software sets
+  it.
+- Colour-map writes land at once rather than draining through the FIFO in blanking. Software sees only the `CMFIFO`
+  value, which the model reports as the specification and IRIX expect.
+- Blanking by `CTRLSTAT` (`0x000aa000`) selects the TTL input, which the `o2` machine feeds at 20 MHz, so the model's
+  raster keeps running where a board with no TTL clock would stop.
+
+The model's other choices rest on hardware-only gaps and no SGI software can tell them apart: status bits 22 and 23 and
+their reset, the PLL lock window and the missing 140 MHz limit, the monitor sense level, undefined bits and unmapped
+offsets, narrow accesses, a `VC_8` read, the PLL test bits, `SYSCLK` controls and clock source 2, and power-on table
+contents.
+
+Hardware-only gaps, each with its route above:
+
+- Timing: counter period N or N + 1; what a freeze does; which blank edge copies the shadows; edge or level on a line
+  compare; the frame-lock synchroniser and `vt_frmlock` at or past `vt_maxy`; the pixel-pipeline delays.
+- Sync and pins: the composite rule and bit 27; `io_0` to `io_2` and `io_7` to `io_9`; which clock inputs a board feeds.
+- DMA: a zero entry and the list limits in the normal plane; a fetch outside memory; the low-address decode; queue
+  depth; the FIFO reset bits during DMA; live writes to `OVR_1`, `FRM_2` and `DID`.
+- Display ID and cursor: which counter preset applies, malformed tables and prefetch, window halves, output outside the
+  pixel window and a window whose length differs from the plane, whether position bits 15:12 are read.
+- Capture: the converted byte order and matrix, bit 15 in RGB555, dropped columns, the latch point inside blanking, a
+  field past ten tiles.
+- Revision 2 register layouts and reset values.
