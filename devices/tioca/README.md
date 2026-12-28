@@ -90,8 +90,8 @@ an operating system going through SAL cannot turn the card's I/O and memory deco
 is inferred.
 
 The interrupt line byte (`0x3c`) reaches the card the same way: the generic set-up (`0xffb3ede0`) reads the pin at `0x3d`, gets a
-record from the bus's interrupt method and writes its irq as one byte through the write method (established for the routine; that the
-TIOCA bus object holds these methods is inferred from their table at `0xffc4c440`).
+record from the bus's interrupt method and writes its irq as one byte through the write method (established: the TIOCA's method table
+at `0xffc2b0b8` holds the interrupt method at `+0x58`, the read at `+0x70`, the write at `+0x80` and the error handler at `+0x90`).
 
 ## Interrupts and pins
 
@@ -108,6 +108,23 @@ TIOCA bus object holds these methods is inferred from their table at `0xffc4c440
 - **Error interrupt.** Unmasked bits of `int_status` raise vector `0x35`; the causes are the [register's fields](registers.md#register-int_status).
   Whether it behaves as a level or an edge, and whether a held pin sends again, are unknown.
 
+## The PROM's error handler
+
+`SN_SAL_IOIF_ERROR_INTERRUPT`, the one call Linux's handler makes, reaches `0xffb7bc00` for a TIOCA (method `+0x90`, `0xffb7cca0`);
+the image calls it `tioca_error_intr_handler`. What follows is established from its listing.
+
+1. It reads `int_status`, `first_error` and `mult_error` and drops bits 17 and 18, the two pin latches. With nothing else set it
+   returns. It never clears those latches, which fits the real bridge that kept bit 17 across a restart (inferred).
+2. A lone `pci_err` from an I/O read or write (command 2 or 3) at an address up to `0xffff`, with `pcierr_type` bits 49:40 showing only a
+   master abort, is cleared without a message: `first_error` := 0, both aliases := 1.
+3. Otherwise it prints a decode of each set bit and reads that cause's detail registers: `pcierr_type` and `pcierr_addr` (`pci_err`),
+   the CRM packet words (`0x80`, `0x90`, `0x98`, `crm_pkterr`), `crm_tnumto` (`tnumto`: TNUM in 7:0, bit 9 set for a write) and
+   `gart_err` (`gart_fetch_err`).
+4. It then writes 0 to `first_error` and the bits it handled to `int_status_alias` and `mult_error_alias`.
+
+`gart_err` holds the failed request's kind in bits 1:0 (0 AGP DMA read, 1 AGP DMA write, 2 PCI DMA read, 3 PCI DMA write) and its
+address in bits 39:4. So the chip records which kind of request failed, AGP or PCI (inferred).
+
 ## GART (established, the provider)
 
 - Aperture register: 10-bit field of size encoding (all ones for 4 MiB, one fewer low bit per doubling, zero for 4 GiB), a page size
@@ -120,7 +137,8 @@ TIOCA bus object holds these methods is inferred from their table at `0xffc4c440
   `status1` `gart_tlb_val` bits (23:16) are presumably one per entry (inferred).
 - The aperture's lower half (from `0x8000_0000`) is the AGP window and its upper half (from `0xc000_0000`) the PCI window. That
   `gart_ap_enb_agp` gates the first and `gart_ap_enb_pci` the second is inferred from the names; whether they gate by address or by
-  request type, and what an access does with its bit clear, are unknown.
+  request type ([`gart_err`](#the-proms-error-handler) shows the bridge tells them apart), and what an access does with its bit clear,
+  are unknown.
 - After changing entries the kernel flushes the GART TLB by setting a flush bit in control 2 and reading the register back, except that a
   coherent table needs no flush apart from the revision A erratum above.
 - A GART fetch error is cleared through the alias registers of the status and multiple-error registers and enabled through the mask.
@@ -223,7 +241,7 @@ The Prism's kernel was read with Ghidra: its provider makes the same register st
 | interrupts | [Destinations, pin to line, trigger data and the error interrupt](#interrupts-and-pins). Unknown: the data the bridge sends, whether a held pin sends again, and whether the error interrupt is a level or an edge; would be settled by the TIO AEGIS reference (not held; degraded Library search 2026-12-24) |
 | DMA and descriptor formats | [Bus address map](#bus-address-map-established-tiocah), [direct DMA](#direct-dma-and-the-address-extension-registers) and [GART](#gart-established-the-provider) |
 | byte order | Unknown: what each `control1` swap bit does to the byte lanes. The swap bits are system big-endian, AGP DMA, PCI DMA, PIO I/O, PIO memory and graphics write (bits 0 to 5); the header gives names only; would be settled by a register specification. No shipped software depends on it: the PROM clears `control1` bits 6:0 and Linux never sets a swap bit, so every path runs unswapped (established; the PROM clear is in the [PROM sequence](../tio/prom-access-shub1.md#4-tioca-set-up-by-the-prom-register-by-register-established-roles-from-the-kernel-header)) |
-| error behaviour | Unknown: the data a processor load sees after a PCI master abort, whether a bus error is raised, and what a GART fetch error returns to the card; would be settled by the TIO specification (no copy found by the degraded Library search of 2026-12-24) or a capture. Latched causes and the error interrupt are in [GART fetch error handling](#gart-established-the-provider) and [what the code says it is](#what-the-code-says-it-is); see also [PIO windows](pio-windows.md#3-what-the-tioca-does-with-these-cycles) |
+| error behaviour | Unknown: the data a processor load sees after a PCI master abort, whether a bus error is raised, and what a GART fetch error returns to the card; would be settled by the TIO specification (no copy found by the degraded Library search of 2026-12-24) or a capture. The causes, their detail registers and how firmware clears them are in [the PROM's error handler](#the-proms-error-handler); see also [GART fetch error handling](#gart-established-the-provider) and [what the code says it is](#what-the-code-says-it-is); see also [PIO windows](pio-windows.md#3-what-the-tioca-does-with-these-cycles) |
 | timing and ordering | Unknown: whether a read through the bridge is ordered behind earlier posted writes, and what `status2` bit 47 reports (named, never read); would be settled by a register specification. PIO writes are posted, inferred from the barrier. See [PIO windows, what the bridge does with the cycles](pio-windows.md#3-what-the-tioca-does-with-these-cycles) and [posted writes and DMA completion](../shub/README.md#posted-writes-dma-completion-error-reporting-and-byte-order-published-driver-guides) |
 | revision differences | [The four erratum masks and the revision-A GART flush](#what-the-code-says-it-is) |
 | software expectations | [What Radeon with AGPMODE=8 needs](gart-and-agp.md#4-what-radeon-with-agpmode8-needs-from-the-host-bridge), [PIO windows](pio-windows.md#4-what-radeon-and-vgacon-touch) and [storage attach order, Linux](storage-attach-order.md#2-linux-in-order-established) |
@@ -250,9 +268,10 @@ PCI arbiter time-out among them), and the node id fields of the two DMA address 
 
 ## Cold read
 
-Last read at 2f79fd5ae8e6 on 2026-12-28 against the QEMU `sgi-origami` model at 5fb15d52a5cb (`hw/pci-host/sgi-tioca.c`): 8 gaps fixed
-(direct DMA and the address extensions, configuration cycles, the command-register forcing, pin to line, the trigger data, the
-translation buffer, the status words, the reset values), 6 hardware-only, 19 model approximations.
+Last read at ec6df4fc47bc on 2026-12-28 against the QEMU `sgi-origami` model at 5fb15d52a5cb (`hw/pci-host/sgi-tioca.c`): 10
+gaps fixed (the error handler, the method table, direct DMA and the address extensions, configuration cycles, the
+command-register forcing, pin to line, the trigger data, the translation buffer, the status words, the reset values), 6
+hardware-only, 20 model approximations.
 
 Hardware-only gaps that remain, each with the TIO AEGIS reference as what would settle it: cold-reset values; the data sent for an
 interrupt, repeats and the error line's level or edge; byte-swap effects, access splitting and register widths; master-abort data
@@ -279,5 +298,6 @@ Where the model differs from this page or chooses where it says unknown:
 - A GART entry with bit 63 clear refuses the access and latches `int_status` bit 4.
 - 64-bit packets other than type 1 are refused and bit 55 is ignored.
 - AGP 48-bit and PCI 32-bit direct addresses outside the aperture are refused.
-- An absent function reads all ones and latches no `pcierr_type` or `int_status` bit 0.
+- An absent function or unclaimed I/O port reads all ones and latches no `pcierr_type` or `int_status` bit 0.
+- A GART fetch error leaves `gart_err` 0, so firmware reports no source or address.
 - A card's write of any length succeeds; a Prism's TIO takes a partial cache line as fatal.
