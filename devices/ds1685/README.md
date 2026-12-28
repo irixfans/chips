@@ -2,7 +2,7 @@
 
 Note: the Origin 200/2000 BaseIO does not carry a DS1685 or DS1687; its time-of-day part is a DS1386 or M48T35 on the IOC3 byte bus, covered with its year base and blank-part behaviour on [the DS1286 page](../ds1286/README.md#ds1386-and-m48t35-on-the-origin-2002000-ip27-year-pivot-and-the-fresh-chip-question).
 
-Also called: DS1687, DS1397, "the Octane clock", "the IP30 RTC", "the O2 calendar clock" (the same family behind the O2's MACE), "the NVRAM clock chip".
+Also called: DS1687, DS1397, "the Octane clock", "the IP30 RTC", "the O2 calendar clock" (the same family behind the O2's MACE), DS17287 (the name IRIX's O2 code uses for it), "the TOD clock", "the NVRAM clock chip".
 
 The Octane and Octane2 system boards (IP30) carry a Dallas real-time clock with 242 bytes of
 battery-backed user RAM. The sources call the die DS1685 and the same die in its sealed package
@@ -42,6 +42,10 @@ not settled, with the route that would settle it. No fact here was measured on a
   [coverage-mace.md](../mace/coverage.md) and [mace/README.md](../mace/README.md) (the calendar clock on
   the O2's MACE, a directly mapped part of the same family).
 - **IRIX 6.5.30 `kernel.o`** for IP30 and IP32, cited by address.
+- **IRIX 6.5.7 source**: the IP30 and IP32 kernel clock and power code, their standalone and PROM clock code
+  and the power-on and field diagnostics, written here in our own words.
+- **The 6.5.30 IP30 PROM image** (`IP30prom.bin`), for the power-up routine at `0xbfc581c4` and the power-off
+  sequence.
 
 ## Placement
 
@@ -90,7 +94,8 @@ not settled, with the route that would settle it. No fact here was measured on a
   transfer into the bytes software sees, and page 16 says the update cycle runs once a second "regardless of
   the SET bit". Page 16 also puts the alarm comparison in that cycle, which suggests AF still sets. **Unknown**:
   whether UF and AF do set while SET is 1; would be settled by polling Register C across a second boundary with
-  SET held on a part.
+  SET held on a part. No SGI software depends on it: none enables UIE, and the one user of AF, the O2 clock
+  diagnostic, clears SET before it waits.
 - **Inferred**: OpenBSD selects bank 1 in its clock routines and never selects bank 0 again. Its power
   driver then reads and writes the extended control byte through helpers that do no bank management.
   The bank therefore stays where software left it between accesses, and the sources do not say the part
@@ -129,6 +134,40 @@ Each step is a read-modify-write of the named register.
 
 Probe never reads the model byte, so a wrong model value probes without complaint. Only the sysfs and
 proc views show it.
+
+## What the SGI firmware and diagnostics do
+
+**Established** (IRIX 6.5.7 source; the power-up routine also read in the 6.5.30 PROM image at `0xbfc581c4`).
+Early in every Octane PROM start, with the byte-bus strobe lengthened ("Timing and ordering"):
+
+1. Register A = `20h` (oscillator on, bank 0).
+2. Register B = `(old & 80h) | 06h`: binary and 24-hour, SET kept, every interrupt enable, SQWE and DSE cleared.
+3. Read the `autopower` variable's byte from user RAM.
+4. Register A = `30h`, then read `4Ah` and write it `00h`. The value read says why the machine came up: KF
+   for the power switch, WF for the wake-up alarm, neither for a reset or restored mains. PAB, RF, WF and
+   KF are all cleared.
+5. Write `4Bh` = `(old & 20h) | 81h`, plus `08h` (PRS) unless `autopower` starts with `n` or `N`. Only the
+   crystal-load bit survives; E32K, RCE, RIE and WIE end up 0.
+6. Read Register C, then register `0Eh`, and restore the strobe length.
+
+So `autopower` is the part's PRS bit. That this is what brings the machine back after a mains failure is inferred.
+
+The PROM then walks a single one bit, `80h` down to `01h`, through register `0Eh` of bank 0 and stops the boot
+with an RTC path failure if a read differs; `0Eh` is left at `01h`. This byte is the diagnostics byte at
+store offset 0, outside the NVRAM checksum. When the PROM reads the time and finds SET at 1, the year below 1970
+or a field out of range, it reads Register D (reporting an exhausted battery if it is 0), writes B = `06h` and
+sets the clock to 1 January 1970.
+
+The field diagnostics for the Octane expect the RTC seconds to advance, Register D to be non-zero and the user
+RAM from `0Eh` to `3Fh` to hold `00h` and `FFh`. The destructive register test (`-w`) writes patterns to the
+seconds (mask `7Fh`), minutes, date, month and year bytes with SET clear and expects each to read back at once.
+
+**Established** (IRIX 6.5.7 O2 diagnostics): after the O2 PROM's clock set-up the register test expects DV1 and
+DV0 set, Register D exactly `80h`, VRT2 set, ABE and KSE set, and a write of `35h` to Register A to read back
+`35h`. The clock test round-trips user RAM at registers `7Eh` and `7Fh` of bank 0. It then sets the hour and
+minute alarms to `FFh` and the seconds alarm a few seconds ahead, enables AIE after clearing SET, and expects
+AF, MACE ISA status exactly `100h` and CRIME status `20h`. Last it selects rate `Fh` with PIE and expects two
+periodic interrupts 500 ms apart, measured on the MACE UST counter.
 
 ## Calendar format, hours and the century
 
@@ -220,6 +259,9 @@ century byte at bank-1 `48h` plus the year byte at `09h`. Neither applies an off
   on the O2 the calendar clock's interrupt is MACE ISA status bit 8 (mask `0x100`). **Established**:
   IRIX installs its power handler on that bit. The handler checks the clock's interrupt flag, selects bank 1
   and clears the low three bits of 4Ah, the same acknowledgement the Octane uses.
+- **Established** (IRIX 6.5.7 source): the Octane PROM also watches the pin. Its power-off wait loop polls
+  Bridge interrupt status bit 6 before switching off, and its device scan powers down when HEART vector 41
+  is pending. Neither IRIX nor the PROM enables PIE, AIE or UIE on the Octane.
 - **Reading**: the kernels agree that the clock records the event. Linux and IRIX put it on Bridge pin 6, and
   OpenBSD reads it through HEART's power bit, which IRIX wires to the same pin. A clock output that nothing
   unmasks is invisible, so OpenBSD's behaviour does not show the clock's line is absent.
@@ -252,6 +294,8 @@ century byte at bank-1 `48h` plus the year byte at `09h`. Neither applies an off
   seconds alarm bytes. It drives PWR low and sets WF, whatever AIE says (Maxim, pages 19 and 22). With VCC applied
   the flag sets whatever WIE says: page 14 states that the flag bits are set regardless of their enables, and
   with WIE 0 the flag drives neither PWR nor IRQ (page 22).
+- **Inferred**: on the Octane a wake-up match while the machine is already up, with WIE still set, would drive
+  the same line as the power switch, and IRIX's handler would take it for a button press.
 - **Established**: a low-going transition on RCLR, with RCE set and RF clear, sets all 242 bytes of user
   RAM to ones and sets RF. An uncleared RF blocks the next clear. All accesses are locked out for the
   recovery time tREC. Page 20 calls it a minimum; the timing table on page 29 lists 150 ms in its typical
@@ -349,6 +393,12 @@ a 64-bit word ("Year base and century as IRIX reads them"). Whether the IOC3 sel
 
 ## Timing and ordering
 
+**Established** (IRIX 6.5.7 source, kernel and PROM): around every access the Octane software sets the IOC3's
+byte-bus strobe length (bits 18:15 of the SuperIO control register, [IOC3](../ioc3/README.md)) to 8, which its
+comments put near 135 ns, and restores the old value afterwards, which is about 75 ns. Before restoring it
+reads register `0Eh`, so the address latch rests on a RAM byte to keep power-down noise away from the clock
+registers.
+
 **Established:** the countdown chain updates the time once per second, 500 ms after the oscillator is enabled with DV2 clear (page 11); UIP is high shortly before an update and the
 time is stable for at least 244 microseconds after UIP reads 0 (page 11); SET inhibits the update (page 12); tREC after power-up is 150 ms in the typical column of the timing table (pages 5 and 29) and the RAM-clear lock-out is "a minimum recovery time" tREC (page 20); whether 150 ms is a minimum
 or a typical value is open (question 9). **Inferred:** the Linux order is SET first, bank switch second, INCR poll third, data fourth, then restore bank and clear SET, or poll UIP in bank 1
@@ -381,11 +431,13 @@ the calendar clock raises MACE ISA interrupt bit 8 (established in the MACE spec
 1. **Byte-bus span.** Which byte lane each driver uses is answered ("Placement": OpenBSD reads offset 0, Linux
    offset 3, and the chip-select-only decode lets both work). Still open: how wide one select's decode window is, since
    the selects are `0x20000` apart and the part decodes only the select. Settled by the IOC3's byte-bus
-   description or a board schematic.
+   description or a board schematic. IRIX and the PROM use offset 0 and Linux offset 3; no software read here
+   depends on anything wider.
 2. **The Bridge interrupt route.** Linux puts the clock on Bridge pin 6, and OpenBSD takes the power event from
    HEART. IRIX handles pin 6 as the clock's kickstart signal and acknowledges it in the clock
    ("Interrupts"). Whether the clock's IRQ pin or only its KS-driven PWR path reaches pin 6 is unsettled.
-   Settled by a board schematic.
+   Settled by a board schematic. For software the answer is the same either way: the event is a KF, WF or
+   enabled flag in the clock, it appears on pin 6 and writing the clock clears it.
 3. **The CRC polynomial.** The datasheet gives none, and no IRIX 6.5.7 source consulted (kernel clock and nvram
    code, the standalone clock library, the diagnostic RTC tests) reads registers `40h` to `47h`, so no shipped
    software here checks it. Maxim's 1-Wire ROM numbers use the CRC-8 polynomial x^8 + x^5 + x^4 + 1, which is a
@@ -415,13 +467,18 @@ the calendar clock raises MACE ISA interrupt bit 8 (established in the MACE spec
    ("Reset values"). DV0
    (the bank bit) and the other register bits have no stated value, so the unit lists no reset values apart from
    the model byte and the reserved locations. Settled by a measured power-up read, or a firmware path that relies
-   on a state before its first write.
+   on a state before its first write. No SGI software does: the Octane PROM rewrites Registers A and B and
+   extended controls A and B (keeping only SET and the crystal-load bit), an NVRAM checksum miss rewrites the
+   variables, and an invalid date resets the clock.
 6. **The RAM-clear sentence.** The datasheet says both that RCLR clears 242 bytes (114 plus 128) and that the
    extended RAM is unaffected. Settled by the DS17x85 sheet's wording for the same function or a part measurement.
+   No SGI software depends on it: the O2 kernel clears RCE and the Octane PROM writes it 0.
 7. **Status bits in Extended Control 4A.** The datasheet calls VRT2 and INCR status bits but never says a write to
    them is ignored, so the unit carries no read-only mask for the register. Whether the extended-RAM address
    reads back, and whether the SMI stack bytes are writable, are not stated either. Settled by a part read or
-   a later datasheet revision.
+   a later datasheet revision. The Octane PROM writes `00h` to `4Ah` at every start and the O2 diagnostic
+   still expects VRT2 set, so treating VRT2 as read-only matches what SGI software expects (inferred). No SGI
+   software reads `50h` or the SMI bytes back.
 
 8. **Which day-of-week value is Sunday.** The datasheet gives 01 to 07 only, so the part itself has no
    notion of Sunday: it counts 1 to 7 and wraps, from whatever software loaded. IRIX on both machines writes 1
@@ -430,12 +487,6 @@ the calendar clock raises MACE ISA interrupt bit 8 (established in the MACE spec
    1 January 1970 was a Thursday and comes out as 5), and NetBSD's header agrees. Nothing here is a read from a
    part.
 9. **Whether tREC is a minimum or a typical.** Page 20 calls it the minimum recovery time, but the power-up tables (page 29) list 150 ms in the typical column and leave the minimum empty, for both the 5 V and 3 V parts. Settled by the DS17x85 sheet's wording for the same figure, or a part measurement.
-
-## Not carried here
-
-The sources also cover material that is not a fact about the hardware: software design choices, storage
-formats and sizes for saved clock state, and review history. None of it is imported. Restricted source: none.
-No vendor source tree was used for this page.
 
 ## Behaviour checklist
 
@@ -450,7 +501,7 @@ No vendor source tree was used for this page.
 | error behaviour | [Error behaviour](#error-behaviour) |
 | timing and ordering | [Timing and ordering](#timing-and-ordering) |
 | revision differences | [Revision differences](#revision-differences) |
-| software expectations | [Year base and century as IRIX reads them](#year-base-and-century-as-irix-reads-them-ip30-ip32) |
+| software expectations | [What the SGI firmware and diagnostics do](#what-the-sgi-firmware-and-diagnostics-do), [Year base and century as IRIX reads them](#year-base-and-century-as-irix-reads-them-ip30-ip32) |
 | pixel formats and arithmetic | Not applicable: the chip stores calendar fields and RAM, not pixels |
 | algorithms | [Calendar format, hours and the century](#calendar-format-hours-and-the-century) |
 | errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
@@ -460,15 +511,28 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 5fc579d8fb4f on 2026-12-25: 1 gaps fixed, 9 hardware-only, 10 model approximations listed below.
+Last read at ed6e07d48c6c on 2026-12-28, against QEMU `sgi-origami` a92743acb4c0 (`hw/rtc/ds1685.c` and the DS1685
+manual page). This page and the register unit are enough to implement or review the part.
 
-- Power-up state: the model starts in bank 0, binary (BCD on O2), 24-hour, RAM zero and VRT/VRT2 set; the datasheet gives none of these.
-- Reset: the model keeps bank, SET and RAM and clears PAB, though no PAB value is stated for an ordinary power-up.
-- Update cycle: INCR always reads 0, and no UF or AF sets while SET is 1.
-- Pins: no KS, RCLR or tREC, so no power-button kickstart, RAM clear or lock-out; KF and RF set only by guest writes.
-- Interrupt: the Octane model leaves the clock's output unconnected, against the inferred Bridge pin 6 route.
-- Serial number: zero unless the board sets one; then the model uses the one-wire CRC-8, which this page calls a hypothesis.
-- SMI stack: not latched; reads zero.
-- Daylight saving: DSE is stored and the rule is not applied.
-- Byte bus: only the first four bytes of each select answer.
-- Address port: the index is masked to 7 bits and a read returns the latch.
+Where the model differs from what the page supports:
+
+- Interrupt: the Octane model leaves the output unconnected. Wire it as a level to Bridge pin 6; the PROM and
+  IRIX watch that pin and clear it by writing the clock.
+- Power button: there is no KS input. A low-going edge sets KF, which drives the line while KSE is set, and
+  powers an off machine on; IRIX's handler clears `4Ah` and treats a second press as an immediate power-off.
+- Power-on cause: with no KS or unpowered wake-up, the PROM always finds KF and WF clear after a start and
+  reports a reset or AC cycle, which is correct for a model that cannot be powered on by either.
+
+The model's other choices are free, because no SGI software can tell them apart: power-up values and which
+registers survive a reset (the PROM rewrites the controls, and a SET left raised makes it reset the clock, as on
+a part with no reset pin), INCR always 0 (software only waits for 0), UF and AF
+under SET, the SMI stack, DSE, RCLR and tREC, the serial number and CRC (only Linux's sysfs view shows them),
+address-port reads and index bit 7 (software only writes the port, with bit 7 clear), and byte lanes beyond 0
+and 3. The O2 diagnostics' register values, alarm interrupt and 500 ms periodic rate agree with the model on
+reading; none of them was run.
+
+Hardware-only gaps, each with its route above: the width of a select's decode window; the wire from IRQ to
+Bridge pin 6; the CRC polynomial; power-up values of DV0, the control bits and RAM; whether UF and AF set
+under SET; when PAB is cleared by a pending flag; whether RAM clear reaches the extended RAM; which `4Ah` bits
+ignore writes, and whether `50h` and the SMI bytes read back or write; whether tREC is a minimum; and any
+undocumented erratum.
