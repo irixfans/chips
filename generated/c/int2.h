@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 4e9ac2ae298b6110cf568aacda4a442a0b2b57759add0685ede34b5067e056c7 */
+/* input sha256 0e419a112a09569c877bfdd091376f920286a45a54523966d6faa8a690aef451 */
 /* INT2 local interrupt controller and 8254 timer block (Indigo, R3000 and R4000
  * boards) */
 #ifndef INT2_GEN_H
@@ -92,12 +92,14 @@
  * and RS-422 modes); bit 3 is the vertical-retrace interrupt latch control; bit
  * 4 is named power in the header. The PROM writes 0x16 during start-up. The
  * header also names bits 1 to 3 as LEDs on the R4000 board and bit 0 as a cache
- * parity flag; which role a bit plays on which board, and the LED polarity, are
- * not settled.
+ * parity flag; which role a bit plays on the R4000 board, and the LED polarity,
+ * are not settled. On the R3000 board the five bits drive the nets SCC.CLK.SEL,
+ * SER0.SEL, SER1.SEL, CLR.RETRACE- and P.OFF- (HP-1 schematic sheet 21; bit
+ * order inferred from the net names).
  */
 /* port_config: rw8, reset unknown */
 #define INT2_PORT_CONFIG_OFFSET                      0x1fu /* established */
-#define INT2_PORT_CONFIG_POWER_SHIFT                 4 /* unknown */
+#define INT2_PORT_CONFIG_POWER_SHIFT                 4 /* inferred */
 #define INT2_PORT_CONFIG_POWER_MASK                  0x1u
 #define INT2_PORT_CONFIG_POWER_INPLACE (INT2_PORT_CONFIG_POWER_MASK << INT2_PORT_CONFIG_POWER_SHIFT)
 #define INT2_PORT_CONFIG_VR_INTERRUPT_LATCH_SHIFT    3 /* established */
@@ -109,7 +111,7 @@
 #define INT2_PORT_CONFIG_SER0_RTS_SHIFT              1 /* established */
 #define INT2_PORT_CONFIG_SER0_RTS_MASK               0x1u
 #define INT2_PORT_CONFIG_SER0_RTS_INPLACE (INT2_PORT_CONFIG_SER0_RTS_MASK << INT2_PORT_CONFIG_SER0_RTS_SHIFT)
-#define INT2_PORT_CONFIG_PARITY_OR_EXT_CLOCK_SHIFT   0 /* unknown */
+#define INT2_PORT_CONFIG_PARITY_OR_EXT_CLOCK_SHIFT   0 /* inferred */
 #define INT2_PORT_CONFIG_PARITY_OR_EXT_CLOCK_MASK    0x1u
 #define INT2_PORT_CONFIG_PARITY_OR_EXT_CLOCK_INPLACE (INT2_PORT_CONFIG_PARITY_OR_EXT_CLOCK_MASK << INT2_PORT_CONFIG_PARITY_OR_EXT_CLOCK_SHIFT)
 

@@ -2,7 +2,7 @@
 <!-- generated from devices/int2/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 4e9ac2ae298b6110cf568aacda4a442a0b2b57759add0685ede34b5067e056c7 -->
+<!-- input sha256 0e419a112a09569c877bfdd091376f920286a45a54523966d6faa8a690aef451 -->
 <genxml unit="int2" prefix="INT2" title="INT2 local interrupt controller and 8254 timer block (Indigo, R3000 and R4000 boards)">
   <doc>The Indigo's interrupt multiplexer: two local interrupt status and mask registers, the VME interrupt status and masks, a five-bit port register that also acknowledges the vertical-retrace latch, a timer acknowledge strobe and an 8254 timer block. Offsets are from the INT2 base, physical 0x1fb801c0 on both the R3000 and R4000 Indigo boards, and name the byte a big-endian CPU addresses: each register is one byte on a 4-byte stride and sits in the low byte lane, so a little-endian CPU addresses the same register 3 bytes lower (0x1fb801c0 for local 0 status). Names follow the shipped IRIX header for the R4000 Indigo and, for the 8254, the standard part; NetBSD's names for the same offsets are in the page. Grades: established means read in full in the R4000 Indigo kernel object or the 4.0.5D PROM (the README cites the addresses) or stated by a public header; inferred means a reasoned reading; unknown means nothing shipped settles it. Nothing was measured on a board. The prose is in devices/int2/README.md and the interrupt routing table in the R4000 Indigo platform directory.</doc>
   <struct name="LOCAL0_STATUS" size="1" grade="established" register="yes" offset="0x3" access="r" reset="unknown">
@@ -27,12 +27,12 @@
     <doc>Which VME levels may raise local 1 bit 3. The PROM writes 0x5a and checks the read-back, so all eight bits hold.</doc>
   </struct>
   <struct name="PORT_CONFIG" size="1" grade="established" register="yes" offset="0x1f" access="rw" reset="unknown">
-    <doc>Five-bit read/write port at the offset NetBSD calls the map polarity register on the Indy generation. The header calls it the LED and serial-port configuration register. Bits 1 and 2 are the RTS lines of serial ports 0 and 1 (the serial driver sets and clears them to switch the port between RS-232 and RS-422 modes); bit 3 is the vertical-retrace interrupt latch control; bit 4 is named power in the header. The PROM writes 0x16 during start-up. The header also names bits 1 to 3 as LEDs on the R4000 board and bit 0 as a cache parity flag; which role a bit plays on which board, and the LED polarity, are not settled.</doc>
-    <field name="power" start="4" size="1" type="uint" grade="unknown"/>
+    <doc>Five-bit read/write port at the offset NetBSD calls the map polarity register on the Indy generation. The header calls it the LED and serial-port configuration register. Bits 1 and 2 are the RTS lines of serial ports 0 and 1 (the serial driver sets and clears them to switch the port between RS-232 and RS-422 modes); bit 3 is the vertical-retrace interrupt latch control; bit 4 is named power in the header. The PROM writes 0x16 during start-up. The header also names bits 1 to 3 as LEDs on the R4000 board and bit 0 as a cache parity flag; which role a bit plays on the R4000 board, and the LED polarity, are not settled. On the R3000 board the five bits drive the nets SCC.CLK.SEL, SER0.SEL, SER1.SEL, CLR.RETRACE- and P.OFF- (HP-1 schematic sheet 21; bit order inferred from the net names).</doc>
+    <field name="power" start="4" size="1" type="uint" grade="inferred"/>
     <field name="vr_interrupt_latch" start="3" size="1" type="uint" grade="established"/>
     <field name="ser1_rts" start="2" size="1" type="uint" grade="established"/>
     <field name="ser0_rts" start="1" size="1" type="uint" grade="established"/>
-    <field name="parity_or_ext_clock" start="0" size="1" type="uint" grade="unknown"/>
+    <field name="parity_or_ext_clock" start="0" size="1" type="uint" grade="inferred"/>
   </struct>
   <struct name="TIMER_ACK" size="1" grade="established" register="yes" offset="0x23" access="w" reset="unknown">
     <doc>Write-only strobe. Writing 1 clears the timer 0 interrupt latch, 2 clears timer 1. IRIX acknowledges timer 0 with 1 and timer 1 with 2; the PROM writes 3 at start to clear both. Writing zero bits has no effect. A qtest can discriminate: timer 0 interrupt line drops after a write of 1 and timer 1 stays asserted.</doc>

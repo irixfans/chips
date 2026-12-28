@@ -24,7 +24,7 @@ LOCAL1_VIDEO = { value = 0x40, grade = "established", doc = "Local 1 bit 6: vide
 LOCAL1_GIO2 = { value = 0x80, grade = "established", doc = "Local 1 bit 7: GIO slot 2, which carries the graphics vertical retrace." }
 ACK_TIMER0 = { value = 0x01, grade = "established", doc = "Timer acknowledge bit for timer 0." }
 ACK_TIMER1 = { value = 0x02, grade = "established", doc = "Timer acknowledge bit for timer 1." }
-TIMER_MASTER_HZ = { value = 1000000, grade = "inferred", doc = "8254 clock input. IRIX programs counter 2 with 200 and divides 5000 by the wanted fast-clock rate, which gives 100 Hz and a 5 kHz counter 2 output only at 1 MHz if counter 2 feeds counters 0 and 1. NetBSD's interrupt driver states 1 MHz (and the cascade) in a comment, but its R4000 Indigo path does not use the 8254. The PROM's count of 10000 does not depend on the rate. No shipped header states it." }
+TIMER_MASTER_HZ = { value = 1000000, grade = "inferred", doc = "8254 clock input. IRIX programs counter 2 with 200 and divides 5000 by the wanted fast-clock rate, which gives 100 Hz and a 5 kHz counter 2 output only at 1 MHz if counter 2 feeds counters 0 and 1. NetBSD's interrupt driver states 1 MHz (and the cascade) in a comment, but its R4000 Indigo path does not use the 8254. The PROM's count of 10000 does not depend on the rate. No shipped header states it. The R3000 board clocks INT2's ECLK at 10 MHz (HP-1 schematic sheets 19 and 21), which the gate array would divide by ten." }
 
 [registers.local0_status]
 offset = 0x03
@@ -107,14 +107,14 @@ width = 8
 reset = "unknown"
 grade = "established"
 from = "`sys/IP20.h` PORT_CONFIG and PCON_*; PROM 4.0.5D 0xbfc00930 (writes 0x16); gr2.a gr2_retr_intr (0xa0); sduart.a du_rs422; lg1.a light.o"
-doc = "Five-bit read/write port at the offset NetBSD calls the map polarity register on the Indy generation. The header calls it the LED and serial-port configuration register. Bits 1 and 2 are the RTS lines of serial ports 0 and 1 (the serial driver sets and clears them to switch the port between RS-232 and RS-422 modes); bit 3 is the vertical-retrace interrupt latch control; bit 4 is named power in the header. The PROM writes 0x16 during start-up. The header also names bits 1 to 3 as LEDs on the R4000 board and bit 0 as a cache parity flag; which role a bit plays on which board, and the LED polarity, are not settled."
+doc = "Five-bit read/write port at the offset NetBSD calls the map polarity register on the Indy generation. The header calls it the LED and serial-port configuration register. Bits 1 and 2 are the RTS lines of serial ports 0 and 1 (the serial driver sets and clears them to switch the port between RS-232 and RS-422 modes); bit 3 is the vertical-retrace interrupt latch control; bit 4 is named power in the header. The PROM writes 0x16 during start-up. The header also names bits 1 to 3 as LEDs on the R4000 board and bit 0 as a cache parity flag; which role a bit plays on the R4000 board, and the LED polarity, are not settled. On the R3000 board the five bits drive the nets SCC.CLK.SEL, SER0.SEL, SER1.SEL, CLR.RETRACE- and P.OFF- (HP-1 schematic sheet 21; bit order inferred from the net names)."
 
 [registers.port_config.fields]
-parity_or_ext_clock = { bits = [0, 0], grade = "unknown", doc = "PCON_PARITY on the R4000 board (cache parity error), external serial clock on the R3000 board. No shipped code reads or writes it." }
+parity_or_ext_clock = { bits = [0, 0], grade = "inferred", doc = "External serial clock select for port 0 on the R3000 board (net SCC.CLK.SEL, set = external). The header also names it PCON_PARITY for the R4000 board, where its role is unknown. No shipped R4000 code touches it." }
 ser0_rts = { bits = [1, 1], grade = "established", doc = "One serial port's RS-232 or RS-422 select (the header names it RTS and TX+ for port 0). The serial driver sets it when the port opens and clears it for RS-422 mode; the header also names it LED_HEART." }
 ser1_rts = { bits = [2, 2], grade = "established", doc = "The other serial port's select, same use as bit 1; the header also names it LED_IDLE." }
 vr_interrupt_latch = { bits = [3, 3], grade = "established", doc = "Vertical retrace interrupt latch control. The graphics retrace handlers write it clear, flush the bus and write it set again to acknowledge the interrupt; it is set the rest of the time. The header also names it LED_GFX." }
-power = { bits = [4, 4], grade = "unknown", doc = "PCON_POWER. The PROM sets it at start-up and no shipped code clears it; the header comment says power off, so its polarity is not settled." }
+power = { bits = [4, 4], grade = "inferred", doc = "PCON_POWER, INT2's POWEROFF pin. The PROM sets it at start-up and the machine stays on; no shipped code clears it. Clearing it turning the supply off is inferred from the header comment and the active-low net name." }
 
 [registers.timer_ack]
 offset = 0x23

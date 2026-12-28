@@ -1642,7 +1642,7 @@
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":3518,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":3519,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":3524,"section":"IP27 build","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":3530,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
+{"doc":"devices/int2/README.md#vertical-blanking-status-in-vme-status-bit-0-established","grade":"named-only","row":3530,"section":"Vertical-blanking status in VME status bit 0 (established)","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":3537,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":3539,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":3565,"section":"IP27 build","state":"To do"}
@@ -3994,7 +3994,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":15544,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip22/eisa-slots.md#eisaprobe-eisao-0x6f0-to-0x890-the-only-per-slot-read","grade":"named-only","row":15548,"section":"`eisaprobe` (`eisa.o` `0x6f0` to `0x890`): the only per-slot read","state":"To do"}
 {"doc":"platforms/ip20/vme.md#what-decides-it-established","grade":"named-only","row":15571,"section":"What decides it (established)","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":15604,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
+{"doc":"devices/int2/README.md#vertical-blanking-status-in-vme-status-bit-0-established","grade":"named-only","row":15604,"section":"Vertical-blanking status in VME status bit 0 (established)","state":"To do"}
 {"doc":"devices/pic1/README.md#register-map","grade":"named-only","row":15624,"section":"Register map","state":"To do"}
 {"doc":"platforms/ip22/eisa-slots.md#byte-lanes-from-the-cpu","grade":"named-only","row":15626,"section":"Byte lanes from the CPU","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":15634,"section":"Graded register table","state":"To do"}
@@ -5565,7 +5565,7 @@
 {"doc":"devices/int2/README.md#vertical-blanking-status-in-vme-status-bit-0-established","grade":"named-only","row":25683,"section":"Vertical-blanking status in VME status bit 0 (established)","state":"To do"}
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":25700,"section":"Graphics DMA engine","state":"To do"}
 {"doc":"devices/pic1/README.md#graphics-dma","grade":"named-only","row":25702,"section":"Graphics DMA","state":"To do"}
-{"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":25703,"section":"Graphics DMA engine","state":"To do"}
+{"doc":"devices/int2/README.md#status-and-mask-behaviour","grade":"named-only","row":25703,"section":"Status and mask behaviour","state":"To do"}
 {"doc":"platforms/ip12/graphics-gr2.md#an-ip12-indigo-allows-the-gr2-board","grade":"named-only","row":25704,"section":"An IP12 Indigo allows the GR2 board","state":"To do"}
 {"doc":"platforms/ip12/README.md#graphics-probes-against-ip20","grade":"named-only","row":25705,"section":"Graphics probes against IP20","state":"To do"}
 {"doc":"platforms/ip12/graphics-gr2.md#an-ip12-indigo-allows-the-gr2-board","grade":"named-only","row":25706,"section":"An IP12 Indigo allows the GR2 board","state":"To do"}
@@ -5724,7 +5724,7 @@
 {"doc":"platforms/ip20/gio.md#interrupts","grade":"named-only","row":26697,"section":"Interrupts","state":"To do"}
 {"doc":"platforms/ip20/gio.md#interrupts","grade":"named-only","row":26698,"section":"Interrupts","state":"To do"}
 {"doc":"devices/crime/README.md#interrupt-registers-0x10-to-0x28","grade":"named-only","row":26699,"section":"Interrupt registers (`0x10` to `0x28`)","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":26702,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
+{"doc":"devices/int2/README.md#vertical-blanking-status-in-vme-status-bit-0-established","grade":"named-only","row":26702,"section":"Vertical-blanking status in VME status bit 0 (established)","state":"To do"}
 {"doc":"platforms/ip20/README.md#memory","grade":"named-only","row":26703,"section":"Memory","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":26704,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":26705,"section":"Register inventory","state":"To do"}
@@ -7413,7 +7413,7 @@
 {"doc":"devices/pic1/README.md#graphics-dma","grade":"named-only","row":36575,"section":"Graphics DMA","state":"To do"}
 {"doc":"platforms/ip20/graphics-dma.md#gr2-dma-driver-checks","grade":"named-only","row":36576,"section":"GR2 DMA driver checks","state":"To do"}
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":36577,"section":"Graphics DMA engine","state":"To do"}
-{"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":36578,"section":"Graphics DMA engine","state":"To do"}
+{"doc":"devices/int2/README.md#status-and-mask-behaviour","grade":"named-only","row":36578,"section":"Status and mask behaviour","state":"To do"}
 {"doc":"devices/int2/README.md#status-and-mask-behaviour","grade":"named-only","row":36591,"section":"Status and mask behaviour","state":"To do"}
 {"doc":"platforms/ip12/README.md#graphics-probes-against-ip20","grade":"named-only","row":36625,"section":"Graphics probes against IP20","state":"To do"}
 {"doc":"devices/int2/README.md#vector-registration-in-the-ip20-kernel-established","grade":"named-only","row":36626,"section":"Vector registration in the IP20 kernel (established)","state":"To do"}
@@ -7663,7 +7663,7 @@
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":37686,"section":"Graded register table","state":"To do"}
 {"doc":"platforms/ip20/vme.md#what-decides-it-established","grade":"named-only","row":37693,"section":"What decides it (established)","state":"To do"}
 {"doc":"platforms/ip22/eisa-slots.md#eisaprobe-eisao-0x6f0-to-0x890-the-only-per-slot-read","grade":"named-only","row":37699,"section":"`eisaprobe` (`eisa.o` `0x6f0` to `0x890`): the only per-slot read","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":37748,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
+{"doc":"devices/int2/README.md#vertical-blanking-status-in-vme-status-bit-0-established","grade":"named-only","row":37748,"section":"Vertical-blanking status in VME status bit 0 (established)","state":"To do"}
 {"doc":"devices/pic1/README.md#register-map","grade":"named-only","row":37768,"section":"Register map","state":"To do"}
 {"doc":"platforms/ip22/eisa-slots.md#byte-lanes-from-the-cpu","grade":"named-only","row":37770,"section":"Byte lanes from the CPU","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":37777,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -9200,7 +9200,7 @@
 {"doc":"devices/int2/README.md#vertical-blanking-status-in-vme-status-bit-0-established","grade":"named-only","row":47520,"section":"Vertical-blanking status in VME status bit 0 (established)","state":"To do"}
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":47537,"section":"Graphics DMA engine","state":"To do"}
 {"doc":"devices/pic1/README.md#graphics-dma","grade":"named-only","row":47539,"section":"Graphics DMA","state":"To do"}
-{"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":47540,"section":"Graphics DMA engine","state":"To do"}
+{"doc":"devices/int2/README.md#status-and-mask-behaviour","grade":"named-only","row":47540,"section":"Status and mask behaviour","state":"To do"}
 {"doc":"platforms/ip12/graphics-gr2.md#an-ip12-indigo-allows-the-gr2-board","grade":"named-only","row":47541,"section":"An IP12 Indigo allows the GR2 board","state":"To do"}
 {"doc":"platforms/ip12/README.md#graphics-probes-against-ip20","grade":"named-only","row":47542,"section":"Graphics probes against IP20","state":"To do"}
 {"doc":"platforms/ip12/graphics-gr2.md#an-ip12-indigo-allows-the-gr2-board","grade":"named-only","row":47543,"section":"An IP12 Indigo allows the GR2 board","state":"To do"}
@@ -11072,7 +11072,7 @@
 {"doc":"devices/pic1/README.md#graphics-dma","grade":"named-only","row":58761,"section":"Graphics DMA","state":"To do"}
 {"doc":"platforms/ip20/graphics-dma.md#gr2-dma-driver-checks","grade":"named-only","row":58762,"section":"GR2 DMA driver checks","state":"To do"}
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":58763,"section":"Graphics DMA engine","state":"To do"}
-{"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":58764,"section":"Graphics DMA engine","state":"To do"}
+{"doc":"devices/int2/README.md#status-and-mask-behaviour","grade":"named-only","row":58764,"section":"Status and mask behaviour","state":"To do"}
 {"doc":"platforms/ip22/graphics-reset-and-retrace-latch.md#sources","grade":"named-only","row":58799,"section":"Sources","state":"To do"}
 {"doc":"platforms/ip22/graphics-reset-and-retrace-latch.md#sources","grade":"named-only","row":58800,"section":"Sources","state":"To do"}
 {"doc":"platforms/ip22/graphics-reset-and-retrace-latch.md#sources","grade":"named-only","row":58801,"section":"Sources","state":"To do"}
@@ -11372,7 +11372,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":60188,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip22/eisa-slots.md#eisaprobe-eisao-0x6f0-to-0x890-the-only-per-slot-read","grade":"named-only","row":60192,"section":"`eisaprobe` (`eisa.o` `0x6f0` to `0x890`): the only per-slot read","state":"To do"}
 {"doc":"platforms/ip20/vme.md#what-decides-it-established","grade":"named-only","row":60215,"section":"What decides it (established)","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":60248,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
+{"doc":"devices/int2/README.md#vertical-blanking-status-in-vme-status-bit-0-established","grade":"named-only","row":60248,"section":"Vertical-blanking status in VME status bit 0 (established)","state":"To do"}
 {"doc":"devices/pic1/README.md#register-map","grade":"named-only","row":60268,"section":"Register map","state":"To do"}
 {"doc":"platforms/ip22/eisa-slots.md#byte-lanes-from-the-cpu","grade":"named-only","row":60270,"section":"Byte lanes from the CPU","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":60278,"section":"Graded register table","state":"To do"}
@@ -12945,7 +12945,7 @@
 {"doc":"devices/int2/README.md#vertical-blanking-status-in-vme-status-bit-0-established","grade":"named-only","row":70318,"section":"Vertical-blanking status in VME status bit 0 (established)","state":"To do"}
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":70335,"section":"Graphics DMA engine","state":"To do"}
 {"doc":"devices/pic1/README.md#graphics-dma","grade":"named-only","row":70337,"section":"Graphics DMA","state":"To do"}
-{"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":70338,"section":"Graphics DMA engine","state":"To do"}
+{"doc":"devices/int2/README.md#status-and-mask-behaviour","grade":"named-only","row":70338,"section":"Status and mask behaviour","state":"To do"}
 {"doc":"platforms/ip12/graphics-gr2.md#an-ip12-indigo-allows-the-gr2-board","grade":"named-only","row":70339,"section":"An IP12 Indigo allows the GR2 board","state":"To do"}
 {"doc":"platforms/ip12/README.md#graphics-probes-against-ip20","grade":"named-only","row":70340,"section":"Graphics probes against IP20","state":"To do"}
 {"doc":"platforms/ip12/graphics-gr2.md#an-ip12-indigo-allows-the-gr2-board","grade":"named-only","row":70341,"section":"An IP12 Indigo allows the GR2 board","state":"To do"}
@@ -14766,7 +14766,7 @@
 {"doc":"devices/pic1/README.md#graphics-dma","grade":"named-only","row":80956,"section":"Graphics DMA","state":"To do"}
 {"doc":"platforms/ip20/graphics-dma.md#gr2-dma-driver-checks","grade":"named-only","row":80957,"section":"GR2 DMA driver checks","state":"To do"}
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":80958,"section":"Graphics DMA engine","state":"To do"}
-{"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":80959,"section":"Graphics DMA engine","state":"To do"}
+{"doc":"devices/int2/README.md#status-and-mask-behaviour","grade":"named-only","row":80959,"section":"Status and mask behaviour","state":"To do"}
 {"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":80972,"section":"Sources","state":"To do"}
 {"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":80973,"section":"Sources","state":"To do"}
 {"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":80975,"section":"Sources","state":"To do"}
@@ -16669,7 +16669,7 @@
 {"doc":"devices/pic1/README.md#graphics-dma","grade":"named-only","row":91978,"section":"Graphics DMA","state":"To do"}
 {"doc":"platforms/ip20/graphics-dma.md#gr2-dma-driver-checks","grade":"named-only","row":91979,"section":"GR2 DMA driver checks","state":"To do"}
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":91980,"section":"Graphics DMA engine","state":"To do"}
-{"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":91981,"section":"Graphics DMA engine","state":"To do"}
+{"doc":"devices/int2/README.md#status-and-mask-behaviour","grade":"named-only","row":91981,"section":"Status and mask behaviour","state":"To do"}
 {"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":91994,"section":"Sources","state":"To do"}
 {"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":91995,"section":"Sources","state":"To do"}
 {"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":91997,"section":"Sources","state":"To do"}
@@ -20540,7 +20540,7 @@
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":106493,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":106494,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":106499,"section":"IP27 build","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":106505,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
+{"doc":"devices/int2/README.md#vertical-blanking-status-in-vme-status-bit-0-established","grade":"named-only","row":106505,"section":"Vertical-blanking status in VME status bit 0 (established)","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":106512,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":106514,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":106540,"section":"IP27 build","state":"To do"}
@@ -26994,7 +26994,7 @@
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":132360,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":132361,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":132366,"section":"IP27 build","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":132372,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
+{"doc":"devices/int2/README.md#vertical-blanking-status-in-vme-status-bit-0-established","grade":"named-only","row":132372,"section":"Vertical-blanking status in VME status bit 0 (established)","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":132379,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":132381,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":132407,"section":"IP27 build","state":"To do"}
@@ -30684,7 +30684,7 @@
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":146857,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":146858,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":146863,"section":"IP27 build","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":146869,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
+{"doc":"devices/int2/README.md#vertical-blanking-status-in-vme-status-bit-0-established","grade":"named-only","row":146869,"section":"Vertical-blanking status in VME status bit 0 (established)","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":146876,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":146878,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":146904,"section":"IP27 build","state":"To do"}
@@ -34245,7 +34245,7 @@
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":160850,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":160851,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":160856,"section":"IP27 build","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":160862,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
+{"doc":"devices/int2/README.md#vertical-blanking-status-in-vme-status-bit-0-established","grade":"named-only","row":160862,"section":"Vertical-blanking status in VME status bit 0 (established)","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":160869,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":160871,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":160897,"section":"IP27 build","state":"To do"}
@@ -37937,7 +37937,7 @@
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":176774,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":176775,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":176780,"section":"IP27 build","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":176786,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
+{"doc":"devices/int2/README.md#vertical-blanking-status-in-vme-status-bit-0-established","grade":"named-only","row":176786,"section":"Vertical-blanking status in VME status bit 0 (established)","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":176793,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":176795,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":176821,"section":"IP27 build","state":"To do"}
@@ -44402,7 +44402,7 @@
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":204297,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":204298,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":204303,"section":"IP27 build","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":204309,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
+{"doc":"devices/int2/README.md#vertical-blanking-status-in-vme-status-bit-0-established","grade":"named-only","row":204309,"section":"Vertical-blanking status in VME status bit 0 (established)","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":204316,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":204343,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":204344,"section":"IP27 build","state":"To do"}
@@ -55509,7 +55509,7 @@
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":254516,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":254517,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":254522,"section":"IP27 build","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":254528,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
+{"doc":"devices/int2/README.md#vertical-blanking-status-in-vme-status-bit-0-established","grade":"named-only","row":254528,"section":"Vertical-blanking status in VME status bit 0 (established)","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":254535,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":254537,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":254563,"section":"IP27 build","state":"To do"}
@@ -62189,7 +62189,7 @@
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":284011,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":284012,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":284017,"section":"IP27 build","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":284023,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
+{"doc":"devices/int2/README.md#vertical-blanking-status-in-vme-status-bit-0-established","grade":"named-only","row":284023,"section":"Vertical-blanking status in VME status bit 0 (established)","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":284030,"section":"IP27 build","state":"To do"}
 {"doc":"","grade":"named-only","row":284031,"section":"","state":"To do"}
 {"doc":"software/kernel/ip35/usb-ohci-driver.md#attach-which-pci-functions-the-driver-takes","grade":"named-only","row":284032,"section":"Attach: which PCI functions the driver takes","state":"To do"}

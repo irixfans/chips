@@ -1,7 +1,7 @@
 <!-- generated from devices/int2/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 4e9ac2ae298b6110cf568aacda4a442a0b2b57759add0685ede34b5067e056c7 -->
+<!-- input sha256 0e419a112a09569c877bfdd091376f920286a45a54523966d6faa8a690aef451 -->
 
 # INT2 local interrupt controller and 8254 timer block (Indigo, R3000 and R4000 boards)
 
@@ -61,15 +61,15 @@ Which VME levels may raise local 1 bit 3. The PROM writes 0x5a and checks the re
 
 ### Register `port_config`
 
-Five-bit read/write port at the offset NetBSD calls the map polarity register on the Indy generation. The header calls it the LED and serial-port configuration register. Bits 1 and 2 are the RTS lines of serial ports 0 and 1 (the serial driver sets and clears them to switch the port between RS-232 and RS-422 modes); bit 3 is the vertical-retrace interrupt latch control; bit 4 is named power in the header. The PROM writes 0x16 during start-up. The header also names bits 1 to 3 as LEDs on the R4000 board and bit 0 as a cache parity flag; which role a bit plays on which board, and the LED polarity, are not settled.
+Five-bit read/write port at the offset NetBSD calls the map polarity register on the Indy generation. The header calls it the LED and serial-port configuration register. Bits 1 and 2 are the RTS lines of serial ports 0 and 1 (the serial driver sets and clears them to switch the port between RS-232 and RS-422 modes); bit 3 is the vertical-retrace interrupt latch control; bit 4 is named power in the header. The PROM writes 0x16 during start-up. The header also names bits 1 to 3 as LEDs on the R4000 board and bit 0 as a cache parity flag; which role a bit plays on the R4000 board, and the LED polarity, are not settled. On the R3000 board the five bits drive the nets SCC.CLK.SEL, SER0.SEL, SER1.SEL, CLR.RETRACE- and P.OFF- (HP-1 schematic sheet 21; bit order inferred from the net names).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 4 | `power` | unknown |  | `sys/IP20.h` PORT_CONFIG and PCON_*; PROM 4.0.5D 0xbfc00930 (writes 0x16); gr2.a gr2_retr_intr (0xa0); sduart.a du_rs422; lg1.a light.o | PCON_POWER. The PROM sets it at start-up and no shipped code clears it; the header comment says power off, so its polarity is not settled. |
+| 4 | `power` | inferred |  | `sys/IP20.h` PORT_CONFIG and PCON_*; PROM 4.0.5D 0xbfc00930 (writes 0x16); gr2.a gr2_retr_intr (0xa0); sduart.a du_rs422; lg1.a light.o | PCON_POWER, INT2's POWEROFF pin. The PROM sets it at start-up and the machine stays on; no shipped code clears it. Clearing it turning the supply off is inferred from the header comment and the active-low net name. |
 | 3 | `vr_interrupt_latch` | established |  | `sys/IP20.h` PORT_CONFIG and PCON_*; PROM 4.0.5D 0xbfc00930 (writes 0x16); gr2.a gr2_retr_intr (0xa0); sduart.a du_rs422; lg1.a light.o | Vertical retrace interrupt latch control. The graphics retrace handlers write it clear, flush the bus and write it set again to acknowledge the interrupt; it is set the rest of the time. The header also names it LED_GFX. |
 | 2 | `ser1_rts` | established |  | `sys/IP20.h` PORT_CONFIG and PCON_*; PROM 4.0.5D 0xbfc00930 (writes 0x16); gr2.a gr2_retr_intr (0xa0); sduart.a du_rs422; lg1.a light.o | The other serial port's select, same use as bit 1; the header also names it LED_IDLE. |
 | 1 | `ser0_rts` | established |  | `sys/IP20.h` PORT_CONFIG and PCON_*; PROM 4.0.5D 0xbfc00930 (writes 0x16); gr2.a gr2_retr_intr (0xa0); sduart.a du_rs422; lg1.a light.o | One serial port's RS-232 or RS-422 select (the header names it RTS and TX+ for port 0). The serial driver sets it when the port opens and clears it for RS-422 mode; the header also names it LED_HEART. |
-| 0 | `parity_or_ext_clock` | unknown |  | `sys/IP20.h` PORT_CONFIG and PCON_*; PROM 4.0.5D 0xbfc00930 (writes 0x16); gr2.a gr2_retr_intr (0xa0); sduart.a du_rs422; lg1.a light.o | PCON_PARITY on the R4000 board (cache parity error), external serial clock on the R3000 board. No shipped code reads or writes it. |
+| 0 | `parity_or_ext_clock` | inferred |  | `sys/IP20.h` PORT_CONFIG and PCON_*; PROM 4.0.5D 0xbfc00930 (writes 0x16); gr2.a gr2_retr_intr (0xa0); sduart.a du_rs422; lg1.a light.o | External serial clock select for port 0 on the R3000 board (net SCC.CLK.SEL, set = external). The header also names it PCON_PARITY for the R4000 board, where its role is unknown. No shipped R4000 code touches it. |
 
 ### Register `timer_ack`
 
@@ -127,4 +127,4 @@ No R4000 Indigo kernel object or the PROM touches this offset. NetBSD defines it
 | `LOCAL1_GR1MODE` | 0x2 | established | IRIX 6.5 IP20 kernel objects (IP20boot/kernel.o and drivers) and PROM 070-8116-004 (4.0.5D); shipped header `sys/IP20.h` | Local 1 bit 1: the GR1 mode input on the R4000 board, the case interlock on the R3000 board (the header names it for both boards). |
 | `LOCAL1_VIDEO` | 0x40 | established | IRIX 6.5 IP20 kernel objects (IP20boot/kernel.o and drivers) and PROM 070-8116-004 (4.0.5D); shipped header `sys/IP20.h` | Local 1 bit 6: video option. |
 | `LOCAL1_VME1` | 0x8 | established | IRIX 6.5 IP20 kernel objects (IP20boot/kernel.o and drivers) and PROM 070-8116-004 (4.0.5D); shipped header `sys/IP20.h` | Local 1 bit 3: VME interrupt group 1, gated by the VME 1 mask. |
-| `TIMER_MASTER_HZ` | 0xf4240 | inferred | IRIX 6.5 IP20 kernel objects (IP20boot/kernel.o and drivers) and PROM 070-8116-004 (4.0.5D); shipped header `sys/IP20.h` | 8254 clock input. IRIX programs counter 2 with 200 and divides 5000 by the wanted fast-clock rate, which gives 100 Hz and a 5 kHz counter 2 output only at 1 MHz if counter 2 feeds counters 0 and 1. NetBSD's interrupt driver states 1 MHz (and the cascade) in a comment, but its R4000 Indigo path does not use the 8254. The PROM's count of 10000 does not depend on the rate. No shipped header states it. |
+| `TIMER_MASTER_HZ` | 0xf4240 | inferred | IRIX 6.5 IP20 kernel objects (IP20boot/kernel.o and drivers) and PROM 070-8116-004 (4.0.5D); shipped header `sys/IP20.h` | 8254 clock input. IRIX programs counter 2 with 200 and divides 5000 by the wanted fast-clock rate, which gives 100 Hz and a 5 kHz counter 2 output only at 1 MHz if counter 2 feeds counters 0 and 1. NetBSD's interrupt driver states 1 MHz (and the cascade) in a comment, but its R4000 Indigo path does not use the 8254. The PROM's count of 10000 does not depend on the rate. No shipped header states it. The R3000 board clocks INT2's ECLK at 10 MHz (HP-1 schematic sheets 19 and 21), which the gate array would divide by ten. |
