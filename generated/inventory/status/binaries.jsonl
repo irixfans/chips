@@ -522,7 +522,7 @@
 {"doc":"devices/ad1843/README.md#behaviour-summary","grade":"named-only","row":1822,"section":"Behaviour summary","state":"To do"}
 {"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1823,"section":"How the tree is filled","state":"To do"}
 {"doc":"devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis","grade":"named-only","row":1827,"section":"AIC-7880 against AIC-7870: identity basis","state":"To do"}
-{"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":1828,"section":"IRIX bus reset","state":"To do"}
+{"doc":"devices/aic7880/README.md#bit-bucket-count-wrap-and-the-spare-enables","grade":"named-only","row":1828,"section":"Bit bucket, count wrap and the spare enables","state":"To do"}
 {"doc":"devices/aic7880/register-use.md#host-drivers","grade":"named-only","row":1829,"section":"Host drivers","state":"To do"}
 {"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":1830,"section":"IRIX bus reset","state":"To do"}
 {"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1833,"section":"How the tree is filled","state":"To do"}
