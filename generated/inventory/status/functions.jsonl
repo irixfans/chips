@@ -2122,11 +2122,11 @@
 {"doc":"","grade":"named-only","row":4968,"section":"","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":4969,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"devices/ioc3/README.md#ethernet-established-ef_ioc3init-ef_ioc3reset-ef_phyget-ef_phyput-ssram_discovery","grade":"named-only","row":4970,"section":"Ethernet (established: `ef_ioc3init`, `ef_ioc3reset`, `ef_phyget`, `ef_phyput`, `ssram_discovery`)","state":"To do"}
-{"doc":"devices/dp83843/README.md#board-wiring","grade":"named-only","row":4971,"section":"Board wiring","state":"To do"}
+{"doc":"devices/dp83843/README.md#dp83840a-and-dp83843-ethernet-transceivers","grade":"named-only","row":4971,"section":"DP83840A and DP83843 Ethernet transceivers","state":"To do"}
 {"doc":"devices/dp83843/README.md#identity-and-placement","grade":"named-only","row":4972,"section":"Identity and placement","state":"To do"}
-{"doc":"devices/ics1890/README.md#software-expectations","grade":"named-only","row":4973,"section":"Software expectations","state":"To do"}
+{"doc":"devices/dp83843/README.md#software-expectations","grade":"named-only","row":4973,"section":"Software expectations","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":4974,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
-{"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":4975,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
+{"doc":"devices/dp83843/README.md#autonegotiation-restart","grade":"named-only","row":4975,"section":"Autonegotiation restart","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":4976,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":4977,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"devices/ioc3/README.md#ethernet-established-ef_ioc3init-ef_ioc3reset-ef_phyget-ef_phyput-ssram_discovery","grade":"named-only","row":4978,"section":"Ethernet (established: `ef_ioc3init`, `ef_ioc3reset`, `ef_phyget`, `ef_phyput`, `ssram_discovery`)","state":"To do"}
@@ -20989,11 +20989,11 @@
 {"doc":"","grade":"named-only","row":107849,"section":"","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":107850,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"devices/ioc3/README.md#ethernet-established-ef_ioc3init-ef_ioc3reset-ef_phyget-ef_phyput-ssram_discovery","grade":"named-only","row":107851,"section":"Ethernet (established: `ef_ioc3init`, `ef_ioc3reset`, `ef_phyget`, `ef_phyput`, `ssram_discovery`)","state":"To do"}
-{"doc":"devices/dp83843/README.md#board-wiring","grade":"named-only","row":107852,"section":"Board wiring","state":"To do"}
+{"doc":"devices/dp83843/README.md#dp83840a-and-dp83843-ethernet-transceivers","grade":"named-only","row":107852,"section":"DP83840A and DP83843 Ethernet transceivers","state":"To do"}
 {"doc":"devices/dp83843/README.md#identity-and-placement","grade":"named-only","row":107853,"section":"Identity and placement","state":"To do"}
-{"doc":"devices/ics1890/README.md#software-expectations","grade":"named-only","row":107854,"section":"Software expectations","state":"To do"}
+{"doc":"devices/dp83843/README.md#software-expectations","grade":"named-only","row":107854,"section":"Software expectations","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":107855,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
-{"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":107856,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
+{"doc":"devices/dp83843/README.md#autonegotiation-restart","grade":"named-only","row":107856,"section":"Autonegotiation restart","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":107857,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":107858,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"devices/ioc3/README.md#ethernet-established-ef_ioc3init-ef_ioc3reset-ef_phyget-ef_phyput-ssram_discovery","grade":"named-only","row":107859,"section":"Ethernet (established: `ef_ioc3init`, `ef_ioc3reset`, `ef_phyget`, `ef_phyput`, `ssram_discovery`)","state":"To do"}
@@ -24025,11 +24025,11 @@
 {"doc":"","grade":"named-only","row":120774,"section":"","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":120775,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"devices/ioc3/README.md#ethernet-established-ef_ioc3init-ef_ioc3reset-ef_phyget-ef_phyput-ssram_discovery","grade":"named-only","row":120776,"section":"Ethernet (established: `ef_ioc3init`, `ef_ioc3reset`, `ef_phyget`, `ef_phyput`, `ssram_discovery`)","state":"To do"}
-{"doc":"devices/dp83843/README.md#board-wiring","grade":"named-only","row":120777,"section":"Board wiring","state":"To do"}
+{"doc":"devices/dp83843/README.md#dp83840a-and-dp83843-ethernet-transceivers","grade":"named-only","row":120777,"section":"DP83840A and DP83843 Ethernet transceivers","state":"To do"}
 {"doc":"devices/dp83843/README.md#identity-and-placement","grade":"named-only","row":120778,"section":"Identity and placement","state":"To do"}
-{"doc":"devices/ics1890/README.md#software-expectations","grade":"named-only","row":120779,"section":"Software expectations","state":"To do"}
+{"doc":"devices/dp83843/README.md#software-expectations","grade":"named-only","row":120779,"section":"Software expectations","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":120780,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
-{"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":120781,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
+{"doc":"devices/dp83843/README.md#autonegotiation-restart","grade":"named-only","row":120781,"section":"Autonegotiation restart","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":120782,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":120783,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"devices/ioc3/README.md#ethernet-established-ef_ioc3init-ef_ioc3reset-ef_phyget-ef_phyput-ssram_discovery","grade":"named-only","row":120784,"section":"Ethernet (established: `ef_ioc3init`, `ef_ioc3reset`, `ef_phyget`, `ef_phyput`, `ssram_discovery`)","state":"To do"}
@@ -27606,11 +27606,11 @@
 {"doc":"","grade":"named-only","row":134220,"section":"","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":134221,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"devices/ioc3/README.md#ethernet-established-ef_ioc3init-ef_ioc3reset-ef_phyget-ef_phyput-ssram_discovery","grade":"named-only","row":134222,"section":"Ethernet (established: `ef_ioc3init`, `ef_ioc3reset`, `ef_phyget`, `ef_phyput`, `ssram_discovery`)","state":"To do"}
-{"doc":"devices/dp83843/README.md#board-wiring","grade":"named-only","row":134223,"section":"Board wiring","state":"To do"}
+{"doc":"devices/dp83843/README.md#dp83840a-and-dp83843-ethernet-transceivers","grade":"named-only","row":134223,"section":"DP83840A and DP83843 Ethernet transceivers","state":"To do"}
 {"doc":"devices/dp83843/README.md#identity-and-placement","grade":"named-only","row":134224,"section":"Identity and placement","state":"To do"}
-{"doc":"devices/ics1890/README.md#software-expectations","grade":"named-only","row":134225,"section":"Software expectations","state":"To do"}
+{"doc":"devices/dp83843/README.md#software-expectations","grade":"named-only","row":134225,"section":"Software expectations","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":134226,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
-{"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":134227,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
+{"doc":"devices/dp83843/README.md#autonegotiation-restart","grade":"named-only","row":134227,"section":"Autonegotiation restart","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":134228,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":134229,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"devices/ioc3/README.md#ethernet-established-ef_ioc3init-ef_ioc3reset-ef_phyget-ef_phyput-ssram_discovery","grade":"named-only","row":134230,"section":"Ethernet (established: `ef_ioc3init`, `ef_ioc3reset`, `ef_phyget`, `ef_phyput`, `ssram_discovery`)","state":"To do"}
@@ -31155,11 +31155,11 @@
 {"doc":"","grade":"named-only","row":148316,"section":"","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":148317,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"devices/ioc3/README.md#ethernet-established-ef_ioc3init-ef_ioc3reset-ef_phyget-ef_phyput-ssram_discovery","grade":"named-only","row":148318,"section":"Ethernet (established: `ef_ioc3init`, `ef_ioc3reset`, `ef_phyget`, `ef_phyput`, `ssram_discovery`)","state":"To do"}
-{"doc":"devices/dp83843/README.md#board-wiring","grade":"named-only","row":148319,"section":"Board wiring","state":"To do"}
+{"doc":"devices/dp83843/README.md#dp83840a-and-dp83843-ethernet-transceivers","grade":"named-only","row":148319,"section":"DP83840A and DP83843 Ethernet transceivers","state":"To do"}
 {"doc":"devices/dp83843/README.md#identity-and-placement","grade":"named-only","row":148320,"section":"Identity and placement","state":"To do"}
-{"doc":"devices/ics1890/README.md#software-expectations","grade":"named-only","row":148321,"section":"Software expectations","state":"To do"}
+{"doc":"devices/dp83843/README.md#software-expectations","grade":"named-only","row":148321,"section":"Software expectations","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":148322,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
-{"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":148323,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
+{"doc":"devices/dp83843/README.md#autonegotiation-restart","grade":"named-only","row":148323,"section":"Autonegotiation restart","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":148324,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":148325,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"devices/ioc3/README.md#ethernet-established-ef_ioc3init-ef_ioc3reset-ef_phyget-ef_phyput-ssram_discovery","grade":"named-only","row":148326,"section":"Ethernet (established: `ef_ioc3init`, `ef_ioc3reset`, `ef_phyget`, `ef_phyput`, `ssram_discovery`)","state":"To do"}
@@ -34894,11 +34894,11 @@
 {"doc":"","grade":"named-only","row":162896,"section":"","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":162897,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"devices/ioc3/README.md#ethernet-established-ef_ioc3init-ef_ioc3reset-ef_phyget-ef_phyput-ssram_discovery","grade":"named-only","row":162898,"section":"Ethernet (established: `ef_ioc3init`, `ef_ioc3reset`, `ef_phyget`, `ef_phyput`, `ssram_discovery`)","state":"To do"}
-{"doc":"devices/dp83843/README.md#board-wiring","grade":"named-only","row":162899,"section":"Board wiring","state":"To do"}
+{"doc":"devices/dp83843/README.md#dp83840a-and-dp83843-ethernet-transceivers","grade":"named-only","row":162899,"section":"DP83840A and DP83843 Ethernet transceivers","state":"To do"}
 {"doc":"devices/dp83843/README.md#identity-and-placement","grade":"named-only","row":162900,"section":"Identity and placement","state":"To do"}
-{"doc":"devices/ics1890/README.md#software-expectations","grade":"named-only","row":162901,"section":"Software expectations","state":"To do"}
+{"doc":"devices/dp83843/README.md#software-expectations","grade":"named-only","row":162901,"section":"Software expectations","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":162902,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
-{"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":162903,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
+{"doc":"devices/dp83843/README.md#autonegotiation-restart","grade":"named-only","row":162903,"section":"Autonegotiation restart","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":162904,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":162905,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"devices/ioc3/README.md#ethernet-established-ef_ioc3init-ef_ioc3reset-ef_phyget-ef_phyput-ssram_discovery","grade":"named-only","row":162906,"section":"Ethernet (established: `ef_ioc3init`, `ef_ioc3reset`, `ef_phyget`, `ef_phyput`, `ssram_discovery`)","state":"To do"}
@@ -38375,11 +38375,11 @@
 {"doc":"","grade":"named-only","row":178017,"section":"","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":178018,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"devices/ioc3/README.md#ethernet-established-ef_ioc3init-ef_ioc3reset-ef_phyget-ef_phyput-ssram_discovery","grade":"named-only","row":178019,"section":"Ethernet (established: `ef_ioc3init`, `ef_ioc3reset`, `ef_phyget`, `ef_phyput`, `ssram_discovery`)","state":"To do"}
-{"doc":"devices/dp83843/README.md#board-wiring","grade":"named-only","row":178020,"section":"Board wiring","state":"To do"}
+{"doc":"devices/dp83843/README.md#dp83840a-and-dp83843-ethernet-transceivers","grade":"named-only","row":178020,"section":"DP83840A and DP83843 Ethernet transceivers","state":"To do"}
 {"doc":"devices/dp83843/README.md#identity-and-placement","grade":"named-only","row":178021,"section":"Identity and placement","state":"To do"}
-{"doc":"devices/ics1890/README.md#software-expectations","grade":"named-only","row":178022,"section":"Software expectations","state":"To do"}
+{"doc":"devices/dp83843/README.md#software-expectations","grade":"named-only","row":178022,"section":"Software expectations","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":178023,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
-{"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":178024,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
+{"doc":"devices/dp83843/README.md#autonegotiation-restart","grade":"named-only","row":178024,"section":"Autonegotiation restart","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":178025,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":178026,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"devices/ioc3/README.md#ethernet-established-ef_ioc3init-ef_ioc3reset-ef_phyget-ef_phyput-ssram_discovery","grade":"named-only","row":178027,"section":"Ethernet (established: `ef_ioc3init`, `ef_ioc3reset`, `ef_phyget`, `ef_phyput`, `ssram_discovery`)","state":"To do"}
@@ -45776,11 +45776,11 @@
 {"doc":"","grade":"named-only","row":209717,"section":"","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":209718,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"devices/ioc3/README.md#ethernet-established-ef_ioc3init-ef_ioc3reset-ef_phyget-ef_phyput-ssram_discovery","grade":"named-only","row":209719,"section":"Ethernet (established: `ef_ioc3init`, `ef_ioc3reset`, `ef_phyget`, `ef_phyput`, `ssram_discovery`)","state":"To do"}
-{"doc":"devices/dp83843/README.md#board-wiring","grade":"named-only","row":209720,"section":"Board wiring","state":"To do"}
+{"doc":"devices/dp83843/README.md#dp83840a-and-dp83843-ethernet-transceivers","grade":"named-only","row":209720,"section":"DP83840A and DP83843 Ethernet transceivers","state":"To do"}
 {"doc":"devices/dp83843/README.md#identity-and-placement","grade":"named-only","row":209721,"section":"Identity and placement","state":"To do"}
-{"doc":"devices/ics1890/README.md#software-expectations","grade":"named-only","row":209722,"section":"Software expectations","state":"To do"}
+{"doc":"devices/dp83843/README.md#software-expectations","grade":"named-only","row":209722,"section":"Software expectations","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":209723,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
-{"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":209724,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
+{"doc":"devices/dp83843/README.md#autonegotiation-restart","grade":"named-only","row":209724,"section":"Autonegotiation restart","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":209725,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":209726,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"devices/ioc3/README.md#ethernet-established-ef_ioc3init-ef_ioc3reset-ef_phyget-ef_phyput-ssram_discovery","grade":"named-only","row":209727,"section":"Ethernet (established: `ef_ioc3init`, `ef_ioc3reset`, `ef_phyget`, `ef_phyput`, `ssram_discovery`)","state":"To do"}
@@ -56114,11 +56114,11 @@
 {"doc":"","grade":"named-only","row":256555,"section":"","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":256556,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"devices/ioc3/README.md#ethernet-established-ef_ioc3init-ef_ioc3reset-ef_phyget-ef_phyput-ssram_discovery","grade":"named-only","row":256557,"section":"Ethernet (established: `ef_ioc3init`, `ef_ioc3reset`, `ef_phyget`, `ef_phyput`, `ssram_discovery`)","state":"To do"}
-{"doc":"devices/dp83843/README.md#board-wiring","grade":"named-only","row":256558,"section":"Board wiring","state":"To do"}
+{"doc":"devices/dp83843/README.md#dp83840a-and-dp83843-ethernet-transceivers","grade":"named-only","row":256558,"section":"DP83840A and DP83843 Ethernet transceivers","state":"To do"}
 {"doc":"devices/dp83843/README.md#identity-and-placement","grade":"named-only","row":256559,"section":"Identity and placement","state":"To do"}
-{"doc":"devices/ics1890/README.md#software-expectations","grade":"named-only","row":256560,"section":"Software expectations","state":"To do"}
+{"doc":"devices/dp83843/README.md#software-expectations","grade":"named-only","row":256560,"section":"Software expectations","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":256561,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
-{"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":256562,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
+{"doc":"devices/dp83843/README.md#autonegotiation-restart","grade":"named-only","row":256562,"section":"Autonegotiation restart","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":256563,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":256564,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"devices/ioc3/README.md#ethernet-established-ef_ioc3init-ef_ioc3reset-ef_phyget-ef_phyput-ssram_discovery","grade":"named-only","row":256565,"section":"Ethernet (established: `ef_ioc3init`, `ef_ioc3reset`, `ef_phyget`, `ef_phyput`, `ssram_discovery`)","state":"To do"}
