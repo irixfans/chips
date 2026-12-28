@@ -9762,14 +9762,15 @@
 {"doc":"devices/hal2/README.md#indirect-registers","grade":"named-only","row":50475,"section":"Indirect registers","state":"To do"}
 {"doc":"devices/hal2/README.md#hpc3-pbus-configuration","grade":"named-only","row":50478,"section":"HPC3 PBUS configuration","state":"To do"}
 {"doc":"devices/hal2/README.md#recording-stopping-and-the-volume-ranges","grade":"named-only","row":50479,"section":"Recording, stopping and the volume ranges","state":"To do"}
+{"doc":"devices/hal2/README.md#sample-words-and-what-moves-them","grade":"named-only","row":50482,"section":"Sample words and what moves them","state":"To do"}
 {"doc":"devices/hal2/README.md#sources","grade":"named-only","row":50484,"section":"Sources","state":"To do"}
 {"doc":"devices/hal2/README.md#sources","grade":"named-only","row":50486,"section":"Sources","state":"To do"}
 {"doc":"devices/hal2/README.md#sources","grade":"named-only","row":50487,"section":"Sources","state":"To do"}
 {"doc":"devices/hal2/README.md#hpc3-pbus-configuration","grade":"named-only","row":50501,"section":"HPC3 PBUS configuration","state":"To do"}
-{"doc":"devices/hal2/README.md#dma-byte-order-with-a-little-endian-cpu","grade":"named-only","row":50502,"section":"DMA byte order with a little-endian CPU","state":"To do"}
 {"doc":"devices/hal2/README.md#sources","grade":"named-only","row":50503,"section":"Sources","state":"To do"}
 {"doc":"devices/hal2/README.md#sources","grade":"named-only","row":50505,"section":"Sources","state":"To do"}
 {"doc":"devices/hal2/README.md#sources","grade":"named-only","row":50506,"section":"Sources","state":"To do"}
+{"doc":"devices/hal2/README.md#revision-differences","grade":"named-only","row":50510,"section":"Revision differences","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":50518,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":50520,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":50526,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
@@ -13471,11 +13472,11 @@
 {"doc":"devices/hal2/README.md#indirect-registers","grade":"named-only","row":72987,"section":"Indirect registers","state":"To do"}
 {"doc":"devices/hal2/README.md#hpc3-pbus-configuration","grade":"named-only","row":72990,"section":"HPC3 PBUS configuration","state":"To do"}
 {"doc":"devices/hal2/README.md#recording-stopping-and-the-volume-ranges","grade":"named-only","row":72991,"section":"Recording, stopping and the volume ranges","state":"To do"}
+{"doc":"devices/hal2/README.md#sample-words-and-what-moves-them","grade":"named-only","row":72994,"section":"Sample words and what moves them","state":"To do"}
 {"doc":"devices/hal2/README.md#sources","grade":"named-only","row":72996,"section":"Sources","state":"To do"}
 {"doc":"devices/hal2/README.md#sources","grade":"named-only","row":72998,"section":"Sources","state":"To do"}
 {"doc":"devices/hal2/README.md#sources","grade":"named-only","row":72999,"section":"Sources","state":"To do"}
 {"doc":"devices/hal2/README.md#hpc3-pbus-configuration","grade":"named-only","row":73013,"section":"HPC3 PBUS configuration","state":"To do"}
-{"doc":"devices/hal2/README.md#dma-byte-order-with-a-little-endian-cpu","grade":"named-only","row":73014,"section":"DMA byte order with a little-endian CPU","state":"To do"}
 {"doc":"devices/hal2/README.md#sources","grade":"named-only","row":73015,"section":"Sources","state":"To do"}
 {"doc":"devices/hal2/README.md#sources","grade":"named-only","row":73017,"section":"Sources","state":"To do"}
 {"doc":"devices/hal2/README.md#sources","grade":"named-only","row":73018,"section":"Sources","state":"To do"}
@@ -15357,11 +15358,11 @@
 {"doc":"devices/hal2/README.md#indirect-registers","grade":"named-only","row":83715,"section":"Indirect registers","state":"To do"}
 {"doc":"devices/hal2/README.md#hpc3-pbus-configuration","grade":"named-only","row":83718,"section":"HPC3 PBUS configuration","state":"To do"}
 {"doc":"devices/hal2/README.md#recording-stopping-and-the-volume-ranges","grade":"named-only","row":83719,"section":"Recording, stopping and the volume ranges","state":"To do"}
+{"doc":"devices/hal2/README.md#sample-words-and-what-moves-them","grade":"named-only","row":83722,"section":"Sample words and what moves them","state":"To do"}
 {"doc":"devices/hal2/README.md#sources","grade":"named-only","row":83724,"section":"Sources","state":"To do"}
 {"doc":"devices/hal2/README.md#sources","grade":"named-only","row":83726,"section":"Sources","state":"To do"}
 {"doc":"devices/hal2/README.md#sources","grade":"named-only","row":83727,"section":"Sources","state":"To do"}
 {"doc":"devices/hal2/README.md#hpc3-pbus-configuration","grade":"named-only","row":83741,"section":"HPC3 PBUS configuration","state":"To do"}
-{"doc":"devices/hal2/README.md#dma-byte-order-with-a-little-endian-cpu","grade":"named-only","row":83742,"section":"DMA byte order with a little-endian CPU","state":"To do"}
 {"doc":"devices/hal2/README.md#sources","grade":"named-only","row":83743,"section":"Sources","state":"To do"}
 {"doc":"devices/hal2/README.md#sources","grade":"named-only","row":83745,"section":"Sources","state":"To do"}
 {"doc":"devices/hal2/README.md#sources","grade":"named-only","row":83746,"section":"Sources","state":"To do"}

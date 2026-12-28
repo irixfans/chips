@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 62da40ba2b12dc2a89d25687b674d734cbfcab9488a053beaff8439f8f512cab */
+/* input sha256 e204d6a9f35930b38fe005dae2c41c4a570a05ee2ebb73a9868205c65cd62ce5 */
 /* HAL2 audio chip (Indy and Indigo2): direct window and indirect registers */
 #ifndef HAL2_GEN_H
 #define HAL2_GEN_H
@@ -22,13 +22,14 @@
  * has the part. The read address is 0x1184.
  */
 /* synth_c: rw16, space indirect, reset unknown */
-#define HAL2_SYNTH_C_OFFSET                          0x1104u /* inferred */
+#define HAL2_SYNTH_C_OFFSET                          0x1104u /* established */
 
 /*
- * AES receiver DMA control. Bits 5, 6 and 7 are timestamp enable, timestamp
- * format and sign extension (Linux); the diagnostics write 0x28 plus the
- * channel number to enable timestamping. The kernel driver writes 2 at start.
- * The read address is 0x1284.
+ * AES receiver DMA control. The driver writes 2 at start (PBUS channel 2). Bit
+ * 5 enables timestamps, bit 6 picks the second format, bit 7 sign-extends
+ * samples (Linux names); diagnostics write 0x28 plus the channel. Timestamps
+ * are two words after each frame: seconds, then microseconds in bits 19:0 and
+ * tenths in bits 23:20. The read address is 0x1284.
  */
 /* aesrx_c: rw16, space indirect, reset unknown */
 #define HAL2_AESRX_C_OFFSET                          0x1204u /* established */
@@ -73,10 +74,12 @@
 #define HAL2_DAC_C1_DMA_CHANNEL_INPLACE (HAL2_DAC_C1_DMA_CHANNEL_MASK << HAL2_DAC_C1_DMA_CHANNEL_SHIFT)
 
 /*
- * Codec A (DAC) control two, written as two data words. Left and right output
- * attenuation (zero is loudest, 31 quietest), a mute bit and two digital output
- * port bits. Linux mutes with both attenuations at 31 and the mute bit set. The
- * read address is 0x1488 for the low word and 0x1489 for the high word.
+ * Codec A (DAC) control two, written as two data words, laid out like the
+ * CS4216 control bits. Output attenuation 1.5 dB per step (0 none, 31 is -46.5
+ * dB), a mute bit, and two digital output bits that the board uses for the
+ * microphone preamp. Linux mutes with both attenuations at 31 and the mute bit
+ * set. The read address is 0x1488 for the low word and 0x1489 for the high
+ * word.
  */
 /* dac_c2: rw32, space indirect, reset unknown */
 #define HAL2_DAC_C2_OFFSET                           0x1408u /* established */
@@ -109,9 +112,10 @@
 #define HAL2_ADC_C1_DMA_CHANNEL_INPLACE (HAL2_ADC_C1_DMA_CHANNEL_MASK << HAL2_ADC_C1_DMA_CHANNEL_SHIFT)
 
 /*
- * Codec B (ADC) control two, written as two data words: left and right input
- * gain, left and right input select and a mute bit. The read address is 0x1588
- * and 0x1589.
+ * Codec B (ADC) control two, written as two data words: input gain 1.5 dB per
+ * step (15 is +22.5 dB), input select per channel (0 is line 1 in the IRIX
+ * diagnostic, 1 the line 2 or microphone input) and a mute bit. The read
+ * address is 0x1588 and 0x1589.
  */
 /* adc_c2: rw32, space indirect, reset unknown */
 #define HAL2_ADC_C2_OFFSET                           0x1508u /* established */
@@ -178,14 +182,14 @@
 #define HAL2_BRES_C2_INCREMENT_INPLACE (HAL2_BRES_C2_INCREMENT_MASK << HAL2_BRES_C2_INCREMENT_SHIFT)
 
 /*
- * Unix timer, four data words: microseconds (word 0, and the low four bits of
- * word 1), tenths of a microsecond (high four bits of word 1) and seconds
- * (words 2 and 3). Loading it arms the timer (status bit 1). The shipped IRIX
- * kernel driver does not use it (its timestamps come from the kernel); only the
- * layout from the public header is recorded. The read address is 0x3184.
+ * Unix timer, four data words: microseconds (word 0 and bits 3:0 of word 1),
+ * tenths of a microsecond (bits 7:4 of word 1) and seconds (words 2 and 3). It
+ * runs; a write loads it and status bit 1 stays set until the load takes
+ * effect. The shipped IRIX kernel driver does not use it. The read address is
+ * 0x3184.
  */
 /* utime: rw64, space indirect, reset unknown */
-#define HAL2_UTIME_OFFSET                            0x3104u /* inferred */
+#define HAL2_UTIME_OFFSET                            0x3104u /* established */
 
 /*
  * State of the relay pin. Written 1 at start by every driver; the diagnostic
@@ -260,8 +264,8 @@
  * reset (Linux and the diagnostics first write 0 to assert both; the IRIX
  * kernel driver does not). Bit 0 is polled after every indirect-register access
  * and reads 1 while the access is in progress; the kernel driver polls it with
- * no timeout. The meaning of bit 1 (the timer is armed) and bit 2 (codec mode)
- * comes from the public header and Linux only; no shipped binary uses either.
+ * no timeout. Bit 1 (timer load pending) and bit 2 (four-channel mode) are used
+ * by the IRIX diagnostics, not by the driver or PROM.
  */
 /* isr: rw32, space pio, reset unknown */
 #define HAL2_ISR_OFFSET                              0x10u /* established */
@@ -271,10 +275,10 @@
 #define HAL2_ISR_GLOBAL_RESET_N_SHIFT                3 /* established */
 #define HAL2_ISR_GLOBAL_RESET_N_MASK                 0x1u
 #define HAL2_ISR_GLOBAL_RESET_N_INPLACE (HAL2_ISR_GLOBAL_RESET_N_MASK << HAL2_ISR_GLOBAL_RESET_N_SHIFT)
-#define HAL2_ISR_QUAD_MODE_SHIFT                     2 /* inferred */
+#define HAL2_ISR_QUAD_MODE_SHIFT                     2 /* established */
 #define HAL2_ISR_QUAD_MODE_MASK                      0x1u
 #define HAL2_ISR_QUAD_MODE_INPLACE (HAL2_ISR_QUAD_MODE_MASK << HAL2_ISR_QUAD_MODE_SHIFT)
-#define HAL2_ISR_USTATUS_SHIFT                       1 /* inferred */
+#define HAL2_ISR_USTATUS_SHIFT                       1 /* established */
 #define HAL2_ISR_USTATUS_MASK                        0x1u
 #define HAL2_ISR_USTATUS_INPLACE (HAL2_ISR_USTATUS_MASK << HAL2_ISR_USTATUS_SHIFT)
 #define HAL2_ISR_TSTATUS_SHIFT                       0 /* established */
@@ -346,25 +350,26 @@
 #define HAL2_IDR_DATA_INPLACE (HAL2_IDR_DATA_MASK << HAL2_IDR_DATA_SHIFT)
 
 /*
- * AES receiver status words 1 and 2 (the second is at the next word). The
- * kernel driver never reads them; two shipped diagnostics do. A field
- * diagnostic reads the low byte of word 2 as flags (established): bit 4 weak or
- * noisy signal, bit 3 cannot lock, bits 2:1 data errors, bit 0 validity error,
- * any of bits 4:0 set counting as a failure. A stand-alone audio diagnostic
- * polls bits 2:1 of word 1, which show which part of the 24-byte channel-status
- * block is current. Whether the bits are sticky or live is unknown. The AES
- * rate code that RAD-class drivers read is a different chip.
+ * AES receiver (CS8411) status words 1 and 2. Word 1: bit 7 channel status
+ * differs between subframes, 6 CRC error, 5 channel status changed, 4 slip, 3
+ * error flag, 2:0 buffer position; bits 7:3 latch and clear on read. Word 2:
+ * bits 7:5 received rate, 4 confidence, 3 out of lock, 2 coding violation, 1
+ * parity, 0 validity. The driver never reads them; diagnostics do. With bit 5
+ * of control word 1 set, both addresses are the interrupt-enable registers
+ * instead.
  */
 /* aesrx_sr: r32, space pio, reset unknown */
-#define HAL2_AESRX_SR_OFFSET                         0x400u /* inferred */
+#define HAL2_AESRX_SR_OFFSET                         0x400u /* established */
 #define HAL2_AESRX_SR_COUNT                          2
 #define HAL2_AESRX_SR_STRIDE                         4
 
 /*
- * AES receiver control words 1 and 2. The probe in the shipped driver writes
- * 0xab and 1 and expects them back; if either differs it prints 'AES receiver
- * not responding' and fails. A write of 0 to the first resets the receiver chip
- * (diagnostic comment). Bit meanings are unknown.
+ * AES receiver (CS8411) control words 1 and 2. Word 1: bit 0 run (0 holds
+ * reset), 3:2 buffer mode, 4 channel-status subframe, 5 show interrupt-enable
+ * registers, 6 rate counter enable, 7 frame sync from PLL. Word 2: bit 0 clock
+ * edge, 1 serial master, 3:2 frame sync format, 6:4 data format, 7 repeat last
+ * sample on error. Both are 0 at power-up (data sheet). The driver writes 1 and
+ * 0xab and prints 'AES receiver not responding' unless they read back.
  */
 /* aesrx_cr: rw32, space pio, reset unknown */
 #define HAL2_AESRX_CR_OFFSET                         0x408u /* established */
@@ -395,10 +400,12 @@
 #define HAL2_AESTX_SR_OFFSET                         0x480u /* inferred */
 
 /*
- * AES transmitter control words 1 to 3, at the next three words. The shipped
- * driver and the PROM write 0, 0x83 and 9 to words 1, 2 and 3 (the driver in
- * the order 1, 3, 2) and the driver expects each back; a mismatch prints 'AES
- * transmitter not responding'. Bit meanings are unknown.
+ * AES transmitter control words 1 to 3. Word 1: 2:0 interrupt masks, 6
+ * transparent, 7 block start. Word 2: 0 run, 1 not muted, 2 channel-status CRC,
+ * 4:3 buffer mode, 5 validity, 7:6 master clock ratio. Word 3: 0 clock edge, 1
+ * master, 3:2 frame sync format, 6:4 data format. Bit names are from the IRIX
+ * audio diagnostics. The driver and the PROM write 0, 0x83 and 9; a read-back
+ * mismatch prints 'AES transmitter not responding'.
  */
 /* aestx_cr: rw32, space pio, reset unknown */
 #define HAL2_AESTX_CR_OFFSET                         0x484u /* established */
@@ -424,12 +431,12 @@
 #define HAL2_AESTX_CS_STRIDE                         4
 
 /*
- * Headphone and speaker output volume, right then left. NetBSD stores 0 to both
- * at attach and treats 0 as the quiet end. The value range is not given by any
- * source read here. This window is an 8-bit device with its own PBUS PIO
- * timing.
+ * Headphone volume, right then left: an 8-bit multiplying DAC per channel, 0 to
+ * 255, read-write (an IRIX diagnostic writes 0 to 254 and reads each back). The
+ * driver writes 0 to mute and treats the gain as proportional to the value.
+ * This window is an 8-bit device with its own PBUS PIO timing.
  */
-/* volume: w32, space pio, reset unknown */
+/* volume: rw32, space pio, reset unknown */
 #define HAL2_VOLUME_OFFSET                           0x800u /* established */
 #define HAL2_VOLUME_COUNT                            2
 #define HAL2_VOLUME_STRIDE                           4

@@ -35,12 +35,12 @@ access = "rw"
 width = 32
 grade = "established"
 from = "IRIX 6.5 IP22 a2_dd.o hal2_init .text 0xa14-0xa1c (writes 0x18); IP22 PROM 5.3 Rev E 0xbfc00b44-0xbfc00b50 (writes 0x18), 0xbfc00b74-0xbfc00b84 (polls bit 0); IRIX diagnostics; public Linux hal2.c hal2_detect"
-doc = "Status and reset. Software writes 0x18 to release the chip and the codec from reset (Linux and the diagnostics first write 0 to assert both; the IRIX kernel driver does not). Bit 0 is polled after every indirect-register access and reads 1 while the access is in progress; the kernel driver polls it with no timeout. The meaning of bit 1 (the timer is armed) and bit 2 (codec mode) comes from the public header and Linux only; no shipped binary uses either."
+doc = "Status and reset. Software writes 0x18 to release the chip and the codec from reset (Linux and the diagnostics first write 0 to assert both; the IRIX kernel driver does not). Bit 0 is polled after every indirect-register access and reads 1 while the access is in progress; the kernel driver polls it with no timeout. Bit 1 (timer load pending) and bit 2 (four-channel mode) are used by the IRIX diagnostics, not by the driver or PROM."
 
 [registers.isr.fields]
 tstatus = { bits = [0, 0], grade = "established", doc = "Read-only. 1 while an indirect access is in progress." }
-ustatus = { bits = [1, 1], grade = "inferred", doc = "Read-only. 1 while the unix timer is armed. Public header and Linux only." }
-quad_mode = { bits = [2, 2], grade = "inferred", doc = "Codec mode, 0 the Indigo arrangement, 1 four-channel. Public header and Linux only; the driver and the PROM leave it 0." }
+ustatus = { bits = [1, 1], grade = "established", doc = "Read-only. 1 while a unix timer load is pending. IRIX timer diagnostics." }
+quad_mode = { bits = [2, 2], grade = "established", doc = "Codec mode, 0 the Indigo arrangement, 1 four-channel. The IRIX diagnostics set it for four-channel tests; the driver and the PROM leave it 0." }
 global_reset_n = { bits = [3, 3], grade = "established", doc = "Chip reset, active low." }
 codec_reset_n = { bits = [4, 4], grade = "established", doc = "Codec and synth reset, active low." }
 
@@ -106,9 +106,9 @@ access = "r"
 width = 32
 count = 2
 stride = 4
-grade = "inferred"
-from = "IRIX 6.5.7 source: the HAL2 header; public Linux hal2.h struct hal2_aes_regs (rx_stat)"
-doc = "AES receiver status words 1 and 2 (the second is at the next word). The kernel driver never reads them; two shipped diagnostics do. A field diagnostic reads the low byte of word 2 as flags (established): bit 4 weak or noisy signal, bit 3 cannot lock, bits 2:1 data errors, bit 0 validity error, any of bits 4:0 set counting as a failure. A stand-alone audio diagnostic polls bits 2:1 of word 1, which show which part of the 24-byte channel-status block is current. Whether the bits are sticky or live is unknown. The AES rate code that RAD-class drivers read is a different chip."
+grade = "established"
+from = "IRIX 6.5.7 source: the HAL2 header and the IP22 audio diagnostic source; Crystal CS8411/CS8412 data sheet DS61PP4"
+doc = "AES receiver (CS8411) status words 1 and 2. Word 1: bit 7 channel status differs between subframes, 6 CRC error, 5 channel status changed, 4 slip, 3 error flag, 2:0 buffer position; bits 7:3 latch and clear on read. Word 2: bits 7:5 received rate, 4 confidence, 3 out of lock, 2 coding violation, 1 parity, 0 validity. The driver never reads them; diagnostics do. With bit 5 of control word 1 set, both addresses are the interrupt-enable registers instead."
 
 [registers.aesrx_cr]
 offset = 0x408
@@ -119,7 +119,7 @@ count = 2
 stride = 4
 grade = "established"
 from = "IRIX 6.5 IP22 a2_dd.o hal2_init_aesrx .text 0x38b8-0x390c (writes 0xab to the second word and 1 to the first, reads both back and compares the low 8 bits)"
-doc = "AES receiver control words 1 and 2. The probe in the shipped driver writes 0xab and 1 and expects them back; if either differs it prints 'AES receiver not responding' and fails. A write of 0 to the first resets the receiver chip (diagnostic comment). Bit meanings are unknown."
+doc = "AES receiver (CS8411) control words 1 and 2. Word 1: bit 0 run (0 holds reset), 3:2 buffer mode, 4 channel-status subframe, 5 show interrupt-enable registers, 6 rate counter enable, 7 frame sync from PLL. Word 2: bit 0 clock edge, 1 serial master, 3:2 frame sync format, 6:4 data format, 7 repeat last sample on error. Both are 0 at power-up (data sheet). The driver writes 1 and 0xab and prints 'AES receiver not responding' unless they read back."
 
 [registers.aesrx_ud]
 offset = 0x410
@@ -161,7 +161,7 @@ count = 3
 stride = 4
 grade = "established"
 from = "IRIX 6.5 IP22 a2_dd.o hal2_init_aestx .text 0x3918-0x3a0c (writes 0 to the first word, 9 to the third and 0x83 to the second, reading each back and comparing the low 8 bits); IP22 PROM 5.3 Rev E 0xbfc00c84-0xbfc00ca8 (the same three values)"
-doc = "AES transmitter control words 1 to 3, at the next three words. The shipped driver and the PROM write 0, 0x83 and 9 to words 1, 2 and 3 (the driver in the order 1, 3, 2) and the driver expects each back; a mismatch prints 'AES transmitter not responding'. Bit meanings are unknown."
+doc = "AES transmitter control words 1 to 3. Word 1: 2:0 interrupt masks, 6 transparent, 7 block start. Word 2: 0 run, 1 not muted, 2 channel-status CRC, 4:3 buffer mode, 5 validity, 7:6 master clock ratio. Word 3: 0 clock edge, 1 master, 3:2 frame sync format, 6:4 data format. Bit names are from the IRIX audio diagnostics. The driver and the PROM write 0, 0x83 and 9; a read-back mismatch prints 'AES transmitter not responding'."
 
 [registers.aestx_ud]
 offset = 0x490
@@ -189,13 +189,13 @@ doc = "AES transmitter channel-status bytes, one byte per word, 24 words. The PR
 [registers.volume]
 offset = 0x800
 space = "pio"
-access = "w"
+access = "rw"
 width = 32
 count = 2
 stride = 4
 grade = "established"
 from = "IRIX 6.5 IP22 a2_dd.o hal2_init .text 0xb58-0xb7c (two stores, the second word from soft state offset 364 and the first from 368); public NetBSD haltworeg.h (right at +0, left at +4); public Linux hal2.h struct hal2_vol_regs"
-doc = "Headphone and speaker output volume, right then left. NetBSD stores 0 to both at attach and treats 0 as the quiet end. The value range is not given by any source read here. This window is an 8-bit device with its own PBUS PIO timing."
+doc = "Headphone volume, right then left: an 8-bit multiplying DAC per channel, 0 to 255, read-write (an IRIX diagnostic writes 0 to 254 and reads each back). The driver writes 0 to mute and treats the gain as proportional to the value. This window is an 8-bit device with its own PBUS PIO timing."
 
 [registers.synth]
 offset = 0xc08
@@ -265,7 +265,7 @@ offset = 0x1104
 space = "indirect"
 access = "rw"
 width = 16
-grade = "inferred"
+grade = "established"
 from = "IRIX 6.5.7 source: the HAL2 header; public Linux hal2.h H2I_SYNTH_C"
 doc = "Synth DMA control. The kernel driver never touches it; a stand-alone diagnostic writes 0 to 7 and reads each back, so it is a 3-bit read-write field (established). No source says what the synth plays or whether any board has the part. The read address is 0x1184."
 
@@ -276,7 +276,7 @@ access = "rw"
 width = 16
 grade = "established"
 from = "IRIX 6.5 IP22 a2_dd.o hal2_init .text 0xae0-0xaf8 (writes 2 at start: the data store at 0xae4-0xae8, then the address 0x1204 = 4612 at 0xaec-0xaf8); public Linux hal2.h H2I_AESRX_C"
-doc = "AES receiver DMA control. Bits 5, 6 and 7 are timestamp enable, timestamp format and sign extension (Linux); the diagnostics write 0x28 plus the channel number to enable timestamping. The kernel driver writes 2 at start. The read address is 0x1284."
+doc = "AES receiver DMA control. The driver writes 2 at start (PBUS channel 2). Bit 5 enables timestamps, bit 6 picks the second format, bit 7 sign-extends samples (Linux names); diagnostics write 0x28 plus the channel. Timestamps are two words after each frame: seconds, then microseconds in bits 19:0 and tenths in bits 23:20. The read address is 0x1284."
 
 [registers.aestx_c]
 offset = 0x1304
@@ -313,7 +313,7 @@ access = "rw"
 width = 32
 grade = "established"
 from = "IRIX 6.5.7 source: the IP22 audio diagnostic source and the standalone diagnostic source (HAL2 field diagnostics); IRIX 6.5 IP22 a2_dd.o hal2_set_analog_out_if_params; public Linux hal2.h H2I_DAC_C2 and hal2_gain_put"
-doc = "Codec A (DAC) control two, written as two data words. Left and right output attenuation (zero is loudest, 31 quietest), a mute bit and two digital output port bits. Linux mutes with both attenuations at 31 and the mute bit set. The read address is 0x1488 for the low word and 0x1489 for the high word."
+doc = "Codec A (DAC) control two, written as two data words, laid out like the CS4216 control bits. Output attenuation 1.5 dB per step (0 none, 31 is -46.5 dB), a mute bit, and two digital output bits that the board uses for the microphone preamp. Linux mutes with both attenuations at 31 and the mute bit set. The read address is 0x1488 for the low word and 0x1489 for the high word."
 
 [registers.dac_c2.fields]
 mute = { bits = [10, 10], grade = "established", doc = "Mute." }
@@ -342,7 +342,7 @@ access = "rw"
 width = 32
 grade = "established"
 from = "IRIX 6.5.7 source: the IP22 audio diagnostic source (HAL2 endian loopback test); public Linux hal2.h H2I_ADC_C2 and hal2_gain_put"
-doc = "Codec B (ADC) control two, written as two data words: left and right input gain, left and right input select and a mute bit. The read address is 0x1588 and 0x1589."
+doc = "Codec B (ADC) control two, written as two data words: input gain 1.5 dB per step (15 is +22.5 dB), input select per channel (0 is line 1 in the IRIX diagnostic, 1 the line 2 or microphone input) and a mute bit. The read address is 0x1588 and 0x1589."
 
 [registers.adc_c2.fields]
 gain_right = { bits = [3, 0], grade = "established", doc = "Right input gain." }
@@ -403,6 +403,6 @@ offset = 0x3104
 space = "indirect"
 access = "rw"
 width = 64
-grade = "inferred"
-from = "IRIX 6.5.7 source: the HAL2 header; public Linux hal2.h H2I_UTIME and its load masks"
-doc = "Unix timer, four data words: microseconds (word 0, and the low four bits of word 1), tenths of a microsecond (high four bits of word 1) and seconds (words 2 and 3). Loading it arms the timer (status bit 1). The shipped IRIX kernel driver does not use it (its timestamps come from the kernel); only the layout from the public header is recorded. The read address is 0x3184."
+grade = "established"
+from = "IRIX 6.5.7 source: the HAL2 header and the standalone timer diagnostics; public Linux hal2.h H2I_UTIME and its load masks"
+doc = "Unix timer, four data words: microseconds (word 0 and bits 3:0 of word 1), tenths of a microsecond (bits 7:4 of word 1) and seconds (words 2 and 3). It runs; a write loads it and status bit 1 stays set until the load takes effect. The shipped IRIX kernel driver does not use it. The read address is 0x3184."

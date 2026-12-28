@@ -1,7 +1,7 @@
 // @generated from devices/hal2/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 62da40ba2b12dc2a89d25687b674d734cbfcab9488a053beaff8439f8f512cab
+// input sha256 e204d6a9f35930b38fe005dae2c41c4a570a05ee2ebb73a9868205c65cd62ce5
 // HAL2 audio chip (Indy and Indigo2): direct window and indirect registers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -40,12 +40,12 @@ pub mod enums {
     }
 }
 
-/// Synth DMA control. The kernel driver never touches it; a stand-alone diagnostic writes 0 to 7 and reads each back, so it is a 3-bit read-write field ( (inferred)
+/// Synth DMA control. The kernel driver never touches it; a stand-alone diagnostic writes 0 to 7 and reads each back, so it is a 3-bit read-write field ( (established)
 pub mod synth_c {
     pub const WIDTH: u32 = 16;
     pub const OFFSET: u64 = 0x1104;
 }
-/// AES receiver DMA control. Bits 5, 6 and 7 are timestamp enable, timestamp format and sign extension (Linux); the diagnostics write 0x28 plus the chann (established)
+/// AES receiver DMA control. The driver writes 2 at start (PBUS channel 2). Bit 5 enables timestamps, bit 6 picks the second format, bit 7 sign-extends s (established)
 pub mod aesrx_c {
     pub const WIDTH: u32 = 16;
     pub const OFFSET: u64 = 0x1204;
@@ -120,7 +120,7 @@ pub mod dac_c1 {
         }
     }
 }
-/// Codec A (DAC) control two, written as two data words. Left and right output attenuation (zero is loudest, 31 quietest), a mute bit and two digital out (established)
+/// Codec A (DAC) control two, written as two data words, laid out like the CS4216 control bits. Output attenuation 1.5 dB per step (0 none, 31 is -46.5 d (established)
 pub mod dac_c2 {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x1408;
@@ -200,7 +200,7 @@ pub mod adc_c1 {
         }
     }
 }
-/// Codec B (ADC) control two, written as two data words: left and right input gain, left and right input select and a mute bit. The read address is 0x158 (established)
+/// Codec B (ADC) control two, written as two data words: input gain 1.5 dB per step (15 is +22.5 dB), input select per channel (0 is line 1 in the IRIX d (established)
 pub mod adc_c2 {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x1508;
@@ -306,7 +306,7 @@ pub mod bres_c2 {
         }
     }
 }
-/// Unix timer, four data words: microseconds (word 0, and the low four bits of word 1), tenths of a microsecond (high four bits of word 1) and seconds (w (inferred)
+/// Unix timer, four data words: microseconds (word 0 and bits 3:0 of word 1), tenths of a microsecond (bits 7:4 of word 1) and seconds (words 2 and 3). I (established)
 pub mod utime {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x3104;
@@ -455,7 +455,7 @@ pub mod isr {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod quad_mode { // bits 2:2, inferred
+    pub mod quad_mode { // bits 2:2, established
         pub const SHIFT: u32 = 2;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -465,7 +465,7 @@ pub mod isr {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod ustatus { // bits 1:1, inferred
+    pub mod ustatus { // bits 1:1, established
         pub const SHIFT: u32 = 1;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -603,14 +603,14 @@ pub mod idr {
         }
     }
 }
-/// AES receiver status words 1 and 2 (the second is at the next word). The kernel driver never reads them; two shipped diagnostics do. A field diagnostic (inferred)
+/// AES receiver (CS8411) status words 1 and 2. Word 1: bit 7 channel status differs between subframes, 6 CRC error, 5 channel status changed, 4 slip, 3 e (established)
 pub mod aesrx_sr {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x400;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4;
 }
-/// AES receiver control words 1 and 2. The probe in the shipped driver writes 0xab and 1 and expects them back; if either differs it prints 'AES receiver (established)
+/// AES receiver (CS8411) control words 1 and 2. Word 1: bit 0 run (0 holds reset), 3:2 buffer mode, 4 channel-status subframe, 5 show interrupt-enable re (established)
 pub mod aesrx_cr {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x408;
@@ -636,7 +636,7 @@ pub mod aestx_sr {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x480;
 }
-/// AES transmitter control words 1 to 3, at the next three words. The shipped driver and the PROM write 0, 0x83 and 9 to words 1, 2 and 3 (the driver in  (established)
+/// AES transmitter control words 1 to 3. Word 1: 2:0 interrupt masks, 6 transparent, 7 block start. Word 2: 0 run, 1 not muted, 2 channel-status CRC, 4:3 (established)
 pub mod aestx_cr {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x484;
@@ -657,7 +657,7 @@ pub mod aestx_cs {
     pub const COUNT: u32 = 24;
     pub const STRIDE: u64 = 4;
 }
-/// Headphone and speaker output volume, right then left. NetBSD stores 0 to both at attach and treats 0 as the quiet end. The value range is not given by (established)
+/// Headphone volume, right then left: an 8-bit multiplying DAC per channel, 0 to 255, read-write (an IRIX diagnostic writes 0 to 254 and reads each back) (established)
 pub mod volume {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x800;
