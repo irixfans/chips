@@ -2047,7 +2047,7 @@
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":4814,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":4817,"section":"What IRIX's driver programs","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":4818,"section":"What the IRIX driver needs from the PHY","state":"To do"}
-{"doc":"devices/bcm5704/README.md#errata-and-driver-workarounds","grade":"named-only","row":4819,"section":"Errata and driver workarounds","state":"To do"}
+{"doc":"devices/bcm5704/README.md#the-serdes-link-bcm5704s","grade":"named-only","row":4819,"section":"The SerDes link (BCM5704S)","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":4820,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":4821,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#identity","grade":"named-only","row":4822,"section":"Identity","state":"To do"}
@@ -20901,7 +20901,8 @@
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":107691,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":107694,"section":"What IRIX's driver programs","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":107695,"section":"What the IRIX driver needs from the PHY","state":"To do"}
-{"doc":"devices/bcm5704/README.md#errata-and-driver-workarounds","grade":"named-only","row":107698,"section":"Errata and driver workarounds","state":"To do"}
+{"doc":"devices/bcm5704/README.md#the-serdes-link-bcm5704s","grade":"named-only","row":107696,"section":"The SerDes link (BCM5704S)","state":"To do"}
+{"doc":"devices/bcm5704/README.md#the-serdes-link-bcm5704s","grade":"named-only","row":107698,"section":"The SerDes link (BCM5704S)","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":107699,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":107700,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#identity","grade":"named-only","row":107701,"section":"Identity","state":"To do"}
@@ -23931,7 +23932,8 @@
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":120616,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":120619,"section":"What IRIX's driver programs","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":120620,"section":"What the IRIX driver needs from the PHY","state":"To do"}
-{"doc":"devices/bcm5704/README.md#errata-and-driver-workarounds","grade":"named-only","row":120623,"section":"Errata and driver workarounds","state":"To do"}
+{"doc":"devices/bcm5704/README.md#the-serdes-link-bcm5704s","grade":"named-only","row":120621,"section":"The SerDes link (BCM5704S)","state":"To do"}
+{"doc":"devices/bcm5704/README.md#the-serdes-link-bcm5704s","grade":"named-only","row":120623,"section":"The SerDes link (BCM5704S)","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":120624,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":120625,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#identity","grade":"named-only","row":120626,"section":"Identity","state":"To do"}
@@ -27506,7 +27508,8 @@
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":134062,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":134065,"section":"What IRIX's driver programs","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":134066,"section":"What the IRIX driver needs from the PHY","state":"To do"}
-{"doc":"devices/bcm5704/README.md#errata-and-driver-workarounds","grade":"named-only","row":134069,"section":"Errata and driver workarounds","state":"To do"}
+{"doc":"devices/bcm5704/README.md#the-serdes-link-bcm5704s","grade":"named-only","row":134067,"section":"The SerDes link (BCM5704S)","state":"To do"}
+{"doc":"devices/bcm5704/README.md#the-serdes-link-bcm5704s","grade":"named-only","row":134069,"section":"The SerDes link (BCM5704S)","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":134070,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":134071,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#identity","grade":"named-only","row":134072,"section":"Identity","state":"To do"}
@@ -31047,7 +31050,8 @@
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":148163,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":148166,"section":"What IRIX's driver programs","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":148167,"section":"What the IRIX driver needs from the PHY","state":"To do"}
-{"doc":"devices/bcm5704/README.md#errata-and-driver-workarounds","grade":"named-only","row":148170,"section":"Errata and driver workarounds","state":"To do"}
+{"doc":"devices/bcm5704/README.md#the-serdes-link-bcm5704s","grade":"named-only","row":148168,"section":"The SerDes link (BCM5704S)","state":"To do"}
+{"doc":"devices/bcm5704/README.md#the-serdes-link-bcm5704s","grade":"named-only","row":148170,"section":"The SerDes link (BCM5704S)","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":148171,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":148172,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#identity","grade":"named-only","row":148173,"section":"Identity","state":"To do"}
@@ -34783,7 +34787,8 @@
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":162743,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":162746,"section":"What IRIX's driver programs","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":162747,"section":"What the IRIX driver needs from the PHY","state":"To do"}
-{"doc":"devices/bcm5704/README.md#errata-and-driver-workarounds","grade":"named-only","row":162750,"section":"Errata and driver workarounds","state":"To do"}
+{"doc":"devices/bcm5704/README.md#the-serdes-link-bcm5704s","grade":"named-only","row":162748,"section":"The SerDes link (BCM5704S)","state":"To do"}
+{"doc":"devices/bcm5704/README.md#the-serdes-link-bcm5704s","grade":"named-only","row":162750,"section":"The SerDes link (BCM5704S)","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":162751,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":162752,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#identity","grade":"named-only","row":162753,"section":"Identity","state":"To do"}
@@ -38261,7 +38266,8 @@
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":177864,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":177867,"section":"What IRIX's driver programs","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":177868,"section":"What the IRIX driver needs from the PHY","state":"To do"}
-{"doc":"devices/bcm5704/README.md#errata-and-driver-workarounds","grade":"named-only","row":177871,"section":"Errata and driver workarounds","state":"To do"}
+{"doc":"devices/bcm5704/README.md#the-serdes-link-bcm5704s","grade":"named-only","row":177869,"section":"The SerDes link (BCM5704S)","state":"To do"}
+{"doc":"devices/bcm5704/README.md#the-serdes-link-bcm5704s","grade":"named-only","row":177871,"section":"The SerDes link (BCM5704S)","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":177872,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":177873,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#identity","grade":"named-only","row":177874,"section":"Identity","state":"To do"}
@@ -41621,7 +41627,8 @@
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":192093,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":192096,"section":"What IRIX's driver programs","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":192097,"section":"What the IRIX driver needs from the PHY","state":"To do"}
-{"doc":"devices/bcm5704/README.md#errata-and-driver-workarounds","grade":"named-only","row":192100,"section":"Errata and driver workarounds","state":"To do"}
+{"doc":"devices/bcm5704/README.md#the-serdes-link-bcm5704s","grade":"named-only","row":192098,"section":"The SerDes link (BCM5704S)","state":"To do"}
+{"doc":"devices/bcm5704/README.md#the-serdes-link-bcm5704s","grade":"named-only","row":192100,"section":"The SerDes link (BCM5704S)","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":192101,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":192102,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#identity","grade":"named-only","row":192103,"section":"Identity","state":"To do"}
@@ -45650,7 +45657,8 @@
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":209564,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":209567,"section":"What IRIX's driver programs","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":209568,"section":"What the IRIX driver needs from the PHY","state":"To do"}
-{"doc":"devices/bcm5704/README.md#errata-and-driver-workarounds","grade":"named-only","row":209571,"section":"Errata and driver workarounds","state":"To do"}
+{"doc":"devices/bcm5704/README.md#the-serdes-link-bcm5704s","grade":"named-only","row":209569,"section":"The SerDes link (BCM5704S)","state":"To do"}
+{"doc":"devices/bcm5704/README.md#the-serdes-link-bcm5704s","grade":"named-only","row":209571,"section":"The SerDes link (BCM5704S)","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":209572,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":209573,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#identity","grade":"named-only","row":209574,"section":"Identity","state":"To do"}
@@ -48747,7 +48755,8 @@
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":223691,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":223694,"section":"What IRIX's driver programs","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":223695,"section":"What the IRIX driver needs from the PHY","state":"To do"}
-{"doc":"devices/bcm5704/README.md#errata-and-driver-workarounds","grade":"named-only","row":223698,"section":"Errata and driver workarounds","state":"To do"}
+{"doc":"devices/bcm5704/README.md#the-serdes-link-bcm5704s","grade":"named-only","row":223696,"section":"The SerDes link (BCM5704S)","state":"To do"}
+{"doc":"devices/bcm5704/README.md#the-serdes-link-bcm5704s","grade":"named-only","row":223698,"section":"The SerDes link (BCM5704S)","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":223699,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":223700,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#identity","grade":"named-only","row":223701,"section":"Identity","state":"To do"}
@@ -55975,7 +55984,8 @@
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":256402,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":256405,"section":"What IRIX's driver programs","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":256406,"section":"What the IRIX driver needs from the PHY","state":"To do"}
-{"doc":"devices/bcm5704/README.md#errata-and-driver-workarounds","grade":"named-only","row":256409,"section":"Errata and driver workarounds","state":"To do"}
+{"doc":"devices/bcm5704/README.md#the-serdes-link-bcm5704s","grade":"named-only","row":256407,"section":"The SerDes link (BCM5704S)","state":"To do"}
+{"doc":"devices/bcm5704/README.md#the-serdes-link-bcm5704s","grade":"named-only","row":256409,"section":"The SerDes link (BCM5704S)","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":256410,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":256411,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#identity","grade":"named-only","row":256412,"section":"Identity","state":"To do"}
@@ -59170,7 +59180,8 @@
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":271875,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":271878,"section":"What IRIX's driver programs","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":271879,"section":"What the IRIX driver needs from the PHY","state":"To do"}
-{"doc":"devices/bcm5704/README.md#errata-and-driver-workarounds","grade":"named-only","row":271882,"section":"Errata and driver workarounds","state":"To do"}
+{"doc":"devices/bcm5704/README.md#the-serdes-link-bcm5704s","grade":"named-only","row":271880,"section":"The SerDes link (BCM5704S)","state":"To do"}
+{"doc":"devices/bcm5704/README.md#the-serdes-link-bcm5704s","grade":"named-only","row":271882,"section":"The SerDes link (BCM5704S)","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":271883,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":271884,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#identity","grade":"named-only","row":271885,"section":"Identity","state":"To do"}
