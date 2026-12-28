@@ -1,6 +1,6 @@
 # L1 and ELSC system controllers (host-visible side)
 
-Also known as / searched as: L1, L1 controller, system controller, ELSC (Origin 2000), brick controller, MSC (Altix 350), `l1.o`, `l1_command.o`, `elsc.o`, `brl1`, `uart_putc`, `get_L1_baud`, `sc_open`, 57600 baud, UART at `0x9000000030000000`.
+Also known as / searched as: L1, L1 controller, system controller, ELSC (Origin 2000), brick controller, L1 UART, node UART, IP35 console, brick type request, port speed, MSC (Altix 350), `l1.o`, `l1_command.o`, `elsc.o`, `brl1`, `uart_putc`, `get_L1_baud`, `sc_open`, 57600 baud, UART at `0x9000000030000000`.
 
 Mode: **no-spec** (see [references/documents/specs.md](../../references/documents/specs.md): no specification is held). The L1 (Origin 3000-class bricks, IP35
 build) and the ELSC (Origin 2000-class modules, IP27 build) are microcontrollers that sit beside the node controller. They
@@ -33,7 +33,7 @@ Census: [census/](census/census.md) (`census.tsv`, `census-sites.tsv`, `fields.t
   What they are, and how a host reaches them, is on [../l2/README.md](../l2/README.md) and [../l3/README.md](../l3/README.md).
 - The packet header, message body, subchannels and the SN1 IA-64 and SN2 hosts of the same UART are on
   [host-link.md](host-link.md); that page also covers the Linux reading of this register file.
-- Reset values: unknown for every register. No code relies on a register's value before writing it; the one read-first access, `uart_init` polling line-status bit 6, tests a status bit and is not a power-on default.
+- Reset values: unknown, except that software expects the transmitter empty. The IP35 PROM 6.210 setup (`0x1fc0f160`) and `uart_init` poll line-status bit 6 before the first write, each with a timeout, so a part that reads 0 there only delays boot (inferred). No other register is read before it is written.
 
 ## Node-local UART (IP35, `l1.o`)
 
@@ -71,6 +71,22 @@ Grades in the tables of this page are **established** and **inferred** (see [AGE
   separate each write.
 - `uart_getc` return values: -3 when none of line-status bits 3, 2 and 0 is set; the received byte when bit 0 is set; -2 when
   bit 0 is clear and bit 2 or 3 is set.
+- One byte on the wire is 10 bits (8 data, 1 stop, no parity), 173 microseconds at 57,692 baud. No read routine needs a
+  minimum delay from the part: the PROM waits up to 50 ms for the transmit-empty bit before each byte
+  ([boot waits](../../software/firmware/ip35/prom-boot-waits-and-reply-parser.md#3-uart-inputs)).
+
+## Interrupt causes and receive depth
+
+- Software only ever enables interrupt-enable bits 0 (receive) and 1 (transmit empty). IRIX `uart_init` writes 1,
+  `brl1_connect_intr` passes 1 to `uart_intr_enable` (`0x20e4`), the send paths pass 2 (`0xb6c`, `0x1110`) and
+  `uart_intr_disable` gets `0xfd` (`0x12a0`) (established). SGI Linux v2.5.0 `l1.c` enables the same two bits
+  (established); the PROM writes 0 and polls. So the line-status and modem-status causes are never requested.
+- `0x01` then `0x07`, written to FIFO control, leave the receive trigger bits zero, a 1-byte trigger on a 16550, so
+  the FIFO time-out cause adds nothing over receive data (inferred). IRIX treats identity bit 2 as receive and bit 1 as
+  transmit, which also covers a `0x0c` time-out.
+- No software depends on a receive FIFO depth. SGI Linux sets modem control `0x22` (request-to-send and auto flow
+  control, by its own names) and stops reading when its queue is full, which is the link's only backpressure
+  ([host link](host-link.md#framing)). That auto flow control then holds off the L1 is inferred from the 16550 family.
 
 ## Router-side UART (IP35, `rtr_uart_*` in `l1.o`)
 
@@ -157,9 +173,10 @@ package 3 image of the Internal Support Tools 3.24 disc (established, sysco `sof
 handler `0xffe1335a` in the Origin 300 package). The public header, which comes from the later Altix-class tree, gives
 `0x2000` to a full reset, `0x2001` to PCI power-up, `0x2002` to PCI power-down and `0x2003` to PCI reset. Every one is the
 shipped number minus one (the shipped L1 serves `0x2002` to `0x2004` as PCI operations A to C, and the kernel's PCI verbs
-below follow the same order: up, down, reset). The header's numbering matches no firmware held, so the shipped code, not the header,
-is the request map for IP35 bricks; which firmware generation uses the header's numbers is unknown and an L1 image or a
-request capture from that generation would settle it.
+below follow the same order: up, down, reset). The Altix-class ARM L1 1.62.1 also serves `0x2001` as the reset and
+`0x2002` to `0x2004` as the PCI operations (inferred, sysco `software/firmware/l1/sn2-prom-link-1.62.1.md`). The
+header's numbering matches no firmware held, and no shipped software read here depends on it, so the shipped code is the
+request map.
 
 The I/O-brick PCI power and reset routines (`iobrick_pci_pwr`, `iobrick_pci_slot_pwr`, `iobrick_pci_bus_pwr`,
 `iobrick_pci_slot_rst`, `iobrick_pci_bus_rst` and the `peer_` forms) send no numeric request of their own. Each formats an
@@ -172,6 +189,24 @@ selector (`0x2002` or `0x2003`) through; the reset wrappers pass `0x2004`. The L
 and `pci <number> <number> u|d|rst`), which is the other end of the same exchange (established, sysco
 `software/firmware/l1/command-table.tsv`). The numbers `0x2002` to `0x2004` are the numeric requests the same L1 serves for
 PCI operations A to C, which the kernel does not send.
+
+## What the controller answers where software does not say
+
+Read from the L1 1.44.0 firmware; handler addresses and settings offsets are in sysco
+`software/firmware/l1/brick-request-handlers.md`, `personalities.md` and `settings-window-blank-image.md`.
+
+- Request `0x3` has no error path. It replies status 0, `rack << 6 | bay` and the cached type character. A controller that
+  cannot identify its brick from the board records tries stored setting 9, and otherwise reports `?` (`0x3f`), still
+  with status 0 (established). Which characters are accepted is in [brick-type-reply.md](brick-type-reply.md) and sysco.
+- Request `0xa` replies status 0 and two integers built from stored settings `0x2a`, `0x2b`, `0x2e` and `0x2f`, or a
+  per-port record word that is loaded from them. A blank settings store holds 0 in all four, so the reply is 0, 0, which
+  the PROM reads as 400 MHz (established for a blank store; a record copied from a peer controller was not traced).
+  What a shipped board's store holds is unknown; a dump of its settings bytes `0x2e`, `0x2f` and `0x46` would settle it.
+- Requests `0x2002`, `0x2003` and `0x2004` take two integers, bus then slot, and only their low bytes are used
+  (established). Fewer than two, or no hook for that operation, gets -100. On success `0x2002` replies with the hook's
+  result as status; the other two reply status 0 with no arguments, or -106 on failure. The hooks are installed by the
+  XBridge initialiser, which in the `Fuel/PE/O300` package is reached from the PCI expansion (`%`) and IP45 (`4`)
+  brick setups (`0xffe44738`, `0xffe45bac`), not from Fuel's (`A`) (established for that package).
 
 ## IP27 ELSC: command packets over the I2C master (`elsc.o`)
 
@@ -191,42 +226,54 @@ PCI operations A to C, which the kernel does not send.
 
 ## Open
 
-The host-protocol questions (L2 routing, console baud, no-argument requests) are in [questions/l1-l2-l3-host-protocol.md](../../questions/l1-l2-l3-host-protocol.md); the full list is [questions/README.md](../../questions/README.md). Open from this page: which firmware generation uses the public header's request numbering (an L1 image or a request capture of that generation would settle it), the reset values and the UART part (see the behaviour checklist), and the L2 addressing ([../l2/README.md](../l2/README.md)).
+The host-protocol questions (L2 routing, console baud, no-argument requests) are in [questions/l1-l2-l3-host-protocol.md](../../questions/l1-l2-l3-host-protocol.md); the full list is [questions/README.md](../../questions/README.md). Open from this page: the reset values, the FIFO depth and the UART part (see the behaviour checklist), and the L2 addressing ([../l2/README.md](../l2/README.md)).
 
 ## Behaviour checklist
 
 | Section | Answer |
 |---|---|
 | register map | [Node-local UART](#node-local-uart-ip35-l1o), [router-side UART](#router-side-uart-ip35-rtr_uart_-in-l1o) and [registers](registers.md#registers) |
-| reset values | Unknown: no code reads a register before writing it, so no reset value is established (see [what this census covers](#what-this-census-covers-and-what-it-does-not)); would be settled by naming the UART part and reading its datasheet (the 16550 roles are inferred; no held source names the part) |
+| reset values | Unknown: the only value software reads before writing is line-status bit 6, expected set (inferred, see [what this census covers](#what-this-census-covers-and-what-it-does-not)); the rest would be settled by naming the UART part and reading its datasheet |
 | bring-up sequence | [Baud rate and programming sequence](#baud-rate-and-programming-sequence-established) and [what a model of the link needs](host-link.md#what-a-model-of-the-link-needs) |
-| interrupts | [Node-local UART](#node-local-uart-ip35-l1o) (interrupt identity, `+0x800090` clear and `+0x800098` pending) and [the SN2 host path](host-link.md#the-sn2-host-path) |
+| interrupts | [Interrupt causes and receive depth](#interrupt-causes-and-receive-depth), [node-local UART](#node-local-uart-ip35-l1o) (interrupt identity, `+0x800090` clear and `+0x800098` pending) and [the SN2 host path](host-link.md#the-sn2-host-path) |
 | DMA and descriptor formats | [Framing](host-link.md#framing), [message body](host-link.md#message-body) and [chunk transport](irouter-chunk-transport.md#where-the-chunks-sit-established); the UART has no DMA, the packets are byte-wise |
 | byte order | [Message body](host-link.md#message-body) (big-endian integers) and [chunk transport](irouter-chunk-transport.md#where-the-chunks-sit-established); the UART registers are 64-bit accesses of the low byte, see [node-local UART](#node-local-uart-ip35-l1o) |
-| error behaviour | [Response](host-link.md#response) (status codes), [reassembly state and errors](irouter-chunk-transport.md#reassembly-state-and-errors-established) and [`uart_getc` return values](#baud-rate-and-programming-sequence-established) |
+| error behaviour | [Response](host-link.md#response) (status codes), [reassembly state and errors](irouter-chunk-transport.md#reassembly-state-and-errors-established), [`uart_getc` return values](#baud-rate-and-programming-sequence-established) and [controller replies](#what-the-controller-answers-where-software-does-not-say) |
 | timing and ordering | [Baud rate and programming sequence](#baud-rate-and-programming-sequence-established) (write order, `uart_delay` between writes, 100000-unit deadline) |
 | revision differences | [Firmware images and releases](../../software/firmware/l1-sysco/firmware-images.md#releases), [text commands by release](text-commands.md#releases) and [Fuel brick-type reply](fuel-l1-brick-type.md#1-the-reply-to-request-0x0003-established-1440-and-1481) |
 | software expectations | [What a model of the link needs](host-link.md#what-a-model-of-the-link-needs) and [request codes sent to the brick controller](#request-codes-sent-to-the-brick-controller-ip35-l1_commando) |
 | pixel formats and arithmetic | Not applicable: a system-controller UART and message protocol with no pixel data |
 | algorithms | [Packet framing and the CRC-16](#packet-framing-established-brl1_send-0xf0c-and-crc16_calc-0xc4c-read-in-full) |
-| errata and driver workarounds | Unknown: no read source names an erratum or a workaround for the UART or the protocol; would be settled by an SGI L1 firmware release-note document (none held: Library searches on 2026-12-13 and 2026-12-24 for L1 release notes found no such document, the second with a backend down) |
+| errata and driver workarounds | One software workaround: SGI Linux v2.5.0 `uart_putc` delays (`UART_DELAY(57)`) before each byte under its `BRINGUP` build symbol, commented as avoiding dropped characters (established); the fault behind it is not recorded. IRIX `uart_putc`, the PROM transmit routine and OpenBSD `l1.c` carry none. No erratum is named; the two L1 patch release notes held name none |
 | board wiring | [Console and L1-to-L2 connectors of the IP53 family](console-connectors.md) and [where the UART is](host-link.md#where-the-uart-is) |
 
 Checklist: complete
 
 ## Cold read
 
-Last read at 2968f71f4f19 on 2026-12-24: 3 gaps fixed, 4 hardware-only, 12 model approximations listed below.
+Last read at 54d3e83268d9 on 2026-12-28, against this page, the pages it links and QEMU `sgi-origami` 470ea4fa985a
+(`hw/misc/sgi-l1.c` and the manual page `l1.rst`): 9 gaps fixed (interrupt causes software enables, receive depth,
+character time, the transmit-empty expectation at reset, replies to requests `0x3`, `0xa` and `0x2002` to `0x2004`, the
+request numbering on the ARM L1, the driver workaround), 6 hardware-only, the model approximations listed below.
 
-- UART reset values: the model zeroes LCR, IER, MCR, scratch and divisor and reads LSR `0x60`, MSR `0x10`, identity `0x01` (page: unknown).
-- Line status is always `0x60` plus data-ready: no FIFO depth, no error bits, so the `uart_getc` `-2` path never runs.
-- Receive buffer is 4096 bytes and a full buffer drops the frame (page: hardware FIFO depth unknown).
-- The divisor is stored but not used: no character time, transmit is immediate, no baud effect.
-- Identity reads only `0x01`, `0x02` and `0x04`; line-status, modem-status and FIFO-timeout causes are not modelled.
-- Modem status at `+0xb0` always reads clear-to-send set (page: IRIX never reads it).
-- The UART also answers at the local special-space alias `+0x10000080` (page: unknown whether silicon does).
-- Interrupt output goes to Bedrock pending bank 0 bit 4 on both processor interfaces (QEMU manual page: no source says which interface silicon targets).
-- Requests `0x2002` to `0x2004` (PCI operations A to C) return `-100` on the IP35 L1 model; the page says shipped firmware serves them.
-- Request `0x3` with no configured brick identity returns `-104`; no page in this repository documents such an error reply (the firmware takes the type from board records or a configuration selector, [brick-type-reply.md](brick-type-reply.md)).
-- Request `0xa` (port speed) answers `0` (400 MHz) unless the machine sets `port-speed-first`; the firmware computes it from stored settings bits whose factory values are unknown ([link rate check](../../software/firmware/ip35/prom-io-link-rate-check.md#what-the-l1-side-does-with-request-0xa-established-for-l1-firmware-1440)).
-- The routed (IRouter) `brick` reply on the IP53 family names only types `0x37`, `0x39` and `0x51` (the console command also names `0x38`); [text-commands.md](text-commands.md) lists 29 names.
+Hardware-only gaps:
+
+- The UART part and its reset values beyond the transmit-empty expectation.
+- The transmit and receive FIFO depths.
+- The UART clock: 12 MHz is inferred from the driver's divisor arithmetic.
+- Whether the local special-space alias `+0x10000080` answers.
+- Whether the UART interrupt reaches one processor interface or both.
+- The port-speed settings a shipped board holds.
+
+Model approximations:
+
+- Line control, interrupt enable, modem control, scratch and divisor reset to 0; line status reads `0x60` plus
+  data-ready and modem status `0x10`.
+- No FIFO depth or line errors; the receive queue is 4096 bytes and a frame that does not fit is dropped.
+- The divisor is stored and unused: bytes leave at once.
+- Identity reads only `0x01`, `0x02` and `0x04`.
+- The UART also answers at the local alias, and the interrupt goes to both processor interfaces.
+- Requests `0x2002` to `0x2004` always return -100; the firmware serves them on a brick with the PCI hooks.
+- Request `0x3` with no configured identity returns -104; the firmware replies status 0 with `?`.
+- Request `0xa` answers from the `port-speed-first` property, second integer 0.
+- The routed `brick` reply names only types `0x37`, `0x39` and `0x51`; the [name table](text-commands.md) has 29.
