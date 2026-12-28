@@ -34,6 +34,6 @@ So, for the questions as asked: **retry count 0 (one send, one wait); wait per t
 |---|---|
 | Wall-clock length of a timer unit | the start-up routine that writes `0x9200000001604200` takes the quotient of two hub registers, which this note does not identify, and the real-time counter's rate was not measured. Route: the two hub registers' values and the counter's rate, from a hardware description or a measurement |
 | The conditions around requests after step 6 of the main path and the totals beyond 16 s | later call sites not traced |
-| What the PROM does if the reply arrives after the 2 s limit | the late frame is dropped by the slot that was released (inferred from the release at `0x1fc63e18`); not traced through the frame parser |
+| What the PROM does if the reply arrives after the 2 s limit | the late frame is dropped if its slot is still free when the frame is dispatched (inferred from the release at `0x1fc63e18`); if the address has been allocated again by then, the late frame is delivered to the new request instead. Not traced through the frame parser |
 | Whether any caller outside the main path retries a failed request | the 27 call sites of the primitive were listed; only the six above and the console routines were read |
 | The 6.211 image | not read |
