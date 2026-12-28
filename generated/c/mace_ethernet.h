@@ -2,7 +2,7 @@
  * edit, change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 35a107564f99fb92742dd75791fa7354e2c501d068c73e8ce5efbebdfa6c5ba6 */
+/* input sha256 01d9e8b0d00cc0e524a6c6c29224e6c76b1e113a97e6f1e72a6380425c9ecf04 */
 /* O2 MACE Fast-Ethernet block: registers, DMA message formats and diagnostic
  * port */
 #ifndef MACE_ETHERNET_GEN_H
@@ -198,10 +198,10 @@
  * equal and full when the write pointer is one entry behind the read pointer,
  * so one entry is never used (printed pages 74 and 78). Software writes only
  * the write pointer. The read pointer can be reset to zero only through a DMA
- * reset control whose bit the table does not give (unknown). The page does not
- * say whether the pointer values wrap at the selected ring size, or whether the
- * empty comparison masks higher bits (unknown, printed pages 74 and 78). The
- * second element is an alias (printed page 70).
+ * reset control whose bit the table does not give (unknown). Both pointers wrap
+ * at the selected ring size: every driver keeps its write index modulo the ring
+ * size (inferred; the page does not say, printed pages 74 and 78). The second
+ * element is an alias (printed page 70).
  */
 /* tx_ring_ptr: rw64, reset 0x0; published MACE 2.0 I/O ASIC specification
  * (printed pages 70 to 81, 173, 175, 179 and 181) */
@@ -322,30 +322,30 @@
  * address one byte at a time. Address byte n sits in bits 8n+7 to 8n, and the
  * first byte is the first byte received from the wire. Bit 0 of the first byte
  * is the first bit on the wire (printed page 77). Reset value is not given
- * (printed page 70). The Linux and OpenBSD drivers write the first octet to
- * bits 47 to 40 and the last octet to bits 7 to 0, the reverse of this map
- * (established, inferred; the Linux and OpenBSD station-address load routines).
- * Which mapping the chip applies is unresolved.
+ * (printed page 70). IRIX, Linux and OpenBSD write the first octet to bits 47
+ * to 40 and the last to bits 7 to 0, the reverse of this map, and the shipped
+ * standalone diagnostic receives a unicast frame that way, so the chip is
+ * inferred to compare the first wire byte with bits 47 to 40.
  */
 /* station: rw64, reset unknown; published MACE 2.0 I/O ASIC specification
  * (printed pages 70 to 81, 173, 175, 179 and 181) */
 #define MACE_ETHERNET_STATION_OFFSET                 0xa0u /* established */
-#define MACE_ETHERNET_STATION_ADDRESS_BYTE_5_SHIFT   40 /* established */
+#define MACE_ETHERNET_STATION_ADDRESS_BYTE_5_SHIFT   40 /* inferred */
 #define MACE_ETHERNET_STATION_ADDRESS_BYTE_5_MASK    0xffull
 #define MACE_ETHERNET_STATION_ADDRESS_BYTE_5_INPLACE (MACE_ETHERNET_STATION_ADDRESS_BYTE_5_MASK << MACE_ETHERNET_STATION_ADDRESS_BYTE_5_SHIFT)
-#define MACE_ETHERNET_STATION_ADDRESS_BYTE_4_SHIFT   32 /* established */
+#define MACE_ETHERNET_STATION_ADDRESS_BYTE_4_SHIFT   32 /* inferred */
 #define MACE_ETHERNET_STATION_ADDRESS_BYTE_4_MASK    0xffull
 #define MACE_ETHERNET_STATION_ADDRESS_BYTE_4_INPLACE (MACE_ETHERNET_STATION_ADDRESS_BYTE_4_MASK << MACE_ETHERNET_STATION_ADDRESS_BYTE_4_SHIFT)
-#define MACE_ETHERNET_STATION_ADDRESS_BYTE_3_SHIFT   24 /* established */
+#define MACE_ETHERNET_STATION_ADDRESS_BYTE_3_SHIFT   24 /* inferred */
 #define MACE_ETHERNET_STATION_ADDRESS_BYTE_3_MASK    0xffull
 #define MACE_ETHERNET_STATION_ADDRESS_BYTE_3_INPLACE (MACE_ETHERNET_STATION_ADDRESS_BYTE_3_MASK << MACE_ETHERNET_STATION_ADDRESS_BYTE_3_SHIFT)
-#define MACE_ETHERNET_STATION_ADDRESS_BYTE_2_SHIFT   16 /* established */
+#define MACE_ETHERNET_STATION_ADDRESS_BYTE_2_SHIFT   16 /* inferred */
 #define MACE_ETHERNET_STATION_ADDRESS_BYTE_2_MASK    0xffull
 #define MACE_ETHERNET_STATION_ADDRESS_BYTE_2_INPLACE (MACE_ETHERNET_STATION_ADDRESS_BYTE_2_MASK << MACE_ETHERNET_STATION_ADDRESS_BYTE_2_SHIFT)
-#define MACE_ETHERNET_STATION_ADDRESS_BYTE_1_SHIFT   8 /* established */
+#define MACE_ETHERNET_STATION_ADDRESS_BYTE_1_SHIFT   8 /* inferred */
 #define MACE_ETHERNET_STATION_ADDRESS_BYTE_1_MASK    0xffull
 #define MACE_ETHERNET_STATION_ADDRESS_BYTE_1_INPLACE (MACE_ETHERNET_STATION_ADDRESS_BYTE_1_MASK << MACE_ETHERNET_STATION_ADDRESS_BYTE_1_SHIFT)
-#define MACE_ETHERNET_STATION_ADDRESS_BYTE_0_SHIFT   0 /* established */
+#define MACE_ETHERNET_STATION_ADDRESS_BYTE_0_SHIFT   0 /* inferred */
 #define MACE_ETHERNET_STATION_ADDRESS_BYTE_0_MASK    0xffull
 #define MACE_ETHERNET_STATION_ADDRESS_BYTE_0_INPLACE (MACE_ETHERNET_STATION_ADDRESS_BYTE_0_MASK << MACE_ETHERNET_STATION_ADDRESS_BYTE_0_SHIFT)
 
@@ -406,7 +406,9 @@
 /*
  * Receive cluster FIFO data port. A write pushes a cluster base address, and
  * the low 12 bits are not kept, so they read back as zero (printed page 75).
- * The 32 locations are aliases of one port with no index (printed page 75).
+ * The 32 locations are aliases of one port with no index (printed page 75). A
+ * read with receive DMA off returns the oldest entry and removes it
+ * (established; the standalone diagnostic reads 16 entries back in order).
  * Contents are not initialized at reset (printed page 75). Table 46 prints a
  * reset of zero for the address bits, which conflicts with that text. Which one
  * applies is unknown (printed page 75).

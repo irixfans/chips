@@ -2,7 +2,7 @@
  * edit, change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 35a107564f99fb92742dd75791fa7354e2c501d068c73e8ce5efbebdfa6c5ba6 */
+/* input sha256 01d9e8b0d00cc0e524a6c6c29224e6c76b1e113a97e6f1e72a6380425c9ecf04 */
 /* O2 MACE Fast-Ethernet block: registers, DMA message formats and diagnostic
  * port */
 /* Names are MACE_ETHERNET_*; name source: ours (A register carries name_source
@@ -153,12 +153,12 @@ FIELD(MACE_ETHERNET_BACKOFF_SEED, SEED, 0, 11) /* established */
 /* established; name source: public (NetBSD sys/arch/sgimips/mace/if_mecreg.h
  * MEC_STATION) */
 REG64(MACE_ETHERNET_STATION, 0xa0)
-FIELD(MACE_ETHERNET_STATION, ADDRESS_BYTE_5, 40, 8) /* established */
-FIELD(MACE_ETHERNET_STATION, ADDRESS_BYTE_4, 32, 8) /* established */
-FIELD(MACE_ETHERNET_STATION, ADDRESS_BYTE_3, 24, 8) /* established */
-FIELD(MACE_ETHERNET_STATION, ADDRESS_BYTE_2, 16, 8) /* established */
-FIELD(MACE_ETHERNET_STATION, ADDRESS_BYTE_1, 8, 8) /* established */
-FIELD(MACE_ETHERNET_STATION, ADDRESS_BYTE_0, 0, 8) /* established */
+FIELD(MACE_ETHERNET_STATION, ADDRESS_BYTE_5, 40, 8) /* inferred */
+FIELD(MACE_ETHERNET_STATION, ADDRESS_BYTE_4, 32, 8) /* inferred */
+FIELD(MACE_ETHERNET_STATION, ADDRESS_BYTE_3, 24, 8) /* inferred */
+FIELD(MACE_ETHERNET_STATION, ADDRESS_BYTE_2, 16, 8) /* inferred */
+FIELD(MACE_ETHERNET_STATION, ADDRESS_BYTE_1, 8, 8) /* inferred */
+FIELD(MACE_ETHERNET_STATION, ADDRESS_BYTE_0, 0, 8) /* inferred */
 
 /* established; name source: public (NetBSD sys/arch/sgimips/mace/if_mecreg.h
  * MEC_STATION_ALT) */

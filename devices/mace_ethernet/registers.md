@@ -1,7 +1,7 @@
 <!-- generated from devices/mace_ethernet/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 35a107564f99fb92742dd75791fa7354e2c501d068c73e8ce5efbebdfa6c5ba6 -->
+<!-- input sha256 01d9e8b0d00cc0e524a6c6c29224e6c76b1e113a97e6f1e72a6380425c9ecf04 -->
 
 # O2 MACE Fast-Ethernet block: registers, DMA message formats and diagnostic port
 
@@ -116,7 +116,7 @@ Write-only alias of the receive interrupt enable and threshold in DMA control (p
 
 ### Register `tx_ring_ptr`
 
-Transmit ring read and write pointers. The ring is empty when the two are equal and full when the write pointer is one entry behind the read pointer, so one entry is never used (printed pages 74 and 78). Software writes only the write pointer. The read pointer can be reset to zero only through a DMA reset control whose bit the table does not give (unknown). The page does not say whether the pointer values wrap at the selected ring size, or whether the empty comparison masks higher bits (unknown, printed pages 74 and 78). The second element is an alias (printed page 70).
+Transmit ring read and write pointers. The ring is empty when the two are equal and full when the write pointer is one entry behind the read pointer, so one entry is never used (printed pages 74 and 78). Software writes only the write pointer. The read pointer can be reset to zero only through a DMA reset control whose bit the table does not give (unknown). Both pointers wrap at the selected ring size: every driver keeps its write index modulo the ring size (inferred; the page does not say, printed pages 74 and 78). The second element is an alias (printed page 70).
 
 Array of 2 registers, stride 8.
 
@@ -146,7 +146,7 @@ Write-only diagnostic port. Each write generates one interrupt update packet for
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 31:16 | `write_enable` | inferred |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Enable for each of the sixteen interrupt slots. Bit 16 + j enables slot j. The packet layout names these bits 'Interrupt Bit Write Enables' (established, printed page 175); the register's own table does not say it feeds the packet, so the mapping is inferred. |
-| 15:0 | `value` | inferred |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | New value for each enabled slot: bit j is written to slot j. The packet layout names these bits 'Interrupt Bits' (established, printed page 175); the mapping from the register is inferred as above. |
+| 15:0 | `value` | inferred |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | New value for each enabled slot: bit j is written to slot j. The packet layout names these bits 'Interrupt Bits' (established, printed page 175); the mapping from the register is inferred as above, and the standalone diagnostic and IRIX use it that way. |
 
 ### Register `phy_data`
 
@@ -184,16 +184,16 @@ Random-number seed for the linear-feedback shift register that drives the transm
 
 ### Register `station`
 
-Physical station address, 48 bits. The standalone diagnostic writes and reads back all 64 bits (established from software). The receive filter compares the address one byte at a time. Address byte n sits in bits 8n+7 to 8n, and the first byte is the first byte received from the wire. Bit 0 of the first byte is the first bit on the wire (printed page 77). Reset value is not given (printed page 70). The Linux and OpenBSD drivers write the first octet to bits 47 to 40 and the last octet to bits 7 to 0, the reverse of this map (established, inferred; the Linux and OpenBSD station-address load routines). Which mapping the chip applies is unresolved.
+Physical station address, 48 bits. The standalone diagnostic writes and reads back all 64 bits (established from software). The receive filter compares the address one byte at a time. Address byte n sits in bits 8n+7 to 8n, and the first byte is the first byte received from the wire. Bit 0 of the first byte is the first bit on the wire (printed page 77). Reset value is not given (printed page 70). IRIX, Linux and OpenBSD write the first octet to bits 47 to 40 and the last to bits 7 to 0, the reverse of this map, and the shipped standalone diagnostic receives a unicast frame that way, so the chip is inferred to compare the first wire byte with bits 47 to 40.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 47:40 | `address_byte_5` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Sixth byte (printed page 77). |
-| 39:32 | `address_byte_4` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Fifth byte (printed page 77). |
-| 31:24 | `address_byte_3` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Fourth byte (printed page 77). |
-| 23:16 | `address_byte_2` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Third byte (printed page 77). |
-| 15:8 | `address_byte_1` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Second byte (printed page 77). |
-| 7:0 | `address_byte_0` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | First byte on the wire (printed page 77). |
+| 47:40 | `address_byte_5` | inferred |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Holds the first byte on the wire in the order software writes; the specification prints the reverse (printed page 77). |
+| 39:32 | `address_byte_4` | inferred |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Holds the second byte on the wire in the order software writes; the specification prints the reverse (printed page 77). |
+| 31:24 | `address_byte_3` | inferred |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Holds the third byte on the wire in the order software writes; the specification prints the reverse (printed page 77). |
+| 23:16 | `address_byte_2` | inferred |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Holds the fourth byte on the wire in the order software writes; the specification prints the reverse (printed page 77). |
+| 15:8 | `address_byte_1` | inferred |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Holds the fifth byte on the wire in the order software writes; the specification prints the reverse (printed page 77). |
+| 7:0 | `address_byte_0` | inferred |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Holds the sixth byte on the wire in the order software writes; the specification prints the reverse (printed page 77). |
 
 ### Register `station_alt`
 
@@ -227,7 +227,7 @@ Array of 8 registers, stride 8.
 
 ### Register `mcl_rx_fifo`
 
-Receive cluster FIFO data port. A write pushes a cluster base address, and the low 12 bits are not kept, so they read back as zero (printed page 75). The 32 locations are aliases of one port with no index (printed page 75). Contents are not initialized at reset (printed page 75). Table 46 prints a reset of zero for the address bits, which conflicts with that text. Which one applies is unknown (printed page 75).
+Receive cluster FIFO data port. A write pushes a cluster base address, and the low 12 bits are not kept, so they read back as zero (printed page 75). The 32 locations are aliases of one port with no index (printed page 75). A read with receive DMA off returns the oldest entry and removes it (established; the standalone diagnostic reads 16 entries back in order). Contents are not initialized at reset (printed page 75). Table 46 prints a reset of zero for the address bits, which conflicts with that text. Which one applies is unknown (printed page 75).
 
 Array of 32 registers, stride 8.
 
@@ -253,7 +253,7 @@ Receive status vector. It occupies the first doubleword of the first 256-byte bu
 |---|---|---|---|---|---|
 | 63 | `always_one` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Always one (printed page 81). |
 | 62:48 | `zero_filled` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Always zero (printed page 81). |
-| 47:32 | `partial_checksum` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Partial Internet checksum: an uncomplemented 16-bit end-around-carry sum of the valid packet bytes, from the first byte after the preamble through the CRC (printed pages 80 and 81). Byte pairing is not stated (unknown). The Linux and OpenBSD drivers define the field but do not read it (established, inferred; the Linux status structure and the OpenBSD receive-status mask). |
+| 47:32 | `partial_checksum` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Partial Internet checksum: an uncomplemented 16-bit end-around-carry sum of the valid packet bytes, from the first byte after the preamble through the CRC (printed pages 80 and 81). Words are big-endian from the first frame byte, an odd last byte in bits 15:8: the standalone diagnostic requires that (established). The Linux and OpenBSD drivers define the field but do not read it. |
 | 31:27 | `sequence` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | 5-bit receive sequence number (printed pages 80 and 81). |
 | 26 | `physical_address_match` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Physical address filter match (printed page 81). |
 | 25 | `multicast_filter_match` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Multicast filter match (printed page 81). Whether it is set for frames admitted only by an all-multicast or promiscuous mode is unknown (see driver-questions.md). |
@@ -266,7 +266,7 @@ Receive status vector. It occupies the first doubleword of the first 256-byte bu
 | 18 | `crc_error` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | CRC error (printed page 81). |
 | 17 | `dribble_nibble` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Dribble nibble (printed page 81). |
 | 16 | `code_violation` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Receive code violation (printed page 81). |
-| 15:0 | `length` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Receive length in bytes (printed page 81). The page does not say whether the four-byte check sequence is counted. The Linux and OpenBSD drivers subtract four bytes from it before passing a packet up, which suggests it includes the check sequence (established, inferred; the Linux and OpenBSD receive paths). |
+| 15:0 | `length` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Receive length in bytes (printed page 81). It includes the four-byte check sequence: the standalone diagnostic's CRC residue test runs over this many bytes, and the drivers subtract four (established; the page does not say). |
 
 ### Word `TX_COMMAND`
 
@@ -312,7 +312,7 @@ Transmit status vector. The MAC unit supplies it after each transmit, and it is 
 | 21 | `crc_error` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | CRC error seen on at least one attempt (established, printed page 79). |
 | 20 | `late_collision` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Late collision seen on at least one attempt (established, printed page 79). |
 | 19:16 | `collision_retries` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Collision retry count. The table prints this field as 16:19 (established, printed page 79). |
-| 15:0 | `length` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | True transmit length in bytes (established, printed page 79). |
+| 15:0 | `length` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | True transmit length in bytes (printed page 79). The standalone diagnostic requires it to equal the looped frame's receive length, so it counts the check sequence (established for what software expects). |
 
 ## Enums
 

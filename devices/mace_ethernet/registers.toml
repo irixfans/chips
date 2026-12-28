@@ -158,7 +158,7 @@ grade = "established"
 name_source = "public"
 name_cite = "NetBSD sys/arch/sgimips/mace/if_mecreg.h MEC_TX_RING_PTR and MEC_TX_RING_PTR_ALIAS"
 doc = """
-Transmit ring read and write pointers. The ring is empty when the two are equal and full when the write pointer is one entry behind the read pointer, so one entry is never used (printed pages 74 and 78). Software writes only the write pointer. The read pointer can be reset to zero only through a DMA reset control whose bit the table does not give (unknown). The page does not say whether the pointer values wrap at the selected ring size, or whether the empty comparison masks higher bits (unknown, printed pages 74 and 78). The second element is an alias (printed page 70)."""
+Transmit ring read and write pointers. The ring is empty when the two are equal and full when the write pointer is one entry behind the read pointer, so one entry is never used (printed pages 74 and 78). Software writes only the write pointer. The read pointer can be reset to zero only through a DMA reset control whose bit the table does not give (unknown). Both pointers wrap at the selected ring size: every driver keeps its write index modulo the ring size (inferred; the page does not say, printed pages 74 and 78). The second element is an alias (printed page 70)."""
 
 [registers.tx_ring_ptr.fields]
 read_pointer = { bits = [24, 16], grade = "established", doc = "Read-only. Current ring read pointer (printed page 74)." }
@@ -195,7 +195,7 @@ name_source = "public"
 name_cite = "NetBSD sys/arch/sgimips/mace/if_mecreg.h MEC_MCL_RX_FIFO; Linux asm/ip32/mace.h struct mace_ethernet rx_fifo; MACE I/O ASIC Specification, chip revision 2.0, table 37 (MCL Receive FIFO) and table 46 (Receive Message Cluster FIFO Data Port)"
 from = "census: 5 sites, 1 routines"
 doc = """
-Receive cluster FIFO data port. A write pushes a cluster base address, and the low 12 bits are not kept, so they read back as zero (printed page 75). The 32 locations are aliases of one port with no index (printed page 75). Contents are not initialized at reset (printed page 75). Table 46 prints a reset of zero for the address bits, which conflicts with that text. Which one applies is unknown (printed page 75)."""
+Receive cluster FIFO data port. A write pushes a cluster base address, and the low 12 bits are not kept, so they read back as zero (printed page 75). The 32 locations are aliases of one port with no index (printed page 75). A read with receive DMA off returns the oldest entry and removes it (established; the standalone diagnostic reads 16 entries back in order). Contents are not initialized at reset (printed page 75). Table 46 prints a reset of zero for the address bits, which conflicts with that text. Which one applies is unknown (printed page 75)."""
 
 [registers.mcl_rx_fifo.fields]
 cluster_base = { bits = [31, 12], grade = "established", doc = "Cluster base address, 4 KiB aligned (printed pages 75 and 80)." }
@@ -267,15 +267,15 @@ grade = "established"
 name_source = "public"
 name_cite = "NetBSD sys/arch/sgimips/mace/if_mecreg.h MEC_STATION"
 doc = """
-Physical station address, 48 bits. The standalone diagnostic writes and reads back all 64 bits (established from software). The receive filter compares the address one byte at a time. Address byte n sits in bits 8n+7 to 8n, and the first byte is the first byte received from the wire. Bit 0 of the first byte is the first bit on the wire (printed page 77). Reset value is not given (printed page 70). The Linux and OpenBSD drivers write the first octet to bits 47 to 40 and the last octet to bits 7 to 0, the reverse of this map (established, inferred; the Linux and OpenBSD station-address load routines). Which mapping the chip applies is unresolved."""
+Physical station address, 48 bits. The standalone diagnostic writes and reads back all 64 bits (established from software). The receive filter compares the address one byte at a time. Address byte n sits in bits 8n+7 to 8n, and the first byte is the first byte received from the wire. Bit 0 of the first byte is the first bit on the wire (printed page 77). Reset value is not given (printed page 70). IRIX, Linux and OpenBSD write the first octet to bits 47 to 40 and the last to bits 7 to 0, the reverse of this map, and the shipped standalone diagnostic receives a unicast frame that way, so the chip is inferred to compare the first wire byte with bits 47 to 40."""
 
 [registers.station.fields]
-address_byte_0 = { bits = [7, 0], grade = "established", doc = "First byte on the wire (printed page 77)." }
-address_byte_1 = { bits = [15, 8], grade = "established", doc = "Second byte (printed page 77)." }
-address_byte_2 = { bits = [23, 16], grade = "established", doc = "Third byte (printed page 77)." }
-address_byte_3 = { bits = [31, 24], grade = "established", doc = "Fourth byte (printed page 77)." }
-address_byte_4 = { bits = [39, 32], grade = "established", doc = "Fifth byte (printed page 77)." }
-address_byte_5 = { bits = [47, 40], grade = "established", doc = "Sixth byte (printed page 77)." }
+address_byte_0 = { bits = [7, 0], grade = "inferred", doc = "Holds the sixth byte on the wire in the order software writes; the specification prints the reverse (printed page 77)." }
+address_byte_1 = { bits = [15, 8], grade = "inferred", doc = "Holds the fifth byte on the wire in the order software writes; the specification prints the reverse (printed page 77)." }
+address_byte_2 = { bits = [23, 16], grade = "inferred", doc = "Holds the fourth byte on the wire in the order software writes; the specification prints the reverse (printed page 77)." }
+address_byte_3 = { bits = [31, 24], grade = "inferred", doc = "Holds the third byte on the wire in the order software writes; the specification prints the reverse (printed page 77)." }
+address_byte_4 = { bits = [39, 32], grade = "inferred", doc = "Holds the second byte on the wire in the order software writes; the specification prints the reverse (printed page 77)." }
+address_byte_5 = { bits = [47, 40], grade = "inferred", doc = "Holds the first byte on the wire in the order software writes; the specification prints the reverse (printed page 77)." }
 
 [registers.station_alt]
 offset = 0xa8
@@ -340,7 +340,7 @@ Write-only diagnostic port. Each write generates one interrupt update packet for
 
 [registers.int_request.fields]
 write_enable = { bits = [31, 16], grade = "inferred", doc = "Enable for each of the sixteen interrupt slots. Bit 16 + j enables slot j. The packet layout names these bits 'Interrupt Bit Write Enables' (established, printed page 175); the register's own table does not say it feeds the packet, so the mapping is inferred." }
-value = { bits = [15, 0], grade = "inferred", doc = "New value for each enabled slot: bit j is written to slot j. The packet layout names these bits 'Interrupt Bits' (established, printed page 175); the mapping from the register is inferred as above." }
+value = { bits = [15, 0], grade = "inferred", doc = "New value for each enabled slot: bit j is written to slot j. The packet layout names these bits 'Interrupt Bits' (established, printed page 175); the mapping from the register is inferred as above, and the standalone diagnostic and IRIX use it that way." }
 
 [words.TX_COMMAND]
 width = 64
@@ -377,7 +377,7 @@ doc = """
 Transmit status vector. The MAC unit supplies it after each transmit, and it is written over the first doubleword of the transmit message in the ring (established, printed pages 78 and 79). A read of Interrupt Request at offset 0x58 returns it (established, printed page 70). The published layout is below. No reset value is given, and which failures update the vector is not stated (printed pages 70 and 79)."""
 
 [words.TX_STATUS_VECTOR.fields]
-length = { bits = [15, 0], grade = "established", doc = "True transmit length in bytes (established, printed page 79)." }
+length = { bits = [15, 0], grade = "established", doc = "True transmit length in bytes (printed page 79). The standalone diagnostic requires it to equal the looped frame's receive length, so it counts the check sequence (established for what software expects)." }
 collision_retries = { bits = [19, 16], grade = "established", doc = "Collision retry count. The table prints this field as 16:19 (established, printed page 79)." }
 late_collision = { bits = [20, 20], grade = "established", doc = "Late collision seen on at least one attempt (established, printed page 79)." }
 crc_error = { bits = [21, 21], grade = "established", doc = "CRC error seen on at least one attempt (established, printed page 79)." }
@@ -398,7 +398,7 @@ doc = """
 Receive status vector. It occupies the first doubleword of the first 256-byte bucket of each packet (printed pages 80 and 81)."""
 
 [words.RX_STATUS_VECTOR.fields]
-length = { bits = [15, 0], grade = "established", doc = "Receive length in bytes (printed page 81). The page does not say whether the four-byte check sequence is counted. The Linux and OpenBSD drivers subtract four bytes from it before passing a packet up, which suggests it includes the check sequence (established, inferred; the Linux and OpenBSD receive paths)." }
+length = { bits = [15, 0], grade = "established", doc = "Receive length in bytes (printed page 81). It includes the four-byte check sequence: the standalone diagnostic's CRC residue test runs over this many bytes, and the drivers subtract four (established; the page does not say)." }
 code_violation = { bits = [16, 16], grade = "established", doc = "Receive code violation (printed page 81)." }
 dribble_nibble = { bits = [17, 17], grade = "established", doc = "Dribble nibble (printed page 81)." }
 crc_error = { bits = [18, 18], grade = "established", doc = "CRC error (printed page 81)." }
@@ -411,7 +411,7 @@ carrier_event_seen = { bits = [24, 24], grade = "established", doc = "Carrier ev
 multicast_filter_match = { bits = [25, 25], grade = "established", doc = "Multicast filter match (printed page 81). Whether it is set for frames admitted only by an all-multicast or promiscuous mode is unknown (see driver-questions.md)." }
 physical_address_match = { bits = [26, 26], grade = "established", doc = "Physical address filter match (printed page 81)." }
 sequence = { bits = [31, 27], grade = "established", doc = "5-bit receive sequence number (printed pages 80 and 81)." }
-partial_checksum = { bits = [47, 32], grade = "established", doc = "Partial Internet checksum: an uncomplemented 16-bit end-around-carry sum of the valid packet bytes, from the first byte after the preamble through the CRC (printed pages 80 and 81). Byte pairing is not stated (unknown). The Linux and OpenBSD drivers define the field but do not read it (established, inferred; the Linux status structure and the OpenBSD receive-status mask)." }
+partial_checksum = { bits = [47, 32], grade = "established", doc = "Partial Internet checksum: an uncomplemented 16-bit end-around-carry sum of the valid packet bytes, from the first byte after the preamble through the CRC (printed pages 80 and 81). Words are big-endian from the first frame byte, an odd last byte in bits 15:8: the standalone diagnostic requires that (established). The Linux and OpenBSD drivers define the field but do not read it." }
 zero_filled = { bits = [62, 48], grade = "established", doc = "Always zero (printed page 81)." }
 always_one = { bits = [63, 63], grade = "established", doc = "Always one (printed page 81)." }
 

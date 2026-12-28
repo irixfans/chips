@@ -36,40 +36,39 @@ Checklist: complete
 
 ## Cold read
 
-Last read at e4ce86aca034 on 2026-12-24: 2 gaps fixed, 14 hardware-only, 35 model approximations listed below.
+Last read at 0271f6f852f9 on 2026-12-28, against QEMU `sgi-origami` 9cdc774dee56 (`hw/net/sgi-mace-eth.c` and the MACE Ethernet manual
+page). This page and its two linked pages are enough to implement or review the block, apart from the gaps below.
 
-- Bit 0 (ring empty) also needs the MAC out of reset and the link up; the page gives only the ring condition.
-- DMA bit 1 clear masks neither user request (gated by DMA bit 0 instead) nor link failure (not gated), though the page infers it masks both. Partial: whether masking stops the flag from setting.
-- Transmit-empty stays latched after its enable is cleared, which the IRIX handler loop says hardware does not do.
-- Receive interrupt status bit 7 (DMA FIFO overflow) is never raised.
-- On the O2 machine a frame that arrives with no cluster queued is held back and flag 6 (cluster FIFO underflow) is not raised.
-- A write to 0x58 with upper bits set is logged and ignored. Partial: the effect of the upper 32 bits.
-- Interrupt status bit 30 is never set, though the page says it latches the hash select while receive DMA is off.
-- Multicast hash is not computed: in filter mode 1 every multicast frame is dropped and the mask is only stored.
-- Station address is compared in driver order, first octet at bits 47:40. Partial: which byte order the chip compares.
-- The secondary station address is stored but never used for filtering.
-- Station address, secondary address and ring base are masked to their named bits, so the 64-bit read-back the software diagnostic needs fails.
-- The transmit diagnostic words 0xc0 to 0xf8 are absent: reads return 0 and writes are logged, though the page gives them 64-bit storage.
-- Station address, secondary address and multicast mask start at zero and survive a device reset, and the ring base resets to zero; the page gives none of these. Partial: their reset values.
-- MAC core reset clears DMA control, interrupt status, the delay, transmit pointers, FIFO indices, generations and sequence; the page leaves the reset domains unknown. Partial: which of these a bare core-reset pulse clears.
-- Cluster FIFO contents survive reset, while table 46 prints zero. Partial: whether reset clears address bits 31:12.
-- A push into a full cluster FIFO is ignored and logged, and a FIFO read with receive DMA on returns zero and is logged. The page states neither result.
-- The receive interrupt event waits until the delay has expired and no gather is pending. Partial: whether each packet restarts the count-down.
-- A cluster stays open for the next frame only when gathering is on, the delay is non-zero, four or more clusters are queued, the frame just stored fits one 256-byte bucket and a full-size frame would still fit. Partial: the packing and close rules.
-- Only the broadcast and physical-match status flags are set; multicast, carrier, CRC and other receive flags never are.
-- Receive length counts the four-byte FCS, which the page infers from the drivers. Partial: whether the length includes the FCS.
-- The checksum pairs bytes from the frame start, first byte in the high half, and includes the FCS. Partial: byte pairing into 16-bit words.
-- Stored check-sequence bytes are the little-endian complemented CRC-32. Partial: byte order of the stored check sequence, inferred to be wire order.
-- Frames under 60 bytes before the FCS are dropped unless runts are enabled, and frames over 1514 bytes are dropped; the page gives a 64-byte runt limit and no upper limit. Partial: whether the runt limit counts the FCS.
-- A failed receive write stops receive DMA, clears its enable and raises no flag or interrupt. Partial: whether a failed receive write sets a flag or stops DMA.
-- After a receive fault, an enable write alone is ignored until a MAC reset pulse and the receive reinit sequence run. Partial: what restarts DMA after a fatal stop.
-- Transmit restarts after a fatal stop only through transmit disable, MAC reset pulse, new ring base and transmit enable. Partial: what restarts transmit after a fatal stop.
-- Invalid descriptors (reserved command bits, length over 2048 bytes, bad start offset, pointers not summing to the length) set abort and stop transmit whatever bit 23 says. Partial: whether bit 23 changes the stop.
-- A descriptor or payload failure leaves the read-back status vector unchanged; a failed status-word write still updates it. Partial: whether failures before the MAC runs change the vector.
-- The transmit read pointer wraps at the selected ring's entry count, and a write pointer past the ring is refused. Partial: whether the pointers wrap at the ring size.
-- Transmit is held off while the link is down or no PHY is attached; the page states no such gate.
-- Collision, deferral and late-collision status bits are never set, and the backoff seed is logged and ignored.
-- Changing the ring size while either DMA engine runs is ignored and logged; the page does not say.
-- The O2 machine fits an ICS1890 at MII address 8 in place of the DP83840A that the page says the boards carry; the MAC device on its own has no PHY, so MDIO reads return 0xffff and the link stays down.
-- MDIO operations take 1 microsecond of virtual time, a timing the page does not give.
-- Narrow accesses are accepted only where shipped software makes them (32-bit at offset plus 4, the transmit pointer halfwords, one FIFO byte), and other narrow accesses are logged. Partial: the lane rule for each width.
+Where the model differs from what the page supports (the first two fail the shipped standalone diagnostic):
+
+- Reads of 32 bits at `0x0c`, `0x1c`, `0x6c` and the cluster FIFO port at `0x104`, and of single bytes at `0x45`
+  and `0x47`, are refused and read 0.
+- The transmit status length leaves out the check sequence, so it does not equal the looped frame's receive
+  length.
+- Short packets are not padded to the minimum length.
+- On the `o2` machine a frame arriving with no cluster queued is held back instead of raising underflow at once,
+  to pace a host that delivers faster than a wire.
+- Receive FIFO overflow (bit 7) is never raised; collisions, deferral, carrier and receive errors are never
+  reported, and the backoff seed is ignored.
+- Frames above 1514 bytes before the check sequence are dropped, a FIFO push when full is ignored, and a FIFO
+  read with receive DMA on returns 0.
+- After a fatal stop, restarting needs a sequence of writes the model chose.
+- A write to `0x58` with bits 63:32 set is ignored.
+- A multicast frame joins a shared cluster only with four or more clusters queued and room for a full-size frame.
+- Transmit is held while the link is down.
+- MDIO operations take 1 microsecond, and the `o2` machine fits an ICS1890 where the boards carry a DP83840A.
+
+Hardware-only gaps, each settled only by a later specification or erratum:
+
+- Interrupts: what else gates bit 0; whether a clear transmit enable masks bits 0 to 2 or only holds the line;
+  when underflow is raised and whether it returns; bit 30 with receive DMA on; whether the core reset stops link
+  scanning.
+- Reset: whether the core-reset pulse clears DMA control, the delay and the address registers; FIFO contents and
+  generation bits; the address registers' reset values.
+- Transmit: whether an abort stops DMA with bit 23 clear; the retry count of a forced collision; a malformed
+  descriptor; a write pointer past the ring; transmit with no link; a live ring-size change.
+- Receive: whether the delay restarts on each packet; the close rules of a gathered cluster; oversize frames; a
+  failed write; a full or running FIFO accessed by software; the flags a secondary-address or all-multicast match
+  sets.
+- Access: bits 63:32 of a write, narrow accesses software does not make, the words at `0x80` to `0x98`, the
+  contents of `0xc0` to `0xf8` during transmit, and MDIO duration.

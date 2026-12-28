@@ -1,7 +1,7 @@
 // @generated from devices/mace_ethernet/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 35a107564f99fb92742dd75791fa7354e2c501d068c73e8ce5efbebdfa6c5ba6
+// input sha256 01d9e8b0d00cc0e524a6c6c29224e6c76b1e113a97e6f1e72a6380425c9ecf04
 // O2 MACE Fast-Ethernet block: registers, DMA message formats and diagnostic port
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -665,7 +665,7 @@ pub mod backoff_seed {
 pub mod station {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0xa0;
-    pub mod address_byte_5 { // bits 47:40, established
+    pub mod address_byte_5 { // bits 47:40, inferred
         pub const SHIFT: u32 = 40;
         pub const MASK: u64 = 0xff;
         pub const fn get(v: u64) -> u64 {
@@ -675,7 +675,7 @@ pub mod station {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod address_byte_4 { // bits 39:32, established
+    pub mod address_byte_4 { // bits 39:32, inferred
         pub const SHIFT: u32 = 32;
         pub const MASK: u64 = 0xff;
         pub const fn get(v: u64) -> u64 {
@@ -685,7 +685,7 @@ pub mod station {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod address_byte_3 { // bits 31:24, established
+    pub mod address_byte_3 { // bits 31:24, inferred
         pub const SHIFT: u32 = 24;
         pub const MASK: u64 = 0xff;
         pub const fn get(v: u64) -> u64 {
@@ -695,7 +695,7 @@ pub mod station {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod address_byte_2 { // bits 23:16, established
+    pub mod address_byte_2 { // bits 23:16, inferred
         pub const SHIFT: u32 = 16;
         pub const MASK: u64 = 0xff;
         pub const fn get(v: u64) -> u64 {
@@ -705,7 +705,7 @@ pub mod station {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod address_byte_1 { // bits 15:8, established
+    pub mod address_byte_1 { // bits 15:8, inferred
         pub const SHIFT: u32 = 8;
         pub const MASK: u64 = 0xff;
         pub const fn get(v: u64) -> u64 {
@@ -715,7 +715,7 @@ pub mod station {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod address_byte_0 { // bits 7:0, established
+    pub mod address_byte_0 { // bits 7:0, inferred
         pub const SHIFT: u32 = 0;
         pub const MASK: u64 = 0xff;
         pub const fn get(v: u64) -> u64 {
