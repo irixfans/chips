@@ -68,7 +68,7 @@
 | [isp2200/](isp2200/README.md) | QLogic ISP2200 Fibre Channel host adapter | Also known as: ISP2200A, QL2200, QL2200A (the name `hinv` prints), QLA2200 (the board family), "the QLogic Fibre... |
 | [itanium2/](itanium2/README.md) | Itanium 2 (McKinley, Madison): CPUID register 4 and the 16-byte atomic instructions | Also known as / searched as: Itanium 2, McKinley, Madison, Madison 9M, Montecito (not covered), IA-64 CPU of the... |
 | [l1/](l1/README.md) | L1 and ELSC system controllers (host-visible side) | Also known as / searched as: L1, L1 controller, system controller, ELSC (Origin 2000), brick controller, MSC (Altix... |
-| [l2/](l2/README.md) | L2 system controller (Origin 3000 and Altix 3000 racks; the Altix 4700 software L2) | Mode: no-spec. |
+| [l2/](l2/README.md) | L2 system controller (Origin 3000 and Altix 3000 racks; the Altix 4700 software L2) | Also known as: L2, L2 controller, L2 system controller, rack controller, `SGI L2 Controller` (the display's banner)... |
 | [l3/](l3/README.md) | L3 system controller (a console host, not a controller) | Mode: no-spec. |
 | [lh28f800su/](lh28f800su/README.md) | LH28F800SU: x16 flash command set, status and pins | Also called the Sharp 8 Mbit flash, the LH28F800SUT-70, the IP30 (Octane) boot flash or "flash PROM", and the... |
 | [lithium/](lithium/README.md) | Lithium: the Visual Workstation I/O ASIC (two PCI bridges and the audio engine) | Also known as: the Visual Workstation I/O ASIC; the HAL's "Borg" bridge (the `TypeBorg` accessors in `halborg.dll`)... |
