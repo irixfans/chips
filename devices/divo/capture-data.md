@@ -20,10 +20,12 @@ Where [video-in.md](video-in.md) writes "established (F)" for a function read in
 |---|---|---|
 | V | `usr/lib32/dmedia/video/DIVO.so` (n32, function names in the dynamic symbol table; addresses are its link addresses, `0x5ffc0000` base) | `0d5065184e9fd6f89ce197729255592adbce4e5899e00472b88bf0a9b6c6eb02` |
 | F | `usr/dmedia/ucode/DIVO/divofw` (board firmware, MIPS-II, unstripped) | `b05f9901a95f6670df7799eb13def736a4347dc7c029f7befe93ac6baf78c577` |
-| P | the 48 files (18 `.pb`, 30 `.ub`) `usr/dmedia/ucode/DIVO/*.pb` and `*.ub` (packer and unpacker microcode, 1344 bytes each) | first 16 hex digits of each `.pb` file in section 5 |
+| P | the 48 files (18 `.pb`, 30 `.ub`) `usr/dmedia/ucode/DIVO/*.pb` and `*.ub` of the 2.4 overlay (packer and unpacker microcode, 1344 bytes each) | first 16 hex digits of each `.pb` file in section 5 |
+| P1 | the packer files of the base 1.2 package (`divo_1.2.tar.bz2`, sha256 `30b5c98c…`), headers read | `4_4.pb` `ac4647587a262cca` |
+| H | the IRIX 6.5.30 `dmedia_dev` headers `vl.h` and `vl_divo.h` | |
 | G | SGI *DIVO Option and DIVO-DVC Option Owner's Guide*, 007-3524-004: chapter 2 (printed pages 22 to 26, 32 to 35, 39) and appendix C (printed pages 79 to 105) | |
 
-Read with objdump and readelf from the toolchain image, plus decompiler output used for navigation; every address-bearing claim below was checked in the disassembly or in a byte dump of the object. No IRIX source was read. The package is the 2.4 overlay only: the base 1.2 package is not held (section 5).
+Read with objdump and readelf from the toolchain image, plus decompiler output used for navigation; every address-bearing claim below was checked in the disassembly or in a byte dump of the object. No IRIX source was read.
 
 ## 1. Answers
 
@@ -37,7 +39,7 @@ Read with objdump and readelf from the toolchain image, plus decompiler output u
 
 ## 2. Controls that decide the layout (V)
 
-`divoSetMemControl` (`0x5ffe8100`) takes the memory node and the VL control number; the control numbers below are read from its compares. Names are the guide's (007-3524-004, Table 2-1 and 2-2, printed pages 23 to 26); the numeric VL constants of each name come from the VL header, which is not held, so the pairing of number and name is inferred from what each handler does and from the strings it prints.
+`divoSetMemControl` (`0x5ffe8100`) takes the memory node and the VL control number; the control numbers below are read from its compares. Names are the guide's (007-3524-004, Table 2-1 and 2-2, printed pages 23 to 26); the numbers agree with `vl.h` (established).
 
 | Control number | Guide name | What the plug-in does | Grade |
 |---|---|---|---|
@@ -45,63 +47,73 @@ Read with objdump and readelf from the toolchain image, plus decompiler output u
 | 3 | `VL_OFFSET` | x offset must be 0 or more, y offset -6 or more; both feed the window registers (section 6) | SE |
 | 4 | `VL_SIZE` | stores width and height; sends the width as control word 0, the height as word 1 (halved for type 1 afterwards, so word 1 is lines per field), and the row size in dwords as word 2 (section 3) | SE |
 | 5 | `VL_RATE` | accepts only the full rate: 60 for 525 and 50 for 625, halved in frame mode | SE |
-| 6 | `VL_CAP_TYPE` | 0, 1 or 4. 0 is kept in the library but sent as 4. Changing it resets the height to 243/288 (type 4) or 486/576 (type 1), so set the capture type before the size. Guide names: `VL_CAPTURE_FIELDS`, `VL_CAPTURE_INTERLEAVED`, `VL_CAPTURE_NONINTERLEAVED` (p. 24); which number each name has is inferred (1 interleaved frame, 0 and 4 one field per buffer) | SE, inferred |
+| 6 | `VL_CAP_TYPE` | 0, 1 or 4. 0 is kept in the library but sent as 4. Changing it resets the height to 243/288 (type 4) or 486/576 (type 1), so set the capture type before the size. `vl.h`: 0 `VL_CAPTURE_NONINTERLEAVED`, 1 `VL_CAPTURE_INTERLEAVED`, 2 even, 3 odd, 4 `VL_CAPTURE_FIELDS` | SE, established (header) |
 | 7 | `VL_PACKING` | a value below 0x71 selects the packing (section 3) | SE |
-| 0x45 | `VL_COLORSPACE` | 0 to 4, stored at node offset 0x24; reloads the packer and recomputes the colour matrix. The guide lists four values (RGB, CCIR601, RP175, YUV; p. 24) | SE, inferred for which number is which |
-| 0x15 | `VL_FORMAT` (legacy; inferred from the error text "Invalid format on Memory Node") | 0 to 10 through a table; sets the same colour fields | SE |
+| 0x45 | `VL_COLORSPACE` | 0 to 4, stored at node offset 0x24; reloads the packer and recomputes the colour matrix. `vl.h`: 0 none, 1 RGB, 2 CCIR601, 3 RP175, 4 YUV | SE, established (header) |
+| 0x15 | `VL_FORMAT` | 0 to 10 through a table; sets the same colour fields | SE |
 | 0x44 on the video source | `VL_FIELD_DOMINANCE` | 0 or 1, sent as control word 7; the firmware stores it and sets bit 7 of window byte `0x07e08008`, which it addresses through the KSEG1 alias `0xa7e08008` (`rpc_set_dominance`, F `0x8000a7ac`) | SE |
-| 0x4d | `VL_SDTI_MODE` (inferred from the error text "Invalid VL_SDTI_MODE value") | 0, 1 or 2 (the guide lists off and on, p. 26); sent as control word 10, which the firmware keeps as its SDTI mode (`rpc_prom_program` accepts 0, 1, 2); 1 and 2 record `0x33` and `0xc1` in the node and move the line windows (section 6) | SE |
+| 0x4d | `VL_SDTI_MODE` | 0, 1 or 2 (the guide lists off and on, p. 26); sent as control word 10, which the firmware keeps as its SDTI mode (`rpc_prom_program` accepts 0, 1, 2); 1 and 2 record `0x33` and `0xc1` in the node and move the line windows (section 6) | SE |
 
-Every colour-space or packing change runs `divoColorspaceSetup` (`0x5ffebdc0`): it loads the packer for the memory node's packing by name (`divoLoadPackerFromDisk`, `0x5ffe5d00`; `.pb` when the pipe record's second word is non-zero, which is the capture pipe, see [video-in.md](video-in.md) section 2), sends the 1280-byte microcode body (section 5), writes the packer configuration bits to window word `0x05000510`, and writes the colour matrix to board addresses `0x07e00048` and `0x07e0004c` and the mode words to `0x07e00050` and `0x07e00054`. A change of packing alone also checks that the width is still a multiple of the group (section 3). SE.
+Every colour-space or packing change runs `divoColorspaceSetup` (`0x5ffebdc0`): it loads the packer for the memory node's packing by name (`divoLoadPackerFromDisk`, `0x5ffe5d00`; `.pb` when the pipe record's second word is non-zero, which is the capture pipe, see [video-in.md](video-in.md) section 2), sends the 1280-byte microcode body (section 5), writes the packer configuration bits to window word `0x05000510`, and writes the colour matrix and mode bytes below. A change of packing alone also checks that the width is still a multiple of the group (section 3). SE.
+
+**Colour matrix** (V `divoColorspaceSetup`; writer `0x5ffeb9b0`, converter `0x5ffeb850`). Every write is a byte write (mailbox opcode `0x00`). Each coefficient is the value x 1024, rounded half away from zero, clamped to -4096..4095, split in two: coefficient `n` (0 to 8, row-major 3x3) puts `(v & 0x1f) << 3` at board `0x07e00000 + 8n` and `(v >> 5) & 0xff` at `+4`. A tenth value in the same form, the alpha gain, goes to `0x07e00048` and `0x07e0004c`; then the mode bytes `0x07e00054` and `0x07e00050`. Rows and columns are in the order (G or Y, B or Cb, R or Cr). The base matrices are BT.601:
+
+| Conversion | Rows | Coefficients |
+|---|---|---|
+| RGB to YCbCr, on (G, B, R) | Y, Cb, Cr | 0.587 0.114 0.299; -0.3313 0.5 -0.1687; -0.4187 -0.0813 0.5 |
+| YCbCr to RGB | G, B, R | 1 -0.3441 -0.7141; 1 1.772 0; 1 0 1.402 |
+| same space | | identity |
+
+The matrix written is diag(output scale) x base x diag(input scale), where the scales are 1, 876/1023, 896/1023 or their reciprocals according to each side's range. Control index `0x11` also carries the memory node's colour-space word. Mode byte `0x54` holds the component-depth class of each side's packing in bits 7:6, 5:4 and 3:2 and a compression or packing case in bits 1:0; the conditions behind the bits of byte `0x50` were not all traced. SE; what the board does with the mode bits is hardware.
 
 The buffer holds the memory node's colour space. The video side of the capture is 4:2:2:4 serial or 4:4:4:4 dual serial (the source node's `VL_FORMAT`, guide p. 25); the board converts between the two (guide appendix D, not read for this page). A model that does not convert should present video-side data through a YCbCr packing in the CCIR601 space. inferred.
 
-Old-style packing numbers (1 to 32) are accepted and mapped to a new packing plus a colour space: the mapping routine at `0x5ffe8080` returns 58 (R4444_8) for 1 and 2, 61 (R242_8) for 5, 62 (4_8) for 6, 74 for 16, 57 (4444_8) for 22, 64 (4444_10_10_10_2) for 24 and 25, 70 (4444_10_in_16_L) for 30 and 55 (444_8) for 32; the dispatch accepts no other old value, and refuses every other value below 0x33. The guide's old names (for example `VL_PACKING_YVYU_422_8` for R242_8 and `VL_PACKING_Y_8_P` for 4_8, p. 87 and 85) fit 5 and 6; pairing the others with old names needs the VL header. SE for the mapping, inferred for the names.
+Old-style packing numbers (1 to 32) are accepted and mapped to a new packing plus a colour space: the mapping routine at `0x5ffe8080` returns 58 (R4444_8) for 1 and 2, 61 (R242_8) for 5, 62 (4_8) for 6, 74 for 16, 57 (4444_8) for 22, 64 (4444_10_10_10_2) for 24 and 25, 70 (4444_10_in_16_L) for 30 and 55 (444_8) for 32; the dispatch accepts no other old value, and refuses every other value below 0x33. The guide's old names (for example `VL_PACKING_YVYU_422_8` for R242_8 and `VL_PACKING_Y_8_P` for 4_8, p. 87 and 85) fit 5 and 6; `vl.h` numbers the other old names: 1 `RGBA_8`, 2 `RGB_8`, 16 `RGB_10`, 22 `ABGR_8`, 24 `A_2_BGR_10`, 25 `A_2_UYV_10`, 30 `ABGR_10`, 32 `BGR_8_P`. SE for the mapping, established (header) for the names.
 
 ## 3. Packings the plug-in offers, and the size of a row
 
 The plug-in's packing table (`divoMemPackingList`, `0x5fff4af8`; 51 records of 36 bytes, a 32-byte name then a 32-bit value; the count 51 is at `0x5fff5228`) gives every packing a value and a name. The name is the stem of the packer file and of the guide's token (`VL_PACKING_<name>`). Values are the library's own numbers. SE.
 
-`divoSetMemControl` accepts a packing in three ways. The value is looked up in a 113-entry table at `0x5fff2fb8`, indexed by the raw value `0x00` to `0x70` (a larger value is refused). The entries from `0x33` up cover the named packings; the old-style values below that are the ten of section 2. Of the 51 named packings 45 are accepted, six (`0x46`, `0x47`, `0x4c` to `0x4f`) are refused with "64-bit packings not yet supported", and the 11 values between them that have no name are refused as unsupported. The 22 packings that also set a 4:2:2 flag in the node are those whose names contain 242 or 2424, plus DV and SDTI_DV. The refused six are the 64-bit packings that appendix C of the guide still draws (Figures C-29 to C-34, pages 102 to 105), so this plug-in build offers fewer than the guide describes. Packings 4_4 (`0x3f`), R4444_10_10_10_2 (`0x41`; drawn in the HD I/O guide, section 4), 2424_8, R2424_8, 444_10_in_16_R, the 12- and 13-bit `_in_16` packings and the 2424_12 ones added in 2.4 have no figure in the guide. The group and layout of `4_4` are unknown: no packer file for it is held and nothing read says its bits per pixel; the base 1.2 package's `usr/dmedia/ucode/DIVO/` may hold one, otherwise one hardware capture settles it. SE.
+`divoSetMemControl` accepts a packing in three ways. The value is looked up in a 113-entry table at `0x5fff2fb8`, indexed by the raw value `0x00` to `0x70` (a larger value is refused). The entries from `0x33` up cover the named packings; the old-style values below that are the ten of section 2. Of the 51 named packings 45 are accepted, six (`0x46`, `0x47`, `0x4c` to `0x4f`) are refused with "64-bit packings not yet supported", and the 11 values between them that have no name are refused as unsupported. The 22 packings that also set a 4:2:2 flag in the node are those whose names contain 242 or 2424, plus DV and SDTI_DV. The refused six are the 64-bit packings that appendix C of the guide still draws (Figures C-29 to C-34, pages 102 to 105), so this plug-in build offers fewer than the guide describes. Packings 4_4 (`0x3f`), R4444_10_10_10_2 (`0x41`; drawn in the HD I/O guide, section 4), 2424_8, R2424_8, 444_10_in_16_R, the 12- and 13-bit `_in_16` packings and the 2424_12 ones added in 2.4 have no figure in the guide. `4_4` is 4-bit luminance only (`vl.h`), eight pixels per dword (its base 1.2 packer header: sampling 0,4,0,0, depth 0,4,0,0). SE.
 
-"Group" below is the smallest run of pixels that fills whole dwords. The packer file header carries it (`H`); where this package holds no file for a packing it is derived from the guide's bit count (`G`). Of the 23 packings with a packer header (DV aside), 8 also have a guide figure and all 8 agree with the group derived from it; of the other 15, whose layouts follow the naming rules, 14 agree and `444_10_in_16_R` does not (section 5). So the derivation holds for the packings without a header. The library rounds the width down to a multiple of the group (V `0x5ffe8d30`, then a control-changed notice) and sends the row size as control word 2 = dwords per group x (width / pixels per group). Row bytes at the default width of 720 are in the table.
+"Group" below is the smallest run of pixels that fills whole dwords. The packer file header carries it (`H`); only `R4444_10_10_10_2` has no `.pb` file in either package, so its group is derived from the bit count (`G`). Every header agrees with the group derived from the bit count except `444_10_in_16_R` (section 5). The library rounds the width down to a multiple of the group (V `0x5ffe8d30`, then a control-changed notice) and sends the row size as control word 2 = dwords per group x (width / pixels per group). Row bytes at the default width of 720 are in the table.
 
 | Value | Packing (library name) | Library | Bits per pixel | Group: pixels / dwords | Row bytes at 720 | Packer file (this package) |
 |---|---|---|---|---|---|---|
-| 0x33 | 444_332 | accepted | 8 | 4 / 1 (derived) | 720 | none held |
-| 0x34 | R444_332 | accepted | 8 | 4 / 1 (derived) | 720 | none held |
-| 0x35 | 0444_8 | accepted | 32 | 1 / 1 (file header) | 2880 | none (unpacker only: 0444_8.l8.ub, 0444_8.z.ub) |
-| 0x36 | R0444_8 | accepted | 32 | 1 / 1 (file header) | 2880 | none (unpacker only: R0444_8.l8.ub, R0444_8.z.ub) |
-| 0x37 | 444_8 | accepted | 24 | 4 / 3 (file header) | 2160 | none (unpacker only: 444_8.l8.ub, 444_8.z.ub) |
-| 0x38 | R444_8 | accepted | 24 | 4 / 3 (file header) | 2160 | none (unpacker only: R444_8.l8.ub, R444_8.z.ub) |
-| 0x39 | 4444_8 | accepted | 32 | 1 / 1 (file header) | 2880 | none (unpacker only: 4444_8.l8.ub, 4444_8.z.ub) |
-| 0x3a | R4444_8 | accepted | 32 | 1 / 1 (file header) | 2880 | none (unpacker only: R4444_8.l8.ub, R4444_8.z.ub) |
-| 0x3c | 242_8 | accepted (4:2:2 flag) | 16 | 2 / 1 (derived) | 1440 | none held |
-| 0x3d | R242_8 | accepted (4:2:2 flag) | 16 | 2 / 1 (derived) | 1440 | none held |
-| 0x3e | 4_8 | accepted | 8 | 4 / 1 (derived) | 720 | none held |
-| 0x3f | 4_4 | accepted | unknown | unknown | unknown | none held |
-| 0x40 | 4444_10_10_10_2 | accepted | 32 | 1 / 1 (derived) | 2880 | none held |
+| 0x33 | 444_332 | accepted | 8 | 4 / 1 (file header) | 720 | 444_332.pb (base 1.2) |
+| 0x34 | R444_332 | accepted | 8 | 4 / 1 (file header) | 720 | R444_332.pb (base 1.2) |
+| 0x35 | 0444_8 | accepted | 32 | 1 / 1 (file header) | 2880 | none (unpacker only: 0444_8.l8.ub, 0444_8.z.ub); 0444_8.pb (base 1.2) |
+| 0x36 | R0444_8 | accepted | 32 | 1 / 1 (file header) | 2880 | none (unpacker only: R0444_8.l8.ub, R0444_8.z.ub); R0444_8.pb (base 1.2) |
+| 0x37 | 444_8 | accepted | 24 | 4 / 3 (file header) | 2160 | none (unpacker only: 444_8.l8.ub, 444_8.z.ub); 444_8.pb (base 1.2) |
+| 0x38 | R444_8 | accepted | 24 | 4 / 3 (file header) | 2160 | none (unpacker only: R444_8.l8.ub, R444_8.z.ub); R444_8.pb (base 1.2) |
+| 0x39 | 4444_8 | accepted | 32 | 1 / 1 (file header) | 2880 | none (unpacker only: 4444_8.l8.ub, 4444_8.z.ub); 4444_8.pb (base 1.2) |
+| 0x3a | R4444_8 | accepted | 32 | 1 / 1 (file header) | 2880 | none (unpacker only: R4444_8.l8.ub, R4444_8.z.ub); R4444_8.pb (base 1.2) |
+| 0x3c | 242_8 | accepted (4:2:2 flag) | 16 | 2 / 1 (file header) | 1440 | 242_8.pb (base 1.2) |
+| 0x3d | R242_8 | accepted (4:2:2 flag) | 16 | 2 / 1 (file header) | 1440 | R242_8.pb (base 1.2) |
+| 0x3e | 4_8 | accepted | 8 | 4 / 1 (file header) | 720 | 4_8.pb (base 1.2) |
+| 0x3f | 4_4 | accepted | 4 | 8 / 1 (file header) | 360 | 4_4.pb (base 1.2) |
+| 0x40 | 4444_10_10_10_2 | accepted | 32 | 1 / 1 (file header) | 2880 | 4444_10_10_10_2.pb (base 1.2) |
 | 0x41 | R4444_10_10_10_2 | accepted | 32 | 1 / 1 (derived) | 2880 | none held |
-| 0x42 | 2424_10_10_10_2Z | accepted (4:2:2 flag) | 32 | 2 / 2 (derived) | 2880 | none held |
-| 0x43 | R2424_10_10_10_2Z | accepted (4:2:2 flag) | 32 | 2 / 2 (derived) | 2880 | none held |
-| 0x44 | 242_10_in_16_L | accepted (4:2:2 flag) | 32 | 2 / 2 (derived) | 2880 | none held |
-| 0x45 | 242_10_in_16_R | accepted (4:2:2 flag) | 32 | 2 / 2 (derived) | 2880 | none held |
-| 0x46 | 4444_10_in_16_L | refused: "64-bit packings not yet supported" | unknown | unknown | unknown | none held |
-| 0x47 | 4444_10_in_16_R | refused: "64-bit packings not yet supported" | unknown | unknown | unknown | none held |
-| 0x4c | 4444_13_in_16_L | refused: "64-bit packings not yet supported" | unknown | unknown | unknown | none held |
-| 0x4d | 4444_13_in_16_R | refused: "64-bit packings not yet supported" | unknown | unknown | unknown | none held |
-| 0x4e | 4444_12_in_16_L | refused: "64-bit packings not yet supported" | unknown | unknown | unknown | none held |
-| 0x4f | 4444_12_in_16_R | refused: "64-bit packings not yet supported" | unknown | unknown | unknown | none held |
-| 0x50 | X4444_5551 | accepted | 16 | 2 / 1 (derived) | 1440 | none held |
-| 0x52 | 4444_12 | accepted | 48 | 2 / 3 (derived) | 4320 | none held |
-| 0x53 | 444_12 | accepted | 36 | 8 / 9 (derived) | 3240 | none held |
-| 0x54 | 4444_6 | accepted | 24 | 4 / 3 (derived) | 2160 | none held |
-| 0x55 | 444_5_6_5 | accepted | 16 | 2 / 1 (derived) | 1440 | none held |
-| 0x56 | 242_10 | accepted (4:2:2 flag) | 20 | 8 / 5 (derived) | 1800 | none held |
+| 0x42 | 2424_10_10_10_2Z | accepted (4:2:2 flag) | 32 | 2 / 2 (file header) | 2880 | 2424_10_10_10_2Z.pb (base 1.2) |
+| 0x43 | R2424_10_10_10_2Z | accepted (4:2:2 flag) | 32 | 2 / 2 (file header) | 2880 | R2424_10_10_10_2Z.pb (base 1.2) |
+| 0x44 | 242_10_in_16_L | accepted (4:2:2 flag) | 32 | 2 / 2 (file header) | 2880 | 242_10_in_16_L.pb (base 1.2) |
+| 0x45 | 242_10_in_16_R | accepted (4:2:2 flag) | 32 | 2 / 2 (file header) | 2880 | 242_10_in_16_R.pb (base 1.2) |
+| 0x46 | 4444_10_in_16_L | refused: "64-bit packings not yet supported" | 64 | 1 / 2 (file header) | 5760 | 4444_10_in_16_L.pb (base 1.2) |
+| 0x47 | 4444_10_in_16_R | refused: "64-bit packings not yet supported" | 64 | 1 / 2 (file header) | 5760 | 4444_10_in_16_R.pb (base 1.2) |
+| 0x4c | 4444_13_in_16_L | refused: "64-bit packings not yet supported" | 64 | 1 / 2 (file header) | 5760 | 4444_13_in_16_L.pb (base 1.2) |
+| 0x4d | 4444_13_in_16_R | refused: "64-bit packings not yet supported" | 64 | 1 / 2 (file header) | 5760 | 4444_13_in_16_R.pb (base 1.2) |
+| 0x4e | 4444_12_in_16_L | refused: "64-bit packings not yet supported" | 64 | 1 / 2 (file header) | 5760 | 4444_12_in_16_L.pb (base 1.2) |
+| 0x4f | 4444_12_in_16_R | refused: "64-bit packings not yet supported" | 64 | 1 / 2 (file header) | 5760 | 4444_12_in_16_R.pb (base 1.2) |
+| 0x50 | X4444_5551 | accepted | 16 | 2 / 1 (file header) | 1440 | X4444_5551.pb (base 1.2) |
+| 0x52 | 4444_12 | accepted | 48 | 2 / 3 (file header) | 4320 | 4444_12.pb (base 1.2) |
+| 0x53 | 444_12 | accepted | 36 | 8 / 9 (file header) | 3240 | 444_12.pb (base 1.2) |
+| 0x54 | 4444_6 | accepted | 24 | 4 / 3 (file header) | 2160 | 4444_6.pb (base 1.2) |
+| 0x55 | 444_5_6_5 | accepted | 16 | 2 / 1 (file header) | 1440 | 444_5_6_5.pb (base 1.2) |
+| 0x56 | 242_10 | accepted (4:2:2 flag) | 20 | 8 / 5 (file header) | 1800 | 242_10.pb (base 1.2) |
 | 0x57 | 444_10_in_16_L | accepted | 48 | 2 / 3 (file header) | 4320 | 444_10_in_16_L.pb |
-| 0x58 | R242_10_in_16_L | accepted (4:2:2 flag) | 32 | 2 / 2 (derived) | 2880 | none held |
-| 0x59 | R242_10_in_16_R | accepted (4:2:2 flag) | 32 | 2 / 2 (derived) | 2880 | none held |
-| 0x5a | R242_10 | accepted (4:2:2 flag) | 20 | 8 / 5 (derived) | 1800 | none held |
+| 0x58 | R242_10_in_16_L | accepted (4:2:2 flag) | 32 | 2 / 2 (file header) | 2880 | R242_10_in_16_L.pb (base 1.2) |
+| 0x59 | R242_10_in_16_R | accepted (4:2:2 flag) | 32 | 2 / 2 (file header) | 2880 | R242_10_in_16_R.pb (base 1.2) |
+| 0x5a | R242_10 | accepted (4:2:2 flag) | 20 | 8 / 5 (file header) | 1800 | R242_10.pb (base 1.2) |
 | 0x5c | DV | accepted (4:2:2 flag) | n/a (compressed stream) | 4 / 1 (file header) | n/a | DV.pb |
 | 0x5d | SDTI_DV | accepted (4:2:2 flag) | 16 | 2 / 1 (file header) | 1440 | SDTI_DV.pb |
 | 0x5e | 444_10_in_16_R | accepted | 48 | 2 / 3 (inferred; the file header says 2 / 1, see section 5) | 4320 | 444_10_in_16_R.pb |
@@ -120,7 +132,7 @@ The plug-in's packing table (`divoMemPackingList`, `0x5fff4af8`; 51 records of 3
 | 0x6f | 444_13_in_16_R | accepted | 48 | 2 / 3 (file header) | 4320 | 444_13_in_16_R.pb |
 | 0x70 | 444_13_in_16_L | accepted | 48 | 2 / 3 (file header) | 4320 | 444_13_in_16_L.pb |
 
-Notes on the inventory: `H` and `G` are the file-header and derived sources above; "none (unpacker only ...)" marks packings whose 2.4 files are playout files with a `.z` or `.l8` suffix, chosen by `FUN_5ffe5c70` (values `0x35` to `0x3a`) and `divoPackerHasLow8Version`, and whose capture file `<packing>.pb` belongs to the base 1.2 package, which is not held. "none held" means no file of either kind is in the overlay. 12-bit and 13-bit components are signed; the guide says the 12-bit and 13-bit 4:4:4 packings carry negative values for RGB and RP175 and, for YUV, when the signal is out of nominal range, and always positive values in CCIR601 (pages 99 to 104).
+Notes on the inventory: `H` and `G` are the file-header and derived sources above; "none (unpacker only ...)" marks packings whose 2.4 files are playout files with a `.z` or `.l8` suffix, chosen by `FUN_5ffe5c70` (values `0x35` to `0x3a`) and `divoPackerHasLow8Version`; their capture files come from the base 1.2 package, as do the other files marked "base 1.2". 12-bit and 13-bit components are signed; the guide says the 12-bit and 13-bit 4:4:4 packings carry negative values for RGB and RP175 and, for YUV, when the signal is out of nominal range, and always positive values in CCIR601 (pages 99 to 104).
 
 **Size of a buffer.** `divoQueryBestTransferSize` (`0x5ffeb500`) walks the path's nodes, takes the last memory node (node kind 3) and stores one 32-bit size. The operands are fields of the memory node's record: `+0x1c` pixels per group, `+0x20` dwords per group, `+0x2c` raster flag, `+0x38` width, `+0x3c` height, `+0x40` capture type, `+0x50` compression, `+0x54` Rice precision (0 to 3 meaning 8, 10, 12, 13), `+0x58` Rice sampling (0 to 3 meaning factor 2, 3, 3, 4). The result by compression (`+0x50`):
 
@@ -612,7 +624,7 @@ Anomalies: `444_10_in_16_R` has a packer header that says two pixels per one dwo
 
 ## 5. The packer files
 
-Every file is 1344 bytes: a 64-byte header and 1280 bytes of microcode. Each of the 18 `.pb` files has a `.ub` partner with an identical header (bytes 8 to 0x3f). The library reads the whole file (`divoLoadPackerFromDisk` reads `0x540` bytes), keeps the file in a per-pipe cache, and sends the block of length `0x140` at file offset `0x40` to the board by ioctl `0x64767321`. The request is built in `_divoLoadPackerUcode` (`0x5ffe60b0`): at `0x5ffe62b8` to `0x5ffe62d0` it ORs the value `0x23` into bits 63:58 of the first request word (`-29` shifted left 58 and masked to its top six bits), at `0x5ffe62d8` it stores the file pointer plus 64 as the data address and at `0x5ffe62dc` the length 320. `divoLoadDVPacker` (`0x5ffe5ac0`) does the same with `-25` at `0x5ffe5bbc`, so the command is `0x27`. The board firmware itself keeps a default packer in its flash: a header word `0x5670436b`, version 1, size 1280, checked by `vip_vpacker_init` (F `0x8001ab80`), then loaded by a transfer of the same length 320 (F `vip_vpacker_load` `0x8001ac98`). The unit of the length 320 is taken as dwords because 320 dwords is exactly the 1280-byte body that follows the header; as bytes it would cover a quarter of the body. SE for the transfer, inferred for the unit.
+Every file is 1344 bytes: a 64-byte header and 1280 bytes of microcode. Each of the 18 `.pb` files has a `.ub` partner with an identical header (bytes 8 to 0x3f). The library reads the whole file (`divoLoadPackerFromDisk` reads `0x540` bytes), keeps the file in a per-pipe cache, and sends the block of length `0x140` at file offset `0x40` to the board by ioctl `0x64767321`. The request is built in `_divoLoadPackerUcode` (`0x5ffe60b0`): at `0x5ffe62b8` to `0x5ffe62d0` it ORs the value `0x23` into bits 63:58 of the first request word (`-29` shifted left 58 and masked to its top six bits), at `0x5ffe62d8` it stores the file pointer plus 64 as the data address and at `0x5ffe62dc` the length 320. `divoLoadDVPacker` (`0x5ffe5ac0`) does the same with `-25` at `0x5ffe5bbc`, so the command is `0x27`. The board firmware itself keeps a default packer in its flash: a header word `0x5670436b`, version 1, size 1280, checked by `vip_vpacker_init` (F `0x8001ab80`), then loaded by a transfer of the same length 320 (F `vip_vpacker_load` `0x8001ac98`). The length is in 32-bit words: the driver refuses a length whose value times 4 exceeds 2,048 (`divo_ioctl.o` `0x106c`..`0x1088`), so 320 is the 1280-byte body. SE.
 
 | Offset | Size | Field | Read by |
 |---|---|---|---|
@@ -651,7 +663,7 @@ The microcode is 32 records of 40 bytes. Each record reads as 53 six-bit fields 
 | R242_12_in_16_R.pb | 2 | 2 | 2,4,2,0 | 12,12,12,0 | 3 | 9eda61493ddacf72 |
 | SDTI_DV.pb | 2 | 1 | 2,4,2,0 | 8,8,8,0 | 2 | 955cc8407ca925ae |
 
-The `.pb` files held are the 18 above. They cover only the packings added in the 2.4 overlay and `444_10_in_16_L`; the capture files for the older packings (`4444_8.pb`, `R4444_8.pb`, `444_8.pb`, `242_8.pb`, ...) are in the base 1.2 package. SE for the file list; unknown for the missing files.
+The 18 above are the 2.4 overlay's. The capture files for the older packings (`4444_8.pb`, `R4444_8.pb`, `444_8.pb`, `242_8.pb`, `4_4.pb`, ...) are in the base 1.2 package; neither package has `R4444_10_10_10_2.pb`, and 1.2 has no `444_10_in_16_R`. SE.
 
 Observations about the files: the `.z` and `.l8` suffixes exist only for the six 8-bit packings `0x35` to `0x3a`, and only as playout files.
 
@@ -673,7 +685,7 @@ Observations about the files: the `.z` and `.l8` suffixes exist only for the six
 | 625 | F1 dominant (0) | even rows | odd rows |
 | 625 | F2 dominant (1) | odd rows | even rows |
 
-Mapping this to Field 1 and Field 2 takes two assumptions. First, the low bit of `field_count` is the video F bit (0 = Field 1, the F bit of the EAV/SAV words, guide p. 32): the firmware keeps `field_count` equal in parity to a field-bit word that `rpc_init` sets at start-up to 0 or 1 from a value whose source was not traced. Second, dominance 0 is `VL_F1_IS_DOMINANT` and 1 is `VL_F2_IS_DOMINANT` (the plug-in passes the VL value through; the VL header is not held). With both, the table says the Field 1 rows are odd for 525 F1-dominant and even for 625 F1-dominant, and the guide's deinterlace example (p. 35) says exactly that for output: in 525 with F1 dominant the field with the topmost line is Field 2 (`F1_is_first = 0`), in 625 it is Field 1; with F2 dominant both swap. All four cases agree. inferred. The guide's own picture (Figure 2-2, p. 33) shows the same: in 525 the first raster line is a Field 2 line (283) above Field 1 line 21. established (guide) for the output convention; inferred that capture uses the same one.
+Mapping this to Field 1 and Field 2: dominance 0 is `VL_F1_IS_DOMINANT` and 1 is `VL_F2_IS_DOMINANT` (`vl.h`), and the low bit of `field_count` follows the board's field bit ([video-in.md](video-in.md#5-input-status-timing-and-drops)). If that bit's 0 is video Field 1 (inferred; the F bit of the EAV/SAV words, guide p. 32), the table says the Field 1 rows are odd for 525 F1-dominant and even for 625 F1-dominant, and the guide's deinterlace example (p. 35) says exactly that for output: in 525 with F1 dominant the field with the topmost line is Field 2 (`F1_is_first = 0`), in 625 it is Field 1; with F2 dominant both swap. All four cases agree. The guide's own picture (Figure 2-2, p. 33) shows the same: in 525 the first raster line is a Field 2 line (283) above Field 1 line 21. established (guide) for the output convention; inferred that capture uses the same one.
 
 Time order inside a frame buffer: in frame mode `video_start_transfer` takes a new buffer only at an even `field_count` (the capture-type-1-and-even-count test in the function) and the second field fills the other rows of the same buffer. So the first field in time is the even-count one, and the table says which rows it gets. SE.
 
@@ -692,7 +704,7 @@ Time order inside a frame buffer: in frame mode `video_start_transfer` takes a n
 
 The library adds its vertical offset to both window starts and ends. The horizontal window is in bytes of the 4:2:2 stream, two per pixel: 1440 bytes for 720 pixels. The vertical start values are the tables `divoTimingTableIn` (`0x5fff60c8`: 525 is 267, 17, 17; 625 is 279, 22, 23) and `divoTimingTableOut` (`0x5fff60d8`: 269, 17, 17 and 281, 22, 23, the playout values, two counts higher horizontally). The horizontal ends are computed: in the capture branch of `_divoMemSizeandOffset` the end is the start plus twice the width (`addu s7,t2,s6` at `0x5ffe6460`, with `t2` the width doubled at `0x5ffe641c`), so 267 + 1440 = 1707 and 279 + 1440 = 1719; the playout branch adds one more (269 + 1441 = 1710 and 281 + 1441 = 1722), which equals the firmware's playout immediates `0x6ae` and `0x6ba`. The capture ends are therefore one above the firmware's `0x6aa` and `0x6b6`; no immediate 1707 or 1719 exists, and whether the register end is inclusive was not traced. The firmware addresses these registers by their KSEG1 aliases (window offset `0x07e08034` is `0xa7e08034`). Window A matches the guide's Field 1 numbering exactly for 625 (23 to 310) and window B matches Field 2 with an offset of 314 (336 to 623); for 525 both windows are 17 to 259, four lines before the guide's Field 1 numbering. So window A is read as Field 1 and window B as Field 2 for 625 only; the board's line origin for 525 is unknown. SE for the numbers, inferred for the pairing.
 
-SDTI modes 1 and 2 (control `0x4d`, node offset `0x68`) move the window starts and ends by a few lines (mode 1 moves window A one line later, 525 only; mode 2 moves every window 5 to 6 lines earlier on a capture pipe). Separately, the firmware captures the whole raster, `0xdbf24` bytes (900,900 = 525 lines x 1716 bytes) or `0x107ac0` bytes (1,080,000 = 625 x 1728) per frame, vertical blanking included, when its raster word is non-zero (F `recompute_vparams` `0x8000d73c`); `vlist_evaluate` sets that word from firmware control index `0x17` (jump-table entry at `0x8002e38c`, handler at `0x80006b40`; the index follows from the entries for the capture type, 6, and start and stop, `0x13`, at `0x8002e348` and `0x8002e37c`), and which plug-in control sends index `0x17` was not traced. The plug-in has a "Data raster mode not supported" message on a path that was not traced. SE; the raster layout is not described here.
+SDTI modes 1 and 2 (control `0x4d`, node offset `0x68`) move the window starts and ends by a few lines (mode 1 moves window A one line later, 525 only; mode 2 moves every window 5 to 6 lines earlier on a capture pipe). Separately, the firmware captures the whole raster, `0xdbf24` bytes (900,900 = 525 lines x 1716 bytes) or `0x107ac0` bytes (1,080,000 = 625 x 1728) per frame, vertical blanking included, when its raster word is non-zero (F `recompute_vparams` `0x8000d73c`); `vlist_evaluate` sets that word from firmware control index `0x17` (jump-table entry at `0x8002e38c`, handler at `0x80006b40`; the index follows from the entries for the capture type, 6, and start and stop, `0x13`, at `0x8002e348` and `0x8002e37c`), and the plug-in control that would send it, `VL_DIVO_RASTER_MODE` (`0x44495650`), refuses the data value with "Data raster mode not supported" (V `0x5ffe86e4`). SE; inferred that the 2.4 plug-in cannot reach the raster paths; the raster layout is not described here.
 
 **VBI lines.** The image buffer holds active lines only. VITC is read by separate hardware from two candidate lines: the firmware's default line number is 14 (`DAT_800582ac`, set in `video_init`), and `rpc_set_vitc_line` (F `0x8000b2c0`) writes the pair into window bytes `0x07e0801c` and `0x07e08020` (the firmware's KSEG1 aliases `0xa7e0801c` and `0xa7e08020`): 525 uses 11 and 10, 625 uses 14 and 13 (line number minus 3 and 4 for 525, the line number and one less for 625). The firmware tries one buffer, then the other, against a CRC; which register feeds which buffer was not traced. SE.
 
@@ -720,9 +732,9 @@ Word 6 is the number of bytes this transfer wrote: one field's bytes in field mo
 1. Choose capture type 1 or 4, a packing, and the width (a multiple of the packing's group).
 2. Compute row bytes, lines per field (243/288) and the buffer size (section 3); write the packet's word 6 as that size.
 3. For each field in order of field count: in field mode write its lines to rows 0 to n-1 of a fresh buffer; in frame mode write line `k` to row `2k` or `2k + 1` as the table in section 6 says for the current standard, dominance and field-count parity, and complete the buffer after the second field.
-4. Fill each pixel as the section 4 table says, with pad bits as in section 3; byte order of a row is the byte order of the table (not a dword byte swap; whether the host DMA path swaps was not traced).
+4. Fill each pixel as the section 4 table says, with pad bits as in section 3; byte order of a row in host memory is the byte order of the table (see [video-in.md section 8](video-in.md#8-what-the-shipped-software-leaves-open) for the byte lanes between the board and memory).
 5. Send the completion packet (video-in section 4): size, count (field +1, frame +2), clock, VITC block if a VITC line was "present".
 
 ## 9. What is still open
 
-Listed on [video-in.md section 8](video-in.md#8-what-the-shipped-software-leaves-open): the microcode field meaning and the 1.2 capture packer files; the 444_10_in_16_R file and the `4_4` layout; the source of the field-bit word and the VL numeric constants behind the F1/F2 reading; the 525 line origin; the raster layouts; whether the DMA path swaps bytes; the colour-matrix tables.
+Listed on [video-in.md section 8](video-in.md#8-what-the-shipped-software-leaves-open): the microcode field meaning; the `444_10_in_16_R` header; whether the board's field bit 0 is video Field 1; the 525 line origin; the raster layouts; the DMA byte lanes; the colour mode bits.

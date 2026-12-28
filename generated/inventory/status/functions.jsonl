@@ -33,7 +33,7 @@
 {"doc":"platforms/ip22/beeper.md#what-the-kernel-does-established","grade":"named-only","row":87,"section":"What the kernel does (established)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":97,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":100,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
-{"doc":"devices/divo/video-in.md#8-what-the-shipped-software-leaves-open","grade":"named-only","row":101,"section":"8. What the shipped software leaves open","state":"To do"}
+{"doc":"devices/dm2/README.md#common-questions-answered","grade":"named-only","row":101,"section":"Common questions, answered","state":"To do"}
 {"doc":"","grade":"named-only","row":105,"section":"","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":106,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"","grade":"named-only","row":107,"section":"","state":"To do"}
@@ -293,7 +293,7 @@
 {"doc":"platforms/ip22/beeper.md#what-the-kernel-does-established","grade":"named-only","row":963,"section":"What the kernel does (established)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":966,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":968,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
-{"doc":"devices/divo/video-in.md#8-what-the-shipped-software-leaves-open","grade":"named-only","row":969,"section":"8. What the shipped software leaves open","state":"To do"}
+{"doc":"devices/dm2/README.md#common-questions-answered","grade":"named-only","row":969,"section":"Common questions, answered","state":"To do"}
 {"doc":"","grade":"named-only","row":973,"section":"","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":974,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"platforms/ip22/cache-error.md#r4600-and-r4700-unknown-irix-applies-the-r4000-layout-to-every-processor","grade":"named-only","row":975,"section":"R4600 and R4700 (unknown; IRIX applies the R4000 layout to every processor)","state":"To do"}
@@ -606,7 +606,7 @@
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":1796,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/dm3/vbob.md#1-the-channel","grade":"named-only","row":1826,"section":"1. The channel","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":1841,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
-{"doc":"devices/divo/video-in.md#8-what-the-shipped-software-leaves-open","grade":"named-only","row":1842,"section":"8. What the shipped software leaves open","state":"To do"}
+{"doc":"devices/dm2/README.md#common-questions-answered","grade":"named-only","row":1842,"section":"Common questions, answered","state":"To do"}
 {"doc":"","grade":"named-only","row":1846,"section":"","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":1847,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"platforms/ip22/cache-error.md#r4600-and-r4700-unknown-irix-applies-the-r4000-layout-to-every-processor","grade":"named-only","row":1848,"section":"R4600 and R4700 (unknown; IRIX applies the R4000 layout to every processor)","state":"To do"}
@@ -3899,7 +3899,7 @@
 {"doc":"devices/tio/README.md#widget-numbering-and-windows-established-addrsh-v53","grade":"named-only","row":15243,"section":"Widget numbering and windows (established, `addrs.h` v5.3)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":15247,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":15260,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
-{"doc":"devices/divo/video-in.md#8-what-the-shipped-software-leaves-open","grade":"named-only","row":15261,"section":"8. What the shipped software leaves open","state":"To do"}
+{"doc":"devices/dm2/README.md#common-questions-answered","grade":"named-only","row":15261,"section":"Common questions, answered","state":"To do"}
 {"doc":"","grade":"named-only","row":15265,"section":"","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":15266,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"","grade":"named-only","row":15267,"section":"","state":"To do"}
@@ -5876,7 +5876,7 @@
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":27145,"section":"Graded register table","state":"To do"}
 {"doc":"platforms/ip12/README.md#interrupts","grade":"named-only","row":27159,"section":"Interrupts","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":27164,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
-{"doc":"devices/divo/video-in.md#8-what-the-shipped-software-leaves-open","grade":"named-only","row":27165,"section":"8. What the shipped software leaves open","state":"To do"}
+{"doc":"devices/dm2/README.md#common-questions-answered","grade":"named-only","row":27165,"section":"Common questions, answered","state":"To do"}
 {"doc":"","grade":"named-only","row":27169,"section":"","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":27170,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"devices/int2/README.md#which-cpu-interrupt-each-output-drives","grade":"named-only","row":27171,"section":"Which CPU interrupt each output drives","state":"To do"}
@@ -7547,7 +7547,7 @@
 {"doc":"","grade":"named-only","row":37373,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":37376,"section":"","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":37381,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
-{"doc":"devices/divo/video-in.md#8-what-the-shipped-software-leaves-open","grade":"named-only","row":37382,"section":"8. What the shipped software leaves open","state":"To do"}
+{"doc":"devices/dm2/README.md#common-questions-answered","grade":"named-only","row":37382,"section":"Common questions, answered","state":"To do"}
 {"doc":"","grade":"named-only","row":37386,"section":"","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":37387,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"devices/int2/README.md#8254-timer-block-established","grade":"named-only","row":37473,"section":"8254 timer block (established)","state":"To do"}
@@ -9336,7 +9336,7 @@
 {"doc":"platforms/ip22/beeper.md#what-the-kernel-does-established","grade":"named-only","row":48517,"section":"What the kernel does (established)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":48527,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":48530,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
-{"doc":"devices/divo/video-in.md#8-what-the-shipped-software-leaves-open","grade":"named-only","row":48531,"section":"8. What the shipped software leaves open","state":"To do"}
+{"doc":"devices/dm2/README.md#common-questions-answered","grade":"named-only","row":48531,"section":"Common questions, answered","state":"To do"}
 {"doc":"","grade":"named-only","row":48535,"section":"","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":48536,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"","grade":"named-only","row":48537,"section":"","state":"To do"}
@@ -11250,7 +11250,7 @@
 {"doc":"","grade":"named-only","row":59855,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":59858,"section":"","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":59862,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
-{"doc":"devices/divo/video-in.md#8-what-the-shipped-software-leaves-open","grade":"named-only","row":59863,"section":"8. What the shipped software leaves open","state":"To do"}
+{"doc":"devices/dm2/README.md#common-questions-answered","grade":"named-only","row":59863,"section":"Common questions, answered","state":"To do"}
 {"doc":"","grade":"named-only","row":59867,"section":"","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":59868,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"platforms/ip22/cache-error.md#r4600-and-r4700-unknown-irix-applies-the-r4000-layout-to-every-processor","grade":"named-only","row":59869,"section":"R4600 and R4700 (unknown; IRIX applies the R4000 layout to every processor)","state":"To do"}
@@ -13225,7 +13225,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":71596,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"platforms/ip12/README.md#interrupts","grade":"named-only","row":71597,"section":"Interrupts","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":71603,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
-{"doc":"devices/divo/video-in.md#8-what-the-shipped-software-leaves-open","grade":"named-only","row":71604,"section":"8. What the shipped software leaves open","state":"To do"}
+{"doc":"devices/dm2/README.md#common-questions-answered","grade":"named-only","row":71604,"section":"Common questions, answered","state":"To do"}
 {"doc":"","grade":"named-only","row":71608,"section":"","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":71609,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":71614,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -14936,7 +14936,7 @@
 {"doc":"platforms/ip22/beeper.md#what-the-kernel-does-established","grade":"named-only","row":81927,"section":"What the kernel does (established)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":81930,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":81933,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
-{"doc":"devices/divo/video-in.md#8-what-the-shipped-software-leaves-open","grade":"named-only","row":81934,"section":"8. What the shipped software leaves open","state":"To do"}
+{"doc":"devices/dm2/README.md#common-questions-answered","grade":"named-only","row":81934,"section":"Common questions, answered","state":"To do"}
 {"doc":"","grade":"named-only","row":81938,"section":"","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":81939,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"platforms/ip22/cache-error.md#r4600-and-r4700-unknown-irix-applies-the-r4000-layout-to-every-processor","grade":"named-only","row":81940,"section":"R4600 and R4700 (unknown; IRIX applies the R4000 layout to every processor)","state":"To do"}
@@ -16857,7 +16857,7 @@
 {"doc":"","grade":"named-only","row":93016,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":93017,"section":"","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":93024,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
-{"doc":"devices/divo/video-in.md#8-what-the-shipped-software-leaves-open","grade":"named-only","row":93025,"section":"8. What the shipped software leaves open","state":"To do"}
+{"doc":"devices/dm2/README.md#common-questions-answered","grade":"named-only","row":93025,"section":"Common questions, answered","state":"To do"}
 {"doc":"","grade":"named-only","row":93029,"section":"","state":"To do"}
 {"doc":"devices/mace_timer/README.md#time-stamp-pair-word-order","grade":"named-only","row":93030,"section":"Time stamp pair word order","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":93031,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
@@ -19404,7 +19404,7 @@
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":104618,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/dm3/vbob.md#1-the-channel","grade":"named-only","row":104648,"section":"1. The channel","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":104663,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
-{"doc":"devices/divo/video-in.md#8-what-the-shipped-software-leaves-open","grade":"named-only","row":104664,"section":"8. What the shipped software leaves open","state":"To do"}
+{"doc":"devices/dm2/README.md#common-questions-answered","grade":"named-only","row":104664,"section":"Common questions, answered","state":"To do"}
 {"doc":"","grade":"named-only","row":104668,"section":"","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":104669,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"platforms/ip22/cache-error.md#r4600-and-r4700-unknown-irix-applies-the-r4000-layout-to-every-processor","grade":"named-only","row":104670,"section":"R4600 and R4700 (unknown; IRIX applies the R4000 layout to every processor)","state":"To do"}
@@ -23003,7 +23003,7 @@
 {"doc":"platforms/ip12/README.md#interrupts","grade":"named-only","row":118412,"section":"Interrupts","state":"To do"}
 {"doc":"","grade":"named-only","row":118420,"section":"","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":118422,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
-{"doc":"devices/divo/video-in.md#8-what-the-shipped-software-leaves-open","grade":"named-only","row":118423,"section":"8. What the shipped software leaves open","state":"To do"}
+{"doc":"devices/dm2/README.md#common-questions-answered","grade":"named-only","row":118423,"section":"Common questions, answered","state":"To do"}
 {"doc":"","grade":"named-only","row":118427,"section":"","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":118428,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"platforms/ip22/cache-error.md#r4600-and-r4700-unknown-irix-applies-the-r4000-layout-to-every-processor","grade":"named-only","row":118429,"section":"R4600 and R4700 (unknown; IRIX applies the R4000 layout to every processor)","state":"To do"}
@@ -25832,7 +25832,7 @@
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":130492,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/dm3/vbob.md#1-the-channel","grade":"named-only","row":130521,"section":"1. The channel","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":130536,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
-{"doc":"devices/divo/video-in.md#8-what-the-shipped-software-leaves-open","grade":"named-only","row":130537,"section":"8. What the shipped software leaves open","state":"To do"}
+{"doc":"devices/dm2/README.md#common-questions-answered","grade":"named-only","row":130537,"section":"Common questions, answered","state":"To do"}
 {"doc":"","grade":"named-only","row":130541,"section":"","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":130542,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"platforms/ip22/cache-error.md#r4600-and-r4700-unknown-irix-applies-the-r4000-layout-to-every-processor","grade":"named-only","row":130543,"section":"R4600 and R4700 (unknown; IRIX applies the R4000 layout to every processor)","state":"To do"}
@@ -29520,7 +29520,7 @@
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":145001,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/dm3/vbob.md#1-the-channel","grade":"named-only","row":145031,"section":"1. The channel","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":145046,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
-{"doc":"devices/divo/video-in.md#8-what-the-shipped-software-leaves-open","grade":"named-only","row":145047,"section":"8. What the shipped software leaves open","state":"To do"}
+{"doc":"devices/dm2/README.md#common-questions-answered","grade":"named-only","row":145047,"section":"Common questions, answered","state":"To do"}
 {"doc":"","grade":"named-only","row":145051,"section":"","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":145052,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"platforms/ip22/cache-error.md#r4600-and-r4700-unknown-irix-applies-the-r4000-layout-to-every-processor","grade":"named-only","row":145053,"section":"R4600 and R4700 (unknown; IRIX applies the R4000 layout to every processor)","state":"To do"}
@@ -33054,7 +33054,7 @@
 {"doc":"software/firmware/ip35/boot-flash.md#what-the-proms-flasher-says-about-the-fitted-part","grade":"named-only","row":159033,"section":"What the PROM's flasher says about the fitted part","state":"To do"}
 {"doc":"software/firmware/ip35/boot-flash.md#what-the-proms-flasher-says-about-the-fitted-part","grade":"named-only","row":159035,"section":"What the PROM's flasher says about the fitted part","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":159038,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
-{"doc":"devices/divo/video-in.md#8-what-the-shipped-software-leaves-open","grade":"named-only","row":159039,"section":"8. What the shipped software leaves open","state":"To do"}
+{"doc":"devices/dm2/README.md#common-questions-answered","grade":"named-only","row":159039,"section":"Common questions, answered","state":"To do"}
 {"doc":"","grade":"named-only","row":159043,"section":"","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":159044,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"platforms/ip22/cache-error.md#r4600-and-r4700-unknown-irix-applies-the-r4000-layout-to-every-processor","grade":"named-only","row":159045,"section":"R4600 and R4700 (unknown; IRIX applies the R4000 layout to every processor)","state":"To do"}
@@ -36785,7 +36785,7 @@
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":174857,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/dm3/vbob.md#1-the-channel","grade":"named-only","row":174887,"section":"1. The channel","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":174902,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
-{"doc":"devices/divo/video-in.md#8-what-the-shipped-software-leaves-open","grade":"named-only","row":174903,"section":"8. What the shipped software leaves open","state":"To do"}
+{"doc":"devices/dm2/README.md#common-questions-answered","grade":"named-only","row":174903,"section":"Common questions, answered","state":"To do"}
 {"doc":"","grade":"named-only","row":174907,"section":"","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":174908,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"platforms/ip22/cache-error.md#r4600-and-r4700-unknown-irix-applies-the-r4000-layout-to-every-processor","grade":"named-only","row":174909,"section":"R4600 and R4700 (unknown; IRIX applies the R4000 layout to every processor)","state":"To do"}
@@ -42196,7 +42196,7 @@
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":193292,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/dm3/vbob.md#1-the-channel","grade":"named-only","row":193322,"section":"1. The channel","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":193337,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
-{"doc":"devices/divo/video-in.md#8-what-the-shipped-software-leaves-open","grade":"named-only","row":193338,"section":"8. What the shipped software leaves open","state":"To do"}
+{"doc":"devices/dm2/README.md#common-questions-answered","grade":"named-only","row":193338,"section":"Common questions, answered","state":"To do"}
 {"doc":"","grade":"named-only","row":193342,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":193343,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
 {"doc":"platforms/ip22/cache-error.md#r4600-and-r4700-unknown-irix-applies-the-r4000-layout-to-every-processor","grade":"named-only","row":193344,"section":"R4600 and R4700 (unknown; IRIX applies the R4000 layout to every processor)","state":"To do"}
@@ -44752,7 +44752,7 @@
 {"doc":"platforms/ip12/README.md#interrupts","grade":"named-only","row":207256,"section":"Interrupts","state":"To do"}
 {"doc":"","grade":"named-only","row":207264,"section":"","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":207266,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
-{"doc":"devices/divo/video-in.md#8-what-the-shipped-software-leaves-open","grade":"named-only","row":207267,"section":"8. What the shipped software leaves open","state":"To do"}
+{"doc":"devices/dm2/README.md#common-questions-answered","grade":"named-only","row":207267,"section":"Common questions, answered","state":"To do"}
 {"doc":"","grade":"named-only","row":207271,"section":"","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":207272,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"platforms/ip22/cache-error.md#r4600-and-r4700-unknown-irix-applies-the-r4000-layout-to-every-processor","grade":"named-only","row":207273,"section":"R4600 and R4700 (unknown; IRIX applies the R4000 layout to every processor)","state":"To do"}
@@ -49352,7 +49352,7 @@
 {"doc":"platforms/ip12/README.md#interrupts","grade":"named-only","row":224927,"section":"Interrupts","state":"To do"}
 {"doc":"","grade":"named-only","row":224935,"section":"","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":224937,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
-{"doc":"devices/divo/video-in.md#8-what-the-shipped-software-leaves-open","grade":"named-only","row":224938,"section":"8. What the shipped software leaves open","state":"To do"}
+{"doc":"devices/dm2/README.md#common-questions-answered","grade":"named-only","row":224938,"section":"Common questions, answered","state":"To do"}
 {"doc":"","grade":"named-only","row":224942,"section":"","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":224943,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"platforms/ip22/cache-error.md#r4600-and-r4700-unknown-irix-applies-the-r4000-layout-to-every-processor","grade":"named-only","row":224944,"section":"R4600 and R4700 (unknown; IRIX applies the R4000 layout to every processor)","state":"To do"}
@@ -52703,7 +52703,7 @@
 {"doc":"","grade":"named-only","row":240843,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":240844,"section":"","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":240851,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
-{"doc":"devices/divo/video-in.md#8-what-the-shipped-software-leaves-open","grade":"named-only","row":240852,"section":"8. What the shipped software leaves open","state":"To do"}
+{"doc":"devices/dm2/README.md#common-questions-answered","grade":"named-only","row":240852,"section":"Common questions, answered","state":"To do"}
 {"doc":"","grade":"named-only","row":240856,"section":"","state":"To do"}
 {"doc":"devices/mace_timer/README.md#time-stamp-pair-word-order","grade":"named-only","row":240857,"section":"Time stamp pair word order","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"located","row":240858,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Partial"}
@@ -54321,7 +54321,7 @@
 {"doc":"software/firmware/ip35/boot-flash.md#what-the-proms-flasher-says-about-the-fitted-part","grade":"named-only","row":252669,"section":"What the PROM's flasher says about the fitted part","state":"To do"}
 {"doc":"software/firmware/ip35/boot-flash.md#what-the-proms-flasher-says-about-the-fitted-part","grade":"named-only","row":252671,"section":"What the PROM's flasher says about the fitted part","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":252674,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
-{"doc":"devices/divo/video-in.md#8-what-the-shipped-software-leaves-open","grade":"named-only","row":252675,"section":"8. What the shipped software leaves open","state":"To do"}
+{"doc":"devices/dm2/README.md#common-questions-answered","grade":"named-only","row":252675,"section":"Common questions, answered","state":"To do"}
 {"doc":"","grade":"named-only","row":252679,"section":"","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":252680,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"platforms/ip22/cache-error.md#r4600-and-r4700-unknown-irix-applies-the-r4000-layout-to-every-processor","grade":"named-only","row":252681,"section":"R4600 and R4700 (unknown; IRIX applies the R4000 layout to every processor)","state":"To do"}
@@ -59852,7 +59852,7 @@
 {"doc":"software/firmware/ip35/boot-flash.md#what-the-proms-flasher-says-about-the-fitted-part","grade":"named-only","row":273367,"section":"What the PROM's flasher says about the fitted part","state":"To do"}
 {"doc":"software/firmware/ip35/boot-flash.md#what-the-proms-flasher-says-about-the-fitted-part","grade":"named-only","row":273369,"section":"What the PROM's flasher says about the fitted part","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":273372,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
-{"doc":"devices/divo/video-in.md#8-what-the-shipped-software-leaves-open","grade":"named-only","row":273373,"section":"8. What the shipped software leaves open","state":"To do"}
+{"doc":"devices/dm2/README.md#common-questions-answered","grade":"named-only","row":273373,"section":"Common questions, answered","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":273377,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":273378,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
 {"doc":"platforms/ip22/cache-error.md#r4600-and-r4700-unknown-irix-applies-the-r4000-layout-to-every-processor","grade":"named-only","row":273379,"section":"R4600 and R4700 (unknown; IRIX applies the R4000 layout to every processor)","state":"To do"}

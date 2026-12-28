@@ -70,7 +70,7 @@ next write index equals the copy, then re-reads the index and polls up to 200 ti
 "firmware not updating". The index it re-reads is dword `0x14` of the status block at the start of the host's 16 KiB packet
 buffer (section 6), not PCI configuration space (`divo_update_video_status`, `divo_ioctl.o` `0x2bec`, its only reader).
 The firmware writes that block from a periodic thread (`divofw` `0x80007010`): clock at `0x00`, stream count at `0x08`, a
-sequence number at `0x10` and at `0x14` the word of its mailbox state that the driver takes as the consumer index. Read as
+counter at `0x10` that goes up by one on every send and at `0x14` the word of its mailbox state that the driver takes as the consumer index. Read as
 the index of the **last consumed** slot the full rule is consistent: the ring is full when the board is 31 slots behind.
 SE for both sides, I for the direction convention. No packet updates the driver's copy (section 6), so a stand-in must
 write dword `0x14`.
@@ -91,7 +91,7 @@ Word layout (bit 63 is the top). The opcode is the top six bits:
 | `0x11` | read halfword | as above, address must be even or the reply code is 14; no host caller shown | established (F), from the firmware's handler only |
 | `0x12` | read word (`0x4800...`) | as above, address must be 4-byte aligned or the reply code is 14 | established (F width, alignment), SE (shape) |
 | `0x20` | block send (private ioctl `0x64767320`) | bits 57:51 word count (at most 127), bits 50:49 scratch slot, bits 40:0 and 47:41 DMA address of a block of command words | SE |
-| `0x23`, `0x25`, `0x27`, `0x28` | micro-store load (ioctl `0x64767321`) | DMA address of a block of packer or FPGA data, byte count up to 2 KiB; no other opcode is accepted | SE |
+| `0x23`, `0x25`, `0x27`, `0x28` | micro-store load (ioctl `0x64767321`) | DMA address of a block of packer or FPGA data and a length in 32-bit words (the driver refuses more than 2,048 bytes, `divo_ioctl.o` `0x106c`..`0x1088`); no other opcode is accepted | SE |
 
 The 40-bit DMA address field is `address >> 7` in bits 40:0 and `address >> 56` in bits 47:41; the buffers are 128-byte
 aligned. SE.
@@ -191,7 +191,7 @@ takes a pipe number returns `EINVAL` for a value other than 0 or 1.
 | `0x64767322` | get next event (`0x98` bytes; returns `EAGAIN`-style when empty) | 152 bytes | SE |
 | `0x64767323` | set event mask (the mask is OR-ed with `0x80`, then sent as a mailbox control word) | 16 bytes | SE |
 | `0x64767324` | flush the event queue | 16 bytes | SE |
-| `0x64767325`, `0x64767326` | DMA pool and fifo attach, transfer management | 32 bytes | I (the handlers were read as calls into the shared media-streaming layer, not in detail) |
+| `0x64767325`, `0x64767326` | DMA pool and fifo attach, transfer management | 144 and 32 bytes ([README.md](README.md#6-product-start-up-beyond-the-list-inferno-46)) | I (the handlers were read as calls into the shared media-streaming layer, not in detail) |
 | `0x64767328`, `0x64767329` | frame counter and UST/MSC pair | | I |
 | `0x64767332` to `0x64767338`, `0x6476733a` | diagnostic reads and writes at a window offset (16, 32 and 64-bit) | 24 bytes | SE |
 | `0x6d687767` | the ioconfig command: assigns the controller number, links the board under `/hw/video/divo` | | SE |
