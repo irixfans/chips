@@ -1,10 +1,13 @@
 # Bedrock internal crossbar (XB)
 
 The crossbar is the switch inside the Bedrock node controller that connects its units to one another. It is
-an 8-input, 6-output switch. The crossbar at crosstalk widget 0 is the XBridge's, not this one (see
+an 8-input, 6-output switch that also arbitrates and does some error handling (Origin 3000 System Architecture,
+108-0240-002, page 2-11; established). The eight units with a slow-grant period (PI0, PI1, MP0, MP1, MMQ, NI, II,
+LB) match the eight inputs, and the processor, memory, network, I/O and local block units (PI0, PI1, MD, NI, II,
+LB) the six outputs (inferred). The crossbar at crosstalk widget 0 is the XBridge's, not this one (see
 [bridge-family.md](../bridge/family.md)).
 
-**Mode: no-spec.** No specification is held here. The shipped IP35 PROM writes the parameters register, the PROM and the kernel write the clear registers, and both read error records (see [Software expectations and workarounds](#software-expectations-and-workarounds)). Register names, offsets and field layouts come from the public Linux 2.5.40 SN1 crossbar header (`include/asm-ia64/sn/sn1/hubxb.h` and `hubxb_next.h`, read directly). The header gives no hardware reset and an access direction for few registers, and its layouts and comments are software definitions, so they are **inferred**. Three other sources are rated established as firmware or kernel tables, not as hardware reads: the field lists of seven queue records and the reset values, from the IP35 PROM 6.210 register table (see the reset grades note under Header field masks and registers with no structure); and the first-error type decode and source names, from the IP35 kernel's error-printer tables (see First error). The register list, fields and grades are generated from
+**Mode: no-spec.** No specification is held here. The shipped IP35 PROM writes the parameters register, the PROM and the kernel write the clear registers, and both read error records (see [Software expectations and workarounds](#software-expectations-and-workarounds)). Register names, offsets and field layouts come from the public Linux 2.5.40 SN1 crossbar header (`include/asm-ia64/sn/sn1/hubxb.h` and `hubxb_next.h`, read directly). The header gives no hardware reset and an access direction for few registers, and its layouts and comments are software definitions, so they are **inferred**. Two other sources are rated established as firmware or kernel tables, not as hardware reads: the field lists, access modes and reset values of the IP35 PROM 6.210 register table (see [The PROM register table](#the-prom-register-table)); and the first-error type decode and source names, from the IP35 kernel's error-printer tables (see First error). The register list, fields and grades are generated from
 `devices/bedrock_xb/registers.toml` into [devices/bedrock_xb/registers.md](registers.md).
 
 Reset fetch, the compatibility segment (ckseg1) and the Bedrock node number, as the PROMs and IRIX use them: [platforms/decode-reset-and-kseg1.md](../../platforms/decode-reset-and-kseg1.md).
@@ -22,9 +25,24 @@ The block runs from `0x700000` to `0x700190`, 36 registers, each 64 bits wide (t
 The census dump table (see [devices/bedrock/README.md](../bedrock/README.md)) covers this block as one row,
 `0x700000` to `0x7000a0`, with 21 names. The clear registers and the first-error clear sit outside that row.
 
-The header gives no access direction for most registers. The defs unit records the control and error registers as
-read-write and the clears as write-only, both assumptions from the header's wording. The first-error register is
-read-only because the header says it is not writable. Unknown: whether accesses narrower than 64 bits are accepted and what they return; the header gives only the 64-bit type. A published Bedrock register-access description would settle it; none is held.
+The header gives no access direction for most registers; [the PROM register table](#the-prom-register-table) does:
+control, debug and queue error fields are read-write, every first-error field is read-only and reserved fields are
+read-only. Shipped software reaches the block only with 64-bit `ld` and `sd`. Unknown: whether narrower accesses are
+accepted and what they return; a published Bedrock register-access description would settle it, and none is held.
+
+## The PROM register table
+
+The IP35 PROM 6.210 carries a decode table for the whole block: a 24-byte entry per register from image offset
+`0x161740` to `0x161a88` (name, note, address, first field, field count), and 16-byte field entries (name, top bit,
+bottom bit, access mode, reset flag, reset value) in an array at `0x158460`, names at `0x154850`. It is the layout of
+IRIX's hwreg tables (IRIX source). What it states, established as a firmware table and not a hardware read:
+
+- Field positions for all 36 registers. Where the header gives a layout the two agree bit for bit.
+- Access: `RW` for every control, debug-select and queue error field, `R` for every first-error field and for
+  reserved fields. The note words are all zero.
+- One field the header lacks: bits 3:0 of the NI output record are `RSVD`, `RW`, with no reset flag.
+- The clear entries repeat their base register's field list, down to `R` on the first-error clear, which software
+  writes. Their access modes therefore say nothing about the clear rule.
 
 ## Queue error records
 
@@ -69,6 +87,9 @@ object; whether the shipped kernel connects a handler some other way is not show
 Whether a write of zero to an error record (or of bits outside its defined fields) counts as an error and latches
 the first-error register is unknown: the header says a write to "any" error record sets it and gives no mask rule.
 Hardware-only: no held source settles it.
+
+Unknown: which type code and channel a software write to an error record latches, and what the channel numbers mean;
+hardware-only, no held source settles them.
 
 Unknown: what a premature first-error clear does, which queue's error latches after the recorded one is cleared, and what a queue clear register reads back. The header says nothing about any of them; hardware-only, no held source settles them.
 
@@ -162,8 +183,9 @@ specification, which no held source is. Register tests on the model cannot settl
 
 ## Header field masks and registers with no structure
 
-Rating: established as header definitions only (public Linux 2.5.40 SN1 `hubxb.h`); a defined-field mask does not show
-that reserved bits read zero or that every defined bit is writable. Unknown: whether reserved bits read zero or accept writes; hardware-only, no held source settles it.
+Rating: established as definitions only (public Linux 2.5.40 SN1 `hubxb.h` and the PROM table, which marks reserved
+fields read-only); a mask does not show how the silicon treats the other bits. Unknown: what reserved bits read and
+whether every defined bit is writable; hardware-only, no held source settles it.
 
 - `xb_parms` (`0x700000`): defined mask `0x000f_ffff_ffff_fff1` (lines 280-459).
 - `xb_slow_gnt` (`0x700008`): `0x0000_0000_ffff_ffff`, eight 4-bit period fields. `0xf` means no grants and `0xe` is the
@@ -204,7 +226,8 @@ that reserved bits read zero or that every defined bit is writable. Unknown: whe
 ## Behaviour checklist
 
 The crossbar is internal to the Bedrock: it moves messages between units and has no firmware or driver interface beyond the
-registers above. Also searched as: the Bedrock XB, the "Bedrock crossbar" `hubxb` registers, crossbar queue errors.
+registers above. Also searched as: the Bedrock XB, XB unit, SN1 crossbar, "Bedrock crossbar", the `hubxb` registers,
+`XB_PARMS`, `XB_FIRST_ERROR`, crossbar queue errors, "Local XBar Error".
 
 | Section | Answer |
 |---|---|
@@ -213,10 +236,10 @@ registers above. Also searched as: the Bedrock XB, the "Bedrock crossbar" `hubxb
 | bring-up sequence | The PROM writes the active parameters value ([Reset values](#reset-values)) and the PROM and kernel zero the clear registers ([Clearing](#clearing)) |
 | interrupts | [First error](#first-error) |
 | DMA and descriptor formats | Not applicable: the crossbar switches packets between units and holds no descriptors or DMA engine |
-| byte order | Unknown: whether the crossbar swaps or reorders any byte lanes (the registers are 64-bit control and status words and no source describes data handling); would be settled by a published crossbar specification ([What no source here states](#what-no-source-here-states)) |
+| byte order | Registers are 64-bit words read and written whole by big-endian `ld` and `sd`, with the header's bit numbering (the kernel tests the first-error valid bit as bit 12, `0x13ae0`; established); no register byte-swap mode is known. Traffic through the crossbar is not visible to software (inferred) |
 | error behaviour | [Queue error records](#queue-error-records) and [First error](#first-error); the clear rule is unknown ([Clearing](#clearing)) |
-| timing and ordering | Unknown: arbitration, age, deadlock and tail periods have no stated units or effect ([What no source here states](#what-no-source-here-states)); would be settled by a published crossbar specification |
-| revision differences | Unknown: no revision difference is known for the crossbar; would be settled by a Bedrock revision guide |
+| timing and ordering | The header gives the slow-grant periods as cycles between grant opportunities and the I/O trigger in clocks ([Control registers](#control-registers); inferred). Unknown: the arbitration order and the units and effect of the age, deadlock and tail periods; would be settled by a published crossbar specification |
+| revision differences | No shipped write to the block is conditional on the Bedrock revision: the PROM's parameters and clear writes (`0x6873c`, `0x58890`, `0x68868`) and the kernel's `hub_error_clear` (`0x177ac`) test none (inferred, those routines). Unknown: whether the silicon differs between Bedrock 1.0 and 1.1; would be settled by a Bedrock revision guide |
 | software expectations | [Software expectations and workarounds](#software-expectations-and-workarounds) |
 | pixel formats and arithmetic | Not applicable: the crossbar carries packets, never pixels |
 | algorithms | [Control registers](#control-registers) describes the grant-rate and arbitration parameters; the arbitration algorithm itself is unknown ([What no source here states](#what-no-source-here-states)) |
@@ -227,19 +250,20 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 2968f71f4f19 on 2026-12-24: 5 gaps fixed, 6 hardware-only, 14 model approximations listed below.
+Last read at ec6df4fc47bc on 2026-12-28, against the QEMU `sgi-origami` model at a92743acb4c0: 5 gaps fixed (access
+modes, input and output counts, byte order, revision dependence, type codes), 12 hardware-only, listed below with what
+the model does.
 
-- Hardware reset: parameters and the arbitration trigger take the PROM table values, the rest zero; the page calls the hardware reset unknown.
-- `xb_debug_arb_ctl` resets to zero; the page gives it no reset.
-- Any write to a queue clear register clears that queue, whatever the value; the write rule is unknown.
-- A queue write whose masked value is zero is ignored; whether it latches is unknown.
-- A latched first error gets type 0 and channel 0; both encodings are unknown.
-- Writes keep only the defined bits (the header's, or the PROM table's sibling layout for the seven unstructured records), so reserved bits read zero; the page leaves this unknown.
-- Reads of queue clear registers return zero and log; the page does not say what they return.
-- A first-error clear before its queue error is cleared is ignored and logged; hardware response unknown.
-- After a first-error clear, the lowest-address queue still holding an error latches; the page is silent.
-- Debug data, debug arbitration and spew control produce no output (logged); the outputs are unknown.
-- No arbitration, age, deadlock or tail timeouts and no traffic errors; the page calls these unknown.
-- Registers are big-endian 64-bit words with no lane reordering; the page calls byte order unknown.
-- Accesses narrower than 64 bits are rejected; the page calls their behaviour unknown.
-- A queue write ORs its bits into the record; whether the hardware ORs or replaces is unknown.
+- Hardware reset. The model takes the PROM table values and zero for the rest, including `xb_debug_arb_ctl`, for which
+  the table states none.
+- Clear rule. Any write to a queue clear register clears it. All shipped software writes zero, which this satisfies.
+- Whether a write that sets no defined field latches the first error. The model ignores it.
+- Which type and channel a latched error records. The model records 0 and 0, which the kernel prints as "Unknown".
+- What reserved bits read. The model keeps only defined bits, so they read zero.
+- Bits 3:0 of the NI output record, `RW` in the PROM table only. The model drops them.
+- What a clear register reads. The model returns zero and logs.
+- A first-error clear before its queue record is cleared. The model ignores and logs it.
+- Which error latches after a first-error clear. The model takes the lowest-address record still set.
+- Whether a write to an error record ORs or replaces. The model ORs.
+- Accesses narrower than 64 bits. The model rejects them.
+- Arbitration, age, deadlock and tail timeouts, errors from traffic and the debug outputs. The model has none.

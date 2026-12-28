@@ -1,7 +1,7 @@
 """generated from devices/bedrock_xb/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 126a9c28e5714cd8e6e438b76edb6495874e467c43fa20cc0769e31adf831e07
+input sha256 b4d1f32df9f1ee05298145541ef03fdb35b777379e255e4452f910c19f37524d
 Bedrock internal crossbar (XB) registers outside the census"""
 
 UNIT = 'bedrock_xb'
