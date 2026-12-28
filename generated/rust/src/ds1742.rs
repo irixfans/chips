@@ -1,13 +1,13 @@
 // @generated from devices/ds1742/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 021ab9d75ef46e191f89921c6e8c43be9794fb8875320844b37489ac025ca858
+// input sha256 0d1ed9886aa8b05da30e111120fc15314c7b4a106e7ed80a8228619de109b063
 // Dallas DS1742W nonvolatile timekeeping RAM (3.3 V, 2 KiB; fitted on a Fuel board, where its role is disputed)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
 #![cfg_attr(rustfmt, rustfmt_skip)]
 
-/// Battery-backed RAM below the clock bytes. The sources give no RAM count and no layout inside it. The 2,040 is inferred from the clock placement, not s (inferred)
+/// Battery-backed RAM below the clock bytes. The part defines no layout inside it; the device README gives the layout the Fuel L1 firmware keeps there. (established)
 pub mod ram {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x0;
