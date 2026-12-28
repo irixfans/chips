@@ -47,16 +47,28 @@ read in full:
   register literal (the node picked by a shift of 33), then reads that word back until bit 1 is set (five reads, then
   `us_delay` with its fourth argument, repeated) and returns bit 0. Established. Inferred: the word at +0x78 is a clock
   rate in hertz and the two fields are timing counts of the Hub's MicroLAN (serial-number chip) interface, from the divisor and
-  from bit 1 being waited on as "done" and bit 0 returned as "data". The PROM also reads +0x78 (at `0x1fc6b64c`) and treats it as
-  the hub frequency. A 200 MHz hub gives 200,000,000 / 1,000,000 / 2 - 1 = 99, which is the value in both divider fields of
-  the local block's MicroLAN reset word `0x31e300002` (PROM table), so the word is the hub clock in hertz (inferred; the
-  flash configuration block is its likely source). Unknown: who writes the word at +0x78 (it is read from the boot space of a
-  node; all 11 boot-space sites in the held binaries are loads, so the writer is outside them; see Open).
-- `cpuprom_detailed_inventory_info_add` (`hubspc.o`) copies the words at boot space +0xa0 and +0xa4 into an inventory
-  record; the contents are firmware-supplied and unknown (the Hub page, `hubspc.o` routines).
+  from bit 1 being waited on as "done" and bit 0 returned as "data". The word at +0x78 is the hub clock in hertz (next item).
+  A 200 MHz hub gives 200,000,000 / 1,000,000 / 2 - 1 = 99, which is the value in both divider fields of the MicroLAN
+  control's reset word `0x31e300002` (PROM table).
+- The boot-space words the kernel and PROM read are fields of the 80-byte configuration block at flash offset 0x60, so they
+  are flash content, rewritten when the PROM is flashed, not registers of the chip (established: the offsets match the public
+  SN1 header `ip27config.h`, Linux v2.5.40, and the PROM's own copy of the block, see
+  [the configuration block](../../software/firmware/ip35/ip35-board-word-and-config-block.md#2-the-80-byte-configuration-block-and-its-machine-type-field)):
+  `+0x64` processor mode word, `+0x78` hub clock in hertz, `+0x80` real-time clock frequency in hertz (1,250,000), `+0x8c`
+  and `+0x9c` the flash read and write timing settings, `+0xa0` PROM version and `+0xa4` PROM revision.
+- `cpuprom_detailed_inventory_info_add` (`hubspc.o`) copies the words at boot space +0xa0 and +0xa4, the PROM version and
+  revision, into an inventory record (the Hub page, `hubspc.o` routines).
 `per_hub_init`'s store of 15 at `0x9000000030000000` plus the node bits plus `8 * slice + 192` is in the remote register
 space of the header (+0x30000000): a register at offset 0xc0 to 0xd8 of the node's registers, reached through the remote
 alias (established from the header; the register's role is not read).
+
+**Offsets that are not in the census names.** `+0x80` of the register window is the node's UART to the L1, register `r` at
+`+0x80 + 8r`, low byte significant; OpenBSD reaches it through the remote form (established, `sys/arch/sgi/sgi/hub.h` and
+`l1.c`), and its interrupt is bit 4 of pending bank 0 ([the L1 page](../l1/README.md)). Whether the local form answers on
+silicon is unknown; a read of local `+0x80` on an Origin 300 would settle it. The register window is also XIO widget 1. The
+public PI header makes the pending-modify register (`+0x90`) the only pending-register write an I/O-issued write may make,
+checked against I/O protect (established as the header's statement); what other hub registers accept from a crosstalk
+request is unknown, and a Bedrock specification would settle it.
 
 **The boot flash behind the boot space.** The details and sources are in [software/firmware/ip35/boot-flash.md](../../software/firmware/ip35/boot-flash.md); the
 facts a model needs are these.
@@ -73,7 +85,7 @@ facts a model needs are these.
   the written byte, re-reads once when bit `0x20` is set, and fails (-2) if it still differs (`0x1fc12f1c`). A buffered form (`0xaa`, `0x55`,
   `0x25` and the count minus one at the sector, the words, `0x29` at the sector; `0x1fc12c00` to `0x1fc12ca4`) also exists; which routine runs
   for which CFI answer was not traced (inferred: the buffer-size field).
-- The two positions hold independent command state, because the PROM queries position 1 while running from position 0 (established; see the boot-flash page). Whether the local and remote boot spaces share one state is **unknown**: no source says.
+- The two positions hold independent command state (inferred: the PROM queries position 1 while running from position 0, which a shared command state would break). Whether the local and remote boot spaces share one state is **unknown**: no source says.
 - What an absent part answers: **unknown**. The PROM's probe treats any answer without the `QRY` signature as "unknown manufacture/device
   code" (-6); that a missing part answers something other than `QRY` is inferred only. Settled by: a read of an empty position on
   hardware, or a board specification.
@@ -91,6 +103,10 @@ region 6 and region 7 addresses (`HSPEC_BASE 0xc0000b0000000000`, `IO_BASE 0xc00
 small window of widget 1 plus `0x800000` in both views.
 
 ## Register inventory (accesses in the IP35 kernel and boot-directory objects)
+
+Each offset is named, with fields and reset values, in the [unit register maps](#unit-pages-and-answers): `+0x1000000` is the
+local alias of block offset 0, so `+0x1400130` here is I/O interface `0x130` and `+0x1600000` is local block `0x600000`. The
+role column below predates those maps.
 
 Generated by `retools/tools/chips/entries.py`. Offsets are shown as the low 24 bits of the physical address (`+0x1xxxxxx`).
 Access widths: every access in this table is a 64-bit doubleword except where listed. Block membership
@@ -350,17 +366,19 @@ listing labels them with the preceding name): `md_int_block`,
   `install_cpuintr`, `cause_intr_disconnect`: `+0x1000090` write, `+0x1000098` read), clock acknowledge and start
   (`acktmoclock`, `ackkgclock`, `startkgclock`: `+0x1000118` to `+0x1000158`), error interrupt masks
   (`err_int_unblock_mask`, `hubpi_eint_handler`: `+0x1000400` to `+0x10004d0`). `+0x1030100` is read at 91 sites
-  by time-keeping and statistics routines (`callout_time_to_hz`, `bte_copy`, `capture_hub_stats`): a counter
-  or clock (inferred from names). `md_int_block` makes no call and returns no value. It loads the doubleword at
+  by time-keeping and statistics routines (`callout_time_to_hz`, `bte_copy`, `capture_hub_stats`): it is the processor
+  interface's real-time counter ([PI](../bedrock_pi/README.md#real-time-clock-and-profiling), established by offset
+  against the PROM's register table). In the unit maps `+0x1000090` is the pending-modify register and `+0x1000098`
+  pending bank 0. `md_int_block` makes no call and returns no value. It loads the doubleword at
   0x9200000001000000 plus the offset 1032 or 1040, clears bit 24 (`lui 0x100`, then `nor`) and stores it back from
   the delay slot of `jr ra`. The offset is 1040 when bit 0 of the byte at +1320 of the pointer at +8 in the table
   entry is 1, and 1032 when it is 0. That table entry is indexed by the halfword at `lh` offset -15320 from `zero`,
   shifted left 4. On return `v0` still holds the address it used.
 - `+0x1600000` to `+0x1681xxx`, `+0x168e7xx`: `+0x1604200` is read at 58 sites in the inventory table, mostly by timekeeping
   routines (`counter_intr`, `doadjtime`, `init_timebase`), also by router, console and identifier routines (`router_lock`, `uart_init`,
-  `generate_unique_id`). The first draft called it a free-running
-  counter; an audit of 52 sites found each extracting bits 13:4 (the census's field table shows the same mask and shift at all 58) and multiply by five (shift right 4, mask 0x3ff, then
-  `sll 2` and add), which reads as a configuration value such as a clock ratio, not a counter (still inferred);
+  `generate_unique_id`). It is the local block's real-time clock control ([LB](../bedrock_lb/README.md#real-time-clock),
+  established by offset): an audit of 52 sites found each extracting bits 13:4, its maximum-count field, and multiplying
+  by five;
   `+0x1680000` and following: network-interface-like (`ni_reset_port` writes +0x1680008 and +0x1680010;
   `ni_port_down_reset` reads the port status word (census row `0xe80000`, the node-indexed alias of `+0x680000`, site `ni_port_down_reset@1899c`); the words `+0x1680108` to `+0x1680118` are read by `sub_18a24` (census sites `18c68` to `18c90`). `part_discovery` reads a table at `+0x1681000`: its loop bound of 128 entries of 8 bytes, `+0x1681000` to `+0x16813f8`, is inferred from the loop, and the census's sites in that routine show only the first few offsets (`+0x1681000` to `+0x1681018`, and `+0x1682000` to `+0x1682008` in a second loop), the scanner's unrolling of each loop, not a table's extent.
 - `+0x1780008`, `+0x17a0038`: directory translation (`mdir_xlate_addr_*`) and a vector read (`doacvec`).
@@ -383,7 +401,9 @@ listing labels them with the preceding name): `md_int_block`,
 
 ## Access sequences (from the call-site context of each store, inferred unless noted)
 
-**Error clear (`hub_error_clear`; established by audit, read in full, 0x1a0 bytes).** For each of two
+**Error clear (`hub_error_clear`; established by audit, read in full, 0x1a0 bytes).** In the unit maps `+0x1e04048` is the
+local block's error-bits clear, `+0x1e04050` its first error header and `+0x1f00120` onwards the crossbar's queue error
+clears. For each of two
 processor-interface aliases (`+0x1800000` and `+0x1a00000`) it writes all-ones to `+0x400`, `+0x438` and `+0x458`
 and zero to `+0x4c8` and `+0x4d0`. It reads and discards the memory error log registers (`+0x1fc0018`, `+0x1fe0018`,
 `+0x1f80058`, `+0x1fc0028`; a read with a possible clear-on-read effect is inferred, nothing tests the values).
@@ -394,13 +414,17 @@ to 15 registers at `+0x1f00120 + 8i` (i from 0 to 14; the first draft said 14). 
 number shifted left 33.
 
 **Widget reset handshake (`hub_widget_reset`; established by audit, read in full).** `+0x1c00308` is the base of
-eight registers, `+0x1c00308 + 8i`. For i from 0 to 7 it reads the register and skips it unless bit 63 is set and
+eight registers, `+0x1c00308 + 8i`: the I/O interface's table of outstanding PIO reads (`IPRTE0` to `IPRTE7`), and
+`+0x1c00388` is its PIO deallocation register ([II map](../bedrock_ii/registers.md)). For i from 0 to 7 it reads the register and skips it unless bit 63 is set and
 bits 31:24 equal the widget number passed in. For the matching entry it writes zero to that register, writes
 0x10 plus i to the single register `+0x1c00388`, reads `+0x1c00388` back once, and if bit 4 is set reports an
 error through an assertion call; it then goes on with the next i. There is no polling loop (the first draft said
-there was one). The meaning of the registers is unknown.
+there was one). So the routine retires the reads still outstanding to the widget being reset (inferred; bits 31:24 fall in
+the entry's address field, whose bits 27:24 select a small window's widget).
 
-**Node initialisation (`per_hub_init`).** Stores 240 (0xf0) at `+0x1c003a8`, reads `+0x1c00128` and tests bit 13
+**Node initialisation (`per_hub_init`).** The unit maps name these: request buffer management (`+0x1c003a8`), link control
+(`+0x1c00128`), block-engine global control (`+0x1c00200`), CRB timeout and its prescaler (`+0x1c003b8`, `+0x1c003c0`), the
+processor interfaces' CRB timeout scale factor (`+0x38`) and the memory unit's self-test data (`+0x1fa0038`). Stores 240 (0xf0) at `+0x1c003a8`, reads `+0x1c00128` and tests bit 13
 to choose 4 (bit clear) or 8 (bit set) for `+0x1c00200`, writes 0xfffe or 0xfffffe (depending on a global compared with 33) at
 `+0x1c003c0`, 255 at `+0x1c003b8`, and 0x200000 at `+0x1800038` and `+0x1a00038`, zero at `+0x1fa0038` (established by audit, read in full). It also stores
 15 at `0x9000000030000000` plus the node offset plus `8 * slice + 192` for each of the four processor slices
@@ -447,9 +471,9 @@ the same two stores (`0x1fc642d0` to `0x1fc642ec`).
    `he_arcs_restart` (`0xc0000000000413b8`). `prom_autoboot` calls `he_arcs_reboot` (`0xc0000000000413d8`). Both
    call the restart routine at `0xc000000000041240` with 0x0ead0030 (restart) or 0x0ead0040 (reboot).
 4. The restart routine: (a) for each node up to `maxnodes` it stores its argument, OR 0x100 when the panic level word
-   is zero, to `+0x1e08010` of that node (node number shifted left 33; the register is not named in any held source;
-   the value reads as a reason code the next start could read, **inferred**, and no PROM instruction pair that builds
-   `+0x1e08010` was found, so the reader is **unknown**); (b) waits 1,000,000 counts (`us_delay`); (c) if the word at
+   is zero, to `+0x1e08010` of that node (node number shifted left 33). That is local-block scratch 2: the PROM
+   reads it at reset and skips two start-up routines when bits 27:16 hold `0x0ead` and bit 8 is set (established,
+   [LB page](../bedrock_lb/README.md#further-node-number-scratch-and-clock-observations)); (b) waits 1,000,000 counts (`us_delay`); (c) if the word at
    the `reboot_on_panic` symbol equals 2, it opens the L1 and sends request 0x2001 (`elsc_system_reset`); a negative
    result prints "MSC Reset command failed. Doing warm reset" and runs the inline NI reset above; otherwise (d) the master CPU calls
    `ni_reset_port` (or, when the power-off flag is set, `sc_power_down_all` first and waits 3,000,000 counts) and then
@@ -492,7 +516,9 @@ in the IP35 odyssey archive calls it, so the writes seen "during reboot" are the
 **unknown**.
 
 **Wider note.** `softreset n:NODE` in the PROM (strings "Sending soft reset to all CPUs on NASID %d") stores 1 at
-`+0x1e04018` of that node (`0x1fc1c3c0`): a CPU soft reset, not the NI reset. Not otherwise read.
+`+0x1e04018` of that node (`0x1fc1c3c0`): the local block's soft-reset register, not the NI reset. The public header
+says bit 0 resets the Bedrock with a soft reset; the PROM's message calls it a soft reset of the CPUs. Which state survives
+it is unknown.
 
 **Interrupt connect (`intr_connect_level`).** Stores into `+0x1800000` plus an index, ORs a bit into a
 per-CPU mask `1 << level`; the register offsets are indexed and not resolved (inferred from context).
@@ -523,7 +549,7 @@ tables and routine names; they are not specification names.
 |---|---|---|---|---|---|
 | PI `0x040`, `0x048` | CPU present A, B | r | `hub_error_init` | read per PI and combined with the enable word of the same side | inferred |
 | PI `0x050`, `0x058` | CPU enable A, B | r | `hub_error_init`, `save_hub_pi_error` | when the A word is zero the saved pending word has every CPU A bit cleared (mask `0xfffffffaab555555`), when the B word is zero every CPU B bit (mask `0xfffffffd55aaaaaa`) | established |
-| PI `0x400` | error interrupt pending | rw | `hubpi_eint_handler`, `hub_error_clear`, `handle_uncac_buserr`, `save_hub_pi_error` | bits 0 to 34 named below; handler writes the one bit it handled; `hub_error_clear` writes all ones | established (bits; that a write of one clears is inferred) |
+| PI `0x400` | error interrupt pending | rw | `hubpi_eint_handler`, `hub_error_clear`, `handle_uncac_buserr`, `save_hub_pi_error` | bits 0 to 34 named below; handler writes the one bit it handled; `hub_error_clear` writes all ones | established (bits; write-one-to-clear from the public SN1 header `hubpi.h`) |
 | PI `0x408`, `0x410` | error interrupt mask A, B | rw | `hubpi_eint_handler`, `hub_error_init` | handler ANDs pending with the mask of its own CPU side (side from bit 0 of a per-CPU slice byte); init stores fatal or miscellaneous masks and clears bit 21 in A and bit 20 in B | established |
 | PI `0x418`, `0x420` | error spool address A, B | r | `hub_error_init`, `show_hub_pi_err` | read per side and kept in the per-node record; `show_hub_pi_err` walks 8-byte entries from it | inferred |
 | PI `0x428` | error spool size | r | `hub_error_init`, `show_hub_pi_err` | when nonzero the spool size is `4096 << (value - 1)` bytes | established for the formula the kernel's printer uses. The byte unit is inferred from the pointer wrap in `hubpi_spool_get_next`. The header describes the register as a count of 64-bit entries, and [the PI page](../bedrock_pi/README.md) treats the encoding as inferred, so the unit is unknown. A spool filled from the first entry, then a read of `0x418` after it wraps, would settle it |
@@ -543,6 +569,11 @@ tables and routine names; they are not specification names.
 | II `0x408 + 0x20i` | CRB entry B | r | same | bits 32:30 and 41:40 are compared with constants to tell a BTE entry from a processor one; fields not named in the dump | inferred |
 | II `0x410 + 0x20i` | CRB entry C | r | same | bit 48 chooses which bit of entry B is handed to the BTE handler | inferred |
 | II `0x10000`, `0x20000` | BTE 0, BTE 1 status | r | `save_hub_io_error` | bits 15:0 length in cache lines, bit 16 error | established |
+
+The public SN1 header `hubpi.h` adds (established as its statements): `+0x3f8` is a writable view of the pending register,
+where a read returns every source and a direct write sets or clears every unreserved bit but memory uncorrectable (no
+shipped code writes it); the pending and error status registers are not cleared at reset, and the error stack address and
+size are not reset by a soft reset. Their power-on values are unknown.
 
 Totals: 22 rows, graded **16 established, 6 inferred, 0 unknown**. The sub-items inside established rows that are only inferred or unknown are listed in the open questions.
 
@@ -651,9 +682,9 @@ spurious read response. **Error header 1**: 6:0 command, 18:8 supplemental, 30:2
 ### Interrupts
 
 - **PI error interrupt.** `hub_error_init` connects `hubpi_eint_handler` with `cause_intr_connect(6, handler, 1)`,
-  a table indexed by CPU cause line (the routine refuses 2, 3 and anything above 7). That the line is Cause IP6
-  and that all four pending-bit pairs share it: inferred (the kernel handles the vector in one handler and tests
-  all 35 bits there).
+  a table indexed by CPU cause line (the routine refuses 2, 3 and anything above 7). The public PI header
+  says an unmasked error bit raises the level 6 interrupt (established); that the kernel's line 6 is that interrupt
+  and serves all four pending-bit pairs is inferred (it handles the vector in one handler and tests all 35 bits there).
 - **II error interrupt.** `hubii_eint_init` reserves a level at run time (`intr_heuristic`, name "HUB IO error
   interrupt"), connects `hubii_eint_handler` and stores level, PI side, node and bit 24 in `+0x138`. The level
   number is chosen at run time, but its rule is read. `hubii_eint_init` (`kernel.o` `0x17f08`, read in full) calls
@@ -718,10 +749,10 @@ Rating: established for the kernel's accesses (IRIX 6.5.30 IP35 kernel disassemb
   to the network interface, the processor interface or a mask. Why it reads twice is unknown.
 - What ends the assertion (inferred): if the headers hold, the clear request in dispatch does nothing for bit 62, so
   the line stays asserted for as long as any of bits 52:24 is latched. The only operation on the tolerated path that can
-  end it is the read of port error clear, so whether the interrupt re-enters depends on whether that read clears the
-  latched bits on the chip. The read-to-clear class comes from the public headers and a public port's use of the
-  register, not from a chip specification. If it does clear, a later link reset latches bit 52 again and asserts bit 62
-  again, and nothing in software re-arms it, because the mask was never taken down. Both readings are inferred.
+  end it is the read of port error clear. The public header `hubni.h` says bits 52:24 raise the interrupt and that the port
+  errors register holds the same contents as the clear register but reads non-destructively, so the read of the clear word
+  clears the latch and drops the line (inferred from that wording; not measured). A later link reset then latches bit 52
+  and asserts bit 62 again, and nothing in software re-arms it, because the mask was never taken down.
 - Reset refused by the enable (IRIX expectation inferred; hardware unknown): whether port-error bit 52 latches when a
   link reset arrives with reset enable clear is unknown. The headers call bit 52 "link reset in" and describe the enable
   as letting the link-level protocol reset the chip; neither says what the port-error word shows for a reset the enable
@@ -737,7 +768,7 @@ Rating: established for the kernel's accesses (IRIX 6.5.30 IP35 kernel disassemb
   first reading implies bit 0 reads 0 too, and what bit 0 means on the chip is unknown. The held kernel's partition number
   is always 0, so the second reading is structure only.
 - Unknown: what the chip latches on a refused reset; whether and for how long the surviving hub's port status bit 1
-  drops; whether a read of port error clear clears bits 52:24 and so deasserts pending 1 bit 62. A register specification,
+  drops. A register specification,
   or a trace of a real node whose peer resets its link with the enable cleared, would settle them.
 
 ### Against the public Linux Hub headers (v6.6; reported after the reading above)
@@ -941,8 +972,8 @@ the error status and spool registers whose fields lack a value in the table, the
 message and test registers; the `per_hub_init` and `hub_error_init` stores (above) state what the driver sets, not what the chip powers up with.
 Whether the table's value is what the silicon holds after a real reset is **inferred**, not measured.
 
-**Which set a model takes.** The QEMU manual page for the Bedrock (`docs/system/mips/sgi/hardware/bedrock.rst`) says the public headers give
-almost no reset values and rates most of the model's *inferred*; it cites the PROM table for only a few individual registers and, for the processor interface, says the header states no reset value. The table is the better basis wherever
+**Which set a model takes.** The QEMU manual page for the Bedrock (`docs/system/mips/sgi/hardware/bedrock.rst`) takes the table value for only
+a few registers and otherwise picks its own, which it marks as model choices. The table is the better basis wherever
 it has a value: a model resets each of these 216 registers to the table value and keeps its own choice, rated *inferred*, only for the
 registers the table leaves unknown. The table value is a firmware-supplied expectation, not a silicon read, so a measurement overrides it. Example: PI `+0x38` (request-buffer scale factor) is `0x64` in the table, and the model resets it to the same value (the manual page cites the table for it).
 
@@ -965,19 +996,18 @@ runs would settle the rest.
 Each item has its entry in [questions/README.md](../../questions/README.md). All need a Bedrock register specification or a hardware
 read unless a route is named.
 
-- Block boundaries and indexed families: that the unit labels in the walk table are the hardware's blocks, and the node or block index
-  many accesses add (the scan does not follow it). Route: read the index arithmetic of the indexed sites; then a specification.
-- Boot-space words `+0x78`, `+0xa0` and `+0xa4` (see the `window-18` space): who writes them and what `+0xa0` and `+0xa4` hold.
-  The census finds 11 boot-space sites in the held binaries and every one is a load (the PROM reads `+0x78` at `0x1fc6b64c`
-  and `+0x9c` at `0x1fc00b8c`; the kernel reads `+0xa0` and `+0xa4`), so no held routine stores them and the writer is outside
-  the held set. Route: the node-board or system-controller firmware, or a Bedrock specification; neither is held.
+- Indexed accesses: the census does not follow the index many sites add. The public SN1 headers place the blocks (PI at
+  `0x0` and `0x200000`, II `0x400000`, LB `0x600000`, NI `0x680000`, XB `0x700000`, MD `0x780000`) and give each array's
+  count and stride, so a model needs no site index; a site not read in full may still use an index none of them shows.
 - Refused widget read: which error record the silicon latches for a read no widget answers (see the error registers).
 - Error status clear: what a second error does to a status word whose valid bit is still set beyond the overrun bit, and whether a
   read of a clear address has any effect.
 - Pending bits 29 to 34: what raises them beyond their names.
 - Protection violations: the status 0 type or CRB error code a memory or widget protection violation produces (see "What sets each bit").
-- Error spool: that the hardware writes the entries (inferred), and the entry layout beyond the kernel's printer.
-- Performance registers (`+0x40200` to `+0x40210`, `+0x50200` to `+0x50210`): fields and reset values.
+- Error spool: the header says errors are spooled to local memory (established as its statement); the entry layout beyond
+  the kernel's printer is not held.
+- Performance registers (`+0x40200` to `+0x40210`, `+0x50200` to `+0x50210`): the control layout is on the PI page; the
+  events, mode encodings and control reset values are unknown.
 
 ## Unit pages and answers
 
@@ -1039,15 +1069,40 @@ Checklist: complete
 
 ## Cold read
 
-Last read at cb5c97047cc0 on 2026-12-24: 12 gaps fixed, 11 hardware-only, 10 model approximations listed below.
+Last read at 96fc80311391 on 2026-12-28: 13 gaps fixed, 9 hardware-only, 15 model approximations listed below.
 
-- PI performance registers (`+0x40200` to `+0x40210`, `+0x50200` to `+0x50210`) reset to 0; of these, the page gives a PROM table reset of 0 only for the counters `+0x40208` and `+0x40210`, and the page says the control registers' reset is unknown.
-- PI error pending, status and error-stack address and size words are kept across every reset; the page says their power-on values are unknown.
-- Reads of the PI clear aliases (`+0x438`, `+0x448`, `+0x458`, `+0x468`) return the status word and leave it set; the page leaves a read's effect unknown.
-- A write to the PI alias `+0x3f8` replaces the pending bits, all but bit 24, with the written value; the page says what the alias is for is unknown.
-- Reads of the port error clear word `+0x680120` return the error word and clear it; the page leaves whether a read clears bits 52:24 unknown.
-- Port errors `+0x680100` reset to 0 and writes store the value under the field mask; the page says boot does not constrain the reset value.
-- Port status bit 0 reads 1 on a port with no cable; the page leaves the meaning of bit 0 unknown.
-- A port reset (bit 1 of `+0x680008`) sends a warm reset over the cable: a peer with reset enable set resets, one with it clear latches port error bit 52; the page leaves the effect on the far end unknown.
-- Boot flash: both 8 MB positions are CFI parts with the CFI device's default identifiers; the page leaves the fitted parts unknown.
-- Boot flash: the local and remote boot spaces share each position's command state; the page says no source settles it.
+Read against the QEMU model (`sgi-origami` `a92743acb4c0`: `sgi-bedrock.c`, `sgi-bedrock-flash.c`, the NI unit and the
+Bedrock manual page); each unit page has its own cold read for its registers. The fixes: the boot-space words are the
+flash configuration block, the restart word's register is scratch 2, the registers behind the widget reset, node
+initialisation, error clear, soft reset and the two timekeeping offsets are named, `+0x3f8` and what survives reset come
+from the public header, the L1 UART and crosstalk access are placed, and the port error clear, flash independence,
+manual-page and open-question statements are corrected.
+
+Hardware-only gaps, each needing a Bedrock specification or a read on a node controller: power-on values of the registers
+the PROM table leaves out; what a read of a status clear alias does; which error record or CRB code a refused or
+unanswered access latches; which error bits and pending bits beyond their names are raised by what; the network
+interface's latch and link behaviour on a refused or peer reset; what a local or soft reset reaches (XIO widgets, L1,
+routers) and what survives it; whether a write to a memory configuration or node number affects accesses in flight; the
+performance events and modes; and the fitted flash parts, their decode and whether both boot spaces share command state.
+
+Model approximations:
+
+- PI performance registers reset to 0; the page leaves the control registers' reset unknown.
+- PI error pending, status and error-stack words start at 0 at power-on; the page says those values are unknown.
+- Reads of the PI clear aliases (`+0x438`, `+0x448`, `+0x458`, `+0x468`) return the status word and leave it set.
+- Port errors `+0x680100` reset to 0, and a write stores the value under the field mask.
+- Port status bit 0 reads 1 on a port with no cable fitted; the page leaves bit 0's meaning unknown.
+- A warm reset sent over the cable resets a peer with reset enable set and latches port error bit 52 on one with it clear.
+- Local reset is not gated by reset enable, and the soft-reset bit does the same as it.
+- A reset whose set is every powered compute node resets the whole machine, routers and L1s included; a smaller one
+  restarts each node with its units and its own XBridge cold.
+- A crosstalk write reaches only the two pending-modify registers; every other hub register access from XIO fails.
+- The L1 UART answers in the local form of the register window as well as the remote one.
+- Boot flash: both 8 MB positions are CFI parts with the emulator's default identifiers.
+- Boot flash: local and remote boot spaces share each position's command state.
+- Boot flash: only 64-bit stores of a 16-bit value are accepted (the patent also describes byte writes), and reads outside
+  the two 8 MB positions fail.
+- The reset and high views of the PROM end 4 MiB above the reset vector.
+- Under emulation the processors are halted at five points of the PROM's early start-up (reset barrier on scratch 1,
+  counter zeroing, the pair liveness post and the presence publication) so they stay in the order hardware gets from
+  starting on one clock edge.
