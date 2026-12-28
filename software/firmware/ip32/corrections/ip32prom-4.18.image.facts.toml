@@ -8657,3 +8657,7851 @@ address = "0xbfc089c4"
 name = "cache_test_driver"
 confidence = 40
 why = "prints a banner, loops over cache lines calling sub_bfc08acc and compares 8-byte patterns"
+
+[[data]]
+segment = "firmware"
+address = "0x8104bcb0"
+size = "0x4"
+type = "char[4]"
+name = "str_8104bcb0"
+why = "NUL-terminated strings, read a byte at a time"
+
+[[data]]
+segment = "firmware"
+address = "0x8104d264"
+size = "0x8"
+type = "char[8]"
+name = "str_8104d264"
+why = "NUL-terminated strings, read a byte at a time"
+
+[[data]]
+segment = "firmware"
+address = "0x8104ed4c"
+size = "0x8"
+type = "char[8]"
+name = "str_8104ed4c"
+why = "NUL-terminated strings, read a byte at a time"
+
+[[data]]
+segment = "firmware"
+address = "0x8104edb1"
+size = "0x2"
+type = "char[2]"
+name = "str_8104edb1"
+why = "NUL-terminated strings, read a byte at a time"
+
+[[data]]
+segment = "firmware"
+address = "0x81050efd"
+size = "0x23"
+type = "char[35]"
+name = "tape_densities_81050efd"
+why = "never read: no instruction found that loads these; the tape type table points into them"
+
+[[data]]
+segment = "firmware"
+address = "0x8105150c"
+size = "0xe4"
+type = "char[228]"
+name = "reloc_howto_8105150c"
+why = "6-byte relocation records; elf_relocate_section and relocate_section load them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x81052180"
+size = "0xe4"
+type = "char[228]"
+name = "reloc_howto_81052180"
+why = "6-byte relocation records; elf_relocate_section and relocate_section load them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x81054250"
+size = "0x8"
+type = "unsigned int[2]"
+name = "command_end_81054250"
+why = "last entry of the command table ahead of it, whose fields are loaded as words"
+
+[[data]]
+segment = "firmware"
+address = "0x81054258"
+size = "0x4"
+type = "void *"
+name = "command_end_81054258"
+why = "last entry of the command table ahead of it, whose fields are loaded as words"
+
+[[data]]
+segment = "firmware"
+address = "0x8105425c"
+size = "0x4"
+type = "unsigned int"
+name = "command_end_8105425c"
+why = "last entry of the command table ahead of it, whose fields are loaded as words"
+
+[[data]]
+segment = "firmware"
+address = "0x81054320"
+size = "0x4"
+type = "unsigned int"
+name = "if_entry_81054320"
+why = "word field of the interface table entry at 0x81054310; its other fields are loaded with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81054324"
+size = "0x4"
+type = "void *"
+name = "if_entry_81054324"
+why = "points to a string; field of the interface table entry at 0x81054310"
+
+[[data]]
+segment = "firmware"
+address = "0x81054c48"
+size = "0x2"
+type = "char[2]"
+name = "i2c_addr_81054c48"
+why = "I2C device addresses; mvpi2c_write_byte loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x81054d68"
+size = "0x2"
+type = "char[2]"
+name = "i2c_addr_81054d68"
+why = "I2C device addresses; mvpi2c_write_byte loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x81054d78"
+size = "0x8"
+type = "unsigned int[2]"
+name = "after_i2c_81054d78"
+why = "two words after the second I2C address table entry, typed as before"
+
+[[data]]
+segment = "firmware"
+address = "0x81055448"
+size = "0x4"
+type = "void *"
+name = "env_rule_81055448"
+why = "entries of the table at 0x81055438, whose three fields _setenv loads with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x8105544c"
+size = "0x4"
+type = "unsigned int"
+name = "env_rule_8105544c"
+why = "entries of the table at 0x81055438, whose three fields _setenv loads with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81055454"
+size = "0x4"
+type = "void *"
+name = "env_rule_81055454"
+why = "entries of the table at 0x81055438, whose three fields _setenv loads with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81055458"
+size = "0x4"
+type = "unsigned int"
+name = "env_rule_81055458"
+why = "entries of the table at 0x81055438, whose three fields _setenv loads with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81055460"
+size = "0x8"
+type = "unsigned int[2]"
+name = "env_rule_81055460"
+why = "entries of the table at 0x81055438, whose three fields _setenv loads with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x8105546c"
+size = "0x8"
+type = "unsigned int[2]"
+name = "env_rule_8105546c"
+why = "entries of the table at 0x81055438, whose three fields _setenv loads with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81055478"
+size = "0x14"
+type = "unsigned int[5]"
+name = "env_rule_81055478"
+why = "entries of the table at 0x81055438, whose three fields _setenv loads with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81058bd0"
+size = "0xc"
+type = "unsigned int[3]"
+name = "reg_desc_81058bd0"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81058be0"
+size = "0x10"
+type = "unsigned int[4]"
+name = "reg_desc_81058be0"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81058bf4"
+size = "0x10"
+type = "unsigned int[4]"
+name = "reg_desc_81058bf4"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81058c08"
+size = "0x10"
+type = "unsigned int[4]"
+name = "reg_desc_81058c08"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81058c1c"
+size = "0x10"
+type = "unsigned int[4]"
+name = "reg_desc_81058c1c"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81058c30"
+size = "0x10"
+type = "unsigned int[4]"
+name = "reg_desc_81058c30"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81058c44"
+size = "0x10"
+type = "unsigned int[4]"
+name = "reg_desc_81058c44"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81058c58"
+size = "0x10"
+type = "unsigned int[4]"
+name = "reg_desc_81058c58"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81058c6c"
+size = "0x10"
+type = "unsigned int[4]"
+name = "reg_desc_81058c6c"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81058c84"
+size = "0x4"
+type = "void *"
+name = "reg_desc_81058c84"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81058c88"
+size = "0x8"
+type = "unsigned int[2]"
+name = "reg_desc_81058c88"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81058c94"
+size = "0x10"
+type = "unsigned int[4]"
+name = "reg_desc_81058c94"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81058ca8"
+size = "0x10"
+type = "unsigned int[4]"
+name = "reg_desc_81058ca8"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81058cbc"
+size = "0x10"
+type = "unsigned int[4]"
+name = "reg_desc_81058cbc"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81058cd4"
+size = "0x4"
+type = "void *"
+name = "reg_desc_81058cd4"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81058ce4"
+size = "0x10"
+type = "unsigned int[4]"
+name = "reg_desc_81058ce4"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81058cf8"
+size = "0x10"
+type = "unsigned int[4]"
+name = "reg_desc_81058cf8"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81058d0c"
+size = "0x10"
+type = "unsigned int[4]"
+name = "reg_desc_81058d0c"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81058ec4"
+size = "0x8"
+type = "unsigned int[2]"
+name = "reg_desc_81058ec4"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81058ecc"
+size = "0x4"
+type = "void *"
+name = "reg_desc_81058ecc"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81058ed0"
+size = "0x4"
+type = "void *"
+name = "reg_desc_81058ed0"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81058ed4"
+size = "0xc"
+type = "unsigned int[3]"
+name = "reg_desc_81058ed4"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81058ee0"
+size = "0x4"
+type = "void *"
+name = "reg_desc_81058ee0"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81058ee4"
+size = "0x4"
+type = "void *"
+name = "reg_desc_81058ee4"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81058ee8"
+size = "0x18"
+type = "unsigned int[6]"
+name = "reg_desc_81058ee8"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81058f00"
+size = "0x4"
+type = "unsigned int"
+name = "reg_desc_81058f00"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81058f08"
+size = "0x4"
+type = "unsigned int"
+name = "reg_desc_81058f08"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81058f10"
+size = "0x4"
+type = "unsigned int"
+name = "reg_desc_81058f10"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81058f98"
+size = "0x8"
+type = "unsigned int[2]"
+name = "reg_desc_81058f98"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81058fa0"
+size = "0x4"
+type = "void *"
+name = "reg_desc_81058fa0"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81058fa4"
+size = "0x10"
+type = "unsigned int[4]"
+name = "reg_desc_81058fa4"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81058fb4"
+size = "0x4"
+type = "unsigned int"
+name = "reg_desc_81058fb4"
+why = "register field description word; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81058fb8"
+size = "0x4"
+type = "void *"
+name = "reg_desc_81058fb8"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81058fbc"
+size = "0x18"
+type = "unsigned int[6]"
+name = "reg_desc_81058fbc"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81058fd4"
+size = "0x8"
+type = "unsigned int[2]"
+name = "reg_desc_81058fd4"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81058fe0"
+size = "0x4"
+type = "void *"
+name = "reg_desc_81058fe0"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81058ffc"
+size = "0x8"
+type = "unsigned int[2]"
+name = "reg_desc_81058ffc"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x8105900c"
+size = "0xc"
+type = "unsigned int[3]"
+name = "reg_desc_8105900c"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81059018"
+size = "0x4"
+type = "void *"
+name = "reg_desc_81059018"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x8105901c"
+size = "0x4"
+type = "void *"
+name = "reg_desc_8105901c"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81059038"
+size = "0x8"
+type = "unsigned int[2]"
+name = "reg_desc_81059038"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81059040"
+size = "0x4"
+type = "void *"
+name = "reg_desc_81059040"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81059044"
+size = "0x4"
+type = "void *"
+name = "reg_desc_81059044"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81059048"
+size = "0xc"
+type = "unsigned int[3]"
+name = "reg_desc_81059048"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81059054"
+size = "0x4"
+type = "void *"
+name = "reg_desc_81059054"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81059058"
+size = "0x4"
+type = "void *"
+name = "reg_desc_81059058"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81059104"
+size = "0x4"
+type = "unsigned int"
+name = "reg_desc_81059104"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81059108"
+size = "0x4"
+type = "void *"
+name = "reg_desc_81059108"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x8105910c"
+size = "0x4"
+type = "unsigned int"
+name = "reg_desc_8105910c"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81059110"
+size = "0x4"
+type = "void *"
+name = "reg_desc_81059110"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81059114"
+size = "0xc"
+type = "unsigned int[3]"
+name = "reg_desc_81059114"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81059120"
+size = "0x4"
+type = "void *"
+name = "reg_desc_81059120"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81059124"
+size = "0x4"
+type = "unsigned int"
+name = "reg_desc_81059124"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81059128"
+size = "0x4"
+type = "void *"
+name = "reg_desc_81059128"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x8105912c"
+size = "0xc"
+type = "unsigned int[3]"
+name = "reg_desc_8105912c"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81059138"
+size = "0x4"
+type = "void *"
+name = "reg_desc_81059138"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x8105913c"
+size = "0x4"
+type = "unsigned int"
+name = "reg_desc_8105913c"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81059140"
+size = "0x4"
+type = "void *"
+name = "reg_desc_81059140"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81059144"
+size = "0xc"
+type = "unsigned int[3]"
+name = "reg_desc_81059144"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81059150"
+size = "0x4"
+type = "void *"
+name = "reg_desc_81059150"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81059154"
+size = "0x4"
+type = "unsigned int"
+name = "reg_desc_81059154"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81059158"
+size = "0x4"
+type = "void *"
+name = "reg_desc_81059158"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x8105915c"
+size = "0xc"
+type = "unsigned int[3]"
+name = "reg_desc_8105915c"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81059168"
+size = "0x4"
+type = "void *"
+name = "reg_desc_81059168"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x8105916c"
+size = "0x4"
+type = "unsigned int"
+name = "reg_desc_8105916c"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81059170"
+size = "0x4"
+type = "void *"
+name = "reg_desc_81059170"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81059174"
+size = "0xc"
+type = "unsigned int[3]"
+name = "reg_desc_81059174"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81059180"
+size = "0x4"
+type = "void *"
+name = "reg_desc_81059180"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81059184"
+size = "0x4"
+type = "unsigned int"
+name = "reg_desc_81059184"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81059188"
+size = "0x4"
+type = "void *"
+name = "reg_desc_81059188"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x8105918c"
+size = "0xc"
+type = "unsigned int[3]"
+name = "reg_desc_8105918c"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81059198"
+size = "0x4"
+type = "void *"
+name = "reg_desc_81059198"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x8105919c"
+size = "0x4"
+type = "unsigned int"
+name = "reg_desc_8105919c"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x810591a0"
+size = "0x4"
+type = "void *"
+name = "reg_desc_810591a0"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x810591a4"
+size = "0x8"
+type = "unsigned int[2]"
+name = "reg_desc_810591a4"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x8105923c"
+size = "0x4"
+type = "unsigned int"
+name = "reg_desc_8105923c"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81059240"
+size = "0x4"
+type = "void *"
+name = "reg_desc_81059240"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81059244"
+size = "0x4"
+type = "unsigned int"
+name = "reg_desc_81059244"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81059248"
+size = "0x4"
+type = "void *"
+name = "reg_desc_81059248"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x8105924c"
+size = "0xc"
+type = "unsigned int[3]"
+name = "reg_desc_8105924c"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81059258"
+size = "0x4"
+type = "void *"
+name = "reg_desc_81059258"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x8105925c"
+size = "0x4"
+type = "unsigned int"
+name = "reg_desc_8105925c"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81059260"
+size = "0x4"
+type = "void *"
+name = "reg_desc_81059260"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81059264"
+size = "0x8"
+type = "unsigned int[2]"
+name = "reg_desc_81059264"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81059440"
+size = "0x4"
+type = "unsigned int"
+name = "reg_desc_81059440"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81059448"
+size = "0x4"
+type = "unsigned int"
+name = "reg_desc_81059448"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81059450"
+size = "0x4"
+type = "unsigned int"
+name = "reg_desc_81059450"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81059488"
+size = "0x8"
+type = "unsigned int[2]"
+name = "reg_desc_81059488"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81059490"
+size = "0x4"
+type = "void *"
+name = "reg_desc_81059490"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81059494"
+size = "0x4"
+type = "void *"
+name = "reg_desc_81059494"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81059498"
+size = "0x14"
+type = "unsigned int[5]"
+name = "reg_desc_81059498"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x810594ac"
+size = "0x4"
+type = "void *"
+name = "reg_desc_810594ac"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x810594b0"
+size = "0x8"
+type = "unsigned int[2]"
+name = "reg_desc_810594b0"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x810594b8"
+size = "0x4"
+type = "void *"
+name = "reg_desc_810594b8"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x810594bc"
+size = "0x4"
+type = "void *"
+name = "reg_desc_810594bc"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x810594c0"
+size = "0xc"
+type = "unsigned int[3]"
+name = "reg_desc_810594c0"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x810594cc"
+size = "0x4"
+type = "void *"
+name = "reg_desc_810594cc"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x810594d0"
+size = "0x4"
+type = "void *"
+name = "reg_desc_810594d0"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x810594d4"
+size = "0x20"
+type = "unsigned int[8]"
+name = "reg_desc_810594d4"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x810594f4"
+size = "0x4"
+type = "void *"
+name = "reg_desc_810594f4"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x810594f8"
+size = "0x4"
+type = "void *"
+name = "reg_desc_810594f8"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x810594fc"
+size = "0x14"
+type = "unsigned int[5]"
+name = "reg_desc_810594fc"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81059510"
+size = "0x4"
+type = "void *"
+name = "reg_desc_81059510"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81059514"
+size = "0x8"
+type = "unsigned int[2]"
+name = "reg_desc_81059514"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x8105951c"
+size = "0x4"
+type = "void *"
+name = "reg_desc_8105951c"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81059520"
+size = "0x4"
+type = "void *"
+name = "reg_desc_81059520"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x81059524"
+size = "0x18"
+type = "unsigned int[6]"
+name = "reg_desc_81059524"
+why = "register field descriptions and value names; vprf loads every field with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x810596b0"
+size = "0x10"
+type = "char[16]"
+name = "mode_select_810596b0"
+why = "SCSI mode select data, sent to the device as bytes"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a100"
+size = "0x11c"
+type = "unsigned short[142]"
+name = "keycode_map_8105a100"
+why = "key code map; pckm_setupmap copies it and loads halfwords"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a21c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a21c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a220"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a220"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a228"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a228"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a22c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a22c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a234"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a234"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a238"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a238"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a240"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a240"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a244"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a244"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a24c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a24c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a250"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a250"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a258"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a258"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a25c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a25c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a264"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a264"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a268"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a268"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a270"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a270"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a274"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a274"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a27c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a27c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a280"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a280"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a288"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a288"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a28c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a28c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a294"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a294"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a298"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a298"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a2a0"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a2a0"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a2a4"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a2a4"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a2ac"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a2ac"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a2b0"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a2b0"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a2b8"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a2b8"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a2bc"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a2bc"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a2c4"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a2c4"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a2c8"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a2c8"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a2d0"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a2d0"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a2d4"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a2d4"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a2dc"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a2dc"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a2e0"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a2e0"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a2e8"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a2e8"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a2ec"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a2ec"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a2f4"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a2f4"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a2f8"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a2f8"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a300"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a300"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a304"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a304"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a30c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a30c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a310"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a310"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a318"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a318"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a31c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a31c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a324"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a324"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a328"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a328"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a330"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a330"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a334"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a334"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a33c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a33c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a340"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a340"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a348"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a348"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a34c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a34c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a354"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a354"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a358"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a358"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a360"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a360"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a364"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a364"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a36c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a36c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a370"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a370"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a378"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a378"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a37c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a37c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a384"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a384"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a388"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a388"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a390"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a390"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a394"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a394"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a39c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a39c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a3a0"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a3a0"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a3a8"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a3a8"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a3ac"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a3ac"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a3b4"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a3b4"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a3b8"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a3b8"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a3c0"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a3c0"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a3c4"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a3c4"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a3cc"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a3cc"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a3d0"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a3d0"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a3d8"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a3d8"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a3dc"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a3dc"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a3e4"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a3e4"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a3e8"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a3e8"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a3f0"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a3f0"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a3f4"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a3f4"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a3fc"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a3fc"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a400"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a400"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a408"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a408"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a40c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a40c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a414"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a414"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a418"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a418"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a420"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a420"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a424"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a424"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a42c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a42c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a430"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a430"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a438"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a438"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a43c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a43c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a444"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a444"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a448"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a448"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a450"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a450"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a454"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a454"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a45c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a45c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a460"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a460"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a468"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a468"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a46c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a46c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a474"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a474"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a478"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a478"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a480"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a480"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a484"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a484"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a48c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a48c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a490"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a490"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a498"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a498"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a49c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a49c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a4a4"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a4a4"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a4a8"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a4a8"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a4b0"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a4b0"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a4b4"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a4b4"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a4bc"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a4bc"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a4c0"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a4c0"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a4c8"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a4c8"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a4cc"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a4cc"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a4d4"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a4d4"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a4d8"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a4d8"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a4e0"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a4e0"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a4e4"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a4e4"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a4ec"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a4ec"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a4f0"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a4f0"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a4f8"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a4f8"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a4fc"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a4fc"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a504"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a504"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a508"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a508"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a510"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a510"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a514"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a514"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a51c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a51c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a520"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a520"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a528"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a528"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a52c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a52c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a534"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a534"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a538"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a538"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a540"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a540"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a544"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a544"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a54c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a54c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a550"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a550"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a558"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a558"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a55c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a55c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a564"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a564"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a568"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a568"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a570"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a570"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a574"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a574"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a57c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a57c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a580"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a580"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a588"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a588"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a58c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a58c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a594"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a594"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a598"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a598"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a5a0"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a5a0"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a5a4"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a5a4"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a5ac"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a5ac"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a5b0"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a5b0"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a5b8"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a5b8"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a5bc"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a5bc"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a5c4"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a5c4"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a5c8"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a5c8"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a5d0"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a5d0"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a5d4"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a5d4"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a5dc"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a5dc"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a5e0"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a5e0"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a5e8"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a5e8"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a5ec"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a5ec"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a5f4"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a5f4"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a5f8"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a5f8"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a600"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a600"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a604"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a604"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a60c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a60c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a610"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a610"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a618"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a618"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a61c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a61c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a624"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a624"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a628"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a628"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a630"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a630"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a634"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a634"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a63c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a63c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a640"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a640"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a648"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a648"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a64c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a64c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a654"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a654"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a658"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a658"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a660"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a660"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a664"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a664"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a66c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a66c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a670"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a670"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a678"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a678"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a67c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a67c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a684"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a684"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a688"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a688"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a690"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a690"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a694"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a694"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a69c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a69c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a6a0"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a6a0"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a6a8"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a6a8"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a6ac"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a6ac"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a6b4"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a6b4"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a6b8"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a6b8"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a6c0"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a6c0"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a6c4"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a6c4"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a6cc"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a6cc"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a6d0"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a6d0"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a6d8"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a6d8"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a6dc"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a6dc"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a6e4"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a6e4"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a6e8"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a6e8"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a6f0"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a6f0"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a6f4"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a6f4"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a6fc"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a6fc"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a700"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a700"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a708"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a708"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a70c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a70c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a714"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a714"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a718"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a718"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a720"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a720"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a724"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a724"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a72c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a72c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a730"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a730"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a738"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a738"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a73c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a73c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a744"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a744"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a748"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a748"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a750"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a750"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a754"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a754"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a75c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a75c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a760"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a760"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a768"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a768"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a76c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a76c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a774"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a774"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a778"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a778"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a780"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a780"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a784"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a784"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a78c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a78c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a790"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a790"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a798"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a798"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a79c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a79c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a7a4"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a7a4"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a7a8"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a7a8"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a7b0"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a7b0"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a7b4"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a7b4"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a7bc"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a7bc"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a7c0"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a7c0"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a7c8"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a7c8"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a7cc"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a7cc"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a7d4"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a7d4"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a7d8"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a7d8"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a7e0"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a7e0"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a7e4"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a7e4"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a7ec"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a7ec"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a7f0"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a7f0"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a7f8"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a7f8"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a7fc"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a7fc"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a804"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a804"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a808"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a808"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a810"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a810"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a814"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a814"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a81c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a81c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a820"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a820"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a828"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a828"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a82c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a82c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a834"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a834"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a838"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a838"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a840"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a840"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a844"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a844"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a84c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a84c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a850"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a850"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a858"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a858"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a85c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a85c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a864"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a864"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a868"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a868"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a870"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a870"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a874"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a874"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a87c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a87c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a880"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a880"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a888"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a888"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a88c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a88c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a894"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a894"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a898"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a898"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a8a0"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a8a0"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a8a4"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a8a4"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a8ac"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a8ac"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a8b0"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a8b0"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a8b8"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a8b8"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a8bc"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a8bc"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a8c4"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a8c4"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a8c8"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a8c8"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a8d0"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a8d0"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a8d4"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a8d4"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a8dc"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a8dc"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a8e0"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a8e0"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a8e8"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a8e8"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a8ec"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a8ec"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a8f4"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a8f4"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a8f8"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a8f8"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a900"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a900"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a904"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a904"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a90c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a90c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a910"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a910"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a918"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a918"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a91c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a91c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a924"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a924"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a928"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a928"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a930"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a930"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a934"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a934"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a93c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a93c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a940"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a940"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a948"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a948"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a94c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a94c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a954"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a954"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a958"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a958"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a960"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a960"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a964"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a964"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a96c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a96c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a970"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a970"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a978"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a978"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a97c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a97c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a984"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a984"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a988"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a988"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a990"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a990"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a994"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a994"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a99c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a99c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a9a0"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a9a0"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a9a8"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a9a8"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a9ac"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a9ac"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a9b4"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a9b4"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a9b8"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a9b8"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a9c0"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a9c0"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a9c4"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a9c4"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a9cc"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a9cc"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a9d0"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a9d0"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a9d8"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a9d8"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a9dc"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a9dc"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a9e4"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a9e4"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a9e8"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a9e8"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a9f0"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a9f0"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a9f4"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105a9f4"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105a9fc"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105a9fc"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aa00"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105aa00"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aa08"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105aa08"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aa0c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105aa0c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aa14"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105aa14"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aa18"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105aa18"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aa20"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105aa20"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aa24"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105aa24"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aa2c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105aa2c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aa30"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105aa30"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aa38"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105aa38"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aa3c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105aa3c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aa44"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105aa44"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aa48"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105aa48"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aa50"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105aa50"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aa54"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105aa54"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aa5c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105aa5c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aa60"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105aa60"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aa68"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105aa68"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aa6c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105aa6c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aa74"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105aa74"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aa78"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105aa78"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aa80"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105aa80"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aa84"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105aa84"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aa8c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105aa8c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aa90"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105aa90"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aa98"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105aa98"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aa9c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105aa9c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aaa4"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105aaa4"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aaa8"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105aaa8"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aab0"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105aab0"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aab4"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105aab4"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aabc"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105aabc"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aac0"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105aac0"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aac8"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105aac8"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aacc"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105aacc"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aad4"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105aad4"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aad8"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105aad8"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aae0"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105aae0"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aae4"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105aae4"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aaec"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105aaec"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aaf0"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105aaf0"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aaf8"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105aaf8"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aafc"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105aafc"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ab04"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ab04"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ab08"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ab08"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ab10"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ab10"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ab14"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ab14"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ab1c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ab1c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ab20"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ab20"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ab28"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ab28"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ab2c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ab2c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ab34"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ab34"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ab38"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ab38"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ab40"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ab40"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ab44"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ab44"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ab4c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ab4c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ab50"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ab50"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ab58"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ab58"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ab5c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ab5c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ab64"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ab64"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ab68"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ab68"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ab70"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ab70"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ab74"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ab74"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ab7c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ab7c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ab80"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ab80"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ab88"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ab88"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ab8c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ab8c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ab94"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ab94"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ab98"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ab98"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aba0"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105aba0"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aba4"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105aba4"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105abac"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105abac"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105abb0"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105abb0"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105abb8"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105abb8"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105abbc"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105abbc"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105abc4"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105abc4"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105abc8"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105abc8"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105abd0"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105abd0"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105abd4"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105abd4"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105abdc"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105abdc"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105abe0"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105abe0"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105abe8"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105abe8"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105abec"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105abec"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105abf4"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105abf4"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105abf8"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105abf8"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ac00"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ac00"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ac04"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ac04"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ac0c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ac0c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ac10"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ac10"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ac18"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ac18"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ac1c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ac1c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ac24"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ac24"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ac28"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ac28"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ac30"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ac30"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ac34"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ac34"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ac3c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ac3c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ac40"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ac40"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ac48"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ac48"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ac4c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ac4c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ac54"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ac54"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ac58"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ac58"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ac60"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ac60"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ac64"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ac64"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ac6c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ac6c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ac70"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ac70"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ac78"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ac78"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ac7c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ac7c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ac84"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ac84"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ac88"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ac88"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ac90"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ac90"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ac94"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ac94"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ac9c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ac9c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aca0"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105aca0"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aca8"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105aca8"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105acac"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105acac"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105acb4"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105acb4"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105acb8"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105acb8"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105acc0"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105acc0"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105acc4"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105acc4"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105accc"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105accc"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105acd0"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105acd0"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105acd8"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105acd8"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105acdc"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105acdc"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ace4"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ace4"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ace8"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ace8"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105acf0"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105acf0"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105acf4"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105acf4"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105acfc"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105acfc"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ad00"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ad00"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ad08"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ad08"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ad0c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ad0c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ad14"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ad14"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ad18"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ad18"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ad20"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ad20"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ad24"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ad24"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ad2c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ad2c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ad30"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ad30"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ad38"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ad38"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ad3c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ad3c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ad44"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ad44"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ad48"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ad48"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ad50"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ad50"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ad54"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ad54"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ad5c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ad5c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ad60"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ad60"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ad68"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ad68"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ad6c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ad6c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ad74"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ad74"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ad78"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ad78"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ad80"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ad80"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ad84"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ad84"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ad8c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ad8c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ad90"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ad90"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ad98"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ad98"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ad9c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ad9c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ada4"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ada4"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ada8"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ada8"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105adb0"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105adb0"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105adb4"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105adb4"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105adbc"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105adbc"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105adc0"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105adc0"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105adc8"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105adc8"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105adcc"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105adcc"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105add4"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105add4"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105add8"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105add8"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ade0"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ade0"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ade4"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ade4"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105adec"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105adec"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105adf0"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105adf0"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105adf8"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105adf8"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105adfc"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105adfc"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ae04"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ae04"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ae08"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ae08"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ae10"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ae10"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ae14"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ae14"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ae1c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ae1c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ae20"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ae20"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ae28"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ae28"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ae2c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ae2c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ae34"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ae34"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ae38"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ae38"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ae40"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ae40"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ae44"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ae44"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ae4c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ae4c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ae50"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ae50"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ae58"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ae58"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ae5c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ae5c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ae64"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ae64"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ae68"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ae68"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ae70"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ae70"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ae74"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ae74"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ae7c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ae7c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ae80"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ae80"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ae88"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ae88"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ae8c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ae8c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ae94"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105ae94"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ae98"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105ae98"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aea0"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105aea0"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aea4"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105aea4"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aeac"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105aeac"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aeb0"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105aeb0"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aeb8"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105aeb8"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aebc"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105aebc"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aec4"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105aec4"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aec8"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105aec8"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aed0"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105aed0"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aed4"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105aed4"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aedc"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105aedc"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aee0"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105aee0"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aee8"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105aee8"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aeec"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105aeec"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aef4"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105aef4"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aef8"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105aef8"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105af00"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105af00"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105af04"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105af04"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105af0c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105af0c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105af10"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105af10"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105af18"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105af18"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105af1c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105af1c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105af24"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105af24"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105af28"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105af28"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105af30"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105af30"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105af34"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105af34"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105af3c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105af3c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105af40"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105af40"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105af48"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105af48"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105af4c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105af4c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105af54"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105af54"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105af58"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105af58"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105af60"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105af60"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105af64"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105af64"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105af6c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105af6c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105af70"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105af70"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105af78"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105af78"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105af7c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105af7c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105af84"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105af84"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105af88"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105af88"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105af90"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105af90"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105af94"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105af94"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105af9c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105af9c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105afa0"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105afa0"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105afa8"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105afa8"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105afac"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105afac"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105afb4"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105afb4"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105afb8"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105afb8"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105afc0"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105afc0"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105afc4"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105afc4"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105afcc"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105afcc"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105afd0"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105afd0"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105afd8"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105afd8"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105afdc"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105afdc"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105afe4"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105afe4"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105afe8"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105afe8"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aff0"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105aff0"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105aff4"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105aff4"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105affc"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105affc"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b000"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b000"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b008"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b008"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b00c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b00c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b014"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b014"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b018"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b018"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b020"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b020"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b024"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b024"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b02c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b02c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b030"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b030"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b038"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b038"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b03c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b03c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b044"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b044"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b048"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b048"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b050"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b050"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b054"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b054"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b05c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b05c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b060"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b060"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b068"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b068"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b06c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b06c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b074"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b074"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b078"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b078"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b080"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b080"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b084"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b084"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b08c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b08c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b090"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b090"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b098"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b098"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b09c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b09c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b0a4"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b0a4"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b0a8"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b0a8"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b0b0"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b0b0"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b0b4"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b0b4"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b0bc"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b0bc"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b0c0"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b0c0"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b0c8"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b0c8"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b0cc"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b0cc"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b0d4"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b0d4"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b0d8"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b0d8"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b0e0"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b0e0"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b0e4"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b0e4"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b0ec"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b0ec"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b0f0"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b0f0"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b0f8"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b0f8"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b0fc"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b0fc"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b104"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b104"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b108"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b108"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b110"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b110"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b114"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b114"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b11c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b11c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b120"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b120"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b128"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b128"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b12c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b12c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b134"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b134"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b138"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b138"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b140"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b140"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b144"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b144"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b14c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b14c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b150"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b150"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b158"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b158"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b15c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b15c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b164"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b164"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b168"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b168"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b170"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b170"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b174"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b174"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b17c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b17c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b180"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b180"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b188"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b188"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b18c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b18c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b194"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b194"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b198"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b198"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b1a0"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b1a0"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b1a4"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b1a4"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b1ac"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b1ac"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b1b0"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b1b0"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b1b8"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b1b8"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b1bc"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b1bc"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b1c4"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b1c4"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b1c8"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b1c8"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b1d0"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b1d0"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b1d4"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b1d4"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b1dc"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b1dc"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b1e0"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b1e0"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b1e8"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b1e8"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b1ec"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b1ec"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b1f4"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b1f4"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b1f8"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b1f8"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b200"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b200"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b204"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b204"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b20c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b20c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b210"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b210"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b218"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b218"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b21c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b21c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b224"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b224"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b228"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b228"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b230"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b230"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b234"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b234"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b23c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b23c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b240"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b240"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b248"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b248"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b24c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b24c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b254"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b254"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b258"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b258"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b260"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b260"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b264"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b264"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b26c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b26c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b270"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b270"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b278"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b278"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b27c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b27c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b284"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b284"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b288"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b288"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b290"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b290"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b294"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b294"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b29c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b29c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b2a0"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b2a0"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b2a8"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b2a8"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b2ac"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b2ac"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b2b4"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b2b4"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b2b8"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b2b8"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b2c0"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b2c0"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b2c4"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b2c4"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b2cc"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b2cc"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b2d0"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b2d0"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b2d8"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b2d8"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b2dc"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b2dc"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b2e4"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b2e4"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b2e8"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b2e8"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b2f0"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b2f0"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b2f4"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b2f4"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b2fc"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b2fc"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b300"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b300"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b308"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b308"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b30c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b30c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b314"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b314"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b318"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b318"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b320"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b320"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b324"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b324"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b32c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b32c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b330"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b330"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b338"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b338"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b33c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b33c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b344"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b344"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b348"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b348"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b350"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b350"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b354"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b354"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b35c"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b35c"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b360"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b360"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b368"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b368"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b36c"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b36c"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b374"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b374"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b378"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b378"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b380"
+size = "0x4"
+type = "unsigned short[2]"
+name = "key_codes_8105b380"
+why = "key entry code and flags; kbd_translate_key loads them with lh"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b384"
+size = "0x8"
+type = "char[8]"
+name = "key_chars_8105b384"
+why = "key entry characters; kbd_translate_key loads them with lbu"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b5f0"
+size = "0x8"
+type = "char[8]"
+name = "scsi_cdb_8105b5f0"
+why = "SCSI command bytes, passed by address to the disk driver"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b5f8"
+size = "0x8"
+type = "char[8]"
+name = "scsi_cdb_8105b5f8"
+why = "SCSI command bytes, passed by address to the disk driver"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b600"
+size = "0x8"
+type = "char[8]"
+name = "scsi_cdb_8105b600"
+why = "SCSI command bytes, passed by address to the disk driver"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b608"
+size = "0x8"
+type = "char[8]"
+name = "scsi_cdb_8105b608"
+why = "SCSI command bytes, passed by address to the disk driver"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b610"
+size = "0x8"
+type = "char[8]"
+name = "scsi_cdb_8105b610"
+why = "SCSI command bytes, passed by address to the disk driver"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b618"
+size = "0x8"
+type = "char[8]"
+name = "scsi_cdb_8105b618"
+why = "SCSI command bytes, passed by address to the disk driver"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b620"
+size = "0x8"
+type = "char[8]"
+name = "scsi_cdb_8105b620"
+why = "SCSI command bytes, passed by address to the disk driver"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b628"
+size = "0x6"
+type = "char[6]"
+name = "scsi_cdb_8105b628"
+why = "SCSI command bytes, passed by address to the disk driver"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b634"
+size = "0x44"
+type = "char[68]"
+name = "unread_8105b634"
+why = "never read: no instruction found that loads these or takes their address"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b690"
+size = "0x4"
+type = "char[4]"
+name = "tape_ids_8105b690"
+why = "tape type entry, 0x44 bytes; tpsctapetype reads it (lbu)"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b694"
+size = "0x18"
+type = "char[24]"
+name = "tape_names_8105b694"
+why = "tape type entry, 0x44 bytes; tpsctapetype reads it (strncmp on the two names)"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b6ac"
+size = "0x4"
+type = "unsigned int"
+name = "tape_modes_8105b6ac"
+why = "tape type entry, 0x44 bytes; tpsctapetype reads it; ctsetup loads its copy with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b6b0"
+size = "0x4"
+type = "void *"
+name = "tape_modes_8105b6b0"
+why = "tape type entry, 0x44 bytes; tpsctapetype reads it; ctsetup loads its copy with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b6b4"
+size = "0x20"
+type = "unsigned int[8]"
+name = "tape_modes_8105b6b4"
+why = "tape type entry, 0x44 bytes; tpsctapetype reads it; ctsetup loads its copy with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b6d4"
+size = "0x4"
+type = "char[4]"
+name = "tape_ids_8105b6d4"
+why = "tape type entry, 0x44 bytes; tpsctapetype reads it (lbu)"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b6d8"
+size = "0x18"
+type = "char[24]"
+name = "tape_names_8105b6d8"
+why = "tape type entry, 0x44 bytes; tpsctapetype reads it (strncmp on the two names)"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b6f0"
+size = "0x4"
+type = "unsigned int"
+name = "tape_modes_8105b6f0"
+why = "tape type entry, 0x44 bytes; tpsctapetype reads it; ctsetup loads its copy with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b6f4"
+size = "0x4"
+type = "void *"
+name = "tape_modes_8105b6f4"
+why = "tape type entry, 0x44 bytes; tpsctapetype reads it; ctsetup loads its copy with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b6f8"
+size = "0x20"
+type = "unsigned int[8]"
+name = "tape_modes_8105b6f8"
+why = "tape type entry, 0x44 bytes; tpsctapetype reads it; ctsetup loads its copy with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b718"
+size = "0x4"
+type = "char[4]"
+name = "tape_ids_8105b718"
+why = "tape type entry, 0x44 bytes; tpsctapetype reads it (lbu)"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b71c"
+size = "0x18"
+type = "char[24]"
+name = "tape_names_8105b71c"
+why = "tape type entry, 0x44 bytes; tpsctapetype reads it (strncmp on the two names)"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b734"
+size = "0x28"
+type = "unsigned int[10]"
+name = "tape_modes_8105b734"
+why = "tape type entry, 0x44 bytes; tpsctapetype reads it; ctsetup loads its copy with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b75c"
+size = "0x4"
+type = "char[4]"
+name = "tape_ids_8105b75c"
+why = "tape type entry, 0x44 bytes; tpsctapetype reads it (lbu)"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b760"
+size = "0x18"
+type = "char[24]"
+name = "tape_names_8105b760"
+why = "tape type entry, 0x44 bytes; tpsctapetype reads it (strncmp on the two names)"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b778"
+size = "0x28"
+type = "unsigned int[10]"
+name = "tape_modes_8105b778"
+why = "tape type entry, 0x44 bytes; tpsctapetype reads it; ctsetup loads its copy with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b7a0"
+size = "0x4"
+type = "char[4]"
+name = "tape_ids_8105b7a0"
+why = "tape type entry, 0x44 bytes; tpsctapetype reads it (lbu)"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b7a4"
+size = "0x18"
+type = "char[24]"
+name = "tape_names_8105b7a4"
+why = "tape type entry, 0x44 bytes; tpsctapetype reads it (strncmp on the two names)"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b7bc"
+size = "0x28"
+type = "unsigned int[10]"
+name = "tape_modes_8105b7bc"
+why = "tape type entry, 0x44 bytes; tpsctapetype reads it; ctsetup loads its copy with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b7e4"
+size = "0x4"
+type = "char[4]"
+name = "tape_ids_8105b7e4"
+why = "tape type entry, 0x44 bytes; tpsctapetype reads it (lbu)"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b7e8"
+size = "0x18"
+type = "char[24]"
+name = "tape_names_8105b7e8"
+why = "tape type entry, 0x44 bytes; tpsctapetype reads it (strncmp on the two names)"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b800"
+size = "0x4"
+type = "unsigned int"
+name = "tape_modes_8105b800"
+why = "tape type entry, 0x44 bytes; tpsctapetype reads it; ctsetup loads its copy with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b804"
+size = "0x4"
+type = "void *"
+name = "tape_modes_8105b804"
+why = "tape type entry, 0x44 bytes; tpsctapetype reads it; ctsetup loads its copy with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b808"
+size = "0x20"
+type = "unsigned int[8]"
+name = "tape_modes_8105b808"
+why = "tape type entry, 0x44 bytes; tpsctapetype reads it; ctsetup loads its copy with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b828"
+size = "0x4"
+type = "char[4]"
+name = "tape_ids_8105b828"
+why = "tape type entry, 0x44 bytes; tpsctapetype reads it (lbu)"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b82c"
+size = "0x18"
+type = "char[24]"
+name = "tape_names_8105b82c"
+why = "tape type entry, 0x44 bytes; tpsctapetype reads it (strncmp on the two names)"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b844"
+size = "0x4"
+type = "unsigned int"
+name = "tape_modes_8105b844"
+why = "tape type entry, 0x44 bytes; tpsctapetype reads it; ctsetup loads its copy with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b848"
+size = "0x4"
+type = "void *"
+name = "tape_modes_8105b848"
+why = "tape type entry, 0x44 bytes; tpsctapetype reads it; ctsetup loads its copy with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b84c"
+size = "0x20"
+type = "unsigned int[8]"
+name = "tape_modes_8105b84c"
+why = "tape type entry, 0x44 bytes; tpsctapetype reads it; ctsetup loads its copy with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b86c"
+size = "0x4"
+type = "char[4]"
+name = "tape_ids_8105b86c"
+why = "tape type entry, 0x44 bytes; tpsctapetype reads it (lbu)"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b870"
+size = "0x18"
+type = "char[24]"
+name = "tape_names_8105b870"
+why = "tape type entry, 0x44 bytes; tpsctapetype reads it (strncmp on the two names)"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b888"
+size = "0x28"
+type = "unsigned int[10]"
+name = "tape_modes_8105b888"
+why = "tape type entry, 0x44 bytes; tpsctapetype reads it; ctsetup loads its copy with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b8b4"
+size = "0x4"
+type = "char[4]"
+name = "tape_ids_8105b8b4"
+why = "tape type entry, 0x44 bytes; tpsctapetype reads it (lbu)"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b8b8"
+size = "0x18"
+type = "char[24]"
+name = "tape_names_8105b8b8"
+why = "tape type entry, 0x44 bytes; tpsctapetype reads it (strncmp on the two names)"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b8d0"
+size = "0x28"
+type = "unsigned int[10]"
+name = "tape_modes_8105b8d0"
+why = "tape type entry, 0x44 bytes; tpsctapetype reads it; ctsetup loads its copy with lw"
+
+[[data]]
+segment = "firmware"
+address = "0x8105b970"
+size = "0x109c"
+type = "unsigned short[2126]"
+name = "font_bits_8105b970"
+why = "glyph bitmap of the first font set up by tx_init_tables; CrmTpDrawbitmap loads halfwords"
+
+[[data]]
+segment = "firmware"
+address = "0x8105f4d4"
+size = "0xa8"
+type = "unsigned short[84]"
+name = "icon_bits_8105f4d4"
+why = "icon bitmaps drawn through CrmTpDrawbitmap, which loads halfwords"
+
+[[data]]
+segment = "firmware"
+address = "0x8105f5b0"
+size = "0x24"
+type = "unsigned short[18]"
+name = "icon_bits_8105f5b0"
+why = "icon bitmaps drawn through CrmTpDrawbitmap, which loads halfwords"
+
+[[data]]
+segment = "firmware"
+address = "0x8105f6f0"
+size = "0x27c"
+type = "unsigned short[318]"
+name = "icon_bits_8105f6f0"
+why = "icon bitmaps drawn through CrmTpDrawbitmap, which loads halfwords"
+
+[[data]]
+segment = "firmware"
+address = "0x8105fc90"
+size = "0x294"
+type = "unsigned short[330]"
+name = "icon_bits_8105fc90"
+why = "icon bitmaps drawn through CrmTpDrawbitmap, which loads halfwords"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff24"
+size = "0x2"
+type = "unsigned short"
+name = "glyph_at_8105ff24"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff26"
+size = "0x4"
+type = "char[4]"
+name = "glyph_box_8105ff26"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff2a"
+size = "0x2"
+type = "unsigned short"
+name = "glyph_step_8105ff2a"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff2c"
+size = "0x2"
+type = "unsigned short"
+name = "glyph_at_8105ff2c"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff2e"
+size = "0x4"
+type = "char[4]"
+name = "glyph_box_8105ff2e"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff32"
+size = "0x2"
+type = "unsigned short"
+name = "glyph_step_8105ff32"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff34"
+size = "0x2"
+type = "unsigned short"
+name = "glyph_at_8105ff34"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff36"
+size = "0x4"
+type = "char[4]"
+name = "glyph_box_8105ff36"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff3a"
+size = "0x2"
+type = "unsigned short"
+name = "glyph_step_8105ff3a"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff3c"
+size = "0x2"
+type = "unsigned short"
+name = "glyph_at_8105ff3c"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff3e"
+size = "0x4"
+type = "char[4]"
+name = "glyph_box_8105ff3e"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff42"
+size = "0x2"
+type = "unsigned short"
+name = "glyph_step_8105ff42"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff44"
+size = "0x2"
+type = "unsigned short"
+name = "glyph_at_8105ff44"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff46"
+size = "0x4"
+type = "char[4]"
+name = "glyph_box_8105ff46"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff4a"
+size = "0x2"
+type = "unsigned short"
+name = "glyph_step_8105ff4a"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff4c"
+size = "0x2"
+type = "unsigned short"
+name = "glyph_at_8105ff4c"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff4e"
+size = "0x4"
+type = "char[4]"
+name = "glyph_box_8105ff4e"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff52"
+size = "0x2"
+type = "unsigned short"
+name = "glyph_step_8105ff52"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff54"
+size = "0x2"
+type = "unsigned short"
+name = "glyph_at_8105ff54"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff56"
+size = "0x4"
+type = "char[4]"
+name = "glyph_box_8105ff56"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff5a"
+size = "0x2"
+type = "unsigned short"
+name = "glyph_step_8105ff5a"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff5c"
+size = "0x2"
+type = "unsigned short"
+name = "glyph_at_8105ff5c"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff5e"
+size = "0x4"
+type = "char[4]"
+name = "glyph_box_8105ff5e"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff62"
+size = "0x2"
+type = "unsigned short"
+name = "glyph_step_8105ff62"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff64"
+size = "0x2"
+type = "unsigned short"
+name = "glyph_at_8105ff64"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff66"
+size = "0x4"
+type = "char[4]"
+name = "glyph_box_8105ff66"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff6a"
+size = "0x2"
+type = "unsigned short"
+name = "glyph_step_8105ff6a"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff6c"
+size = "0x2"
+type = "unsigned short"
+name = "glyph_at_8105ff6c"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff6e"
+size = "0x4"
+type = "char[4]"
+name = "glyph_box_8105ff6e"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff72"
+size = "0x2"
+type = "unsigned short"
+name = "glyph_step_8105ff72"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff74"
+size = "0x2"
+type = "unsigned short"
+name = "glyph_at_8105ff74"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff76"
+size = "0x4"
+type = "char[4]"
+name = "glyph_box_8105ff76"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff7a"
+size = "0x2"
+type = "unsigned short"
+name = "glyph_step_8105ff7a"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff7c"
+size = "0x2"
+type = "unsigned short"
+name = "glyph_at_8105ff7c"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff7e"
+size = "0x4"
+type = "char[4]"
+name = "glyph_box_8105ff7e"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff82"
+size = "0x2"
+type = "unsigned short"
+name = "glyph_step_8105ff82"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff84"
+size = "0x2"
+type = "unsigned short"
+name = "glyph_at_8105ff84"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff86"
+size = "0x4"
+type = "char[4]"
+name = "glyph_box_8105ff86"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff8a"
+size = "0x2"
+type = "unsigned short"
+name = "glyph_step_8105ff8a"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff8c"
+size = "0x2"
+type = "unsigned short"
+name = "glyph_at_8105ff8c"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff8e"
+size = "0x4"
+type = "char[4]"
+name = "glyph_box_8105ff8e"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff92"
+size = "0x2"
+type = "unsigned short"
+name = "glyph_step_8105ff92"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff94"
+size = "0x2"
+type = "unsigned short"
+name = "glyph_at_8105ff94"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff96"
+size = "0x4"
+type = "char[4]"
+name = "glyph_box_8105ff96"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff9a"
+size = "0x2"
+type = "unsigned short"
+name = "glyph_step_8105ff9a"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff9c"
+size = "0x2"
+type = "unsigned short"
+name = "glyph_at_8105ff9c"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ff9e"
+size = "0x4"
+type = "char[4]"
+name = "glyph_box_8105ff9e"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ffa2"
+size = "0x2"
+type = "unsigned short"
+name = "glyph_step_8105ffa2"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ffa4"
+size = "0x2"
+type = "unsigned short"
+name = "glyph_at_8105ffa4"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ffa6"
+size = "0x4"
+type = "char[4]"
+name = "glyph_box_8105ffa6"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ffaa"
+size = "0x2"
+type = "unsigned short"
+name = "glyph_step_8105ffaa"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ffac"
+size = "0x2"
+type = "unsigned short"
+name = "glyph_at_8105ffac"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ffae"
+size = "0x4"
+type = "char[4]"
+name = "glyph_box_8105ffae"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ffb2"
+size = "0x2"
+type = "unsigned short"
+name = "glyph_step_8105ffb2"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ffb4"
+size = "0x2"
+type = "unsigned short"
+name = "glyph_at_8105ffb4"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ffb6"
+size = "0x4"
+type = "char[4]"
+name = "glyph_box_8105ffb6"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x8105ffba"
+size = "0x2"
+type = "unsigned short"
+name = "glyph_step_8105ffba"
+why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
