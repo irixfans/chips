@@ -57,7 +57,7 @@
 | [hub_ni/](hub_ni/README.md) | Hub network interface | The Hub network interface is the port onto CrayLink, the fabric that joins nodes. |
 | [hub_pi/](hub_pi/README.md) | Hub processor interface | The processor interface (PI) is the Hub block that faces the node's two processors: one PI serves both (established... |
 | [hub_windows/](hub_windows/README.md) | Hub register arrays (window views) | Not a chip: this unit lists runs of consecutive Hub registers as one array each, so that the end of a run is data. |
-| [i8255x/](i8255x/README.md) | Intel 8255x Ethernet controllers (82557, 82558, 82559, 82551; "eepro100", "e100", PRO/100) | The 8255x family is Intel's PCI 10/100 Ethernet controller line. |
+| [i8255x/](i8255x/README.md) | Intel 8255x Ethernet controllers (82557, 82558, 82559, 82551; "eepro100", "e100", PRO/100) | The 8255x family is Intel's PCI 10/100 Ethernet controller line (PCI id `8086:1229`; `8086:1209` for the 82559ER). |
 | [ice1724/](ice1724/README.md) | VIA/IC Ensemble ICE1724 (Envy24HT) PCI audio controller | Also known as: Envy24HT, VT1724, the DM8's audio controller, the "Iris Audio Processor: version MAD" in hinv, the... |
 | [ics1890/](ics1890/README.md) | ICS1890 Ethernet PHY (Octane base I/O) | The ICS1890 is Integrated Circuit Systems' 10Base-T/100Base-TX PHYceiver, the Ethernet transceiver on the Octane and... |
 | [int2/](int2/README.md) | INT2: the Indigo interrupt controller and 8254 timer block | INT2 gathers the Indigo's local interrupt sources into two CPU interrupt lines, holds a five-bit control port and... |
