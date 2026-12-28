@@ -68,16 +68,21 @@ do not settle it, with the route that would. No fact here was measured on a boar
 
 What is settled (established): the Origin 350, Onyx 350 and Tezro IO9 carries "NVRAM and time-of-day clock" behind the IOC4 byte bus at select 0 (offset `0x80000`), one part holding both,
 and the shipped IP35 PROM keeps its environment in a 32 KiB span there, to `0x7fd0`, with the clock in the top eight bytes at `0x7ff8` to `0x7fff`. That aperture matches a 32 KiB part with a
-clock at `0x7ff8` exactly: a DS1744 or an M48T35 fits; a 2 KiB DS1742 would fit only if the board aliases address lines; a 512 KiB DS1747 does not fit (its clock sits at `0x7fff8`). OpenBSD prints
+clock at `0x7ff8` exactly: a DS1744 or an M48T35 fits; a 512 KiB DS1747 does not fit (its clock sits at `0x7fff8`), and neither does a 2 KiB DS1742 aliased through the span (next paragraph). OpenBSD prints
 `DS1742W` without probing, so the name identifies nothing. An owner report mentions a replacement "Dallas" part and a SNAPHAT in the IO9, which suits the M48T35 family but names no marking, and a
 public photograph of an IO9 (`030-1771-005 Rev A`, labelled -006 in another caption) shows no legible timekeeper marking. The evidence, with the OpenBSD and Linux driver lines and the published
 guide pages, is on [the IO9 page](../../platforms/ip53/origin350-io9-nvram-clock.md) and [the IOC4 byte-bus page](../ioc4/bytebus-clock.md).
 
+**Inferred:** the span is not a 2 KiB part repeated. The shipped PROM keeps separate variables at offsets that differ only above bit 10 and rewrites every one of them when it reinitialises
+([PROM environment](../../software/firmware/ip35/prom-environment.md#layout-of-the-nvram)). With 2 KiB aliasing, `dumpdev` at `0x3885` would overwrite `SystemPartition` at `0x0091`, and
+`RestorePartEnv` at `0x37fc` would land on the day register. So the board gives software separate cells across at least address lines A0 to A13. This rests on the PROM being written for this
+board, not on a measurement.
+
 These are open, and must not be filled from the DS1744 specification alone, or from how a guest's software reads the part:
 
 - Unknown: the fitted package, its native capacity and the board revision; would be settled by a legible close photograph of the package on a labelled IO9 or a revision-matched schematic or parts list.
-- Unknown: whether all fifteen address inputs connect directly to the byte bus, and the decode and aliases the board applies inside the 32 KiB span; would be settled by an IO9 schematic or
-  continuity evidence for the address lines from select 0 on a labelled board, or a published byte-bus trace.
+- Unknown: how address line A14 reaches the part (the PROM's fields do not tell a 16 KiB repeat from 32 KiB of cells, though no candidate part is 16 KiB) and whether the span repeats above
+  `+0x7fff` in the select 0 window; would be settled by an IO9 schematic or continuity evidence on a labelled board.
 - Unknown: the contents of fresh physical SRAM and calendar at power-up; would be settled by a measured read after an agreed read-only plan on a revision-specific board.
 - Unknown: whether the byte-bus bridge accepts halfword or word accesses to the part. IRIX, the PROM and OpenBSD use bytes only, and [the IOC4 byte-bus page](../ioc4/bytebus-clock.md#byte-lanes) holds no description of the bridge
   that says either way (the IOC4 specification is not held); would be settled by that description or a bus trace.
@@ -85,19 +90,26 @@ These are open, and must not be filled from the DS1744 specification alone, or f
 ## Reset values
 
 **Established** (datasheet pages 7, 13 and 14): ships with the lithium source disconnected and connects it when VCC first exceeds VPF; a read after VCC is above VPF waits up to tREC, 35 ms; on the DS1744P
-RST is driven active while VCC is below VPF. No initial value is stated for the clock registers, OSC or the RAM. Unknown: the initial register contents of a fresh part; would be settled by the
-measured read named under "IO9 board".
+RST is driven active while VCC is below VPF. No initial value is stated for the clock registers, OSC or the RAM; the unknown is listed under "IO9 board".
+
+**Established:** software copes with whatever it finds. A bad PROM checksum makes the monitor rewrite the variables with their defaults
+([checksum](../../software/firmware/ip35/prom-environment.md#the-checksum)). IRIX's `rtodc` treats an out-of-range field as a bad clock, takes 18 May 1998 and writes it back with `wtodc`
+(`kernel.o` `0x2a5b4`). It does not mask OSC out of the seconds byte, so a stopped part reads as 80 or more seconds, takes that path, and is started by the write, whose seconds byte has bit 7
+clear (**inferred** from the code).
 
 ## Bring-up sequence
 
 **Established** (pages 4 to 6; the setting-the-clock section was replaced in revision 6/13): to set the clock set W (control bit 7), load the eight registers, then write 00h to the control register,
 which clears W, loads the century bits from that write and transfers the new values; to read set R (bit 6), read, then write 00h; to start a stopped oscillator clear OSC (seconds bit 7). A control write that sets W or R ignores the century bits it carries and leaves the stored century alone (page 5). The unused X
 bits must be written 0. Unknown: whether a clock register write with W clear, or an OSC write without the W handshake, takes effect; the datasheet loads the registers only between a W set and clear.
-Would be settled by writing a seconds value with W clear on a revision-matched part and reading it back. Also unknown: whether the part advances the day-of-week register; the same part would settle it. **Established:** OpenBSD's clock access on the IO9 sets and clears these bits by read-modify-write of the control byte ([DS1742W](../ds1742/README.md#bring-up-sequence)).
+Would be settled by writing a seconds value with W clear on a revision-matched part and reading it back. IRIX and OpenBSD write clock fields only with W set, and the PROM monitor writes none
+(**established**). Also unknown: whether the part advances the day-of-week register; setting it before midnight on the same part and reading it after would settle it. **Established:** OpenBSD's clock access on the IO9 sets and clears these bits by read-modify-write of the control byte ([DS1742W](../ds1742/README.md#bring-up-sequence)).
 
 **Established**, IRIX 6.5.30 IP35 on the IOC4 (`kernel.o`, IP35boot, sha256 `2e847fdc...`): `rtodc` writes 40h to `0x7ff8`, reads seconds, minutes, hours, date, month and year, then writes 00h (`0x2a65c` to `0x2a720`).
 `wtodc` writes 80h to `0x7ff8`, then seconds, minutes, hours, 00h to the day byte, date, month and year, then 00h to `0x7ff8` (`0x2abac` to `0x2ac04`). **Inferred** from page 5: every IRIX set therefore leaves the century at 00.
-The day value 00 is outside the 01 to 07 range of Table 2. Unknown: what the part stores and later shows for day 00; would be settled by that write and a read-back on a revision-matched part.
+The day value 00 is outside the 01 to 07 range of Table 2. **Inferred:** the part takes the other fields of such a set, since this is the only way IRIX sets the clock on these machines. A
+model that rejects the whole set for day 00 loses every IRIX `date` change. Unknown: what the day byte reads afterwards; would be settled by that write and a read-back on a revision-matched part.
+Neither IRIX `rtodc` nor the PROM monitor reads the day byte, and OpenBSD's clock read does not either, so none of them depends on the answer (**established** from the code).
 The IP35 PROM monitor first writes bytes `0x0b` and `0x06` to probe the clock layout, which on this part are RAM cells ([PROM clock page](../../software/firmware/ip35/prom-tod-clock.md)).
 
 ## Byte order and the byte bus
@@ -109,6 +121,9 @@ The IP35 PROM monitor first writes bytes `0x0b` and `0x06` to probe the clock la
 
 **Established** (pages 3, 5, 6 and 7): VCC below VPF deselects the part and blocks all access; BF (day bit 7) reads one while the cell is healthy and zero when it is exhausted, and neither clock nor RAM
 is then trustworthy; BF is not writable; OSC set means the oscillator is stopped.
+
+**Established:** IRIX and the PROM monitor never read the day byte, so neither notices a flat cell through BF. Both decode the other fields without masking
+(IRIX `kernel.o` `0x2a664` to `0x2a71c`; [PROM clock page](../../software/firmware/ip35/prom-tod-clock.md)), so they expect the unused X bits to read zero. The datasheet only says to write them zero.
 
 ## Timing and ordering
 
@@ -169,14 +184,17 @@ Checklist: complete
 
 ## Cold read
 
-Last read at c00fd4a6e64b on 2026-12-24: 7 gaps fixed, 8 hardware-only, 9 model approximations listed below.
+Last read at ccf77eac03d5 on 2026-12-28, against this page and the QEMU `sgi-origami` model at a92743acb4c0 (`hw/rtc/ds1742.c`, type `ds1744`): 4 gaps closed (2 KiB aliasing ruled out, what
+software does with a stopped or blank part, IRIX's day byte 00, unused bits reading zero), 9 hardware-only. This page and the unit are enough to implement or review the part.
 
-- Part: the machines with an IO9 fit a 32 KiB DS1744, though the IO9 package is unknown.
-- Decode: a flat 32 KiB window at IOC4 `0x80000`, with no aliases.
-- Fresh part: the oscillator runs, time comes from `-rtc` (year base 1968 where the board policy sets it), BF reads one, RAM is zero.
-- Leap rule: Gregorian on century and year digits together.
-- Day of week: advanced with the date.
-- W release with a bad field or impossible date is rejected; this includes IRIX's day byte 00, so by the model source (not run) an IRIX clock set is dropped.
-- While W is set, reads return the staged values; a clock write with W clear is dropped.
-- After R clears, the registers catch up at once.
-- Accesses wider than a byte are refused.
+The model differs from the page here:
+
+- A W release with day byte 00 is rejected, so every IRIX clock set is dropped. Read from the source (`ds1742_commit`), not run. The model should take the set.
+- Other bad fields and impossible dates are also rejected. The part's response is unknown.
+- While W is set, clock reads return the staged values, and a clock write with W clear is dropped. The part's behaviour is unknown; no software above depends on either.
+- Leap years are Gregorian on century and year together, and the day of week advances with the date. Both are unknown for the part.
+- Time and date of a fresh part come from `-rtc`, the oscillator runs and the RAM is zero. The part's first contents are unknown.
+- The model refuses accesses wider than a byte and maps a flat 32 KiB with no aliases. Both depend on the board.
+
+Hardware-only gaps that remain: the package fitted on an IO9; address line A14 and any repeat above 32 KiB; the contents of a fresh part; wider byte-bus accesses; a clock write with W clear;
+whether the day register advances; what day 00 reads back as; whether the century enters the leap rule; whether a DS1744P's RST is wired. Each is discussed above with what would settle it.
