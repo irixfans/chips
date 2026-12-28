@@ -1,7 +1,7 @@
 <!-- generated from devices/ad1843/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 cb3ca0708e3e5b8243047cbfe1702470feb5a8f7064e37af1e035ecc85159b50 -->
+<!-- input sha256 6d95acad943dbb13c934d3836f0274fb34051eb08f8d2d11b2458b0e2a21053b -->
 
 # Analog Devices AD1843 stereo codec: the 29 internal registers
 
@@ -64,7 +64,7 @@ INIT, the converter power-down state and the silicon revision. Read-only ([AD184
 
 ### Register `underrun_peak`
 
-DAC underrun flags and the peak level of each ADC channel. A read returns the status and clears all of it. Any write clears all of it too, so this register is not write-one-to-clear (established, register pages 28-50).
+DAC underrun flags and the peak level of each ADC channel. A read returns the status and clears all of it. Any write clears all of it too, so this register is not write-one-to-clear. Powering a channel down also clears its flag or level, and PDNO clears the register (established, register pages 28-29).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -143,7 +143,7 @@ Analog mix of the microphone input. Same layout and gain law as dac2_to_dac1_mix
 
 ### Register `mono_control`
 
-Mono mix gain and mute in the upper byte. The lower byte holds the all-mix mute, the mono and headphone mutes, the output swing, the sum mute and the gain-change timing of each DAC (established, register page 33). The all-mix mute is read from the detailed diagram as covering the DAC2, AUX1 to AUX3 and microphone analog contributions only (inferred). The prose describes it more broadly, and the two readings conflict (see devices/mace_audio/mace-audio.md).
+Mono mix gain and mute in the upper byte. The lower byte holds the all-mix mute, the mono and headphone mutes, the output swing, the sum mute and the gain-change timing of each DAC (established, register page 33). The all-mix mute is read from the detailed diagram as covering the DAC2, AUX1 to AUX3 and microphone analog contributions only (inferred). The prose describes it more broadly, and the two readings conflict (see devices/mace_audio/mace-audio.md). Bit 2 is reserved in the data sheet; the IRIX codec header names it a mute of the mono pass-through. No SGI driver or PROM sets it, and what it does is unknown (a real codec with PDMNFT high would show it).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -225,13 +225,13 @@ Digital mix of the ADC data into DAC2. Same layout and code-63 rule as adc_to_da
 
 ### Register `clock_select`
 
-Sample-rate source of each DAC and ADC: 0 is the fixed 48 kHz clock and 1 to 3 are generators 1 to 3. The published table lists code 1 twice for the ADC selectors. Page 37 prints code 1 twice for the right ADC; code 2 meaning generator 2 is read by analogy with the other three selectors (inferred; page 53 does not show it).
+Sample-rate source of each DAC and ADC: 0 is the fixed 48 kHz clock and 1 to 3 are generators 1 to 3. The published table lists code 1 twice for the ADC selectors. Page 37 prints code 1 twice for the right ADC (ADRC, bits 3:2); the IRIX codec header gives both ADC fields code 2 as generator 2, so the second is a misprint (established). That header calls bits 3:2 the left channel, against the data sheet; IRIX and Linux write the two fields alike.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 11:10 | `da2c` | established | clock_select (fixed48k=0, gen1=1, gen2=2, gen3=3) | Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages. |  |
 | 9:8 | `da1c` | established | clock_select (fixed48k=0, gen1=1, gen2=2, gen3=3) | Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages. |  |
-| 3:2 | `adrc` | inferred | clock_select (fixed48k=0, gen1=1, gen2=2, gen3=3) | Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages. |  |
+| 3:2 | `adrc` | established | clock_select (fixed48k=0, gen1=1, gen2=2, gen3=3) | Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages. |  |
 | 1:0 | `adlc` | established | clock_select (fixed48k=0, gen1=1, gen2=2, gen3=3) | Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages. |  |
 
 ### Register `clock1_mode`
@@ -243,7 +243,7 @@ Mode of generator 1. Clock 2 and clock 3 use the same layout at registers 19 and
 | 15 | `c1ref` | established |  | Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages. | Reference select. 0 references the generator to the XTALI crystal or master clock input, with the sample rate from the hz register and the phase shiftable. 1 references it to the SYNC pin, with the sample phase locked and the hz and phase registers ignored (AD1843 REV.0 page 37). |
 | 14 | `c1vid` | established |  | Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages. | Video lock mode, used only when the reference is the SYNC pin and written zero otherwise. 0 is normal lock with a bit clock. 1 is video lock, where the conversion rate comes from the clock modifier bits and no bit clock is produced (AD1843 REV.0 page 38). |
 | 13 | `c1pllg` | established |  | Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages. | PLL loop gain. 0 selects finite loop gain, the nominal setting. 1 selects infinite gain, which may help locking to some SYNC inputs and may add conversion noise (AD1843 REV.0 page 38). |
-| 12 | `c1p200` | established |  | Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages. | Adds 200 Hz to the BIT pin rate; ignored in video lock mode and no effect on CONV (AD1843 REV.0 page 38). How it combines with the 8/7 scaler and with code F is not stated and is treated as unknown (see devices/mace_audio/mace-audio.md). |
+| 12 | `c1p200` | established |  | Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages. | Adds 200 Hz to the BIT pin rate; ignored in video lock mode and no effect on CONV (AD1843 REV.0 page 38). It adds to whatever rate the BIT code selects, code F included (inferred: page 38 says 200 Hz above the frequency selected through the code bits). |
 | 11 | `c1x8_7` | established |  | Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages. | Scales the conversion rate by 8/7. |
 | 10 | `c1c128` | established |  | Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages. | Scales the CONV output by 128. |
 | 7:4 | `c1m_7_4` | established |  | Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages. | Conversion code, see the BIT and CONV table in devices/mace_audio/mace-audio.md. |

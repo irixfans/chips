@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 cb3ca0708e3e5b8243047cbfe1702470feb5a8f7064e37af1e035ecc85159b50 */
+/* input sha256 6d95acad943dbb13c934d3836f0274fb34051eb08f8d2d11b2458b0e2a21053b */
 /* Analog Devices AD1843 stereo codec: the 29 internal registers */
 #ifndef AD1843_GEN_H
 #define AD1843_GEN_H
@@ -72,7 +72,8 @@
 /*
  * DAC underrun flags and the peak level of each ADC channel. A read returns the
  * status and clears all of it. Any write clears all of it too, so this register
- * is not write-one-to-clear (established, register pages 28-50).
+ * is not write-one-to-clear. Powering a channel down also clears its flag or
+ * level, and PDNO clears the register (established, register pages 28-29).
  */
 /* underrun_peak: rw16, space codec_reg, reset 0x0; Analog Devices AD1843
  * Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and
@@ -240,7 +241,10 @@
  * mute is read from the detailed diagram as covering the DAC2, AUX1 to AUX3 and
  * microphone analog contributions only (inferred). The prose describes it more
  * broadly, and the two readings conflict (see
- * devices/mace_audio/mace-audio.md).
+ * devices/mace_audio/mace-audio.md). Bit 2 is reserved in the data sheet; the
+ * IRIX codec header names it a mute of the mono pass-through. No SGI driver or
+ * PROM sets it, and what it does is unknown (a real codec with PDMNFT high
+ * would show it).
  */
 /* mono_control: rw16, space codec_reg, reset 0x8868; Analog Devices AD1843
  * Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and
@@ -414,9 +418,10 @@
 /*
  * Sample-rate source of each DAC and ADC: 0 is the fixed 48 kHz clock and 1 to
  * 3 are generators 1 to 3. The published table lists code 1 twice for the ADC
- * selectors. Page 37 prints code 1 twice for the right ADC; code 2 meaning
- * generator 2 is read by analogy with the other three selectors (inferred; page
- * 53 does not show it).
+ * selectors. Page 37 prints code 1 twice for the right ADC (ADRC, bits 3:2);
+ * the IRIX codec header gives both ADC fields code 2 as generator 2, so the
+ * second is a misprint (established). That header calls bits 3:2 the left
+ * channel, against the data sheet; IRIX and Linux write the two fields alike.
  */
 /* clock_select: rw16, space codec_reg, reset 0x0; Analog Devices AD1843
  * Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and
@@ -429,7 +434,7 @@
 #define AD1843_CLOCK_SELECT_DA1C_SHIFT               8 /* established */
 #define AD1843_CLOCK_SELECT_DA1C_MASK                0x3u
 #define AD1843_CLOCK_SELECT_DA1C_INPLACE (AD1843_CLOCK_SELECT_DA1C_MASK << AD1843_CLOCK_SELECT_DA1C_SHIFT)
-#define AD1843_CLOCK_SELECT_ADRC_SHIFT               2 /* inferred */
+#define AD1843_CLOCK_SELECT_ADRC_SHIFT               2 /* established */
 #define AD1843_CLOCK_SELECT_ADRC_MASK                0x3u
 #define AD1843_CLOCK_SELECT_ADRC_INPLACE (AD1843_CLOCK_SELECT_ADRC_MASK << AD1843_CLOCK_SELECT_ADRC_SHIFT)
 #define AD1843_CLOCK_SELECT_ADLC_SHIFT               0 /* established */

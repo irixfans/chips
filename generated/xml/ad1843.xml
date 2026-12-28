@@ -2,7 +2,7 @@
 <!-- generated from devices/ad1843/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 cb3ca0708e3e5b8243047cbfe1702470feb5a8f7064e37af1e035ecc85159b50 -->
+<!-- input sha256 6d95acad943dbb13c934d3836f0274fb34051eb08f8d2d11b2458b0e2a21053b -->
 <genxml unit="ad1843" prefix="AD1843" title="Analog Devices AD1843 stereo codec: the 29 internal registers" from="Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages.">
   <doc>The AD1843 serial-port codec used by the O2 MACE audio interface. Register numbers are the codec's own, not MACE byte offsets, and are reached through the MACE codec command register (devices/mace_audio/registers.toml, codec_control). Each register is 16 bits. Field masks follow the published register table; bits the table does not define are not listed.</doc>
   <space name="codec_reg" unit="reg"/>
@@ -49,7 +49,7 @@
     <field name="id" start="0" size="4" type="uint" grade="established"/>
   </struct>
   <struct name="UNDERRUN_PEAK" size="2" grade="established" from="Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages." register="yes" offset="0x1" access="rw" space="codec_reg" reset="0x0">
-    <doc>DAC underrun flags and the peak level of each ADC channel. A read returns the status and clears all of it. Any write clears all of it too, so this register is not write-one-to-clear (established, register pages 28-50).</doc>
+    <doc>DAC underrun flags and the peak level of each ADC channel. A read returns the status and clears all of it. Any write clears all of it too, so this register is not write-one-to-clear. Powering a channel down also clears its flag or level, and PDNO clears the register (established, register pages 28-29).</doc>
     <field name="su2" start="9" size="1" type="uint" grade="established"/>
     <field name="su1" start="8" size="1" type="uint" grade="established"/>
     <field name="ovr" start="2" size="2" type="uint" grade="established"/>
@@ -100,7 +100,7 @@
     <field name="rmcm" start="0" size="5" type="uint" grade="established"/>
   </struct>
   <struct name="MONO_CONTROL" size="2" grade="established" from="Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages." register="yes" offset="0x8" access="rw" space="codec_reg" reset="0x8868">
-    <doc>Mono mix gain and mute in the upper byte. The lower byte holds the all-mix mute, the mono and headphone mutes, the output swing, the sum mute and the gain-change timing of each DAC (established, register page 33). The all-mix mute is read from the detailed diagram as covering the DAC2, AUX1 to AUX3 and microphone analog contributions only (inferred). The prose describes it more broadly, and the two readings conflict (see devices/mace_audio/mace-audio.md).</doc>
+    <doc>Mono mix gain and mute in the upper byte. The lower byte holds the all-mix mute, the mono and headphone mutes, the output swing, the sum mute and the gain-change timing of each DAC (established, register page 33). The all-mix mute is read from the detailed diagram as covering the DAC2, AUX1 to AUX3 and microphone analog contributions only (inferred). The prose describes it more broadly, and the two readings conflict (see devices/mace_audio/mace-audio.md). Bit 2 is reserved in the data sheet; the IRIX codec header names it a mute of the mono pass-through. No SGI driver or PROM sets it, and what it does is unknown (a real codec with PDMNFT high would show it).</doc>
     <field name="mnmm" start="15" size="1" type="uint" grade="established"/>
     <field name="mnm" start="8" size="5" type="uint" grade="established"/>
     <field name="allmm" start="7" size="1" type="uint" grade="inferred"/>
@@ -154,10 +154,10 @@
     <field name="rad2m" start="0" size="6" type="uint" grade="established"/>
   </struct>
   <struct name="CLOCK_SELECT" size="2" grade="established" from="Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages." register="yes" offset="0xf" access="rw" space="codec_reg" reset="0x0">
-    <doc>Sample-rate source of each DAC and ADC: 0 is the fixed 48 kHz clock and 1 to 3 are generators 1 to 3. The published table lists code 1 twice for the ADC selectors. Page 37 prints code 1 twice for the right ADC; code 2 meaning generator 2 is read by analogy with the other three selectors (inferred; page 53 does not show it).</doc>
+    <doc>Sample-rate source of each DAC and ADC: 0 is the fixed 48 kHz clock and 1 to 3 are generators 1 to 3. The published table lists code 1 twice for the ADC selectors. Page 37 prints code 1 twice for the right ADC (ADRC, bits 3:2); the IRIX codec header gives both ADC fields code 2 as generator 2, so the second is a misprint (established). That header calls bits 3:2 the left channel, against the data sheet; IRIX and Linux write the two fields alike.</doc>
     <field name="da2c" start="10" size="2" type="clock_select" grade="established"/>
     <field name="da1c" start="8" size="2" type="clock_select" grade="established"/>
-    <field name="adrc" start="2" size="2" type="clock_select" grade="inferred"/>
+    <field name="adrc" start="2" size="2" type="clock_select" grade="established"/>
     <field name="adlc" start="0" size="2" type="clock_select" grade="established"/>
   </struct>
   <struct name="CLOCK1_MODE" size="2" grade="established" from="Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages." register="yes" offset="0x10" access="rw" space="codec_reg" reset="0xff">
