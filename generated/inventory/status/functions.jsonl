@@ -160,7 +160,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":358,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":359,"section":"Caches and Status.IsC, SwC","state":"To do"}
 {"doc":"platforms/ip20/README.md#secondary-cache-sizing-established","grade":"named-only","row":360,"section":"Secondary cache sizing (established)","state":"To do"}
-{"doc":"devices/tio/README.md#widget-numbering-and-windows-established-addrsh-v53","grade":"named-only","row":374,"section":"Widget numbering and windows (established, `addrs.h` v5.3)","state":"To do"}
+{"doc":"devices/r10000_cache/README.md#primary-i-word-format","grade":"named-only","row":374,"section":"Primary-I word format","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":379,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":392,"section":"Graded register table","state":"To do"}
 {"doc":"","grade":"named-only","row":393,"section":"","state":"To do"}
@@ -303,7 +303,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":997,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":998,"section":"Caches and Status.IsC, SwC","state":"To do"}
 {"doc":"platforms/ip20/README.md#secondary-cache-sizing-established","grade":"named-only","row":999,"section":"Secondary cache sizing (established)","state":"To do"}
-{"doc":"devices/tio/README.md#widget-numbering-and-windows-established-addrsh-v53","grade":"named-only","row":1009,"section":"Widget numbering and windows (established, `addrs.h` v5.3)","state":"To do"}
+{"doc":"devices/r10000_cache/README.md#primary-i-word-format","grade":"named-only","row":1009,"section":"Primary-I word format","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":1013,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":1016,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"","grade":"named-only","row":1025,"section":"","state":"To do"}
@@ -710,7 +710,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":1979,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":1980,"section":"Caches and Status.IsC, SwC","state":"To do"}
 {"doc":"platforms/ip20/README.md#secondary-cache-sizing-established","grade":"named-only","row":1981,"section":"Secondary cache sizing (established)","state":"To do"}
-{"doc":"devices/tio/README.md#widget-numbering-and-windows-established-addrsh-v53","grade":"named-only","row":1991,"section":"Widget numbering and windows (established, `addrs.h` v5.3)","state":"To do"}
+{"doc":"devices/r10000_cache/README.md#primary-i-word-format","grade":"named-only","row":1991,"section":"Primary-I word format","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":1995,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":2000,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":2011,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -1000,6 +1000,7 @@
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":2378,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":2382,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":2384,"section":"1. The mode word and HEART","state":"To do"}
+{"doc":"devices/r10000_cache/README.md#short-answers","grade":"named-only","row":2385,"section":"Short answers","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":2386,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":2387,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":2389,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -3906,7 +3907,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":15230,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":15231,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":15232,"section":"Caches and Status.IsC, SwC","state":"To do"}
-{"doc":"devices/tio/README.md#widget-numbering-and-windows-established-addrsh-v53","grade":"named-only","row":15243,"section":"Widget numbering and windows (established, `addrs.h` v5.3)","state":"To do"}
+{"doc":"devices/r10000_cache/README.md#primary-i-word-format","grade":"named-only","row":15243,"section":"Primary-I word format","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":15247,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":15260,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"devices/dm2/README.md#common-questions-answered","grade":"named-only","row":15261,"section":"Common questions, answered","state":"To do"}
@@ -5829,7 +5830,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":26885,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":26886,"section":"Caches and Status.IsC, SwC","state":"To do"}
 {"doc":"platforms/ip20/README.md#secondary-cache-sizing-established","grade":"named-only","row":26887,"section":"Secondary cache sizing (established)","state":"To do"}
-{"doc":"devices/tio/README.md#widget-numbering-and-windows-established-addrsh-v53","grade":"named-only","row":26899,"section":"Widget numbering and windows (established, `addrs.h` v5.3)","state":"To do"}
+{"doc":"devices/r10000_cache/README.md#primary-i-word-format","grade":"named-only","row":26899,"section":"Primary-I word format","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":26903,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":26915,"section":"Graded register table","state":"To do"}
 {"doc":"","grade":"named-only","row":26916,"section":"","state":"To do"}
@@ -9488,7 +9489,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":48835,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":48836,"section":"Caches and Status.IsC, SwC","state":"To do"}
 {"doc":"platforms/ip20/README.md#secondary-cache-sizing-established","grade":"named-only","row":48837,"section":"Secondary cache sizing (established)","state":"To do"}
-{"doc":"devices/tio/README.md#widget-numbering-and-windows-established-addrsh-v53","grade":"named-only","row":48851,"section":"Widget numbering and windows (established, `addrs.h` v5.3)","state":"To do"}
+{"doc":"devices/r10000_cache/README.md#primary-i-word-format","grade":"named-only","row":48851,"section":"Primary-I word format","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":48856,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":48869,"section":"Graded register table","state":"To do"}
 {"doc":"","grade":"named-only","row":48870,"section":"","state":"To do"}
@@ -11339,7 +11340,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":60097,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":60098,"section":"Caches and Status.IsC, SwC","state":"To do"}
 {"doc":"platforms/ip20/README.md#secondary-cache-sizing-established","grade":"named-only","row":60099,"section":"Secondary cache sizing (established)","state":"To do"}
-{"doc":"devices/tio/README.md#widget-numbering-and-windows-established-addrsh-v53","grade":"named-only","row":60109,"section":"Widget numbering and windows (established, `addrs.h` v5.3)","state":"To do"}
+{"doc":"devices/r10000_cache/README.md#primary-i-word-format","grade":"named-only","row":60109,"section":"Primary-I word format","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":60113,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":60115,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":60116,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -14964,7 +14965,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":81962,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":81963,"section":"Caches and Status.IsC, SwC","state":"To do"}
 {"doc":"platforms/ip20/README.md#secondary-cache-sizing-established","grade":"named-only","row":81964,"section":"Secondary cache sizing (established)","state":"To do"}
-{"doc":"devices/tio/README.md#widget-numbering-and-windows-established-addrsh-v53","grade":"named-only","row":81974,"section":"Widget numbering and windows (established, `addrs.h` v5.3)","state":"To do"}
+{"doc":"devices/r10000_cache/README.md#primary-i-word-format","grade":"named-only","row":81974,"section":"Primary-I word format","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":81978,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":81981,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"","grade":"named-only","row":81991,"section":"","state":"To do"}
@@ -16902,7 +16903,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":93082,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":93083,"section":"Caches and Status.IsC, SwC","state":"To do"}
 {"doc":"platforms/ip20/README.md#secondary-cache-sizing-established","grade":"named-only","row":93084,"section":"Secondary cache sizing (established)","state":"To do"}
-{"doc":"devices/tio/README.md#widget-numbering-and-windows-established-addrsh-v53","grade":"named-only","row":93094,"section":"Widget numbering and windows (established, `addrs.h` v5.3)","state":"To do"}
+{"doc":"devices/r10000_cache/README.md#primary-i-word-format","grade":"named-only","row":93094,"section":"Primary-I word format","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":93098,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":93101,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"","grade":"named-only","row":93111,"section":"","state":"To do"}
@@ -19537,7 +19538,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":104801,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":104802,"section":"Caches and Status.IsC, SwC","state":"To do"}
 {"doc":"platforms/ip20/README.md#secondary-cache-sizing-established","grade":"named-only","row":104803,"section":"Secondary cache sizing (established)","state":"To do"}
-{"doc":"devices/tio/README.md#widget-numbering-and-windows-established-addrsh-v53","grade":"named-only","row":104813,"section":"Widget numbering and windows (established, `addrs.h` v5.3)","state":"To do"}
+{"doc":"devices/r10000_cache/README.md#primary-i-word-format","grade":"named-only","row":104813,"section":"Primary-I word format","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":104817,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":104822,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":104833,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -19827,6 +19828,7 @@
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":105200,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":105204,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":105206,"section":"1. The mode word and HEART","state":"To do"}
+{"doc":"devices/r10000_cache/README.md#short-answers","grade":"named-only","row":105207,"section":"Short answers","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":105208,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":105209,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":105211,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -23052,6 +23054,7 @@
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":118438,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":118442,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":118444,"section":"1. The mode word and HEART","state":"To do"}
+{"doc":"devices/r10000_cache/README.md#short-answers","grade":"named-only","row":118445,"section":"Short answers","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":118446,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":118458,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":118459,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
@@ -23059,7 +23062,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":118462,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":118463,"section":"Caches and Status.IsC, SwC","state":"To do"}
 {"doc":"platforms/ip20/README.md#secondary-cache-sizing-established","grade":"named-only","row":118464,"section":"Secondary cache sizing (established)","state":"To do"}
-{"doc":"devices/tio/README.md#widget-numbering-and-windows-established-addrsh-v53","grade":"named-only","row":118474,"section":"Widget numbering and windows (established, `addrs.h` v5.3)","state":"To do"}
+{"doc":"devices/r10000_cache/README.md#primary-i-word-format","grade":"named-only","row":118474,"section":"Primary-I word format","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":118478,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":118481,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"","grade":"named-only","row":118491,"section":"","state":"To do"}
@@ -25963,7 +25966,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":130652,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":130653,"section":"Caches and Status.IsC, SwC","state":"To do"}
 {"doc":"platforms/ip20/README.md#secondary-cache-sizing-established","grade":"named-only","row":130654,"section":"Secondary cache sizing (established)","state":"To do"}
-{"doc":"devices/tio/README.md#widget-numbering-and-windows-established-addrsh-v53","grade":"named-only","row":130664,"section":"Widget numbering and windows (established, `addrs.h` v5.3)","state":"To do"}
+{"doc":"devices/r10000_cache/README.md#primary-i-word-format","grade":"named-only","row":130664,"section":"Primary-I word format","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":130668,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":130673,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"","grade":"named-only","row":130675,"section":"","state":"To do"}
@@ -26236,6 +26239,7 @@
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":131017,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":131021,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":131023,"section":"1. The mode word and HEART","state":"To do"}
+{"doc":"devices/r10000_cache/README.md#short-answers","grade":"named-only","row":131024,"section":"Short answers","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":131025,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":131030,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":131032,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
@@ -29685,7 +29689,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":145184,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":145185,"section":"Caches and Status.IsC, SwC","state":"To do"}
 {"doc":"platforms/ip20/README.md#secondary-cache-sizing-established","grade":"named-only","row":145186,"section":"Secondary cache sizing (established)","state":"To do"}
-{"doc":"devices/tio/README.md#widget-numbering-and-windows-established-addrsh-v53","grade":"named-only","row":145196,"section":"Widget numbering and windows (established, `addrs.h` v5.3)","state":"To do"}
+{"doc":"devices/r10000_cache/README.md#primary-i-word-format","grade":"named-only","row":145196,"section":"Primary-I word format","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":145200,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":145205,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":145216,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -29975,6 +29979,7 @@
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":145583,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":145587,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":145589,"section":"1. The mode word and HEART","state":"To do"}
+{"doc":"devices/r10000_cache/README.md#short-answers","grade":"named-only","row":145590,"section":"Short answers","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":145591,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":145592,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":145594,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -33207,7 +33212,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":159154,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":159155,"section":"Caches and Status.IsC, SwC","state":"To do"}
 {"doc":"platforms/ip20/README.md#secondary-cache-sizing-established","grade":"named-only","row":159156,"section":"Secondary cache sizing (established)","state":"To do"}
-{"doc":"devices/tio/README.md#widget-numbering-and-windows-established-addrsh-v53","grade":"named-only","row":159166,"section":"Widget numbering and windows (established, `addrs.h` v5.3)","state":"To do"}
+{"doc":"devices/r10000_cache/README.md#primary-i-word-format","grade":"named-only","row":159166,"section":"Primary-I word format","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":159170,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":159175,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"","grade":"named-only","row":159177,"section":"","state":"To do"}
@@ -33480,6 +33485,7 @@
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":159519,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":159523,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":159525,"section":"1. The mode word and HEART","state":"To do"}
+{"doc":"devices/r10000_cache/README.md#short-answers","grade":"named-only","row":159526,"section":"Short answers","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":159527,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":159528,"section":"Other rows","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":159529,"section":"Other rows","state":"To do"}
@@ -36970,7 +36976,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":175040,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":175041,"section":"Caches and Status.IsC, SwC","state":"To do"}
 {"doc":"platforms/ip20/README.md#secondary-cache-sizing-established","grade":"named-only","row":175042,"section":"Secondary cache sizing (established)","state":"To do"}
-{"doc":"devices/tio/README.md#widget-numbering-and-windows-established-addrsh-v53","grade":"named-only","row":175052,"section":"Widget numbering and windows (established, `addrs.h` v5.3)","state":"To do"}
+{"doc":"devices/r10000_cache/README.md#primary-i-word-format","grade":"named-only","row":175052,"section":"Primary-I word format","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":175056,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":175061,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"located","row":175072,"section":"Readings: `IP27/unix`","state":"Partial"}
@@ -37260,6 +37266,7 @@
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":175439,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":175443,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":175445,"section":"1. The mode word and HEART","state":"To do"}
+{"doc":"devices/r10000_cache/README.md#short-answers","grade":"named-only","row":175446,"section":"Short answers","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":175447,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":175448,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":175450,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
@@ -42392,7 +42399,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":193475,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":193476,"section":"Caches and Status.IsC, SwC","state":"To do"}
 {"doc":"platforms/ip20/README.md#secondary-cache-sizing-established","grade":"named-only","row":193477,"section":"Secondary cache sizing (established)","state":"To do"}
-{"doc":"devices/tio/README.md#widget-numbering-and-windows-established-addrsh-v53","grade":"named-only","row":193487,"section":"Widget numbering and windows (established, `addrs.h` v5.3)","state":"To do"}
+{"doc":"devices/r10000_cache/README.md#primary-i-word-format","grade":"named-only","row":193487,"section":"Primary-I word format","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":193491,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":193496,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":193507,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
@@ -42682,6 +42689,7 @@
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":193874,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":193878,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":193880,"section":"1. The mode word and HEART","state":"To do"}
+{"doc":"devices/r10000_cache/README.md#short-answers","grade":"named-only","row":193881,"section":"Short answers","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":193882,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":193883,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":193885,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
@@ -44864,6 +44872,7 @@
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":207282,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":207286,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":207288,"section":"1. The mode word and HEART","state":"To do"}
+{"doc":"devices/r10000_cache/README.md#short-answers","grade":"named-only","row":207289,"section":"Short answers","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":207290,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":207302,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":207303,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
@@ -44871,7 +44880,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":207306,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":207307,"section":"Caches and Status.IsC, SwC","state":"To do"}
 {"doc":"platforms/ip20/README.md#secondary-cache-sizing-established","grade":"named-only","row":207308,"section":"Secondary cache sizing (established)","state":"To do"}
-{"doc":"devices/tio/README.md#widget-numbering-and-windows-established-addrsh-v53","grade":"named-only","row":207318,"section":"Widget numbering and windows (established, `addrs.h` v5.3)","state":"To do"}
+{"doc":"devices/r10000_cache/README.md#primary-i-word-format","grade":"named-only","row":207318,"section":"Primary-I word format","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":207322,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":207325,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"","grade":"named-only","row":207335,"section":"","state":"To do"}
@@ -49473,6 +49482,7 @@
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":224953,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":224957,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":224959,"section":"1. The mode word and HEART","state":"To do"}
+{"doc":"devices/r10000_cache/README.md#short-answers","grade":"named-only","row":224960,"section":"Short answers","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":224961,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":224973,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":224974,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
@@ -49480,7 +49490,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":224977,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":224978,"section":"Caches and Status.IsC, SwC","state":"To do"}
 {"doc":"platforms/ip20/README.md#secondary-cache-sizing-established","grade":"named-only","row":224979,"section":"Secondary cache sizing (established)","state":"To do"}
-{"doc":"devices/tio/README.md#widget-numbering-and-windows-established-addrsh-v53","grade":"named-only","row":224989,"section":"Widget numbering and windows (established, `addrs.h` v5.3)","state":"To do"}
+{"doc":"devices/r10000_cache/README.md#primary-i-word-format","grade":"named-only","row":224989,"section":"Primary-I word format","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":224993,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":224996,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"","grade":"named-only","row":225006,"section":"","state":"To do"}
@@ -52847,7 +52857,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":240909,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":240910,"section":"Caches and Status.IsC, SwC","state":"To do"}
 {"doc":"platforms/ip20/README.md#secondary-cache-sizing-established","grade":"named-only","row":240911,"section":"Secondary cache sizing (established)","state":"To do"}
-{"doc":"devices/tio/README.md#widget-numbering-and-windows-established-addrsh-v53","grade":"named-only","row":240921,"section":"Widget numbering and windows (established, `addrs.h` v5.3)","state":"To do"}
+{"doc":"devices/r10000_cache/README.md#primary-i-word-format","grade":"named-only","row":240921,"section":"Primary-I word format","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":240925,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":240928,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"","grade":"named-only","row":240938,"section":"","state":"To do"}
@@ -54531,7 +54541,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":252790,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":252791,"section":"Caches and Status.IsC, SwC","state":"To do"}
 {"doc":"platforms/ip20/README.md#secondary-cache-sizing-established","grade":"named-only","row":252792,"section":"Secondary cache sizing (established)","state":"To do"}
-{"doc":"devices/tio/README.md#widget-numbering-and-windows-established-addrsh-v53","grade":"named-only","row":252802,"section":"Widget numbering and windows (established, `addrs.h` v5.3)","state":"To do"}
+{"doc":"devices/r10000_cache/README.md#primary-i-word-format","grade":"named-only","row":252802,"section":"Primary-I word format","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":252806,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":252811,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"","grade":"named-only","row":252813,"section":"","state":"To do"}
@@ -54804,6 +54814,7 @@
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":253155,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":253159,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":253161,"section":"1. The mode word and HEART","state":"To do"}
+{"doc":"devices/r10000_cache/README.md#short-answers","grade":"named-only","row":253162,"section":"Short answers","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":253163,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":253164,"section":"Other rows","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":253165,"section":"Other rows","state":"To do"}
@@ -60088,7 +60099,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":273488,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":273489,"section":"Caches and Status.IsC, SwC","state":"To do"}
 {"doc":"platforms/ip20/README.md#secondary-cache-sizing-established","grade":"named-only","row":273490,"section":"Secondary cache sizing (established)","state":"To do"}
-{"doc":"devices/tio/README.md#widget-numbering-and-windows-established-addrsh-v53","grade":"named-only","row":273500,"section":"Widget numbering and windows (established, `addrs.h` v5.3)","state":"To do"}
+{"doc":"devices/r10000_cache/README.md#primary-i-word-format","grade":"named-only","row":273500,"section":"Primary-I word format","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":273504,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":273509,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":273511,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -60361,6 +60372,7 @@
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":273853,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":273857,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":273859,"section":"1. The mode word and HEART","state":"To do"}
+{"doc":"devices/r10000_cache/README.md#short-answers","grade":"named-only","row":273860,"section":"Short answers","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":273861,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":273862,"section":"Other rows","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":273863,"section":"Other rows","state":"To do"}
@@ -62793,12 +62805,13 @@
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":303708,"section":"Caches and Status.IsC, SwC","state":"To do"}
 {"doc":"platforms/ip20/README.md#secondary-cache-sizing-established","grade":"named-only","row":303709,"section":"Secondary cache sizing (established)","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":303719,"section":"Graded register table","state":"To do"}
-{"doc":"devices/tio/README.md#widget-numbering-and-windows-established-addrsh-v53","grade":"named-only","row":303721,"section":"Widget numbering and windows (established, `addrs.h` v5.3)","state":"To do"}
+{"doc":"devices/r10000_cache/README.md#primary-i-word-format","grade":"named-only","row":303721,"section":"Primary-I word format","state":"To do"}
 {"doc":"","grade":"named-only","row":303725,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":303726,"section":"","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":303733,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":303734,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":303735,"section":"1. The mode word and HEART","state":"To do"}
+{"doc":"devices/r10000_cache/README.md#short-answers","grade":"named-only","row":303738,"section":"Short answers","state":"To do"}
 {"doc":"software/firmware/ip32/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"named-only","row":303741,"section":"Readings: `sbin/stand/symmon.IP32`","state":"To do"}
 {"doc":"software/firmware/ip32/prom-firmware-arcs.md#the-tree-build-established-for-the-order-and-the-records","grade":"named-only","row":303742,"section":"The tree build (established for the order and the records)","state":"To do"}
 {"doc":"software/firmware/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":303743,"section":"ARC system parameter block and call table (established)","state":"To do"}
