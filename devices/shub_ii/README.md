@@ -110,7 +110,13 @@ The header names four of the 15 as "partial cache" CRBs and notes that the first
 the earlier fixed value of that first entry as 12, so the four would be entries 12 to 15; only entries 0 to 14 exist, so one
 of the four is outside the table or the count is off by one (inferred; the Origin 2000 Hub header in the public IRIX
 tree carries the same comment, with a separate count of 12 ordinary entries). Which four are partial cache on a running
-SHub is **unknown**: the tunable's value is set by software outside the files read.
+SHub does not matter to shipped software: no SHub kernel file uses the count or the first entry, the SHub header
+says the Hub's partial-entry count and valid-vector fields are absent from the management register, and the PROM writes
+only `c_cnt` and `sp_msg` there. What the hardware does with each entry is **unknown**; a SHub specification would settle it.
+
+SHub 1's first-error word (`SH_FIRST_ERROR`, `0x1_1007_1000`) has an `II_HW_INT` bit that SGI's `sscope` register list
+(`shub_01_mmrs`, IST 3.24) notes as not wired on SHub 1, so II errors reach software through the CRBs and the II
+interrupt rather than through that bit (the note is SGI's; the conclusion inferred).
 
 ## How the Itanium sees widget registers
 
@@ -245,7 +251,7 @@ It runs first in `0xffaad720` (after B1 when the module type is 111).
 
 | Row | II registers (offset) | Direction and value | What a read must return | Grade |
 |---|---|---|---|---|
-| A0 | non-II word at `0x1_1007_1080` (no Linux definition) | one write of 0 first | accept the store | established; role unknown |
+| A0 | `SH_II_HW_TIME_STAMP` at `0x1_1007_1080` (local block, not II) | one write of 0 first | accept the store | established |
 | A1 | IPRTE_A 0 to 7 (`0x400308 + 8i`), IPRTE_B 0 to 7 (`0x400348 + 8i`) | for i = 0 to 7: read A, write A = 0, read B, write B = 0 | any; the value is discarded | established; the writes mark every PIO read entry invalid (inferred) |
 | A2 | IPPR (`0x430008`), IPCR (`0x430000`) | IPPR read (discarded), then IPCR written 0 | any | established |
 | A3 | WSTAT (`0x400008`) | write 0 | | established |
@@ -256,7 +262,7 @@ It runs first in `0xffaad720` (after B1 when the module type is 111).
 | A8 | IBLS (`+0x00`), IBSA (`+0x08`), IBDA (`+0x10`), IBNA (`+0x20`), IBIA (`+0x28`) of engine 0 then engine 1 | write 0 to each, IBCT not written | plain read/write | established |
 | A9 | ILLR (`0x400130`) | write 0 | | established |
 | A10 | CRB 0 to 14, doublewords A to E (`0x400400 + 0x30 * n + 8k`) | write 0, entry by entry, A before E (75 writes) | | established |
-| A11 | IPRB0 (`0x400198`), then IPRB8 to IPRBF (`0x4001a0` to `0x4001d8`) | read-modify-write: set bit 42 (the header's `i_f`) | any; the other bits written back unchanged | established; the header gives `i_f` no meaning, unknown |
+| A11 | IPRB0 (`0x400198`), then IPRB8 to IPRBF (`0x4001a0` to `0x4001d8`) | read-modify-write: set bit 42 (the header's `i_f`, [fire and forget](#fire-and-forget)) | any; the other bits written back unchanged | established; meaning inferred |
 | A12 | IIEPH1 (`0x400220`), IIEPH2 (`0x400228`) | write 0 | | established |
 | A13 | IWEIM (`0x400260`) | read-modify-write: set bit 15 (`ioq_req_overflow`) | any | established |
 | A14 | ICTP (`0x4003c0`) | write `0x1fffff` | | established |
@@ -372,14 +378,19 @@ into its own widget number), `+0xc0` and `+0xc8` are the resource lock and its c
 inferred there; whether a PIC at widget 0 has them is unknown there). The flag-word bits beyond the PROM's use (`+0x118` and
 up) are PROM storage, not hardware.
 
+`0x1_1007_1080` is `SH_II_HW_TIME_STAMP`, "II hardware error time stamp": bit 63 valid, bits 62:0 time (SGI's Linux 2.4
+`shub_mmr.h`, established). The boot set-up writes 0 (row A0). An error routine reached through a descriptor table
+(`0xffb73050`, which also reads the II widget status, CRB management and miscellaneous error mask) reads it and, if bit 63
+is clear, writes bit 63 plus the real-time clock (`0x1_101c_0000`) shifted left 8, so firmware records the first II error
+there. Whether the hardware writes it too is unknown; a SHub specification or an II error provoked on a machine would settle it.
+
+### Fire and forget
+
+`i_f` (bit 42 of each `IPRB`) is the bit IRIX's SN1 header names fire-and-forget: the II launches a PIO write without
+waiting for a response. IRIX (`hub_setup_prb`) clears it only when it puts a widget in conveyor-belt mode and sets it otherwise. That SHub's bit does the same is inferred from the shared field layout and the sibling name; the PROM
+setting it on all nine blocks is established.
+
 Unknown, each with what would settle it:
-- What `0x1_1007_1080` is. It is a SHub local-block register, not an II one, in the run of error-capture registers that starts at
-  `0x1_1007_1000` (`SH_FIRST_ERROR`) and holds the time-stamp registers at `0x1_1007_1180` and up. The PROM touches it twice and nowhere
-  else (a search of SAL_B for its address as an immediate): the boot set-up writes 0 (row A0), and an error-handling routine reached through a descriptor
-  table (`0xffb73050`, which reads the II widget status, CRB management and miscellaneous error mask) reads it and, if bit 63 is clear,
-  writes bit 63 plus the real-time clock at `0x1_101c_0000` shifted left 8. So firmware uses it as a first-II-error time-stamp slot
-  (inferred; established for the accesses). What the hardware does with it is unknown; the PROM's SHub register-name table has
-  a record for it at `0xffbfcde0` whose name was not decoded, and a SHub register specification would settle it.
 - Why module type 111 needs a warm reset. 111 is `0x6f`, the letter `o`, which Linux names `L1_BRICKTYPE_OPUS` (the
   [klconfig page](../../platforms/sn2/klconfig.md) maps it to the onboard I/O board). On that type the PROM pulses ILCSR warm reset before
   anything else touches the II; why is not stated anywhere read. The branch has no message text to read: `0xffaad720` compares bits 15:8 of the module-record field it fetches through `0xffa80430` (argument 45) with 111 and makes a bare call to `0xffab3170`, which prints nothing (listing read in full). The SHub specification, or documentation of the onboard I/O board's reset wiring, would settle it.
@@ -488,9 +499,9 @@ Used by the credit adjustment of section D. Established.
    reads the status register; on error it reads IBLS once for the message.
 
 Graded: sequence and values established; engine choice by `cr.lid` bit 23 established. The timer `0xffa0da70` returns
-rtc * P / 1000 for the clock at `0x1_101c_0000` (local form `0x81_101c_0000`) and `P = 10 * (field + 1)`, field = bits 13:4 of the
-register at `0x1_1006_0280` (`0xffa0da00`), while `0xffa0db90(n)` waits `n * 1000 / P` ticks. That pairs P as nanoseconds per tick
-and the timer as microseconds, so the BTE poll bound is 10 s: inferred (P's register is not named anywhere).
+rtc * P / 1000 for the clock at `0x1_101c_0000` (local form `0x81_101c_0000`) and `P = 10 * (field + 1)`, field = `MAX_COUNT`, bits 13:4 of
+`SH_GC_SRC_CTRL` at `0x1_1006_0280` (`0xffa0da00`), while `0xffa0db90(n)` waits `n * 1000 / P` ticks. That pairs P as nanoseconds per tick
+and the timer as microseconds, so the BTE poll bound is 10 s: inferred (no header states the unit).
 
 The B-section helpers disable interrupt collection through psr.i. The
 registers.toml field widths for BTE addresses (bits 48:7) and the interrupt node (11:1) are also what the 2.4 `shubio.h`
@@ -516,7 +527,7 @@ Established as definitions.
 |---|---|---|---|---|---|---|
 | `0xffa9700c` (`0xffa97010`) and `0xffa9702c` (`0xffa97030`) | `0xffa96980`, called from `main_two` at `0xffa1b04c` | `0x10` copy plus notify, on both engines | engine 0 and engine 1 together, local alias `0x8000_0080_01c1_0000` and `0x8000_0080_01c2_0000` | src0 to dst0 and src1 to dst1; four 512 KiB heap buffers (`0xffac3da0`, 128-byte aligned), IBLS `0x101000` (busy plus `0x1000` lines) on each engine | a separate 8-byte zeroed word per engine, address masked | yes when debug-switch word bits 1:0 are not 1 (a zero word runs it); skipped when the word's bits 1:0 are 1, when `0xffa0ff30` is 0, or when `cpuid[2]` is the simulation marker |
 | `0xffa9564c` (`0xffa95650`) | `0xffa952f0` (block copy), only caller `0xffa736d0` (credit adjustment) | flags and `0x11` (the caller passes `0x11`: zero fill plus notify) | engine by `cr.lid` bit 23, local alias `0x8000_0080_0141_0000` or `0x8000_0080_0142_0000` | the 1 KiB stack buffer as source and destination, IBLS `0x100000 | length >> 7` | the helper's own 0x90-byte scratch block (word at offset 0, used because the caller gave no pointer), preset to all ones | only when the first read of `0x81_2006_0980` is below 8 |
-| `0xffa7ae9c` (`0xffa7aea0`) | `0xffa7a960` (`memctl_mbist_credit_war`), from "Testing memory" (argument 4) and "Initializing memory" (argument 2) | `0x11` | engine 0, global window `0x8_01c1_0000 + nasid << 38` | zero fill; needs a flagged bank among four table entries (bit 0 of the halfword at `+4` of entry i); source, destination and notify address all equal the bank base `nasid << 38 \| bank << 34`, unmasked and without bit 63, IBLS `0x100000 + 2 * (argument - register)` | the bank base (as IBNA) | first call yes if `0x1_0001_0068` reads below 4 (reset 0 gives IBLS `0x100008`); polls IBLS bit 20 clear, 2,000,000 ticks; skipped under the simulation marker; the argument (4 or 2) is set by the wrappers `0xffa7af50` and `0xffa7af90` |
+| `0xffa7ae9c` (`0xffa7aea0`) | `0xffa7a960` (`memctl_mbist_credit_war`), from "Testing memory" (argument 4) and "Initializing memory" (argument 2) | `0x11` | engine 0, global window `0x8_01c1_0000 + nasid << 38` | zero fill; needs a flagged bank among four table entries (bit 0 of the halfword at `+4` of entry i); source, destination and notify address all equal the bank base `nasid << 38 \| bank << 34`, unmasked and without bit 63, IBLS `0x100000 + 2 * (argument - register)` | the bank base (as IBNA) | first call yes if `SH_PIO_RQ_CRD_CTL` (`0x1_0001_0068`, bits 5:0 `DEPTH`) reads below 4 (reset 0 gives IBLS `0x100008`); polls IBLS bit 20 clear, 2,000,000 ticks; skipped under the simulation marker; the argument (4 or 2) is set by the wrappers `0xffa7af50` and `0xffa7af90` |
 
 No other IBCT writer exists among the address immediates; the error clean-up `0xffa94d40` writes IBCR, IMEM and IECLR and never IBCT, and the II set-up `0xffab1cc0` only reads IBCT.
 
@@ -608,7 +619,7 @@ one-node Altix 350 (established for the forms; inferred for the TIO reading).
 `0xffaaf8b0` returns 1 always. It also calls the node-record lookup `0xffa0fa00` (software only, no hardware access; it
 fills a record and returns the node object whose slot 54 row 6 calls). The wait helper `0xffa0db90(n)` waits `n` microseconds
 by reading the clock register `0x1_101c_0000` (read with `ld8`) until it has advanced; a model needs an advancing counter
-there, and any value in the register at `0x1_1006_0280` (the tick period is `10 * (bits 13:4 + 1)` ns, inferred; never zero)
+there, and any value in `SH_GC_SRC_CTRL` at `0x1_1006_0280`, whose bits 13:4 are `MAX_COUNT` (tick period `10 * (MAX_COUNT + 1)` ns, inferred)
 (established for the loop).
 
 `0xffab33e0` writes WCR bits 3:0 from that same W0 `+0x08` field (or `0xf` if its protected read failed) just before the
@@ -636,11 +647,11 @@ local I/O" and calls `0xffab15c0` (crossbow walk, rows C1 to C8). Between this h
 
 `shub_port_status` (`0xffa5d6a0`, slot 54 of the table at `0xffbd7c18`; that this table is the one the object's slot 54
 reaches is inferred from the descriptor being in no other table) returns a mask. For port n it calls `0xffa5cf40`: read the NI
-register at `0x1_5000_0048 + n * 0x2000`; if bit 27 is set, clear it, write, re-read, and if still set the port's result is 0;
-otherwise read `0x1_5000_0000 + n * 0x2000`: low nibble `9` gives 1 (after a 4 by 128 read check outside simulation), anything
+register at `0x1_5000_0048 + n * 0x2000` (`SH_NI0_LLP_ERR` and its port 1 copy; bit 27 is `POWER_NOT_OK`); if bit 27 is set, clear it, write, re-read, and if still set the port's result is 0;
+otherwise read `0x1_5000_0000 + n * 0x2000` (`SH_NI0_LLP_STAT`, `SH_NI1_LLP_STAT`; bits 3:0 `LINK_RESET_STATE`, "status of LLP link"): `9` gives 1 (after a 4 by 128 read check outside simulation), anything
 else gives -1 and a printed message. Negative results add no bit. Polarity: bit n set means port n looks up (nibble 9); the
 caller sets bit 1 of the flag word when the mask is non-zero, so bit 1 means at least one NI port is up, and clear on a node with
-no responding NI. What nibble 9 names is unknown. The PROM prints "no NI ports are up, ICC underflow WAR disabled" (string at image offset `0x1bc0a0`, `0xffbbc0a0`; the caller was not traced), which fits reading the mask as "ports that are up" (inferred). The PROM's field-name tables hold router (R4) names such as `PORTn_LINK_UP` but no name for this NI register's nibbles, so the SHub network-interface register description (not held), or a read of the register on a machine with a cabled and an uncabled port, would settle it.
+no responding NI. The header names no values for the field, so 9 as link up is inferred from this use. The PROM prints "no NI ports are up, ICC underflow WAR disabled" (string at image offset `0x1bc0a0`, `0xffbbc0a0`; the caller was not traced), which fits. A SHub network-interface register description (not held), or a read of the register on a machine with a cabled and an uncabled port, would settle the other values.
 
 ## I/O discovery in `main_three`, instruction by instruction (`0xffab38b0`)
 
@@ -742,10 +753,10 @@ the stand-in for small window 0, so only indices 0 to 5 (windows 1 to 6) are han
 `pcibr_dma.c` indexes its copy of the ITTEs by the address bits themselves, which confirms the numbering.
 
 **The ITTE (established, header for the fields).** `IIO_ITTEn` is at `0x400160 + 8 * (n - 1)`; widget number bits 11:8,
-offset bits 4:0, I/O-space bit 12 (Linux's `HUB_PIO_MAP_TO_MEM` is 0 and `_TO_IO` is 1; what a set bit does in hardware:
-**unknown**, no shipped software sets it). The Crosstalk address is `(ITTE[4:0] << 29) | node offset[28:0]` on the widget
-`ITTE[11:8]`, so a window reaches 32 steps of 512 MiB, 16 GiB of a widget; whether a clear I/O bit is "memory" and a set
-bit "I/O" space of the widget is **inferred** from those names. Reset value and what an access through an entry that was
+offset bits 4:0, I/O-space bit 12 (Linux's `HUB_PIO_MAP_TO_MEM` is 0 and `_TO_IO` is 1). The `shubio.h` comment on
+the register (2.4 and 2.6) says the I/O bit is sent as Crosstalk address bit 47 and bits 46:34 are zero (inferred: header prose; no
+shipped SHub software sets it). The Crosstalk address is `(ITTE[4:0] << 29) | node offset[28:0]` on the widget
+`ITTE[11:8]`, so a window reaches 32 steps of 512 MiB, 16 GiB of a widget, with the I/O bit added as bit 47. Reset value and what an access through an entry that was
 never written does: **unknown** (the PROM writes every entry before use, below).
 
 **Worked example, `0x8_c070_0008` (nasid 0).** Node offset `0xc070_0008`; bits 31:29 = 6, so ITTE6 (`0x400188`, Linux
@@ -822,7 +833,7 @@ See [questions/shub-ii-reset-and-roles.md](../../questions/shub-ii-reset-and-rol
 | Section | Answer |
 |---|---|
 | register map | [Registers](registers.md#registers) and [what the kernel uses](#what-the-kernel-actually-uses) |
-| reset values | Unknown, except that the header says ILAPR resets to allow every node and a CRB entry initialises only five named fields ([What the kernel uses](#what-the-kernel-actually-uses)); the PROM tolerates any value in the registers it reads first; would be settled by a SHub programmer's reference (none held: Library queries "SHub programmer's reference", "SHub I/O interface registers", "SN2 SHub ASIC specification" and "Altix 3000 SHub" on 2026-12-17 returned only architecture papers and project notes, no SHub register manual) or a read of the II registers before first write on real hardware (needs the owner's approval) |
+| reset values | Unknown, except that the header says ILAPR resets to allow every node and a CRB entry initialises only five named fields ([What the kernel uses](#what-the-kernel-actually-uses)); SGI's `sscope` register list gives reset words for the SHub local-block registers but lists no II register; the PROM tolerates any value in the registers it reads first; would be settled by a SHub programmer's reference (none held: Library queries "SHub programmer's reference", "SHub I/O interface registers", "SN2 SHub ASIC specification" and "Altix 3000 SHub" on 2026-12-17 returned only architecture papers and project notes, no SHub register manual) or a read of the II registers before first write on real hardware (needs the owner's approval) |
 | bring-up sequence | [PROM II set-up](#prom-ii-setup-on-the-main_three-path) and [IO discovery](#io-discovery-in-main_three-instruction-by-instruction-0xffab38b0) |
 | interrupts | [Where a PIC interrupt lands](../shub/interrupts.md#where-a-pic-interrupt-lands-on-shub-1) and the II error interrupt in [CRBs and error capture](#crbs-and-error-capture) |
 | DMA and descriptor formats | [Inbound DMA](inbound-dma.md#the-path-in-one-table) and [BTE](#block-transfer-engines) |
@@ -840,25 +851,37 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 2968f71f4f19 on 2026-12-24: 0 gaps fixed, 14 hardware-only, 20 model approximations listed below.
+Last read at 8f413d8df8e0 on 2026-12-28: 6 gaps fixed, 14 hardware-only, 22 model approximations listed below (QEMU
+`sgi-origami` at 5fb15d52a5cb).
 
-- Every II cell the model holds resets to 0 (BTE source, destination and notify addresses excepted), including ILAPR, which the page infers resets to all ones.
+Hardware-only gaps that remain: reset values of the II registers; the response to a read of an undefined offset; the
+notification word after a successful copy; engine speed and when busy is visible; what the interrupt address register
+does; which CRB entries are partial-cache ones; whether `0x141_0000` reaches the II; why a module of type 111 needs a warm
+reset; what `0x400028` is; how an empty window answers a read; what the NI status values other than 9 mean; whether
+hardware writes the II time stamp; the effect of any PIO byte-swap control; and the meaning of widget 0 `+0xc0` and
+`+0xc8` on a PIC. The DMA-side ones are in the [inbound DMA unknowns](inbound-dma.md#6-unknowns-and-what-would-settle-each).
+
+Model approximations:
+
+- Every II cell the model holds resets to 0 (widget identity reset to `0x3c120049`; BTE source, destination and notify addresses start invalid), including ILAPR, which the page infers resets to all ones.
+- The widget identity is a stored cell that takes writes; the register is read-only in [registers.md](registers.md#registers).
 - IIDEM (`0x400120`) is absent from the model's register table, so any access is refused. The page infers all ones.
-- IMEM (`0x4001e8`, misc error mask) is absent from the model's table, so the BTE clean-up and handler accesses are refused. The page says the handler needs it to read back and accept its write.
-- BTE source, destination and notify reads before the first write are refused with a bus error; length and control read 0. The page says a read of any defined register must complete.
-- A block copy or zero fill completes inside the control write, and busy is never visible. The page leaves timing unknown.
-- With notify set, the notification word is written 0, and failed transfers are refused rather than reported. The page leaves the success word unknown.
+- IMEM (`0x4001e8`, misc error mask) is absent, so the BTE clean-up and handler accesses are refused. The page says the handler needs it to read back and accept its write.
+- IECLR accepts writes and does nothing, and a read of it is refused. No error state is ever set, and the CRB cells are plain storage.
+- BTE source, destination and notify reads before the first write are refused; length and control read 0. The page says a read of any defined register must complete.
+- A block copy or zero fill completes inside the control write, and busy is never visible.
+- With notify set, the notification word is written 0, and failed transfers are refused rather than reported.
 - A zero-length length write leaves busy clear. The register text says a write sets busy.
-- The control register reads back the last mode written, 0x10 after a copy. The page gives no read value.
+- The control register reads back the last mode written, 0x10 after a copy.
 - A control value other than zero fill (0x01, 0x11) or a notified copy (0x10) is refused, as is a source, destination or notify address with bits 63:49 or 37:36 set.
-- ILCSR bit 13 follows the XIO peer and the other bits are stored. The page leaves their reset unknown.
-- The IWC `dma_byte_swap` bit is stored with no effect on DMA. The page leaves its effect unknown.
-- Inbound requests check only the IIWA bit, not IIDEM; CRB capture, marking, deallocation and inbound ordering are not modelled. A refusal reaches the requester as a bus error, and the page leaves that outcome unknown for a write.
-- A big window through an entry with the I/O bit set, to widget 1, or to a widget nothing answers is refused. The page leaves the I/O bit's effect unknown.
-- ILAPR is stored but not enforced on PIO. `registers.md` says a PIO access is performed only if the requester's region bit is set.
-- The `0x141_0000` local window form is decoded as the II block. The page leaves unknown whether hardware does so; the model's manual still says it is not decoded.
+- ILCSR bit 13 follows the XIO peer and the other bits are stored.
+- The IWC `dma_byte_swap` bit is stored with no effect on DMA.
+- Inbound requests check only the IIWA bit, not IIDEM; CRB capture, marking, deallocation and inbound ordering are not modelled.
+- A big window through an entry with the I/O bit set (which the header sends as Crosstalk bit 47), to widget 1, or to a widget nothing answers is refused.
+- ILAPR is stored but not enforced on PIO, and IOWA likewise. `registers.md` says a PIO access is performed only if the requester's region bit is set.
+- The `0x141_0000` local window form is decoded as the II block. The model's manual still says it is not.
 - The direct-map register's add-512-MiB bit (bit 17) is ignored. The PROM never sets it.
 - A translated-window entry naming a widget other than the direct map's is refused on the linked path, and the entry's flag bits (coherent, MSI, prefetch, barrier) have no effect.
 - A 64-bit direct address is refused if its target widget is 0 or bit 54, bits 53:48 or bit 47 is set, and its prefetch, precise and barrier attributes do nothing.
-- The II does not compare an inbound packet's destination widget with its own widget number, and does not require the node field (bits 46:36) to equal the SHub's NASID.
+- The II does not compare an inbound packet's destination widget with its own widget number, and does not require the node field (bits 46:36) to equal the SHub's NASID, which the model's manual says it must.
 - A transfer reaches the II as pieces of at most 8 bytes with no packet header, and a PCI read is never held back for want of a response buffer.
