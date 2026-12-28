@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 dd2731b8a9b12eceb9180fb2e8765c809813361c8debaef6462c5d31c79cbad2 */
+/* input sha256 1664e518a5c7ed07138b87c91822e65748b8740babb3a266d4598907cf823288 */
 /* UV3 (UV 300 generation) hub MMR map */
 #ifndef UV3_GEN_H
 #define UV3_GEN_H
@@ -629,11 +629,31 @@
 #define UV3_SCRATCH5_ALIAS                           0x2d0208 /* established */
 
 /*
- * Header name UVH_SCRATCH5_ALIAS_2. Alias of the preceding register used by
- * software to clear or acknowledge bits; the header defines no fields for it.
+ * Header name UVH_SCRATCH5_ALIAS_2. Second alias of scratch5; software writes a
+ * bit here to set it (bit 62 asks firmware for the event-register NMI form).
+ * The header defines no fields for it.
  */
 /* scratch5_alias_2: rw64, reset unknown */
 #define UV3_SCRATCH5_ALIAS_2                         0x2d0210 /* established */
+
+/*
+ * Header name UVH_APICID, defined in the hub helper header, not the MMR header.
+ * APIC id layout; software only reads it.
+ */
+/* apicid: r64, reset unknown */
+#define UV3_APICID                                   0x2d0e00 /* established */
+#define UV3_APICID_PNODE_SHIFT_SHIFT                 56 /* established */
+#define UV3_APICID_PNODE_SHIFT_MASK                  0x1full
+#define UV3_APICID_PNODE_SHIFT_INPLACE (UV3_APICID_PNODE_SHIFT_MASK << UV3_APICID_PNODE_SHIFT_SHIFT)
+#define UV3_APICID_PNODE_MASK_SHIFT                  32 /* established */
+#define UV3_APICID_PNODE_MASK_MASK                   0xffffffull
+#define UV3_APICID_PNODE_MASK_INPLACE (UV3_APICID_PNODE_MASK_MASK << UV3_APICID_PNODE_MASK_SHIFT)
+#define UV3_APICID_LOCAL_APIC_SHIFT_SHIFT            24 /* established */
+#define UV3_APICID_LOCAL_APIC_SHIFT_MASK             0x1full
+#define UV3_APICID_LOCAL_APIC_SHIFT_INPLACE (UV3_APICID_LOCAL_APIC_SHIFT_MASK << UV3_APICID_LOCAL_APIC_SHIFT_SHIFT)
+#define UV3_APICID_LOCAL_APIC_MASK_SHIFT             0 /* established */
+#define UV3_APICID_LOCAL_APIC_MASK_MASK              0xffffffull
+#define UV3_APICID_LOCAL_APIC_MASK_INPLACE (UV3_APICID_LOCAL_APIC_MASK_MASK << UV3_APICID_LOCAL_APIC_MASK_SHIFT)
 
 /*
  * Header name UVH_LB_BAU_SB_DESCRIPTOR_BASE. Base of the 64 sets of

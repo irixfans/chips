@@ -1,7 +1,7 @@
 // @generated from devices/uv3/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 dd2731b8a9b12eceb9180fb2e8765c809813361c8debaef6462c5d31c79cbad2
+// input sha256 1664e518a5c7ed07138b87c91822e65748b8740babb3a266d4598907cf823288
 // UV3 (UV 300 generation) hub MMR map
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -1711,10 +1711,55 @@ pub mod scratch5_alias {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2d0208;
 }
-/// Header name UVH_SCRATCH5_ALIAS_2. Alias of the preceding register used by software to clear or acknowledge bits; the header defines no fields for it. (established)
+/// Header name UVH_SCRATCH5_ALIAS_2. Second alias of scratch5; software writes a bit here to set it (bit 62 asks firmware for the event-register NMI form (established)
 pub mod scratch5_alias_2 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2d0210;
+}
+/// Header name UVH_APICID, defined in the hub helper header, not the MMR header. APIC id layout; software only reads it. (established)
+pub mod apicid {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x2d0e00;
+    pub mod pnode_shift { // bits 60:56, established
+        pub const SHIFT: u32 = 56;
+        pub const MASK: u64 = 0x1f;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod pnode_mask { // bits 55:32, established
+        pub const SHIFT: u32 = 32;
+        pub const MASK: u64 = 0xffffff;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod local_apic_shift { // bits 28:24, established
+        pub const SHIFT: u32 = 24;
+        pub const MASK: u64 = 0x1f;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod local_apic_mask { // bits 23:0, established
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u64 = 0xffffff;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
 }
 /// Header name UVH_LB_BAU_SB_DESCRIPTOR_BASE. Base of the 64 sets of selective-broadcast descriptors in memory: page address and the home node id. (established)
 pub mod lb_bau_sb_descriptor_base {

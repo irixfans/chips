@@ -332,7 +332,19 @@ offset = 0x2d0210
 access = "rw"
 width = 64
 grade = "established"
-doc = "Header name UVH_SCRATCH5_ALIAS_2. Alias of the preceding register used by software to clear or acknowledge bits; the header defines no fields for it."
+doc = "Header name UVH_SCRATCH5_ALIAS_2. Second alias of scratch5; software writes a bit here to set it (bit 62 asks firmware for the event-register NMI form). The header defines no fields for it."
+
+[registers.apicid]
+offset = 0x2d0e00
+access = "r"
+width = 64
+grade = "established"
+doc = "Header name UVH_APICID, defined in the hub helper header, not the MMR header. APIC id layout; software only reads it."
+[registers.apicid.fields]
+local_apic_mask = { bits = [23, 0], grade = "established", doc = "Position from the bitfield struct." }
+local_apic_shift = { bits = [28, 24], grade = "established", doc = "Position from the bitfield struct." }
+pnode_mask = { bits = [55, 32], grade = "established", doc = "Position from the bitfield struct." }
+pnode_shift = { bits = [60, 56], grade = "established", doc = "Shift applied to the pnode in the extra x2APIC id bits." }
 
 [registers.lb_bau_sb_descriptor_base]
 offset = 0x320010
