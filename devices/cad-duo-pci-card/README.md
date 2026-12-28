@@ -1,6 +1,6 @@
 # Cad Duo PCI card (030-1155-002)
 
-Also known as: CadDuo, CADduo, the SGI Cad Duo PCI Card, the `PCI_ENET` board in `hinv -vm` listings, the IOC3 keyboard and mouse card, the IOC3 "CAD DUO" population, option board 030-1155-002 (assembly prefix `030-1155-`).
+Also known as: CadDuo, CADduo, the SGI Cad Duo PCI Card, PCI CADduo I/O expansion board, the Octane Duo (CADduo) "PCI Ethernet/keyboard/mouse board", the `PCI_ENET` board in `hinv -vm` listings, the IOC3 keyboard and mouse card, the IOC3 "CAD DUO" population, option board 030-1155-002 (assembly prefix `030-1155-`).
 
 The Cad Duo is an SGI option board, part 030-1155-002. It is a PCI card with its own IOC3, which gives it one Ethernet
 interface and one PS/2 keyboard and mouse pair, and no serial ports. The chip's side of the card is on the
@@ -17,6 +17,16 @@ Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown.
   behind a crosstalk-to-PCI adapter, and lists the card's Ethernet interface on the same slot. Source: the owner's
   listing on the mimgfx Origin 2000 page (formerly mimgfx.homeunix.net). The barcode on that listing names one unit
   and is not recorded here.
+- **Established.** A second owner's listing from an Origin 2000 series rack shows the same board name, part and revision
+  `D` at `/hw/module/1/slot/io2/pci_xio/pci/2`, PCI device 2 of the XIO PCI expansion board (Nekonomicon thread
+  16731252).
+- **Established (SGI installation guide).** The Octane Duo option, a second graphics head with its own keyboard and mouse,
+  ships a PCI board with three ports: keyboard, mouse and Ethernet (*OCTANE Duo Installation Guide*, 007-3652-002,
+  chapter 7 and appendix D). It goes in any slot of the Octane PCI module, and `/etc/ioconfig.conf` then lists `pckb`,
+  `pcms` and `ef` at `/hw/node/xtalk/13/pci/N`. Moving it to another slot leaves the old entries behind, and the guide
+  has the user delete the file.
+- **Inferred.** That Duo board is 030-1155. The guide gives no part number; the ports, the name and IRIX's `030-1155-`
+  sub-device set all agree.
 - **Inferred (community part list).** The community SGI part-number list ([happy-yapph.github.io/sgi-pca-numbers](https://happy-yapph.github.io/sgi-pca-numbers/)) gives `030-1155-002` as an IOC3 part named "PCI CADduo I/O expansion board, PCI-FE-TX-MK". It is not an SGI document. The second name is the only board-level hint found, and nothing explains it.
 - **Inferred (index only).** The category "Option Board" and the name "SGI Cad Duo PCI Card" for part number `030-1155-002` rest on a retained index entry; the part number itself is established by the hinv capture above. The entry appears in a retained index of a web-catalogued SGI parts listing (Library `library/graphics-missing-acquisition-20260813-metadata/kona-missing-4dwm-root-disposition.tsv`, record 93). It is not a page of an SGI manual, and the index's own provenance was not fully retraced, so the name and category stay inferred until the source chain is shown.
 - **Established.** SGI itself used the name: IRIX 6.4 graphics patch release notes (patches SG0003366 and SG0003662) describe "Octane CADduo dual-head operation" as a supported configuration beside the SI, SI+TX, SSI and MXI boards. That is the configuration name, not a statement that this PCI card is part of an Octane.
@@ -30,6 +40,24 @@ Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown.
 - **Unknown.** Whether the card carries exactly these two parts. An IRIX `hinv -mvvv` listing or a one-wire search on
   a real card would settle it.
 
+## Configuration space and what guests see
+
+- **Established.** The card's IOC3 is PCI revision 1. Both listings above print the card's interface as `ef1, version 1`
+  (module and slot matching the `PCI_ENET` line, PCI device 1 and 2), and so does the Duo guide's sample `hinv` output.
+  IRIX's Ethernet driver puts configuration byte `0x08` into that inventory field and `hinv` prints its low nibble (IRIX
+  6.5.7 source). At revision 1 IRIX leaves transmit checksum offload on
+  ([IOC3 revision differences](../ioc3/README.md#revision-differences)).
+- **Inferred.** The card has no PCI subsystem ID of its own: an Octane2's IOC3 repeats configuration `0x00` to `0x1f` at
+  `0x20` to `0x3f`, so `0x2c` reads the latency word
+  ([Octane2 register reading](../ioc3/README.md#octane2-register-reading)).
+- **Established (Linux `db2ddb871435`).** Linux does not take `0x2c` from the chip. Its Bridge driver returns a value
+  chosen by the Bridge board's part number and slot, and zero where the part has no entry, as for the XIO boards that
+  hold this card. The IOC3 driver then treats the chip as a CAD DUO: Ethernet, keyboard and mouse. IRIX uses the
+  one-wire record instead ([Board-identity record](#board-identity-record)). A model therefore needs no subsystem
+  register for either guest.
+- **Inferred.** The card adds no serial port. The second listing has two BaseIO boards, a Cad Duo and no other serial
+  board, and shows four ports, `tty1` to `tty4`: two for each BaseIO.
+
 ## Interrupts
 
 - **Established.** The card's keyboard and mouse interrupt leaves the card on PCI pin INTB. OpenBSD's IOC3 driver takes
@@ -39,11 +67,14 @@ Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown.
   outside bits 0 and 2 (see the IOC3 page). Mask `0x09` has bit 3 set, so IRIX asks for the second interrupt line.
 - **Established (Bridge drivers).** Three Bridge drivers route a slot's INTA and INTC to Bridge interrupt pin `slot` and its INTB and INTD to pin `slot ^ 4`: OpenBSD `sys/arch/sgi/xbow/xbridge.c` (`xbridge_intr_map`, even interrupt pins to `device ^ 4`), Linux `arch/mips/pci/pci-xtalk-bridge.c` (`int_mapping[slot][1] = slot ^ 4` on IP27) and the Linux 2.5.0 SN Bridge driver (`arch/ia64/sn/io/pcibr.c`). Together with the INTB rule above, a Cad Duo's Ethernet is expected on pin `slot` and its keyboard and mouse on pin `slot ^ 4`.
 - **Established (IRIX source).** The IOC3 attach asks for a second interrupt line when any of the generic, keyboard and mouse, serial, parallel or real-time subdevices is enabled; mask `0x09` has the keyboard and mouse bit, so IRIX allocates it. With the Ethernet subdevice also enabled, as here, it takes that second (SuperIO) interrupt from line B of the chip's slot (see [the IOC3 boards page](../ioc3/boards.md#which-functions-a-board-enables-and-which-bridge-input-its-superio-interrupt-uses)); the Ethernet driver routes its own interrupt. That fits the OpenBSD rule above: the keyboard and mouse leave on INTB. Which Bridge input INTB reaches is the next bullet.
-- **Software expectation, not hardware evidence.** QEMU's manual page for the adapter records the IRIX 6.5.30 kernel enabling both Bridge pins for a card at device 1 (pins 1 and 5), read from the kernel; that matches the line rule above.
-- **Unknown.** Whether a real Cad Duo behind a PCI-to-crosstalk adapter arms those two Bridge inputs. A driver that expects the Ethernet on pin `slot` and the keyboard and mouse on pin `slot ^ 4` would arm two pins, and the keyboard and mouse source cannot share the Ethernet's pin (the Ethernet service routine would find no cause). The interrupt-enable register of the adapter's Bridge on a real machine with the card fitted would settle it.
-- **Unknown.** Which Bridge input a card's INTB reaches. Software that treats INTB as Bridge input `slot ^ 4` is
-  described in [the IP35 IO9 note](../../questions/ip35-io9-pci-wiring.md), and that rule is a software convention, not board
-  wiring. No capture of a Cad Duo in an option slot shows the wiring.
+- **Established (Linux `db2ddb871435`).** For a CAD DUO, Linux's IOC3 driver takes the keyboard and mouse interrupt
+  from INTB and leaves the Ethernet on the function's own interrupt, INTA.
+- **Inferred (model reading).** QEMU's manual page for the adapter records the IRIX 6.5.30 kernel enabling both Bridge
+  pins for a card at device 1 (pins 1 and 5), which matches the line rule above.
+- **Inferred.** A slot's INTB is wired to Bridge input `slot ^ 4`. SGI shipped the Octane Duo with its second keyboard and
+  mouse on this card, and an Origin 2000 owner used one as a second seat's input, while IRIX enables the card's SuperIO
+  interrupt only on that input ([the IP35 IO9 note](../../questions/ip35-io9-pci-wiring.md) has the software rule). No
+  board trace or interrupt-enable read is held.
 
 ## Board-identity record
 
@@ -53,9 +84,9 @@ Established (IRIX 6.5.30 IP27 kernel; the printed record is established by the c
 - IRIX walks every part on the bus and formats a record only from family `0x0b` (DS2505) or `0x09` (DS2502); the station-address part (`0x91`) contributes nothing, which is why a card with both shows one record.
 - For a `0x0b` part it selects the part by Match ROM (command `0x55`), issues Read Status (`0xaa`) at address `0x0100`, and reads the redirection map in eight groups of eight bytes, each followed by a two-byte check (CRC-16 residue `0xb001`; the first group's check also covers the command and address bytes; else the message `nic_read_mfg: invalid crc16 reading redirection map page`). It then reads pages 0 and 1: a redirection byte other than `0xff` names page `~byte`; the routine selects the part again, issues Read Memory (`0xf0`) at address `page * 32`, reads thirty-two bytes and requires the CRC-16 over them to leave `0xb001`. A `0x09` part skips the status read and one leading byte instead (established, from the disassembly of the IRIX 6.5.30 IP27 kernel's one-wire reader and its one-page helper). The record layout is the one on [the BaseIO page](../baseio/README.md#board-identity-on-the-bridge-one-wire-bus).
 - The string becomes the vertex's `_nic` label, which `hinv -mv` prints as the board line, and is offered to the vendor-match callbacks. `ioc3_init` registers `pci_ioc3_enet_vmc` for the prefix `030-1155-` (subdevice mask `0x09`: Ethernet and keyboard/mouse, no serial) and `pci_ioc3_sio_vmc` for `030-1657-` and `030-1664-` (mask `0x30`).
-- The PROM 6.156 carries the same reader and strings, with no `030-1155-` string; whether a real PROM prints the card's record is not captured.
+- The IP27 PROM does not read it. Its bus discovery records no one-wire string for any IOC3, only the revision byte, and it uses an IOC3's one-wire bus just to fetch a console's station address (established, IRIX 6.5.7 PROM source; that the shipped 6.156 image does the same is inferred; it has no `030-1155-` string). The PROM's `hinv` therefore has no `PCI_ENET` line to print.
 
-The subdevice mask is `0x09`: bit 0 is the Ethernet (established: `if_efattach` calls `ioc3_subdev_enabled` for bit 0 before anything else and returns -1 when it is clear; IRIX 6.5.30 IP27 `if_ef.o` at `0x2fc` to `0x310`) and bit 3 the keyboard and mouse (established, IRIX source: the subdevice disable bits are numbered ether 0, generic 1, nic 2, kbms 3, ttya 4, ttyb 5, ecpp 6, rt 7, so `0x09` is ether plus kbms; OpenBSD gives the same card keyboard/mouse and Ethernet). IRIX classifies the card from this record, not from the PCI subsystem ID: the default population for an IOC3 with no record includes two serial ports (the enable word defaults to all ones, [BaseIO page](../baseio/README.md#subdevice-enable-word-irix)), so without the record IRIX would list two serial ports the card does not have (established). That the real card has no serial ports rests on the `0x09` mask. The owner's machine lists fourteen ports, which its BaseIO and two MENET boards account for, but `hinv` gives no port locations, so that attribution is inferred. `hinv -mvvv` prints the record as semicolon-separated `Part`, `Name`, `Serial`, `Revision`, `Group`, `Capability`, `Variety` and `Laser` fields, the last being the one-wire part's ROM serial.
+The subdevice mask is `0x09`: bit 0 is the Ethernet (established: `if_efattach` calls `ioc3_subdev_enabled` for bit 0 before anything else and returns -1 when it is clear; IRIX 6.5.30 IP27 `if_ef.o` at `0x2fc` to `0x310`) and bit 3 the keyboard and mouse (established, IRIX source: the subdevice disable bits are numbered ether 0, generic 1, nic 2, kbms 3, ttya 4, ttyb 5, ecpp 6, rt 7, so `0x09` is ether plus kbms; OpenBSD gives the same card keyboard/mouse and Ethernet). IRIX classifies the card from this record, not from the PCI subsystem ID: the default population for an IOC3 with no record includes two serial ports (the enable word defaults to all ones, [BaseIO page](../baseio/README.md#subdevice-enable-word-irix)), so without the record IRIX would list two serial ports the card does not have (established). That the real card has no serial ports rests on the `0x09` mask and on the two owners' port counts ([Configuration space](#configuration-space-and-what-guests-see)); `hinv` gives no port locations, so the counts are inferred evidence. `hinv -mvvv` prints the record as semicolon-separated `Part`, `Name`, `Serial`, `Revision`, `Group`, `Capability`, `Variety` and `Laser` fields, the last being the one-wire part's ROM serial.
 
 Public drivers agree on the bus and the prefix: OpenBSD's IOC3 attach reads the record from the IOC3's own bus and names `030-1155-` the CADDuo with keyboard/mouse and Ethernet; OpenBSD's `owserial` (`sys/arch/sgi/dev/owserial.c`) matches families `0x0b` and `0x0f` (DS2506) where IRIX accepts `0x0b` and `0x09`, reads the redirection bytes at `0x0100` as IRIX does, and checks the layout fields the BaseIO page lists (format byte `0x01`, a digits-and-dashes part number, `0xff` in bytes 42 to 47, a printable name); OpenBSD refuses an unknown record, but `030-1155-` is in its table and IRIX's callback list; mainline Linux does not read it and only picks the address part by family `09`, `89` or `91`. Inferred, not captured: that the record part's family is `0x0b` rather than `0x09`, and that the card carries exactly these two parts.
 
@@ -79,30 +110,43 @@ The card needs no board-specific sequence: it is an IOC3 populated as in the tab
 | byte order | [IOC3 byte lane question](../ioc3/coverage.md#the-byte-lane-question-settled-at-the-pci-level-one-residue) |
 | error behaviour | [IOC3 error address registers](../ioc3/coverage.md#error-address-registers-config-0x40-0x44-established-decode); the card adds no error path |
 | timing and ordering | [IOC3 Ethernet bring-up order](../ioc3/ethernet.md#bring-up-order-established-irix-657-source-the-6530-objects-stores-agree-wherever-the-chip-page-lists-them) and the record read in [Board-identity record](#board-identity-record) |
-| revision differences | Unknown: whether other revisions of 030-1155 differ; the one captured card is revision D (see [Identity and board record](#identity-and-board-record)); would be settled by a capture of another revision's `hinv -vm` line |
-| software expectations | [Board-identity record](#board-identity-record) and [Interrupts](#interrupts) |
+| revision differences | Unknown: whether other revisions of 030-1155 differ; both captured cards are revision D with a revision 1 IOC3 (see [Identity and board record](#identity-and-board-record)); would be settled by a capture of another revision's `hinv -vm` line |
+| software expectations | [Board-identity record](#board-identity-record), [Configuration space](#configuration-space-and-what-guests-see) and [Interrupts](#interrupts) |
 | pixel formats and arithmetic | Not applicable: no display or pixel data; the card is an Ethernet and keyboard and mouse adapter |
 | algorithms | [IOC3 multicast hash](../ioc3/ethernet.md#multicast-hash-filter-established) and the record check in [Board-identity record](#board-identity-record) |
 | errata and driver workarounds | Unknown: no erratum or card-specific workaround is published; the record that sets the IRIX sub-device mask for this card is in [Board-identity record](#board-identity-record); would be settled by a vendor errata sheet for 030-1155 |
-| board wiring | Unknown: the card's physical connectors, silkscreen and bill of materials; would be settled by a photograph of the card or SGI's parts list for 030-1155. The interrupt lines (INTA, INTB) are in [Interrupts](#interrupts) |
+| board wiring | Keyboard, mouse and Ethernet ports on one PCI bracket ([Identity and board record](#identity-and-board-record)); interrupt lines in [Interrupts](#interrupts). Unknown: connector types, PHY, silkscreen and bill of materials; would be settled by a photograph of the card or SGI's parts list for 030-1155 |
 
 Checklist: complete
 
 ## Unknown
 
-- **Inferred.** The card has no PCI subsystem ID of its own: an Octane2's IOC3 repeats configuration `0x00` to `0x1f` at `0x20` to `0x3f`, so `0x2c` reads the latency word ([Octane2 register reading](../ioc3/README.md#octane2-register-reading)). A configuration dump of a card would confirm it. IRIX classifies the card from the one-wire record. The QEMU IOC3 model presents no subsystem register and gives the card the id `0xffff` only as a population key, which its table does not name, so it falls through to the Cad Duo population (`docs/system/mips/sgi/hardware/pci-expansion.rst` and `include/hw/misc/sgi-ioc3.h` at `sgi-origami` `d21ddde88792`).
-- The card's IOC3 PCI revision byte. Revision 0 turns IRIX's transmit checksum offload off ([IOC3 revision differences](../ioc3/README.md#revision-differences)). Would be settled by an `hinv -v` or configuration dump of a card.
-- Whether a real PROM prints the card's board record. The PROM 6.156 image carries the reader but no `030-1155-` string, and a Library search for the part number found no PROM console capture with a Cad Duo fitted (searched; the hits are our own pages and a parts catalogue). Would be settled by a PROM console capture with the card installed.
-- The card's physical connectors, silkscreen and bill of materials. Would be settled by a photograph of the card or SGI's parts list for 030-1155.
-- Whether SGI listed the card for the Origin 300 or Origin 3000. The Origin 3000 Technical Configuration guide's supported PCI card table (007-4311-002, Table 4-7, p. 51) has no card of this kind. The Origin 300 user's guide (007-4365-002, p. 45) points to SGI's online support list. Would be settled by that list, which is not in the Library.
-- The card's PHY part and MII address. See [the PHY by board list](../ioc3/boards.md#pci-revision-and-the-phy). Would be settled by an OpenBSD or Linux boot log of a machine with the card attached.
+- The parts on the card's one-wire bus and the record part's family code
+  ([Identity and board record](#identity-and-board-record)).
+- What configuration `0x20` to `0x3f` and the registers read at power-on on this card. Would be settled by a
+  configuration and register dump.
+- The card's PHY part and MII address. IRIX scans all 32 addresses and takes any identifier on its list, so software
+  does not depend on which it is ([PHY by board](../ioc3/boards.md#pci-revision-and-the-phy)). Would be settled by an
+  OpenBSD or Linux boot log of a machine with the card attached.
+- The card's connector types, silkscreen and bill of materials. Would be settled by a photograph of the card or SGI's
+  parts list for 030-1155.
+- Whether SGI listed the card for the Origin 300 or Origin 3000. The Origin 3000 Technical Configuration guide's
+  supported PCI card table (007-4311-002, Table 4-7, p. 51) has no card of this kind. The Origin 300 user's guide
+  (007-4365-002, p. 45) points to SGI's online support list, which would settle it and is not held.
 
 ## Cold read
 
-Last read at c00fd4a6e64b on 2026-12-24: 6 gaps fixed, 8 hardware-only, 5 model approximations listed below.
+Last read at bc9acdf3 on 2026-12-28, against the QEMU model at `sgi-origami` `a92743acb4c0`. The IOC3 revision, the
+ports, the PROM's handling of the record and what Linux reads as a subsystem ID are now answered above. Hardware-only
+gaps left:
 
-- The model gives the card subsystem id `0xffff`, a population key with no hardware counterpart that no guest reads.
-- The model's card is IOC3 PCI revision 1; the card's revision byte is unknown.
-- The model fits a family `0x0b` record part beside the station-address part; the part list and family are only inferred.
-- Which Bridge input a card's INTB reaches is unknown; the model takes it to be pin `slot ^ 4`, the software convention, with the wire inferred.
-- An `sgi-ioc3` placed on an Origin 300 head E with `board-part=030-1155-002` is a model configuration; no Origin 300 Cad Duo has been observed, and the head E input map is itself an approximation.
+- the configuration and register values at power-on, including what `0x20` to `0x3f` read
+- the parts on the one-wire bus and the record part's family code
+- the PHY part and its MII address
+- connector types, silkscreen and bill of materials
+- whether other revisions of 030-1155 exist and differ
+
+Two documents not held would answer the rest: SGI's Origin 300 and 3000 PCI support list, and any errata sheet for the
+board. The model's subsystem ID `0xffff` is its own population key, which no guest sees on real hardware. Its family
+`0x0b` record part is the inferred one above. Putting the card on an Origin 300 head E is a model configuration, not
+something observed.

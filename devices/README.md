@@ -21,7 +21,7 @@
 | [bedrock_pi/](bedrock_pi/README.md) | Bedrock processor interface (PI) | The processor interface is the Bedrock unit a processor touches first and most. |
 | [bedrock_xb/](bedrock_xb/README.md) | Bedrock internal crossbar (XB) | The crossbar is the switch inside the Bedrock node controller that connects its units to one another. |
 | [bridge/](bridge/README.md) | Bridge and XBridge | Mode: spec-backed (the census is compared with the address maps of the Bridge and XBridge specifications, which... |
-| [cad-duo-pci-card/](cad-duo-pci-card/README.md) | Cad Duo PCI card (030-1155-002) | Also known as: CadDuo, CADduo, the SGI Cad Duo PCI Card, the `PCI_ENET` board in `hinv -vm` listings, the IOC3... |
+| [cad-duo-pci-card/](cad-duo-pci-card/README.md) | Cad Duo PCI card (030-1155-002) | Also known as: CadDuo, CADduo, the SGI Cad Duo PCI Card, PCI CADduo I/O expansion board, the Octane Duo (CADduo)... |
 | [cobalt/](cobalt/README.md) | Cobalt: the Visual Workstation system ASIC (CPU block, interrupt controller, timer) | Also known as: the Cobalt ASIC, the Cobalt APIC (its interrupt controller), the Visual Workstation 320 and 540... |
 | [cobalt-graphics/](cobalt-graphics/README.md) | Cobalt graphics: the Visual Workstation 320 and 540 graphics subsystem | Overview of the 320 and 540 Visual Workstation graphics (the Cobalt rendering engine and the Arsenic display back... |
 | [cobalt_mc/](cobalt_mc/README.md) | Cobalt memory controller | Also known as: the Visual Workstation 320 and 540 memory controller, the Cobalt memory block (physical... |

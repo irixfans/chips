@@ -848,7 +848,7 @@
 {"doc":"devices/at29c040a/README.md#unloaded-positions-in-a-partial-load-unknown","grade":"named-only","row":3368,"section":"Unloaded positions in a partial load (unknown)","state":"To do"}
 {"doc":"software/firmware/ip32/prom-r5000.md#where-the-prom-writes-config","grade":"understood","row":3369,"section":"Where the PROM writes Config","state":"Done"}
 {"doc":"devices/l2/README.md#behaviour-checklist","grade":"understood","row":3370,"section":"Behaviour checklist","state":"Done"}
-{"doc":"devices/crosstown-ktown/README.md#unknowns-and-the-test-that-settles-each","grade":"named-only","row":3371,"section":"Unknowns and the test that settles each","state":"To do"}
+{"doc":"devices/cad-duo-pci-card/README.md#configuration-space-and-what-guests-see","grade":"named-only","row":3371,"section":"Configuration space and what guests see","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":3372,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"devices/crosstown-ktown/README.md#unknowns-and-the-test-that-settles-each","grade":"named-only","row":3374,"section":"Unknowns and the test that settles each","state":"To do"}
 {"doc":"devices/heart/README.md#heart","grade":"named-only","row":3375,"section":"HEART","state":"To do"}
