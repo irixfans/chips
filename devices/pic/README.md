@@ -1,6 +1,6 @@
 # PIC
 
-Also known as: the Origin 350 / Tezro / IX-brick PCI-X bridge, Crosstalk-to-PCI-X bridge part 0xd102 (the "Bridge" a PROM or hinv listing prints), "pic" in IRIX pcibr code.
+Also known as: the Origin 350 / Tezro / IX-brick PCI-X bridge, `sgi-pic` in QEMU, Crosstalk-to-PCI-X bridge part 0xd102 (the "Bridge" a PROM or hinv listing prints), "pic" in IRIX pcibr code.
 
 Mode: **no-spec** (see [references/documents/specs.md](../../references/documents/specs.md): no specification is held). SGI's generated register table for the chip is held and checked (below). Facts come from that table, the
 IRIX 6.5.30 IP35 objects `pic.o` and `pcibr.o`, the IP35 CPU PROM, the IP27/IP30 kernels, SGI's Linux 5.3 and 2.4-era platform code and the SN2 SAL images, as cited.
@@ -127,6 +127,13 @@ attach sequence below; no routine names what they hold.
   (established: shift 48, mask 0xf in the getter); `intr_dst_addr_get/set` the address bits. Written by
   `pcibr_setwidint` (read in full in IP27; same accessor names in IP35) with target, address and the vector
   passed on to `+0x128`.
+- `+0x30` against `+0x38`: the header's [upper](registers-extra.md#word-int_dest_upper_reg) and
+  [lower](registers-extra.md#word-int_dest_lower_reg) words both hold address bits above 31 (upper 15:0, lower 47:32) and a
+  target widget (upper 19:16, lower 51:48). IRIX writes only `+0x38`, with the whole 48-bit address. The IP35 PROM's
+  diagnostic and the SGI 2.4 `pcibr_setwidint` use the Bridge-style pair of four-byte registers, `+0x34` (target and
+  address 47:32) and `+0x3c` (address 31:0) (established as software, `pcibr_intr.c`). Which field the chip takes the
+  upper address and target from when the two differ is **unknown**; a PIC specification or one error interrupt raised
+  with different values in each would settle it.
 - `+0x100` interrupt status, `+0x108` enable, `+0x110` reset (clear), `+0x118` mode, `+0x120` device,
   `+0x128` host error field, `+0x130 + 8n` per-pin host address, `+0x170` and `+0x178` (view and multiple), `+0x180 + 8n`
   force-always, `+0x1c0 + 8n` force-with-pin: roles inferred from the accessor names only (`intr_status_get`,
@@ -142,6 +149,9 @@ attach sequence below; no routine names what they hold.
   slot parity (`slot & 1`: +0x280 even, +0x288 odd), and for the PIC each field is bit 3 valid, bits 2:1 virtual channel (0 to 3), bit 0 the device
   pair `slot >> 1` (slots 0 to 3 only). The revision-1 constant 0xf000f therefore marks fields 0 and 4 of each register valid, on virtual channel 3,
   for device pair 1 (slots 2 and 3); the driver comment for the revision-1 workaround says those buffers are unusable on revision A (see the PV856866 row under revision differences).
+- `+0x240 + 8n` on a PIC reads nonzero while device `n`'s posted writes are still buffered: the 2.4 SN2
+  `pcibr_wrb_flush` spins until it reads zero, and its page-map flush reads it once (`pcibr_rrb.c`, `pcibr_ate.c`,
+  Linux/MIPS `linux-2.4` at `8ef7d46c94d5`; established as software). A model with no write buffer returns 0.
 - `+0x600` to `+0x630` (seven registers): PCI-X error address, attribute, data, split-address, split-attribute,
   request-error attribute and request-error address, in that order (inferred from the accessor names
   `pcix_bus_err_addr_get` ... `pcix_req_err_addr_get`; read-only).
@@ -165,8 +175,9 @@ attach sequence below; no routine names what they hold.
 3. Zero three 256-doubleword banks at `+0x18000`, `+0x18800`, `+0x19000`.
 4. `pcireg_intr_reset_set(0x7f)`: write 0x7f to `+0x110`: the six error-group strobes and the multiple-error clear
    ([the register table](#check-against-sgis-ist-324-register-table)); the value is established.
-5. `pcireg_intr_device_set(0x6db6db)`: write 0x6db6db to `+0x120`: eight 3-bit fields each holding 3
-   (established arithmetic; that a field names a device for a pin: inferred).
+5. `pcireg_intr_device_set(0x6db6db)`: write 0x6db6db to `+0x120`: eight fields, three bits apart, each holding 3.
+   SGI's register table makes each field a two-bit device number with the third bit reserved, so this names device 3 for
+   every pin ([`INT_DEVICE_REG`](registers-extra.md#word-int_device_reg); established).
 6. Initialise the direct map (`pcibr_directmap_init`, read in full, below).
 7. Read control, mask, merge in the widget number and the constants above, write control. Then for each of the
    1024 translation entries write zero.
@@ -180,8 +191,10 @@ attach sequence below; no routine names what they hold.
 10. `pcireg_intr_mode_set(0)`, read the target-flush register (`pcireg_tflush_get`, the read is the operation: inferred).
 11. On revision 1 set the response buffer bits at +0x280 and +0x288 (above); then per slot: slot info, address
     space, device init, PCI-X rbar init, device attach; last, for a device whose two identity words equal `0x1014`
-    and `0x01a7`, clear the low ten bits of the timeout register `+0xc0` (`pcireg_timeout_bit_clr(0x3ff)`;
-    meaning unknown).
+    and `0x01a7`, clear the low ten bits of the timeout register `+0xc0` (`pcireg_timeout_bit_clr(0x3ff)`).
+    Those are vendor IBM, device "PCI-X to PCI-X Bridge" (`pci.ids`), and the bits are `pci_retry_cnt`, the retry count
+    of programmed I/O. That a count of zero means retry for ever is **inferred**: the SGI 2.4 driver clears the same
+    field on early Bridge parts to avoid dropping stores.
 
 **Direct map set-up (established: `pcibr_directmap_init`, `IP35/.../IP35boot/pcibr.o` at 0x1080, 300 bytes, read in full, with the
 four `pcireg_dirmap_*` setters at 0x11bac, 0x11d48, 0x11f38 and 0x120b8).** It takes the bridge record in `a0` (its Crosstalk widget handle at
@@ -255,8 +268,10 @@ The handler takes the bridge record in `a0`, finds it in the global list of brid
    atomic exchange (`lld`/`scd` in `kernel.o`) that stores its second argument and returns the old value, so `pcibr_error_dump`
    returns early only when another caller has already stored the same status mask there, and the handler stores 0 at the end.
 5. Status bit 24 (request with an invalid address for the bridge widget) is cleared from the working set only when the bus-error register (`+0x18`)
-   has bits 63:22 equal to 3 and the command-word error register (`+0x40`) under mask `0xf07f00` equals `0x402000`; the meaning of those values is not read (inferred:
-   one access the handler is meant to ignore).
+   has bits 63:22 equal to 3 and the command-word error register (`+0x40`) under mask `0xf07f00` equals `0x402000`. In the
+   [command word layout](registers-extra.md#word-cmd_word_reg) that is packet type 4, data size 2 and every attribute flag clear, at an
+   error address of `0x00c00000` to `0x00ffffff`. Which packet type 4 is, and why the driver ignores that access, are unknown;
+   a PIC specification or the hub's packet-type list would settle the first.
 6. Dump: a global mask, `bridge_errors_to_dump`, starts as `0x22573fc0e800` (bits 11, 13, 14, 15, 22 to 29, 32, 33, 34, 36, 38, 41, 45). The handler first ORs `0x4400008800` into it
    when the global `pcibr_pioerr_dump` is nonzero and removes those four bits when it is zero. If any working-set bit is in the mask it prints "BRIDGE ERR_STATUS" and calls `pcibr_error_dump`.
 7. Fatal set: for a PIC (record chip type 2), working-set bits 21:20 (mask `0x300000`) are fatal on revisions 1 and 2 only (the test is `(1 << revision) & 6`). For every chip type, a bit in
@@ -267,7 +282,7 @@ The handler takes the bridge record in `a0`, finds it in the global list of brid
    For a PIC revision 1 with status bit 40 (arbitration error) set it then sets bits 23:20 of the arbitration register (`+0xa0`, `pcireg_arbitration_bit_set(0xf00000)`). Last it stores zero to the word at record +2120.
 
 `pcibr_error_dump` (0x891c, 4268 bytes) prints one line of text per set bit and then reads and prints the registers listed below. It first calls `test_and_set_long` on the word at record +2120
-with the mask of status bits 63:8 and returns without printing when the callee's return equals that mask (what the callee does with the word is not read: inferred, a guard against repeating
+with the mask of status bits 63:8 and returns without printing when the callee's return equals that mask (the callee stores the mask and returns the old word, as in step 4; inferred: a guard against repeating
 the same dump). The header is "PCI BRIDGE ERROR: int_status is 0x%lx for %s". The table below was obtained by running the routine in the instruction harness on a PIC record (chip type 2, revision 2, every register getter
 returning zero) with one status bit set at a time, then checking the branch structure in the disassembly; it lists the register getters called for each bit. Each bit's text comes from a table of 8-byte string pointers in the object's data
 (entry for bit n at data +0x10 + 1920 + 8n); the texts are quoted in the shipped object and name the bit as in the table.
@@ -491,7 +506,7 @@ vendor driver's flag routine and what public software sets; no PIC specification
   from 0x10 (when a flag bit is set) and two single-bit inputs, so 0x40 is clear there; the call at `0x1fc4f2f0` passes 0; the call at
   `0x1fc6832c` passes 2 and returns at once. So on every traced boot path the comparison runs for a PIC unless the low nibble is 2. The
   diagnostic-command path (`0x1fc578ec`, reached from `0x1fc60760`) takes its mode from its caller, which was not traced: whether that
-  path sets 0x40 in the IP35 binary is Unknown, and would be settled by finding what calls `0x1fc60760` (no direct `jal`). The IP27
+  path sets 0x40 in the IP35 binary is Unknown, and would be settled by finding what calls `0x1fc60760` (there is no direct `jal`; the only reference is a function pointer at `0x1fc6efa0`). The IP27
   PROM source sets the same bit (`DIAG_FLAG_NORESET`, reset-value checking off) for its command-line diagnostics, so a capture of
   the verbose diagnostic command need not have run the comparison.
   On the path where the mode word's 0x40 bit is clear, `bridge_sanity` (0xc00000001fc4d0d8 to 0xc00000001fc4d174) compares
@@ -499,7 +514,9 @@ vendor driver's flag routine and what public software sets; no PIC specification
   counts and prints a mismatch. Bit 19 (`0x80000`) is clear in all four, so a part passing that check has bit 19 clear
   in Device 0 to 3 at that point. The boot-time widget walk reaches the comparison (callers above, established as code); whether a
   real Tezro or Origin 350 boot takes that path is not shown by a capture, and whether the constants are reset values or
-  only what the PROM expects is **unknown** (see [Reset values bridge_sanity expects](facts-outside-census.md#reset-values-bridge_sanity-expects)). A search of the whole PROM for a store that sets bit 19 was not made: **unknown**. The IOC4's
+  only what the PROM expects is **unknown** (see [Reset values bridge_sanity expects](facts-outside-census.md#reset-values-bridge_sanity-expects)). The PROM builds `0x80000` with `lui`
+  in twelve places, and none of them was seen to feed a store to a Device register (**inferred** from a read of the
+  instructions around each); a value built another way or restored from memory was not searched for. The IOC4's
   32-bit transfers therefore run with bit 19 clear unless something between reset and the driver sets it; the
   IRIX IOC4 driver does not.
 - **IOC4 on a PIC numbers its bytes big-endian across the lanes (inferred from public SGI Linux, established per fact).**
@@ -698,7 +715,7 @@ say, and none is a measurement.
 | Erratum | Applies to | What the driver does | Matches the IRIX attach |
 |---|---|---|---|
 | PV854697 | all revisions | write 64-bit registers with 64-bit stores | yes: every PIC accessor is `ld`/`sd` |
-| PV854827 | all revisions | fake the "widget 15 present" bit | not read in IRIX; meaning unknown |
+| PV854827 | all revisions | in the PIC's crossbar, report port `0xf` present whatever its link status says, because the present bit is missing there; port `0xb` is also forced present, for a system the comment calls "opus" (`xbow_widget_present`, `sn2/xbow.c`) | not read in IRIX |
 | PV855271 | revision 1 | virtual channel enable (device bit 25) only for 64-bit devices; the default device value leaves it off | yes: bit 25 left clear at slot init, set by a 64-bit channel-1 request ([facts page](facts-outside-census.md#direct64-dma-what-the-irix-6530-ip35-kernel-builds-and-what-it-programs-for-dma)) |
 | PV855272 | revision 1 | runaway interrupt: drop and restore a pin's enable bit around handling | yes: the early-revision enable toggle in `pcibr_intr_func` |
 | PV856155 | revision 1 | after a PCI-X arbitration error write ones to the four device-broke bits (23:20) of the arbitration register (the driver's comment calls this clearing them) | yes: error handler step 8, `0xf00000` |
@@ -1371,19 +1388,38 @@ Checklist: complete
 
 ## Cold read
 
-Last read at cb5c97047cc0 on 2026-12-24: 25 gaps fixed, 12 hardware-only, 14 model approximations listed below.
+Last read at 89b6152c7893 on 2026-12-28 against the QEMU model (`hw/pci-host/sgi-pic.c`, `sgi-origami` `e5a0d98b808a`): the
+destination register pair, the write-buffer flush poll, port `0xf` present (PV854827), the status bit 24 exception, the
+retry-count write for the IBM PCI-X bridge and the two-bit interrupt device fields were settled from SGI's 2.4 driver,
+the register table and the shipped objects.
 
-- Control `0x0f00320f`, timeout `0xfffff` and the four Device words are loaded at reset; only the enable reset is stated, the rest are inferred.
-- Every PIC reports revision 3, with identity bit 0 set outside the test-fixture profile.
-- Widget status reads 0 (never PCI-X); only the SHub profile serves the read, the others log it as unsupported.
-- An empty-slot configuration read faults and latches bit 11 (never 34); the SHub profile returns all ones with no fault; device 0 is treated as empty.
+Hardware-only gaps, each needing a PIC specification or a PIC:
+
+- Reset values other than the interrupt enable, and which Control and Device bits are writable.
+- What a read of an empty configuration slot returns, which status bit a PCI-X bus sets for it, and what device 0 answers.
+- Whether a force reaches a disabled input, the interrupt packet's form to a target other than a Bedrock, and whether a
+  cleared input that stays high is sent again.
+- Whether the error interrupt takes its address and target from `+0x30` or `+0x38`.
+- What a four-byte access does at a slot's low word, and whether a lone 32-bit store is taken (erratum PV854697).
+- Byte lanes under Device bits 13 and 19, Control bit 22 and address bit 55, and how DMA bursts and ragged ends reach memory.
+- Whether translation entries past 511 and the external translation RAM at `+0x80000` exist.
+- Crosstalk packet type 4 in the status bit 24 exception, and the revision of an Altix PIC.
+
+Where the model differs from this page:
+
+- It loads Control `0x0f00320f`, timeout `0xfffff` and the four Device words at reset; this page rates all of them
+  inferred. It reports revision 3 on every PIC and sets identity bit 0 outside the test-fixture profile.
+- Widget status reads 0 (never PCI-X), and only the SHub profile serves the read.
+- An empty-slot configuration read faults and latches bit 11 (never 34); the SHub profile returns all ones without a fault.
 - The Control write mask drops bits firmware and IRIX write: 55:48 always, parity enables 31:29 outside the SHub profile.
 - The Device write mask `0x18583fff` drops bits 25, 18 and 16, which the PROMs or IRIX set.
 - The direct-map mask drops bit 17, the add-512-MiB field.
-- Interrupt clear is per bit, ignores the group strobes (which SGI's register table says the chip has), and re-sends a packet for a written pin still high and enabled.
-- Packets are `0x100 | level` on a rising edge or on enabling a high pin, levels outside 7 to 127 are refused, and a held input is re-raised after 1 ms.
+- Interrupt clear handles only the two groups and two bits the model can raise.
+- Packets are `0x100 | level` on a rising edge or on enabling a high pin, levels outside 7 to 127 are refused, and a held
+  input is re-raised after 1 ms.
 - A force on a disabled pin sends nothing (SHub force-always excepted), and the SHub profile delays a forced packet by 1 us.
 - `+0x120` is stored with no effect; `+0x48`, `+0x280` and `+0x288` are stored only on the SHub profile and otherwise read 0.
-- PIO and DMA byte placement under Device bits 13 and 19, Control bits 9 and 22 and address bit 55 is chosen per profile; PIC's is unknown.
-- An eight-byte PIO is two 32-bit cycles, high half first (low half first with Control bit 9 clear), and ragged DMA ends are written in pieces.
-- Apart from the empty-slot configuration read's bit 11, PCI transaction failures set no status; none raises an error interrupt.
+- PIO and DMA byte placement under Device bits 13 and 19, Control bits 9 and 22 and address bit 55 is chosen per profile.
+- An eight-byte PIO is two 32-bit cycles, high half first (low half first with Control bit 9 clear), and ragged DMA ends
+  are written in pieces.
+- PCI transaction failures other than the empty-slot read set no status, and none raises an error interrupt.

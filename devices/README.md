@@ -98,7 +98,7 @@
 | [orbit/](orbit/README.md) | Orbit (SN2 node controller for MIPS processors) | Also known as / searched as: Orbit, SN2-MIPS, the SN2 MIPS node controller, `orbit_01`, `OC_` registers. |
 | [pci-shoebox/](pci-shoebox/README.md) | PCI shoebox: the Origin 2000 PCI carrier assembly | The PCI shoebox is an XIO board for the Origin 2000 and Onyx2. |
 | [pci-shoehorn/](pci-shoehorn/README.md) | PCI shoehorn (the single-slot XIO-to-PCI adapter, 030-1275) | The PCI shoehorn is an SGI XIO option board with one Bridge and one PCI slot. |
-| [pic/](pic/README.md) | PIC | Also known as: the Origin 350 / Tezro / IX-brick PCI-X bridge, Crosstalk-to-PCI-X bridge part 0xd102 (the "Bridge" a... |
+| [pic/](pic/README.md) | PIC | Also known as: the Origin 350 / Tezro / IX-brick PCI-X bridge, `sgi-pic` in QEMU, Crosstalk-to-PCI-X bridge part... |
 | [pic1/](pic1/README.md) | PIC1: the R3000 Indigo's processor interface controller | Also known as: the R3000 Indigo PIC, IP12 processor interface controller, HP-1 board U76, Personal IRIS 4D/30 and... |
 | [piix4/](piix4/README.md) | Intel 82371AB PIIX4 as wired in the Visual Workstation 320 and 540 (functions 0 to 3) | Mode: spec-backed. |
 | [r10000_cache/](r10000_cache/README.md) | R10000 family caches: Index Load and Store Data, the secondary doubleword order and the primary instruction cache word | This page records what the CACHE index operations store and return for the R10000 family's primary instruction cache... |
