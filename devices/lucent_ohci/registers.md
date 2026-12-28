@@ -1,7 +1,7 @@
 <!-- generated from devices/lucent_ohci/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 80561ba1118342194e25095ff73ce2ccf0d92f63b614c749b4d2524e02da57b0 -->
+<!-- input sha256 55981b3a3716083d9d20ebd694fed4665850e5ed7d2358b29f08f5002b5824e5 -->
 
 # AT&T/Lucent 11C1:5802 two-port OHCI USB host controller (Origin 300 IO-8), the register and identity facts the held sources establish
 
@@ -24,7 +24,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 ### Register `hc_interrupt_enable`
 
-Interrupt enable word. The IO-8 board test requires it to read zero after a host-controller reset issued through the command register, and it prints a reset-error message when it does not. That is the test's established, not a value measured on the part. The test's mask table narrows the read-back masks of four fields: the unrecoverable-error enable in this word, the frame interval toggle, the frame remaining word and the top of the power-on-to-power-good time. Which bits of those the part keeps is unknown.
+Interrupt enable word. The IO-8 board test requires it to read zero after a host-controller reset issued through the command register, and it prints a reset-error message when it does not. That is the test's established, not a value measured on the part. The test's register write check narrows three read-back masks: the unrecoverable-error enable (bit 4) here, bit 30 of the frame interval register and bits 31 to 26 of the power-on-to-power-good time. Which of those bits the part keeps is unknown.
 
 ### Register `hc_fm_interval`
 
@@ -46,7 +46,7 @@ Frame number word. The specification makes it read-only to the driver, written o
 
 ### Register `hc_rh_descriptor_a`
 
-Root hub descriptor A. The specification makes the power-switching and over-current fields and the power-on-to-power-good time driver-written, so the board test's write-and-read-back of them is a fair check of those writable bits. The test writes zero and requires those fields to read back as zero under the mask 0x03001b00 (the bits of PowerSwitchingMode, NoPowerSwitching, OverCurrentProtectionMode and NoOverCurrentProtection, plus bits 25 and 24 of the power-on-to-power-good time). The power-on value is given by the USS-312 datasheet but is not stated in this unit.
+Root hub descriptor A. The specification makes the power-switching and over-current fields and the power-on-to-power-good time driver-written, so the board test's write-and-read-back of them is a fair check of those writable bits. The test writes zero and requires those fields to read back as zero under the mask 0x03001b00 (the bits of PowerSwitchingMode, NoPowerSwitching, OverCurrentProtectionMode and NoOverCurrentProtection, plus bits 25 and 24 of the power-on-to-power-good time). The power-on value is from the USS-312 datasheet.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

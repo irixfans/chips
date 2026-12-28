@@ -666,7 +666,7 @@
 "HUB_WIN_IIO_PRB_MODE_NORMAL":["enum iio prb mode established"],
 "HW_STAT_INT_ENABLE":["id id id to id id and id enable the hardware sources including ones from another orbit and from ice"],
 "HcControlHeadED":["id id and id are not written in this routine the head pointers are set when the first endpoint of each list is opened and the part supplies id itself"],
-"HcFmNumber":["hcfmnumber advances on register reads as well as by the timer", "hcfmnumber keeps a driver write while not operational inferred"],
+"HcFmNumber":["hcfmnumber advances on register reads as well as by the timer an emulator timing choice", "hcfmnumber keeps a driver write while not operational inferred"],
 "Hub2":["blocks pi processor interface two pis per bedrock two cpus each h md memory directory ni network interface panel label id ii i o interface", "component names transfer between machines", "hub hub is inferred to mean hub revision # and later not a separate chip", "id ch says junkbus refers to the hub asic in the c brick in the id output where id appendix b prints bedrock for the same output", "it joins the processors a distributed memory with directory the craylink router port and the xio port", "origin # # # # onyx # # # fuel", "panel label id m # # # p", "scalable hub shub asic acts as a crossbar between the processors local sdram memory the network interface and the i o interface m # # # p"],
 "HwInitialize":["id reads the host control halfword id id before the id id id sequence and fails the load if bit # is set so a model must not hold bit # set before link enable"],
 "I":["id is the revision cited on this page"],

@@ -62554,6 +62554,8 @@
 {"doc":"devices/pic/README.md#reset-expectations","grade":"understood","row":299844,"section":"Reset expectations","state":"Done"}
 {"doc":"devices/pic/facts-outside-census.md#direct64-dma-what-the-irix-6530-ip35-kernel-builds-and-what-it-programs-for-dma","grade":"named-only","row":300384,"section":"Direct64 DMA: what the IRIX 6.5.30 IP35 kernel builds, and what it programs for DMA","state":"To do"}
 {"doc":"software/firmware/ip35/prom-tod-clock.md#established","grade":"named-only","row":301154,"section":"Established","state":"To do"}
+{"doc":"devices/lucent_ohci/README.md#what-the-firmwares-usb-driver-does","grade":"named-only","row":301744,"section":"What the firmware's USB driver does","state":"To do"}
+{"doc":"devices/lucent_ohci/README.md#what-the-firmwares-usb-driver-does","grade":"named-only","row":301755,"section":"What the firmware's USB driver does","state":"To do"}
 {"doc":"devices/isp12160/README.md#mailbox-protocol","grade":"named-only","row":302130,"section":"Mailbox protocol","state":"To do"}
 {"doc":"devices/isp12160/README.md#mailbox-protocol","grade":"named-only","row":302131,"section":"Mailbox protocol","state":"To do"}
 {"doc":"devices/isp12160/README.md#mailbox-protocol","grade":"named-only","row":302134,"section":"Mailbox protocol","state":"To do"}
