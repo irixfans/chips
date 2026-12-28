@@ -44311,6 +44311,9 @@
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":204435,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":204437,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":204438,"section":"IP27 build","state":"To do"}
+{"doc":"devices/wacom_iv/README.md#decoding-pressure-and-position","grade":"named-only","row":204524,"section":"Decoding pressure and position","state":"To do"}
+{"doc":"devices/wacom_iv/README.md#bring-up-sequence","grade":"named-only","row":204549,"section":"Bring-up sequence","state":"To do"}
+{"doc":"devices/wacom_iv/README.md#bring-up-sequence","grade":"named-only","row":204552,"section":"Bring-up sequence","state":"To do"}
 {"doc":"devices/xbow/readings/IP27-xbmon.o.md#readings-ip27usrcpusysgenip27bootxbmono","grade":"located","row":204564,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbmon.o`","state":"Partial"}
 {"doc":"devices/xbow/readings/IP27-xbmon.o.md#readings-ip27usrcpusysgenip27bootxbmono","grade":"located","row":204565,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbmon.o`","state":"Partial"}
 {"doc":"devices/xbow/readings/IP27-xbmon.o.md#readings-ip27usrcpusysgenip27bootxbmono","grade":"located","row":204566,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbmon.o`","state":"Partial"}
@@ -50691,6 +50694,9 @@
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":234102,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":234105,"section":"IP27 build","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":234106,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
+{"doc":"devices/wacom_iv/README.md#decoding-pressure-and-position","grade":"named-only","row":234196,"section":"Decoding pressure and position","state":"To do"}
+{"doc":"devices/wacom_iv/README.md#bring-up-sequence","grade":"named-only","row":234221,"section":"Bring-up sequence","state":"To do"}
+{"doc":"devices/wacom_iv/README.md#bring-up-sequence","grade":"named-only","row":234224,"section":"Bring-up sequence","state":"To do"}
 {"doc":"devices/xbow/readings/IP27-xbmon.o.md#readings-ip27usrcpusysgenip27bootxbmono","grade":"located","row":234236,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbmon.o`","state":"Partial"}
 {"doc":"devices/xbow/readings/IP27-xbmon.o.md#readings-ip27usrcpusysgenip27bootxbmono","grade":"located","row":234237,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbmon.o`","state":"Partial"}
 {"doc":"devices/xbow/readings/IP27-xbmon.o.md#readings-ip27usrcpusysgenip27bootxbmono","grade":"located","row":234238,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbmon.o`","state":"Partial"}
@@ -54086,6 +54092,9 @@
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":250065,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":250079,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":250080,"section":"File-system objects in the kernel builds","state":"To do"}
+{"doc":"devices/wacom_iv/README.md#decoding-pressure-and-position","grade":"named-only","row":250201,"section":"Decoding pressure and position","state":"To do"}
+{"doc":"devices/wacom_iv/README.md#bring-up-sequence","grade":"named-only","row":250226,"section":"Bring-up sequence","state":"To do"}
+{"doc":"devices/wacom_iv/README.md#bring-up-sequence","grade":"named-only","row":250229,"section":"Bring-up sequence","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":251594,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":252168,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":252250,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -62057,6 +62066,9 @@
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":285017,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":285019,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":285020,"section":"IP27 build","state":"To do"}
+{"doc":"devices/wacom_iv/README.md#decoding-pressure-and-position","grade":"named-only","row":285106,"section":"Decoding pressure and position","state":"To do"}
+{"doc":"devices/wacom_iv/README.md#bring-up-sequence","grade":"named-only","row":285131,"section":"Bring-up sequence","state":"To do"}
+{"doc":"devices/wacom_iv/README.md#bring-up-sequence","grade":"named-only","row":285134,"section":"Bring-up sequence","state":"To do"}
 {"doc":"devices/xbow/readings/IP27-xbmon.o.md#readings-ip27usrcpusysgenip27bootxbmono","grade":"located","row":285146,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbmon.o`","state":"Partial"}
 {"doc":"devices/xbow/readings/IP27-xbmon.o.md#readings-ip27usrcpusysgenip27bootxbmono","grade":"located","row":285147,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbmon.o`","state":"Partial"}
 {"doc":"devices/xbow/readings/IP27-xbmon.o.md#readings-ip27usrcpusysgenip27bootxbmono","grade":"located","row":285148,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbmon.o`","state":"Partial"}

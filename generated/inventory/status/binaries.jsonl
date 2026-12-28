@@ -381,6 +381,7 @@
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"understood","row":1027,"section":"IP27 build","state":"Done"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"understood","row":1031,"section":"IP27 build","state":"Done"}
 {"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1033,"section":"How the tree is filled","state":"To do"}
+{"doc":"devices/wacom_iv/README.md#wacom-iv-serial-protocol-commands-packet-and-factory-settings-ud-series-tablets","grade":"named-only","row":1034,"section":"Wacom IV serial protocol: commands, packet and factory settings (UD-series tablets)","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"understood","row":1035,"section":"IP27 build","state":"Done"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"understood","row":1036,"section":"IP27 build","state":"Done"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":1037,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}

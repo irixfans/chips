@@ -158,7 +158,7 @@
 | [uv_gru/](uv_gru/README.md) | UV global reference unit (GRU) | Also known as / searched as: UV GRU, global reference unit, `sgi-gru` driver, `gru_instructions.h`, GRU control... |
 | [vice/](vice/README.md) | VICE | Mode: spec-backed (see references/documents/specs.md). |
 | [vsc7174/](vsc7174/README.md) | Vitesse VSC 7174 four-port SATA controller | Mode: no-spec. |
-| [wacom_iv/](wacom_iv/README.md) | Wacom IV serial protocol: commands, packet and factory settings (UD-series tablets) | Source: the Wacom software interface manual for the UD, KT and SD tablet series (WTC-1002; page numbers below are... |
+| [wacom_iv/](wacom_iv/README.md) | Wacom IV serial protocol: commands, packet and factory settings (UD-series tablets) | Also known as: Wacom UD-series (UD-0608-R, UD-1212-R, UD-1218-R, UD-1825-R), UltraPad, ArtZ II, UD-xxxx-II (the ROM... |
 | [wacom_penpartner/](wacom_penpartner/README.md) | Wacom PenPartner USB tablet: native report format | Source: the public Linux driver at commit `db2ddb871435`, `drivers/hid/wacom_wac.c` (`wacom_penpartner_irq`... |
 | [wd33c93/](wd33c93/README.md) | WD33C93 / WD33C93A SCSI controller on the Indigo | The SCSI controller of the Indigo, both the R3000 board (IP12) and the R4000 board (IP20), is a Western Digital... |
 | [xbow/](xbow/README.md) | Xbow (Crossbow) | Mode: spec-backed (see references/documents/specs.md: Crossbow ASIC Specification, revision 12.0; its register map... |
