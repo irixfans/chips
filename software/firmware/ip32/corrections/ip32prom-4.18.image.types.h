@@ -1,7 +1,7 @@
 /* Types for the prototypes and data of the O2 PROM 4.18 routines.
  *
- * Names follow the ARC specification 1.2 (its firmware interface chapter) and C. The ARC structures are declared
- * without fields: no routine of this image has had a layout checked field by field against the instructions yet. */
+ * Names follow the ARC specification 1.2 (its firmware interface chapter) and C. COMPONENT is laid out: AddChild copies
+ * 0x24 bytes and reads Version and Revision as halfwords. The other ARC structures have no fields checked yet. */
 
 typedef signed char CHAR;
 typedef unsigned char UCHAR;
@@ -17,7 +17,18 @@ typedef ULONG MOUNTOPERATION;
 typedef ULONG CONFIGTYPE;
 typedef ULONG MEMORYTYPE;
 
-struct _COMPONENT;
+struct _COMPONENT {
+    ULONG Class;
+    CONFIGTYPE Type;
+    ULONG Flags;
+    USHORT Version;
+    USHORT Revision;
+    ULONG Key;
+    ULONG AffinityMask;
+    ULONG ConfigurationDataSize;
+    ULONG IdentifierLength;
+    CHAR *Identifier;
+};
 typedef struct _COMPONENT COMPONENT;
 struct _MEMORYDESCRIPTOR;
 typedef struct _MEMORYDESCRIPTOR MEMORYDESCRIPTOR;
