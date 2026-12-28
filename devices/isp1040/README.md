@@ -1,5 +1,7 @@
 # QLogic ISP1040 SCSI host adapter
 
+Also searched as ISP1040B, ISP1040C, ISP1020, QL1040B, QLA1040, `QLISP1040` and `ql`; the Octane and Origin BaseIO SCSI controller.
+
 The ISP1040 (also QL1040B, the Octane and Octane2 internal and external SCSI controllers) is the single-channel QLogic SCSI adapter on the BaseIO and BaseIO-G boards, PCI vendor
 `0x1077`, device `0x1020`. The `hinv` listing calls it QL1040B, the PROM's device tree calls it `QLISP1040`,
 and IRIX's driver is `ql`. The ISP1020 and ISP1040 share the device ID and the same mailbox interface, so
@@ -123,7 +125,8 @@ Operands are per opcode. Grades are in the generated page.
   for this part states it.
 - `0x28` reads a target's negotiated parameters. Linux packs the target into the high byte of mailbox 1
   and sets bit 7 for bus 1. NetBSD's output mask names mailboxes 0 to 3 and 6 as results. The meaning of
-  each result mailbox is inferred from the set-target layout.
+  each result mailbox follows the set-target layout: Linux prints 2 as the parameter flags and 3 as the sync period and
+  offset.
 - `0x38` sets target parameters. `0x3a` sets the reset-delay parameters: mailbox 1 is bus 0's delay and
   mailbox 2 bus 1's, in seconds (IRIX source, `ql_set_reset_delay_parameters`: the per-bus bus-reset delay,
   default 1 from the tunable above; the kernel driver sends it in its common reset path with no test of
@@ -169,6 +172,89 @@ Whether the firmware holds or queues a command during the delay, and whether the
 could overlap, depends on the firmware and is unknown here: "Unknown: whether the ISP1040 firmware delays a
 command issued during the reset delay, would be settled by a mailbox-and-completion timing capture of the
 PROM's first INQUIRY after the reset."
+
+### Other commands a driver sends to this part
+
+The public drivers and IRIX use more opcodes than the bring-up does. All of these are software expectations for the ISP1040
+(established as sent; the reply is what the sender reads).
+
+| Opcode | Command | Mailboxes in | Reply read |
+|---|---|---|---|
+| `0x10`, `0x11` | request and response queue set-up, 32-bit address | 1 entry count, 2 address bits 31:16, 3 bits 15:0, 4 request in-pointer or 5 response out-pointer | status |
+| `0x15` | abort one command (Linux) | 1 channel in bit 15, target in bits 14:8, LUN in bits 7:0; 2 and 3 the handle | status |
+| `0x16` | abort a LUN's commands (IRIX, after a check condition with queue error handling and on an abort request) | 1 as for `0x15` | status |
+| `0x17` | abort and reset a target (Linux) | 1 channel and target as for `0x15`; 2 is 1 (a delay, inferred) | status |
+| `0x1f` | firmware status (OpenBSD, which stops the attach if it fails) | none | 2 is the number of commands the firmware accepts at once |
+| `0x28` | read target parameters | 1 channel and target | 2 parameters, 3 sync offset in the high byte and period in the low (zero is asynchronous) |
+| `0x38` | set target parameters | 1 channel and target, 2 flags, 3 sync offset and period | status |
+| `0x39` | set device queue | 1 channel, target and LUN, 2 queue depth, 3 execution throttle | status |
+
+The `0x38` flags are bit 8 renegotiate on error, 9 stop queue on check condition, 10 automatic request sense, 11 tagged queuing, 12 synchronous, 13 wide, 14 parity checking, 15 disconnect allowed. A command retired by an abort carries completion `0x0005`; one retired by a target or bus reset carries `0x0004`. IRIX answers either by sending a marker.
+
+A reply to `0x08` carries a version in mailboxes 1, 2 and 3, which IRIX prints as major.minor.micro (established as read).
+The loaded images name their version in their own banner, so the reply is presumably the running image's (inferred).
+
+Linux turns on firmware features bit 0, fast posting, on this part, because it does not read the ISP1040 NVRAM and its
+defaults set it (established for the request). With fast posting a good completion may arrive as asynchronous event
+`0x8020` with the handle in mailboxes 1 (low) and 2 (high) instead of a ring entry. IRIX does not enable it.
+
+No driver depends on what mailbox 0 reads between the command write and the status: Linux, OpenBSD and IRIX all take
+the result through the interrupt and semaphore. The PROM's bring-up does wait, after a soft reset, up to a second for
+mailbox 0 to stop reading `0x0004` (established, IRIX 6.5.7 standalone `ql_init_isp`). Semaphore bit 1 is defined in the
+IRIX header and no driver reads or writes it; drivers clear the whole register.
+
+## Queue entries
+
+Both rings hold 64-byte entries with little-endian fields, at the offsets below (Linux `qla1280.h`, OpenBSD `qlwreg.h`
+and the IRIX driver headers agree; established). The header is type at 0, entry count at 1, a system byte at 2 and flags
+at 3. Types are `1` command and `2` continuation with 32-bit segments, `9` and `0xa` with 64-bit segments, `3` status,
+`4` marker.
+
+A command entry has the handle (32 bits) at 4, LUN at 8, target in bits 6:0 and channel in bit 7 of byte 9, CDB length
+at 10, control flags at 12, timeout at 16, segment count at 18 and 12 bytes of CDB from 20. A type `1` entry has four
+segments from 32, each a 32-bit address and length. Its continuation has seven from 8. A type `9` entry has two segments
+from 40, each address low, address high and length (12 bytes). Its continuation has five from 4 and no handle. The
+entry count includes the continuations.
+
+Control flags: `0x0002` head of queue, `0x0004` ordered, `0x0008` simple tag, `0x0020` data in, `0x0040` data out,
+`0x0080` no fast posting, `0x0100` no automatic request sense.
+
+A marker has LUN at 8, channel and target at 9 and the modifier at 10: `0` one LUN, `1` one target, `2` everything. The
+driver posts one after a reset, abort or device reset, before further commands. Linux, OpenBSD and IRIX send modifier `2`
+after a bus reset.
+
+A status entry has the handle at 4, SCSI status at 8, completion at 10, state flags at 12, status flags at 14, response
+length or time at 16, sense length at 18, residual (32 bits) at 20 and up to 32 bytes of sense from 32. IRIX copies the
+sense bytes when state flag `0x2000` is set and Linux when the SCSI status is check condition, so a part that returns
+sense sets both (inferred).
+
+The request queue's two pointers share mailbox 4: the driver writes its in-pointer there and reads back how far the
+firmware has consumed, and Linux computes free space from that read. Mailbox 5 is the response in-pointer on a read and
+the driver's out-pointer on a write.
+
+## NVRAM
+
+A serial EEPROM sits behind the NVRAM register at `0x0e`: clock is bit 0, chip select bit 1, data out (host to part)
+bit 2 and data in bit 3. It holds 128 bytes, read as 64 words (a 93C46-style protocol, inferred). OpenBSD raises
+chip select, pulses the clock once, then for each word clocks out 9 bits, most significant first (start, read opcode
+`10`, 6 address bits), reads 16 data bits, most significant first, on the clock-high phase and drops chip select
+(established, OpenBSD `qlw.c`). The word's low byte is the lower offset.
+
+| Offset | Field |
+|---|---|
+| 0 to 3 | `ISP ` |
+| 4 | version, 2 or more |
+| 5 | bits 7:4 initiator ID |
+| 6, 7, 8 | bus reset delay, retry count, retry delay |
+| 9 | bits 3:0 asynchronous data setup, bit 4 REQ/ACK active negation, bit 5 data active negation |
+| 10 | tag age limit |
+| 12, 14 | selection timeout and maximum queue depth, 16 bits each |
+| 28 to 123 | 16 target records of 6 bytes: parameter flags, execution throttle, sync period, sync offset in bits 3:0, two reserved |
+| 127 | checksum: all 128 bytes sum to 0 modulo 256 |
+
+OpenBSD treats a bad identifier, version or sum as corrupt and uses its defaults. Linux does not read the NVRAM on this
+part, and neither the IRIX kernel driver nor the PROM driver reads it (established). What SGI boards hold in the
+EEPROM is unknown; reading it on a real controller would settle it.
 
 ## Firmware download, checksum and RAM commands
 
@@ -476,7 +562,7 @@ On the Octane and Octane2 BaseIO and the Origin BaseIO-G, two ISP1040 (QL1040B) 
 | reset values | Unknown: no held source states a reset value for any register (see "What the contract rests on"); would be settled by the vendor's programming manual (not held) or a read of every register on a real chip before firmware writes it |
 | bring-up sequence | [Bring-up order of the PROM driver](#bring-up-order-of-the-prom-driver) and [the kernel driver's init sequence](completions.md#init-sequence) |
 | interrupts | [Interrupts](#interrupts) |
-| DMA and descriptor formats | [DMA addresses and byte order](#dma-addresses-and-byte-order) |
+| DMA and descriptor formats | [Queue entries](#queue-entries) and [DMA addresses and byte order](#dma-addresses-and-byte-order) |
 | byte order | [Byte order in host memory](#byte-order-in-host-memory) |
 | error behaviour | [Completions and events](#completions-and-events) and [completions](completions.md#what-the-driver-does-with-each-completion) |
 | timing and ordering | [Timing context](#timing-context) |
@@ -492,6 +578,7 @@ Checklist: complete
 ## Not known
 
 - The reset value of every register.
+- The contents of the SCSI NVRAM on SGI boards, and the command budget real firmware reports for `0x1f`.
 - Whether the firmware retries a selection by itself under a non-zero retry count, and how many attempts
   a count gives. The answer is inside the QLogic RISC firmware the drivers download, and that code is in a
   processor instruction set the repository's tools do not disassemble; it would be settled by decoding that
@@ -513,15 +600,20 @@ Checklist: complete
 
 ## Cold read
 
-Last read at c00fd4a6e64b on 2026-12-24: 5 gaps fixed, 6 hardware-only, 10 model approximations listed below.
+Last read at 7f2a7123f241 on 2026-12-28, against the QEMU model at `sgi-origami` 470ea4fa985a: queue entry layouts, the other
+driver commands and the NVRAM were added. What remains needs hardware or a decode of the downloaded firmware: register
+reset values, the default selection timeout, what a real chip posts for an absent target, the bus-reset hold, retry
+behaviour, `0x3a`, the chip's DMA bus order and the response header flags.
 
-- The model resets bus configuration 1, bus control, semaphore, NVRAM, host command and the mailboxes outside the 1 to 4 signature to zero; this page leaves those reset values unknown.
-- The model's chip selection timeout is 250 ms until a guest programs it; the page says the chip's default is unknown.
-- An absent-target answer carries bus-acquired and the 0x0040 status flag; the page leaves both unknown for the chip.
-- The model completes a selection at exactly the programmed timeout, and a zero timeout answers at once; the page gives neither.
-- A bus reset holds new SCSI activity for mailbox 1 seconds and posts nothing at the end; the page leaves the hold unknown.
-- A command still in selection gets a reset completion when a bus reset hits; the page marks this inferred.
-- Opcode 0x3a is stored and completes, and the stored delay is never applied (a bus reset holds for its own mailbox 1); the page leaves the chip's use of 0x3a unknown.
-- About-firmware replies 1.0.0; the page gives no version the chip reports.
-- Semaphore bit 1 is plain storage that the model never sets by itself; the page leaves its meaning unknown.
-- The model answers a mailbox command within the host command write, so mailbox 0 goes straight from the opcode to the status; the page leaves unknown whether a real chip clears it in between.
+Where the model differs from this page:
+
+- It answers abort commands `0x15` to `0x17` with `0x4001` on the ISP1040, although IRIX sends `0x16` and Linux `0x15`
+  and `0x17` to this part. This is a model bug.
+- About-firmware replies 1.0.0 rather than the loaded image's version.
+- It never posts fast-posting completions; Linux also accepts ring entries, so no guest sees it.
+- Its NVRAM returns zeroes, so OpenBSD reports it corrupt and uses defaults.
+- It ignores the control flags, so it auto-senses even when `0x0100` is set.
+- It resets everything outside the mailbox signature to zero, starts the selection timeout at 250 ms, completes an absent
+  target at exactly that time with bus-acquired and status flag `0x0040`, and holds a bus for mailbox 1 seconds after a
+  reset. These choose values this page leaves unknown.
+- It stores `0x3a` and never applies it, and it leaves semaphore bit 1 as plain storage.

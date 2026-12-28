@@ -1,7 +1,7 @@
 <!-- generated from devices/isp1040/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 d65d34962266b268b6e4a152619e0f9a94232153b124a1099d45eb6dc8759d79 -->
+<!-- input sha256 1ae0653ef0913b8afde84931ba045b0bc78436037a61a736e7f7c03f0cef874c -->
 
 # QLogic ISP1040 family SCSI host adapter (PCI 1077:1020), register and mailbox contract
 
@@ -131,7 +131,7 @@ Host command and control. A write takes a command from bits 15:12: 1 reset the R
 | `OP_DUMP_RAM` | 0x3 | established | IRIX source, diag_scsi_dma | Dump RISC RAM to host memory with a 32-bit address; same mailbox layout as the load. The PROM's SCSI DMA diagnostic dumps 64 words from RISC address 0x7f00. |
 | `OP_DUMP_RAM_64` | 0xa | inferred | Linux qla1280 driver header MBC_DUMP_RAM_A64_ROM; qla1280 driver selects it for 64-bit DMA builds | Dump RAM with 64-bit DMA addresses. The pair of the 64-bit load opcode above. |
 | `OP_EXEC_FIRMWARE` | 0x2 | established | IRIX source, ql_init_isp | Start the loaded firmware at the address in mailbox 1 (0x1000). |
-| `OP_GET_TARGET_PARAMS` | 0x28 | established | Linux qla1280 driver header MBC_GET_TARGET_PARAMETERS and qla1280 driver; NetBSD mailbox table mask 0x03 in and 0x4f out; OpenBSD qlw driver | Read a target's negotiated transfer parameters. Mailbox 1 names the target: Linux puts the target in the high byte and sets bit 7 for bus 1. The results come back in mailboxes 0 to 3 and 6, by NetBSD's output mask. Which field each of those mailboxes carries is inferred from the set-target-parameters layout, not stated by a driver. |
+| `OP_GET_TARGET_PARAMS` | 0x28 | established | Linux qla1280 driver header MBC_GET_TARGET_PARAMETERS and qla1280 driver; NetBSD mailbox table mask 0x03 in and 0x4f out; OpenBSD qlw driver | Read a target's negotiated transfer parameters. Mailbox 1 names the target: Linux puts the target in the high byte and sets bit 7 for bus 1. The results come back in mailboxes 0 to 3 and 6, by NetBSD's output mask. Linux prints mailbox 2 as the parameter flags and mailbox 3 as the sync offset and period, following the set-target-parameters layout. |
 | `OP_INIT_REQUEST_QUEUE_64` | 0x52 | established | IRIX source, ql_init_isp (standalone driver) | Set up the request queue with a 64-bit address: mailbox 1 entry count, mailbox 2 address bits 31:16, mailbox 3 bits 15:0, mailbox 4 in-pointer, mailbox 6 bits 63:48, mailbox 7 bits 47:32. The Origin 2000-family PROM sends it with a non-zero high address. |
 | `OP_INIT_RESPONSE_QUEUE_64` | 0x53 | established | IRIX source, ql_init_isp (standalone driver) | Set up the response queue with a 64-bit address, same layout as the request form but mailbox 5 is the out-pointer. The Origin 2000-family PROM sends it before the request queue. |
 | `OP_LOAD_RAM` | 0x1 | established | IRIX source, diag_scsi_dma (standalone driver) | Load RISC RAM from host memory with a 32-bit address: mailbox 1 RISC address, mailbox 2 host address bits 31:16, mailbox 3 bits 15:0, mailbox 4 word count. The PROM sends it only in its SCSI DMA diagnostic (0x7000 words starting at RISC address 0x1000, from the Bridge direct window with host address bit 31 set) and, in the Octane PROM, to download the firmware. |

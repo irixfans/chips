@@ -168,7 +168,7 @@ doc = "Set the selection timeout. Mailbox 1 carries bus 0's value and mailbox 2 
 value = 0x28
 grade = "established"
 from = "Linux qla1280 driver header MBC_GET_TARGET_PARAMETERS and qla1280 driver; NetBSD mailbox table mask 0x03 in and 0x4f out; OpenBSD qlw driver"
-doc = "Read a target's negotiated transfer parameters. Mailbox 1 names the target: Linux puts the target in the high byte and sets bit 7 for bus 1. The results come back in mailboxes 0 to 3 and 6, by NetBSD's output mask. Which field each of those mailboxes carries is inferred from the set-target-parameters layout, not stated by a driver."
+doc = "Read a target's negotiated transfer parameters. Mailbox 1 names the target: Linux puts the target in the high byte and sets bit 7 for bus 1. The results come back in mailboxes 0 to 3 and 6, by NetBSD's output mask. Linux prints mailbox 2 as the parameter flags and mailbox 3 as the sync offset and period, following the set-target-parameters layout."
 
 [constants.OP_SET_TARGET_PARAMS]
 value = 0x38

@@ -63,7 +63,7 @@
 | [int2/](int2/README.md) | INT2: the Indigo interrupt controller and 8254 timer block | INT2 gathers the Indigo's local interrupt sources into two CPU interrupt lines, holds a five-bit control port and... |
 | [ioc3/](ioc3/README.md) | IOC3 | Also asked for as: IOC3, base I/O controller, BaseIO IOC3, Super I/O (the serial and parallel part it fronts)... |
 | [ioc4/](ioc4/README.md) | IOC4 | Also asked for as: IOC4, SGI IOC4 (PCI `10a9:100a`, the string OpenBSD prints for it), BaseIO IOC4, the base I/O... |
-| [isp1040/](isp1040/README.md) | QLogic ISP1040 SCSI host adapter | The ISP1040 (also QL1040B, the Octane and Octane2 internal and external SCSI controllers) is the single-channel... |
+| [isp1040/](isp1040/README.md) | QLogic ISP1040 SCSI host adapter | Also searched as ISP1040B, ISP1040C, ISP1020, QL1040B, QLA1040, `QLISP1040` and `ql`; the Octane and Origin BaseIO... |
 | [isp12160/](isp12160/README.md) | QLogic ISP12160 SCSI host adapter | Also searched as QLA12160, ISP1216 (the banner of its firmware), QL12160 and `ql`; the controller on the Origin 300... |
 | [isp2200/](isp2200/README.md) | QLogic ISP2200 Fibre Channel host adapter | Also known as: ISP2200A, QL2200, QL2200A (the name `hinv` prints), QLA2200 (the board family), "the QLogic Fibre... |
 | [itanium2/](itanium2/README.md) | Itanium 2 (McKinley, Madison): CPUID register 4 and the 16-byte atomic instructions | Also known as / searched as: Itanium 2, McKinley, Madison, Madison 9M, Montecito (not covered), IA-64 CPU of the... |
