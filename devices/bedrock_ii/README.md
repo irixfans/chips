@@ -20,7 +20,9 @@ Every fact below is graded in the defs file or here.
 
 Reset fetch, the compatibility segment (ckseg1) and the Bedrock node number, as the PROMs and IRIX use them: [platforms/decode-reset-and-kseg1.md](../../platforms/decode-reset-and-kseg1.md).
 
-Also searched as: IIO scratch, `IIO_SCRATCH_REG0`, `IIO_ISCR0`, `0x400150`, Origin 350, Origin 3000, Tezro.
+Also searched as: II, IIO, hub I/O interface, crosstalk or XIO port, BTE, block transfer engine, `IIO_ILCSR`, `IIO_ILAPR`,
+`IIO_IOWA`, `IIO_IIWA`, `IIO_IIDEM`, IIO scratch, `IIO_SCRATCH_REG0`, `IIO_ISCR0`, `0x400150`, Origin 300, Origin 350,
+Origin 3000, Onyx 350, Fuel, Tezro.
 
 ## Scratch registers 0 and 1 (`+0x400150`, `+0x400158`)
 
@@ -35,7 +37,7 @@ Questions asked: does `IIO_SCRATCH_REG0` have a read side effect, and what do bi
   bit `0x10 << slice` for each processor slice that has published itself (bits 4 and 5: slices 0 and 1, the two slots of interface 0; bits 6 and 7:
   slices 2 and 3 of interface 1); bit 1 is ORed in by the main routine when a saved PROM setting that disables the I/O interface exists. A processor is the lead only if no
   lower slice's bit is set ([lead test](../../software/firmware/ip35/prom-lead-test-and-shared-uart.md)); the publication, the lock and the waits are in [multiprocessor start](../../software/firmware/ip35/prom-multiprocessor-start.md).
-- **Scratch 1** (`+0x158`) carries the cross-interface rendezvous flags: bit 0 for the first interface's processors, bit 1 for the second's ([presence poll](../../software/firmware/ip35/ip35-prom-mp-presence-poll.md)). **Bits 4 and 5 of `+0x158` have no meaning in PROM 6.210**: its only two sites that build this address (`0x1fc69024` and `0x1fc690f0`) test, set and clear bits 0 and 1 and nothing else, and no other code in the image loads or stores `+0x158` (searched for the address built from its halves and as a literal). The bits the question describes are bits 4 and 5 of scratch 0 (`+0x150`), the presence bits of slices 0 and 1. Established for the PROM; whether the kernel uses scratch 1 was not checked, so what bits 4 and 5 mean there is unknown (a read of `+0x158` after IRIX boots would show them).
+- **Scratch 1** (`+0x158`) carries the cross-interface rendezvous flags: bit 0 for the first interface's processors, bit 1 for the second's ([presence poll](../../software/firmware/ip35/ip35-prom-mp-presence-poll.md)). **Bits 4 and 5 of `+0x158` have no meaning in PROM 6.210**: its only two sites that build this address (`0x1fc69024` and `0x1fc690f0`) test, set and clear bits 0 and 1 and nothing else, and no other code in the image loads or stores `+0x158` (searched for the address built from its halves and as a literal). The bits the question describes are bits 4 and 5 of scratch 0 (`+0x150`), the presence bits of slices 0 and 1. IRIX 6.5.30's kernel has no direct load or store of `+0x158` off its II base pointer and holds no literal address for it (established for that search; an address built another way is not covered), so no software read found gives bits 4 and 5 of scratch 1 a meaning (inferred).
 - **What a local reset must do.** Nothing is known to be required of these registers by hardware: the PROM clears local-block scratch 0 and 1 itself on its cold path and
   treats a set presence bit as "that slice is alive" at the moment it reads. Whether a hardware reset clears the II registers is established from the PROM table only.
 
@@ -49,6 +51,16 @@ interrupt address). Lengths are in 128-byte cache lines, and the 40-bit addresse
   busy with the length first, then source, destination, notification address and control. Writing the control
   register starts the transfer. Reading it ends any transfer in progress, and stopping one engine can disturb the
   other. These are inferred from the header's comments; the header does not give a timing.
+- IRIX 6.5.30's `bte_copy` (kernel `0xc00000000007de94`) presets the notification word to all ones, stores source,
+  destination, length-status (busy bit 20 with the line count), notification address and last the control word, then
+  waits for the notification word to change. It reads length-status only when that wait times out. Lengths are capped
+  at `0xffff` lines. Established. So the kernel does not depend on busy being visible, or on one engine finishing
+  before the other.
+- Control word use: `0x10` asks for the notification write, bit 0 zero-fills, and `0x110` is a poisoning copy
+  (`bte_poison_copy`, `bte_poison_range`). When `bte_poison_range` cannot use an engine it marks the *source* range's
+  directory entries poisoned in software instead, and its engine path copies into a scratch buffer. So bit 8 asks the
+  engine to leave the source lines poisoned once read (established for the kernel's use; that the hardware does exactly
+  what the software path does is inferred).
 - Whether busy is ever visible after a start, and how fast an engine moves data, are unknown. No source gives
   either.
 - The notification address receives one completion write, which carries the final length-status value. The
@@ -67,7 +79,7 @@ interrupt address). Lengths are in 128-byte cache lines, and the 40-bit addresse
   engines' throughput, so the check's timing margin is unknown.
 - The completion interrupt goes where the engine's interrupt-address register says. The PROM check programs that
   register; no public consumer does.
-- The header's poison bit has no effect described in any public source. Its behaviour is unknown.
+- The poison bit's effect on the memory directory has no public description beyond the kernel's use above.
 
 What would settle the engine questions: a throughput measurement and a read of busy after a start on an
 Origin 300, and a failure case from the vendor's diagnostics (none held).
@@ -144,8 +156,16 @@ Origin 300, and a failure case from the vendor's diagnostics (none held).
 - The II's own error interrupt uses the destination register. Its PI select picks one of two hard-coded addresses
   on the named node: `0x1800090` for PI0 and `0x1a00090` for PI1 (header). Forwarded-interrupt pending bits 32 and 33
   record the forwarded ones, and error clear bits 30 and 31 clear them.
-- The header defines no decode from a widget-side address to a hub unit, so whether an inbound widget write to
-  either address reaches the interrupt-pending register is unknown.
+- A widget interrupts a processor by writing to a crosstalk address with bit 47 set. IRIX 6.5.30's `hub_intr_alloc`
+  (the helper at kernel `0xc000000000062980`) hands the widget `0x800001800000 + (node << 39)` plus `0x90` for interface 0 or
+  `0x200090` for interface 1: the node's interrupt-pending-modify register, seen through register space with the node
+  in address bits 46:39. Established. Which other registers a crosstalk request can reach this way is unknown.
+- IRIX sets the II's own destination with enable (bit 24), node in bits 16:9, PI in bit 8 and level in bits 6:0
+  (`hubii_eint_init`, `0xc000000000058088`). Its handler (`hubii_eint_handler`, `0xc00000000005b17c`) reads widget
+  status. With the crazy bit (32) set it reports the cause from bits 9 (maximum retry), 5 (tail timeout), 4 (credit
+  timeout) and the misc error mask; otherwise it runs the request-buffer and PIO-buffer error handlers. Either way it
+  writes `0x00ffffff` to error clear and then clears destination bit 28, which re-arms the interrupt (bit 28 as
+  "interrupt sent" is inferred from the field name and this use).
 
 ## Widget status layouts differ between the II and the crosstalk widget layout
 
@@ -157,15 +177,19 @@ system, or the II specification, would settle it.
 
 ## DMA routing
 
-The node number for a request with crosstalk bit 47 clear is in bits 39:33 on the SN1 chip. No public header
-decodes it. The only public crosstalk memory-address text is the SN0 form with the node in bits 39:32, which is
-stale for the Bedrock, so the routing stays unknown until a second node exists to test it.
+A request with crosstalk bit 47 clear is a memory access. IRIX 6.5.30 gives a widget the physical address unchanged
+(`hub_dmatrans_addr` and `hub_dmamap_addr`, kernel `0xc0000000000628fc` and `0xc0000000000627f4`, return the address
+they are passed), so the node travels where it sits in an SN1 physical address, bits 39:33. Established for the
+software; that the II routes on those bits follows from it (inferred). The only public crosstalk memory-address text is
+the SN0 form with the node in bits 39:32, which does not apply to the Bedrock. Requests with bit 47 set address
+registers ([Interrupts](#interrupts)).
 
 ## Reset values
 
 Ratings: the header states only that every region of local access protection is permitted at reset, with no number. Every
 value below is the PROM's register table, a printed PROM line from a real machine, or an inference; none is a hardware read of a
-register that firmware provably never wrote.
+register that firmware provably never wrote. The table covers every II register; values not listed here are zero
+([registers.md](registers.md) has each one).
 
 | Register | Value | Rating and source |
 |---|---|---|
@@ -177,7 +201,16 @@ register that firmware provably never wrote.
 | outbound widget access, inbound widget access | 0 and 0 | established (PROM 6.210 register table, entries `II_IOWA` at image offset `0x15fa90` and `II_IIWA` at `0x15faa8`). The PROM then writes `0xff01` to both (widget 0 and widgets 8 to F), so a guest after PROM start sees them enabled; the value on silicon before any store is unknown |
 | inbound device error mask (`+0x400120`) | all ones | established (PROM 6.210 register table, entry `II_IIDEM` at image offset `0x15fac0`); no store to it was found in the decoded part of the PROM, so a guest after PROM start sees the table value; the value on silicon is unknown |
 | miscellaneous error mask | `0x111` (widget 0 and both engines enabled) | established for the value (PROM 6.210 register table, entry `II_IMEM`); that the bits mean "enabled" is inferred from the register description and a later chip's recovery write |
+| credit-count timeout (`+0x4001e0`), crosstalk timeouts (`+0x4001f0`) | `0x3ffffff`, `0x0fffffff03ffffff` | established (PROM 6.210 register table, `II_IXCC`, `II_IXTT`) |
+| BTE global control (`+0x400200`) | `0x8` | established (`II_IBCR`) |
+| PIO request buffers, widget 0 and 8 to F | `0xf` (15 credits) | established (`II_IPRB0`, `II_IPRB8` to `II_IPRBF`) |
+| request-buffer control: management (`+0x4003a8`), timeout, prescaler | `0xf00f4`, `0xff`, `0xffffff` | established (`II_ICMR`, `II_ICTO`, `II_ICTP`); the management record puts 4 in the one-bit field at bit 0, which sets reserved bit 2 |
+| link test (`+0x400218`), queue depths (`+0x400398`) | `0x5a5a5`, `0x4040` | established (`II_ILCT`, `II_IFDR`) |
+| widget status, request-buffer entries, error, spurious-message, deallocation, arbitration, debug and performance registers | 0 | established (the same table). The header says reset initialises only five request-buffer fields, so software clears the rest and a zero there is not relied on |
 | translation entries 1 to 7 | 0 | established (PROM 6.210 register table, entries `II_ITTE1` to `II_ITTE7` at image offset `0x15fb80`); the value on silicon before any store is unknown |
+
+The table's link control word has link status (bits 13:12) and remote power (bit 14) clear. Both printed words below have
+bits 13 and 14 set, so the hardware raises them as the link trains: the PROM only writes the word back as read with bit 8 set (inferred).
 
 The link control and status word the PROM prints is not a reset value: the PROM prints `0x3fc0fff6403` on an Origin 300 (data-available select 3) and `0x3fc03ff6403` on a Tezro and an Origin 350, read after the PROM had run (established, a PROM line printed early in boot). It rules values out and settles nothing about the register's state at reset.
 
@@ -210,6 +243,8 @@ evidence. Unknown: the word a real Bedrock returns. A read of the widget identif
 - OpenBSD constrains DMA to the first 2 GB and writes the bridge's direct-map register with offset 0 and the node's hub
   widget; the out-of-tree Linux MIPS port does the same with the master widget; the Itanium port puts the node's memory base
   shifted right by 31 in the offset field. Established, public source.
+- IRIX 6.5.30 clears link enable (bit 10) when it finds link up (bit 13) clear while setting up the II error interrupt
+  (`hubii_eint_init`). Established.
 - The Itanium port programs, per hub: buffer management, BTE control, a prescaler of `0x1000`, a timeout of `0xff`, the nine
   request buffers with overflow count 1, NACK counters 0, fire-and-forget 0 and 3 credits, an all-ones error clear, then
   the interrupt destination; later it writes translation-entry disables (through a macro whose argument order is wrong, so
@@ -229,6 +264,7 @@ evidence. Unknown: the word a real Bedrock returns. A read of the widget identif
 - What a refused inbound request produces (error response, discard, interrupt or latch) is unknown. The same read after a
   refused DMA on hardware, or the II specification, would settle it.
 - The error clear register is write-one-to-clear, so it reads 0 after a write.
+- What raises the II error interrupt, and how IRIX services it, is under [Interrupts](#interrupts).
 
 ## Byte order, revisions and wiring
 
@@ -330,18 +366,18 @@ Rating: established, from the IP35 PROM 6.210 disassembly.
 
 | Question | What would settle it |
 |---|---|
-| Whether busy is visible after a start, and engine throughput | A busy read after a start and a timed transfer on an Origin 300 |
+| Whether busy is visible after a start, engine throughput, and how soon engine 1 finishes after engine 0 | A busy read after a start and a timed transfer on an Origin 300 |
 | Whether the inbound device error mask clears by write-one-to-set or by write-back | A read of the mask after the same write on an Origin 300 |
-| Reset values of the misc error mask and the inbound device error mask | A read of both after PROM hand-off on an Origin 300 |
+| Whether silicon resets match the PROM's register table, and the identification revision a Bedrock reports | A read before the PROM's first store, or a Bedrock specification |
 | Direct-connect (widget control bit 17): whether anything sets it | PROM 6.210 has no store to widget control ([Processor PIO and widget access](#processor-pio-and-widget-access)), so only a run-time-built address, a path not decoded or the module controller could; a read of the register after PROM hand-off on an Origin 300 would settle it |
 | Whether a PIO aimed at the Bedrock's own crossbar port reaches the Bedrock | An Origin 300 console log showing which port OpenBSD attached at the hub, or the II specification; the PROM's port records do not say ([Processor PIO and widget access](#processor-pio-and-widget-access)) |
 | Link status field values, and bit 14 | A link-status print with the brick off, or the II specification's status-field text |
 | The response to a refused inbound request | A capture of a refused DMA on hardware, or the II specification |
-| Poison bit behaviour | The vendor's own diagnostic output, or the II specification |
+| What a poisoning copy does to the source lines' directory state | A directory read after one on an Origin 300, or the II specification |
 | Protection override field width | The II specification; nothing public writes the register |
 | Mapping of transaction numbers onto device bits | The II specification, or a device-to-bit capture on an Origin 300 |
-| Node bits of a DMA address | A second node, or the II specification |
-| What bits 4 and 5 of scratch 1 mean to the IRIX kernel | A read of `+0x158` after IRIX boots on an Origin 300, or a disassembly of the kernel's uses of the register (not yet done) |
+| Which registers besides interrupt-pending-modify a crosstalk request with bit 47 reaches | The II specification |
+| The link word with the far brick off or no cable | A link-status print in each state |
 | Which widget-status layout (II or generic) a crosstalk read of widget 1 returns | A read of widget 1 offsets `0x8` and `0x20` from a second node's crosstalk window, or the II specification |
 | What the chip does with a graphics-widget response that no graphics-map entry names | The II specification, or a capture of such a response on an Origin 300 or 350 |
 
@@ -374,24 +410,21 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 2968f71f4f19 on 2026-12-24: 1 gaps fixed, 11 hardware-only, 19 model approximations listed below.
+Last read at 96fc80311391 on 2026-12-28 against the QEMU model `sgi-bedrock-io.c` at QEMU a92743acb4c0: all software-side gaps answered
+on this page. Where the model differs, the page holds and the model differs in: identification revision
+2; link word with status set at reset; widget access open at reset; zero resets for the timeouts, PIO credits, BTE
+global control and request management; instant BTE completion and its ordering; poisoning copies refused; no II error
+interrupt or error state; write-one-to-set device mask; only interrupt-pending writes accepted with bit 47 set.
 
-- Widget identification reset: model `0x2c110049` (revision 2); page table word `0x1c110049` (revision 1). Contradicts the page.
-- Link control reset: model `0x3fc03ff640a` with bits 14 and 13 set; page table word `0x3fc03ff040a` with bit 13 clear. Contradicts the page.
-- Outbound and inbound widget access reset: model all ones; page table value 0. Contradicts the page.
-- Credit-count timeout, crosstalk timeout threshold, CRB timeout and CRB prescaler: model resets zero; registers.md gives 0x3ffffff, 0xfffffff03ffffff, 0xff and 0xffffff. Contradicts the register files.
-- BTE global control reset: model 0; registers.md gives 0x8. Contradicts the register files.
-- PIO request buffers (widget 0 and widgets 8 to F) reset: model 0; registers.md gives 0xf. Contradicts the register files.
-- Request-buffer entries: model zeroes every field at reset; the page says reset initialises only five fields and software must clear the rest.
-- Performance, deallocation, arbitration, spurious-message, PRB counter adjust and debug registers: model resets them to zero; registers.md lists no reset.
-- BTE timing: model moves every line inside the starting write and clears busy at once; the page says busy visibility and throughput are unknown.
-- BTE engine 1 finishing before engine 0's interrupt: model guarantees it; the page only infers it from PROM issue order.
-- BTE poison bit: model logs and starts nothing; the page says the effect is unknown.
-- II error interrupt: model raises none through the interrupt destination register; the page says the II error interrupt goes there.
-- Refused inbound request: model logs and fails with a transaction error; the page says the response is unknown.
-- Inbound device check through the shared window: model refuses when any candidate widget is denied; the page says the device bit's source is unknown without a device number.
-- Inbound requests with crosstalk bit 47 set: model decodes the node in bits 46:39 and accepts only the two interrupt-pending writes; the page does not decode these requests.
-- Inbound device error mask writes: model implements write-one-to-set; the page says which behaviour the hardware has is unknown.
-- Error state: model keeps no error bits and never clears an enable after an error; the page describes error clear and hub shutdown behaviour.
-- Link with the peer bridge off: model drives bits 13 and 14 low while the line is low; the page only infers that bit 13 reads zero and gives no value for bit 14.
-- Widget control host port: model sets 0xb on the Origin 350, Onyx 350 and Onyx4 machines; [the host port page](../../software/firmware/ip35/prom-host-xio-port.md) has it from one Onyx 350 capture and only infers it for the other two.
+Hardware-only gaps left:
+
+- Engine throughput, busy visibility, engine 1's finish relative to engine 0, and the directory effect of a poisoning
+  copy.
+- Response to a refused inbound request, and which device bit a read or a non-Bridge widget selects.
+- Write-one-to-set or write-back on the inbound device error mask, and the meaning of the misc error mask bits.
+- Link word with the far brick off or uncabled; values of the status field; remote power.
+- Silicon reset values and identification revision.
+- Widget status layout through crosstalk; registers reachable with bit 47; protection override width.
+- A PIO to the node's own crossbar port; graphics responses no map entry names; direct-connect bit.
+- Host widget number on Origin 350 and Onyx4
+  ([host port page](../../software/firmware/ip35/prom-host-xio-port.md)).

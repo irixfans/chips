@@ -71,6 +71,9 @@ access = "w"
 width = 64
 grade = "inferred"
 from = "IRIX software (source not cited), II_ILAPO (offset and name; the header states no access)"
+reset = 0x0
+reset_grade = "established"
+reset_from = "IP35 PROM 6.210 register table, entry II_ILAPO at image offset 0x15fa78"
 doc = "Writing the 64-bit ASCII key the SN1 tree names sets the writer's own region bit in local access protection. A write through the local alias does nothing. The header union gives a nine-bit field while its description says a 64-bit key, a self-contradiction. No public consumer writes the register."
 
 [registers.outbound_widget_access]
@@ -129,7 +132,7 @@ grade = "established"
 reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry II_IIDSR at image offset 0x15fb08 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
-doc = "Destination of every II-detected non-BTE error interrupt. The header's struct puts the node at bits 16:9 and the PI select at bit 8; its companion macros put the node at 15:8. The struct governs: the Itanium consumer writes through it. The PI register address is hard-coded per PI select (see the PI0 and PI1 constants)."
+doc = "Destination of every II-detected non-BTE error interrupt. IRIX sets it up at boot and clears bit 28 after each interrupt. The header's struct puts the node at bits 16:9 and the PI select at bit 8; its companion macros put the node at 15:8. The struct governs: the Itanium consumer writes through it. The PI register address is hard-coded per PI select (see the PI0 and PI1 constants)."
 
 [registers.interrupt_destination.fields]
 level = { bits = [6, 0], grade = "established" }
@@ -250,6 +253,9 @@ offset = 0x4003a8
 access = "rw"
 width = 64
 grade = "established"
+reset = 0xf00f4
+reset_grade = "established"
+reset_from = "IP35 PROM 6.210 register table, entry II_ICMR at image offset 0x15ff28"
 doc = "Request buffer management. The header warns that writing it while the buffers are not quiescent can have catastrophic side effects. The Itanium probe writes a count of 0xf and nothing else."
 
 [registers.request_buffer_management.fields]
@@ -340,7 +346,7 @@ doc = "Writing this register starts the transfer. Reading it terminates any tran
 [registers.bte_control.fields]
 zero_fill = { bits = [0, 0], grade = "established", doc = "Zero-fill the destination instead of copying from the source." }
 notify = { bits = [4, 4], grade = "established", doc = "Write the final length-status word to the notification address on completion." }
-poison = { bits = [8, 8], grade = "established", doc = "Poison behaviour. Its effect is not described in any public source." }
+poison = { bits = [8, 8], grade = "established", doc = "IRIX sets it, with notify, for copies that leave the source lines poisoned. No public source describes the engine's own behaviour." }
 
 [registers.bte_notification_address]
 offset = 0x410020
@@ -609,6 +615,9 @@ access = "rw"
 width = 64
 grade = "inferred"
 from = "Linux 2.5.40 SN1 register headers: IIO_IXSM (name and offset), ii_ixsm structure"
+reset = 0x0
+reset_grade = "established"
+reset_from = "IP35 PROM 6.210 register table, entry II_IXSM at image offset 0x15fd78"
 doc = "Crosstalk spurious message: the header fields of the last incoming Crosstalk packet that was dropped. The register's name and layout are from the header; the header gives no access type, so rw is assumed and the register is graded inferred. No reset is recorded. The rsvd mask is the structure's members named reserved; it is the header's naming only. The register name is ours, spelled out from the header's description of IIO_IXSM; the header's short name is IXSM."
 rsvd = 0x100000000
 
@@ -633,6 +642,9 @@ access = "rw"
 width = 64
 grade = "inferred"
 from = "Linux 2.5.40 SN1 register headers: IIO_IXSS (name and offset), ii_ixss structure"
+reset = 0x0
+reset_grade = "established"
+reset_from = "IP35 PROM 6.210 register table, entry II_IXSS at image offset 0x15fd90"
 doc = "Crosstalk spurious sideband. The register's name and layout are from the header; the header gives no access type, so rw is assumed and the register is graded inferred. No reset is recorded. The rsvd mask is the structure's members named reserved; it is the header's naming only. The register name is ours, spelled out from the header's description of IIO_IXSS; the header's short name is IXSS."
 rsvd = 0x7fffffffffffff00
 
@@ -646,6 +658,9 @@ access = "rw"
 width = 64
 grade = "inferred"
 from = "Linux 2.5.40 SN1 register headers: IIO_ILCT (name and offset), ii_ilct structure"
+reset = 0x5a5a5
+reset_grade = "established"
+reset_from = "IP35 PROM 6.210 register table, entry II_ILCT at image offset 0x15fda8"
 doc = "Link layer channel test. The register's name and layout are from the header; the header gives no access type, so rw is assumed and the register is graded inferred. No reset is recorded. The rsvd mask is the structure's members named reserved; it is the header's naming only. The register name is ours, spelled out from the header's description of IIO_ILCT; the header's short name is ILCT."
 rsvd = 0xff80000000000000
 
@@ -701,6 +716,9 @@ access = "rw"
 width = 64
 grade = "inferred"
 from = "Linux 2.5.40 SN1 register headers: IIO_IPCA (name and offset), ii_ipca structure"
+reset = 0x0
+reset_grade = "established"
+reset_from = "IP35 PROM 6.210 register table, entry II_IPCA at image offset 0x15fdf0"
 doc = "PRB counter adjust. The register's name and layout are from the header; the header gives no access type, so rw is assumed and the register is graded inferred. No reset is recorded. The rsvd mask is the structure's members named reserved; it is the header's naming only. The register name is ours, spelled out from the header's description of IIO_IPCA; the header's short name is IPCA."
 rsvd = 0xfffffffffffffce0
 
@@ -715,6 +733,9 @@ access = "rw"
 width = 64
 grade = "inferred"
 from = "Linux 2.5.40 SN1 register headers: IIO_IPDR (name and offset), ii_ipdr structure"
+reset = 0x0
+reset_grade = "established"
+reset_from = "IP35 PROM 6.210 register table, entry II_IPDR at image offset 0x15fec8"
 doc = "PIO deallocation. The register's name and layout are from the header; the header gives no access type, so rw is assumed and the register is graded inferred. No reset is recorded. The rsvd mask is the structure's members named reserved; it is the header's naming only. The register name is ours, spelled out from the header's description of IIO_IPDR; the header's short name is IPDR."
 rsvd = 0xffffffffffffffc8
 
@@ -729,6 +750,9 @@ access = "rw"
 width = 64
 grade = "inferred"
 from = "Linux 2.5.40 SN1 register headers: IIO_ICDR (name and offset), ii_icdr structure"
+reset = 0x0
+reset_grade = "established"
+reset_from = "IP35 PROM 6.210 register table, entry II_ICDR at image offset 0x15fee0"
 doc = "CRB entry deallocation. The register's name and layout are from the header; the header gives no access type, so rw is assumed and the register is graded inferred. No reset is recorded. The rsvd mask is the structure's members named reserved; it is the header's naming only. The register name is ours, spelled out from the header's description of IIO_ICDR; the header's short name is ICDR."
 rsvd = 0xffffffffffffffe0
 
@@ -742,6 +766,9 @@ access = "rw"
 width = 64
 grade = "inferred"
 from = "Linux 2.5.40 SN1 register headers: IIO_IFDR (name and offset), ii_ifdr structure"
+reset = 0x4040
+reset_grade = "established"
+reset_from = "IP35 PROM 6.210 register table, entry II_IFDR at image offset 0x15fef8"
 doc = "IOQ FIFO depth. The register's name and layout are from the header; the header gives no access type, so rw is assumed and the register is graded inferred. No reset is recorded. The rsvd mask is the structure's members named reserved; it is the header's naming only. The register name is ours, spelled out from the header's description of IIO_IFDR; the header's short name is IFDR."
 rsvd = 0xffffffffffff0000
 
@@ -757,6 +784,9 @@ access = "rw"
 width = 64
 grade = "inferred"
 from = "Linux 2.5.40 SN1 register headers: IIO_IIAP (name and offset), ii_iiap structure"
+reset = 0x0
+reset_grade = "established"
+reset_from = "IP35 PROM 6.210 register table, entry II_IIAP at image offset 0x15ff10"
 doc = "IIQ arbitration parameters. The register's name and layout are from the header; the header gives no access type, so rw is assumed and the register is graded inferred. No reset is recorded. The rsvd mask is the structure's members named reserved; it is the header's naming only. The register name is ours, spelled out from the header's description of IIO_IIAP; the header's short name is IIAP."
 rsvd = 0xffffffffffffc0c0
 
@@ -770,6 +800,9 @@ access = "rw"
 width = 64
 grade = "inferred"
 from = "Linux 2.5.40 SN1 register headers: IIO_ICSML (name and offset), ii_icsml structure"
+reset = 0x0
+reset_grade = "established"
+reset_from = "IP35 PROM 6.210 register table, entry II_ICSML at image offset 0x160528"
 doc = "CRB spurious message, low word. The register's name and layout are from the header; the header gives no access type, so rw is assumed and the register is graded inferred. No reset is recorded. The rsvd mask is the structure's members named reserved; it is the header's naming only. The register name is ours, spelled out from the header's description of IIO_ICSML; the header's short name is ICSML."
 rsvd = 0x7000000000000000
 
@@ -785,6 +818,9 @@ access = "rw"
 width = 64
 grade = "inferred"
 from = "Linux 2.5.40 SN1 register headers: IIO_ICSMH (name and offset), ii_icsmh structure"
+reset = 0x0
+reset_grade = "established"
+reset_from = "IP35 PROM 6.210 register table, entry II_ICSMH at image offset 0x160540"
 doc = "CRB spurious message, high word. The register's name and layout are from the header; the header gives no access type, so rw is assumed and the register is graded inferred. No reset is recorded. The rsvd mask is the structure's members named reserved; it is the header's naming only. The register name is ours, spelled out from the header's description of IIO_ICSMH; the header's short name is ICSMH."
 rsvd = 0xf800000000000000
 
@@ -835,6 +871,9 @@ access = "rw"
 width = 64
 grade = "inferred"
 from = "Linux 2.5.40 SN1 register headers: IIO_IDBSS (name and offset), ii_idbss structure"
+reset = 0x0
+reset_grade = "established"
+reset_from = "IP35 PROM 6.210 register table, entry II_IDBSS at image offset 0x160558"
 doc = "Debug submenu select. The register's name and layout are from the header; the header gives no access type, so rw is assumed and the register is graded inferred. No reset is recorded. The rsvd mask is the structure's members named reserved; it is the header's naming only. The register name is ours, spelled out from the header's description of IIO_IDBSS; the header's short name is IDBSS."
 rsvd = 0xfffffffffffffff8
 
@@ -847,6 +886,9 @@ access = "rw"
 width = 64
 grade = "inferred"
 from = "Linux 2.5.40 SN1 register headers: IIO_IPCR (name and offset), ii_ipcr structure"
+reset = 0x0
+reset_grade = "established"
+reset_from = "IP35 PROM 6.210 register table, entry II_IPCR at image offset 0x160690"
 doc = "Performance control. The register's name and layout are from the header; the header gives no access type, so rw is assumed and the register is graded inferred. No reset is recorded. The rsvd mask is the structure's members named reserved; it is the header's naming only. The register name is ours, spelled out from the header's description of IIO_IPCR; the header's short name is IPCR."
 rsvd = 0xffffffffffff0000
 
@@ -861,6 +903,9 @@ access = "rw"
 width = 64
 grade = "inferred"
 from = "Linux 2.5.40 SN1 register headers: IIO_IPPR (name and offset), ii_ippr structure"
+reset = 0x0
+reset_grade = "established"
+reset_from = "IP35 PROM 6.210 register table, entry II_IPPR at image offset 0x1606a8"
 doc = "Performance profiling. The register's name and layout are from the header; the header gives no access type, so rw is assumed and the register is graded inferred. No reset is recorded. The rsvd mask is the structure's members named reserved; it is the header's naming only. The register name is ours, spelled out from the header's description of IIO_IPPR; the header's short name is IPPR."
 
 [registers.performance_profiling.fields]

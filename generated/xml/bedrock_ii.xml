@@ -2,7 +2,7 @@
 <!-- generated from devices/bedrock_ii/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 5648a7304454539d8ce4b81597a3cb34dcf5f988dfcbaa24aaaa17d69f762e4b -->
+<!-- input sha256 086cab17648685957bdacb006ad1c5afc805c42577a98fe8ce4bb3e94ab398a8 -->
 <genxml unit="bedrock_ii" prefix="BEDROCK_II" title="Bedrock I/O interface (II) registers: field layouts, block transfer engines and reset values" from="Linux 2.5.40 SN1 register headers: names, offsets and field layouts">
   <doc>Offsets are hub-relative: the I/O interface is the block that starts 4 MiB into the node's register space. Field layouts come from the public Linux 2.5.40 SN1 headers, so they are established as header positions. Behaviour the headers describe only in comments is inferred. The reset values listed come from the stock Origin 300 PROM's register table (established, not a hardware read); a register with none listed has an unknown reset. Access directions the headers do not state are recorded as they are used by the public consumers. Where the header and a consumer disagree the field is listed with the disagreement in its doc.</doc>
   <struct name="WIDGET_ID" size="8" grade="established" from="Linux 2.5.40 SN1 register headers: names, offsets and field layouts" register="yes" offset="0x400000" access="r" reset="0x1c110049">
@@ -33,7 +33,7 @@
     <doc>One enable bit per processor region. The header states that at reset every region is permitted, and gives no number. The shipped Origin 350 PROM register table gives sixty set bits, 0x0fffffffffffffff, so the top four bits of the 64-bit field are clear at reset; that value is used. A processor PIO is performed only when the requester's region bit is set; otherwise it gets an error response. Readable only by permitted regions or through the local alias. The table record behind this reset (decoded from the firmware image) is one field spanning bits 63:0 whose reset is 0x0fffffffffffffff; the same record appears for this register, the local block's processor permission and its region present register, and the table does write 64 set bits for single 64-bit fields elsewhere (three registers of the processor interface block and the first register of the memory-directory block), so the four clear bits are not how the table writes all-ones. Whether the silicon reads them clear is not settled by any public source.</doc>
     <field name="region_enable" start="0" size="64" type="uint" grade="established"/>
   </struct>
-  <struct name="PROTECTION_OVERRIDE" size="8" grade="inferred" register="yes" offset="0x400108" access="w" reset="unknown">
+  <struct name="PROTECTION_OVERRIDE" size="8" grade="inferred" register="yes" offset="0x400108" access="w" reset="0x0">
     <doc>Writing the 64-bit ASCII key the SN1 tree names sets the writer's own region bit in local access protection. A write through the local alias does nothing. The header union gives a nine-bit field while its description says a 64-bit key, a self-contradiction. No public consumer writes the register.</doc>
   </struct>
   <struct name="OUTBOUND_WIDGET_ACCESS" size="8" grade="established" from="Linux 2.5.40 SN1 register headers: names, offsets and field layouts" register="yes" offset="0x400110" access="rw" reset="0x0">
@@ -73,7 +73,7 @@
     <doc>IO LLP log register: the link-level protocol log, next to link_control. The header states no access type, so rw is assumed. No field layout is recorded here.</doc>
   </struct>
   <struct name="INTERRUPT_DESTINATION" size="8" grade="established" from="Linux 2.5.40 SN1 register headers: names, offsets and field layouts" register="yes" offset="0x400138" access="rw" reset="0x0">
-    <doc>Destination of every II-detected non-BTE error interrupt. The header's struct puts the node at bits 16:9 and the PI select at bit 8; its companion macros put the node at 15:8. The struct governs: the Itanium consumer writes through it. The PI register address is hard-coded per PI select (see the PI0 and PI1 constants).</doc>
+    <doc>Destination of every II-detected non-BTE error interrupt. IRIX sets it up at boot and clears bit 28 after each interrupt. The header's struct puts the node at bits 16:9 and the PI select at bit 8; its companion macros put the node at 15:8. The struct governs: the Itanium consumer writes through it. The PI register address is hard-coded per PI select (see the PI0 and PI1 constants).</doc>
     <field name="forwarded_pi1" start="33" size="1" type="uint" grade="established"/>
     <field name="forwarded_pi0" start="32" size="1" type="uint" grade="established"/>
     <field name="sent" start="28" size="1" type="uint" grade="inferred"/>
@@ -156,7 +156,7 @@
     <field name="soft_reset" start="8" size="1" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: ii_ibcr structure"/>
     <field name="count" start="0" size="4" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: ii_ibcr structure"/>
   </struct>
-  <struct name="CROSSTALK_SPURIOUS_MESSAGE" size="8" grade="inferred" from="Linux 2.5.40 SN1 register headers: IIO_IXSM (name and offset), ii_ixsm structure" register="yes" offset="0x400208" access="rw" reset="unknown">
+  <struct name="CROSSTALK_SPURIOUS_MESSAGE" size="8" grade="inferred" from="Linux 2.5.40 SN1 register headers: IIO_IXSM (name and offset), ii_ixsm structure" register="yes" offset="0x400208" access="rw" reset="0x0">
     <doc>Crosstalk spurious message: the header fields of the last incoming Crosstalk packet that was dropped. The register's name and layout are from the header; the header gives no access type, so rw is assumed and the register is graded inferred. No reset is recorded. The rsvd mask is the structure's members named reserved; it is the header's naming only. The register name is ours, spelled out from the header's description of IIO_IXSM; the header's short name is IXSM.</doc>
     <field name="didn" start="60" size="4" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_IXSM (name and offset), ii_ixsm structure"/>
     <field name="sidn" start="56" size="4" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_IXSM (name and offset), ii_ixsm structure"/>
@@ -172,12 +172,12 @@
     <field name="tag" start="33" size="3" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_IXSM (name and offset), ii_ixsm structure"/>
     <field name="byte_en" start="0" size="32" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_IXSM (name and offset), ii_ixsm structure"/>
   </struct>
-  <struct name="CROSSTALK_SPURIOUS_SIDEBAND" size="8" grade="inferred" from="Linux 2.5.40 SN1 register headers: IIO_IXSS (name and offset), ii_ixss structure" register="yes" offset="0x400210" access="rw" reset="unknown">
+  <struct name="CROSSTALK_SPURIOUS_SIDEBAND" size="8" grade="inferred" from="Linux 2.5.40 SN1 register headers: IIO_IXSS (name and offset), ii_ixss structure" register="yes" offset="0x400210" access="rw" reset="0x0">
     <doc>Crosstalk spurious sideband. The register's name and layout are from the header; the header gives no access type, so rw is assumed and the register is graded inferred. No reset is recorded. The rsvd mask is the structure's members named reserved; it is the header's naming only. The register name is ours, spelled out from the header's description of IIO_IXSS; the header's short name is IXSS.</doc>
     <field name="valid" start="63" size="1" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_IXSS (name and offset), ii_ixss structure"/>
     <field name="sideband" start="0" size="8" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_IXSS (name and offset), ii_ixss structure"/>
   </struct>
-  <struct name="LLP_CHANNEL_TEST" size="8" grade="inferred" from="Linux 2.5.40 SN1 register headers: IIO_ILCT (name and offset), ii_ilct structure" register="yes" offset="0x400218" access="rw" reset="unknown">
+  <struct name="LLP_CHANNEL_TEST" size="8" grade="inferred" from="Linux 2.5.40 SN1 register headers: IIO_ILCT (name and offset), ii_ilct structure" register="yes" offset="0x400218" access="rw" reset="0x5a5a5">
     <doc>Link layer channel test. The register's name and layout are from the header; the header gives no access type, so rw is assumed and the register is graded inferred. No reset is recorded. The rsvd mask is the structure's members named reserved; it is the header's naming only. The register name is ours, spelled out from the header's description of IIO_ILCT; the header's short name is ILCT.</doc>
     <field name="test_err_capture" start="54" size="1" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_ILCT (name and offset), ii_ilct structure"/>
     <field name="test_clear" start="53" size="1" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_ILCT (name and offset), ii_ilct structure"/>
@@ -202,7 +202,7 @@
     <field name="tail" start="40" size="1" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_IIEPH2 (name and offset), ii_iieph2 structure; shipped IRIX kernel I/O error handlers (print routine)"/>
     <field name="address" start="0" size="38" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_IIEPH2 (name and offset), ii_iieph2 structure; shipped IRIX kernel I/O error handlers (print routine)"/>
   </struct>
-  <struct name="PRB_COUNTER_ADJUST" size="8" grade="inferred" from="Linux 2.5.40 SN1 register headers: IIO_IPCA (name and offset), ii_ipca structure" register="yes" offset="0x400300" access="rw" reset="unknown">
+  <struct name="PRB_COUNTER_ADJUST" size="8" grade="inferred" from="Linux 2.5.40 SN1 register headers: IIO_IPCA (name and offset), ii_ipca structure" register="yes" offset="0x400300" access="rw" reset="0x0">
     <doc>PRB counter adjust. The register's name and layout are from the header; the header gives no access type, so rw is assumed and the register is graded inferred. No reset is recorded. The rsvd mask is the structure's members named reserved; it is the header's naming only. The register name is ours, spelled out from the header's description of IIO_IPCA; the header's short name is IPCA.</doc>
     <field name="field" start="8" size="2" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_IPCA (name and offset), ii_ipca structure"/>
     <field name="adjust" start="4" size="1" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_IPCA (name and offset), ii_ipca structure"/>
@@ -217,30 +217,30 @@
     <field name="initiator" start="41" size="3" type="uint" grade="established"/>
     <field name="address" start="3" size="38" type="uint" grade="established"/>
   </struct>
-  <struct name="PIO_DEALLOCATION" size="8" grade="inferred" from="Linux 2.5.40 SN1 register headers: IIO_IPDR (name and offset), ii_ipdr structure" register="yes" offset="0x400388" access="rw" reset="unknown">
+  <struct name="PIO_DEALLOCATION" size="8" grade="inferred" from="Linux 2.5.40 SN1 register headers: IIO_IPDR (name and offset), ii_ipdr structure" register="yes" offset="0x400388" access="rw" reset="0x0">
     <doc>PIO deallocation. The register's name and layout are from the header; the header gives no access type, so rw is assumed and the register is graded inferred. No reset is recorded. The rsvd mask is the structure's members named reserved; it is the header's naming only. The register name is ours, spelled out from the header's description of IIO_IPDR; the header's short name is IPDR.</doc>
     <field name="init_rpcnt" start="5" size="1" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_IPDR (name and offset), ii_ipdr structure"/>
     <field name="pnd" start="4" size="1" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_IPDR (name and offset), ii_ipdr structure"/>
     <field name="te" start="0" size="3" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_IPDR (name and offset), ii_ipdr structure"/>
   </struct>
-  <struct name="CRB_DEALLOCATION" size="8" grade="inferred" from="Linux 2.5.40 SN1 register headers: IIO_ICDR (name and offset), ii_icdr structure" register="yes" offset="0x400390" access="rw" reset="unknown">
+  <struct name="CRB_DEALLOCATION" size="8" grade="inferred" from="Linux 2.5.40 SN1 register headers: IIO_ICDR (name and offset), ii_icdr structure" register="yes" offset="0x400390" access="rw" reset="0x0">
     <doc>CRB entry deallocation. The register's name and layout are from the header; the header gives no access type, so rw is assumed and the register is graded inferred. No reset is recorded. The rsvd mask is the structure's members named reserved; it is the header's naming only. The register name is ours, spelled out from the header's description of IIO_ICDR; the header's short name is ICDR.</doc>
     <field name="pnd" start="4" size="1" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_ICDR (name and offset), ii_icdr structure"/>
     <field name="crb_num" start="0" size="4" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_ICDR (name and offset), ii_icdr structure"/>
   </struct>
-  <struct name="IOQ_FIFO_DEPTH" size="8" grade="inferred" from="Linux 2.5.40 SN1 register headers: IIO_IFDR (name and offset), ii_ifdr structure" register="yes" offset="0x400398" access="rw" reset="unknown">
+  <struct name="IOQ_FIFO_DEPTH" size="8" grade="inferred" from="Linux 2.5.40 SN1 register headers: IIO_IFDR (name and offset), ii_ifdr structure" register="yes" offset="0x400398" access="rw" reset="0x4040">
     <doc>IOQ FIFO depth. The register's name and layout are from the header; the header gives no access type, so rw is assumed and the register is graded inferred. No reset is recorded. The rsvd mask is the structure's members named reserved; it is the header's naming only. The register name is ours, spelled out from the header's description of IIO_IFDR; the header's short name is IFDR.</doc>
     <field name="set_ioq_rp" start="15" size="1" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_IFDR (name and offset), ii_ifdr structure"/>
     <field name="ioq_max_rp" start="8" size="7" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_IFDR (name and offset), ii_ifdr structure"/>
     <field name="set_ioq_rq" start="7" size="1" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_IFDR (name and offset), ii_ifdr structure"/>
     <field name="ioq_max_rq" start="0" size="7" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_IFDR (name and offset), ii_ifdr structure"/>
   </struct>
-  <struct name="IIQ_ARBITRATION" size="8" grade="inferred" from="Linux 2.5.40 SN1 register headers: IIO_IIAP (name and offset), ii_iiap structure" register="yes" offset="0x4003a0" access="rw" reset="unknown">
+  <struct name="IIQ_ARBITRATION" size="8" grade="inferred" from="Linux 2.5.40 SN1 register headers: IIO_IIAP (name and offset), ii_iiap structure" register="yes" offset="0x4003a0" access="rw" reset="0x0">
     <doc>IIQ arbitration parameters. The register's name and layout are from the header; the header gives no access type, so rw is assumed and the register is graded inferred. No reset is recorded. The rsvd mask is the structure's members named reserved; it is the header's naming only. The register name is ours, spelled out from the header's description of IIO_IIAP; the header's short name is IIAP.</doc>
     <field name="rp_mls" start="8" size="6" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_IIAP (name and offset), ii_iiap structure"/>
     <field name="rq_mls" start="0" size="6" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_IIAP (name and offset), ii_iiap structure"/>
   </struct>
-  <struct name="REQUEST_BUFFER_MANAGEMENT" size="8" grade="established" from="Linux 2.5.40 SN1 register headers: names, offsets and field layouts" register="yes" offset="0x4003a8" access="rw" reset="unknown">
+  <struct name="REQUEST_BUFFER_MANAGEMENT" size="8" grade="established" from="Linux 2.5.40 SN1 register headers: names, offsets and field layouts" register="yes" offset="0x4003a8" access="rw" reset="0xf00f4">
     <doc>Request buffer management. The header warns that writing it while the buffers are not quiescent can have catastrophic side effects. The Itanium probe writes a count of 0xf and nothing else.</doc>
     <field name="precise" start="52" size="1" type="uint" grade="established"/>
     <field name="marks" start="35" size="15" type="uint" grade="established"/>
@@ -276,14 +276,14 @@
   <struct name="CRB_D" size="8" grade="inferred" register="yes" offset="0x400418" access="r" count="15" stride="32" reset="0x0">
     <doc>Fourth word of each request-buffer entry. Entry i (0 to 14) is at this offset plus 0x20 times i. Read-only is carried over from the sibling words crb_a to crb_c and is inferred.</doc>
   </struct>
-  <struct name="CRB_SPURIOUS_MESSAGE_LOW" size="8" grade="inferred" from="Linux 2.5.40 SN1 register headers: IIO_ICSML (name and offset), ii_icsml structure" register="yes" offset="0x400600" access="rw" reset="unknown">
+  <struct name="CRB_SPURIOUS_MESSAGE_LOW" size="8" grade="inferred" from="Linux 2.5.40 SN1 register headers: IIO_ICSML (name and offset), ii_icsml structure" register="yes" offset="0x400600" access="rw" reset="0x0">
     <doc>CRB spurious message, low word. The register's name and layout are from the header; the header gives no access type, so rw is assumed and the register is graded inferred. No reset is recorded. The rsvd mask is the structure's members named reserved; it is the header's naming only. The register name is ours, spelled out from the header's description of IIO_ICSML; the header's short name is ICSML.</doc>
     <field name="overflow" start="63" size="1" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_ICSML (name and offset), ii_icsml structure"/>
     <field name="newsuppl_ex" start="49" size="11" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_ICSML (name and offset), ii_icsml structure"/>
     <field name="tt_ack_cnt" start="38" size="11" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_ICSML (name and offset), ii_icsml structure"/>
     <field name="tt_addr" start="0" size="38" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_ICSML (name and offset), ii_icsml structure"/>
   </struct>
-  <struct name="CRB_SPURIOUS_MESSAGE_HIGH" size="8" grade="inferred" from="Linux 2.5.40 SN1 register headers: IIO_ICSMH (name and offset), ii_icsmh structure" register="yes" offset="0x400608" access="rw" reset="unknown">
+  <struct name="CRB_SPURIOUS_MESSAGE_HIGH" size="8" grade="inferred" from="Linux 2.5.40 SN1 register headers: IIO_ICSMH (name and offset), ii_icsmh structure" register="yes" offset="0x400608" access="rw" reset="0x0">
     <doc>CRB spurious message, high word. The register's name and layout are from the header; the header gives no access type, so rw is assumed and the register is graded inferred. No reset is recorded. The rsvd mask is the structure's members named reserved; it is the header's naming only. The register name is ours, spelled out from the header's description of IIO_ICSMH; the header's short name is ICSMH.</doc>
     <field name="tt_init" start="56" size="3" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_ICSMH (name and offset), ii_icsmh structure"/>
     <field name="tt_device" start="49" size="7" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_ICSMH (name and offset), ii_icsmh structure"/>
@@ -325,7 +325,7 @@
     <field name="xerr" start="1" size="1" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_ICSMH (name and offset), ii_icsmh structure"/>
     <field name="tt_vld" start="0" size="1" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_ICSMH (name and offset), ii_icsmh structure"/>
   </struct>
-  <struct name="DEBUG_SUBMENU_SELECT" size="8" grade="inferred" from="Linux 2.5.40 SN1 register headers: IIO_IDBSS (name and offset), ii_idbss structure" register="yes" offset="0x400610" access="rw" reset="unknown">
+  <struct name="DEBUG_SUBMENU_SELECT" size="8" grade="inferred" from="Linux 2.5.40 SN1 register headers: IIO_IDBSS (name and offset), ii_idbss structure" register="yes" offset="0x400610" access="rw" reset="0x0">
     <doc>Debug submenu select. The register's name and layout are from the header; the header gives no access type, so rw is assumed and the register is graded inferred. No reset is recorded. The rsvd mask is the structure's members named reserved; it is the header's naming only. The register name is ours, spelled out from the header's description of IIO_IDBSS; the header's short name is IDBSS.</doc>
     <field name="submenu" start="0" size="3" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_IDBSS (name and offset), ii_idbss structure"/>
   </struct>
@@ -359,13 +359,13 @@
     <field name="node" start="1" size="8" type="uint" grade="established"/>
     <field name="pi_select" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="PERFORMANCE_CONTROL" size="8" grade="inferred" from="Linux 2.5.40 SN1 register headers: IIO_IPCR (name and offset), ii_ipcr structure" register="yes" offset="0x430000" access="rw" reset="unknown">
+  <struct name="PERFORMANCE_CONTROL" size="8" grade="inferred" from="Linux 2.5.40 SN1 register headers: IIO_IPCR (name and offset), ii_ipcr structure" register="yes" offset="0x430000" access="rw" reset="0x0">
     <doc>Performance control. The register's name and layout are from the header; the header gives no access type, so rw is assumed and the register is graded inferred. No reset is recorded. The rsvd mask is the structure's members named reserved; it is the header's naming only. The register name is ours, spelled out from the header's description of IIO_IPCR; the header's short name is IPCR.</doc>
     <field name="icct" start="8" size="8" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_IPCR (name and offset), ii_ipcr structure"/>
     <field name="ippr1_c" start="4" size="4" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_IPCR (name and offset), ii_ipcr structure"/>
     <field name="ippr0_c" start="0" size="4" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_IPCR (name and offset), ii_ipcr structure"/>
   </struct>
-  <struct name="PERFORMANCE_PROFILING" size="8" grade="inferred" from="Linux 2.5.40 SN1 register headers: IIO_IPPR (name and offset), ii_ippr structure" register="yes" offset="0x430008" access="rw" reset="unknown">
+  <struct name="PERFORMANCE_PROFILING" size="8" grade="inferred" from="Linux 2.5.40 SN1 register headers: IIO_IPPR (name and offset), ii_ippr structure" register="yes" offset="0x430008" access="rw" reset="0x0">
     <doc>Performance profiling. The register's name and layout are from the header; the header gives no access type, so rw is assumed and the register is graded inferred. No reset is recorded. The rsvd mask is the structure's members named reserved; it is the header's naming only. The register name is ours, spelled out from the header's description of IIO_IPPR; the header's short name is IPPR.</doc>
     <field name="ippr1" start="32" size="32" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_IPPR (name and offset), ii_ippr structure"/>
     <field name="ippr0" start="0" size="32" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_IPPR (name and offset), ii_ippr structure"/>

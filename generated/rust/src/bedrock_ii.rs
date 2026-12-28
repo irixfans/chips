@@ -1,7 +1,7 @@
 // @generated from devices/bedrock_ii/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 5648a7304454539d8ce4b81597a3cb34dcf5f988dfcbaa24aaaa17d69f762e4b
+// input sha256 086cab17648685957bdacb006ad1c5afc805c42577a98fe8ce4bb3e94ab398a8
 // Bedrock I/O interface (II) registers: field layouts, block transfer engines and reset values
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -427,7 +427,7 @@ pub mod llp_log {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x400130;
 }
-/// Destination of every II-detected non-BTE error interrupt. The header's struct puts the node at bits 16:9 and the PI select at bit 8; its companion mac (established)
+/// Destination of every II-detected non-BTE error interrupt. IRIX sets it up at boot and clears bit 28 after each interrupt. The header's struct puts the (established)
 pub mod interrupt_destination {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x400138;

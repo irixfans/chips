@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "5648a7304454539d8ce4b81597a3cb34dcf5f988dfcbaa24aaaa17d69f762e4b",
+ "input_sha256": "086cab17648685957bdacb006ad1c5afc805c42577a98fe8ce4bb3e94ab398a8",
  "schema": "defs-flat/1",
  "source": "devices/bedrock_ii/registers.toml",
  "profile": "public",
@@ -217,7 +217,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "inferred"
   },
   {
@@ -1095,7 +1095,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "rsvd": 4294967296,
    "grade": "inferred",
    "from": "Linux 2.5.40 SN1 register headers: IIO_IXSM (name and offset), ii_ixsm structure"
@@ -1227,7 +1227,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "rsvd": 9223372036854775552,
    "grade": "inferred",
    "from": "Linux 2.5.40 SN1 register headers: IIO_IXSS (name and offset), ii_ixss structure"
@@ -1260,7 +1260,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 370085,
    "rsvd": 18410715276690587648,
    "grade": "inferred",
    "from": "Linux 2.5.40 SN1 register headers: IIO_ILCT (name and offset), ii_ilct structure"
@@ -1449,7 +1449,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "rsvd": 18446744073709550816,
    "grade": "inferred",
    "from": "Linux 2.5.40 SN1 register headers: IIO_IPCA (name and offset), ii_ipca structure"
@@ -1559,7 +1559,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "rsvd": 18446744073709551560,
    "grade": "inferred",
    "from": "Linux 2.5.40 SN1 register headers: IIO_IPDR (name and offset), ii_ipdr structure"
@@ -1601,7 +1601,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "rsvd": 18446744073709551584,
    "grade": "inferred",
    "from": "Linux 2.5.40 SN1 register headers: IIO_ICDR (name and offset), ii_icdr structure"
@@ -1634,7 +1634,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 16448,
    "rsvd": 18446744073709486080,
    "grade": "inferred",
    "from": "Linux 2.5.40 SN1 register headers: IIO_IFDR (name and offset), ii_ifdr structure"
@@ -1685,7 +1685,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "rsvd": 18446744073709535424,
    "grade": "inferred",
    "from": "Linux 2.5.40 SN1 register headers: IIO_IIAP (name and offset), ii_iiap structure"
@@ -1718,7 +1718,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 983284,
    "grade": "established",
    "from": "Linux 2.5.40 SN1 register headers: names, offsets and field layouts"
   },
@@ -1952,7 +1952,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "rsvd": 8070450532247928832,
    "grade": "inferred",
    "from": "Linux 2.5.40 SN1 register headers: IIO_ICSML (name and offset), ii_icsml structure"
@@ -2003,7 +2003,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "rsvd": 17870283321406128128,
    "grade": "inferred",
    "from": "Linux 2.5.40 SN1 register headers: IIO_ICSMH (name and offset), ii_icsmh structure"
@@ -2369,7 +2369,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "rsvd": 18446744073709551608,
    "grade": "inferred",
    "from": "Linux 2.5.40 SN1 register headers: IIO_IDBSS (name and offset), ii_idbss structure"
@@ -2585,7 +2585,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "rsvd": 18446744073709486080,
    "grade": "inferred",
    "from": "Linux 2.5.40 SN1 register headers: IIO_IPCR (name and offset), ii_ipcr structure"
@@ -2627,7 +2627,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "inferred",
    "from": "Linux 2.5.40 SN1 register headers: IIO_IPPR (name and offset), ii_ippr structure"
   },

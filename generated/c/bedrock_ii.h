@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 5648a7304454539d8ce4b81597a3cb34dcf5f988dfcbaa24aaaa17d69f762e4b */
+/* input sha256 086cab17648685957bdacb006ad1c5afc805c42577a98fe8ce4bb3e94ab398a8 */
 /* Bedrock I/O interface (II) registers: field layouts, block transfer engines
  * and reset values */
 #ifndef BEDROCK_II_GEN_H
@@ -121,7 +121,7 @@
  * The header union gives a nine-bit field while its description says a 64-bit
  * key, a self-contradiction. No public consumer writes the register.
  */
-/* protection_override: w64, reset unknown */
+/* protection_override: w64, reset 0x0 */
 #define BEDROCK_II_PROTECTION_OVERRIDE               0x400108 /* inferred */
 
 /*
@@ -247,10 +247,11 @@
 #define BEDROCK_II_LLP_LOG                           0x400130 /* inferred */
 
 /*
- * Destination of every II-detected non-BTE error interrupt. The header's struct
- * puts the node at bits 16:9 and the PI select at bit 8; its companion macros
- * put the node at 15:8. The struct governs: the Itanium consumer writes through
- * it. The PI register address is hard-coded per PI select (see the PI0 and PI1
+ * Destination of every II-detected non-BTE error interrupt. IRIX sets it up at
+ * boot and clears bit 28 after each interrupt. The header's struct puts the
+ * node at bits 16:9 and the PI select at bit 8; its companion macros put the
+ * node at 15:8. The struct governs: the Itanium consumer writes through it. The
+ * PI register address is hard-coded per PI select (see the PI0 and PI1
  * constants).
  */
 /* interrupt_destination: rw64, reset 0x0; Linux 2.5.40 SN1 register headers:
@@ -541,7 +542,7 @@
  * spelled out from the header's description of IIO_IXSM; the header's short
  * name is IXSM.
  */
-/* crosstalk_spurious_message: rw64, reset unknown; Linux 2.5.40 SN1 register
+/* crosstalk_spurious_message: rw64, reset 0x0; Linux 2.5.40 SN1 register
  * headers: IIO_IXSM (name and offset), ii_ixsm structure */
 #define BEDROCK_II_CROSSTALK_SPURIOUS_MESSAGE        0x400208 /* inferred */
 #define BEDROCK_II_CROSSTALK_SPURIOUS_MESSAGE_DIDN_SHIFT 60 /* established */
@@ -593,7 +594,7 @@
  * ours, spelled out from the header's description of IIO_IXSS; the header's
  * short name is IXSS.
  */
-/* crosstalk_spurious_sideband: rw64, reset unknown; Linux 2.5.40 SN1 register
+/* crosstalk_spurious_sideband: rw64, reset 0x0; Linux 2.5.40 SN1 register
  * headers: IIO_IXSS (name and offset), ii_ixss structure */
 #define BEDROCK_II_CROSSTALK_SPURIOUS_SIDEBAND       0x400210 /* inferred */
 #define BEDROCK_II_CROSSTALK_SPURIOUS_SIDEBAND_VALID_SHIFT 63 /* established */
@@ -612,7 +613,7 @@
  * spelled out from the header's description of IIO_ILCT; the header's short
  * name is ILCT.
  */
-/* llp_channel_test: rw64, reset unknown; Linux 2.5.40 SN1 register headers:
+/* llp_channel_test: rw64, reset 0x5a5a5; Linux 2.5.40 SN1 register headers:
  * IIO_ILCT (name and offset), ii_ilct structure */
 #define BEDROCK_II_LLP_CHANNEL_TEST                  0x400218 /* inferred */
 #define BEDROCK_II_LLP_CHANNEL_TEST_TEST_ERR_CAPTURE_SHIFT 54 /* established */
@@ -703,7 +704,7 @@
  * spelled out from the header's description of IIO_IPCA; the header's short
  * name is IPCA.
  */
-/* prb_counter_adjust: rw64, reset unknown; Linux 2.5.40 SN1 register headers:
+/* prb_counter_adjust: rw64, reset 0x0; Linux 2.5.40 SN1 register headers:
  * IIO_IPCA (name and offset), ii_ipca structure */
 #define BEDROCK_II_PRB_COUNTER_ADJUST                0x400300 /* inferred */
 #define BEDROCK_II_PRB_COUNTER_ADJUST_FIELD_SHIFT    8 /* established */
@@ -752,7 +753,7 @@
  * spelled out from the header's description of IIO_IPDR; the header's short
  * name is IPDR.
  */
-/* pio_deallocation: rw64, reset unknown; Linux 2.5.40 SN1 register headers:
+/* pio_deallocation: rw64, reset 0x0; Linux 2.5.40 SN1 register headers:
  * IIO_IPDR (name and offset), ii_ipdr structure */
 #define BEDROCK_II_PIO_DEALLOCATION                  0x400388 /* inferred */
 #define BEDROCK_II_PIO_DEALLOCATION_INIT_RPCNT_SHIFT 5 /* established */
@@ -773,7 +774,7 @@
  * spelled out from the header's description of IIO_ICDR; the header's short
  * name is ICDR.
  */
-/* crb_deallocation: rw64, reset unknown; Linux 2.5.40 SN1 register headers:
+/* crb_deallocation: rw64, reset 0x0; Linux 2.5.40 SN1 register headers:
  * IIO_ICDR (name and offset), ii_icdr structure */
 #define BEDROCK_II_CRB_DEALLOCATION                  0x400390 /* inferred */
 #define BEDROCK_II_CRB_DEALLOCATION_PND_SHIFT        4 /* established */
@@ -791,7 +792,7 @@
  * spelled out from the header's description of IIO_IFDR; the header's short
  * name is IFDR.
  */
-/* ioq_fifo_depth: rw64, reset unknown; Linux 2.5.40 SN1 register headers:
+/* ioq_fifo_depth: rw64, reset 0x4040; Linux 2.5.40 SN1 register headers:
  * IIO_IFDR (name and offset), ii_ifdr structure */
 #define BEDROCK_II_IOQ_FIFO_DEPTH                    0x400398 /* inferred */
 #define BEDROCK_II_IOQ_FIFO_DEPTH_SET_IOQ_RP_SHIFT   15 /* established */
@@ -815,8 +816,8 @@
  * ours, spelled out from the header's description of IIO_IIAP; the header's
  * short name is IIAP.
  */
-/* iiq_arbitration: rw64, reset unknown; Linux 2.5.40 SN1 register headers:
- * IIO_IIAP (name and offset), ii_iiap structure */
+/* iiq_arbitration: rw64, reset 0x0; Linux 2.5.40 SN1 register headers: IIO_IIAP
+ * (name and offset), ii_iiap structure */
 #define BEDROCK_II_IIQ_ARBITRATION                   0x4003a0 /* inferred */
 #define BEDROCK_II_IIQ_ARBITRATION_RP_MLS_SHIFT      8 /* established */
 #define BEDROCK_II_IIQ_ARBITRATION_RP_MLS_MASK       0x3full
@@ -830,7 +831,7 @@
  * are not quiescent can have catastrophic side effects. The Itanium probe
  * writes a count of 0xf and nothing else.
  */
-/* request_buffer_management: rw64, reset unknown; Linux 2.5.40 SN1 register
+/* request_buffer_management: rw64, reset 0xf00f4; Linux 2.5.40 SN1 register
  * headers: names, offsets and field layouts */
 #define BEDROCK_II_REQUEST_BUFFER_MANAGEMENT         0x4003a8 /* established */
 #define BEDROCK_II_REQUEST_BUFFER_MANAGEMENT_PRECISE_SHIFT 52 /* established */
@@ -949,8 +950,8 @@
  * ours, spelled out from the header's description of IIO_ICSML; the header's
  * short name is ICSML.
  */
-/* crb_spurious_message_low: rw64, reset unknown; Linux 2.5.40 SN1 register
- * headers: IIO_ICSML (name and offset), ii_icsml structure */
+/* crb_spurious_message_low: rw64, reset 0x0; Linux 2.5.40 SN1 register headers:
+ * IIO_ICSML (name and offset), ii_icsml structure */
 #define BEDROCK_II_CRB_SPURIOUS_MESSAGE_LOW          0x400600 /* inferred */
 #define BEDROCK_II_CRB_SPURIOUS_MESSAGE_LOW_OVERFLOW_SHIFT 63 /* established */
 #define BEDROCK_II_CRB_SPURIOUS_MESSAGE_LOW_OVERFLOW_MASK 0x1ull
@@ -975,7 +976,7 @@
  * ours, spelled out from the header's description of IIO_ICSMH; the header's
  * short name is ICSMH.
  */
-/* crb_spurious_message_high: rw64, reset unknown; Linux 2.5.40 SN1 register
+/* crb_spurious_message_high: rw64, reset 0x0; Linux 2.5.40 SN1 register
  * headers: IIO_ICSMH (name and offset), ii_icsmh structure */
 #define BEDROCK_II_CRB_SPURIOUS_MESSAGE_HIGH         0x400608 /* inferred */
 #define BEDROCK_II_CRB_SPURIOUS_MESSAGE_HIGH_TT_INIT_SHIFT 56 /* established */
@@ -1125,7 +1126,7 @@
  * spelled out from the header's description of IIO_IDBSS; the header's short
  * name is IDBSS.
  */
-/* debug_submenu_select: rw64, reset unknown; Linux 2.5.40 SN1 register headers:
+/* debug_submenu_select: rw64, reset 0x0; Linux 2.5.40 SN1 register headers:
  * IIO_IDBSS (name and offset), ii_idbss structure */
 #define BEDROCK_II_DEBUG_SUBMENU_SELECT              0x400610 /* inferred */
 #define BEDROCK_II_DEBUG_SUBMENU_SELECT_SUBMENU_SHIFT 0 /* established */
@@ -1244,7 +1245,7 @@
  * spelled out from the header's description of IIO_IPCR; the header's short
  * name is IPCR.
  */
-/* performance_control: rw64, reset unknown; Linux 2.5.40 SN1 register headers:
+/* performance_control: rw64, reset 0x0; Linux 2.5.40 SN1 register headers:
  * IIO_IPCR (name and offset), ii_ipcr structure */
 #define BEDROCK_II_PERFORMANCE_CONTROL               0x430000 /* inferred */
 #define BEDROCK_II_PERFORMANCE_CONTROL_ICCT_SHIFT    8 /* established */
@@ -1265,8 +1266,8 @@
  * spelled out from the header's description of IIO_IPPR; the header's short
  * name is IPPR.
  */
-/* performance_profiling: rw64, reset unknown; Linux 2.5.40 SN1 register
- * headers: IIO_IPPR (name and offset), ii_ippr structure */
+/* performance_profiling: rw64, reset 0x0; Linux 2.5.40 SN1 register headers:
+ * IIO_IPPR (name and offset), ii_ippr structure */
 #define BEDROCK_II_PERFORMANCE_PROFILING             0x430008 /* inferred */
 #define BEDROCK_II_PERFORMANCE_PROFILING_IPPR1_SHIFT 32 /* established */
 #define BEDROCK_II_PERFORMANCE_PROFILING_IPPR1_MASK  0xffffffffull
