@@ -142,6 +142,7 @@
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":302,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":303,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":304,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/bedrock_pi/README.md#byte-order-revisions-and-wiring","grade":"named-only","row":310,"section":"Byte order, revisions and wiring","state":"To do"}
 {"doc":"","grade":"named-only","row":311,"section":"","state":"To do"}
 {"doc":"devices/hub/README.md#clock-timer-and-processor-identity","grade":"named-only","row":312,"section":"Clock, timer and processor identity","state":"To do"}
 {"doc":"devices/hub/README.md#clock-timer-and-processor-identity","grade":"named-only","row":318,"section":"Clock, timer and processor identity","state":"To do"}
@@ -404,6 +405,7 @@
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":1212,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":1213,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":1215,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/bedrock_pi/README.md#byte-order-revisions-and-wiring","grade":"named-only","row":1221,"section":"Byte order, revisions and wiring","state":"To do"}
 {"doc":"","grade":"named-only","row":1222,"section":"","state":"To do"}
 {"doc":"devices/hub/README.md#clock-timer-and-processor-identity","grade":"named-only","row":1223,"section":"Clock, timer and processor identity","state":"To do"}
 {"doc":"devices/int2/README.md#8254-timer-block-established","grade":"named-only","row":1226,"section":"8254 timer block (established)","state":"To do"}
@@ -1081,6 +1083,7 @@
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":2513,"section":"Sources","state":"To do"}
 {"doc":"devices/crime/README.md#timer-0x38","grade":"named-only","row":2514,"section":"Timer (`0x38`)","state":"To do"}
 {"doc":"","grade":"named-only","row":2515,"section":"","state":"To do"}
+{"doc":"devices/bedrock_pi/README.md#byte-order-revisions-and-wiring","grade":"named-only","row":2516,"section":"Byte order, revisions and wiring","state":"To do"}
 {"doc":"","grade":"named-only","row":2517,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":2518,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":2519,"section":"Sources","state":"To do"}
@@ -3701,7 +3704,7 @@
 {"doc":"devices/octane-digital-video/README.md#1-identity","grade":"named-only","row":14097,"section":"1. Identity","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#23-why-the-graphics-board-matters","grade":"named-only","row":14098,"section":"2.3 Why the graphics board matters","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#197-video-in-a-window-question-b","grade":"named-only","row":14099,"section":"19.7 Video in a window (question b)","state":"To do"}
-{"doc":"devices/hub/README.md#registers-the-source-names-that-the-census-does-not-reach-as-rows","grade":"named-only","row":14147,"section":"Registers the source names that the census does not reach as rows","state":"To do"}
+{"doc":"devices/bedrock_pi/README.md#irix-graphics-flow-control-interrupt-programming-and-page-migration","grade":"named-only","row":14147,"section":"IRIX graphics flow control, interrupt programming and page migration","state":"To do"}
 {"doc":"platforms/ip35/xio-graphics-dma.md#1-facts","grade":"named-only","row":14148,"section":"1. Facts","state":"To do"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":14149,"section":"Register inventory","state":"To do"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":14151,"section":"Register inventory","state":"To do"}
@@ -3907,6 +3910,7 @@
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":15366,"section":"Sources","state":"To do"}
 {"doc":"devices/crime/README.md#timer-0x38","grade":"named-only","row":15367,"section":"Timer (`0x38`)","state":"To do"}
 {"doc":"","grade":"named-only","row":15368,"section":"","state":"To do"}
+{"doc":"devices/bedrock_pi/README.md#byte-order-revisions-and-wiring","grade":"named-only","row":15369,"section":"Byte order, revisions and wiring","state":"To do"}
 {"doc":"","grade":"named-only","row":15370,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":15371,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":15372,"section":"Sources","state":"To do"}
@@ -5778,6 +5782,7 @@
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":26789,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":26790,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":26791,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/bedrock_pi/README.md#byte-order-revisions-and-wiring","grade":"named-only","row":26797,"section":"Byte order, revisions and wiring","state":"To do"}
 {"doc":"","grade":"named-only","row":26798,"section":"","state":"To do"}
 {"doc":"devices/hub/README.md#clock-timer-and-processor-identity","grade":"named-only","row":26799,"section":"Clock, timer and processor identity","state":"To do"}
 {"doc":"","grade":"named-only","row":26802,"section":"","state":"To do"}
@@ -7551,6 +7556,7 @@
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":37482,"section":"Sources","state":"To do"}
 {"doc":"devices/crime/README.md#timer-0x38","grade":"named-only","row":37483,"section":"Timer (`0x38`)","state":"To do"}
 {"doc":"","grade":"named-only","row":37484,"section":"","state":"To do"}
+{"doc":"devices/bedrock_pi/README.md#byte-order-revisions-and-wiring","grade":"named-only","row":37485,"section":"Byte order, revisions and wiring","state":"To do"}
 {"doc":"","grade":"named-only","row":37486,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":37487,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":37488,"section":"Sources","state":"To do"}
@@ -9437,6 +9443,7 @@
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":48732,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":48733,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":48734,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/bedrock_pi/README.md#byte-order-revisions-and-wiring","grade":"named-only","row":48740,"section":"Byte order, revisions and wiring","state":"To do"}
 {"doc":"","grade":"named-only","row":48741,"section":"","state":"To do"}
 {"doc":"devices/hub/README.md#clock-timer-and-processor-identity","grade":"named-only","row":48742,"section":"Clock, timer and processor identity","state":"To do"}
 {"doc":"","grade":"named-only","row":48745,"section":"","state":"To do"}
@@ -11252,6 +11259,7 @@
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":59965,"section":"Sources","state":"To do"}
 {"doc":"devices/crime/README.md#timer-0x38","grade":"named-only","row":59966,"section":"Timer (`0x38`)","state":"To do"}
 {"doc":"","grade":"named-only","row":59967,"section":"","state":"To do"}
+{"doc":"devices/bedrock_pi/README.md#byte-order-revisions-and-wiring","grade":"named-only","row":59968,"section":"Byte order, revisions and wiring","state":"To do"}
 {"doc":"","grade":"named-only","row":59969,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":59970,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":59971,"section":"Sources","state":"To do"}
@@ -13163,6 +13171,7 @@
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":71477,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":71478,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":71480,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/bedrock_pi/README.md#byte-order-revisions-and-wiring","grade":"named-only","row":71486,"section":"Byte order, revisions and wiring","state":"To do"}
 {"doc":"","grade":"named-only","row":71487,"section":"","state":"To do"}
 {"doc":"devices/hub/README.md#clock-timer-and-processor-identity","grade":"named-only","row":71488,"section":"Clock, timer and processor identity","state":"To do"}
 {"doc":"","grade":"named-only","row":71491,"section":"","state":"To do"}
@@ -15039,6 +15048,7 @@
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":82164,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":82165,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":82167,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/bedrock_pi/README.md#byte-order-revisions-and-wiring","grade":"named-only","row":82173,"section":"Byte order, revisions and wiring","state":"To do"}
 {"doc":"","grade":"named-only","row":82174,"section":"","state":"To do"}
 {"doc":"devices/hub/README.md#clock-timer-and-processor-identity","grade":"named-only","row":82175,"section":"Clock, timer and processor identity","state":"To do"}
 {"doc":"","grade":"named-only","row":82178,"section":"","state":"To do"}
@@ -16945,6 +16955,7 @@
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":93221,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":93222,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":93223,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/bedrock_pi/README.md#byte-order-revisions-and-wiring","grade":"named-only","row":93229,"section":"Byte order, revisions and wiring","state":"To do"}
 {"doc":"","grade":"named-only","row":93230,"section":"","state":"To do"}
 {"doc":"devices/hub/README.md#clock-timer-and-processor-identity","grade":"named-only","row":93231,"section":"Clock, timer and processor identity","state":"To do"}
 {"doc":"","grade":"named-only","row":93234,"section":"","state":"To do"}
@@ -19867,6 +19878,7 @@
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":105335,"section":"Sources","state":"To do"}
 {"doc":"devices/crime/README.md#timer-0x38","grade":"named-only","row":105336,"section":"Timer (`0x38`)","state":"To do"}
 {"doc":"","grade":"named-only","row":105337,"section":"","state":"To do"}
+{"doc":"devices/bedrock_pi/README.md#byte-order-revisions-and-wiring","grade":"named-only","row":105338,"section":"Byte order, revisions and wiring","state":"To do"}
 {"doc":"","grade":"named-only","row":105339,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":105340,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":105341,"section":"Sources","state":"To do"}
@@ -22588,7 +22600,7 @@
 {"doc":"devices/crosstown-ktown/README.md#the-one-wire-nic-identity-records","grade":"named-only","row":116940,"section":"The one-wire (NIC) identity records","state":"To do"}
 {"doc":"platforms/ip27/graphics-pipe-in-the-kernel.md#answer","grade":"located","row":116941,"section":"Answer","state":"Partial"}
 {"doc":"devices/xbow/family.md#link-reset-who-issues-it-what-the-widget-sees-what-software-expects","grade":"named-only","row":116942,"section":"Link reset: who issues it, what the widget sees, what software expects","state":"To do"}
-{"doc":"devices/hub/README.md#registers-the-source-names-that-the-census-does-not-reach-as-rows","grade":"named-only","row":116958,"section":"Registers the source names that the census does not reach as rows","state":"To do"}
+{"doc":"devices/bedrock_pi/README.md#irix-graphics-flow-control-interrupt-programming-and-page-migration","grade":"named-only","row":116958,"section":"IRIX graphics flow control, interrupt programming and page migration","state":"To do"}
 {"doc":"platforms/ip35/xio-graphics-dma.md#1-facts","grade":"named-only","row":116959,"section":"1. Facts","state":"To do"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":116960,"section":"Register inventory","state":"To do"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":116962,"section":"Register inventory","state":"To do"}
@@ -22896,6 +22908,7 @@
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":118217,"section":"Sources","state":"To do"}
 {"doc":"devices/crime/README.md#timer-0x38","grade":"named-only","row":118218,"section":"Timer (`0x38`)","state":"To do"}
 {"doc":"","grade":"named-only","row":118219,"section":"","state":"To do"}
+{"doc":"devices/bedrock_pi/README.md#byte-order-revisions-and-wiring","grade":"named-only","row":118220,"section":"Byte order, revisions and wiring","state":"To do"}
 {"doc":"","grade":"named-only","row":118221,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":118222,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":118223,"section":"Sources","state":"To do"}
@@ -26205,6 +26218,7 @@
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":131087,"section":"Sources","state":"To do"}
 {"doc":"devices/crime/README.md#timer-0x38","grade":"named-only","row":131088,"section":"Timer (`0x38`)","state":"To do"}
 {"doc":"","grade":"named-only","row":131089,"section":"","state":"To do"}
+{"doc":"devices/bedrock_pi/README.md#byte-order-revisions-and-wiring","grade":"named-only","row":131090,"section":"Byte order, revisions and wiring","state":"To do"}
 {"doc":"","grade":"named-only","row":131091,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":131092,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":131093,"section":"Sources","state":"To do"}
@@ -29173,7 +29187,7 @@
 {"doc":"devices/crosstown-ktown/README.md#the-one-wire-nic-identity-records","grade":"named-only","row":143654,"section":"The one-wire (NIC) identity records","state":"To do"}
 {"doc":"platforms/ip27/graphics-pipe-in-the-kernel.md#answer","grade":"located","row":143655,"section":"Answer","state":"Partial"}
 {"doc":"devices/xbow/family.md#link-reset-who-issues-it-what-the-widget-sees-what-software-expects","grade":"named-only","row":143656,"section":"Link reset: who issues it, what the widget sees, what software expects","state":"To do"}
-{"doc":"devices/hub/README.md#registers-the-source-names-that-the-census-does-not-reach-as-rows","grade":"named-only","row":143672,"section":"Registers the source names that the census does not reach as rows","state":"To do"}
+{"doc":"devices/bedrock_pi/README.md#irix-graphics-flow-control-interrupt-programming-and-page-migration","grade":"named-only","row":143672,"section":"IRIX graphics flow control, interrupt programming and page migration","state":"To do"}
 {"doc":"platforms/ip35/xio-graphics-dma.md#1-facts","grade":"named-only","row":143673,"section":"1. Facts","state":"To do"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":143674,"section":"Register inventory","state":"To do"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":143676,"section":"Register inventory","state":"To do"}
@@ -29977,6 +29991,7 @@
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":145722,"section":"Sources","state":"To do"}
 {"doc":"devices/crime/README.md#timer-0x38","grade":"named-only","row":145723,"section":"Timer (`0x38`)","state":"To do"}
 {"doc":"","grade":"named-only","row":145724,"section":"","state":"To do"}
+{"doc":"devices/bedrock_pi/README.md#byte-order-revisions-and-wiring","grade":"named-only","row":145725,"section":"Byte order, revisions and wiring","state":"To do"}
 {"doc":"","grade":"named-only","row":145726,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":145727,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":145728,"section":"Sources","state":"To do"}
@@ -32754,7 +32769,7 @@
 {"doc":"devices/octane-digital-video/README.md#1-identity","grade":"named-only","row":157766,"section":"1. Identity","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#23-why-the-graphics-board-matters","grade":"named-only","row":157767,"section":"2.3 Why the graphics board matters","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#197-video-in-a-window-question-b","grade":"named-only","row":157768,"section":"19.7 Video in a window (question b)","state":"To do"}
-{"doc":"devices/hub/README.md#registers-the-source-names-that-the-census-does-not-reach-as-rows","grade":"named-only","row":157816,"section":"Registers the source names that the census does not reach as rows","state":"To do"}
+{"doc":"devices/bedrock_pi/README.md#irix-graphics-flow-control-interrupt-programming-and-page-migration","grade":"named-only","row":157816,"section":"IRIX graphics flow control, interrupt programming and page migration","state":"To do"}
 {"doc":"platforms/ip35/xio-graphics-dma.md#1-facts","grade":"named-only","row":157817,"section":"1. Facts","state":"To do"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":157818,"section":"Register inventory","state":"To do"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":157820,"section":"Register inventory","state":"To do"}
@@ -33426,6 +33441,7 @@
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":159593,"section":"Sources","state":"To do"}
 {"doc":"devices/crime/README.md#timer-0x38","grade":"named-only","row":159594,"section":"Timer (`0x38`)","state":"To do"}
 {"doc":"","grade":"named-only","row":159595,"section":"","state":"To do"}
+{"doc":"devices/bedrock_pi/README.md#byte-order-revisions-and-wiring","grade":"named-only","row":159596,"section":"Byte order, revisions and wiring","state":"To do"}
 {"doc":"","grade":"named-only","row":159597,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":159598,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":159599,"section":"Sources","state":"To do"}
@@ -36498,7 +36514,7 @@
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":173661,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":173665,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/dm5/README.md#2-interfaces","grade":"named-only","row":173670,"section":"2. Interfaces","state":"To do"}
-{"doc":"devices/hub/README.md#registers-the-source-names-that-the-census-does-not-reach-as-rows","grade":"named-only","row":173680,"section":"Registers the source names that the census does not reach as rows","state":"To do"}
+{"doc":"devices/bedrock_pi/README.md#irix-graphics-flow-control-interrupt-programming-and-page-migration","grade":"named-only","row":173680,"section":"IRIX graphics flow control, interrupt programming and page migration","state":"To do"}
 {"doc":"platforms/ip35/xio-graphics-dma.md#1-facts","grade":"named-only","row":173681,"section":"1. Facts","state":"To do"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":173682,"section":"Register inventory","state":"To do"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":173684,"section":"Register inventory","state":"To do"}
@@ -37240,6 +37256,7 @@
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":175578,"section":"Sources","state":"To do"}
 {"doc":"devices/crime/README.md#timer-0x38","grade":"named-only","row":175579,"section":"Timer (`0x38`)","state":"To do"}
 {"doc":"","grade":"named-only","row":175580,"section":"","state":"To do"}
+{"doc":"devices/bedrock_pi/README.md#byte-order-revisions-and-wiring","grade":"named-only","row":175581,"section":"Byte order, revisions and wiring","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":175582,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":175583,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":175584,"section":"Sources","state":"To do"}
@@ -42648,6 +42665,7 @@
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":194013,"section":"Sources","state":"To do"}
 {"doc":"devices/crime/README.md#timer-0x38","grade":"named-only","row":194014,"section":"Timer (`0x38`)","state":"To do"}
 {"doc":"","grade":"named-only","row":194015,"section":"","state":"To do"}
+{"doc":"devices/bedrock_pi/README.md#byte-order-revisions-and-wiring","grade":"named-only","row":194016,"section":"Byte order, revisions and wiring","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":194017,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":194018,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":194019,"section":"Sources","state":"To do"}
@@ -44629,6 +44647,7 @@
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":207059,"section":"Sources","state":"To do"}
 {"doc":"devices/crime/README.md#timer-0x38","grade":"named-only","row":207060,"section":"Timer (`0x38`)","state":"To do"}
 {"doc":"","grade":"named-only","row":207061,"section":"","state":"To do"}
+{"doc":"devices/bedrock_pi/README.md#byte-order-revisions-and-wiring","grade":"named-only","row":207062,"section":"Byte order, revisions and wiring","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":207063,"section":"Readings: `IP30/unix`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":207064,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":207065,"section":"Sources","state":"To do"}
@@ -49226,6 +49245,7 @@
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":224730,"section":"Sources","state":"To do"}
 {"doc":"devices/crime/README.md#timer-0x38","grade":"named-only","row":224731,"section":"Timer (`0x38`)","state":"To do"}
 {"doc":"","grade":"named-only","row":224732,"section":"","state":"To do"}
+{"doc":"devices/bedrock_pi/README.md#byte-order-revisions-and-wiring","grade":"named-only","row":224733,"section":"Byte order, revisions and wiring","state":"To do"}
 {"doc":"","grade":"named-only","row":224734,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":224735,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":224736,"section":"Sources","state":"To do"}
@@ -52774,6 +52794,7 @@
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":241048,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":241049,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":241050,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/bedrock_pi/README.md#byte-order-revisions-and-wiring","grade":"named-only","row":241056,"section":"Byte order, revisions and wiring","state":"To do"}
 {"doc":"","grade":"named-only","row":241057,"section":"","state":"To do"}
 {"doc":"devices/hub/README.md#clock-timer-and-processor-identity","grade":"named-only","row":241058,"section":"Clock, timer and processor identity","state":"To do"}
 {"doc":"","grade":"named-only","row":241061,"section":"","state":"To do"}
@@ -54678,6 +54699,7 @@
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":253229,"section":"Sources","state":"To do"}
 {"doc":"devices/crime/README.md#timer-0x38","grade":"named-only","row":253230,"section":"Timer (`0x38`)","state":"To do"}
 {"doc":"","grade":"named-only","row":253231,"section":"","state":"To do"}
+{"doc":"devices/bedrock_pi/README.md#byte-order-revisions-and-wiring","grade":"named-only","row":253232,"section":"Byte order, revisions and wiring","state":"To do"}
 {"doc":"","grade":"named-only","row":253233,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":253234,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":253235,"section":"Sources","state":"To do"}
@@ -57711,7 +57733,7 @@
 {"doc":"devices/crosstown-ktown/README.md#the-one-wire-nic-identity-records","grade":"named-only","row":266399,"section":"The one-wire (NIC) identity records","state":"To do"}
 {"doc":"platforms/ip27/graphics-pipe-in-the-kernel.md#answer","grade":"located","row":266400,"section":"Answer","state":"Partial"}
 {"doc":"devices/xbow/family.md#link-reset-who-issues-it-what-the-widget-sees-what-software-expects","grade":"named-only","row":266401,"section":"Link reset: who issues it, what the widget sees, what software expects","state":"To do"}
-{"doc":"devices/hub/README.md#registers-the-source-names-that-the-census-does-not-reach-as-rows","grade":"named-only","row":266417,"section":"Registers the source names that the census does not reach as rows","state":"To do"}
+{"doc":"devices/bedrock_pi/README.md#irix-graphics-flow-control-interrupt-programming-and-page-migration","grade":"named-only","row":266417,"section":"IRIX graphics flow control, interrupt programming and page migration","state":"To do"}
 {"doc":"platforms/ip35/xio-graphics-dma.md#1-facts","grade":"named-only","row":266418,"section":"1. Facts","state":"To do"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":266419,"section":"Register inventory","state":"To do"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":266421,"section":"Register inventory","state":"To do"}
@@ -60206,6 +60228,7 @@
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":273927,"section":"Sources","state":"To do"}
 {"doc":"devices/crime/README.md#timer-0x38","grade":"named-only","row":273928,"section":"Timer (`0x38`)","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":273929,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
+{"doc":"devices/bedrock_pi/README.md#byte-order-revisions-and-wiring","grade":"named-only","row":273930,"section":"Byte order, revisions and wiring","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":273931,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":273932,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":273933,"section":"Sources","state":"To do"}

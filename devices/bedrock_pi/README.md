@@ -74,8 +74,8 @@ Origin 350, Tezro, Fuel, Onyx 350, SN1 node.
   the register headers do not define; they are listed in the registers file with that source. No MIPS software reaches them: the IP35 kernel
   and PROM access census has no register row at `0x80` or `0x88` (its `0x80` row is a boot-space read, a different address space), and
   OpenBSD and IRIX send inter-processor interrupts through the pending-modify register instead. Whether the same two offsets exist on a MIPS-facing
-  interface is unknown. The Itanium port describes the same Bedrock interface, so they probably do (inferred), but no MIPS
-  software uses them. A Bedrock specification would settle it.
+  interface is unknown: the Itanium port describes the same Bedrock, but the IP35 PROM's register table, which names even the
+  diagnostic registers, has no entry at either. A Bedrock specification would settle it.
 
 ## Protection and regions
 
@@ -84,7 +84,10 @@ Origin 350, Tezro, Fuel, Onyx 350, SN1 node.
 - The I/O protection register has one bit per region. It decides whether I/O-initiated interrupt writes may set pending
   bits. Only the pending-modify register is reachable that way.
 - The protection override register takes a write with a special data pattern that sets the writing processor's region
-  bit in the CPU protection register. The header does not give the pattern.
+  bit in the CPU protection register. The header does not give the pattern. The Hub's register table in the public IRIX
+  source gives `0x53474972756c6573` for the register of the same name and offset, the word the Bedrock's local block
+  takes as its key, so the Bedrock probably takes it too (inferred; a specification or a write on hardware would settle
+  it). The IP35 kernel and PROM access census has no write to offset `0x8`.
 - Region present has one bit per region. A clear bit blocks speculative coherent reads to that region. A coherent read to
   an absent region gets an error reply, and no error register changes. Partial accesses are not checked, and cached-alias
   accesses are not affected. These sentences are the header's comment. IRIX writes the region set to both interfaces without forcing bit 0, and reads the
@@ -231,13 +234,19 @@ comments, which describe behaviour and so are graded inferred:
   reaches it. What it is compared with (the stack address, the count in status 1, or the entry count) is unknown. No IP35 kernel or PROM
   access reaches `0x470` or `0x478` (access census), and the IRIX 6.5.7 source predates this chip, so nothing shipped
   settles it; a Bedrock specification would.
+- Shipped software turns neither the NACK limit nor spooling on: the IP35 kernel and PROM access census has no access to
+  `0x4a8` to `0x4b8` and no write to the stack size at `0x428` (established for the census sites).
 - The spurious message capture holds the header of an incoming message that matches no coherency request buffer entry
   when its valid bit is clear.
 
 ## Diagnostic registers
 
+The IP35 PROM's register table names the debug select, force-bad-check-bit, error injection, reply level and spool compare
+registers, so the Bedrock has them (established for the table).
+
 - The system bus error check enable has six bits: ECC generation, data-quality generation, address and data parity,
-  command parity, state checking and data-quality checking. The header gives no reset value.
+  command parity, state checking and data-quality checking. The header gives no reset value. The IP35 PROM writes `0x3f`,
+  all six, and reads it back (`0xc00000001fc1ac3c`, established).
 - The bad check bit registers invert the check bits sent with uncorrectable reply data in each set position.
 - The error injection register arms one error kind per bit for the next outbound transfer of that kind. The bit clears
   when the error is injected. A bit stays set until a matching transfer occurs, so software can poll it.
@@ -306,12 +315,17 @@ shipped binary; none is a hardware measurement.
 
 ## Byte order, revisions and wiring
 
-- Byte order. Every register is 64 bits and no consumer accesses one in halves, so no byte-order behaviour is
-  recorded. Unknown: how a sub-doubleword access is handled; would be settled by a Bedrock specification or a hardware read
-  of a PI register at a narrow width.
-- Revisions. Unknown: whether the PI differs between Bedrock revisions; the revision register is in the
-  [local block](../bedrock_lb/README.md), and no PI field is known to change; would be settled by a Bedrock specification or reads of one
-  PI register on two Bedrock revisions.
+- Byte order. Every register is 64 bits, and the IP35 kernel and PROM access census has no narrower access to this
+  unit. The one narrow reader is user space. IRIX maps the real-time counter into user programs, and the o32 C library
+  reads it as two 32-bit words, high half at `+0` and low half at `+4`, repeating until two reads of the high half agree
+  (established for the code, IRIX 6.5.5 `clock_gettime`; the 6.5.30 IP35 kernel reports a 64-bit counter,
+  `query_cyclecntr_size` at `0xc000000000067c6c`). That a Bedrock answers those loads with those halves is inferred: the
+  header gives the counter its own 64 KB page for user mapping, and the same library runs on every SN machine.
+  Unknown: what a narrow store, or a narrow load of any other register, does; a Bedrock specification or a narrow-width
+  read on hardware would settle it.
+- Revisions. The [local block](../bedrock_lb/README.md) reports 1 for Bedrock 1.0 and 2 for 1.1, and the IRIX 6.5.30 IP35
+  kernel records it (`per_hub_init`, `0xc00000000004e444`). Unknown: whether the PI differs between them; no PI field is
+  known to change. A Bedrock specification or reads of one PI register on both revisions would settle it.
 - Board wiring. The unit is inside the Bedrock; its pins are the two processor buses. The mapping of slot A and B and
   interface 0 and 1 to processors is under [Processor identity and presence](#processor-identity-and-presence).
 
@@ -342,6 +356,9 @@ Offsets in this list are offsets inside those modules. Board-register items (Ody
 - Init writes 20000 to both interrupt compares (registers `0x320` and `0x348`; module offsets `0x128` and `0x150`) on PI0
   and PI1 of every node and zeroes credit mode (register `0x20068`; module offsets `0xe8` and `0x108`), through the
   node-named window.
+- The kernel's graphics interrupt prehandler (`gfx_flow_delayed_hiwater_intr_prehandler`, `0xc00000000047b788`) zeroes
+  the slot's interrupt counter (`+0x318 + 0x28 * slot`) on every such interrupt, after calling the board's handler, or
+  alone when no board has registered one.
 - Interrupt plumbing: the connect routine attaches pending0 bit 1 + slot (kernel `0xc000000000060d88`) to the delayed
   high-water prehandler. Detach clears bit 1 + slot through the local pending-modify register and reads pending0
   (`0x758`). The map entry is written at attach (`0x648`: slot, interface = slice bit 1, node, widget) and zeroed at detach
@@ -405,7 +422,6 @@ Offsets in this list are offsets inside those modules. Board-register items (Ody
 - The access mode of the registers the header does not describe. They are recorded read and write.
 - Which bank 1 bits each of the four remap bits moves, which fault sets which error type, the performance counter mode and
   event select encodings, the status 1 flag letters, and whether the error stack size macro (`4096 << (size - 1)`) matches the hardware's encoding.
-- The pattern that the protection override register takes.
 - Whether the Bedrock raises bank 1 bit 58 for a real-time clock drop-out as well as for a performance counter overflow, and
   whether the real-time compare line is wired to level 4 as IRIX uses it (inferred) or to level 5 as one header comment says. A read of the processor's Cause
   register at a real-time compare match on a node controller would settle it (Cause bit 12 for level 4, bit 13 for level 5), or a Bedrock specification.
@@ -430,7 +446,7 @@ flow-control interrupt. None of these is held or requested.
 | bring-up sequence | [Bring-up and software expectations](#bring-up-and-software-expectations) |
 | interrupts | [Interrupt banks and masks](#interrupt-banks-and-masks) |
 | DMA and descriptor formats | Not applicable: the interface forwards processor requests and holds interrupt, timer and error state; it has no DMA engine and no descriptors |
-| byte order | Unknown: how a sub-doubleword access is handled; would be settled by a Bedrock specification or a narrow-width read of a PI register on hardware |
+| byte order | [Byte order, revisions and wiring](#byte-order-revisions-and-wiring) |
 | error behaviour | [Error capture](#error-capture) |
 | timing and ordering | [Ordering and interrupt line behaviour](#ordering-and-interrupt-line-behaviour) |
 | revision differences | Unknown: whether the PI differs between Bedrock revisions; would be settled by a Bedrock specification or reads of one PI register on two Bedrock revisions |
@@ -444,23 +460,36 @@ Checklist: complete
 
 ## Cold read
 
-Last read at cb5c97047cc0 on 2026-12-24: 4 gaps fixed, 8 hardware-only, 18 model approximations listed below.
+Last read at ed6e07d48c6c on 2026-12-28 against the QEMU `sgi-origami` model at a92743acb4c0 (`hw/misc/sgi-bedrock-pi.c`): 6 gaps
+fixed (the override pattern, the counter's 32-bit reads, which diagnostic registers exist, the PROM's error-check write,
+the NACK and spool set-up, the kernel's zeroing of the graphics interrupt counter), 9 hardware-only, 19 model
+approximations.
+
+Hardware-only gaps that remain, each settled by a Bedrock specification or the measurement named where the topic is
+discussed: reset values the PROM table does not give; what drives CPU present and the CPU enables at power-on; NMI
+trigger and latch behaviour; the remap bits, the sources of bank 1 bits 58 and 63 and whether node-wide sources reach one
+interface or both; which level the real-time compare is wired to; the graphics flow-control trigger, hold time, counter
+wrap and clock; which faults fill the error registers and how the stack and NACK count advance; the performance counter
+events and modes; narrow accesses and revision differences.
+
+Model approximations:
 
 - CPU present is set from the fitted population at power-on, not by a first transaction. Partial: whether silicon sets it on a first transaction and clears it at reset.
 - CPU enable powers on set for fitted slots and clear for empty ones. Partial: whether strapping, reset or the module controller drives the power-on value.
-- Cached-alias size starts at 0 and is kept across resets; the request-buffer timeout at `0x30` is set to 0 by every reset. The page calls both unknown. Partial: their power-on values and what a reset does to the timeout.
+- Cached-alias size starts at 0 and is kept across resets; the request-buffer timeout at `0x30` is set to 0 by every reset. Partial: their power-on values and what a reset does to the timeout.
 - Error pending, error stack address and error stack size reset to 0 and are kept across resets. Partial: their power-on values.
 - The error stack address does not advance, nothing is spooled, and error status records are never saved. Partial: which faults fill them and the increment rule.
 - NACK counts never move, because the model never negatively acknowledges. Partial: the NACK trigger and the count-clear rule.
-- Performance counters store writes but never count, the control word selects nothing, and bank 1 bit 58 is never raised. Partial: the event list, mode encodings and counter width.
-- The protection override uses the local block key and sets region 0. Partial: the pattern the header leaves out and which region it sets.
-- The graphics credit counter counts one per store and wraps modulo 4096; a store that leaves it below the bias sets the pending bit and holds the next counted store until the interrupt is taken or credits return (at most 1 s); the interrupt counter runs at 1.25 MHz. Partial: the trigger edge, wrap, signedness, which bit and how long the hold lasts, and the interrupt counter clock.
+- Performance registers store 64-bit words and never count, and bank 1 bit 58 is never raised. Partial: the event list and mode encodings.
+- The protection override takes the local block's key and sets region 0, not the writer's. Partial: whether that key is the pattern.
+- The graphics credit counter counts one per store and wraps modulo 4096; a store that leaves it below the bias sets the pending bit and holds the next counted store until the interrupt is taken or credits return (at most 1 s); the interrupt counter runs at 1.25 MHz. Partial: the trigger edge, wrap, signedness, which bit, how long the hold lasts and the counter's clock.
 - NMI pulses only on a store with bit 0 set; other values are logged and dropped. Partial: whether a store latches, whether zero retracts, and whether a disabled processor takes it.
-- The real-time compare line drives Cause IP4 (level 4, as IRIX uses it), not the level 5 some header comments give. Partial: which level the compare is wired to.
+- The real-time compare line drives Cause IP4 (level 4, as IRIX uses it). Partial: which level the compare is wired to.
 - Node-wide sources, including the UART bit 4, reach both interfaces. Partial: whether silicon raises one interface or both.
 - Bank 1 bit 63 (system shutdown) is never set. Partial: its source.
-- Offsets 0x80 and 0x88 read zero and drop writes, and so do debug select, force-bad-check-bit, reply level, spool compare and error injection. Partial: whether those registers exist on a MIPS-facing interface and what they hold.
-- Only aligned 64-bit accesses are accepted, plus 32-bit reads of the real-time counter halves; other widths fail. Partial: how silicon handles sub-doubleword accesses.
-- A processor on interface 1 reaches its own interface through the local form by an overlay. Partial: whether the local form always resolves to the requester's own interface.
-- A read of CPU number with no issuing processor (qtest, another node) returns slot A.
-- Writes to CPU number and CPU present log an unimplemented-write message and change nothing.
+- A pending bit cleared while a PIC input is still asserted is set again 1 ms later. The [PIC page](../pic/README.md) infers the chip does not re-send on its own and that software forces the packet. Partial: whether the PIC retries.
+- Debug select, force-bad-check-bit, reply level, spool compare and error injection read zero and drop writes, though the chip has them. Partial: what they do when driven.
+- Offsets `0x80` and `0x88` read zero and drop writes. Partial: whether a MIPS-facing interface has them.
+- Only aligned 64-bit accesses are accepted, plus 32-bit reads of the real-time counter halves; other widths fail. Partial: what silicon does with them.
+- A processor on interface 1 reaches its own interface through the local form by an overlay, and a read of CPU number with no issuing processor returns slot A. Partial: whether the local form always resolves to the requester's own interface.
+- Writes to CPU number and CPU present are logged and change nothing. Partial: whether silicon flags them.
