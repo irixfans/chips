@@ -2,6 +2,8 @@
 
 MACE timer block: the 32-bit counter, the three 32-bit compare registers that set level interrupts, and the audio and video UST/MSC pairs. Offsets are from the block base (constant BASE). The compare registers are numbered 1 to 3, as the register table, Linux and NetBSD number them, while the status bits and latches count from 0: compare1 pairs with latch 0 (status bit 13), compare2 with latch 1 and compare3 with latch 2, by order and inferred ([questions/mace-register-conflicts.md](../../questions/mace-register-conflicts.md)).
 
+Names askers use: MACE timer, the UST (universal system time) counter, the UST/MSC registers or timestamp pairs, count/compare timers ("Timer #0" to "#2" in the interrupt status), `mace_timers` (Linux), `MACE_UST` and `MACE_COMPARE1` to `MACE_COMPARE3` (IRIX and NetBSD).
+
 Source: published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout. The word order within a time stamp pair comes from the IRIX 6.5.30 IP32 `mvp.o` and `a3_dd.o`, against both the specification and the Linux header.
 
 The values are in [registers.toml](registers.toml), each graded and sourced, and the generated reference page is [registers.md](registers.md). Offsets are from the block base; the block is one device of the MACE I/O ASIC, described on [the MACE chip page](../mace/README.md).
@@ -10,7 +12,7 @@ All page numbers below are printed pages of the MACE I/O ASIC Specification, chi
 
 ## Reset values
 
-Established (page 147): the 32-bit time base and the three interrupt latches reset to zero at power-up, and the counter starts counting at once. The specification does not state the reset value of the compare registers or of the six audio and video time stamp pairs (the register units say so). A test must not assume them.
+Established (page 147): the 32-bit time base and the three interrupt latches reset to zero when the system powers up and resets, and the counter starts counting at once. The specification does not state the reset value of the compare registers or of the six audio and video time stamp pairs (the register units say so). A test must not assume them.
 
 Unknown: the compare and time stamp pair reset values. A read counts as a reset value only if no firmware writes the register first. The IRIX 6.5.30 PROM image loads the timer base (`lui 0xbf34`) three times, all in its `post1` segment, at image offsets 0x59b0, 0x5a00 and 0x78a0 (each word there reads 0x3c02bf34, `lui $v0, 0xbf34`, in the 431872-byte image), and each of those delay loops only reads the counter (established, by disassembly). The `sloader` and `firmware` segments have no such load; other ways of forming the address were not searched for. No kernel or `symmon` store to one was found (established for the IRIX 6.5.30 IP32 binaries, for the address forms searched): the only `lui 0xbf34` in `kernel.o` is in `update_ust` at 0x4250, which only reads the counter; `symmon.IP32` has none; the one other IP32 kernel object with one is the audio driver `a3_dd.o`, where it forms the addresses of the audio time stamp pairs. The video driver `mvp.o` also holds the block base as a data word, and its two loads of that word feed 64-bit reads, of the counter and of a video pair. Other ways of forming the address were not searched for. The diagnostic `ide.IP32` does store to the compares, through a base pointer kept in the stack frame (see [interrupts](#interrupts)). The power-on value of the compares is hardware-only: no held source gives it. The time stamp pairs are written by the audio and video blocks themselves, so only the MACE logic design (not held) would settle them.
 
@@ -24,7 +26,7 @@ Established (IRIX 6.5.30 kernel, `update_ust`): reads the 64-bit counter registe
 
 ## Interrupts
 
-Established: each compare sets a level latch when its value equals the counter's low 32 bits, writing that compare clears the latch, and the latch is level sensitive (page 147). The latches are peripheral interrupt status bits 13, 14 and 15 (page 125), read-only, which OR into CRIME interrupt bit 5 together with the RTC and the PS/2 sources (page 179). The pairing of compare 1 to 3 with status bits 13 to 15 is by order only: see the first paragraph of this page. The specification numbers the registers 1 to 3 and the status bits "#0" to "#2" and never ties one to the other; the public Linux and NetBSD headers and the IRIX headers name the registers and bits separately, and no held kernel or driver code arms a compare timer (only the standalone diagnostic below does). Established (IRIX 6.5.7 standalone diagnostics, the IP32 counter test): the test writes compare 3 to the counter plus a step, compare 2 to that plus 0x2000 and compare 1 to that plus 0x4000, through the doubleword registers, then waits in turn for peripheral status bits 15, 14 and 13, which is the order pairing (compare 3 to bit 15, compare 2 to bit 14, compare 1 to bit 13) the page assumes; it also reads each compare back through its alias address. The IRIX 6.5.30 diagnostic monitor `ide.IP32` makes the same kind of writes (established, by disassembly): the counter, masked and with a step, goes to compare 3 at 0xa00c52b8, then 0x2000 and 0x4000 more to compares 2 and 1 at 0xa00c530c and 0xa00c5368, and the status tests 0x8000, 0x4000 and 0x2000 run in that order at 0xa00c558c, 0xa00c56e0 and 0xa00c5834. Before those writes it runs a read-back test that stores patterns from a four-entry table, filled at run time, to the three compares at 0xa00c4e48, 0xa00c4e84 and 0xa00c4eb4. The pairing stays inferred: no specification ties a register to a status bit. Hardware-only: a part would show it, and no held source does. Masking a status bit in the peripheral mask register does not clear the latch (inferred from page 147, which clears it only by writing the compare). The mask and status registers are in [mace_isa](../mace_isa/README.md).
+Established: each compare sets a level latch when its value equals the counter's low 32 bits, writing that compare clears the latch, and the latch is level sensitive (page 147). The latches are peripheral interrupt status bits 13, 14 and 15 (page 125), read-only, which OR into CRIME interrupt bit 5 together with the RTC and the PS/2 sources (page 179). The pairing of compare 1 to 3 with status bits 13 to 15 is by order only: see the first paragraph of this page. The specification numbers the registers 1 to 3 and the status bits "#0" to "#2" and never ties one to the other; the public Linux and NetBSD headers and the IRIX headers name the registers and bits separately, and no held kernel or driver code arms a compare timer (only the standalone diagnostic below does). Established (IRIX 6.5.7 standalone diagnostics, the IP32 counter test): the test writes compare 3 to the counter plus a step, compare 2 to that plus 0x2000 and compare 1 to that plus 0x4000, through the doubleword registers, then waits in turn for peripheral status bits 15, 14 and 13, which is the order pairing (compare 3 to bit 15, compare 2 to bit 14, compare 1 to bit 13) the page assumes; it also reads each compare back through names it calls aliases, which are the same addresses (timer base plus 8, 16 and 24), so no shipped or source-held code found reads the `0x1f350000` windows. The IRIX 6.5.30 diagnostic monitor `ide.IP32` makes the same kind of writes (established, by disassembly): the counter, masked and with a step, goes to compare 3 at 0xa00c52b8, then 0x2000 and 0x4000 more to compares 2 and 1 at 0xa00c530c and 0xa00c5368, and the status tests 0x8000, 0x4000 and 0x2000 run in that order at 0xa00c558c, 0xa00c56e0 and 0xa00c5834. Before those writes it runs a read-back test that stores patterns from a four-entry table, filled at run time, to the three compares at 0xa00c4e48, 0xa00c4e84 and 0xa00c4eb4. The pairing stays inferred: no specification ties a register to a status bit. Hardware-only: a part would show it, and no held source does. Masking a status bit in the peripheral mask register does not clear the latch (inferred from page 147, which clears it only by writing the compare). The mask and status registers are in [mace_isa](../mace_isa/README.md).
 
 A compare written with a value the counter has already passed fires when the counter next reaches it, after the wrap: up to about 68 minutes later (inferred from the equality rule on page 147; the text does not describe this case). Hardware-only: no held source settles it.
 
@@ -36,7 +38,20 @@ Not applicable: the timer block is programmed I/O only and has no bus master. Th
 
 ## Byte order
 
-Established (pages 148 and 170): every register is on a 64-bit aligned boundary and is read or written with 64-bit programmed I/O, undefined bits read zero, and the CRIME to MACE link is big-endian. A 64-bit read of a time stamp pair is atomic (page 148). Inferred: it returns MSC in bits 63:32 and UST in bits 31:0, the reverse of the specification's layout ([word order](#time-stamp-pair-word-order)). Unknown: what a 32-bit or narrower access to a timer register returns or does. The specification defines only 64-bit accesses, so this is hardware-only; the model serves 32-bit accesses to the three audio pairs, and other narrow reads return 0 and narrow writes are ignored (see the cold read).
+Established (pages 148 and 170): every register is on a 64-bit aligned boundary and is read or written with 64-bit programmed I/O, undefined bits read zero, and the CRIME to MACE link is big-endian. A 64-bit read of a time stamp pair is atomic (page 148). Inferred: it returns MSC in bits 63:32 and UST in bits 31:0, the reverse of the specification's layout ([word order](#time-stamp-pair-word-order)). Unknown: what a 32-bit or narrower access to a timer register returns or does. The specification defines only 64-bit accesses, and every counter, compare and pair access read in the PROM, `ide.IP32` and the two drivers is a doubleword, so only a 32-bit read on an O2 would settle it.
+
+## Upper half of a compare
+
+The specification defines bits 31:0 of each compare and says undefined bits read zero (page 148). The IRIX 6.5.30
+diagnostic disagrees: its read-back test writes `0xffffffff55555555`, `0xffffffffaaaaaaaa`, all ones and
+`0xffffffff00000000` (table in `ide.IP32` at its `0xa0318ea0`, filled from `0xa00c4c84`) to the three compares and
+compares all 64 bits of what it reads back (established, by disassembly; `0xa00c4eec` for compare 1, `0xa00c4fd0` for
+compare 2). A part that returned zero in bits 63:32 would fail it. So software expects a compare to hold all 64 bits
+(inferred: no capture of the diagnostic passing is held). Only bits 31:0 take part in the match (established, page 147),
+and software that arms a compare writes zero above them. Unknown: what the silicon returns in bits 63:32; a 64-bit
+write and read of a compare on an O2 would settle it.
+
+The counter's upper half is not relied on: the kernel's `update_ust` and the diagnostic both mask it off.
 
 ## Time stamp pair word order
 
@@ -52,7 +67,9 @@ same sentence then puts UST in bits 63:32. Table 25 describes the same timer reg
 says so). No held revision history records a change of the order.
 
 The IRIX `sys/mace.h` comment (IRIX 6.5.5 and 6.5.7 source) and the NetBSD `macereg.h` comment also say MSC in bits
-31:0, and Linux `struct timer_reg` declares UST first. None of these reads a pair. The IRIX PROM's video register header
+31:0, and Linux `struct timer_reg` declares UST first. The IP32 diagnostic
+in the IRIX source declares the pairs with MSC at the pair base and UST four bytes above, the drivers' order. None of
+these reads a pair. The IRIX PROM's video register header
 contradicts itself: its structure puts MSC in the high word and its comment says a 64-bit read returns UST there.
 
 Addresses are in the IRIX 6.5.30 IP32 `mvp.o` (sha256 `214b4dfb...`) and `a3_dd.o` (`d78116d8...`); PROM offsets are in
@@ -85,7 +102,12 @@ The specification defines no error flag, error response or interrupt for the tim
 
 Established (page 148): the block runs from the 33.333 MHz PCI clock divided by 32, so the counter increments every 960 ns. The 32 clocks form a fixed cycle with slots for the PIO access (2), the counter increment (2), the compare checks (4) and each of the six time stamp updates (4 each), so a PIO access never lands in the middle of an update and a pair is read atomically. A compare match is therefore detected within one 960 ns cycle, not instantly (inferred from the four compare-check slots in that cycle).
 
-Alias addresses `0x1f350000`, `0x1f360000` and `0x1f370000` reach compare 1, 2 and 3 (established, page 181).
+Alias addresses `0x1f350000`, `0x1f360000` and `0x1f370000` reach compare 1, 2 and 3 (established, page 181). Unknown:
+whether offsets other than 0 in each 64 KiB alias window also reach the compare; no software found uses an alias, so
+only a read on an O2 would settle it.
+
+The IP32 RTC diagnostic in the IRIX 6.5.7 source expects 520700 to 521000 counter ticks between two 500 ms periodic
+interrupts of the clock chip (established as the source states it), which agrees with 960 ns (520833 ticks).
 
 ## Revision differences
 
@@ -135,12 +157,20 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 5fc579d8fb4f on 2026-12-25: 1 gaps fixed, 9 hardware-only, 7 model approximations listed below.
+Last read at 05cdb5a9 on 2026-12-28, against this page, [registers.md](registers.md), QEMU `sgi-origami` 9cdc774dee56
+(`hw/mips/sgi/mace.c`, `mace-timer.h`) and the MACE manual page. No software-side question is left open.
 
-- A compare reads 0 until its first write and logs; the page calls the reset value unknown.
+Hardware-only, or needing the MACE logic design or a MACE 1.0 specification: compare and pair reset values; whether the
+counter accepts a write; bits 63:32 of a compare; 32-bit and narrower accesses; offsets inside the alias windows;
+which status bit each compare drives; a compare armed at or just behind the current count; UST test mode; MACE 1.0
+differences.
+
+Where the model differs from what the page records (found by reading the code, not run):
+
+- A compare keeps 32 bits and reads back zero above them, so the read-back test in `ide.IP32` should fail on it.
+- A compare reads 0 until its first write, and logs.
 - A compare written with the current count is never armed, and logs; the page infers it sets at once.
-- A counter write is ignored and logged; the page leaves writability unknown.
-- 32-bit accesses are served for the audio pairs only; other narrow reads return 0 and writes are ignored.
-- Miscellaneous control bit 7 (UST test) has no test mode; the page leaves its effect unknown.
-- The video time stamp pairs at 0x38, 0x40 and 0x48 are not mapped by any machine (the video block is instantiated only by a test fixture), so reads return 0 and writes are dropped.
-- A 64-bit read of an audio pair returns UST in bits 63:32 and MSC in 31:0, the reverse of the order the page infers from the IRIX drivers.
+- A counter write is ignored and logged.
+- 32-bit accesses are served for the audio and video pairs only; other narrow reads return 0 and writes are dropped.
+- Miscellaneous control bit 7 is stored and changes nothing.
+- Every 8-byte offset in an alias window reaches its compare.
