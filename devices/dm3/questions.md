@@ -42,13 +42,13 @@ owner's agreement could run it as a single read-only step. Software and document
 | C5 | What the board posts for a slot after an abort write, and for an access to an invalid map-RAM entry | a ring capture around an abort and around an unmapped access |
 | C6 | Map-RAM entry bits 1:0 and 31:30, the invalid pattern, byte order and true size | a capture |
 | C7 | 16 KiB alignment of user buffers and use of a full 1024-page slot | software: the media module's buffer allocation (`mluComputePathParams...` and the allocator) |
-| C8 | The tick unit of the 200-tick abort timer and the 175-tick signal-loss timer | the host kernel's clock rate |
+| C8 | The tick unit of the abort, signal-loss and control-link timers. Answered: they are `fast_itimeout` ticks, 800 us on IP35 ([interrupts.md](interrupts.md) section 6) | none needed |
 
 ## D. Video path
 
 | # | Question | Route |
 |---|---|---|
-| D1 | The rate of the board's UST counter and whether the Octane2 ratio of 12 is a board or host property | hardware: compare the counter's word 0 against a known clock; software: the host `ust_to_nano` unit (kernel, not shipped in these objects) |
+| D1 | The rate of the board's UST counter. The host side is answered: an IP35 UST tick is 800 ns and the driver counts one board tick as one host tick ([video-paths.md](video-paths.md) section 8), where the Octane2 driver counts 960 ns | hardware: compare the counter's word 0 against the host clock on a Tezro |
 | D2 | Whether video enable starts the pixel clock at once or at the next field boundary | a ring capture across a start |
 | D3 | The video meaning of F and FIF; that `FIF = 1` is the second field | a capture of the flags against a known source |
 | D4 | What the `_fast` HDOC image differs by and what HDOC status bit 17 does | the FPGA configurations |

@@ -139,7 +139,9 @@ On the **output pipe** the only error bit is OVERFLOW, a transfer error (the sam
 **Software watchdog.** Each F_INTR on pipe 1 while a transfer runs does `untimeout` and `fast_itimeout(xtdigvid_siglost_abort, pipe,
 xtdigvid_siglost_timer, plhi)`, default 175 ticks (`mtune` variable `xtdigvid_siglost_timer`). If no field interrupt arrives
 in time, `xtdigvid_siglost_abort` posts event 64, stores error word 3 by compare-and-swap, and rewrites the pipe's DMA control
-register from the shadow without a bit change. The unit of the tick is **unknown**. Event 64 is named SYNC_LOST by its position
+register from the shadow without a bit change. A `fast_itimeout` tick is one fast clock period, and the IRIX 6.5.30 IP35 kernel
+forces `fasthz` to 1250 (`os.a` `_timer_sanity`, `.text` 0xbe8), so a tick is 800 us and 175 ticks are 140 ms
+(**established**). Event 64 is named SYNC_LOST by its position
 among the driver's name strings (**inferred**).
 
 The genlock lock state and the breakout box's sync detector are not reported through the ring; they come by the CLINK

@@ -111,7 +111,7 @@ callback; (5) normalise the four slot semaphores to "free"; (6) **PIPE_RESET**: 
 use has completed; (3) release the previous buffer of the slot and clear the pipe's error word; (4) pin the user buffer (error
 7 above 16 MiB) and record length, direction (1 on pipe 0, 0 on pipe 1) and address; (5) build the page list from the user
 address in 16 KiB chunks; (6) **input pipe, first buffer only:** set bit 0 of the video-control shadow, store it to
-`vif_enable`, and arm a **200-tick abort timer** (`xtdigvid_dma_abort`); the output pipe has no timer; (7) write the map-RAM
+`vif_enable`, and arm a **200-tick abort timer** (`xtdigvid_dma_abort`; a tick is 800 us on IP35, so 160 ms, [interrupts.md](interrupts.md) section 6); the output pipe has no timer; (7) write the map-RAM
 entries and the two guard entries; (8) **start:** if (`progressive` or `interleaved`) and not `ffmode`, one write
 `control = (1 << slot) | shadow | 0x10000`; otherwise (replicate-a-field mode) hold the first slot pending and, when the next
 arrives, write one control word for each, `(1 << this) | ...` then `(1 << pending) | ...`; then `next_index = (next_index + 1) & 3`;
@@ -267,4 +267,3 @@ The self-abort block inside `xtdigvid_dma` (section 4, step 3) is in the IP27 an
 | What the start-address and raster registers select in the FPGA | the GIF configuration |
 | Whether board DMA requests target the widget in control bits 25:22 | a transaction capture |
 | 16 KiB alignment guarantee and whether a full 1024-page slot is used | the media module's allocation code |
-| The tick unit of the 200-tick abort timer and the 175-tick signal-loss timer | the host kernel's timer clock |

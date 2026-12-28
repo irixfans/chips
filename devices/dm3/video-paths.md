@@ -350,9 +350,17 @@ no clock function).
   `ust_msc_counter` (window `0x80008c`) at every transfer start. **The IP35 and IP27 builds apply no scale to `E`; the
   IP30 build multiplies it by 12** (K30 `0x316e0` and `0x3559c`; the two sites have no counterpart in K35 or K27,
   an instruction search of the three objects finds the multiply-by-12 form only at those two sites in K30, equal counts of general multiplies and of loads of 12 in all three, and K35 at 0x31684 and 0x3baf0 passing the counter on unscaled; a scale by another route is not ruled out without a full trace, so this is established). So on an IP35 host the board's counter
-  is expected to run at the host UST rate, where on the Octane2 it is one twelfth of it. The absolute rate of either
-  is **unknown**, and whether the hardware differs between the DM2 and the DM3 or only the host's UST clock does
-  is **unknown**.
+  is expected to run at the host UST rate, where on the Octane2 it is one twelfth of it.
+- **The unit the driver counts in.** An IP35 host's UST tick is the Bedrock real-time counter's, `10 * (maximum count +
+  1)` ns, 800 ns with the PROM's count of 79 (**established**, IRIX 6.5.30 IP35 `kernel.o` `ust_init` `.text` 0xa5f0;
+  [Bedrock local block](../bedrock_lb/README.md#real-time-clock-use-and-header-cites)). The driver adds the board counter
+  to a host sample in ticks and passes the sum to `ust_to_nano`, so it counts one board tick as one host tick
+  (**established**, K35 0x9f2c to 0x9f84 the zeroing and sample, 0x11cb4 to 0x11ce4 the conversion). The Octane2 host
+  tick is 80 ns, so the IP30 driver's factor makes a DM2 board tick 960 ns (**established** as what that driver counts).
+  What rate a DM3's counter really runs at is **unknown**: both boards load the same GIF image, which would give 960 ns
+  and Tezro stamps running at 5/6 of real time between transfer starts unless the board's clock differs. A read of
+  word 0 of successive status entries against the host clock on a Tezro would settle it. A rate of 80 ns would give a
+  UST step of about 334 ms per 525 frame, which the confidence test below rejects (**inferred**).
 - **UST, host-derived path** (K35 on chimera types 1, 2, 4 and 5: Origin 350, Onyx 350 and Onyx 4 nodes): the interrupt
   service takes a host clock sample (`update_ust`, `get_ust_nano`) on entry for the first ring entry of a pass, after
   two type tests, and a fresh one before copying each later entry. At the field interrupt the sample takes the place of

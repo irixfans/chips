@@ -29,7 +29,7 @@ bytes +12 to +35 the 24-byte message. The kernel copies 168 bytes, requires word
    chosen by the ioctl's pipe word), zero that pipe's 2 KiB ring and tail; return errno 11.
 
 The library retries one send once on errno 11; a second failure, or any other errno, prints `I/O ERROR communicating with VBOB: `
-and returns -1. About 250 ticks per attempt (2.5 s at 100 Hz, **inferred**), so a missing ack costs about two timeouts.
+and returns -1. The timeout is a `fast_itimeout` of 250 ticks, 200 ms at the IP35 kernel's 1250 Hz fast clock ([interrupts.md](interrupts.md) section 6), so a missing ack costs about two timeouts.
 
 **Receive.** CLINK_RCV_DONE (flag bit 19) in a ring entry: the service reads twelve words at `0x803884 + 8k`, keeps the low 16
 bits of each, stores 1 to `0x8038f4`, and posts event 512 with the 24 bytes. When the pipe's event mask lacks 512 it logs

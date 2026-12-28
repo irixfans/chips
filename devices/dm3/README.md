@@ -10,6 +10,7 @@ has not seen a binary can model the board. Every fact carries a grade; every gap
 ## Common questions
 
 - **Is the abort store (`shadow | 0x10`) in all three builds?** The abort routine's store is in all three. The second self-abort, inside `xtdigvid_dma` when it leaves with an error and no board-reported cause, is in the IP27 and IP35 builds only; the Octane2 (IP30) build lacks it. [dma.md](dma.md) section 4.
+- **How fast does the board's UST counter tick?** The Tezro's driver counts it in the host's 800 ns UST ticks and the Octane2's counts 960 ns; which the DM3 really runs at is **unknown**. [video-paths.md](video-paths.md) section 8.
 - **Which Tezro rackmount slot and XIO widget takes a DM3, and does the rackmount accept one?** Host support is established: the DM3 guide names the Tezro "deskside and rackmountable" (printed p. xiii). The slot and widget are **unknown**: the rackmount hardware guide's list of "some of the PCI boards" (checked against the Library copy, printed p. 34) names DM6, DM8 and DM10 and no XIO video board; as a partial PCI list it does not rule one out, and its riser has no XIO slot drawn. Settled by the rackmount guide's slot diagram, or a published `hinv` of a rackmount with an `XT-DIGVID` board. [placement.md](placement.md) section 2.
 
 ## Grades
@@ -104,7 +105,7 @@ touch the hardware identically. Result, all **established**:
 | `xtdigvid_init_xg`, `xtdigvid_init_gif`, `xtdigvid_init_ust`, `xtdigvid_write_mapram`, `xtdigvid_invalidate_mapram`, `xtdigvid_verify_gif_loaded`, `xtdigvid_configure_raster`, both video interrupt handlers, the error handler | same hardware constants and the same register offsets and widths. Only structure offsets and string addresses move | the register contract of [registers.toml](registers.toml) is the one both builds expect |
 | `xtdigvid_init_board` (attach) | **adds** a test of the XG configuration word at window `0x64`: bits 2:0 must read 1, else the message `xg not an xtalk video device` and the attach fails (K35 0x998 to 0x9e0). K30 reads the word and prints it only. **Removes** the Xbow arbitration write (the two stores at the Xbow addresses `0x...11c` and `0x...124` and the tunable `xtdigvid_xbow_arb_reg_enable`). K27 carries the same message as K35 and, in addition, a Hub workaround (tunable `xtdigvid_hub_io_crb_enable`, an interrupt-acknowledge workaround message) that K35 lacks; all three builds range-check `xtdigvid_hub_io_crb_cnt` at registration (K35 0x154 to 0x1fc), and only K27 reads it again (K27 0x5824) | a DM3 must return 1 in `0x64` bits 2:0; there is no crossbar arbitration programming on IP35 (found by constant and pattern search, not a full trace) |
 | `xtdigvid_ioctl` board-reset case | calls `get_chimera_type(get_nasid())` and, when the result is non-zero, **skips** `xwidget_reset` and `xtdigvid_init_xg` (K35 0xd56c to 0xd5ac, 0xec54 to 0xedd4). Zero for any node whose L1 brick-type character is not one of five (below), which is **inferred** to include the Origin 3000 compute node; non-zero for the SN12 family, which is the Tezro, Origin 350, Onyx 350 and Onyx 4 nodes | on Tezro and Onyx 350 the reset leaves the XG control word, interrupt vectors and error enable as attach left them |
-| UST handling | for chimera types other than 0 and 3 the interrupt service uses a host clock sample (`update_ust`, `get_ust_nano`) where the other types use the board counter: taken on entry for the first ring entry of a pass, after two type tests, and again before each later entry is copied (K35 0x34f28 to 0x34fdc, 0x367c8 to 0x36810). At the field interrupt the sample is stored to `2736(s7)` (0x355e4, 0x3bc88), where types 0 and 3 store the extended counter (0x38ed8 to 0x38f28). The completion routine copies `2736` or its previous value `2744`, chosen or combined by mode, into `2704` (0x31bdc), and `xtdigvid_post_event` reports `2704` unchanged (0x10d70 to 0x10d78); for types 0 and 3 it first adds the board offset and applies `ust_to_nano` (0x11cb4, 0x12a64). The field-interrupt event passes `2736` the same two ways (0x35a70 to 0x35b28, 0x3baf0). The trace strings `Use sw_ust_at_intr` and `Use sw_ust_at_status_dma` name the two sites. **K35 and K27 do not multiply the board counter by 12 where K30 does** (K30 0x316e0 and 0x3559c). An instruction-level search of all three objects for the shift-subtract-shift form of a multiply by 12 (`dsll 2`, `dsubu`, `dsll 2`) finds it exactly twice in K30 and nowhere in K27 or K35; the three builds have equal counts of general multiplies (41) and of loads of the constant 12 (16), and K35 at 0x31684 and 0x3baf0 passes the counter on unscaled. A scale applied by another route (a table, or a call) was not ruled out by a full trace, so the absence is established | on a type-3 host (Tezro) the board's counter is expected to run at the host UST rate, not at one twelfth of it; on Onyx 350 and Origin 350 the board's counter is not used for UST. See [video-paths.md](video-paths.md) section 8 |
+| UST handling | for chimera types other than 0 and 3 the interrupt service uses a host clock sample (`update_ust`, `get_ust_nano`) where the other types use the board counter: taken on entry for the first ring entry of a pass, after two type tests, and again before each later entry is copied (K35 0x34f28 to 0x34fdc, 0x367c8 to 0x36810). At the field interrupt the sample is stored to `2736(s7)` (0x355e4, 0x3bc88), where types 0 and 3 store the extended counter (0x38ed8 to 0x38f28). The completion routine copies `2736` or its previous value `2744`, chosen or combined by mode, into `2704` (0x31bdc), and `xtdigvid_post_event` reports `2704` unchanged (0x10d70 to 0x10d78); for types 0 and 3 it first adds the board offset and applies `ust_to_nano` (0x11cb4, 0x12a64). The field-interrupt event passes `2736` the same two ways (0x35a70 to 0x35b28, 0x3baf0). The trace strings `Use sw_ust_at_intr` and `Use sw_ust_at_status_dma` name the two sites. **K35 and K27 do not multiply the board counter by 12 where K30 does** (K30 0x316e0 and 0x3559c). An instruction-level search of all three objects for the shift-subtract-shift form of a multiply by 12 (`dsll 2`, `dsubu`, `dsll 2`) finds it exactly twice in K30 and nowhere in K27 or K35; the three builds have equal counts of general multiplies (41) and of loads of the constant 12 (16), and K35 at 0x31684 and 0x3baf0 passes the counter on unscaled. A scale applied by another route (a table, or a call) was not ruled out by a full trace, so the absence is established | on a type-3 host (Tezro) the driver counts one board tick as one host UST tick, 800 ns, where the Octane2 driver counts 960 ns; the counter's real rate is unknown; on Onyx 350 and Origin 350 the board's counter is not used for UST. See [video-paths.md](video-paths.md) section 8 |
 | `xtdigvid_dma` | the "video abort" block stores `shadow \| 0x10` to the pipe's DMA control register. The store is in all three builds: K27 at 0x150b8, K30 at 0x14bcc, K35 at 0x14b50, each inside `xtdigvid_dma_abort` with the same `lw`, `ori`, `sw`, `sync` sequence. K35 (0x21de0) and K27 (0x22348) also store it inside `xtdigvid_dma` on the exit path; **the Octane2 build K30 has no such second store**, so it is the one that lacks the self-abort when `xtdigvid_dma` leaves with an error. Established by reading all three objects | unchanged hardware contract; the abort bit is written |
 
 The values of `get_chimera_type`: the kernel fills a per-node byte table with `set_sn12_type` (IK 0x13d0 to
@@ -142,7 +143,8 @@ implementation has to supply (all **established** unless marked):
 1. A Crosstalk widget with part `0xc102`, manufacturer 682, a 16 MiB window, the widget words above, a cause word at
    `0x6c` that reads 0, a map RAM that accepts word stores, and `0x64` bits 2:0 equal to 1.
 2. A one-wire identity reader at window offset `0x9c` (bit protocol in [registers.md](registers.md): pulse at bit 10, sample at bit 2, done at bit 1, data at bit 0) returning text containing `Name:XT-DIGVID` and a `Part:`
-   field of the form `030-NNNN-00N`.
+   field of the form `030-NNNN-00N`. The stock PROM drives the same protocol at `0x98` and waits without limit for the done
+   bit, so that word has to answer too ([firmware-load](firmware-load.md#7-the-identity-text)).
 3. The GIF configuration port, per-FPGA select, port and ready bits that make every poll of
    [firmware-load.md](firmware-load.md) succeed, and the GIF identification `0x474946` at `0x800084`.
 4. Three interrupts wired to the widget's destination: the XG error interrupt and one video interrupt per pipe.
@@ -192,17 +194,45 @@ Checklist: complete
 
 ## Cold read
 
-Last read at cb5c97047cc0 on 2026-12-24: 7 gaps fixed, 18 hardware-only, 12 model approximations listed below.
+Last read at d57fd0c63091 on 2026-12-28: 4 gaps fixed, 19 hardware-only, 17 model approximations listed below.
+
+Read against the QEMU model (`sgi-origami` `a92743acb4c0`: `sgi-xt-digvid.c` and the DM3 and DM2 manual pages). The
+fixes: the unit the driver counts the board's UST counter in, the length of the three driver timeouts (the
+control-link one is 200 ms, not 2.5 s), the PROM's need for an answer at `0x98`, and a stale note that the model did
+not give one.
+
+Hardware-only gaps, each needing a board, its FPGA design or a part specification: register reset values; the
+identification word and revision; status bit 5; what sets `0x64` and which map-RAM size a board presents; map-RAM
+pattern, byte order, true size and error address; whether `0x98` and `0x9c` are one register and which one-wire part
+is fitted; the FPGA families, what READY and INIT mean and what a reload clears; what a widget reset reaches; the UST
+counter's rate; the F and FIF flags of a stream; the status ring's bytes `0x08` to `0x7f`, wrap and overrun; which
+widget the board's DMA targets; what an abort and an unmapped access post; DMA valid-bit latching and readback; which
+pipe's ring carries each control-link flag and who acknowledges; whether video enable waits for a field boundary; the
+HDOC, VIF, packer, unpacker and converter control bits; what HDOC status bit 17 does; the packings' padding and
+signed range.
+
+Not hardware, still open, and not needed to build the model: the Origin 3000 slot, the rackmount and Origin 350
+placement and the `030-1928` assembly (each needs a document or an inventory), and the breakout box's own message
+codes (its firmware is not shipped).
+
+Model approximations:
 
 - Register reset values are zero, apart from the identification, configuration and one-wire words.
-- Widget identification reads revision 0, part `0xc102`, manufacturer 682; status bit 5 reads clear.
+- Widget identification reads revision 0, part `0xc102`, manufacturer 682; status reads zero.
 - Configuration word `0x64` reads `0x09` (size code 1, map RAM type 0).
-- Map RAM is 32768 entries, valid on bit 29 set and bit 28 clear; after a map error `0x94` reads the failing entry's byte offset in the map RAM.
-- Offset `0x98` is unimplemented and reads zero, so the PROM's done-bit poll there would never end (inferred from the model and the PROM image, not run; [firmware-load](firmware-load.md#7-the-identity-text)).
-- The identity part is a DS2505 behind the Bridge's one-wire layout; the part fitted is unknown.
+- Map RAM is 32768 entries, valid on bit 29 set and bit 28 clear; after a map error `0x94` reads the failing entry's
+  byte offset in the map RAM.
+- Only the invalid-entry cause bit is ever raised; a write to the cause word clears the bits written as one.
+- A widget reset returns the XG words to zero and invalidates the map RAM, and leaves the FPGAs configured.
+- `0x98` and `0x9c` are one one-wire master in front of a DS2505 with a synthetic serial.
+- The PROM's store to `0x800024` before the GIF load is dropped.
 - Interrupts and the board's DMA target the widget in `0x34` bits 19:16.
-- The DM3 timestamp counter ticks every 80 ns, and the GIF identification version reads 1.
+- The UST counter ticks every 80 ns. This contradicts the driver, which counts 800 ns ticks on IP35
+  ([video-paths.md](video-paths.md) section 8): a Tezro's stamps would advance ten times too fast (inferred, not run).
+- The GIF identification version reads 1.
+- A status entry is held back while the head entry is still valid; a stream's first field entry carries FIF set.
 - FPGA loads finish on a clock or byte count, with READY reading set throughout a load and no bitstream parsed.
 - An Origin 3000 takes the board at any of X-brick widgets 8, 9, 12 or 13, presented as `030-1927-003` rev B.
-- The breakout box is a virtual endpoint; no video processing is done and only 32-bit accesses are accepted.
 - The Origin 3000 L1 reports brick type `C` (kernel node type 0), from the board-record text; no capture shows it.
+- The breakout box is a virtual endpoint and no video processing is done.
+- Only 32-bit accesses are accepted; unimplemented offsets read zero and ignore writes.
