@@ -1,6 +1,6 @@
 # Cobalt memory controller
 
-Also known as: the Visual Workstation 320 and 540 memory controller, the Cobalt memory block (physical `0xc6000000`), ECC and bank registers of the Cobalt system ASIC.
+Also known as: the Visual Workstation 320 and 540 memory controller, the Cobalt memory block (physical `0xc6000000`), ECC and bank registers of the Cobalt system ASIC, the RAM bank control registers, the DIMM speed check register.
 
 Mode: **no-spec**. The memory controller of the Visual Workstation 320 and 540 system ASIC ([cobalt](../cobalt/README.md)).
 No Linux code touches it; the shipped NT HAL touches the ECC control and the error registers, and the PROM self-test and
@@ -17,7 +17,7 @@ What the shipped code does, and where the full readings live:
   on the other revisions is a separate register whose bit 16 must read 1.
 
 Unknown: every reset value, the meaning of the bank register bits beyond those the PROM's main module reads (below),
-what the error status source name AS stands for, the delay period and counter rates, and the block's extent past
+what the number after the error source `RE` identifies, the delay period and counter rates, and the block's extent past
 one page. Routes: the Cobalt specification, or a read of a real machine's registers before any software has written them.
 
 Addresses: the highest register used is bank 15 at `+0xc8` (`+0xc0` on the Cobalt Lite revisions, codes `0xa0` and `0xa8`). On revisions `0xa0` and `0xa8` the
@@ -35,6 +35,8 @@ Established (PROM 1.0002 to 1.1005 and `halborg.dll` 1.3): the main module clear
 ## Interrupts
 
 Established (`halborg.dll` 1.3): memory errors interrupt through Cobalt interrupt controller entries `0x1a` and `0x1b` (vectors `0xf1` and `0xf2`), enabled only on boards that are not Cobalt Lite (revisions `0xa0` and `0xa8`). Both vectors get the same routine, so the HAL does not tell the two lines apart (`halborg.dll@0x80019ff0`). The Lite boards use entry `0x1b` for the clock instead, which cannot clash because the memory-error entries are never enabled there; non-Lite boards use `0x1c` for the clock and `0x1d` for the NMI. The block has no interrupt output of its own beyond those lines, which the [Cobalt interrupt controller](../cobalt/README.md#interrupt-controller-the-cobalt-apic) delivers; which condition raises which of the two is unknown, would be settled by the Cobalt specification.
+
+Established (`halborg.dll` 1.3): the HAL writes the two entries directly, low word `0x80f2` to entry `0x1b` and then `0x80f1` to entry `0x1a` (level-triggered, unmasked, fixed delivery) with a zero high word (`halborg.dll@0x8001a041` to `0x8001a071`, `@0x80016310`), only off the Lite revisions and with the `MEMERR` option on. The handler never masks the entry: on a non-fatal error it writes zero to error status, reads it back and returns (`halborg.dll@0x80019f1b` to `0x80019f36`). Inferred: the lines follow error status and drop when it is written zero, because a level line that stayed asserted would deliver again at once.
 
 ## DMA and descriptor formats
 
@@ -56,7 +58,7 @@ Established (`halborg.dll` 1.3, `HalpMemErrorHandler`, read from a listing of th
 | else bit 16 | "Soft ECC error" with the syndrome; never reached on the fatal path, because bit 16 set is non-fatal |
 | none of these | a line printing the raw status, address and syndrome |
 
-The message also names each source whose bit is set: bit 14 "CPU", bit 11 "LI", bit 13 "AS", bit 10 "RE(n)" with n the status bits 9:0 printed in hexadecimal, joined by commas, or "unknown source" with the raw status. LI is probably Lithium (inferred: Linux prefixes its Lithium registers `LI_`, [nt-hal.md](../../software/visws/nt-hal.md#cobalt-registers-the-hal-programs)) and RE the rendering engine (inferred). Unknown: what AS stands for and what the number after RE identifies; the Cobalt specification would settle both. The address printed is the error address. Cobalt Lite revisions (`0xa0`, `0xa8`) have no ECC and no error reporting. Detail: [nt-hal.md](../../software/visws/nt-hal.md#cobalt-registers-the-hal-programs).
+The message also names each source whose bit is set: bit 14 "CPU", bit 11 "LI", bit 13 "AS", bit 10 "RE(n)" with n the status bits 9:0 printed in hexadecimal, joined by commas, or "unknown source" with the raw status. LI is probably Lithium (inferred: Linux prefixes its Lithium registers `LI_`, [nt-hal.md](../../software/visws/nt-hal.md#cobalt-registers-the-hal-programs)), RE the rendering engine (inferred) and AS the Arsenic display back end (inferred: the HAL's public symbol for the pointer to the display back end's block at `0xd0000000` is `HalpAsBase`, `halborg.dll@0x8002d392` to `0x8002d3a1`, and Arsenic is the name of that chip, [documents](../../platforms/visws/documents.md)). Unknown: what the number after RE identifies; the Cobalt specification would settle it. The address printed is the error address. Inferred: it names a 32-byte memory line, since the HAL and the PROM both add the failing quadword's offset to it. Software only ever writes zero to error status; what a non-zero write does is unknown, would be settled by the Cobalt specification. Cobalt Lite revisions (`0xa0`, `0xa8`) have no ECC and no error reporting. Detail: [nt-hal.md](../../software/visws/nt-hal.md#cobalt-registers-the-hal-programs).
 
 **What the PROM self-test does with the same registers (established, PROM 1.0006 listing, not run).** The RAM tests do not use the HAL's decode. The fill-with-ones sub-test and the "ECC RAM Bus" row write 1 to `+0x00`, write 0 to error status `+0x18`, do the accesses, then read `+0x18`; a non-zero value fails the test or slot (`1.0006:test+0x7f94` to `+0x800b` and `+0x84ec` to `+0x851b`; [prom-console-path.md](../../software/firmware/visws/prom-console-path.md#ram-probe)). The "ECC RAM Bus" row opens, on every run, by writing 2 to `+0x00` (bit 1 only), storing a word at `0x7ff0000`, writing 1, reading the word back, clearing `+0x00` and reading `+0x18`, whose value it does not test (`1.0006:test+0x834f` to `+0x837a`, `1.1005:test+0x8379` to `+0x83a4`). What bit 1 does is unknown (a mode for writing bad check bits would fit, inferred only); the Cobalt specification would settle it.
 
@@ -126,9 +128,14 @@ Checklist: complete
 
 ## Cold read
 
-Last read at c00fd4a6e64b on 2026-12-24: 10 gaps fixed, 8 hardware-only, 4 model approximations listed below.
+Last read at 5c15b762 on 2026-12-28, against QEMU `sgi-origami` a92743acb4c0 (the memory-controller half of `rust/hw/i386/sgi-cobalt-chip/src/device.rs`, the Cobalt manual page and the `sgi-cobalt` qtests). This page is enough to implement or review what the shipped software uses; nothing that software or a held document could answer is open.
 
-- The model never reports a memory error: `0x00` and `0x18` are storage, address and syndrome read zero, and neither memory-error line asserts.
-- The model's `0x48` reads `0x00010000` and ignores writes; its other bits are unknown.
-- The model's period register reads `0x00100000` and the delay counter counts down at 100 MHz of guest time; the real period, rate and direction are unknown.
-- Bank registers are preset to 3 below the configured RAM size and 0 above it; reset values are unknown, so the preset is a model choice.
+The model differs from the page here:
+
+- It never reports a memory error: error status is storage (any value written reads back), ECC control stores every bit and checks nothing, address and syndrome read zero and neither memory-error line asserts.
+- `+0x48` reads `0x00010000` on a fixed non-Lite revision; the Lite bank layout is not modelled.
+- The period reads `0x00100000` and the counter counts down from it at 100 MHz of guest time.
+- Bank registers are preset on every reset, 3 for each 128 MiB of configured RAM and 0 above it. The PROM's probe overwrites them.
+- Only 32-bit accesses are answered; other sizes and unlisted offsets are logged and read zero, and writes to the read-only registers are dropped.
+
+Left open, all needing the Cobalt specification or a real machine: reset values; the other bank register bits and bank decode or interleave; bit 1 of ECC control; the other bits of `+0x48`; the delay period, counter rate and direction; which errors happen, which line each raises and what clears them; the number after RE; syndrome bit order and check-bit equations; the block's extent and narrower accesses.

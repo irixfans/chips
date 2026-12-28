@@ -1,7 +1,7 @@
 <!-- generated from devices/cobalt_mc/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 cb696310f1364ee0fef06d85706db2eae78d81727892c78ceadb580e3a312ff0 -->
+<!-- input sha256 9c1e8424203a5951a32eacde7b93439b97c02474767e49d7380c409a901bc30d -->
 
 # Cobalt memory controller of the SGI Visual Workstation 320 and 540: ECC control, error reporting and the bank registers
 
@@ -62,7 +62,7 @@ Memory error status. The NT HAL's error handler reads it, treats the error as no
 | 17 | `hard_ecc` | inferred |  | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings; see devices/cobalt/README.md | Hard ECC error: the fatal message is the hard ECC text when no invalid-address bit is set. Non-fatal only with a zero syndrome. |
 | 16 | `soft_ecc` | inferred |  | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings; see devices/cobalt/README.md | Soft ECC error. Non-fatal to the HAL. |
 | 14 | `source_cpu` | inferred |  | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings; see devices/cobalt/README.md | Source named CPU in the message. |
-| 13 | `source_as` | inferred |  | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings; see devices/cobalt/README.md | Source named AS in the message; the expansion is unknown. |
+| 13 | `source_as` | inferred |  | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings; see devices/cobalt/README.md | Source named AS in the message; probably the Arsenic display back end (the HAL's symbol for its block is HalpAsBase). |
 | 11 | `source_li` | inferred |  | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings; see devices/cobalt/README.md | Source named LI in the message; probably Lithium (Linux prefixes its Lithium registers LI_). |
 | 10 | `source_re` | inferred |  | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings; see devices/cobalt/README.md | Source named RE, printed as RE(n) with n from bits 9:0 in hexadecimal; RE is probably the rendering engine, what n identifies is unknown. |
 

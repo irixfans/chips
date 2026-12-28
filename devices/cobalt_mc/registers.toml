@@ -75,7 +75,7 @@ bad_address_write = { bits = [22, 22], grade = "inferred", doc = "Invalid addres
 bad_address_rmw = { bits = [23, 23], grade = "inferred", doc = "Invalid address on a read-modify-write." }
 source_re = { bits = [10, 10], grade = "inferred", doc = "Source named RE, printed as RE(n) with n from bits 9:0 in hexadecimal; RE is probably the rendering engine, what n identifies is unknown." }
 source_li = { bits = [11, 11], grade = "inferred", doc = "Source named LI in the message; probably Lithium (Linux prefixes its Lithium registers LI_)." }
-source_as = { bits = [13, 13], grade = "inferred", doc = "Source named AS in the message; the expansion is unknown." }
+source_as = { bits = [13, 13], grade = "inferred", doc = "Source named AS in the message; probably the Arsenic display back end (the HAL's symbol for its block is HalpAsBase)." }
 source_cpu = { bits = [14, 14], grade = "inferred", doc = "Source named CPU in the message." }
 
 [registers.error_address]

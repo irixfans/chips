@@ -1,7 +1,7 @@
 // @generated from devices/cobalt_mc/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 cb696310f1364ee0fef06d85706db2eae78d81727892c78ceadb580e3a312ff0
+// input sha256 9c1e8424203a5951a32eacde7b93439b97c02474767e49d7380c409a901bc30d
 // Cobalt memory controller of the SGI Visual Workstation 320 and 540: ECC control, error reporting and the bank registers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
