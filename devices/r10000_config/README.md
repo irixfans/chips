@@ -2,7 +2,7 @@
 
 This page covers CP0 register 16 (Config) of the R10000 family and the mode bits that a power-on or cold reset loads into it: cache algorithm for kseg0, device number, coherence and request limits, clock dividers, secondary-cache size and block size, correction mode and byte order. The field masks are in [registers.toml](registers.toml), generated to [registers.md](registers.md). The secondary-cache size and block fields are also described on [the identity page](../r10000_identity/README.md#secondary-cache-fields-in-config). What is unknown for the R14000 is on [the R14000 page](../r14000/README.md#config-register).
 
-Also searched as: Config register, CP0 register 16, mode bits, boot mode bits, mode word, SysAD mode bits, Kseg0CA, K0, kseg0 cache algorithm, CCA, DevNum, CohPrcReqTar, PrcElmReq, PrcReqMax, SysClkDiv, SCClkDiv, SCSize, SCBlkSize, SCCorEn, MemEnd, big-endian bit, DSD, delay speculative dirty, ip27config mode word.
+Also searched as: Config register, CP0 register 16, mode bits, boot mode bits, mode word, SysAD mode bits, Kseg0CA, K0, kseg0 cache algorithm, CCA, DevNum, CohPrcReqTar, PrcElmReq, PrcReqMax, SysClkDiv, SCClkDiv, SCSize, SCBlkSize, SCCorEn, DDR bit, MemEnd, big-endian bit, DSD, delay speculative dirty, ip27config mode word.
 
 ## Sources and grades
 
@@ -60,6 +60,7 @@ Code 0 is reserved in both fields and codes 13 to 15 in EC. Before the mode load
 - **Soft reset.** The mode bits are not reloaded and Config is kept (CP0 registers are preserved). Established (p. 163). A cold reset is needed to change them.
 - **Initial state of other registers.** After a cold reset every register not in the exception's list is undefined and software must write each general register before reading it (pp. 160 and 336).
 - **Write rule.** The manual names bit 24 (R12000) as read-only (NEC UM4 p. 182, footnote) and the cache size fields as hardwired (NEC UM4 p. 230, Table 11-15). No full write mask for the other fields is given, so which bits software may change after reset is **unknown** for every family member. The manual's Config section (14.14) was re-read for this and gives only the field table with the two hardwired fields and the statement that bits 24:0 come from the mode bits at reset. The IRIX source, the O2 PROM and Linux all rewrite K0, so K0 is writable in practice (established). The IP27 and IP35 PROMs also write the whole flashed word ([Bring-up](#bring-up)); the word is expected to match what reset loaded, so the passing compare does not show whether any other bit took the write. The register-description table in the IRIX 6.5.7 standalone firmware library marks every Config field read-only, K0 included, although the same source tree writes K0, so it is not a write mask (established as software text). A mtc0 write test of each field on a part, reading it back after a cold reset, would settle it.
+- **What a write leaves alone on the Octane.** The 4.17 PROM writes the whole value 2 to Config on the cold-reset path (`0xbfc0072c`), with no earlier read to save the old value, and the whole value 3 on the return to the monitor (`0xbfc309b4`). Every other field in both is zero. Later code still takes the secondary-cache size from bits 18:16 (`0xbfc16ec0`), and the machine goes on running big-endian with bit 15 written as zero. Published `hinv` listings from Octanes with R10000 and R14000 processors report 2 MiB (`<1106881058.128459.293860@f14g2000cwb.googlegroups.com>`, `<10372oll2jup286@corp.supernews.com>`), which SS=0 would not give. So a write does not change SS or the byte order in use (**inferred**, R10000 to R14000; R14000 parts run the same PROM). It says nothing about readback of bit 15, or about SC, EC, PM, PE, CT, DN, SB, SK and DSD. No shipped software found needs a write to take effect outside K0, so a model that changes only K0 satisfies the PROMs, IRIX and Linux.
 
 ## Bring-up
 
@@ -105,7 +106,7 @@ The IP27 flash holds the mode word inside an 80-byte configuration record laid o
 
 ## Unknown, and what would settle it
 
-- Which Config bits software can write after reset (every part): a write-and-readback test on a part after a cold reset.
+- Whether software can write SC, EC, PM, PE, CT, DN, SB, SK or DSD, and whether bits 15 and 18:16 read back changed after a write (SS and the byte order in use do not change): a write-and-readback test on a part after a cold reset.
 - Whether the R14000 and R16000 keep the R12000 DSD bit: an R14000 or R16000 manual, or a boot-mode test.
 - Whether R12000 or R14000 errata change the Config fields or the SCClkTap text: an R12000 or R14000 errata sheet (none held).
 - How the hardware gets the IP27 or IP35 flash word onto SysAD at reset and whether a board strap can override it: a board schematic, or a bus capture at reset.
@@ -133,9 +134,6 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 2968f71f4f19 on 2026-12-24: 4 gaps fixed, 4 hardware-only, 4 model approximations listed below. Partial: which Config bits software can write after reset on any family member; what Config bits 23 and 22 do inside an R14000 or R16000.
+Last read at f5c909ab4f2f on 2026-12-28, with the model at QEMU `sgi-origami` b9ee65669ee1. No non-hardware gaps. Hardware or unheld-document gaps: the readback and writability of Config bits above K0 (a write test on a part); what bits 23 and 22 do inside an R14000 or R16000, and whether they keep DSD (an R14000 or R16000 manual); R12000 or R14000 errata (none held); how the flash word reaches SysAD on IP27 and IP35 (a schematic or bus capture).
 
-- Config writes: the model keeps every bit above K0 on a write (preserve mask `0xFFFFFFF8`); this page calls the writable set unknown.
-- R10000 without a reset word: the model reads K0 3, SC and EC divide by 2, 1 MiB, 128-byte lines; no machine's measured word.
-- R16000 reset word: the model requires SS 3 to 5 and SB 1; this page only infers the R16000 field meanings.
-- MemEnd: the model takes byte order from its `big-endian` property, not from bit 15 of an R10000 or R14000 word.
+Model approximations: it keeps every bit above K0 on a write, which matches what shipped software does but is not proven for the part; an R10000 with no reset word reads a fallback, not a measured word; it requires SS 3 to 5 and SB 1 on the R16000, whose field meanings are inferred; it takes byte order from its `big-endian` property, not from bit 15 of an R10000 or R14000 word.
