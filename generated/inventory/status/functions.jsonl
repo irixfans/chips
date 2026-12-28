@@ -19116,7 +19116,7 @@
 {"doc":"devices/crime/readings/IP32-crime.a-crime_i2c.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_i2co","grade":"named-only","row":103530,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_i2c.o)`","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_i2c.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_i2co","grade":"named-only","row":103531,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_i2c.o)`","state":"To do"}
 {"doc":"devices/flat-panel-1600sw/README.md#bring-up-sequence","grade":"named-only","row":103532,"section":"Bring-up sequence","state":"To do"}
-{"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":103533,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
+{"doc":"devices/flat-panel-1600sw/README.md#interrupts","grade":"named-only","row":103533,"section":"Interrupts","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_i2c.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_i2co","grade":"named-only","row":103534,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_i2c.o)`","state":"To do"}
 {"doc":"devices/crime/README.md#serial-and-edid-routines-crime_i2co-crime_inito","grade":"named-only","row":103535,"section":"Serial and EDID routines (`crime_i2c.o`, `crime_init.o`)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_i2c.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_i2co","grade":"named-only","row":103536,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_i2c.o)`","state":"To do"}
@@ -19133,10 +19133,10 @@
 {"doc":"devices/crime/readings/IP32-crime.a-crime_i2c.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_i2co","grade":"named-only","row":103547,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_i2c.o)`","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_i2c.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_i2co","grade":"named-only","row":103548,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_i2c.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":103549,"section":"","state":"To do"}
-{"doc":"devices/flat-panel-1600sw/README.md#the-backlight-part-inferred","grade":"named-only","row":103550,"section":"The backlight part (inferred)","state":"To do"}
+{"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":103550,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":103551,"section":"","state":"To do"}
-{"doc":"devices/flat-panel-1600sw/README.md#register-map","grade":"named-only","row":103552,"section":"Register map","state":"To do"}
-{"doc":"devices/flat-panel-1600sw/README.md#register-map","grade":"named-only","row":103553,"section":"Register map","state":"To do"}
+{"doc":"","grade":"named-only","row":103552,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":103553,"section":"","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_i2c.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_i2co","grade":"named-only","row":103554,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_i2c.o)`","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":103555,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_i2c.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_i2co","grade":"named-only","row":103556,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_i2c.o)`","state":"To do"}

@@ -43,7 +43,7 @@
 | [dual-serial-pci-card/](dual-serial-pci-card/README.md) | Dual-serial PCI card (030-1657) | SGI's dual-serial PCI card carries one IOC3 wired for serial ports A and B and nothing else. |
 | [ecplp/](ecplp/README.md) | ECP parallel port (IRIX `ecplp` driver) | The IEEE 1284 parallel port on the SGI machines that have one: behind the IOC3's super-I/O window on the Octane... |
 | [emu10k2/](emu10k2/README.md) | Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`) | Also known as: Sound Blaster Audigy (the Creative card), Audigy, the "Iris Audio Processor: version EMU" in hinv... |
-| [flat-panel-1600sw/](flat-panel-1600sw/README.md) | SGI 1600SW flat-panel adapter board (O2) | Also known as: 1600SW, SGI 1600SW flat panel adapter, "1600SW Flat Panel adapter board" (the `hinv` text), 7of9 /... |
+| [flat-panel-1600sw/](flat-panel-1600sw/README.md) | SGI 1600SW flat-panel adapter board (O2) | Also known as: 1600SW, SGI 1600SW flat panel adapter, "1600SW Flat Panel adapter board" (the `hinv` text), "O2/LVD... |
 | [gbe/](gbe/README.md) | GBE | The register header for GBE is canonical in the crime repository (`GBE.h` and `GBE_DECODE.h`); this repository does... |
 | [hal1/](hal1/README.md) | HAL1: the Indigo's audio converter and digital-audio logic | The audio hardware of the SGI Indigo (R3000 board IP12 and R4000 board IP20) is a Motorola DSP56001 with 32K words... |
 | [hal2/](hal2/README.md) | HAL2: the Indy and Indigo2 audio chip | HAL2 is the audio ASIC of the Indy (IP24) and Indigo2 (IP22); `hinv` calls it "A2" (`version A2 revision 4.1.0` on... |
