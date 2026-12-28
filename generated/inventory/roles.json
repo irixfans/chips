@@ -433,6 +433,7 @@
 "GIO64_ARB":["id at reset row #", "id id memory controller page carries per slot size real time and master bits mc spec pp"],
 "GLOBAL_PARM0":["id and id read id and id inferred"],
 "GLOBAL_PARMS0":["whether the fitted router resets to that word"],
+"GPI2":["gpi and the power nmi the nt hal s nmi handler first reads port id gpireg byte #"],
 "GR2":["negative strides and a spare tlb entry for the segment after the last one the kernel always supplies it", "the gio address id of the board base plus id", "the offsets of id id and id are the code s and the id offsets id to id and the id test match", "the second completion path in id taken when a driver flag is set it polls up to a driver variable and writes zero to the dma port register on timeout", "the sync input honoured or always asserted", "virtual address translation through four tlb pairs with # kib pages and # byte entries the kernel s start up control value selects both and its segments are # mib including the fault and resume path id stop on a missing valid bit then a write of # to id and # to id", "writes to the gio address window id for host to board and reads from it for board to host in word beats with the byte count of the whole line the board needs the count as a gio write burst"],
 "GSI":["pci interrupt # # # # a no gsi id pci found irq # for device # # # # id # one function interrupt pin inta the irq number # is the kernel s not a hardware value"],
 "GetConfigurationData":["id and id are the vector entries"],
