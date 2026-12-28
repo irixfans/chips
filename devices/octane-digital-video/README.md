@@ -1,12 +1,12 @@
 # Scoping datasheet: OCTANE Digital Video option (Galileo 1.5 board on the XIO module; IRIX driver `srv`, VL module `mgv`)
 
-Also known as: Octane Digital Video, Galileo, Galileo 1.5, VGI1, VideoOctane (the Discreet video layer's name for it). `GALILEO15` is its name in the diagnostics; the kernel driver is `srv` and the Video Library module is `mgv`.
+Also known as: Octane Digital Video, Galileo, Galileo 1.5, VGI1, VideoOctane and `OctaneVideo` (the Discreet video layer's names; its `init.cfg` device type is `OCTANEVIDEO`), SpeedRacer Pro Video (the driver's messages and the inventory type `INV_VIDEO_RACER`), "Digital Video" in `hinv`, `/dev/mgv`. `GALILEO15` is its name in the diagnostics; the kernel driver is `srv` and the Video Library module is `mgv`.
 
 Status: **scoping draft, not independently reviewed.** It records what the shipped IRIX 6.5 software for the
 Octane (IP30) Digital Video option reveals about its hardware and what a "board present, enumerates, opens" model
 needs. It is not a register manual. Labels follow [AGENTS.md](../../AGENTS.md): **E** = established, **I** = inferred, **U** = unknown ("observed" marks a capture from a real machine; a trace or count from a model run is software behaviour only). "Approximation" is not used on this page: no stand-in value is chosen here. A software-expectation fact is **E** here when the whole routine or table was read from a shipped binary,
 and **I** when it is a reading from call lists or names.
-Nothing here depends on a physical board. No IRIX source or restricted held document was read.
+Nothing here depends on a physical board.
 
 The question it answers: can IRIX's driver and the Digital Video layer (VL, `videod`) be made to accept a modelled
 board, enough that Flame, Flint and Smoke on an Octane see a video device, open it and start? Short answer in
@@ -17,7 +17,7 @@ section 7.
 | Question | Answer |
 |---|---|
 | What do the setup-word bits other than 4:0, 23:16 and 44:32 mean (bit 47 included)? | Bit 47 is dynamic-round mode (0 repeat, 1 free; capture only, playback carries it and ignores it), bit 46 round type (0 simple, 1 dynamic), bit 5 output blank colour space (0 yuva, 1 rgba), bit 14 input round, bit 15 output expand, bit 6 field dominance (inferred), bit 45 packed-24-bit variant (inferred), bit 13 marks the second channel of a paired set-up (19.1), bit 7 is set when bit 6 is clear (the two-valued dominance control, inferred), bits 10, 11, 48 and 49 are set by the format code with unknown meaning, and bits 8, 9, 12, 16 to 22 outside the `mgv` byte and 50 to 63 have no writer in `srv.a` or the 6.5.30 n32 `mgv.so` and are read only by the board (unknown; 20.4). The observed playback word does carry bit 12. The channel-setup field names the standalone VGI1 diagnostic uses (gio format, video-out blank, trigger select and polarity, input round, output expand, round type, free-round, burst length, input and output trace, field mask and mask length, direction, field-inverse polarity, video source) agree with this list, but the diagnostic gives no bit positions. Table in section 20.4 |
-| Does VL event 11 fire, given the event mask clears bits 11 to 13? | Yes. Events are numbered from 2 and the mask is an include mask: mask bit n selects reason n + 2. Smoke's mask `0xffffc7ff` clears reasons 13, 14 and 15 (the three vertical-retrace events) and keeps reason 11, `VLTransferComplete`, which `mgv` posts once per finished buffer. Section 20.5 |
+| Does VL event 11 fire? | Yes. Smoke 5.0 selects events with its global `DivoEventMask`, `0x003247f8`, in `VideoOctaneSetInput` and `VideoOctaneStartOutput`. The mask is an include mask where bit n selects reason n + 2, so it keeps reason 11 (`VLTransferComplete`, posted once per finished buffer) and leaves out the three vertical-retrace events (13 to 15). [VL event numbering](#205-vl-event-numbering-and-smokes-mask) |
 | Where must the next capture request's first vertical land relative to the previous end-of-DMA? | On the very next field is allowed. Deliver the previous end-of-DMA as its own interrupt (status read) first: if a plain vertical has marked the DMA in flight and end-of-DMA arrives with the next vertical, the driver aborts. Each programmed DMA is `0x21`, then end-of-DMA before the next `0x21`; a request in capture mode 0 or 4 takes two such DMAs, so two fields. Section 22.1 |
 | Does the driver queue two capture requests ahead? | At most two DMAs are programmed: the one running and the next one, whose address and descriptor registers are written when the board reports the descriptor boundary (status bit 1). In modes 0 and 4 a request's first DMA is followed by the same request again. The end-of-DMA handler never programs anything. Section 22.2 |
 | What does Smoke count as a dropped frame? | Time, not a counter step: more than 1.1 frame periods (1,100,000 / frame rate microseconds) with no VL event, a sequence-lost, sync-lost or transfer-failed event, or (with a tape deck) a position that stays off. A missed field-counter step or a late transfer-complete alone does not count unless it makes the gap exceed that. Section 22.3 |
@@ -38,6 +38,7 @@ section 7.
 | G1 | The IMPACT graphics workspace (jamesb/gr4): `devices/mgras/registers.md`, `board-identity.md`, `readings/mgras.a-mgras_mco.o.md` | the HQ4 window as the graphics driver sees it (8.3) |
 | T1 | Model-run traces of Smoke 5.0 on IRIX 6.5.13f against the QEMU Galileo model, 2026-11-18 to 20: `vgi1-dma/`, `csc-trace/`, `bgr24-and-stall/` and the DCB trace summary, kept in the Origami evidence store under `evidence/octane-digital-video-20261118/` (README and SHA256SUMS there), **not in this repository**. They record what the guest wrote to a model, so they show software behaviour; they are never evidence of what the board does. Every hardware fact on this page rests on code (E, I) or the cited documents, and each trace-derived value is named in the text | what the guest writes at set-up and per request; request rate in the model |
 | C1 | This repository: [bridge](../bridge/README.md), [crosstalk](../crosstalk/README.md), [dm2](../dm2/README.md) | Bridge identification and mode bit, widget conventions, sibling video board |
+| S1 | Public IRIX 6.5.5 and 6.5.7 source: the `hinv` command, the inventory class definitions, the system clock parameter and the GIO-mode Bridge driver | the revision print order, the inventory type, the clock rate, DMA attributes and interrupt line routing |
 
 Disassembly is `mips64-linux-gnuabi64-objdump` and `nm` over the extracted objects through the retools
 container. Ghidra was not run. Every fact graded E below was read from disassembly of the whole routine or from the
@@ -58,7 +59,7 @@ bytes or listings are in this page.
 | Driver for the Indigo2 sibling | `mgv` (`IP22boot/mgv.a`, `IP28boot/mgv.a`, prefix `mgv_`), a GIO-bus driver with fixed vectors at `0x1f400000` and `0x1f600000`. It is the same video board generation on a different host | E |
 | **Is the base-kernel `mgvstubs` this board's driver?** | **No.** `mgvstubs.a` (all of IP22, IP27, IP30, IP32, IP35 in 6.5.22) holds one function, `srvVidTextureXfer`, a stub for the hook the HQ4 graphics driver (`mgras.a`, `MgrasVidTextureXfer*`) calls when the video option is not installed; its master file declares only the module `oxu`. `mgv` is the product-family name; the driver on Octane is `srv`. A `USE: ... mgvstubs` line in `irix.sm` is how a kernel without the option satisfies that symbol | E |
 | `/dev` node | `MAKEDEV` on IP30 links `/dev/mgv` to `/hw/srv` when that node exists (quoted in two public posts). `srv_attach` creates the hwgraph character device `srv` (prefix `srv_`) and adds it to the hwgraph root | E |
-| `hinv` inventory entry | `_srv_init` calls `add_to_inventory` with class 12, type 11, controller 0, unit = the board count, state = board revision byte in bits 7:0, TMI revision in 11:8, CSC revision in 15:12. That matches the printed `Digital Video: unit 1, revision 4.2, TMI: revision 2, CSC: revision 1` | E (call arguments), I (class 12 type 11 as the hinv type name; the symbol names are not in the object) |
+| `hinv` inventory entry | `_srv_init` calls `add_to_inventory` with class 12, type 11, controller 0, unit = the board count, state = board revision byte in bits 7:0, TMI revision in 11:8, CSC revision in 15:12. That matches the printed `Digital Video: unit 1, revision 4.2, TMI: revision 2, CSC: revision 1` | E (call arguments); E (class 12 is `INV_VIDEO`, type 11 `INV_VIDEO_RACER`; `hinv` prints revision as the low nibble of the state, a dot, the next nibble, then the TMI and CSC nibbles; S1) |
 | IRIX releases | Present from the original 6.5 image through 6.5.30 (B1, B2 differ only in build). Not in the 6.5.22 base kernel set | E |
 | User software | `impactvideo` (VL module `mgv.so`, demos, the Programmer's Guide), `impactdm` (the shared `impact.so` VL module, which also opens `/dev/mgv`), base `videod` and `libvl`, header `vl_mgv.h` (linked as `vl/dev_mgv.h`) and `vl_impact.h` per the guide | E |
 
@@ -142,13 +143,14 @@ boundary the video driver uses. Whether the flex cables are the DCB itself or a 
 `_srv_init_intrs` allocates GIO interrupt lines 4, 6 and 7 on the board's connection (and line 5 for the second VGI1)
 and connects two handlers: `srv_dma_interrupt` on line 4 (VGI1 DMA and, from inside it, the TMI interrupt
 `srv_tmi_interrupt`) and `srv_cc1_interrupt` on line 6 (CC1: field and frame events, trigger, auto-wipe). Line 7 is
-allocated and not connected there. `giobr_intr_alloc` / `giobr_setgioint` program the Bridge's GIO interrupt routing.
+allocated and not connected there. `giobr_intr_alloc` / `giobr_setgioint` program the Bridge's GIO interrupt routing: GIO line n is Bridge interrupt pin n
+(the driver writes the destination into Bridge interrupt-address register n and sets enable bit n; S1), so lines 4 and 6 are pins
+4 and 6.
 E for the allocations and handler names. The line 4 handler's status register and bits are decoded in section 14.3
 (`srv_llvgi1_interrupt.o` and `srv_llvgi1_interface.o`, read in full) and the CC1 handler's reads in 18.2; U for which signal on
-the board raises each line. The driver also arms a periodic timeout every `gal15itimeout` ticks (default 25; the tunable's own
+the board raises each line and whether it is a pulse or a level. The driver also arms a periodic timeout every `gal15itimeout` ticks (default 25; the tunable's own
 comment calls it the number of ticks between timer calls) that checks for a missed interrupt and force-resets the chip
-(`srv_force_reset`); `srv_check_for_missing_interrupt` defaults to 1. With the IRIX clock at 100 ticks a second (I; the tick
-rate was not read from the IP30 kernel) the period is 250 ms. E for the timer and its default.
+(`srv_force_reset`); `srv_check_for_missing_interrupt` defaults to 1. The IRIX clock runs at 100 ticks a second (S1), so the period is 250 ms. E for the timer, its default and the rate.
 
 ### 2.5 DMA
 
@@ -183,6 +185,17 @@ board events. `srv_ioctl` (read in full) dispatches by command word:
 | `0x7664000a` | initialise the board: `srvInitialize` calls `srv_reset(board, 0)`, which writes CC indirect register 38 and re-runs `srv_init_regs` (the register sequence of 2.1) | E |
 | `0x6d67....` ("mg", 71 distinct sites in `mgv.so`) | the board's private commands: get and set config, window, mux select, CC1, CLUT load and read, digital in and out control, TMI control, key and effect read and write, auto-wipe, genlock and ksync control, EDH, trigger setup and wait, `PutFrame`, MSC and UST read, event queue and poll select, register read and write (`MGV_GETREG`, `MGV_SETREG`), VGI1 setup, DMA and unsetup, diagnostics | E (names; the numbers are in 8.1 and 10.3), U (structures) |
 | `0x6b73....` ("ks") | kitchen-sync (framelock) controls | E |
+
+### 2.8 Byte order and DMA attributes
+
+`srv_attach` passes `giobr_bridge_config` the structure `srv_bridge_config` (data of `srv_bridge_config.o`, 6.5.30 `srv.a`):
+all four field groups valid, the device registers of GIO devices 0 to 3 = `0x00214000` (real-time, coherent and GBR bits), devices
+4 to 7 zero, buffer (RRB) counts 7, 7, 1, 1, and interrupt line 4 assigned to device 4 and line 6 to device 6. No device
+register has a byte-swap bit set (swap for direct DMA, swap for mapped DMA and device swap are all clear), and
+`giobr_dmatrans_addr`, which translates the page and descriptor addresses, ignores its flags argument and returns a
+crosstalk direct address converted for the Bridge (S1). So software asks for no byte swapping on any DMA: the 8-byte
+descriptor entries are read as the big-endian doublewords the driver stored, and pixel bytes are not reordered by the Bridge
+settings. E. What order the board's own pixel packing puts in memory is U (20.4).
 
 ## 3. What the Digital Video layer needs
 
@@ -223,7 +236,7 @@ The Discreet DL layer is read in section 9.
 | What the HQ4 DCB window is, and the HQ4 revision byte the video driver reads | answered in 8.3: the probe contract, the DCB address decode and the revision byte's effect | the chip-side meaning of each DCB block needs the HQ4 datasheet or a capture |
 | Meaning of GAL direct 2 and 3, GAL indirect 38, TMI indirect 147 and the other init values | needed for a faithful reset. 2.1 gives the reset order; 10.4 gives the values written per block; the roles of the registers stay U | the init routines are small; a board capture or the Galileo documentation would give each register's role |
 | Which signal on the board raises each interrupt line | needed for events. The status registers and bits the handlers read are decoded (sections 14.3, 16.1, 18.2) | a board capture or schematic; not held |
-| The argument structs of the `0x6d67....` ioctls | needed for any control beyond count and info. The numbers are in 8.1 and the handler per number in 10.3; the structs are U for most commands | `vl_mgv.h` is read and does not hold them; only reading each handler's argument use in `srv.a` (held, section 4) settles it |
+| The argument structs of the `0x6d67....` ioctls | needed to write a driver for any control beyond count and info; a device model never sees them, only the register writes they cause. The numbers are in 8.1 and the handler per number in 10.3; the structs are U for most commands | `vl_mgv.h` is read and does not hold them; only reading each handler's argument use in `srv.a` (held, section 4) settles it |
 | What `/dev/graphics` info `mgv.so` needs | answered in 8.2 and 13 | |
 | What the Discreet layer calls | answered in sections 9 and 10; Flame 7.0 and Smoke 4.0.3 are not read | read the other Discreet versions' video imports against `libvl` and `/dev/mgv` |
 | Flex-cable function; DV daughterboard role; GIO slot assignment on the XIO module | background | not needed for a software model; settle only if a capture exists |
@@ -332,7 +345,7 @@ All register facts E unless marked. A model that answers every other access with
 | base `+0x61000` 32-bit write `0x4210` | accepted | E |
 | base `+0x70008` byte read | returns **`0x11` required** | E |
 | base `+0x61010`, `+0x61050`, `+0x61060`, `+0x61068`, `+0x61070` 32-bit writes | accepted | E |
-| GAL direct register 3 (`+0x73400 + 3*0x80 + 8 = +0x73588`) byte write `1`, then 300 delay units, then direct register 2 byte read | the read is the board revision byte stored at record +32; `0x24` is consistent with both the printed `4.2` and the driver's `& 0xf >= 4` test; by the same reading `0x25` gives the `5.2` of the `030-0931-004` boards (section 1) | E (access), I (0x24, 0x25) |
+| GAL direct register 3 (`+0x73400 + 3*0x80 + 8 = +0x73588`) byte write `1`, then 300 delay units, then direct register 2 byte read | the read is the board revision byte stored at record +32; `hinv` prints the low nibble first, so the printed `4.2` is `0x24`, and the `5.2` of the `030-0931-004` boards is `0x25` (section 1) | E (access); E (0x24 and 0x25 from the printed 4.2 and 5.2 and the print order, S1) |
 | TMI indirect register 147 (index to GAL direct 6, data at direct 7) byte read | the TMI revision byte; `2` matches the printed `TMI: revision 2`. Values 13, 14 and above 15 disable texturing in `mgv.so` (8.2 step 8) | E (access), I (value 2) |
 | CSC direct register 3 byte read | the driver stores the value plus 1 as the CSC revision; read `0` for the printed `CSC: revision 1` | E (access), I (value 0) |
 | GAL indirect register 38 writes (`0`, then `0x80` after a 300 delay) | accepted; made by `_srv_reset` | E |
@@ -351,7 +364,7 @@ All register facts E unless marked. A model that answers every other access with
 |---|---|---|
 | Hardware-graph node | `/hw/srv` (character device `srv`, driver prefix `srv_`), made by `srv_attach`; `/dev/mgv` is a link made by `MAKEDEV` at boot when `/hw/srv` exists | E |
 | Ioctls | `VID_GETNUM_BOARDS`, `VID_GETBOARDINFO` and `VID_ATTACH_BOARD`/init as in 8.1, all served by the guest driver | E |
-| `hinv` line | `Digital Video: unit 1, revision 4.2, TMI: revision 2, CSC: revision 1`, from `add_to_inventory(class 12, type 11, controller 0, unit = board count, state = rev | TMI << 8 | CSC << 12)` with the revisions above | E (call), I (the byte for 4.2) |
+| `hinv` line | `Digital Video: unit 1, revision 4.2, TMI: revision 2, CSC: revision 1`, from `add_to_inventory(class 12, type 11, controller 0, unit = board count, state = rev | TMI << 8 | CSC << 12)` with the revisions above | E |
 | `hinv -m` board line | `GALILEO15 Board: part 030-0931-003 rev C` from the widget NIC | I |
 
 ### 8.6 What may be left unmodelled for this milestone
@@ -504,7 +517,7 @@ the three products differ in is below.
 | Where | What is read | Exit or check | Effect on a RAM model | Grade |
 |---|---|---|---|---|
 | Probe | byte at `+0x70008` | must be `0x11` | required value | E |
-| `_srv_reset` | GAL direct 2, TMI 147, CSC direct 3 | stored only; revision nibble below 4 clears the I2C workaround flag | any value, but the byte decides whether the slow I2C path below runs. The archived real boards print revisions 4.2 and 5.2; if the print is high nibble then low nibble the byte is `0x42` or `0x52`, whose low nibble 2 is below 4, so real boards skip that path (I: the print order is not read; route: read the inventory print in `_srv_init`) | E |
+| `_srv_reset` | GAL direct 2, TMI 147, CSC direct 3 | stored only; a revision nibble below 4 clears the I2C workaround flag | any value, but the byte decides whether the slow I2C path below runs. The archived real boards print revisions 4.2 and 5.2, bytes `0x24` and `0x25` (`hinv` prints the low nibble first, S1), so their low nibble is 4 or 5, the flag stays set and they take that path | E |
 | Init tables (`_gal_reg_check`) | read-back of each table entry | skipped on the attach path (diagnostic ioctl `0x6d670036` only) | none | E |
 | `i2c_poll` (every I2C byte: EDH and ML parts) | GAL indirect 37 bit 7 | loop `us_delay(10)` until bit 7 clears or `srv_i2c_timeout` (1000) polls, then it writes `0xc3` to register 37 and returns -1 | **RAM fails**: `_srv_init_i2c` leaves register 37 = `0xc1` (bit 7 set), so each poll waits 10 ms and errors. `_srv_init_i2c` itself runs only while the I2C workaround flag is set, and `_srv_reset` clears the flag when the board revision byte's low nibble is below 4; a revision byte of `0x24` leaves it set. The result is ignored on the attach path, so it still attaches, slowly | E |
 | `srv_itimer` (every `gal15itimeout` = 25 ticks, armed at attach) | GAL indirect 17 bit 0 and, if set, 17 & `0x50` until clear; 3, 4, 14, 15, 22 to 24; CC indirect 38 bit 7 | a RAM model reads 0 and idles. If bit 0 of 17 reads set and `0x50` never clears, the timer spins | return 0 for GAL 17 bits 0, 4 and 6 | E (flow), I (meanings) |
@@ -623,7 +636,7 @@ In order, after the ID test, in `srv_gio_dma_init`:
 | 1 | read 8 bytes at `+0x20` (CHIP_ID) | none: stored at state +8; with `showconfig` printed as revision (bits 31:28), part (bits 27:12), manufacturer (bits 11:1). Return any value | E |
 | 2 | **write** 8 bytes at `+0x10` (SYSMODE) | accept; the value is `((page-size code & 3) << 8) | 1`. The routine sets the kernel page size constant to 16 KiB and the code to 1, so the value is **`0x101`** | E |
 | 3 | **write** 8 bytes of 0 at `+0x1000` (channel 1 register 0, the "setup" register; the routine reads the word at +40 of the board's VGI1 state record and writes at `(((word & 1) + 1) << 9) << 3`; `srv_gio_dma_init` itself zeroes that word when it builds the record (0x128 in `srv_llvgi1_interface.o`), so 0 selects channel 1. E. The word's name and any other writer of it were not searched for, U) | accept | E |
-| 3a | the initial abort of each channel (14.2): write `0x10` to intenab, `2` then `0` to trig, read status, clear bit 4 and write it back. An ordered model-run GIO trace (`impact-bit-rerun/gio-trace-impact-bit.txt` in the folder of row T1; software behaviour) shows only the two intenab writes at attach, before the SYSMODE write; the trigger and status accesses first appear at the first EditDesk entry, followed by the SYSMODE and channel 1 setup writes again. Whether they run at first attach is **U** (route: re-read `srv_gio_dma_init` and `srv_dma_abort_chan`) | accept; a status read of 0 will do | E (14.2), U at first attach |
+| 3a | the initial abort of each channel (14.2): write `0x10` to intenab, `2` then `0` to trig, read status, clear bit 4 and write it back. An ordered model-run GIO trace (`impact-bit-rerun/gio-trace-impact-bit.txt` in the folder of row T1; software behaviour) shows only the two intenab writes at attach, before the SYSMODE write; the trigger and status accesses first appear at the first EditDesk entry, followed by the SYSMODE and channel 1 setup writes again. `srv_gio_dma_init` calls `srv_dma_abort_chan` only when the board already has a VGI1 state record (the pointer at board +9112, tested at 0x5c), so a first attach, with a new record, does not abort; a re-initialisation does | accept; a status read of 0 will do | E (14.2, the test), I (the pointer is zero in a new record) |
 | 4 | software only: `srv_dma_alloc_drbs` allocates the DMA request blocks; failure logs `Unable to allocate DRB memory`, releases them and fails | the guest's memory allocator | E |
 | 5 | a counter of attached boards is incremented; a second board logs `only %d srv boards supported` | one board | E |
 
@@ -758,7 +771,7 @@ From `srv_llvgi1_interface.o`, `srv_llvgi1_interrupt.o`, `srv_llvgi1_lib.o` and 
 | Handler | reads status of **both** channels, masks to 14 bits, ignores bit 5 for logging, passes each channel's status to `srv_dma_drb_intrs`, then writes each status value back (clear) | E |
 | Status bits | bit 0: field or frame pulse, updates the UST/MSC timestamp pair (`srv_dma_do_mscust`), runs the software rate bookkeeping (`_srv_vgi1_sw_rate`, `_srv_vgi1_init_rate`) and timed controls; bit 1: descriptor consumed, driver programs the next DMA (`srv_dma_next_dma`); bit 3: end of DMA, counted against the request's expected number (16.4); bit 4: trigger event, handed to the TMI handler when the board is in TMI mode; **bits 15:8: error**, the driver disables the trigger and calls `srv_dma_post_errors` (callbacks to `mgv.so` as a transfer error event). **Bit 2 is tested nowhere**: `srv_dma_interrupt`, `srv_dma_drb_intrs` and the sequence check (mask `0x2b`) never look at it, so it is only logged and written back | E (6.5.30 `srv.a`, `srv_llvgi1_interrupt.o`, read for every status test), I (names) |
 | What a transfer needs to complete | a status of bit 3 (and bit 0 each field for the clock), then the line-4 interrupt; `intenab` bit set for what is raised. No further register read is required: completion is the interrupt plus the written-back status | E |
-| Missed-interrupt timer | with a transfer active, each call of the 25-tick timer (section 2.4) compares a 64-bit word at offset 352 of the VGI1 state with the copy it saved at offset 360 on the previous call, once an active-request word (offset 496) is non-zero; if the word did not move it logs and force-resets the chip. So one silent timer period (250 ms at 100 ticks a second) is enough, and a model that completes nothing resets the board. Offset 352 falls on channel 1's UST word (channel records start at state +24 and are 480 bytes apart; the setup routine initialises the MSC, UST and next-MSC words to "none"), which the vertical-interrupt path rewrites each field; only that channel is watched | E (compare and reset), I (which word, and the 250 ms tick) |
+| Missed-interrupt timer | with a transfer active, each call of the 25-tick timer (section 2.4) compares a 64-bit word at offset 352 of the VGI1 state with the copy it saved at offset 360 on the previous call, once an active-request word (offset 496) is non-zero; if the word did not move it logs and force-resets the chip. So one silent timer period (250 ms) is enough, and a model that completes nothing resets the board. Offset 352 falls on channel 1's UST word (channel records start at state +24 and are 480 bytes apart; the setup routine initialises the MSC, UST and next-MSC words to "none"), which the vertical-interrupt path rewrites each field; only that channel is watched | E (compare, reset, rate), I (which word) |
 | Not decoded | the `dataaddr` units; the setup-word bits listed unknown in 20.4; what the board uses status bit 2 for (no software reads it; bit 5 is read as the start-of-frame marker in 16.1, inferred). The descriptor entry layout is in 19.3 and `hparam`, `vparam` and stride in 19.2 | U |
 
 ## 15. Exercising the transfer path from Smoke 5.0
@@ -840,12 +853,12 @@ That sequence, repeated per request, is the observed "abort and requeue". E.
 | End | a separate interrupt with status `0x08` (end of DMA) before the following vertical | E |
 | Request retired | `srvVgi1DMA` sets the request block's expected end count (+112) to 1 and `srv_dma_req` doubles it in capture modes 0 and 4. `srv_dma_next_drb` programs the same request again until it has been programmed that many times (count at +32), in modes 0 and 4 alternating between its two descriptor lists (mode 4 builds them from two page lists, mode 0 builds both from one). `srv_dma_drb_intrs` counts end-of-DMA events (+40) and, when the count equals +112, moves the block to the completion queue and calls the buffer callback. Channel flag `0x80` (from setup-word bit 6) only selects bookkeeping: with it clear, each end-of-DMA also stores its MSC and UST in the block | E (6.5.30 `srv.a`: `srvVgi1DMA`, `srv_dma_req`, `srv_dma_next_drb`, `srv_dma_start_dma`, `srv_dma_drb_intrs`), I (field meanings) |
 | Field counter | bits 47:33 advance by one per field and parity (bit 32) alternates; the MSC step treats a jump of 2 or more as a missed field and does a trig abort with synthetic status `0x4000` (also an error path) | E |
-| Watchdog | one timer period (25 ticks, 250 ms at 100 ticks a second) with the counter of 14.3 unmoved during a transfer force-resets the chip (section 2.4). A separate 200-tick test in the same routine re-asserts GAL indirect 240 and 241 and does not touch DMA | E (code), I (counter, tick rate) |
+| Watchdog | one timer period (25 ticks, 250 ms) with the counter of 14.3 unmoved during a transfer force-resets the chip (section 2.4). A separate 200-tick test in the same routine re-asserts GAL indirect 240 and 241 and does not touch DMA | E (code, rate), I (counter) |
 | Readbacks | status (both channels) every interrupt; GAL indirect 25 bit 0 on the trigger-mode path; the debug register only after an error | E |
 
 ### 16.5 What ends a Process after about 1300 requests
 
-Not determined. No comparison against a count of that size exists in the VGI1 driver (`srv_llvgi1_*`, `srv_vgi1_dma`); the driver has per-channel counters (starts, completions, outstanding) with no limit. The candidates left are in the user-space layer: Smoke's output loop (`VtrOutputClipDivo` and `ImpactVideoOut::WaitNextFrame`, which logs `failed due to event: <name>` when a video event other than a frame arrives, E for the string) counting frames or giving up on repeated transfer-error events (`srv_dma_post_errors` raises one per abort), or the clip length itself (the evidence clip's last frame is 300). With the abort loop fixed the count may stop mattering; if it still ends at 1300, log the number of `srv_dma_post_errors` calls: a match means an error counter. U.
+Not determined. No comparison against a count of that size exists in the VGI1 driver (`srv_llvgi1_*`, `srv_vgi1_dma`); the driver has per-channel counters (starts, completions, outstanding) with no limit. The candidates left are in the user-space layer: Smoke's output loop (`VtrOutputClipDivo` and its playback subsystem, 18.3) counting frames or giving up on repeated transfer-error events (`srv_dma_post_errors` raises one per abort), or the clip length itself (the evidence clip's last frame is 300). With the abort loop fixed the count may stop mattering; if it still ends at 1300, log the number of `srv_dma_post_errors` calls: a match means an error counter. This is one observation of an early model run, not a board behaviour. U.
 
 ### 16.6 `vlSetControl failed (CSC)`
 
@@ -929,20 +942,16 @@ So the faithful cadence is **one vertical pulse per field: every 16.683 ms (NTSC
 
 ### 17.6 Are the black frames a separate cause?
 
-The CSC control failure does not make the output black by itself: the node is programmed (ioctls OK), with input packing `rgba_8` instead of `bgr_8_p`, input range `rgb_full`, output `yuv422_8`, output range `yuv_ccir`. A wrong packing gives wrong colours or garbage, not zeros. The remaining causes, each with the check that separates it:
-
-| Cause | Check | Grade |
-|---|---|---|
-| The source frames are black (a freshly created clip has no picture) | read the first DMA buffer's bytes at the descriptor before any conversion; non-zero means the data are real | U |
-| The model reads the wrong memory (descriptor page list entries are 64-bit with the GIO address in the low word >> 14; `dataaddr` is an offset in the first page; page size and bus address space are not decoded) | same check: all-zero reads point at the address translation | U |
-| The CSC table never arrives (17.4) | compare the model's CSC table store with the 1024-byte buffer at the `0x81000` descriptor | I |
-| The setup word (`0x9fff0080184c` in the trace) selects a format the sink does not unpack | not decoded: the `setup` fields are U (section 14) | U |
-
-I did not find any TMI or GAL read that gates pixel data on this path: TMI indirect 129 is read only while waiting for a transfer start (section 12), and nothing in `_srv_csc_load` or the packing handlers touches it.
+The CSC control failure does not make the output black by itself: the node is programmed (ioctls OK), with input packing
+`rgba_8` instead of `bgr_8_p`, input range `rgb_full`, output `yuv422_8`, output range `yuv_ccir`. A wrong packing gives wrong
+colours or garbage, not zeros. I found no TMI or GAL read that gates pixel data on this path: TMI indirect 129 is read only
+while waiting for a transfer start (section 12), and nothing in `_srv_csc_load` or the packing handlers touches it. Black
+frames in a model run are therefore a matter of the model's data path (descriptor layout in 19.3, byte order in 2.8, the
+format codes in 20.4) or of an underrun (18.4). I.
 
 ## 18. Event poll, MSC/UST and the preroll stall
 
-Inputs: the model traces (T1 `bgr24-and-stall/`, `csc-trace/`); `srv.a` (original-6.5 overlay build, 479044 bytes; the guest's 6.5.13 build was not available, U for differences), `mgv.so` of the same overlay, `videod` and `libvl` from the Smoke 5.0 guest disk, and the Smoke 5.0 binary, all by disassembly. Grades: E read in code, I reasoned, U unknown. **The exact test Smoke applies before it leaves preroll was not recovered** (18.3); what is established is below, with the checks that settle the rest.
+Inputs: the model traces (T1 `bgr24-and-stall/`, `csc-trace/`); `srv.a` (original-6.5 overlay build, 479044 bytes; the guest's 6.5.13 build was not available, U for differences), `mgv.so` of the same overlay, `videod` and `libvl` from the Smoke 5.0 guest disk, and the Smoke 5.0 binary, all by disassembly. Grades: E read in code, I reasoned, U unknown. Section 18.3 was read again in Smoke 5.0 and Flame 7.6.
 
 ### 18.1 The two ioctls
 
@@ -973,17 +982,26 @@ In the QEMU model CC indirect 44 and 45 and GAL indirect 25 are plain stored cel
 
 The line counter at end-of-DMA only is **not** a problem for the UST maths: it is a multiplier on the line period, so zero is accepted, but it would be wrong by up to a field. The stall in the evidence is not explained by it.
 
-### 18.3 What Smoke waits for (traced as far as it goes)
+### 18.3 What Smoke waits for during output
+
+Smoke 5.0 and Flame 7.6 hold `ImpactVideoOut`/`OctaneVideoOut` (and the `In` pair) classes with their own event and preroll
+loops, including `SyncWithFrameReference` and its callback. They are dead code. In both binaries the only full constructors
+of these classes (Smoke 0x10f3ad60, 0x10f3cfb0, 0x10f3a8c0, 0x10f3c200) have no call, branch, GOT slot, data pointer or
+relocation referring to them; the default constructors are reached only from those, and nothing else stores their vtables.
+So no such object exists, and no caller passes the sync callback. E.
+
+What runs on Octane is the "Divo" subsystem, used for both device types.
 
 | Fact | Value | Grade |
 |---|---|---|
-| Wait loop | `ImpactVideoOut::WaitNextFrame` (0x10f3d350): `select` on the VL event descriptor with a 50 ms timeout, then `vlPending` and `vlNextEvent`. **The frame tick is VL event 11, which is `VLTransferComplete` and not a vertical-retrace event (sections 20.3 and 20.5)**: it increments a counter (this + 20), and a count equal to a limit held in the video object (+28) returns -1. Any other event type aborts with "failed due to event: <name>". A timeout with no event returns 0 (not an error, "try again") | E |
-| Frame hand-over | `PutNextFrame` (0x10f3d6a0) gets a free buffer from the buffer ring, copies the frame, `vlDMBufferPutValid`s it and decrements the same counter; no free buffer is an error | E |
-| Sync loop | `SyncWithFrameReference` (0x10f3d980), on while the word at +28 is non-zero (the constructor sets it to 1), first queues frames while the tick counter (+20) is positive, taking a target T = -(number queued). It then waits for VL events (`select` with 50 ms, then `vlNextEvent`). Reason 11 (`VLTransferComplete`) counts a tick and calls the callback at +24; reason 9 (`VLSequenceLost`) lowers T by one and is then treated the same way. The loop ends successfully when the callback returns T; it fails on a value above T, or when the value has not increased for more than the video object's word at +28 consecutive ticks; otherwise it queues another frame. Reasons 7 and 10 (`VLStreamStarted`, `VLControlChanged`) are ignored, 3 and 5 call methods of the video object, any other reason aborts. So the callback returns a signed frame distance that counts up to the start point | E (Smoke 5.0 product binary, 0x10f3d980 to 0x10f3df2c), I (the meaning of the callback's value) |
-| Callback identity | Unknown: the callback is a constructor argument of `OctaneVideoOut` (0x10f3ad60, stored at +24), and no direct call or stored pointer to that constructor was found in the binary, so who passes it, or whether this loop runs on Octane at all, is not known. A guest breakpoint at 0x10f3d980 reading +24 during an Output Clip would settle it | U |
-| MSC/UST | the video-out code in the Smoke binary has **no** call to `vlGetUSTMSCPair` or `vlGetFrontierMSC`. Its pacing is event counting, not an MSC or UST target | E (no references found in the video and VTR code ranges) |
+| Entry | `VtrOutputClipDivo` calls `DivoVideoPlaybackSubSystemCreate` (at 0x10b81024) and then `DivoVideoPlaybackSubSystemWait` (at 0x10b81870). `Create` starts `DivoVideoPlaybackSproc` (0x10f30580), which builds a `DivoVideoDmbufRing` | E |
+| Preroll | the sproc fills the ring, then drains events (the routine below) until the flag at its `gp`+21932 is set or the stop flag at +21912 is. `Wait` sets +21932 as it starts, so preroll ends when the main thread enters `Wait`; no field count, MSC target or callback value is tested | E |
+| Event wait | a local routine at 0x10f2fb20: `vlPending`; with nothing pending it `select`s on the VL descriptor with a timeout of 1,100,000 / frame rate microseconds (when its arguments ask for a wait), then `vlNextEvent` | E |
+| Reasons | 11 (`VLTransferComplete`), when waiting for a frame, calls `vlGetUSTMSCPair` and `VideoSaveLastTransferTime` and returns; 12 (`VLTransferFailed`) and 9 (`VLSequenceLost`) add to `VideoDroppedFrameOut` when dropped-frame counting is on, and two sequence losses in one call make it return 0; 3 (`VLStreamPreempted`) sets the stop flag; 8 may refill; the rest are consumed | E (jump table at 0x11859108), I (the meaning of the flags) |
+| Screen | when `VideoDeviceType` is 1, `Wait` swaps buffers and sleeps 1 ms per pass and paces itself by elapsed time; it waits on no VL event itself | E |
 
-So the preroll does not test a field-counter value or an MSC target that the model could fail to reach. It consumes event 11 ticks and frees ring buffers. Since the events come to Smoke via `mgv.so` from 18.1 (types 10 and 11 by the CC1 path, 12 to 15 by VGI1), a stuck preroll with only vertical events seen is consistent with: ticks arriving but the ring never freeing a slot, or the frame callback never returning the value the sync loop waits for. Both need a runtime look: log the free-ring count and the callback's return value at each event.
+So a playback stall is an event-delivery or buffer-return problem: `VLTransferComplete` needs the board's end-of-DMA for every
+request (20.5).
 
 ### 18.4 Is a late request rate a cause?
 
@@ -1067,8 +1085,8 @@ The vertical-event machinery is the same as playback (sections 16 and 18): one v
 |---|---|---|
 | Menu | Input Clip drives `VtrInputClipDivo` (0x10b7e4b0), which uses `DivoVideoCaptureSubSystemCreate`, `Start` and `Wait` (0x10f2e890, 0x10f2eae0, 0x10f2eaf0) and the `OctaneVideo*` helpers | E |
 | Input set-up | `VideoOctaneSetInput` (0x10f32bf0) converts the DL timing, format, precision, field dominance, packing and colour space to VL values, calls `VideoOctaneVideoInput(1)`, and issues `vlSetControl`/`vlGetControl` | E |
-| Capture path | `OctaneVideoIn::OctaneVideoIn` (0x10f3a8c0): an `OctaneVideo` object with source node `VL_VIDEO`, drain node kind 3 (the memory drain), a colour-space node (no direct call or stored pointer to this constructor was found, so it is not shown that Input Clip runs it; a guest breakpoint would settle it), then `vlSetupPaths(..., VL_SHARE, VL_SHARE)` and `vlSelectEvents` with mask `0xffffc7ff` (bits 11 to 13, the vertical-retrace events, off). The CSC controls use the input-side values (17.1). Ring buffer from `CreateAndRegisterRingBuffer` | E |
-| Frame loop | `DivoVideoCaptureSubSystemWait` calls `vlNextEvent`, `vlDMBufferGetValid` and `dmBufferGetUSTMSCpair`, and `VideoSaveLastTransferTime(USTMSCpair)`; `ImpactVideoIn::WaitNextFrame` (0x10f3c5e0) treats VL event 11 as a frame tick and any other reason as an error (-1). Event 11 is `VLTransferComplete`, and the mask clears only the three vertical-retrace events, so there is no conflict (section 20.3). | E (calls), U (event delivery) |
+| Capture path | `VideoOctaneSetInput` and `VideoOctaneVideoInput` build an `OctaneVideo` object, set the CSC controls with the input-side values (17.1) and select events with `DivoEventMask` (20.5). The `OctaneVideoIn` class, with its own constructor and event loop, is never constructed (18.3) | E |
+| Frame loop | `DivoVideoCaptureSubSystemWait` calls `vlNextEvent`, `vlDMBufferGetValid` and `dmBufferGetUSTMSCpair`, and `VideoSaveLastTransferTime(USTMSCpair)`; event 11 is `VLTransferComplete` (20.5) | E (calls), U (event delivery; a guest trace of the capture events would settle it) |
 
 ### 19.7 Video in a window (question b)
 
@@ -1158,16 +1176,16 @@ Searched in `srv.a` and the n32 `mgv.so` (6.5.30; the 32-bit-ABI `mgv.so`, a sep
 
 The route that settles bits with no writer and no meaning is the VGI1 chip documentation or a capture of the board's reaction to each bit. Request flag bits 1 and 2 (19.1): `srv_dma_setup` turns them into channel state `0x40` and `0x10000`. Both state bits are read later: `0x10000` by `srv_dma_start_dma`, together with a request-block flag, in a branch before it translates the descriptor address through the GIO DMA map; `0x40` is tested, together with `0x800000`, in the request-completion handler `srv_dma_drb_intrs`. What the flags mean to the board is U; neither branch was decoded further.
 
-### 20.5 VL event numbering: the tension is a numbering offset, not a mask polarity
+### 20.5 VL event numbering and Smoke's mask
 
 | Fact | Value | Grade |
 |---|---|---|
 | Wire type and `reason` | the event's first byte is the wire type; `libvl` stores it unchanged as `VLEvent.reason` (`_vlEatData`, `andi 0x7f`). Wire types 0 and 1 are the reply and error codes, so events start at **2** | E |
 | Name table | `vlEventToName(n)` indexes a 25-entry table whose first two entries are `null`: reason 2 = `VLStreamBusy`, 3 `VLStreamPreempted`, 4 `VLAdvanceMissed`, 5 `VLStreamAvailable`, 6 `VLSyncLost`, 7 `VLStreamStarted`, 8 `VLStreamStopped`, 9 `VLSequenceLost`, 10 `VLControlChanged`, **11 `VLTransferComplete`**, 12 `VLTransferFailed`, **13 `VLEvenVerticalRetrace`, 14 `VLOddVerticalRetrace`, 15 `VLFrameVerticalRetrace`**, 16 `VLDeviceEvent`, 17 `VLDefaultSource`, 18 `VLControlRangeChanged`, 19 `VLControlPreempted`, 20 `VLControlAvailable`, 21 `VLDefaultDrain`, 22 `VLStreamChanged`, 23 `VLTransferError`, 24 `VLInvalidControl` | E |
 | Mask polarity | an **include** mask: `videod`'s `PathEventNotify` delivers an event only if `mask & (1 << (type - 2))` is non-zero (`vlCheckEvent` in `libvl` does the same test). Mask bit n selects reason n + 2 | E |
-| Smoke's mask | `0xffffc7ff` clears bits 11, 12 and 13, i.e. reasons 13, 14 and 15, **the three vertical-retrace events**, and keeps `TransferComplete` | E |
+| Smoke's mask | the global `DivoEventMask` (0x11af3720), initial value `0x003247f8`, passed to `vlSelectEvents` by `VideoOctaneSetInput` and `VideoOctaneStartOutput`; no store to it was found. It selects reasons 5 to 12, 16, 19, 22 and 23: transfer complete and failed, sync and sequence lost, stream started and stopped, and no vertical-retrace event. (The `0xffffc7ff` mask in the binary belongs only to the never-constructed classes of 18.3) | E |
 
-So `ImpactVideoOut/In::WaitNextFrame` counts `VLTransferComplete` (reason 11): one per finished buffer transfer, not one per field. Consequences for the preroll stall: the frame tick comes from request completion in `mgv` (`vlDMBufferPutValid` and the transfer-complete event), which needs end-of-DMA from the model for every request; field-rate vertical events are filtered out by Smoke's own mask. `SyncWithFrameReference` also reacts to reason 9 (`VLSequenceLost`, counted as a lost frame and allowed), 7 (`VLStreamStarted`) and 10 (`VLControlChanged`) as no-ops, and to 3 (`VLStreamPreempted`) and 5 (`VLStreamAvailable`) by calling the video object's handlers. Everything else aborts with "failed due to event". `videod` special-cases wire type 11 in `PathEventNotify` (transfer complete): it consults the path's owner record before queueing, and drops legacy clients' `TransferComplete` and vertical-retrace events (the `0x3a00` filter in `WriteEventsToClient`). E.
+So Smoke's frame tick is `VLTransferComplete`, one per finished buffer transfer and not one per field. It comes from request completion in `mgv` (`vlDMBufferPutValid` and the transfer-complete event), which needs end-of-DMA from the board for every request. `videod` special-cases wire type 11 in `PathEventNotify` (transfer complete): it consults the path's owner record before queueing, and drops legacy clients' `TransferComplete` and vertical-retrace events (the `0x3a00` filter in `WriteEventsToClient`). E.
 
 ## 21. The per-window control bits, zoom and decimation, and the offset registers
 
@@ -1291,7 +1309,7 @@ The counter is the global `VideoDroppedFrame` (0x11dc1658). Its increments are i
 
 **The printed text:** the Smoke log line is `%d : Dropped frame %d,  resuming at TC %s` (string at 0x1181adc0), written by `Log` from `VtrInputClipDivo` (0x10b80260) when the capture wait returns early and the loop resumes; `VtrInputClipDivo` also zeroes the counter at the start of each take (0x10b7f4b8) and reads it at the end (0x10b7fffc). `dropped_frame = %d,count = %d` (0x11847ab8) is a debug line in other code. A catalogue message with the text "Frame dropped" was not found in the binary; it may be held in a message file. U for that wording.
 
-**What this means for the model:** a field-counter step or an MSC gap does not by itself count, and neither does a late event once the first one has arrived ([23.5](#235-the-capture-loop-and-what-it-blocks-on)). Events that wake the `select` are the ones `mgv` posts: `VLTransferComplete` (one per finished request), and the others above; the vertical-retrace events are masked out by Smoke (20.5).
+**What this means for the model:** a field-counter step or an MSC gap does not by itself count, and neither does a late event once the first one has arrived ([23.5](#235-the-capture-loop-and-what-it-blocks-on)). Events that wake the `select` are the ones `mgv` posts: `VLTransferComplete` (one per finished request), and the others above; the vertical-retrace events are not selected by Smoke (20.5).
 
 ## 23. Timecode-timed capture with a deck: what Smoke waits for
 
@@ -1385,8 +1403,9 @@ On a `STATUS SENSE` pass the location is the previous one. Those passes stop whi
 - Ghidra was not used; objdump and a small address-resolution script only. No whole-function decompile of the DMA or
   interrupt routines.
 - The Indigo2 `mgv.a`, the `octane_ic` compression image, the `srv_i2c.o` and `srv_edh.o` routines were not read (`srv.a` is held, section 4, so the last two can be).
-- The DL layer was read for device selection, node setup and the start-up call chain, not for its video-timing and transfer
-  code; Flame 7.6 and Flint 8.3.4 were compared with Smoke 5.0 by disassembly of the video functions (section 10.9). Flame 7.0
+  A model does not need them: they are register writes the board stores.
+- The DL layer was read for device selection, node setup, the start-up call chain and the event waits, not for its video-timing
+  code or the frame-filling callbacks; Flame 7.6 and Flint 8.3.4 were compared with Smoke 5.0 by disassembly of the video functions (section 10.9). Flame 7.0
   and Smoke 4.0.3 not read.
 - `vl_mgv.h` was read and holds only the public VL controls, and `vl_impact.h` is not shipped, so the `0x6d67....` ioctl
   structures are not decoded.
@@ -1401,7 +1420,7 @@ On a `STATUS SENSE` pass the location is the previous one. Those passes stop whi
 | bring-up sequence | [probe and attach order](#21-probe-and-attach-order), [attach-time writes in order](srv-register-map.md#3-attach-time-writes-in-order) and [register writes in order, per block](#104-register-writes-in-order-per-block) |
 | interrupts | [interrupts](#24-interrupts) and [interrupt and completion](#143-interrupt-and-completion) |
 | DMA and descriptor formats | [DMA](#25-dma), [descriptors and cache handling](#193-descriptors-and-cache-handling) and [the CSC table DMA](#185-the-csc-table-dma) |
-| byte order | [the two register paths](#22-the-two-register-paths) (the byte-wide block access rule) |
+| byte order | [byte order and DMA attributes](#28-byte-order-and-dma-attributes), [the two register paths](#22-the-two-register-paths) (byte-wide block accesses) and [the identification register](#111-the-identification-register) (64-bit big-endian registers) |
 | error behaviour | [what an error does: the abort and requeue](#163-what-an-error-does-the-abort-and-requeue) and [the event-sequence check](#162-the-event-sequence-check-this-is-what-decides-abort) |
 | timing and ordering | [end-of-DMA against the next start](#221-can-end-of-dma-and-the-next-requests-first-vertical-coincide), [requests in flight](#222-how-many-requests-are-in-flight-and-what-the-driver-writes) and [the vertical pulse rate](#175-how-often-the-vgi1-vertical-pulse-comes-and-what-the-driver-does-with-it) |
 | revision differences | [identity](#1-identity) and [the identification register](#111-the-identification-register) |
@@ -1415,18 +1434,22 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 2968f71f4f19 on 2026-12-24: 9 gaps fixed, 7 hardware-only, 15 model approximations listed below. Partial: the identity of the callback `SyncWithFrameReference` compares (18.3): no caller of the `OctaneVideoOut` constructor was found in the Smoke 5.0 binary.
+Last read at 49fdb469a5dd on 2026-12-28: 9 gaps fixed, 7 hardware-only, 15 model approximations listed below.
+
+Hardware-only: register values after reset; what the initialisation registers and the undecoded setup-word bits (a direction
+bit among them) do; which board signal raises each interrupt line and whether it pulses or holds; what each status error bit
+means; what the board stores per pixel; the daughterboard flex cable; how the overlapping GIO slot ranges decode.
 
 - Capture is taken from setup-word bit 10; this page finds no direction bit in the setup word (20.4).
 - A channel runs while setup-word bits 3:2 are not both clear and interrupt-enable bit 0 is set; the page reads bits 4:0 as the pixel-format code.
 - A frame is read from guest memory as 3-byte B G R pixels at a 4-byte-pixel stride; the page establishes 4 bytes a pixel for format code 12 and leaves what the board stores per pixel unknown.
-- Playback frames go out as NTSC bottom-field-first BT.601 4:2:2, one per buffer, and the Bridge's byte swapping is not applied; the page leaves all of this unknown.
+- Playback frames go out as NTSC bottom-field-first BT.601 4:2:2, one per buffer; the page leaves all of this unknown (no byte swapping is asked of the Bridge, 2.8).
 - Each programmed DMA ends half a field after its start vertical and moves a whole frame; the page gives only the order of events and that modes 0 and 4 take two DMAs.
 - Status bit 1 is added to every start vertical (0x23) and bit 4 when the trigger holds 1; the page says bit 1 is a descriptor boundary and bit 4 a trigger event.
 - The status line counter reads the field 0 line count at end-of-DMA and 0 otherwise; the page does not know what the board puts there.
 - The model sets status bit 8 when a playback transfer cannot be read and bit 9 on a capture error; the page says only that bits 13:8 are errors, meanings unknown.
 - Field interrupts default to NTSC timing (16683333 ns) whatever format the guest selects; the PAL period the page records (20 ms) is not selected by the guest's format.
-- GIO lines are wired to the same-numbered Bridge pins, the CC1 line as an edge pulse and the DMA line as a level; the page leaves routing and line type unknown.
+- The CC1 line is an edge pulse and the DMA line a level; the page has GIO line n on Bridge pin n (2.4) and leaves the line type unknown.
 - Apart from the identification and revision bytes, registers read zero after reset, and the VGI1 revision and chip ID read 0; the page's reset values are unknown.
 - The EDH and I2C parts, keyer and colour tables are plain storage, GAL indirect 37 bit 7 and 17 bits 0, 4 and 6 read zero, and TMI indirect 129 bit 1 alternates between 1 and 0 on successive reads.
 - The colour space converter's table load completes at once and its tables are not applied to the frame; the video-to-texture transfer starts nothing.

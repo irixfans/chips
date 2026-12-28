@@ -23313,6 +23313,7 @@
 {"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":119214,"section":"Register inventory","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"named-only","row":119216,"section":"IP30 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"named-only","row":119221,"section":"IP30 build","state":"To do"}
+{"doc":"devices/octane-digital-video/README.md#28-byte-order-and-dma-attributes","grade":"named-only","row":119227,"section":"2.8 Byte order and DMA attributes","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#24-interrupts","grade":"named-only","row":119229,"section":"2.4 Interrupts","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#24-interrupts","grade":"named-only","row":119231,"section":"2.4 Interrupts","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"named-only","row":119232,"section":"IP30 build","state":"To do"}
@@ -45024,6 +45025,7 @@
 {"doc":"software/kernel/ip30/bridge-routines.md#bridge-family-accessors-and-attach-routines-of-the-ip30-kernel","grade":"understood","row":208067,"section":"Bridge-family accessors and attach routines of the IP30 kernel","state":"Done"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"named-only","row":208069,"section":"IP30 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"named-only","row":208074,"section":"IP30 build","state":"To do"}
+{"doc":"devices/octane-digital-video/README.md#28-byte-order-and-dma-attributes","grade":"named-only","row":208080,"section":"2.8 Byte order and DMA attributes","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#24-interrupts","grade":"named-only","row":208082,"section":"2.4 Interrupts","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#24-interrupts","grade":"named-only","row":208084,"section":"2.4 Interrupts","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"named-only","row":208085,"section":"IP30 build","state":"To do"}
@@ -48322,6 +48324,7 @@
 {"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":222439,"section":"Register inventory","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"named-only","row":222441,"section":"IP30 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"named-only","row":222446,"section":"IP30 build","state":"To do"}
+{"doc":"devices/octane-digital-video/README.md#28-byte-order-and-dma-attributes","grade":"named-only","row":222452,"section":"2.8 Byte order and DMA attributes","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#24-interrupts","grade":"named-only","row":222454,"section":"2.4 Interrupts","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#24-interrupts","grade":"named-only","row":222456,"section":"2.4 Interrupts","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"named-only","row":222457,"section":"IP30 build","state":"To do"}
