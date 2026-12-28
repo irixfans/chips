@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 81241f6d08d31b4ac3508bfd5a9b96050c077b5e460a44d343a96c885be37c94 */
+/* input sha256 58946c9450c0405f8c9b9ea188b2152e33643aa1ac7c6ef1bad439c6e529a0c3 */
 /* NUMAlink 3 router: chip-wide and per-port registers, as the SHub 1 PROM's
  * table names them */
 #ifndef ROUTER_NL3_GEN_H
@@ -12,11 +12,12 @@
 
 
 /*
- * PROM register RR_STATUS_REV_ID. Offset and field positions read from the
- * table; role inferred from the names.
+ * PROM register RR_STATUS_REV_ID. Name, offset, fields and access read from the
+ * table; role inferred from the names. The reset value leaves bits 55:52 as
+ * zero: the description states no reset for them.
  */
-/* status_rev_id: r64, reset unknown; SHub 1 PROM image 10.54: NUMAlink 3 router
- * register description table */
+/* status_rev_id: rw64, reset 0x13017049; SHub 1 PROM image 10.54: NUMAlink 3
+ * router register description table */
 #define ROUTER_NL3_STATUS_REV_ID_OFFSET              0x0u /* established */
 #define ROUTER_NL3_STATUS_REV_ID_IN_PORT_SHIFT       52 /* established */
 #define ROUTER_NL3_STATUS_REV_ID_IN_PORT_MASK        0xfull
@@ -95,10 +96,10 @@
 #define ROUTER_NL3_STATUS_REV_ID_FORCE1_INPLACE (ROUTER_NL3_STATUS_REV_ID_FORCE1_MASK << ROUTER_NL3_STATUS_REV_ID_FORCE1_SHIFT)
 
 /*
- * PROM register RR_PORT_RESET. Offset and field positions read from the table;
- * role inferred from the names.
+ * PROM register RR_PORT_RESET. Name, offset, fields and access read from the
+ * table; role inferred from the names.
  */
-/* port_reset: rw64, reset unknown; SHub 1 PROM image 10.54: NUMAlink 3 router
+/* port_reset: w64, reset 0x0; SHub 1 PROM image 10.54: NUMAlink 3 router
  * register description table */
 #define ROUTER_NL3_PORT_RESET_OFFSET                 0x8u /* established */
 #define ROUTER_NL3_PORT_RESET_PORT_WARM_RESET_SHIFT  9 /* established */
@@ -133,10 +134,10 @@
 #define ROUTER_NL3_PORT_RESET_LOCAL_BLOCK_RESET_INPLACE (ROUTER_NL3_PORT_RESET_LOCAL_BLOCK_RESET_MASK << ROUTER_NL3_PORT_RESET_LOCAL_BLOCK_RESET_SHIFT)
 
 /*
- * PROM register RR_PROTECTION_CONFIG. Offset and field positions read from the
- * table; role inferred from the names.
+ * PROM register RR_PROTECTION_CONFIG. Name, offset, fields and access read from
+ * the table; role inferred from the names.
  */
-/* protection_config: rw64, reset unknown; SHub 1 PROM image 10.54: NUMAlink 3
+/* protection_config: rw64, reset 0xff; SHub 1 PROM image 10.54: NUMAlink 3
  * router register description table */
 #define ROUTER_NL3_PROTECTION_CONFIG_OFFSET          0x10u /* established */
 #define ROUTER_NL3_PROTECTION_CONFIG_DIR_CMP_DIS_SHIFT 13 /* established */
@@ -174,11 +175,11 @@
 #define ROUTER_NL3_PROTECTION_CONFIG_P1_RESET_OK_INPLACE (ROUTER_NL3_PROTECTION_CONFIG_P1_RESET_OK_MASK << ROUTER_NL3_PROTECTION_CONFIG_P1_RESET_OK_SHIFT)
 
 /*
- * PROM register RR_GLOBAL_PORT_DEF. Offset and field positions read from the
- * table; role inferred from the names.
+ * PROM register RR_GLOBAL_PORT_DEF. Name, offset, fields and access read from
+ * the table; role inferred from the names.
  */
-/* global_port_def: rw64, reset unknown; SHub 1 PROM image 10.54: NUMAlink 3
- * router register description table */
+/* global_port_def: rw64, reset 0x0; SHub 1 PROM image 10.54: NUMAlink 3 router
+ * register description table */
 #define ROUTER_NL3_GLOBAL_PORT_DEF_OFFSET            0x18u /* established */
 #define ROUTER_NL3_GLOBAL_PORT_DEF_MGLBL_NHBR_ID_SHIFT 12 /* established */
 #define ROUTER_NL3_GLOBAL_PORT_DEF_MGLBL_NHBR_ID_MASK 0xfull
@@ -200,11 +201,11 @@
 #define ROUTER_NL3_GLOBAL_PORT_DEF_PGLBL_HHBR_PORT_INPLACE (ROUTER_NL3_GLOBAL_PORT_DEF_PGLBL_HHBR_PORT_MASK << ROUTER_NL3_GLOBAL_PORT_DEF_PGLBL_HHBR_PORT_SHIFT)
 
 /*
- * PROM register RR_GLOBAL_PARMS0. Offset and field positions read from the
+ * PROM register RR_GLOBAL_PARMS0. Name, offset, fields and access read from the
  * table; role inferred from the names.
  */
-/* global_parms0: rw64, reset unknown; SHub 1 PROM image 10.54: NUMAlink 3
- * router register description table */
+/* global_parms0: rw64, reset 0x1d7fffff01ff7e1; SHub 1 PROM image 10.54:
+ * NUMAlink 3 router register description table */
 #define ROUTER_NL3_GLOBAL_PARMS0_OFFSET              0x20u /* established */
 #define ROUTER_NL3_GLOBAL_PARMS0_ARB_VALUE_SHIFT     54 /* established */
 #define ROUTER_NL3_GLOBAL_PARMS0_ARB_VALUE_MASK      0x7ull
@@ -253,10 +254,10 @@
 #define ROUTER_NL3_GLOBAL_PARMS0_BYPASS_ENABLE_INPLACE (ROUTER_NL3_GLOBAL_PARMS0_BYPASS_ENABLE_MASK << ROUTER_NL3_GLOBAL_PARMS0_BYPASS_ENABLE_SHIFT)
 
 /*
- * PROM register RR_GLOBAL_PARMS1. Offset and field positions read from the
+ * PROM register RR_GLOBAL_PARMS1. Name, offset, fields and access read from the
  * table; role inferred from the names.
  */
-/* global_parms1: rw64, reset unknown; SHub 1 PROM image 10.54: NUMAlink 3
+/* global_parms1: rw64, reset 0xffffe000; SHub 1 PROM image 10.54: NUMAlink 3
  * router register description table */
 #define ROUTER_NL3_GLOBAL_PARMS1_OFFSET              0x28u /* established */
 #define ROUTER_NL3_GLOBAL_PARMS1_TAIL_TO_WRAP_SHIFT  12 /* established */
@@ -270,10 +271,10 @@
 #define ROUTER_NL3_GLOBAL_PARMS1_JTAG_SWSTAT_INPLACE (ROUTER_NL3_GLOBAL_PARMS1_JTAG_SWSTAT_MASK << ROUTER_NL3_GLOBAL_PARMS1_JTAG_SWSTAT_SHIFT)
 
 /*
- * PROM register RR_DIAG_PARMS. Offset and field positions read from the table;
- * role inferred from the names.
+ * PROM register RR_DIAG_PARMS. Name, offset, fields and access read from the
+ * table; role inferred from the names.
  */
-/* diag_parms: rw64, reset unknown; SHub 1 PROM image 10.54: NUMAlink 3 router
+/* diag_parms: rw64, reset 0x0; SHub 1 PROM image 10.54: NUMAlink 3 router
  * register description table */
 #define ROUTER_NL3_DIAG_PARMS_OFFSET                 0x30u /* established */
 #define ROUTER_NL3_DIAG_PARMS_PRIORITY_COUNTER_DATA_SHIFT 19 /* established */
@@ -296,10 +297,11 @@
 #define ROUTER_NL3_DIAG_PARMS_SEND_DATA_ERROR_INPLACE (ROUTER_NL3_DIAG_PARMS_SEND_DATA_ERROR_MASK << ROUTER_NL3_DIAG_PARMS_SEND_DATA_ERROR_SHIFT)
 
 /*
- * PROM register RR_DEBUG_ADDR. Offset and field positions read from the table;
- * role inferred from the names.
+ * PROM register RR_DEBUG_ADDR. Name, offset, fields and access read from the
+ * table; role inferred from the names. The reset value leaves bits 25:10 as
+ * zero: the description states no reset for them.
  */
-/* debug_addr: rw64, reset unknown; SHub 1 PROM image 10.54: NUMAlink 3 router
+/* debug_addr: rw64, reset 0x0; SHub 1 PROM image 10.54: NUMAlink 3 router
  * register description table */
 #define ROUTER_NL3_DEBUG_ADDR_OFFSET                 0x38u /* established */
 #define ROUTER_NL3_DEBUG_ADDR_DEBUG_DATA_SHIFT       10 /* established */
@@ -310,10 +312,10 @@
 #define ROUTER_NL3_DEBUG_ADDR_DEBUG_ADDRESS_INPLACE (ROUTER_NL3_DEBUG_ADDR_DEBUG_ADDRESS_MASK << ROUTER_NL3_DEBUG_ADDR_DEBUG_ADDRESS_SHIFT)
 
 /*
- * PROM register RR_LB_TO_L2. Offset and field positions read from the table;
- * role inferred from the names.
+ * PROM register RR_LB_TO_L2. Name, offset, fields and access read from the
+ * table; role inferred from the names.
  */
-/* lb_to_l2: rw64, reset unknown; SHub 1 PROM image 10.54: NUMAlink 3 router
+/* lb_to_l2: rw64, reset 0x0; SHub 1 PROM image 10.54: NUMAlink 3 router
  * register description table */
 #define ROUTER_NL3_LB_TO_L2_OFFSET                   0x40u /* established */
 #define ROUTER_NL3_LB_TO_L2_LB_DATA_VALID_SHIFT      32 /* established */
@@ -324,10 +326,10 @@
 #define ROUTER_NL3_LB_TO_L2_DATA_INPLACE (ROUTER_NL3_LB_TO_L2_DATA_MASK << ROUTER_NL3_LB_TO_L2_DATA_SHIFT)
 
 /*
- * PROM register RR_L2_TO_LB. Offset and field positions read from the table;
- * role inferred from the names.
+ * PROM register RR_L2_TO_LB. Name, offset, fields and access read from the
+ * table; role inferred from the names.
  */
-/* l2_to_lb: rw64, reset unknown; SHub 1 PROM image 10.54: NUMAlink 3 router
+/* l2_to_lb: rw64, reset 0x0; SHub 1 PROM image 10.54: NUMAlink 3 router
  * register description table */
 #define ROUTER_NL3_L2_TO_LB_OFFSET                   0x48u /* established */
 #define ROUTER_NL3_L2_TO_LB_L2_DATA_VALID_SHIFT      33 /* established */
@@ -341,10 +343,11 @@
 #define ROUTER_NL3_L2_TO_LB_DATA_INPLACE (ROUTER_NL3_L2_TO_LB_DATA_MASK << ROUTER_NL3_L2_TO_LB_DATA_SHIFT)
 
 /*
- * PROM register RR_JBUS_CONTROL. Offset and field positions read from the
- * table; role inferred from the names.
+ * PROM register RR_JBUS_CONTROL. Name, offset, fields and access read from the
+ * table; role inferred from the names. The reset value leaves bits 23:20 as
+ * zero: the description states no reset for them.
  */
-/* jbus_control: rw64, reset unknown; SHub 1 PROM image 10.54: NUMAlink 3 router
+/* jbus_control: rw64, reset 0x32020; SHub 1 PROM image 10.54: NUMAlink 3 router
  * register description table */
 #define ROUTER_NL3_JBUS_CONTROL_OFFSET               0x50u /* established */
 #define ROUTER_NL3_JBUS_CONTROL_POS_BITS_SHIFT       20 /* established */
@@ -361,10 +364,10 @@
 #define ROUTER_NL3_JBUS_CONTROL_ADDR_SETUP_HOLD_INPLACE (ROUTER_NL3_JBUS_CONTROL_ADDR_SETUP_HOLD_MASK << ROUTER_NL3_JBUS_CONTROL_ADDR_SETUP_HOLD_SHIFT)
 
 /*
- * PROM register RR_SCRATCH_REG0. Offset and field positions read from the
+ * PROM register RR_SCRATCH_REG0. Name, offset, fields and access read from the
  * table; role inferred from the names.
  */
-/* scratch_reg0: rw64, reset unknown; SHub 1 PROM image 10.54: NUMAlink 3 router
+/* scratch_reg0: rw64, reset 0x0; SHub 1 PROM image 10.54: NUMAlink 3 router
  * register description table */
 #define ROUTER_NL3_SCRATCH_REG0_OFFSET               0x100u /* established */
 #define ROUTER_NL3_SCRATCH_REG0_SCRATCH_SHIFT        0 /* established */
@@ -372,8 +375,8 @@
 #define ROUTER_NL3_SCRATCH_REG0_SCRATCH_INPLACE (ROUTER_NL3_SCRATCH_REG0_SCRATCH_MASK << ROUTER_NL3_SCRATCH_REG0_SCRATCH_SHIFT)
 
 /*
- * PROM register RR_SCRATCH_REG1. Offset and field positions read from the
- * table; role inferred from the names.
+ * PROM register RR_SCRATCH_REG1. Name, offset, fields and access read from the
+ * table; role inferred from the names. The description states no reset for it.
  */
 /* scratch_reg1: rw64, reset unknown; SHub 1 PROM image 10.54: NUMAlink 3 router
  * register description table */
@@ -383,8 +386,8 @@
 #define ROUTER_NL3_SCRATCH_REG1_SCRATCH_INPLACE (ROUTER_NL3_SCRATCH_REG1_SCRATCH_MASK << ROUTER_NL3_SCRATCH_REG1_SCRATCH_SHIFT)
 
 /*
- * PROM register RR_SCRATCH_REG2. Offset and field positions read from the
- * table; role inferred from the names.
+ * PROM register RR_SCRATCH_REG2. Name, offset, fields and access read from the
+ * table; role inferred from the names. The description states no reset for it.
  */
 /* scratch_reg2: rw64, reset unknown; SHub 1 PROM image 10.54: NUMAlink 3 router
  * register description table */
@@ -394,10 +397,10 @@
 #define ROUTER_NL3_SCRATCH_REG2_SCRATCH_INPLACE (ROUTER_NL3_SCRATCH_REG2_SCRATCH_MASK << ROUTER_NL3_SCRATCH_REG2_SCRATCH_SHIFT)
 
 /*
- * PROM register RR_SCRATCH_REG3. Offset and field positions read from the
+ * PROM register RR_SCRATCH_REG3. Name, offset, fields and access read from the
  * table; role inferred from the names.
  */
-/* scratch_reg3: rw64, reset unknown; SHub 1 PROM image 10.54: NUMAlink 3 router
+/* scratch_reg3: rw64, reset 0x0; SHub 1 PROM image 10.54: NUMAlink 3 router
  * register description table */
 #define ROUTER_NL3_SCRATCH_REG3_OFFSET               0x118u /* established */
 #define ROUTER_NL3_SCRATCH_REG3_SCRATCH_SHIFT        0 /* established */
@@ -405,10 +408,10 @@
 #define ROUTER_NL3_SCRATCH_REG3_SCRATCH_INPLACE (ROUTER_NL3_SCRATCH_REG3_SCRATCH_MASK << ROUTER_NL3_SCRATCH_REG3_SCRATCH_SHIFT)
 
 /*
- * PROM register RR_SCRATCH_REG4. Offset and field positions read from the
+ * PROM register RR_SCRATCH_REG4. Name, offset, fields and access read from the
  * table; role inferred from the names.
  */
-/* scratch_reg4: rw64, reset unknown; SHub 1 PROM image 10.54: NUMAlink 3 router
+/* scratch_reg4: rw64, reset 0x0; SHub 1 PROM image 10.54: NUMAlink 3 router
  * register description table */
 #define ROUTER_NL3_SCRATCH_REG4_OFFSET               0x120u /* established */
 #define ROUTER_NL3_SCRATCH_REG4_SCRATCH_SHIFT        0 /* established */
@@ -416,195 +419,196 @@
 #define ROUTER_NL3_SCRATCH_REG4_SCRATCH_INPLACE (ROUTER_NL3_SCRATCH_REG4_SCRATCH_MASK << ROUTER_NL3_SCRATCH_REG4_SCRATCH_SHIFT)
 
 /*
- * PROM register RR_JBUS0_0. Offset and field positions read from the table;
- * role inferred from the names.
+ * PROM register RR_JBUS0_0. Name, offset, fields and access read from the
+ * table; role inferred from the names.
  */
-/* jbus0_0: rw64, reset unknown; SHub 1 PROM image 10.54: NUMAlink 3 router
- * register description table */
+/* jbus0_0: rw64, reset 0x0; SHub 1 PROM image 10.54: NUMAlink 3 router register
+ * description table */
 #define ROUTER_NL3_JBUS0_0_OFFSET                    0x200u /* established */
 #define ROUTER_NL3_JBUS0_0_DATA_SHIFT                0 /* established */
 #define ROUTER_NL3_JBUS0_0_DATA_MASK                 0xffull
 #define ROUTER_NL3_JBUS0_0_DATA_INPLACE (ROUTER_NL3_JBUS0_0_DATA_MASK << ROUTER_NL3_JBUS0_0_DATA_SHIFT)
 
 /*
- * PROM register RR_JBUS0_1. Offset and field positions read from the table;
- * role inferred from the names.
+ * PROM register RR_JBUS0_1. Name, offset, fields and access read from the
+ * table; role inferred from the names.
  */
-/* jbus0_1: rw64, reset unknown; SHub 1 PROM image 10.54: NUMAlink 3 router
- * register description table */
+/* jbus0_1: rw64, reset 0x0; SHub 1 PROM image 10.54: NUMAlink 3 router register
+ * description table */
 #define ROUTER_NL3_JBUS0_1_OFFSET                    0x208u /* established */
 #define ROUTER_NL3_JBUS0_1_DATA_SHIFT                0 /* established */
 #define ROUTER_NL3_JBUS0_1_DATA_MASK                 0xffull
 #define ROUTER_NL3_JBUS0_1_DATA_INPLACE (ROUTER_NL3_JBUS0_1_DATA_MASK << ROUTER_NL3_JBUS0_1_DATA_SHIFT)
 
 /*
- * PROM register RR_JBUS0_2. Offset and field positions read from the table;
- * role inferred from the names.
+ * PROM register RR_JBUS0_2. Name, offset, fields and access read from the
+ * table; role inferred from the names.
  */
-/* jbus0_2: rw64, reset unknown; SHub 1 PROM image 10.54: NUMAlink 3 router
- * register description table */
+/* jbus0_2: rw64, reset 0x0; SHub 1 PROM image 10.54: NUMAlink 3 router register
+ * description table */
 #define ROUTER_NL3_JBUS0_2_OFFSET                    0x210u /* established */
 #define ROUTER_NL3_JBUS0_2_DATA_SHIFT                0 /* established */
 #define ROUTER_NL3_JBUS0_2_DATA_MASK                 0xffull
 #define ROUTER_NL3_JBUS0_2_DATA_INPLACE (ROUTER_NL3_JBUS0_2_DATA_MASK << ROUTER_NL3_JBUS0_2_DATA_SHIFT)
 
 /*
- * PROM register RR_JBUS0_3. Offset and field positions read from the table;
- * role inferred from the names.
+ * PROM register RR_JBUS0_3. Name, offset, fields and access read from the
+ * table; role inferred from the names.
  */
-/* jbus0_3: rw64, reset unknown; SHub 1 PROM image 10.54: NUMAlink 3 router
- * register description table */
+/* jbus0_3: rw64, reset 0x0; SHub 1 PROM image 10.54: NUMAlink 3 router register
+ * description table */
 #define ROUTER_NL3_JBUS0_3_OFFSET                    0x218u /* established */
 #define ROUTER_NL3_JBUS0_3_DATA_SHIFT                0 /* established */
 #define ROUTER_NL3_JBUS0_3_DATA_MASK                 0xffull
 #define ROUTER_NL3_JBUS0_3_DATA_INPLACE (ROUTER_NL3_JBUS0_3_DATA_MASK << ROUTER_NL3_JBUS0_3_DATA_SHIFT)
 
 /*
- * PROM register RR_JBUS0_4. Offset and field positions read from the table;
- * role inferred from the names.
+ * PROM register RR_JBUS0_4. Name, offset, fields and access read from the
+ * table; role inferred from the names.
  */
-/* jbus0_4: rw64, reset unknown; SHub 1 PROM image 10.54: NUMAlink 3 router
- * register description table */
+/* jbus0_4: rw64, reset 0x0; SHub 1 PROM image 10.54: NUMAlink 3 router register
+ * description table */
 #define ROUTER_NL3_JBUS0_4_OFFSET                    0x220u /* established */
 #define ROUTER_NL3_JBUS0_4_DATA_SHIFT                0 /* established */
 #define ROUTER_NL3_JBUS0_4_DATA_MASK                 0xffull
 #define ROUTER_NL3_JBUS0_4_DATA_INPLACE (ROUTER_NL3_JBUS0_4_DATA_MASK << ROUTER_NL3_JBUS0_4_DATA_SHIFT)
 
 /*
- * PROM register RR_JBUS0_5. Offset and field positions read from the table;
- * role inferred from the names.
+ * PROM register RR_JBUS0_5. Name, offset, fields and access read from the
+ * table; role inferred from the names.
  */
-/* jbus0_5: rw64, reset unknown; SHub 1 PROM image 10.54: NUMAlink 3 router
- * register description table */
+/* jbus0_5: rw64, reset 0x0; SHub 1 PROM image 10.54: NUMAlink 3 router register
+ * description table */
 #define ROUTER_NL3_JBUS0_5_OFFSET                    0x228u /* established */
 #define ROUTER_NL3_JBUS0_5_DATA_SHIFT                0 /* established */
 #define ROUTER_NL3_JBUS0_5_DATA_MASK                 0xffull
 #define ROUTER_NL3_JBUS0_5_DATA_INPLACE (ROUTER_NL3_JBUS0_5_DATA_MASK << ROUTER_NL3_JBUS0_5_DATA_SHIFT)
 
 /*
- * PROM register RR_JBUS0_6. Offset and field positions read from the table;
- * role inferred from the names.
+ * PROM register RR_JBUS0_6. Name, offset, fields and access read from the
+ * table; role inferred from the names.
  */
-/* jbus0_6: rw64, reset unknown; SHub 1 PROM image 10.54: NUMAlink 3 router
- * register description table */
+/* jbus0_6: rw64, reset 0x0; SHub 1 PROM image 10.54: NUMAlink 3 router register
+ * description table */
 #define ROUTER_NL3_JBUS0_6_OFFSET                    0x230u /* established */
 #define ROUTER_NL3_JBUS0_6_DATA_SHIFT                0 /* established */
 #define ROUTER_NL3_JBUS0_6_DATA_MASK                 0xffull
 #define ROUTER_NL3_JBUS0_6_DATA_INPLACE (ROUTER_NL3_JBUS0_6_DATA_MASK << ROUTER_NL3_JBUS0_6_DATA_SHIFT)
 
 /*
- * PROM register RR_JBUS0_7. Offset and field positions read from the table;
- * role inferred from the names.
+ * PROM register RR_JBUS0_7. Name, offset, fields and access read from the
+ * table; role inferred from the names.
  */
-/* jbus0_7: rw64, reset unknown; SHub 1 PROM image 10.54: NUMAlink 3 router
- * register description table */
+/* jbus0_7: rw64, reset 0x0; SHub 1 PROM image 10.54: NUMAlink 3 router register
+ * description table */
 #define ROUTER_NL3_JBUS0_7_OFFSET                    0x238u /* established */
 #define ROUTER_NL3_JBUS0_7_DATA_SHIFT                0 /* established */
 #define ROUTER_NL3_JBUS0_7_DATA_MASK                 0xffull
 #define ROUTER_NL3_JBUS0_7_DATA_INPLACE (ROUTER_NL3_JBUS0_7_DATA_MASK << ROUTER_NL3_JBUS0_7_DATA_SHIFT)
 
 /*
- * PROM register RR_JBUS1_0. Offset and field positions read from the table;
- * role inferred from the names.
+ * PROM register RR_JBUS1_0. Name, offset, fields and access read from the
+ * table; role inferred from the names.
  */
-/* jbus1_0: rw64, reset unknown; SHub 1 PROM image 10.54: NUMAlink 3 router
- * register description table */
+/* jbus1_0: rw64, reset 0x0; SHub 1 PROM image 10.54: NUMAlink 3 router register
+ * description table */
 #define ROUTER_NL3_JBUS1_0_OFFSET                    0x240u /* established */
 #define ROUTER_NL3_JBUS1_0_DATA_SHIFT                0 /* established */
 #define ROUTER_NL3_JBUS1_0_DATA_MASK                 0xffull
 #define ROUTER_NL3_JBUS1_0_DATA_INPLACE (ROUTER_NL3_JBUS1_0_DATA_MASK << ROUTER_NL3_JBUS1_0_DATA_SHIFT)
 
 /*
- * PROM register RR_JBUS1_1. Offset and field positions read from the table;
- * role inferred from the names.
+ * PROM register RR_JBUS1_1. Name, offset, fields and access read from the
+ * table; role inferred from the names.
  */
-/* jbus1_1: rw64, reset unknown; SHub 1 PROM image 10.54: NUMAlink 3 router
- * register description table */
+/* jbus1_1: rw64, reset 0x0; SHub 1 PROM image 10.54: NUMAlink 3 router register
+ * description table */
 #define ROUTER_NL3_JBUS1_1_OFFSET                    0x248u /* established */
 #define ROUTER_NL3_JBUS1_1_DATA_SHIFT                0 /* established */
 #define ROUTER_NL3_JBUS1_1_DATA_MASK                 0xffull
 #define ROUTER_NL3_JBUS1_1_DATA_INPLACE (ROUTER_NL3_JBUS1_1_DATA_MASK << ROUTER_NL3_JBUS1_1_DATA_SHIFT)
 
 /*
- * PROM register RR_JBUS1_2. Offset and field positions read from the table;
- * role inferred from the names.
+ * PROM register RR_JBUS1_2. Name, offset, fields and access read from the
+ * table; role inferred from the names.
  */
-/* jbus1_2: rw64, reset unknown; SHub 1 PROM image 10.54: NUMAlink 3 router
- * register description table */
+/* jbus1_2: rw64, reset 0x0; SHub 1 PROM image 10.54: NUMAlink 3 router register
+ * description table */
 #define ROUTER_NL3_JBUS1_2_OFFSET                    0x250u /* established */
 #define ROUTER_NL3_JBUS1_2_DATA_SHIFT                0 /* established */
 #define ROUTER_NL3_JBUS1_2_DATA_MASK                 0xffull
 #define ROUTER_NL3_JBUS1_2_DATA_INPLACE (ROUTER_NL3_JBUS1_2_DATA_MASK << ROUTER_NL3_JBUS1_2_DATA_SHIFT)
 
 /*
- * PROM register RR_JBUS1_3. Offset and field positions read from the table;
- * role inferred from the names.
+ * PROM register RR_JBUS1_3. Name, offset, fields and access read from the
+ * table; role inferred from the names.
  */
-/* jbus1_3: rw64, reset unknown; SHub 1 PROM image 10.54: NUMAlink 3 router
- * register description table */
+/* jbus1_3: rw64, reset 0x0; SHub 1 PROM image 10.54: NUMAlink 3 router register
+ * description table */
 #define ROUTER_NL3_JBUS1_3_OFFSET                    0x258u /* established */
 #define ROUTER_NL3_JBUS1_3_DATA_SHIFT                0 /* established */
 #define ROUTER_NL3_JBUS1_3_DATA_MASK                 0xffull
 #define ROUTER_NL3_JBUS1_3_DATA_INPLACE (ROUTER_NL3_JBUS1_3_DATA_MASK << ROUTER_NL3_JBUS1_3_DATA_SHIFT)
 
 /*
- * PROM register RR_JBUS1_4. Offset and field positions read from the table;
- * role inferred from the names.
+ * PROM register RR_JBUS1_4. Name, offset, fields and access read from the
+ * table; role inferred from the names.
  */
-/* jbus1_4: rw64, reset unknown; SHub 1 PROM image 10.54: NUMAlink 3 router
- * register description table */
+/* jbus1_4: rw64, reset 0x0; SHub 1 PROM image 10.54: NUMAlink 3 router register
+ * description table */
 #define ROUTER_NL3_JBUS1_4_OFFSET                    0x260u /* established */
 #define ROUTER_NL3_JBUS1_4_DATA_SHIFT                0 /* established */
 #define ROUTER_NL3_JBUS1_4_DATA_MASK                 0xffull
 #define ROUTER_NL3_JBUS1_4_DATA_INPLACE (ROUTER_NL3_JBUS1_4_DATA_MASK << ROUTER_NL3_JBUS1_4_DATA_SHIFT)
 
 /*
- * PROM register RR_JBUS1_5. Offset and field positions read from the table;
- * role inferred from the names.
+ * PROM register RR_JBUS1_5. Name, offset, fields and access read from the
+ * table; role inferred from the names.
  */
-/* jbus1_5: rw64, reset unknown; SHub 1 PROM image 10.54: NUMAlink 3 router
- * register description table */
+/* jbus1_5: rw64, reset 0x0; SHub 1 PROM image 10.54: NUMAlink 3 router register
+ * description table */
 #define ROUTER_NL3_JBUS1_5_OFFSET                    0x268u /* established */
 #define ROUTER_NL3_JBUS1_5_DATA_SHIFT                0 /* established */
 #define ROUTER_NL3_JBUS1_5_DATA_MASK                 0xffull
 #define ROUTER_NL3_JBUS1_5_DATA_INPLACE (ROUTER_NL3_JBUS1_5_DATA_MASK << ROUTER_NL3_JBUS1_5_DATA_SHIFT)
 
 /*
- * PROM register RR_JBUS1_6. Offset and field positions read from the table;
- * role inferred from the names.
+ * PROM register RR_JBUS1_6. Name, offset, fields and access read from the
+ * table; role inferred from the names.
  */
-/* jbus1_6: rw64, reset unknown; SHub 1 PROM image 10.54: NUMAlink 3 router
- * register description table */
+/* jbus1_6: rw64, reset 0x0; SHub 1 PROM image 10.54: NUMAlink 3 router register
+ * description table */
 #define ROUTER_NL3_JBUS1_6_OFFSET                    0x270u /* established */
 #define ROUTER_NL3_JBUS1_6_DATA_SHIFT                0 /* established */
 #define ROUTER_NL3_JBUS1_6_DATA_MASK                 0xffull
 #define ROUTER_NL3_JBUS1_6_DATA_INPLACE (ROUTER_NL3_JBUS1_6_DATA_MASK << ROUTER_NL3_JBUS1_6_DATA_SHIFT)
 
 /*
- * PROM register RR_JBUS1_7. Offset and field positions read from the table;
- * role inferred from the names.
+ * PROM register RR_JBUS1_7. Name, offset, fields and access read from the
+ * table; role inferred from the names.
  */
-/* jbus1_7: rw64, reset unknown; SHub 1 PROM image 10.54: NUMAlink 3 router
- * register description table */
+/* jbus1_7: rw64, reset 0x0; SHub 1 PROM image 10.54: NUMAlink 3 router register
+ * description table */
 #define ROUTER_NL3_JBUS1_7_OFFSET                    0x278u /* established */
 #define ROUTER_NL3_JBUS1_7_DATA_SHIFT                0 /* established */
 #define ROUTER_NL3_JBUS1_7_DATA_MASK                 0xffull
 #define ROUTER_NL3_JBUS1_7_DATA_INPLACE (ROUTER_NL3_JBUS1_7_DATA_MASK << ROUTER_NL3_JBUS1_7_DATA_SHIFT)
 
 /*
- * PROM register RR_SCRATCH_REG0_WZ. Offset and field positions read from the
- * table; role inferred from the names.
+ * PROM register RR_SCRATCH_REG0_WZ. Name, offset, fields and access read from
+ * the table; role inferred from the names.
  */
-/* scratch_reg0_wz: rw64, reset unknown; SHub 1 PROM image 10.54: NUMAlink 3
- * router register description table */
+/* scratch_reg0_wz: rw64, reset 0x0; SHub 1 PROM image 10.54: NUMAlink 3 router
+ * register description table */
 #define ROUTER_NL3_SCRATCH_REG0_WZ_OFFSET            0x500u /* established */
 #define ROUTER_NL3_SCRATCH_REG0_WZ_SCRATCH_SHIFT     0 /* established */
 #define ROUTER_NL3_SCRATCH_REG0_WZ_SCRATCH_MASK      0xffffffffffffffffull
 #define ROUTER_NL3_SCRATCH_REG0_WZ_SCRATCH_INPLACE (ROUTER_NL3_SCRATCH_REG0_WZ_SCRATCH_MASK << ROUTER_NL3_SCRATCH_REG0_WZ_SCRATCH_SHIFT)
 
 /*
- * PROM register RR_SCRATCH_REG1_WZ. Offset and field positions read from the
- * table; role inferred from the names.
+ * PROM register RR_SCRATCH_REG1_WZ. Name, offset, fields and access read from
+ * the table; role inferred from the names. The description states no reset for
+ * it.
  */
 /* scratch_reg1_wz: rw64, reset unknown; SHub 1 PROM image 10.54: NUMAlink 3
  * router register description table */
@@ -614,8 +618,9 @@
 #define ROUTER_NL3_SCRATCH_REG1_WZ_SCRATCH_INPLACE (ROUTER_NL3_SCRATCH_REG1_WZ_SCRATCH_MASK << ROUTER_NL3_SCRATCH_REG1_WZ_SCRATCH_SHIFT)
 
 /*
- * PROM register RR_SCRATCH_REG2_WZ. Offset and field positions read from the
- * table; role inferred from the names.
+ * PROM register RR_SCRATCH_REG2_WZ. Name, offset, fields and access read from
+ * the table; role inferred from the names. The description states no reset for
+ * it.
  */
 /* scratch_reg2_wz: rw64, reset unknown; SHub 1 PROM image 10.54: NUMAlink 3
  * router register description table */
@@ -625,33 +630,33 @@
 #define ROUTER_NL3_SCRATCH_REG2_WZ_SCRATCH_INPLACE (ROUTER_NL3_SCRATCH_REG2_WZ_SCRATCH_MASK << ROUTER_NL3_SCRATCH_REG2_WZ_SCRATCH_SHIFT)
 
 /*
- * PROM register RR_SCRATCH_REG3_SZ. Offset and field positions read from the
- * table; role inferred from the names.
+ * PROM register RR_SCRATCH_REG3_SZ. Name, offset, fields and access read from
+ * the table; role inferred from the names.
  */
-/* scratch_reg3_sz: rw64, reset unknown; SHub 1 PROM image 10.54: NUMAlink 3
- * router register description table */
+/* scratch_reg3_sz: rw64, reset 0x0; SHub 1 PROM image 10.54: NUMAlink 3 router
+ * register description table */
 #define ROUTER_NL3_SCRATCH_REG3_SZ_OFFSET            0x518u /* established */
 #define ROUTER_NL3_SCRATCH_REG3_SZ_SCRATCH_SHIFT     0 /* established */
 #define ROUTER_NL3_SCRATCH_REG3_SZ_SCRATCH_MASK      0x1ull
 #define ROUTER_NL3_SCRATCH_REG3_SZ_SCRATCH_INPLACE (ROUTER_NL3_SCRATCH_REG3_SZ_SCRATCH_MASK << ROUTER_NL3_SCRATCH_REG3_SZ_SCRATCH_SHIFT)
 
 /*
- * PROM register RR_SCRATCH_REG4_SZ. Offset and field positions read from the
- * table; role inferred from the names.
+ * PROM register RR_SCRATCH_REG4_SZ. Name, offset, fields and access read from
+ * the table; role inferred from the names.
  */
-/* scratch_reg4_sz: rw64, reset unknown; SHub 1 PROM image 10.54: NUMAlink 3
- * router register description table */
+/* scratch_reg4_sz: rw64, reset 0x0; SHub 1 PROM image 10.54: NUMAlink 3 router
+ * register description table */
 #define ROUTER_NL3_SCRATCH_REG4_SZ_OFFSET            0x520u /* established */
 #define ROUTER_NL3_SCRATCH_REG4_SZ_SCRATCH_SHIFT     0 /* established */
 #define ROUTER_NL3_SCRATCH_REG4_SZ_SCRATCH_MASK      0x1ull
 #define ROUTER_NL3_SCRATCH_REG4_SZ_SCRATCH_INPLACE (ROUTER_NL3_SCRATCH_REG4_SZ_SCRATCH_MASK << ROUTER_NL3_SCRATCH_REG4_SZ_SCRATCH_SHIFT)
 
 /*
- * PROM register RR_VECTOR_HW_BAR. Offset and field positions read from the
+ * PROM register RR_VECTOR_HW_BAR. Name, offset, fields and access read from the
  * table; role inferred from the names.
  */
-/* vector_hw_bar: rw64, reset unknown; SHub 1 PROM image 10.54: NUMAlink 3
- * router register description table */
+/* vector_hw_bar: rw64, reset 0x0; SHub 1 PROM image 10.54: NUMAlink 3 router
+ * register description table */
 #define ROUTER_NL3_VECTOR_HW_BAR_OFFSET              0x8000u /* established */
 #define ROUTER_NL3_VECTOR_HW_BAR_TRANSMIT_SHIFT      27 /* established */
 #define ROUTER_NL3_VECTOR_HW_BAR_TRANSMIT_MASK       0x1ull
@@ -676,10 +681,10 @@
 #define ROUTER_NL3_VECTOR_HW_BAR_LEAF_COUNT_INPLACE (ROUTER_NL3_VECTOR_HW_BAR_LEAF_COUNT_MASK << ROUTER_NL3_VECTOR_HW_BAR_LEAF_COUNT_SHIFT)
 
 /*
- * PROM register RR_PORT_PARMS (one entry per port in the table). Offset and
- * field positions read from the table; role inferred from the names.
+ * PROM register RR_PORT_PARMS (one entry per port in the table). Name, offset,
+ * fields and access read from the table; role inferred from the names.
  */
-/* port_parms: rw64, space port, reset unknown; SHub 1 PROM image 10.54:
+/* port_parms: rw64, space port, reset 0xf001bf0; SHub 1 PROM image 10.54:
  * NUMAlink 3 router register description table */
 #define ROUTER_NL3_PORT_PARMS_OFFSET                 0x0u /* established */
 #define ROUTER_NL3_PORT_PARMS_MIP_RESET_ENABLE_SHIFT 29 /* established */
@@ -711,11 +716,11 @@
 #define ROUTER_NL3_PORT_PARMS_MAX_BURST_INPLACE (ROUTER_NL3_PORT_PARMS_MAX_BURST_MASK << ROUTER_NL3_PORT_PARMS_MAX_BURST_SHIFT)
 
 /*
- * PROM register RR_STATUS_ERROR (one entry per port in the table). Offset and
- * field positions read from the table; role inferred from the names.
+ * PROM register RR_STATUS_ERROR (one entry per port in the table). Name,
+ * offset, fields and access read from the table; role inferred from the names.
  */
-/* status_error: rw64, space port, reset unknown; SHub 1 PROM image 10.54:
- * NUMAlink 3 router register description table */
+/* status_error: rw64, space port, reset 0x0; SHub 1 PROM image 10.54: NUMAlink
+ * 3 router register description table */
 #define ROUTER_NL3_STATUS_ERROR_OFFSET               0x8u /* established */
 #define ROUTER_NL3_STATUS_ERROR_POWER_NOT_OK_SHIFT   38 /* established */
 #define ROUTER_NL3_STATUS_ERROR_POWER_NOT_OK_MASK    0x1ull
@@ -755,10 +760,12 @@
 #define ROUTER_NL3_STATUS_ERROR_SN_ERROR_COUNT_INPLACE (ROUTER_NL3_STATUS_ERROR_SN_ERROR_COUNT_MASK << ROUTER_NL3_STATUS_ERROR_SN_ERROR_COUNT_SHIFT)
 
 /*
- * PROM register RR_CHANNEL_TEST (one entry per port in the table). Offset and
- * field positions read from the table; role inferred from the names.
+ * PROM register RR_CHANNEL_TEST (one entry per port in the table). Name,
+ * offset, fields and access read from the table; role inferred from the names.
+ * The reset value leaves bits 49:49, 48:48, 47:28 as zero: the description
+ * states no reset for them.
  */
-/* channel_test: rw64, space port, reset unknown; SHub 1 PROM image 10.54:
+/* channel_test: rw64, space port, reset 0xa5fffff; SHub 1 PROM image 10.54:
  * NUMAlink 3 router register description table */
 #define ROUTER_NL3_CHANNEL_TEST_OFFSET               0x10u /* established */
 #define ROUTER_NL3_CHANNEL_TEST_TEST_ERR_CAPTURE_SHIFT 54 /* established */
@@ -787,11 +794,11 @@
 #define ROUTER_NL3_CHANNEL_TEST_TEST_SEED_INPLACE (ROUTER_NL3_CHANNEL_TEST_TEST_SEED_MASK << ROUTER_NL3_CHANNEL_TEST_TEST_SEED_SHIFT)
 
 /*
- * PROM register RR_RESET_MASK (one entry per port in the table). Offset and
- * field positions read from the table; role inferred from the names.
+ * PROM register RR_RESET_MASK (one entry per port in the table). Name, offset,
+ * fields and access read from the table; role inferred from the names.
  */
-/* reset_mask: rw64, space port, reset unknown; SHub 1 PROM image 10.54:
- * NUMAlink 3 router register description table */
+/* reset_mask: rw64, space port, reset 0xff; SHub 1 PROM image 10.54: NUMAlink 3
+ * router register description table */
 #define ROUTER_NL3_RESET_MASK_OFFSET                 0x18u /* established */
 #define ROUTER_NL3_RESET_MASK_P8_RESET_OK_SHIFT      7 /* established */
 #define ROUTER_NL3_RESET_MASK_P8_RESET_OK_MASK       0x1ull
@@ -819,11 +826,11 @@
 #define ROUTER_NL3_RESET_MASK_P1_RESET_OK_INPLACE (ROUTER_NL3_RESET_MASK_P1_RESET_OK_MASK << ROUTER_NL3_RESET_MASK_P1_RESET_OK_SHIFT)
 
 /*
- * PROM register RR_HISTOGRAM0 (one entry per port in the table). Offset and
- * field positions read from the table; role inferred from the names.
+ * PROM register RR_HISTOGRAM0 (one entry per port in the table). Name, offset,
+ * fields and access read from the table; role inferred from the names.
  */
-/* histogram0: rw64, space port, reset unknown; SHub 1 PROM image 10.54:
- * NUMAlink 3 router register description table */
+/* histogram0: rw64, space port, reset 0x0; SHub 1 PROM image 10.54: NUMAlink 3
+ * router register description table */
 #define ROUTER_NL3_HISTOGRAM0_OFFSET                 0x20u /* established */
 #define ROUTER_NL3_HISTOGRAM0_BUCKET3_SHIFT          32 /* established */
 #define ROUTER_NL3_HISTOGRAM0_BUCKET3_MASK           0xffffffffull
@@ -833,11 +840,11 @@
 #define ROUTER_NL3_HISTOGRAM0_BUCKET2_INPLACE (ROUTER_NL3_HISTOGRAM0_BUCKET2_MASK << ROUTER_NL3_HISTOGRAM0_BUCKET2_SHIFT)
 
 /*
- * PROM register RR_HISTOGRAM1 (one entry per port in the table). Offset and
- * field positions read from the table; role inferred from the names.
+ * PROM register RR_HISTOGRAM1 (one entry per port in the table). Name, offset,
+ * fields and access read from the table; role inferred from the names.
  */
-/* histogram1: rw64, space port, reset unknown; SHub 1 PROM image 10.54:
- * NUMAlink 3 router register description table */
+/* histogram1: rw64, space port, reset 0x0; SHub 1 PROM image 10.54: NUMAlink 3
+ * router register description table */
 #define ROUTER_NL3_HISTOGRAM1_OFFSET                 0x28u /* established */
 #define ROUTER_NL3_HISTOGRAM1_BUCKET1_SHIFT          32 /* established */
 #define ROUTER_NL3_HISTOGRAM1_BUCKET1_MASK           0xffffffffull
@@ -847,11 +854,11 @@
 #define ROUTER_NL3_HISTOGRAM1_BUCKET0_INPLACE (ROUTER_NL3_HISTOGRAM1_BUCKET0_MASK << ROUTER_NL3_HISTOGRAM1_BUCKET0_SHIFT)
 
 /*
- * PROM register RR_HISTOGRAM0_RC (one entry per port in the table). Offset and
- * field positions read from the table; role inferred from the names.
+ * PROM register RR_HISTOGRAM0_RC (one entry per port in the table). Name,
+ * offset, fields and access read from the table; role inferred from the names.
  */
-/* histogram0_rc: rw64, space port, reset unknown; SHub 1 PROM image 10.54:
- * NUMAlink 3 router register description table */
+/* histogram0_rc: rw64, space port, reset 0x0; SHub 1 PROM image 10.54: NUMAlink
+ * 3 router register description table */
 #define ROUTER_NL3_HISTOGRAM0_RC_OFFSET              0x30u /* established */
 #define ROUTER_NL3_HISTOGRAM0_RC_BUCKET3_SHIFT       32 /* established */
 #define ROUTER_NL3_HISTOGRAM0_RC_BUCKET3_MASK        0xffffffffull
@@ -861,11 +868,11 @@
 #define ROUTER_NL3_HISTOGRAM0_RC_BUCKET2_INPLACE (ROUTER_NL3_HISTOGRAM0_RC_BUCKET2_MASK << ROUTER_NL3_HISTOGRAM0_RC_BUCKET2_SHIFT)
 
 /*
- * PROM register RR_HISTOGRAM1_RC (one entry per port in the table). Offset and
- * field positions read from the table; role inferred from the names.
+ * PROM register RR_HISTOGRAM1_RC (one entry per port in the table). Name,
+ * offset, fields and access read from the table; role inferred from the names.
  */
-/* histogram1_rc: rw64, space port, reset unknown; SHub 1 PROM image 10.54:
- * NUMAlink 3 router register description table */
+/* histogram1_rc: rw64, space port, reset 0x0; SHub 1 PROM image 10.54: NUMAlink
+ * 3 router register description table */
 #define ROUTER_NL3_HISTOGRAM1_RC_OFFSET              0x38u /* established */
 #define ROUTER_NL3_HISTOGRAM1_RC_BUCKET3_SHIFT       32 /* established */
 #define ROUTER_NL3_HISTOGRAM1_RC_BUCKET3_MASK        0xffffffffull
@@ -875,11 +882,11 @@
 #define ROUTER_NL3_HISTOGRAM1_RC_BUCKET2_INPLACE (ROUTER_NL3_HISTOGRAM1_RC_BUCKET2_MASK << ROUTER_NL3_HISTOGRAM1_RC_BUCKET2_SHIFT)
 
 /*
- * PROM register RR_ERROR_CLEAR (one entry per port in the table). Offset and
- * field positions read from the table; role inferred from the names.
+ * PROM register RR_ERROR_CLEAR (one entry per port in the table). Name, offset,
+ * fields and access read from the table; role inferred from the names.
  */
-/* error_clear: rw64, space port, reset unknown; SHub 1 PROM image 10.54:
- * NUMAlink 3 router register description table */
+/* error_clear: rw64, space port, reset 0x0; SHub 1 PROM image 10.54: NUMAlink 3
+ * router register description table */
 #define ROUTER_NL3_ERROR_CLEAR_OFFSET                0x88u /* established */
 #define ROUTER_NL3_ERROR_CLEAR_POWER_OK_SHIFT        38 /* established */
 #define ROUTER_NL3_ERROR_CLEAR_POWER_OK_MASK         0x1ull
@@ -919,8 +926,9 @@
 #define ROUTER_NL3_ERROR_CLEAR_SN_ERROR_COUNT_INPLACE (ROUTER_NL3_ERROR_CLEAR_SN_ERROR_COUNT_MASK << ROUTER_NL3_ERROR_CLEAR_SN_ERROR_COUNT_SHIFT)
 
 /*
- * PROM register RR_GLOBAL_TABLE (one entry per port in the table). Offset and
- * field positions read from the table; role inferred from the names.
+ * PROM register RR_GLOBAL_TABLE (one entry per port in the table). Name,
+ * offset, fields and access read from the table; role inferred from the names.
+ * The description states no reset for it.
  */
 /* global_table: rw64, space port, reset unknown; SHub 1 PROM image 10.54:
  * NUMAlink 3 router register description table */
@@ -935,8 +943,9 @@
 #define ROUTER_NL3_GLOBAL_TABLE_GLOBAL_PORT_SELECT_INPLACE (ROUTER_NL3_GLOBAL_TABLE_GLOBAL_PORT_SELECT_MASK << ROUTER_NL3_GLOBAL_TABLE_GLOBAL_PORT_SELECT_SHIFT)
 
 /*
- * PROM register RR_LOCAL_TABLE (one entry per port in the table). Offset and
- * field positions read from the table; role inferred from the names.
+ * PROM register RR_LOCAL_TABLE (one entry per port in the table). Name, offset,
+ * fields and access read from the table; role inferred from the names. The
+ * description states no reset for it.
  */
 /* local_table: rw64, space port, reset unknown; SHub 1 PROM image 10.54:
  * NUMAlink 3 router register description table */

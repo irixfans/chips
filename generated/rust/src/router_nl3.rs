@@ -1,13 +1,13 @@
 // @generated from devices/router_nl3/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 81241f6d08d31b4ac3508bfd5a9b96050c077b5e460a44d343a96c885be37c94
+// input sha256 58946c9450c0405f8c9b9ea188b2152e33643aa1ac7c6ef1bad439c6e529a0c3
 // NUMAlink 3 router: chip-wide and per-port registers, as the SHub 1 PROM's table names them
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
 #![cfg_attr(rustfmt, rustfmt_skip)]
 
-/// PROM register RR_STATUS_REV_ID. Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_STATUS_REV_ID. Name, offset, fields and access read from the table; role inferred from the names. The reset value leaves bits 55:52 a (established)
 pub mod status_rev_id {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x0;
@@ -262,7 +262,7 @@ pub mod status_rev_id {
         }
     }
 }
-/// PROM register RR_PORT_RESET. Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_PORT_RESET. Name, offset, fields and access read from the table; role inferred from the names. (established)
 pub mod port_reset {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x8;
@@ -367,7 +367,7 @@ pub mod port_reset {
         }
     }
 }
-/// PROM register RR_PROTECTION_CONFIG. Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_PROTECTION_CONFIG. Name, offset, fields and access read from the table; role inferred from the names. (established)
 pub mod protection_config {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x10;
@@ -482,7 +482,7 @@ pub mod protection_config {
         }
     }
 }
-/// PROM register RR_GLOBAL_PORT_DEF. Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_GLOBAL_PORT_DEF. Name, offset, fields and access read from the table; role inferred from the names. (established)
 pub mod global_port_def {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x18;
@@ -547,7 +547,7 @@ pub mod global_port_def {
         }
     }
 }
-/// PROM register RR_GLOBAL_PARMS0. Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_GLOBAL_PARMS0. Name, offset, fields and access read from the table; role inferred from the names. (established)
 pub mod global_parms0 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x20;
@@ -702,7 +702,7 @@ pub mod global_parms0 {
         }
     }
 }
-/// PROM register RR_GLOBAL_PARMS1. Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_GLOBAL_PARMS1. Name, offset, fields and access read from the table; role inferred from the names. (established)
 pub mod global_parms1 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x28;
@@ -737,7 +737,7 @@ pub mod global_parms1 {
         }
     }
 }
-/// PROM register RR_DIAG_PARMS. Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_DIAG_PARMS. Name, offset, fields and access read from the table; role inferred from the names. (established)
 pub mod diag_parms {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x30;
@@ -802,7 +802,7 @@ pub mod diag_parms {
         }
     }
 }
-/// PROM register RR_DEBUG_ADDR. Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_DEBUG_ADDR. Name, offset, fields and access read from the table; role inferred from the names. The reset value leaves bits 25:10 as z (established)
 pub mod debug_addr {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x38;
@@ -827,7 +827,7 @@ pub mod debug_addr {
         }
     }
 }
-/// PROM register RR_LB_TO_L2. Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_LB_TO_L2. Name, offset, fields and access read from the table; role inferred from the names. (established)
 pub mod lb_to_l2 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x40;
@@ -852,7 +852,7 @@ pub mod lb_to_l2 {
         }
     }
 }
-/// PROM register RR_L2_TO_LB. Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_L2_TO_LB. Name, offset, fields and access read from the table; role inferred from the names. (established)
 pub mod l2_to_lb {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x48;
@@ -887,7 +887,7 @@ pub mod l2_to_lb {
         }
     }
 }
-/// PROM register RR_JBUS_CONTROL. Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_JBUS_CONTROL. Name, offset, fields and access read from the table; role inferred from the names. The reset value leaves bits 23:20 as (established)
 pub mod jbus_control {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x50;
@@ -932,7 +932,7 @@ pub mod jbus_control {
         }
     }
 }
-/// PROM register RR_SCRATCH_REG0. Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_SCRATCH_REG0. Name, offset, fields and access read from the table; role inferred from the names. (established)
 pub mod scratch_reg0 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x100;
@@ -947,7 +947,7 @@ pub mod scratch_reg0 {
         }
     }
 }
-/// PROM register RR_SCRATCH_REG1. Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_SCRATCH_REG1. Name, offset, fields and access read from the table; role inferred from the names. The description states no reset for  (established)
 pub mod scratch_reg1 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x108;
@@ -962,7 +962,7 @@ pub mod scratch_reg1 {
         }
     }
 }
-/// PROM register RR_SCRATCH_REG2. Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_SCRATCH_REG2. Name, offset, fields and access read from the table; role inferred from the names. The description states no reset for  (established)
 pub mod scratch_reg2 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x110;
@@ -977,7 +977,7 @@ pub mod scratch_reg2 {
         }
     }
 }
-/// PROM register RR_SCRATCH_REG3. Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_SCRATCH_REG3. Name, offset, fields and access read from the table; role inferred from the names. (established)
 pub mod scratch_reg3 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x118;
@@ -992,7 +992,7 @@ pub mod scratch_reg3 {
         }
     }
 }
-/// PROM register RR_SCRATCH_REG4. Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_SCRATCH_REG4. Name, offset, fields and access read from the table; role inferred from the names. (established)
 pub mod scratch_reg4 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x120;
@@ -1007,7 +1007,7 @@ pub mod scratch_reg4 {
         }
     }
 }
-/// PROM register RR_JBUS0_0. Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_JBUS0_0. Name, offset, fields and access read from the table; role inferred from the names. (established)
 pub mod jbus0_0 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x200;
@@ -1022,7 +1022,7 @@ pub mod jbus0_0 {
         }
     }
 }
-/// PROM register RR_JBUS0_1. Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_JBUS0_1. Name, offset, fields and access read from the table; role inferred from the names. (established)
 pub mod jbus0_1 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x208;
@@ -1037,7 +1037,7 @@ pub mod jbus0_1 {
         }
     }
 }
-/// PROM register RR_JBUS0_2. Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_JBUS0_2. Name, offset, fields and access read from the table; role inferred from the names. (established)
 pub mod jbus0_2 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x210;
@@ -1052,7 +1052,7 @@ pub mod jbus0_2 {
         }
     }
 }
-/// PROM register RR_JBUS0_3. Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_JBUS0_3. Name, offset, fields and access read from the table; role inferred from the names. (established)
 pub mod jbus0_3 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x218;
@@ -1067,7 +1067,7 @@ pub mod jbus0_3 {
         }
     }
 }
-/// PROM register RR_JBUS0_4. Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_JBUS0_4. Name, offset, fields and access read from the table; role inferred from the names. (established)
 pub mod jbus0_4 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x220;
@@ -1082,7 +1082,7 @@ pub mod jbus0_4 {
         }
     }
 }
-/// PROM register RR_JBUS0_5. Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_JBUS0_5. Name, offset, fields and access read from the table; role inferred from the names. (established)
 pub mod jbus0_5 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x228;
@@ -1097,7 +1097,7 @@ pub mod jbus0_5 {
         }
     }
 }
-/// PROM register RR_JBUS0_6. Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_JBUS0_6. Name, offset, fields and access read from the table; role inferred from the names. (established)
 pub mod jbus0_6 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x230;
@@ -1112,7 +1112,7 @@ pub mod jbus0_6 {
         }
     }
 }
-/// PROM register RR_JBUS0_7. Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_JBUS0_7. Name, offset, fields and access read from the table; role inferred from the names. (established)
 pub mod jbus0_7 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x238;
@@ -1127,7 +1127,7 @@ pub mod jbus0_7 {
         }
     }
 }
-/// PROM register RR_JBUS1_0. Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_JBUS1_0. Name, offset, fields and access read from the table; role inferred from the names. (established)
 pub mod jbus1_0 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x240;
@@ -1142,7 +1142,7 @@ pub mod jbus1_0 {
         }
     }
 }
-/// PROM register RR_JBUS1_1. Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_JBUS1_1. Name, offset, fields and access read from the table; role inferred from the names. (established)
 pub mod jbus1_1 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x248;
@@ -1157,7 +1157,7 @@ pub mod jbus1_1 {
         }
     }
 }
-/// PROM register RR_JBUS1_2. Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_JBUS1_2. Name, offset, fields and access read from the table; role inferred from the names. (established)
 pub mod jbus1_2 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x250;
@@ -1172,7 +1172,7 @@ pub mod jbus1_2 {
         }
     }
 }
-/// PROM register RR_JBUS1_3. Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_JBUS1_3. Name, offset, fields and access read from the table; role inferred from the names. (established)
 pub mod jbus1_3 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x258;
@@ -1187,7 +1187,7 @@ pub mod jbus1_3 {
         }
     }
 }
-/// PROM register RR_JBUS1_4. Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_JBUS1_4. Name, offset, fields and access read from the table; role inferred from the names. (established)
 pub mod jbus1_4 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x260;
@@ -1202,7 +1202,7 @@ pub mod jbus1_4 {
         }
     }
 }
-/// PROM register RR_JBUS1_5. Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_JBUS1_5. Name, offset, fields and access read from the table; role inferred from the names. (established)
 pub mod jbus1_5 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x268;
@@ -1217,7 +1217,7 @@ pub mod jbus1_5 {
         }
     }
 }
-/// PROM register RR_JBUS1_6. Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_JBUS1_6. Name, offset, fields and access read from the table; role inferred from the names. (established)
 pub mod jbus1_6 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x270;
@@ -1232,7 +1232,7 @@ pub mod jbus1_6 {
         }
     }
 }
-/// PROM register RR_JBUS1_7. Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_JBUS1_7. Name, offset, fields and access read from the table; role inferred from the names. (established)
 pub mod jbus1_7 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x278;
@@ -1247,7 +1247,7 @@ pub mod jbus1_7 {
         }
     }
 }
-/// PROM register RR_SCRATCH_REG0_WZ. Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_SCRATCH_REG0_WZ. Name, offset, fields and access read from the table; role inferred from the names. (established)
 pub mod scratch_reg0_wz {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x500;
@@ -1262,7 +1262,7 @@ pub mod scratch_reg0_wz {
         }
     }
 }
-/// PROM register RR_SCRATCH_REG1_WZ. Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_SCRATCH_REG1_WZ. Name, offset, fields and access read from the table; role inferred from the names. The description states no reset f (established)
 pub mod scratch_reg1_wz {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x508;
@@ -1277,7 +1277,7 @@ pub mod scratch_reg1_wz {
         }
     }
 }
-/// PROM register RR_SCRATCH_REG2_WZ. Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_SCRATCH_REG2_WZ. Name, offset, fields and access read from the table; role inferred from the names. The description states no reset f (established)
 pub mod scratch_reg2_wz {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x510;
@@ -1292,7 +1292,7 @@ pub mod scratch_reg2_wz {
         }
     }
 }
-/// PROM register RR_SCRATCH_REG3_SZ. Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_SCRATCH_REG3_SZ. Name, offset, fields and access read from the table; role inferred from the names. (established)
 pub mod scratch_reg3_sz {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x518;
@@ -1307,7 +1307,7 @@ pub mod scratch_reg3_sz {
         }
     }
 }
-/// PROM register RR_SCRATCH_REG4_SZ. Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_SCRATCH_REG4_SZ. Name, offset, fields and access read from the table; role inferred from the names. (established)
 pub mod scratch_reg4_sz {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x520;
@@ -1322,7 +1322,7 @@ pub mod scratch_reg4_sz {
         }
     }
 }
-/// PROM register RR_VECTOR_HW_BAR. Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_VECTOR_HW_BAR. Name, offset, fields and access read from the table; role inferred from the names. (established)
 pub mod vector_hw_bar {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x8000;
@@ -1397,7 +1397,7 @@ pub mod vector_hw_bar {
         }
     }
 }
-/// PROM register RR_PORT_PARMS (one entry per port in the table). Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_PORT_PARMS (one entry per port in the table). Name, offset, fields and access read from the table; role inferred from the names. (established)
 pub mod port_parms {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x0;
@@ -1492,7 +1492,7 @@ pub mod port_parms {
         }
     }
 }
-/// PROM register RR_STATUS_ERROR (one entry per port in the table). Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_STATUS_ERROR (one entry per port in the table). Name, offset, fields and access read from the table; role inferred from the names. (established)
 pub mod status_error {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x8;
@@ -1617,7 +1617,7 @@ pub mod status_error {
         }
     }
 }
-/// PROM register RR_CHANNEL_TEST (one entry per port in the table). Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_CHANNEL_TEST (one entry per port in the table). Name, offset, fields and access read from the table; role inferred from the names. Th (established)
 pub mod channel_test {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x10;
@@ -1702,7 +1702,7 @@ pub mod channel_test {
         }
     }
 }
-/// PROM register RR_RESET_MASK (one entry per port in the table). Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_RESET_MASK (one entry per port in the table). Name, offset, fields and access read from the table; role inferred from the names. (established)
 pub mod reset_mask {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x18;
@@ -1787,7 +1787,7 @@ pub mod reset_mask {
         }
     }
 }
-/// PROM register RR_HISTOGRAM0 (one entry per port in the table). Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_HISTOGRAM0 (one entry per port in the table). Name, offset, fields and access read from the table; role inferred from the names. (established)
 pub mod histogram0 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x20;
@@ -1812,7 +1812,7 @@ pub mod histogram0 {
         }
     }
 }
-/// PROM register RR_HISTOGRAM1 (one entry per port in the table). Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_HISTOGRAM1 (one entry per port in the table). Name, offset, fields and access read from the table; role inferred from the names. (established)
 pub mod histogram1 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x28;
@@ -1837,7 +1837,7 @@ pub mod histogram1 {
         }
     }
 }
-/// PROM register RR_HISTOGRAM0_RC (one entry per port in the table). Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_HISTOGRAM0_RC (one entry per port in the table). Name, offset, fields and access read from the table; role inferred from the names. (established)
 pub mod histogram0_rc {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x30;
@@ -1862,7 +1862,7 @@ pub mod histogram0_rc {
         }
     }
 }
-/// PROM register RR_HISTOGRAM1_RC (one entry per port in the table). Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_HISTOGRAM1_RC (one entry per port in the table). Name, offset, fields and access read from the table; role inferred from the names. (established)
 pub mod histogram1_rc {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x38;
@@ -1887,7 +1887,7 @@ pub mod histogram1_rc {
         }
     }
 }
-/// PROM register RR_ERROR_CLEAR (one entry per port in the table). Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_ERROR_CLEAR (one entry per port in the table). Name, offset, fields and access read from the table; role inferred from the names. (established)
 pub mod error_clear {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x88;
@@ -2012,7 +2012,7 @@ pub mod error_clear {
         }
     }
 }
-/// PROM register RR_GLOBAL_TABLE (one entry per port in the table). Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_GLOBAL_TABLE (one entry per port in the table). Name, offset, fields and access read from the table; role inferred from the names. Th (established)
 pub mod global_table {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x100;
@@ -2039,7 +2039,7 @@ pub mod global_table {
         }
     }
 }
-/// PROM register RR_LOCAL_TABLE (one entry per port in the table). Offset and field positions read from the table; role inferred from the names. (established)
+/// PROM register RR_LOCAL_TABLE (one entry per port in the table). Name, offset, fields and access read from the table; role inferred from the names. The (established)
 pub mod local_table {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x200;

@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "81241f6d08d31b4ac3508bfd5a9b96050c077b5e460a44d343a96c885be37c94",
+ "input_sha256": "58946c9450c0405f8c9b9ea188b2152e33643aa1ac7c6ef1bad439c6e529a0c3",
  "schema": "defs-flat/1",
  "source": "devices/router_nl3/registers.toml",
  "profile": "public",
@@ -11,12 +11,14 @@
    "kind": "register",
    "name": "status_rev_id",
    "offset": 0,
-   "access": "r",
+   "access": "rw",
    "width": 64,
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 318861385,
+   "ro": 72057529613418495,
+   "w1c": 64424509440,
    "grade": "established",
    "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
   },
@@ -250,12 +252,12 @@
    "kind": "register",
    "name": "port_reset",
    "offset": 8,
-   "access": "rw",
+   "access": "w",
    "width": 64,
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
   },
@@ -359,7 +361,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 255,
    "grade": "established",
    "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
   },
@@ -472,7 +474,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
   },
@@ -540,7 +542,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 132856188741089249,
    "grade": "established",
    "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
   },
@@ -689,7 +691,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 4294959104,
    "grade": "established",
    "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
   },
@@ -730,7 +732,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
   },
@@ -798,7 +800,8 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
+   "ro": 67107840,
    "grade": "established",
    "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
   },
@@ -830,7 +833,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
   },
@@ -862,7 +865,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
   },
@@ -903,7 +906,8 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 204832,
+   "ro": 15728640,
    "grade": "established",
    "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
   },
@@ -953,7 +957,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
   },
@@ -1022,7 +1026,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
   },
@@ -1045,7 +1049,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
   },
@@ -1068,7 +1072,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
   },
@@ -1091,7 +1095,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
   },
@@ -1114,7 +1118,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
   },
@@ -1137,7 +1141,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
   },
@@ -1160,7 +1164,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
   },
@@ -1183,7 +1187,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
   },
@@ -1206,7 +1210,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
   },
@@ -1229,7 +1233,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
   },
@@ -1252,7 +1256,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
   },
@@ -1275,7 +1279,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
   },
@@ -1298,7 +1302,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
   },
@@ -1321,7 +1325,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
   },
@@ -1344,7 +1348,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
   },
@@ -1367,7 +1371,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
   },
@@ -1390,7 +1394,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
   },
@@ -1413,7 +1417,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
   },
@@ -1436,7 +1440,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
   },
@@ -1505,7 +1509,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
   },
@@ -1528,7 +1532,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
   },
@@ -1551,7 +1555,8 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
+   "ro": 201326592,
    "grade": "established",
    "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
   },
@@ -1628,7 +1633,7 @@
    "count": 1,
    "stride": 8,
    "space": "port",
-   "reset": "unknown",
+   "reset": 251665392,
    "grade": "established",
    "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
   },
@@ -1723,7 +1728,8 @@
    "count": 1,
    "stride": 8,
    "space": "port",
-   "reset": "unknown",
+   "reset": 0,
+   "w1c": 549755813887,
    "grade": "established",
    "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
   },
@@ -1845,7 +1851,8 @@
    "count": 1,
    "stride": 8,
    "space": "port",
-   "reset": "unknown",
+   "reset": 174063615,
+   "ro": 1125899638407168,
    "grade": "established",
    "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
   },
@@ -1931,7 +1938,7 @@
    "count": 1,
    "stride": 8,
    "space": "port",
-   "reset": "unknown",
+   "reset": 255,
    "grade": "established",
    "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
   },
@@ -2017,7 +2024,8 @@
    "count": 1,
    "stride": 8,
    "space": "port",
-   "reset": "unknown",
+   "reset": 0,
+   "w1c": 18446744073709551615,
    "grade": "established",
    "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
   },
@@ -2049,7 +2057,8 @@
    "count": 1,
    "stride": 8,
    "space": "port",
-   "reset": "unknown",
+   "reset": 0,
+   "w1c": 18446744073709551615,
    "grade": "established",
    "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
   },
@@ -2081,7 +2090,7 @@
    "count": 1,
    "stride": 8,
    "space": "port",
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
   },
@@ -2113,7 +2122,7 @@
    "count": 1,
    "stride": 8,
    "space": "port",
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
   },
@@ -2145,7 +2154,9 @@
    "count": 1,
    "stride": 8,
    "space": "port",
-   "reset": "unknown",
+   "reset": 0,
+   "w1c": 274877906944,
+   "cor": 274877906943,
    "grade": "established",
    "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
   },

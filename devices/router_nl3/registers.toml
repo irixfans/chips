@@ -1,9 +1,9 @@
 unit = "router_nl3"
 prefix = "ROUTER_NL3"
 title = "NUMAlink 3 router: chip-wide and per-port registers, as the SHub 1 PROM's table names them"
-doc = "Register numbers, names and bit ranges come from the register description table for the NUMAlink 3 router in the SHub 1 PROM image (names with the prefix RR_, here without it). The table gives each register's number in the router's own register space, its name and its fields with bit positions and a small flags value. It states no reset values and no semantics, so every reset is unknown and roles are inferred from the names. Access is inferred: r where every field has flags 0 or 0x11, and for status_rev_id; rw otherwise. Width 64 is inferred: every number is a multiple of 8 and the SHub's own vector accesses are doublewords. Registers in the port space are offsets from a port block base, ((L+1) & 0xe) << 15 | ((L+1) & 1) << 11 for link L = 1 to 8; the table lists all eight copies with identical fields. 'established' means the name, number and bit range are read from that PROM table, not measured and not from a router document. The prose is in devices/router_nl3/README.md."
+doc = "Register numbers, names and bit ranges come from the register description table for the NUMAlink 3 router in the SHub 1 PROM image (names with the prefix RR_, here without it). The table gives each register's number in the router's own register space, its name and its fields with bit positions and a small access code. The Origin 3000 PROM 6.210 carries the same registers, offsets, fields and access modes, and adds a reset value per field; resets are read from it. Neither table states what a register does, so roles are inferred from the names. Access codes are the PROMs' own legend (R read-only, RC clears on read, WS special action on write, RW, RWC write one to clear, RWS special action on read or write, 1 hardwired one). Width 64 is inferred: every number is a multiple of 8 and the SHub's own vector accesses are doublewords. Registers in the port space are offsets from a port block base, ((L+1) & 0xe) << 15 | ((L+1) & 1) << 11 for link L = 1 to 8; the table lists all eight copies with identical fields. 'established' means the name, number and bit range are read from that PROM table, not measured and not from a router document. The prose is in devices/router_nl3/README.md."
 from = "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
-public_from = ["SHub 1 PROM image 10.54"]
+public_from = ["SHub 1 PROM image 10.54", "Origin 3000 PROM 6.210"]
 
 [spaces.port]
 unit = "byte"
@@ -17,211 +17,251 @@ GLOBAL_ENTRIES = { value = 16, grade = "established", from = "Linux v2.4 ia64 SN
 
 [registers.status_rev_id]
 offset = 0x0
-access = "r"
-width = 64
-grade = "established"
-reset = "unknown"
-doc = "PROM register RR_STATUS_REV_ID. Offset and field positions read from the table; role inferred from the names."
-
-[registers.status_rev_id.fields]
-in_port = { bits = [55, 52], grade = "established", doc = "Flags 0x0." }
-p8_link_working = { bits = [51, 51], grade = "established", doc = "Flags 0x0." }
-p8_reset_failed = { bits = [50, 50], grade = "established", doc = "Flags 0x0." }
-p7_link_working = { bits = [49, 49], grade = "established", doc = "Flags 0x0." }
-p7_reset_failed = { bits = [48, 48], grade = "established", doc = "Flags 0x0." }
-p6_link_working = { bits = [47, 47], grade = "established", doc = "Flags 0x0." }
-p6_reset_failed = { bits = [46, 46], grade = "established", doc = "Flags 0x0." }
-p5_link_working = { bits = [45, 45], grade = "established", doc = "Flags 0x0." }
-p5_reset_failed = { bits = [44, 44], grade = "established", doc = "Flags 0x0." }
-p4_link_working = { bits = [43, 43], grade = "established", doc = "Flags 0x0." }
-p4_reset_failed = { bits = [42, 42], grade = "established", doc = "Flags 0x0." }
-p3_link_working = { bits = [41, 41], grade = "established", doc = "Flags 0x0." }
-p3_reset_failed = { bits = [40, 40], grade = "established", doc = "Flags 0x0." }
-p2_link_working = { bits = [39, 39], grade = "established", doc = "Flags 0x0." }
-p2_reset_failed = { bits = [38, 38], grade = "established", doc = "Flags 0x0." }
-p1_link_working = { bits = [37, 37], grade = "established", doc = "Flags 0x0." }
-p1_reset_failed = { bits = [36, 36], grade = "established", doc = "Flags 0x0." }
-local_sideband_error = { bits = [35, 35], grade = "established", doc = "Flags 0xc." }
-local_stuck_error = { bits = [34, 34], grade = "established", doc = "Flags 0xc." }
-local_bad_direction = { bits = [33, 33], grade = "established", doc = "Flags 0xc." }
-local_tail_error = { bits = [32, 32], grade = "established", doc = "Flags 0xc." }
-chip_rev = { bits = [31, 28], grade = "established", doc = "Flags 0x0." }
-chip_id = { bits = [27, 12], grade = "established", doc = "Flags 0x0." }
-mfg_id = { bits = [11, 1], grade = "established", doc = "Flags 0x0." }
-force1 = { bits = [0, 0], grade = "established", doc = "Flags 0x11." }
-
-[registers.port_reset]
-offset = 0x8
 access = "rw"
 width = 64
 grade = "established"
-reset = "unknown"
-doc = "PROM register RR_PORT_RESET. Offset and field positions read from the table; role inferred from the names."
+reset = 0x13017049
+reset_grade = "established"
+reset_from = "Origin 3000 PROM 6.210 router register description table"
+ro = 0xfffff0ffffffff
+w1c = 0xf00000000
+cite = "Origin 3000 PROM 6.210 record 0, file offset 0x163ee8; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_STATUS_REV_ID. Name, offset, fields and access read from the table; role inferred from the names. The reset value leaves bits 55:52 as zero: the description states no reset for them."
+
+[registers.status_rev_id.fields]
+in_port = { bits = [55, 52], grade = "established", doc = "R: read-only." }
+p8_link_working = { bits = [51, 51], grade = "established", doc = "R: read-only." }
+p8_reset_failed = { bits = [50, 50], grade = "established", doc = "R: read-only." }
+p7_link_working = { bits = [49, 49], grade = "established", doc = "R: read-only." }
+p7_reset_failed = { bits = [48, 48], grade = "established", doc = "R: read-only." }
+p6_link_working = { bits = [47, 47], grade = "established", doc = "R: read-only." }
+p6_reset_failed = { bits = [46, 46], grade = "established", doc = "R: read-only." }
+p5_link_working = { bits = [45, 45], grade = "established", doc = "R: read-only." }
+p5_reset_failed = { bits = [44, 44], grade = "established", doc = "R: read-only." }
+p4_link_working = { bits = [43, 43], grade = "established", doc = "R: read-only." }
+p4_reset_failed = { bits = [42, 42], grade = "established", doc = "R: read-only." }
+p3_link_working = { bits = [41, 41], grade = "established", doc = "R: read-only." }
+p3_reset_failed = { bits = [40, 40], grade = "established", doc = "R: read-only." }
+p2_link_working = { bits = [39, 39], grade = "established", doc = "R: read-only." }
+p2_reset_failed = { bits = [38, 38], grade = "established", doc = "R: read-only." }
+p1_link_working = { bits = [37, 37], grade = "established", doc = "R: read-only." }
+p1_reset_failed = { bits = [36, 36], grade = "established", doc = "R: read-only." }
+local_sideband_error = { bits = [35, 35], grade = "established", doc = "RWC: write one to clear." }
+local_stuck_error = { bits = [34, 34], grade = "established", doc = "RWC: write one to clear." }
+local_bad_direction = { bits = [33, 33], grade = "established", doc = "RWC: write one to clear." }
+local_tail_error = { bits = [32, 32], grade = "established", doc = "RWC: write one to clear." }
+chip_rev = { bits = [31, 28], grade = "established", doc = "R: read-only." }
+chip_id = { bits = [27, 12], grade = "established", doc = "R: read-only." }
+mfg_id = { bits = [11, 1], grade = "established", doc = "R: read-only." }
+force1 = { bits = [0, 0], grade = "established", doc = "1: hardwired one." }
+
+[registers.port_reset]
+offset = 0x8
+access = "w"
+width = 64
+grade = "established"
+reset = 0x0
+reset_grade = "established"
+reset_from = "Origin 3000 PROM 6.210 router register description table"
+cite = "Origin 3000 PROM 6.210 record 1, file offset 0x163f00; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_PORT_RESET. Name, offset, fields and access read from the table; role inferred from the names."
 
 [registers.port_reset.fields]
-port_warm_reset = { bits = [9, 9], grade = "established", doc = "Flags 0x6." }
-p8_reset = { bits = [8, 8], grade = "established", doc = "Flags 0x6." }
-p7_reset = { bits = [7, 7], grade = "established", doc = "Flags 0x6." }
-p6_reset = { bits = [6, 6], grade = "established", doc = "Flags 0x6." }
-p5_reset = { bits = [5, 5], grade = "established", doc = "Flags 0x6." }
-p4_reset = { bits = [4, 4], grade = "established", doc = "Flags 0x6." }
-p3_reset = { bits = [3, 3], grade = "established", doc = "Flags 0x6." }
-p2_reset = { bits = [2, 2], grade = "established", doc = "Flags 0x6." }
-p1_reset = { bits = [1, 1], grade = "established", doc = "Flags 0x6." }
-local_block_reset = { bits = [0, 0], grade = "established", doc = "Flags 0x6." }
+port_warm_reset = { bits = [9, 9], grade = "established", doc = "WS: special action on write." }
+p8_reset = { bits = [8, 8], grade = "established", doc = "WS: special action on write." }
+p7_reset = { bits = [7, 7], grade = "established", doc = "WS: special action on write." }
+p6_reset = { bits = [6, 6], grade = "established", doc = "WS: special action on write." }
+p5_reset = { bits = [5, 5], grade = "established", doc = "WS: special action on write." }
+p4_reset = { bits = [4, 4], grade = "established", doc = "WS: special action on write." }
+p3_reset = { bits = [3, 3], grade = "established", doc = "WS: special action on write." }
+p2_reset = { bits = [2, 2], grade = "established", doc = "WS: special action on write." }
+p1_reset = { bits = [1, 1], grade = "established", doc = "WS: special action on write." }
+local_block_reset = { bits = [0, 0], grade = "established", doc = "WS: special action on write." }
 
 [registers.protection_config]
 offset = 0x10
 access = "rw"
 width = 64
 grade = "established"
-reset = "unknown"
-doc = "PROM register RR_PROTECTION_CONFIG. Offset and field positions read from the table; role inferred from the names."
+reset = 0xff
+reset_grade = "established"
+reset_from = "Origin 3000 PROM 6.210 router register description table"
+cite = "Origin 3000 PROM 6.210 record 2, file offset 0x163f18; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_PROTECTION_CONFIG. Name, offset, fields and access read from the table; role inferred from the names."
 
 [registers.protection_config.fields]
-dir_cmp_dis = { bits = [13, 13], grade = "established", doc = "Flags 0xb." }
-force_local_lut = { bits = [12, 12], grade = "established", doc = "Flags 0xb." }
-glob_id = { bits = [11, 8], grade = "established", doc = "Flags 0xb." }
-p8_reset_ok = { bits = [7, 7], grade = "established", doc = "Flags 0xb." }
-p7_reset_ok = { bits = [6, 6], grade = "established", doc = "Flags 0xb." }
-p6_reset_ok = { bits = [5, 5], grade = "established", doc = "Flags 0xb." }
-p5_reset_ok = { bits = [4, 4], grade = "established", doc = "Flags 0xb." }
-p4_reset_ok = { bits = [3, 3], grade = "established", doc = "Flags 0xb." }
-p3_reset_ok = { bits = [2, 2], grade = "established", doc = "Flags 0xb." }
-p2_reset_ok = { bits = [1, 1], grade = "established", doc = "Flags 0xb." }
-p1_reset_ok = { bits = [0, 0], grade = "established", doc = "Flags 0xb." }
+dir_cmp_dis = { bits = [13, 13], grade = "established", doc = "RW: read and write." }
+force_local_lut = { bits = [12, 12], grade = "established", doc = "RW: read and write." }
+glob_id = { bits = [11, 8], grade = "established", doc = "RW: read and write." }
+p8_reset_ok = { bits = [7, 7], grade = "established", doc = "RW: read and write." }
+p7_reset_ok = { bits = [6, 6], grade = "established", doc = "RW: read and write." }
+p6_reset_ok = { bits = [5, 5], grade = "established", doc = "RW: read and write." }
+p5_reset_ok = { bits = [4, 4], grade = "established", doc = "RW: read and write." }
+p4_reset_ok = { bits = [3, 3], grade = "established", doc = "RW: read and write." }
+p3_reset_ok = { bits = [2, 2], grade = "established", doc = "RW: read and write." }
+p2_reset_ok = { bits = [1, 1], grade = "established", doc = "RW: read and write." }
+p1_reset_ok = { bits = [0, 0], grade = "established", doc = "RW: read and write." }
 
 [registers.global_port_def]
 offset = 0x18
 access = "rw"
 width = 64
 grade = "established"
-reset = "unknown"
-doc = "PROM register RR_GLOBAL_PORT_DEF. Offset and field positions read from the table; role inferred from the names."
+reset = 0x0
+reset_grade = "established"
+reset_from = "Origin 3000 PROM 6.210 router register description table"
+cite = "Origin 3000 PROM 6.210 record 3, file offset 0x163f30; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_GLOBAL_PORT_DEF. Name, offset, fields and access read from the table; role inferred from the names."
 
 [registers.global_port_def.fields]
-mglbl_nhbr_id = { bits = [15, 12], grade = "established", doc = "Flags 0xb." }
-mglbl_nhbr_vld = { bits = [11, 11], grade = "established", doc = "Flags 0xb." }
-mglbl_nhbr_port = { bits = [10, 8], grade = "established", doc = "Flags 0xb." }
-pglbl_nhbr_id = { bits = [7, 4], grade = "established", doc = "Flags 0xb." }
-pglbl_nhbr_vld = { bits = [3, 3], grade = "established", doc = "Flags 0xb." }
-pglbl_hhbr_port = { bits = [2, 0], grade = "established", doc = "Flags 0xb." }
+mglbl_nhbr_id = { bits = [15, 12], grade = "established", doc = "RW: read and write." }
+mglbl_nhbr_vld = { bits = [11, 11], grade = "established", doc = "RW: read and write." }
+mglbl_nhbr_port = { bits = [10, 8], grade = "established", doc = "RW: read and write." }
+pglbl_nhbr_id = { bits = [7, 4], grade = "established", doc = "RW: read and write." }
+pglbl_nhbr_vld = { bits = [3, 3], grade = "established", doc = "RW: read and write." }
+pglbl_hhbr_port = { bits = [2, 0], grade = "established", doc = "RW: read and write." }
 
 [registers.global_parms0]
 offset = 0x20
 access = "rw"
 width = 64
 grade = "established"
-reset = "unknown"
-doc = "PROM register RR_GLOBAL_PARMS0. Offset and field positions read from the table; role inferred from the names."
+reset = 0x1d7fffff01ff7e1
+reset_grade = "established"
+reset_from = "Origin 3000 PROM 6.210 router register description table"
+cite = "Origin 3000 PROM 6.210 record 4, file offset 0x163f48; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_GLOBAL_PARMS0. Name, offset, fields and access read from the table; role inferred from the names."
 
 [registers.global_parms0.fields]
-arb_value = { bits = [56, 54], grade = "established", doc = "Flags 0xb." }
-rotate_arb = { bits = [53, 53], grade = "established", doc = "Flags 0xb." }
-fairness_en = { bits = [52, 52], grade = "established", doc = "Flags 0xb." }
-local_grant_timeout = { bits = [51, 40], grade = "established", doc = "Flags 0xb." }
-reserved = { bits = [39, 39], grade = "established", doc = "Flags 0xb." }
-dateline = { bits = [38, 38], grade = "established", doc = "Flags 0xb." }
-max_retry = { bits = [37, 28], grade = "established", doc = "Flags 0xb." }
-urgent_wrap = { bits = [27, 20], grade = "established", doc = "Flags 0xb." }
-deadlock_to_val = { bits = [19, 16], grade = "established", doc = "Flags 0xb." }
-age_urgent_val = { bits = [15, 12], grade = "established", doc = "Flags 0xb." }
-vch_sel_en = { bits = [11, 11], grade = "established", doc = "Flags 0xb." }
-local_urgent_to = { bits = [10, 9], grade = "established", doc = "Flags 0xb." }
-tail_to_val = { bits = [8, 5], grade = "established", doc = "Flags 0xb." }
-global_clock_sel = { bits = [4, 1], grade = "established", doc = "Flags 0xb." }
-bypass_enable = { bits = [0, 0], grade = "established", doc = "Flags 0xb." }
+arb_value = { bits = [56, 54], grade = "established", doc = "RW: read and write." }
+rotate_arb = { bits = [53, 53], grade = "established", doc = "RW: read and write." }
+fairness_en = { bits = [52, 52], grade = "established", doc = "RW: read and write." }
+local_grant_timeout = { bits = [51, 40], grade = "established", doc = "RW: read and write." }
+reserved = { bits = [39, 39], grade = "established", doc = "RW: read and write." }
+dateline = { bits = [38, 38], grade = "established", doc = "RW: read and write." }
+max_retry = { bits = [37, 28], grade = "established", doc = "RW: read and write." }
+urgent_wrap = { bits = [27, 20], grade = "established", doc = "RW: read and write." }
+deadlock_to_val = { bits = [19, 16], grade = "established", doc = "RW: read and write." }
+age_urgent_val = { bits = [15, 12], grade = "established", doc = "RW: read and write." }
+vch_sel_en = { bits = [11, 11], grade = "established", doc = "RW: read and write." }
+local_urgent_to = { bits = [10, 9], grade = "established", doc = "RW: read and write." }
+tail_to_val = { bits = [8, 5], grade = "established", doc = "RW: read and write." }
+global_clock_sel = { bits = [4, 1], grade = "established", doc = "RW: read and write." }
+bypass_enable = { bits = [0, 0], grade = "established", doc = "RW: read and write." }
 
 [registers.global_parms1]
 offset = 0x28
 access = "rw"
 width = 64
 grade = "established"
-reset = "unknown"
-doc = "PROM register RR_GLOBAL_PARMS1. Offset and field positions read from the table; role inferred from the names."
+reset = 0xffffe000
+reset_grade = "established"
+reset_from = "Origin 3000 PROM 6.210 router register description table"
+cite = "Origin 3000 PROM 6.210 record 5, file offset 0x163f60; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_GLOBAL_PARMS1. Name, offset, fields and access read from the table; role inferred from the names."
 
 [registers.global_parms1.fields]
-tail_to_wrap = { bits = [31, 12], grade = "established", doc = "Flags 0xb." }
-age_rate = { bits = [11, 8], grade = "established", doc = "Flags 0xb." }
-jtag_swstat = { bits = [7, 0], grade = "established", doc = "Flags 0xb." }
+tail_to_wrap = { bits = [31, 12], grade = "established", doc = "RW: read and write." }
+age_rate = { bits = [11, 8], grade = "established", doc = "RW: read and write." }
+jtag_swstat = { bits = [7, 0], grade = "established", doc = "RW: read and write." }
 
 [registers.diag_parms]
 offset = 0x30
 access = "rw"
 width = 64
 grade = "established"
-reset = "unknown"
-doc = "PROM register RR_DIAG_PARMS. Offset and field positions read from the table; role inferred from the names."
+reset = 0x0
+reset_grade = "established"
+reset_from = "Origin 3000 PROM 6.210 router register description table"
+cite = "Origin 3000 PROM 6.210 record 6, file offset 0x163f78; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_DIAG_PARMS. Name, offset, fields and access read from the table; role inferred from the names."
 
 [registers.diag_parms.fields]
-priority_counter_data = { bits = [21, 19], grade = "established", doc = "Flags 0xb." }
-force_priority_counter = { bits = [18, 18], grade = "established", doc = "Flags 0xb." }
-absolute_hist_mode = { bits = [17, 17], grade = "established", doc = "Flags 0xb." }
-port_reset_on_deadlock = { bits = [16, 16], grade = "established", doc = "Flags 0xb." }
-port_disable = { bits = [15, 8], grade = "established", doc = "Flags 0xb." }
-send_data_error = { bits = [7, 0], grade = "established", doc = "Flags 0xe." }
+priority_counter_data = { bits = [21, 19], grade = "established", doc = "RW: read and write." }
+force_priority_counter = { bits = [18, 18], grade = "established", doc = "RW: read and write." }
+absolute_hist_mode = { bits = [17, 17], grade = "established", doc = "RW: read and write." }
+port_reset_on_deadlock = { bits = [16, 16], grade = "established", doc = "RW: read and write." }
+port_disable = { bits = [15, 8], grade = "established", doc = "RW: read and write." }
+send_data_error = { bits = [7, 0], grade = "established", doc = "RWS: special action on read or write." }
 
 [registers.debug_addr]
 offset = 0x38
 access = "rw"
 width = 64
 grade = "established"
-reset = "unknown"
-doc = "PROM register RR_DEBUG_ADDR. Offset and field positions read from the table; role inferred from the names."
+reset = 0x0
+reset_grade = "established"
+reset_from = "Origin 3000 PROM 6.210 router register description table"
+ro = 0x3fffc00
+cite = "Origin 3000 PROM 6.210 record 7, file offset 0x163f90; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_DEBUG_ADDR. Name, offset, fields and access read from the table; role inferred from the names. The reset value leaves bits 25:10 as zero: the description states no reset for them."
 
 [registers.debug_addr.fields]
-debug_data = { bits = [25, 10], grade = "established", doc = "Flags 0x0." }
-debug_address = { bits = [9, 0], grade = "established", doc = "Flags 0xb." }
+debug_data = { bits = [25, 10], grade = "established", doc = "R: read-only." }
+debug_address = { bits = [9, 0], grade = "established", doc = "RW: read and write." }
 
 [registers.lb_to_l2]
 offset = 0x40
 access = "rw"
 width = 64
 grade = "established"
-reset = "unknown"
-doc = "PROM register RR_LB_TO_L2. Offset and field positions read from the table; role inferred from the names."
+reset = 0x0
+reset_grade = "established"
+reset_from = "Origin 3000 PROM 6.210 router register description table"
+cite = "Origin 3000 PROM 6.210 record 8, file offset 0x163fa8; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_LB_TO_L2. Name, offset, fields and access read from the table; role inferred from the names."
 
 [registers.lb_to_l2.fields]
-lb_data_valid = { bits = [32, 32], grade = "established", doc = "Flags 0xb." }
-data = { bits = [31, 0], grade = "established", doc = "Flags 0xb." }
+lb_data_valid = { bits = [32, 32], grade = "established", doc = "RW: read and write." }
+data = { bits = [31, 0], grade = "established", doc = "RW: read and write." }
 
 [registers.l2_to_lb]
 offset = 0x48
 access = "rw"
 width = 64
 grade = "established"
-reset = "unknown"
-doc = "PROM register RR_L2_TO_LB. Offset and field positions read from the table; role inferred from the names."
+reset = 0x0
+reset_grade = "established"
+reset_from = "Origin 3000 PROM 6.210 router register description table"
+cite = "Origin 3000 PROM 6.210 record 9, file offset 0x163fc0; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_L2_TO_LB. Name, offset, fields and access read from the table; role inferred from the names."
 
 [registers.l2_to_lb.fields]
-l2_data_valid = { bits = [33, 33], grade = "established", doc = "Flags 0xe." }
-sw_parity = { bits = [32, 32], grade = "established", doc = "Flags 0xe." }
-data = { bits = [31, 0], grade = "established", doc = "Flags 0xe." }
+l2_data_valid = { bits = [33, 33], grade = "established", doc = "RWS: special action on read or write." }
+sw_parity = { bits = [32, 32], grade = "established", doc = "RWS: special action on read or write." }
+data = { bits = [31, 0], grade = "established", doc = "RWS: special action on read or write." }
 
 [registers.jbus_control]
 offset = 0x50
 access = "rw"
 width = 64
 grade = "established"
-reset = "unknown"
-doc = "PROM register RR_JBUS_CONTROL. Offset and field positions read from the table; role inferred from the names."
+reset = 0x32020
+reset_grade = "established"
+reset_from = "Origin 3000 PROM 6.210 router register description table"
+ro = 0xf00000
+cite = "Origin 3000 PROM 6.210 record 10, file offset 0x163fd8; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_JBUS_CONTROL. Name, offset, fields and access read from the table; role inferred from the names. The reset value leaves bits 23:20 as zero: the description states no reset for them."
 
 [registers.jbus_control.fields]
-pos_bits = { bits = [23, 20], grade = "established", doc = "Flags 0x0." }
-rd_data_strobe = { bits = [19, 16], grade = "established", doc = "Flags 0xb." }
-we_oe_hold = { bits = [15, 8], grade = "established", doc = "Flags 0xb." }
-addr_setup_hold = { bits = [7, 0], grade = "established", doc = "Flags 0xb." }
+pos_bits = { bits = [23, 20], grade = "established", doc = "R: read-only." }
+rd_data_strobe = { bits = [19, 16], grade = "established", doc = "RW: read and write." }
+we_oe_hold = { bits = [15, 8], grade = "established", doc = "RW: read and write." }
+addr_setup_hold = { bits = [7, 0], grade = "established", doc = "RW: read and write." }
 
 [registers.scratch_reg0]
 offset = 0x100
 access = "rw"
 width = 64
 grade = "established"
-reset = "unknown"
-doc = "PROM register RR_SCRATCH_REG0. Offset and field positions read from the table; role inferred from the names."
+reset = 0x0
+reset_grade = "established"
+reset_from = "Origin 3000 PROM 6.210 router register description table"
+cite = "Origin 3000 PROM 6.210 record 11, file offset 0x163ff0; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_SCRATCH_REG0. Name, offset, fields and access read from the table; role inferred from the names."
 
 [registers.scratch_reg0.fields]
-scratch = { bits = [63, 0], grade = "established", doc = "Flags 0xb." }
+scratch = { bits = [63, 0], grade = "established", doc = "RW: read and write." }
 
 [registers.scratch_reg1]
 offset = 0x108
@@ -229,10 +269,11 @@ access = "rw"
 width = 64
 grade = "established"
 reset = "unknown"
-doc = "PROM register RR_SCRATCH_REG1. Offset and field positions read from the table; role inferred from the names."
+cite = "Origin 3000 PROM 6.210 record 12, file offset 0x164008; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_SCRATCH_REG1. Name, offset, fields and access read from the table; role inferred from the names. The description states no reset for it."
 
 [registers.scratch_reg1.fields]
-scratch = { bits = [63, 0], grade = "established", doc = "Flags 0xb." }
+scratch = { bits = [63, 0], grade = "established", doc = "RW: read and write." }
 
 [registers.scratch_reg2]
 offset = 0x110
@@ -240,219 +281,277 @@ access = "rw"
 width = 64
 grade = "established"
 reset = "unknown"
-doc = "PROM register RR_SCRATCH_REG2. Offset and field positions read from the table; role inferred from the names."
+cite = "Origin 3000 PROM 6.210 record 13, file offset 0x164020; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_SCRATCH_REG2. Name, offset, fields and access read from the table; role inferred from the names. The description states no reset for it."
 
 [registers.scratch_reg2.fields]
-scratch = { bits = [63, 0], grade = "established", doc = "Flags 0xb." }
+scratch = { bits = [63, 0], grade = "established", doc = "RW: read and write." }
 
 [registers.scratch_reg3]
 offset = 0x118
 access = "rw"
 width = 64
 grade = "established"
-reset = "unknown"
-doc = "PROM register RR_SCRATCH_REG3. Offset and field positions read from the table; role inferred from the names."
+reset = 0x0
+reset_grade = "established"
+reset_from = "Origin 3000 PROM 6.210 router register description table"
+cite = "Origin 3000 PROM 6.210 record 14, file offset 0x164038; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_SCRATCH_REG3. Name, offset, fields and access read from the table; role inferred from the names."
 
 [registers.scratch_reg3.fields]
-scratch = { bits = [0, 0], grade = "established", doc = "Flags 0xb." }
+scratch = { bits = [0, 0], grade = "established", doc = "RW: read and write." }
 
 [registers.scratch_reg4]
 offset = 0x120
 access = "rw"
 width = 64
 grade = "established"
-reset = "unknown"
-doc = "PROM register RR_SCRATCH_REG4. Offset and field positions read from the table; role inferred from the names."
+reset = 0x0
+reset_grade = "established"
+reset_from = "Origin 3000 PROM 6.210 router register description table"
+cite = "Origin 3000 PROM 6.210 record 15, file offset 0x164050; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_SCRATCH_REG4. Name, offset, fields and access read from the table; role inferred from the names."
 
 [registers.scratch_reg4.fields]
-scratch = { bits = [0, 0], grade = "established", doc = "Flags 0xb." }
+scratch = { bits = [0, 0], grade = "established", doc = "RW: read and write." }
 
 [registers.jbus0_0]
 offset = 0x200
 access = "rw"
 width = 64
 grade = "established"
-reset = "unknown"
-doc = "PROM register RR_JBUS0_0. Offset and field positions read from the table; role inferred from the names."
+reset = 0x0
+reset_grade = "established"
+reset_from = "Origin 3000 PROM 6.210 router register description table"
+cite = "Origin 3000 PROM 6.210 record 16, file offset 0x164068; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_JBUS0_0. Name, offset, fields and access read from the table; role inferred from the names."
 
 [registers.jbus0_0.fields]
-data = { bits = [7, 0], grade = "established", doc = "Flags 0xb." }
+data = { bits = [7, 0], grade = "established", doc = "RW: read and write." }
 
 [registers.jbus0_1]
 offset = 0x208
 access = "rw"
 width = 64
 grade = "established"
-reset = "unknown"
-doc = "PROM register RR_JBUS0_1. Offset and field positions read from the table; role inferred from the names."
+reset = 0x0
+reset_grade = "established"
+reset_from = "Origin 3000 PROM 6.210 router register description table"
+cite = "Origin 3000 PROM 6.210 record 17, file offset 0x164080; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_JBUS0_1. Name, offset, fields and access read from the table; role inferred from the names."
 
 [registers.jbus0_1.fields]
-data = { bits = [7, 0], grade = "established", doc = "Flags 0xb." }
+data = { bits = [7, 0], grade = "established", doc = "RW: read and write." }
 
 [registers.jbus0_2]
 offset = 0x210
 access = "rw"
 width = 64
 grade = "established"
-reset = "unknown"
-doc = "PROM register RR_JBUS0_2. Offset and field positions read from the table; role inferred from the names."
+reset = 0x0
+reset_grade = "established"
+reset_from = "Origin 3000 PROM 6.210 router register description table"
+cite = "Origin 3000 PROM 6.210 record 18, file offset 0x164098; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_JBUS0_2. Name, offset, fields and access read from the table; role inferred from the names."
 
 [registers.jbus0_2.fields]
-data = { bits = [7, 0], grade = "established", doc = "Flags 0xb." }
+data = { bits = [7, 0], grade = "established", doc = "RW: read and write." }
 
 [registers.jbus0_3]
 offset = 0x218
 access = "rw"
 width = 64
 grade = "established"
-reset = "unknown"
-doc = "PROM register RR_JBUS0_3. Offset and field positions read from the table; role inferred from the names."
+reset = 0x0
+reset_grade = "established"
+reset_from = "Origin 3000 PROM 6.210 router register description table"
+cite = "Origin 3000 PROM 6.210 record 19, file offset 0x1640b0; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_JBUS0_3. Name, offset, fields and access read from the table; role inferred from the names."
 
 [registers.jbus0_3.fields]
-data = { bits = [7, 0], grade = "established", doc = "Flags 0xb." }
+data = { bits = [7, 0], grade = "established", doc = "RW: read and write." }
 
 [registers.jbus0_4]
 offset = 0x220
 access = "rw"
 width = 64
 grade = "established"
-reset = "unknown"
-doc = "PROM register RR_JBUS0_4. Offset and field positions read from the table; role inferred from the names."
+reset = 0x0
+reset_grade = "established"
+reset_from = "Origin 3000 PROM 6.210 router register description table"
+cite = "Origin 3000 PROM 6.210 record 20, file offset 0x1640c8; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_JBUS0_4. Name, offset, fields and access read from the table; role inferred from the names."
 
 [registers.jbus0_4.fields]
-data = { bits = [7, 0], grade = "established", doc = "Flags 0xb." }
+data = { bits = [7, 0], grade = "established", doc = "RW: read and write." }
 
 [registers.jbus0_5]
 offset = 0x228
 access = "rw"
 width = 64
 grade = "established"
-reset = "unknown"
-doc = "PROM register RR_JBUS0_5. Offset and field positions read from the table; role inferred from the names."
+reset = 0x0
+reset_grade = "established"
+reset_from = "Origin 3000 PROM 6.210 router register description table"
+cite = "Origin 3000 PROM 6.210 record 21, file offset 0x1640e0; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_JBUS0_5. Name, offset, fields and access read from the table; role inferred from the names."
 
 [registers.jbus0_5.fields]
-data = { bits = [7, 0], grade = "established", doc = "Flags 0xb." }
+data = { bits = [7, 0], grade = "established", doc = "RW: read and write." }
 
 [registers.jbus0_6]
 offset = 0x230
 access = "rw"
 width = 64
 grade = "established"
-reset = "unknown"
-doc = "PROM register RR_JBUS0_6. Offset and field positions read from the table; role inferred from the names."
+reset = 0x0
+reset_grade = "established"
+reset_from = "Origin 3000 PROM 6.210 router register description table"
+cite = "Origin 3000 PROM 6.210 record 22, file offset 0x1640f8; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_JBUS0_6. Name, offset, fields and access read from the table; role inferred from the names."
 
 [registers.jbus0_6.fields]
-data = { bits = [7, 0], grade = "established", doc = "Flags 0xb." }
+data = { bits = [7, 0], grade = "established", doc = "RW: read and write." }
 
 [registers.jbus0_7]
 offset = 0x238
 access = "rw"
 width = 64
 grade = "established"
-reset = "unknown"
-doc = "PROM register RR_JBUS0_7. Offset and field positions read from the table; role inferred from the names."
+reset = 0x0
+reset_grade = "established"
+reset_from = "Origin 3000 PROM 6.210 router register description table"
+cite = "Origin 3000 PROM 6.210 record 23, file offset 0x164110; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_JBUS0_7. Name, offset, fields and access read from the table; role inferred from the names."
 
 [registers.jbus0_7.fields]
-data = { bits = [7, 0], grade = "established", doc = "Flags 0xb." }
+data = { bits = [7, 0], grade = "established", doc = "RW: read and write." }
 
 [registers.jbus1_0]
 offset = 0x240
 access = "rw"
 width = 64
 grade = "established"
-reset = "unknown"
-doc = "PROM register RR_JBUS1_0. Offset and field positions read from the table; role inferred from the names."
+reset = 0x0
+reset_grade = "established"
+reset_from = "Origin 3000 PROM 6.210 router register description table"
+cite = "Origin 3000 PROM 6.210 record 24, file offset 0x164128; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_JBUS1_0. Name, offset, fields and access read from the table; role inferred from the names."
 
 [registers.jbus1_0.fields]
-data = { bits = [7, 0], grade = "established", doc = "Flags 0xb." }
+data = { bits = [7, 0], grade = "established", doc = "RW: read and write." }
 
 [registers.jbus1_1]
 offset = 0x248
 access = "rw"
 width = 64
 grade = "established"
-reset = "unknown"
-doc = "PROM register RR_JBUS1_1. Offset and field positions read from the table; role inferred from the names."
+reset = 0x0
+reset_grade = "established"
+reset_from = "Origin 3000 PROM 6.210 router register description table"
+cite = "Origin 3000 PROM 6.210 record 25, file offset 0x164140; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_JBUS1_1. Name, offset, fields and access read from the table; role inferred from the names."
 
 [registers.jbus1_1.fields]
-data = { bits = [7, 0], grade = "established", doc = "Flags 0xb." }
+data = { bits = [7, 0], grade = "established", doc = "RW: read and write." }
 
 [registers.jbus1_2]
 offset = 0x250
 access = "rw"
 width = 64
 grade = "established"
-reset = "unknown"
-doc = "PROM register RR_JBUS1_2. Offset and field positions read from the table; role inferred from the names."
+reset = 0x0
+reset_grade = "established"
+reset_from = "Origin 3000 PROM 6.210 router register description table"
+cite = "Origin 3000 PROM 6.210 record 26, file offset 0x164158; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_JBUS1_2. Name, offset, fields and access read from the table; role inferred from the names."
 
 [registers.jbus1_2.fields]
-data = { bits = [7, 0], grade = "established", doc = "Flags 0xb." }
+data = { bits = [7, 0], grade = "established", doc = "RW: read and write." }
 
 [registers.jbus1_3]
 offset = 0x258
 access = "rw"
 width = 64
 grade = "established"
-reset = "unknown"
-doc = "PROM register RR_JBUS1_3. Offset and field positions read from the table; role inferred from the names."
+reset = 0x0
+reset_grade = "established"
+reset_from = "Origin 3000 PROM 6.210 router register description table"
+cite = "Origin 3000 PROM 6.210 record 27, file offset 0x164170; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_JBUS1_3. Name, offset, fields and access read from the table; role inferred from the names."
 
 [registers.jbus1_3.fields]
-data = { bits = [7, 0], grade = "established", doc = "Flags 0xb." }
+data = { bits = [7, 0], grade = "established", doc = "RW: read and write." }
 
 [registers.jbus1_4]
 offset = 0x260
 access = "rw"
 width = 64
 grade = "established"
-reset = "unknown"
-doc = "PROM register RR_JBUS1_4. Offset and field positions read from the table; role inferred from the names."
+reset = 0x0
+reset_grade = "established"
+reset_from = "Origin 3000 PROM 6.210 router register description table"
+cite = "Origin 3000 PROM 6.210 record 28, file offset 0x164188; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_JBUS1_4. Name, offset, fields and access read from the table; role inferred from the names."
 
 [registers.jbus1_4.fields]
-data = { bits = [7, 0], grade = "established", doc = "Flags 0xb." }
+data = { bits = [7, 0], grade = "established", doc = "RW: read and write." }
 
 [registers.jbus1_5]
 offset = 0x268
 access = "rw"
 width = 64
 grade = "established"
-reset = "unknown"
-doc = "PROM register RR_JBUS1_5. Offset and field positions read from the table; role inferred from the names."
+reset = 0x0
+reset_grade = "established"
+reset_from = "Origin 3000 PROM 6.210 router register description table"
+cite = "Origin 3000 PROM 6.210 record 29, file offset 0x1641a0; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_JBUS1_5. Name, offset, fields and access read from the table; role inferred from the names."
 
 [registers.jbus1_5.fields]
-data = { bits = [7, 0], grade = "established", doc = "Flags 0xb." }
+data = { bits = [7, 0], grade = "established", doc = "RW: read and write." }
 
 [registers.jbus1_6]
 offset = 0x270
 access = "rw"
 width = 64
 grade = "established"
-reset = "unknown"
-doc = "PROM register RR_JBUS1_6. Offset and field positions read from the table; role inferred from the names."
+reset = 0x0
+reset_grade = "established"
+reset_from = "Origin 3000 PROM 6.210 router register description table"
+cite = "Origin 3000 PROM 6.210 record 30, file offset 0x1641b8; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_JBUS1_6. Name, offset, fields and access read from the table; role inferred from the names."
 
 [registers.jbus1_6.fields]
-data = { bits = [7, 0], grade = "established", doc = "Flags 0xb." }
+data = { bits = [7, 0], grade = "established", doc = "RW: read and write." }
 
 [registers.jbus1_7]
 offset = 0x278
 access = "rw"
 width = 64
 grade = "established"
-reset = "unknown"
-doc = "PROM register RR_JBUS1_7. Offset and field positions read from the table; role inferred from the names."
+reset = 0x0
+reset_grade = "established"
+reset_from = "Origin 3000 PROM 6.210 router register description table"
+cite = "Origin 3000 PROM 6.210 record 31, file offset 0x1641d0; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_JBUS1_7. Name, offset, fields and access read from the table; role inferred from the names."
 
 [registers.jbus1_7.fields]
-data = { bits = [7, 0], grade = "established", doc = "Flags 0xb." }
+data = { bits = [7, 0], grade = "established", doc = "RW: read and write." }
 
 [registers.scratch_reg0_wz]
 offset = 0x500
 access = "rw"
 width = 64
 grade = "established"
-reset = "unknown"
-doc = "PROM register RR_SCRATCH_REG0_WZ. Offset and field positions read from the table; role inferred from the names."
+reset = 0x0
+reset_grade = "established"
+reset_from = "Origin 3000 PROM 6.210 router register description table"
+cite = "Origin 3000 PROM 6.210 record 32, file offset 0x1641e8; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_SCRATCH_REG0_WZ. Name, offset, fields and access read from the table; role inferred from the names."
 
 [registers.scratch_reg0_wz.fields]
-scratch = { bits = [63, 0], grade = "established", doc = "Flags 0xe." }
+scratch = { bits = [63, 0], grade = "established", doc = "RWS: special action on read or write." }
 
 [registers.scratch_reg1_wz]
 offset = 0x508
@@ -460,10 +559,11 @@ access = "rw"
 width = 64
 grade = "established"
 reset = "unknown"
-doc = "PROM register RR_SCRATCH_REG1_WZ. Offset and field positions read from the table; role inferred from the names."
+cite = "Origin 3000 PROM 6.210 record 33, file offset 0x164200; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_SCRATCH_REG1_WZ. Name, offset, fields and access read from the table; role inferred from the names. The description states no reset for it."
 
 [registers.scratch_reg1_wz.fields]
-scratch = { bits = [63, 0], grade = "established", doc = "Flags 0xe." }
+scratch = { bits = [63, 0], grade = "established", doc = "RWS: special action on read or write." }
 
 [registers.scratch_reg2_wz]
 offset = 0x510
@@ -471,49 +571,60 @@ access = "rw"
 width = 64
 grade = "established"
 reset = "unknown"
-doc = "PROM register RR_SCRATCH_REG2_WZ. Offset and field positions read from the table; role inferred from the names."
+cite = "Origin 3000 PROM 6.210 record 34, file offset 0x164218; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_SCRATCH_REG2_WZ. Name, offset, fields and access read from the table; role inferred from the names. The description states no reset for it."
 
 [registers.scratch_reg2_wz.fields]
-scratch = { bits = [63, 0], grade = "established", doc = "Flags 0xe." }
+scratch = { bits = [63, 0], grade = "established", doc = "RWS: special action on read or write." }
 
 [registers.scratch_reg3_sz]
 offset = 0x518
 access = "rw"
 width = 64
 grade = "established"
-reset = "unknown"
-doc = "PROM register RR_SCRATCH_REG3_SZ. Offset and field positions read from the table; role inferred from the names."
+reset = 0x0
+reset_grade = "established"
+reset_from = "Origin 3000 PROM 6.210 router register description table"
+cite = "Origin 3000 PROM 6.210 record 35, file offset 0x164230; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_SCRATCH_REG3_SZ. Name, offset, fields and access read from the table; role inferred from the names."
 
 [registers.scratch_reg3_sz.fields]
-scratch = { bits = [0, 0], grade = "established", doc = "Flags 0xe." }
+scratch = { bits = [0, 0], grade = "established", doc = "RWS: special action on read or write." }
 
 [registers.scratch_reg4_sz]
 offset = 0x520
 access = "rw"
 width = 64
 grade = "established"
-reset = "unknown"
-doc = "PROM register RR_SCRATCH_REG4_SZ. Offset and field positions read from the table; role inferred from the names."
+reset = 0x0
+reset_grade = "established"
+reset_from = "Origin 3000 PROM 6.210 router register description table"
+cite = "Origin 3000 PROM 6.210 record 36, file offset 0x164248; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_SCRATCH_REG4_SZ. Name, offset, fields and access read from the table; role inferred from the names."
 
 [registers.scratch_reg4_sz.fields]
-scratch = { bits = [0, 0], grade = "established", doc = "Flags 0xe." }
+scratch = { bits = [0, 0], grade = "established", doc = "RWS: special action on read or write." }
 
 [registers.vector_hw_bar]
 offset = 0x8000
 access = "rw"
 width = 64
 grade = "established"
-reset = "unknown"
-doc = "PROM register RR_VECTOR_HW_BAR. Offset and field positions read from the table; role inferred from the names."
+reset = 0x0
+reset_grade = "established"
+reset_from = "Origin 3000 PROM 6.210 router register description table"
+ro = 0xc000000
+cite = "Origin 3000 PROM 6.210 record 37, file offset 0x164260; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_VECTOR_HW_BAR. Name, offset, fields and access read from the table; role inferred from the names."
 
 [registers.vector_hw_bar.fields]
-transmit = { bits = [27, 27], grade = "established", doc = "Flags 0x0." }
-valid_config = { bits = [26, 26], grade = "established", doc = "Flags 0x0." }
-sequence = { bits = [25, 24], grade = "established", doc = "Flags 0xb." }
-leaf_state = { bits = [23, 18], grade = "established", doc = "Flags 0xb." }
-parent = { bits = [17, 14], grade = "established", doc = "Flags 0xb." }
-child_sel = { bits = [13, 6], grade = "established", doc = "Flags 0xb." }
-leaf_count = { bits = [5, 0], grade = "established", doc = "Flags 0xb." }
+transmit = { bits = [27, 27], grade = "established", doc = "R: read-only." }
+valid_config = { bits = [26, 26], grade = "established", doc = "R: read-only." }
+sequence = { bits = [25, 24], grade = "established", doc = "RW: read and write." }
+leaf_state = { bits = [23, 18], grade = "established", doc = "RW: read and write." }
+parent = { bits = [17, 14], grade = "established", doc = "RW: read and write." }
+child_sel = { bits = [13, 6], grade = "established", doc = "RW: read and write." }
+leaf_count = { bits = [5, 0], grade = "established", doc = "RW: read and write." }
 
 [registers.port_parms]
 offset = 0x0
@@ -521,19 +632,22 @@ access = "rw"
 width = 64
 space = "port"
 grade = "established"
-reset = "unknown"
-doc = "PROM register RR_PORT_PARMS (one entry per port in the table). Offset and field positions read from the table; role inferred from the names."
+reset = 0xf001bf0
+reset_grade = "established"
+reset_from = "Origin 3000 PROM 6.210 router register description table"
+cite = "Origin 3000 PROM 6.210 record 38, file offset 0x164278; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_PORT_PARMS (one entry per port in the table). Name, offset, fields and access read from the table; role inferred from the names."
 
 [registers.port_parms.fields]
-mip_reset_enable = { bits = [29, 29], grade = "established", doc = "Flags 0xb." }
-user_bar_req_enable = { bits = [28, 28], grade = "established", doc = "Flags 0xb." }
-out_port_deadlock_to = { bits = [27, 24], grade = "established", doc = "Flags 0xb." }
-port_mate = { bits = [23, 21], grade = "established", doc = "Flags 0xb." }
-hist_enable = { bits = [20, 20], grade = "established", doc = "Flags 0xb." }
-hist_sel = { bits = [19, 18], grade = "established", doc = "Flags 0xb." }
-damq_hist_vc_sel = { bits = [17, 16], grade = "established", doc = "Flags 0xb." }
-null_timeout = { bits = [15, 10], grade = "established", doc = "Flags 0xb." }
-max_burst = { bits = [9, 0], grade = "established", doc = "Flags 0xb." }
+mip_reset_enable = { bits = [29, 29], grade = "established", doc = "RW: read and write." }
+user_bar_req_enable = { bits = [28, 28], grade = "established", doc = "RW: read and write." }
+out_port_deadlock_to = { bits = [27, 24], grade = "established", doc = "RW: read and write." }
+port_mate = { bits = [23, 21], grade = "established", doc = "RW: read and write." }
+hist_enable = { bits = [20, 20], grade = "established", doc = "RW: read and write." }
+hist_sel = { bits = [19, 18], grade = "established", doc = "RW: read and write." }
+damq_hist_vc_sel = { bits = [17, 16], grade = "established", doc = "RW: read and write." }
+null_timeout = { bits = [15, 10], grade = "established", doc = "RW: read and write." }
+max_burst = { bits = [9, 0], grade = "established", doc = "RW: read and write." }
 
 [registers.status_error]
 offset = 0x8
@@ -541,22 +655,26 @@ access = "rw"
 width = 64
 space = "port"
 grade = "established"
-reset = "unknown"
-doc = "PROM register RR_STATUS_ERROR (one entry per port in the table). Offset and field positions read from the table; role inferred from the names."
+reset = 0x0
+reset_grade = "established"
+reset_from = "Origin 3000 PROM 6.210 router register description table"
+w1c = 0x7fffffffff
+cite = "Origin 3000 PROM 6.210 record 46, file offset 0x164338; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_STATUS_ERROR (one entry per port in the table). Name, offset, fields and access read from the table; role inferred from the names."
 
 [registers.status_error.fields]
-power_not_ok = { bits = [38, 38], grade = "established", doc = "Flags 0xc." }
-port_deadlock = { bits = [37, 37], grade = "established", doc = "Flags 0xc." }
-rcv_warm_reset = { bits = [36, 36], grade = "established", doc = "Flags 0xc." }
-rcv_link_reset = { bits = [35, 35], grade = "established", doc = "Flags 0xc." }
-retry_timeout = { bits = [34, 34], grade = "established", doc = "Flags 0xc." }
-fifo_overflow = { bits = [33, 33], grade = "established", doc = "Flags 0xc." }
-illegal_port = { bits = [32, 32], grade = "established", doc = "Flags 0xc." }
-deadlock_timeout = { bits = [31, 28], grade = "established", doc = "Flags 0xc." }
-receiver_tail_timeout = { bits = [27, 24], grade = "established", doc = "Flags 0xc." }
-retry_count = { bits = [23, 16], grade = "established", doc = "Flags 0xc." }
-cb_error_count = { bits = [15, 8], grade = "established", doc = "Flags 0xc." }
-sn_error_count = { bits = [7, 0], grade = "established", doc = "Flags 0xc." }
+power_not_ok = { bits = [38, 38], grade = "established", doc = "RWC: write one to clear." }
+port_deadlock = { bits = [37, 37], grade = "established", doc = "RWC: write one to clear." }
+rcv_warm_reset = { bits = [36, 36], grade = "established", doc = "RWC: write one to clear." }
+rcv_link_reset = { bits = [35, 35], grade = "established", doc = "RWC: write one to clear." }
+retry_timeout = { bits = [34, 34], grade = "established", doc = "RWC: write one to clear." }
+fifo_overflow = { bits = [33, 33], grade = "established", doc = "RWC: write one to clear." }
+illegal_port = { bits = [32, 32], grade = "established", doc = "RWC: write one to clear." }
+deadlock_timeout = { bits = [31, 28], grade = "established", doc = "RWC: write one to clear." }
+receiver_tail_timeout = { bits = [27, 24], grade = "established", doc = "RWC: write one to clear." }
+retry_count = { bits = [23, 16], grade = "established", doc = "RWC: write one to clear." }
+cb_error_count = { bits = [15, 8], grade = "established", doc = "RWC: write one to clear." }
+sn_error_count = { bits = [7, 0], grade = "established", doc = "RWC: write one to clear." }
 
 [registers.channel_test]
 offset = 0x10
@@ -564,18 +682,22 @@ access = "rw"
 width = 64
 space = "port"
 grade = "established"
-reset = "unknown"
-doc = "PROM register RR_CHANNEL_TEST (one entry per port in the table). Offset and field positions read from the table; role inferred from the names."
+reset = 0xa5fffff
+reset_grade = "established"
+reset_from = "Origin 3000 PROM 6.210 router register description table"
+ro = 0x3fffff0000000
+cite = "Origin 3000 PROM 6.210 record 54, file offset 0x1643f8; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_CHANNEL_TEST (one entry per port in the table). Name, offset, fields and access read from the table; role inferred from the names. The reset value leaves bits 49:49, 48:48, 47:28 as zero: the description states no reset for them."
 
 [registers.channel_test.fields]
-test_err_capture = { bits = [54, 54], grade = "established", doc = "Flags 0xb." }
-test_clear = { bits = [53, 53], grade = "established", doc = "Flags 0xe." }
-test_flit = { bits = [52, 50], grade = "established", doc = "Flags 0xb." }
-test_cb_err = { bits = [49, 49], grade = "established", doc = "Flags 0x0." }
-test_valid = { bits = [48, 48], grade = "established", doc = "Flags 0x0." }
-test_data = { bits = [47, 28], grade = "established", doc = "Flags 0x0." }
-test_mask = { bits = [27, 20], grade = "established", doc = "Flags 0xb." }
-test_seed = { bits = [19, 0], grade = "established", doc = "Flags 0xb." }
+test_err_capture = { bits = [54, 54], grade = "established", doc = "RW: read and write." }
+test_clear = { bits = [53, 53], grade = "established", doc = "RWS: special action on read or write." }
+test_flit = { bits = [52, 50], grade = "established", doc = "RW: read and write." }
+test_cb_err = { bits = [49, 49], grade = "established", doc = "R: read-only." }
+test_valid = { bits = [48, 48], grade = "established", doc = "R: read-only." }
+test_data = { bits = [47, 28], grade = "established", doc = "R: read-only." }
+test_mask = { bits = [27, 20], grade = "established", doc = "RW: read and write." }
+test_seed = { bits = [19, 0], grade = "established", doc = "RW: read and write." }
 
 [registers.reset_mask]
 offset = 0x18
@@ -583,18 +705,21 @@ access = "rw"
 width = 64
 space = "port"
 grade = "established"
-reset = "unknown"
-doc = "PROM register RR_RESET_MASK (one entry per port in the table). Offset and field positions read from the table; role inferred from the names."
+reset = 0xff
+reset_grade = "established"
+reset_from = "Origin 3000 PROM 6.210 router register description table"
+cite = "Origin 3000 PROM 6.210 record 62, file offset 0x1644b8; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_RESET_MASK (one entry per port in the table). Name, offset, fields and access read from the table; role inferred from the names."
 
 [registers.reset_mask.fields]
-p8_reset_ok = { bits = [7, 7], grade = "established", doc = "Flags 0xb." }
-p7_reset_ok = { bits = [6, 6], grade = "established", doc = "Flags 0xb." }
-p6_reset_ok = { bits = [5, 5], grade = "established", doc = "Flags 0xb." }
-p5_reset_ok = { bits = [4, 4], grade = "established", doc = "Flags 0xb." }
-p4_reset_ok = { bits = [3, 3], grade = "established", doc = "Flags 0xb." }
-p3_reset_ok = { bits = [2, 2], grade = "established", doc = "Flags 0xb." }
-p2_reset_ok = { bits = [1, 1], grade = "established", doc = "Flags 0xb." }
-p1_reset_ok = { bits = [0, 0], grade = "established", doc = "Flags 0xb." }
+p8_reset_ok = { bits = [7, 7], grade = "established", doc = "RW: read and write." }
+p7_reset_ok = { bits = [6, 6], grade = "established", doc = "RW: read and write." }
+p6_reset_ok = { bits = [5, 5], grade = "established", doc = "RW: read and write." }
+p5_reset_ok = { bits = [4, 4], grade = "established", doc = "RW: read and write." }
+p4_reset_ok = { bits = [3, 3], grade = "established", doc = "RW: read and write." }
+p3_reset_ok = { bits = [2, 2], grade = "established", doc = "RW: read and write." }
+p2_reset_ok = { bits = [1, 1], grade = "established", doc = "RW: read and write." }
+p1_reset_ok = { bits = [0, 0], grade = "established", doc = "RW: read and write." }
 
 [registers.histogram0]
 offset = 0x20
@@ -602,12 +727,16 @@ access = "rw"
 width = 64
 space = "port"
 grade = "established"
-reset = "unknown"
-doc = "PROM register RR_HISTOGRAM0 (one entry per port in the table). Offset and field positions read from the table; role inferred from the names."
+reset = 0x0
+reset_grade = "established"
+reset_from = "Origin 3000 PROM 6.210 router register description table"
+w1c = 0xffffffffffffffff
+cite = "Origin 3000 PROM 6.210 record 70, file offset 0x164578; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_HISTOGRAM0 (one entry per port in the table). Name, offset, fields and access read from the table; role inferred from the names."
 
 [registers.histogram0.fields]
-bucket3 = { bits = [63, 32], grade = "established", doc = "Flags 0xc." }
-bucket2 = { bits = [31, 0], grade = "established", doc = "Flags 0xc." }
+bucket3 = { bits = [63, 32], grade = "established", doc = "RWC: write one to clear." }
+bucket2 = { bits = [31, 0], grade = "established", doc = "RWC: write one to clear." }
 
 [registers.histogram1]
 offset = 0x28
@@ -615,12 +744,16 @@ access = "rw"
 width = 64
 space = "port"
 grade = "established"
-reset = "unknown"
-doc = "PROM register RR_HISTOGRAM1 (one entry per port in the table). Offset and field positions read from the table; role inferred from the names."
+reset = 0x0
+reset_grade = "established"
+reset_from = "Origin 3000 PROM 6.210 router register description table"
+w1c = 0xffffffffffffffff
+cite = "Origin 3000 PROM 6.210 record 78, file offset 0x164638; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_HISTOGRAM1 (one entry per port in the table). Name, offset, fields and access read from the table; role inferred from the names."
 
 [registers.histogram1.fields]
-bucket1 = { bits = [63, 32], grade = "established", doc = "Flags 0xc." }
-bucket0 = { bits = [31, 0], grade = "established", doc = "Flags 0xc." }
+bucket1 = { bits = [63, 32], grade = "established", doc = "RWC: write one to clear." }
+bucket0 = { bits = [31, 0], grade = "established", doc = "RWC: write one to clear." }
 
 [registers.histogram0_rc]
 offset = 0x30
@@ -628,12 +761,15 @@ access = "rw"
 width = 64
 space = "port"
 grade = "established"
-reset = "unknown"
-doc = "PROM register RR_HISTOGRAM0_RC (one entry per port in the table). Offset and field positions read from the table; role inferred from the names."
+reset = 0x0
+reset_grade = "established"
+reset_from = "Origin 3000 PROM 6.210 router register description table"
+cite = "Origin 3000 PROM 6.210 record 86, file offset 0x1646f8; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_HISTOGRAM0_RC (one entry per port in the table). Name, offset, fields and access read from the table; role inferred from the names."
 
 [registers.histogram0_rc.fields]
-bucket3 = { bits = [63, 32], grade = "established", doc = "Flags 0xe." }
-bucket2 = { bits = [31, 0], grade = "established", doc = "Flags 0xe." }
+bucket3 = { bits = [63, 32], grade = "established", doc = "RWS: special action on read or write." }
+bucket2 = { bits = [31, 0], grade = "established", doc = "RWS: special action on read or write." }
 
 [registers.histogram1_rc]
 offset = 0x38
@@ -641,12 +777,15 @@ access = "rw"
 width = 64
 space = "port"
 grade = "established"
-reset = "unknown"
-doc = "PROM register RR_HISTOGRAM1_RC (one entry per port in the table). Offset and field positions read from the table; role inferred from the names."
+reset = 0x0
+reset_grade = "established"
+reset_from = "Origin 3000 PROM 6.210 router register description table"
+cite = "Origin 3000 PROM 6.210 record 94, file offset 0x1647b8; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_HISTOGRAM1_RC (one entry per port in the table). Name, offset, fields and access read from the table; role inferred from the names."
 
 [registers.histogram1_rc.fields]
-bucket3 = { bits = [63, 32], grade = "established", doc = "Flags 0xe." }
-bucket2 = { bits = [31, 0], grade = "established", doc = "Flags 0xe." }
+bucket3 = { bits = [63, 32], grade = "established", doc = "RWS: special action on read or write." }
+bucket2 = { bits = [31, 0], grade = "established", doc = "RWS: special action on read or write." }
 
 [registers.error_clear]
 offset = 0x88
@@ -654,22 +793,27 @@ access = "rw"
 width = 64
 space = "port"
 grade = "established"
-reset = "unknown"
-doc = "PROM register RR_ERROR_CLEAR (one entry per port in the table). Offset and field positions read from the table; role inferred from the names."
+reset = 0x0
+reset_grade = "established"
+reset_from = "Origin 3000 PROM 6.210 router register description table"
+w1c = 0x4000000000
+cor = 0x3fffffffff
+cite = "Origin 3000 PROM 6.210 record 102, file offset 0x164878; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_ERROR_CLEAR (one entry per port in the table). Name, offset, fields and access read from the table; role inferred from the names."
 
 [registers.error_clear.fields]
-power_ok = { bits = [38, 38], grade = "established", doc = "Flags 0xc." }
-port_deadlock = { bits = [37, 37], grade = "established", doc = "Flags 0x2." }
-rcv_warm_reset = { bits = [36, 36], grade = "established", doc = "Flags 0x2." }
-rcv_link_reset = { bits = [35, 35], grade = "established", doc = "Flags 0x2." }
-retry_timeout = { bits = [34, 34], grade = "established", doc = "Flags 0x2." }
-fifo_overflow = { bits = [33, 33], grade = "established", doc = "Flags 0x2." }
-illegal_port = { bits = [32, 32], grade = "established", doc = "Flags 0x2." }
-deadlock_timeout = { bits = [31, 28], grade = "established", doc = "Flags 0x2." }
-receiver_tail_timeout = { bits = [27, 24], grade = "established", doc = "Flags 0x2." }
-retry_count = { bits = [23, 16], grade = "established", doc = "Flags 0x2." }
-cb_error_count = { bits = [15, 8], grade = "established", doc = "Flags 0x2." }
-sn_error_count = { bits = [7, 0], grade = "established", doc = "Flags 0x2." }
+power_ok = { bits = [38, 38], grade = "established", doc = "RWC: write one to clear." }
+port_deadlock = { bits = [37, 37], grade = "established", doc = "RC: clears on read." }
+rcv_warm_reset = { bits = [36, 36], grade = "established", doc = "RC: clears on read." }
+rcv_link_reset = { bits = [35, 35], grade = "established", doc = "RC: clears on read." }
+retry_timeout = { bits = [34, 34], grade = "established", doc = "RC: clears on read." }
+fifo_overflow = { bits = [33, 33], grade = "established", doc = "RC: clears on read." }
+illegal_port = { bits = [32, 32], grade = "established", doc = "RC: clears on read." }
+deadlock_timeout = { bits = [31, 28], grade = "established", doc = "RC: clears on read." }
+receiver_tail_timeout = { bits = [27, 24], grade = "established", doc = "RC: clears on read." }
+retry_count = { bits = [23, 16], grade = "established", doc = "RC: clears on read." }
+cb_error_count = { bits = [15, 8], grade = "established", doc = "RC: clears on read." }
+sn_error_count = { bits = [7, 0], grade = "established", doc = "RC: clears on read." }
 
 [registers.global_table]
 offset = 0x100
@@ -680,11 +824,12 @@ stride = 8
 space = "port"
 grade = "established"
 reset = "unknown"
-doc = "PROM register RR_GLOBAL_TABLE (one entry per port in the table). Offset and field positions read from the table; role inferred from the names."
+cite = "Origin 3000 PROM 6.210 record 110, file offset 0x164938; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_GLOBAL_TABLE (one entry per port in the table). Name, offset, fields and access read from the table; role inferred from the names. The description states no reset for it."
 
 [registers.global_table.fields]
-global_port_vch_lsb = { bits = [3, 3], grade = "established", doc = "Flags 0xb." }
-global_port_select = { bits = [2, 0], grade = "established", doc = "Flags 0xb." }
+global_port_vch_lsb = { bits = [3, 3], grade = "established", doc = "RW: read and write." }
+global_port_select = { bits = [2, 0], grade = "established", doc = "RW: read and write." }
 
 [registers.local_table]
 offset = 0x200
@@ -695,12 +840,13 @@ stride = 8
 space = "port"
 grade = "established"
 reset = "unknown"
-doc = "PROM register RR_LOCAL_TABLE (one entry per port in the table). Offset and field positions read from the table; role inferred from the names."
+cite = "Origin 3000 PROM 6.210 record 118, file offset 0x1649f8; SHub 1 PROM 10.54 table"
+doc = "PROM register RR_LOCAL_TABLE (one entry per port in the table). Name, offset, fields and access read from the table; role inferred from the names. The description states no reset for it."
 
 [registers.local_table.fields]
-minus_global_port_vch_lsb = { bits = [11, 11], grade = "established", doc = "Flags 0xb." }
-minus_global_port_select = { bits = [10, 8], grade = "established", doc = "Flags 0xb." }
-plus_global_port_vch_lsb = { bits = [7, 7], grade = "established", doc = "Flags 0xb." }
-plus_global_port_select = { bits = [6, 4], grade = "established", doc = "Flags 0xb." }
-local_port_vch_lsb = { bits = [3, 3], grade = "established", doc = "Flags 0xb." }
-local_port_select = { bits = [2, 0], grade = "established", doc = "Flags 0xb." }
+minus_global_port_vch_lsb = { bits = [11, 11], grade = "established", doc = "RW: read and write." }
+minus_global_port_select = { bits = [10, 8], grade = "established", doc = "RW: read and write." }
+plus_global_port_vch_lsb = { bits = [7, 7], grade = "established", doc = "RW: read and write." }
+plus_global_port_select = { bits = [6, 4], grade = "established", doc = "RW: read and write." }
+local_port_vch_lsb = { bits = [3, 3], grade = "established", doc = "RW: read and write." }
+local_port_select = { bits = [2, 0], grade = "established", doc = "RW: read and write." }
