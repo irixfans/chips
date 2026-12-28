@@ -39,7 +39,7 @@
 | [ds1685/](ds1685/README.md) | DS1685/DS1687 real-time clock and battery-backed RAM | Note: the Origin 200/2000 BaseIO does not carry a DS1685 or DS1687; its time-of-day part is a DS1386 or M48T35 on... |
 | [ds1742/](ds1742/README.md) | DS1742W nonvolatile timekeeping RAM (Fuel IP34 board) | Also called: DS1742, DS1742W-120, M48T35-class Timekeeper RAM (the family OpenBSD's constants call MK48T35), "the... |
 | [ds1744/](ds1744/README.md) | DS1744 nonvolatile timekeeping SRAM | Also called: DS1744P, DS1744W, the M48T35-class Timekeeper, "the IO9 NVRAM", "the IO9 clock", "the Origin 350, Onyx... |
-| [ds2502/](ds2502/README.md) | DS2502 one-wire identity part | Also called: DS2502, DS2502-class, "number in a can" (NIC), the 1-Wire or MicroLAN ID chip, "the O2 identity part"... |
+| [ds2502/](ds2502/README.md) | DS2502 one-wire identity part | Also called: DS2502, DS2502-class, "number in a can" (NIC), DS1982 (the name IRIX uses), the 1-Wire or MicroLAN ID... |
 | [dual-serial-pci-card/](dual-serial-pci-card/README.md) | Dual-serial PCI card (030-1657) | SGI's dual-serial PCI card carries one IOC3 wired for serial ports A and B and nothing else. |
 | [ecplp/](ecplp/README.md) | ECP parallel port (IRIX `ecplp` driver) | The IEEE 1284 parallel port on the SGI machines that have one: behind the IOC3's super-I/O window on the Octane... |
 | [emu10k2/](emu10k2/README.md) | Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`) | Also known as: Sound Blaster Audigy (the Creative card), Audigy, the "Iris Audio Processor: version EMU" in hinv... |

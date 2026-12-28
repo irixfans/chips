@@ -1,6 +1,6 @@
 # DS2502 one-wire identity part
 
-Also called: DS2502, DS2502-class, "number in a can" (NIC), the 1-Wire or MicroLAN ID chip, "the O2 identity part", "the Origin NIC" on IP35 boards that report family `0x09`.
+Also called: DS2502, DS2502-class, "number in a can" (NIC), DS1982 (the name IRIX uses), the 1-Wire or MicroLAN ID chip, "the O2 identity part", "the Origin NIC" on IP35 boards that report family `0x09`.
 
 The Maxim DS2502 is a 1-Wire add-only memory: a factory-lasered 64-bit ROM (family code, unique serial number and CRC),
 1024 bits of EPROM in four 32-byte pages, and 64 bits of status memory. Public O2 software reads the O2's Ethernet
@@ -104,7 +104,10 @@ Write Status are datasheet-only.
   for 1 to 15 us. A write-zero holds it low for at least 60 us, to the end of the slot. For a read, the part holds the
   line low to send a zero. The bit is valid within 1 us of the master's falling edge and stays valid for at least 14 us, to 15 us
   into the slot (Figure 11 and note 5, pages 19 and 22); the part then releases a zero 0 to 45 us later, 15 us typical (table,
-  page 21). The reset high interval must be at least 480 us. These are DS2502 limits, not measured O2 timing.
+  page 21). The part samples a write slot between 15 and 60 us after the falling edge (Figure 11), so a low under 15 us is a one
+  and a low of 60 us or more is a zero; a width between them has no defined result (**inferred** from that window).
+  The high time after a reset pulse must be at least 480 us before the next reset or command (note 4, page 22); before a
+  reset low the datasheet asks only for the ordinary recovery time (note 14). These are DS2502 limits, not measured O2 timing.
 - **ROM commands.** Read ROM (`0x33`) is valid only with one slave on the bus. Match ROM (`0x55`) followed by 64 bits
   selects one part, and a mismatch stays silent until the next reset. Skip ROM (`0xcc`) selects every slave. Search
   ROM (`0xf0`) enumerates the bus: for each ROM bit the master reads the bit, reads its complement and writes the
@@ -118,11 +121,28 @@ Write Status are datasheet-only.
     sends ones until a reset (datasheet page 11).
   - Read Status (`0xaa`): a CRC over the command and address, then the status bytes through byte 7 and a CRC over
     those bytes. Ones follow until a reset.
-  - Write Memory (`0x0f`) and Write Status (`0x55`) program the part. Programming takes a 12 V pulse of at least 10 mA
-    for 480 us on the bus, and it is outside the read-only contract here. The QEMU model also refuses both: it logs an
-    unimplemented-operation message and does not emulate programming, so a model part is read-only.
+  - Write Memory (`0x0f`) and Write Status (`0x55`) program the part ("Programming").
 - **CRC checks are the master's job.** The part does not stop a sequence when the master's CRC disagrees. A master
   that ignores a bad CRC carries on with bad data.
+
+## Programming
+
+**Established** (datasheet pages 11 to 13 and 17, and Figure 6 on page 8). Write Memory (`0x0f`) and Write Status
+(`0x55`) share one sequence, a byte at a time:
+
+1. The master sends the command, TA1, TA2 and a data byte. The byte goes into the scratchpad.
+2. The part returns a CRC-8 over those four bytes. A master that disagrees sends a reset.
+3. The master applies the program pulse (12 V, at least 10 mA, 480 us). The part copies the scratchpad into the
+   addressed byte of data or status memory, which can only clear bits.
+4. The master reads eight slots and gets the stored byte, the AND of the old and new values.
+5. After the last address of the field the flow chart ends at a reset. Otherwise the part increments the address,
+   loads its low byte into the CRC generator, and the master sends the next data byte. The part then returns a CRC-8
+   over that byte, seeded with the new low address byte, and the sequence repeats from the pulse.
+
+The part does not check any of the master's decisions. A write-protected page can still be read but not altered
+(page 5), so **inferred**: its verify byte is the old one. Status byte 7 is already `0x00` and stays so. Programming
+is outside what this page's machines do at boot: the O2 PROM, the IRIX readers and the Linux driver only read. The QEMU
+model refuses both commands, so its part is read-only.
 
 ## Open items
 
@@ -140,8 +160,8 @@ Write Status are datasheet-only.
   A failed read gives six `0xff` bytes. **Inferred:** a working O2 running this PROM carries such a part on that line.
 - **The specification differs.** Table 54 gives the Number-In-a-Can line its drive and sample bits, but the feature summary
   puts the system serial number and Ethernet address in a 56-bit silicon serial number inside the calendar clock module (printed
-  page 121). The stock PROM takes the Ethernet address from the one-wire part, not the clock. Whether the design changed after
-  the specification is **unknown**.
+  page 121). The stock PROM takes the Ethernet address from the one-wire part, not the clock. Why the two differ is **unknown**;
+  a later MACE specification revision or O2 board documentation would settle it.
 - **Where the part sits.** A photograph of one O2's PCI tray shows a chip marked `DALLAS DS2502` through a cut-out (Bukošek,
   *SGI O2 - Hardware Collection*, Library `photos/bukosek-o2/o2_ds2502_on_pci_tray.jpg`; **established** for that machine).
   NetBSD's comment says that on some machines the DS2502 that holds the serial and MAC is on the PCI riser board, and that
@@ -149,7 +169,9 @@ Write Status are datasheet-only.
 - **What a fitted part holds: unknown.** Would be settled by a published dump of a real O2's part read with its board
   revision.
 - **Operating systems read the firmware variable (established).** The Linux IP32 setup, OpenBSD and NetBSD's MACE driver take
-  the address from `eaddr`; none of them reads the part.
+  the address from `eaddr`; none of them reads the part. IRIX 6.5.7 defines the two NIC bits for IP32 (`ISA_NIC_DEASSERT`,
+  `ISA_NIC_DATA`), but its only IP32 uses of that register are the LEDs and the flash write enable, so the IRIX kernel
+  does not drive the line.
 - **Family code and serial.** The family code identifies a DS2502, not a board. No serial number or MAC address can be derived
   from it.
 - **MACE NIC line reset state.** Table 54 gives bit 2 a reset value of 0, which holds the line low after reset
@@ -260,12 +282,28 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 2968f71f4f19 on 2026-12-24: 2 gaps fixed, 6 hardware-only, 7 model approximations listed below.
+Last read at 9f23700ac9fd on 2026-12-28, against the QEMU model at `a92743acb4c0`: 4 gaps fixed (the programming sequence, the
+write-slot sampling window and reset high time, the IRIX IP32 kernel's use of the line, the description of the model),
+6 unknowns left, none of which stops an implementation.
 
-- Read addresses: the model masks the start address of Read Memory and Read Data with CRC to seven bits, where the page leaves read folding unknown.
-- Status reads: the model keeps the Read Status address as sent and returns ones past `0x0007`.
-- Status bytes 5 and 6: the model reads them as ones, the blank value the page infers.
-- Programming: the model refuses Write Memory and Write Status, so the part is read-only.
-- Family code: the O2 model reports `0x09` only, with no `0x89` variant.
-- Slot widths: the model accepts a one or read low under 24 us (60 us on the CPU-time clock, with other windows widened), where the datasheet limit is 15 us.
-- Reset: the model wants 480 us of high before a reset pulse and gives no presence after a later low of 960 us or more.
+Where the model differs from the part, and what the page gives for each:
+
+- Start addresses: the O2 model refuses a read that starts past data `0x007f` or status `0x0007`, logs it and returns
+  ones. The same device without its `strict-readonly-diagnostic` property masks Read Memory and Read Data with CRC
+  addresses to seven bits. The part's behaviour is unknown ("Open items").
+- Status bytes 5 and 6 are whatever the machine supplies; the part's blank value is inferred as ones ("Memory map").
+- Programming is refused; the sequence is under "Programming".
+- The O2 model reports family `0x09` only. `0x89` is a software-only second code ("Revision differences").
+- Slot widths: a low of 1 us to under 60 us is a one or a read, and 60 us to under 480 us a zero, wider than the part's
+  15 us and 120 us limits ("Protocol").
+- Reset: the model wants 480 us of high before a reset pulse, which the datasheet does not, and gives no presence after
+  a low of 960 us or more, where the datasheet does not say what the part does. Its presence pulse runs from 30 us to
+  240 us after release, inside the datasheet's limits at the start and as late as they allow at the end.
+
+Left unknown, and what would settle each:
+
+- Read address folding outside Write Memory, and what a read starting outside its field returns: a part measurement.
+- How a part answers a low far beyond 960 us: a logic-analyser capture of an O2 NIC line at power-on.
+- The pulse widths a real O2 puts on the wire: the same capture.
+- What a fitted O2's part holds: a published dump with its board revision.
+- Why the MACE specification puts the Ethernet address in the clock module: a later specification or board document.
