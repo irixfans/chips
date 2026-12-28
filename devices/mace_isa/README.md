@@ -2,7 +2,7 @@
 
 MACE ISA control block (peripheral controller sub-block 001): the ring base with the external reset, the miscellaneous control, the interrupt status and mask, the DP-RAM and the parallel port DMA channel. Offsets are from the block base (constant BASE). The serial port DMA pages of the same block are in mace_serial_dma.
 
-Also known as: MACE peripheral controller, MACE ISA interface, the peripheral ring base, MACE interrupt status and mask (`MACE_ISA_INT_STAT`, `perif.ctrl`), O2 LED and flash-write control, the parallel port DMA channel.
+Also known as: MACE peripheral controller, MACE ISA interface, the peripheral ring base, MACE interrupt status and mask (`MACE_ISA_INT_STAT`, `perif.ctrl`, the peripheral status register), IRIX's `ISA_RINGBASE`, `ISA_FLASH_NIC_REG`, `ISA_INT_STS_REG` and `ISA_INT_MSK_REG`, O2 LED and flash-write control, the parallel port DMA channel.
 
 Source: published MACE 2.0 I/O ASIC specification (printed pages 121 to 135, 147, 167, 170, 179 and 181), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers.
 
@@ -21,14 +21,14 @@ facts are software expectations from their public source.
   tables 91 and 92). Which register a given gap offset aliases is not printed (unknown; would be settled by reading a gap
   offset after writing distinct values to the registers, on a part).
 - DP-RAM (`0x2000` to `0x3ff8`, 1024 doublewords): PIO writes need miscellaneous control bit 6 (established, [mace] 122
-  and 124). Neither the 4.18 PROM nor IRIX was found to read or write it (inferred): no access or constant address in
-  `0x1f312000` to `0x1f313fff` appears in the census ([the MACE page](../mace/README.md)), in a rescan of `ecplp.o`,
-  `mace.o`, `kernel.o` and `ide.IP32` for `lui`/`ori` pairs, in the 6.5.22 `unix.IP32`, or in a constant-tracking trace
-  of the PROM's three segments, `ide.IP32` and `symmon.IP32`. The IRIX headers define the range and the enable bit, and
-  no IRIX source that uses them was found. A pointer built at run time would be missed. The specification's only other
-  DP-RAM text concerns the Ethernet block's own store (printed pages 84 and 86).
-  **Contents after reset: unknown.** The specification prints no reset value for the range, and no software was found
-  that reads it before writing it.
+  and 124). No shipped software was found to read or write it (inferred). The IRIX source defines `DP_RAM_BASE` and the
+  write-enable bit in its PROM self-test and diagnostic headers and uses neither (established). No access or constant
+  address in `0x1f312000` to `0x1f313fff` appears in the census ([the MACE page](../mace/README.md)), in a rescan of
+  `ecplp.o`, `mace.o`, `kernel.o` and `ide.IP32` for `lui`/`ori` pairs, in the 6.5.22 `unix.IP32`, or in a
+  constant-tracking trace of the PROM's three segments, `ide.IP32` and `symmon.IP32`. A pointer built at run time would
+  be missed. The specification's only other DP-RAM text concerns the Ethernet block's own store (printed pages 84 and
+  86). **Contents after reset: unknown**, and whether a read needs bit 6. The specification prints no reset value and no
+  software depends on either; a read of the range on a part before any write would settle both.
 
 ## Reset values
 
@@ -39,9 +39,14 @@ facts are software expectations from their public source.
 - Parallel DMA control and status: reset `0x4`, channel reset set, enable and direction clear; the two context
   registers reset to unspecified (printed X) (established, [mace] 132, tables 65 and 66). The diagnostic register
   resets to zero (established, [mace] 132, table 67).
+- IRIX's diagnostic monitor requires the same of a part: after setting channel reset, control bits 4:0 read `0x4` and
+  the diagnostic register's bits 13:0 read zero; after clearing reset control reads 0, and the direction and enable
+  bits read back as written (established from the IRIX diagnostic source; `ide.IP32` in 6.5.30 carries its failure
+  messages).
 - Interrupt status and mask: the specification prints no reset value for the mask, and status bits follow their
   sources (see Interrupts). Unknown: the mask reset value; the held specification's table 52 and interrupt table (printed pages 122 and 125) print
-  none, and it has no logic description to give it. A read of the mask before any software write on a real machine would settle it. Linux writes the
+  none, and it has no logic description to give it. A read of the mask before any software write on a real machine would settle it. IRIX's serial
+  loopback diagnostic writes it to zero before enabling its own bits (established, IRIX source). Linux writes the
   whole mask to zero at interrupt setup (established, `ip32-irq.c` `arch_init_irq`). IRIX 6.5.22 only read-modify-writes
   it (`mace_mask_enable`, `mace_mask_update` at `0x80033250`, the PS/2 and audio code; `mace_mask_write` at `0x800332ec`
   has no direct caller) and no constant-address mask access was found in the 4.18 PROM, so IRIX expects the bits it does
@@ -83,8 +88,14 @@ facts are software expectations from their public source.
   and unmasks by setting the mask bit; the others only mask (established, `ip32-irq.c`).
 - The keyboard and mouse poll flags (bits 10 and 12) exist so that the hard clock interrupt handler can service those
   ports without taking their interrupts; the specification's handler example tests them (established, [mace] 133 and
-  134, section 5.7.1). Whether the polls also raise the slot 5 group when unmasked is not stated (unknown; would be settled by reading the CRIME slot 5 source on a part with only a poll bit set and unmasked, both port interrupt enables clear); see
+  134, section 5.7.1). It calls them "unmasked non-interrupt" versions of the port requests (printed page 125), so
+  they are taken not to raise the slot 5 group (inferred). No shipped software unmasks them: the IRIX PS/2 driver
+  unmasks bits 9 and 11 only (`0xa00`) and Linux's `maceps2.c` requests the non-poll interrupts (established). See
   [mace_ps2](../mace_ps2/mace-ps2.md#interrupt-requests).
+- Whether a status bit whose mask bit is clear still reads its level is unknown. The specification does not say. An
+  IRIX source comment says the status changes when mask bits are cleared, and its dispatcher reads status once before
+  masking for that reason; Linux ANDs the status with its own copy of the mask, which fits either answer. A read of
+  status on a part with a source pending and its mask bit clear would settle it.
 - The per-source meanings and which block owns each: audio in [mace_audio](../mace_audio/mace-audio.md#interrupts),
   PS/2 in [mace_ps2](../mace_ps2/mace-ps2.md#interrupt-requests), serial in
   [mace_serial_dma](../mace_serial_dma/mace-serial-dma.md#interrupt-causes), timers in [mace_timer](../mace_timer/README.md).
@@ -102,6 +113,11 @@ facts are software expectations from their public source.
   must not cross a 4 KiB page, may be byte aligned on output and must be 64-byte aligned on input; each context
   interrupts separately when exhausted, and software chains contexts (established, [mace] 132 and 133, tables 65
   and 66). The engine supports the ECP1284 and EPP data phases only (established, [mace] 132).
+- IRIX and its parallel diagnostic put the processor's physical address of the buffer in the context (`kvtophys`,
+  `K1_TO_PHYS`), so for RAM in the first 256 MiB it lies below `0x10000000` (established, IRIX source). That the part
+  reaches RAM through those addresses is inferred.
+- Whether an all-zero context write, which the specification's example uses for an unused context, sets the context's
+  valid bit is unknown; reading `0x4010` after one on a part would settle it.
 - The parallel port cannot overflow or underflow: when the internal buffers are full or empty it ignores the
   external port's transfer requests until they drain, and an engine with no valid context idles until software
   supplies one (established, [mace] 133).
@@ -109,30 +125,35 @@ facts are software expectations from their public source.
 - Table 67 calls the diagnostic counter the bytes left in the current context. To compute the residue of an active
   context, IRIX `plp_dmaxfr` and Linux `parport_ip32_dma_stop` both add one to it (inferred from software that it reads as
   bytes left minus one), while IRIX `plp_tmout` (`0x11a0`) subtracts it unchanged from the length when it copies out
-  received data. Which the part does is unknown; a diagnostic read of a stalled transfer of known length would settle it.
+  received data. The counter is 12 bits wide, so it cannot hold the 4096 bytes of a full context, which also favours
+  left minus one (inferred). Which the part does is unknown; a diagnostic read of a stalled transfer of known length
+  would settle it.
 - What clears status bits 17 and 18 (context A and B exhausted): a write of that context or a channel reset
   (inferred), probably neither a status load nor DMA disable (inferred). The bits are read-only (printed page 125),
   and the parallel pages (132 and 133) state no clearing rule. The write-one rule on printed page 72 belongs to the
   Ethernet status register and the read-clear rule on page 36 to the video channel status register. What the IRIX driver
   depends on, and what a model may do, is in
   [the parallel port page](../ecplp/README.md#what-takes-a-done-bit-down).
-- After a context reset, the first context software writes is A (**established from software**, not from the
-  specification). `plp_reset_dmacntxts` (`ecplp.o` `0x2300`) sets the next and the current context index to 0; the
-  enable does not reset the index. In both directions `plp_io` (`0x15ac`) sets the DMA enable bit before it calls
-  `plp_dmaxfr`, which writes context A at
-  `0xbf314000`, then B at `0xbf314008`, alternating. The specification's example (printed pages 134 and 135) writes A
-  and B before setting the enable bit. Unknown: which context the engine takes first when both are valid; a capture of
-  the first context transferred on a part would settle it.
+- After a channel reset the engine takes context A first, as software expects. Linux resets the channel, writes A
+  then B with enable clear and then sets enable, output only, so an engine that began with B would send the two chunks
+  swapped (established from software, `parport_ip32.c` `parport_ip32_dma_start`). The specification's example writes A
+  then B before enabling (printed pages 134 and 135). IRIX sets both next-fill and expected context to A in
+  `plp_reset_dmacntxts` (`ecplp.o` `0x2300`) and `plp_io` (`0x15ac`) enables before `plp_dmaxfr` writes A at
+  `0xbf314000`, then B at `0xbf314008`, alternating (established). Without a reset, the engine is taken to run
+  contexts in the order written ([parallel port page](../ecplp/README.md#order-after-a-channel-reset), inferred).
 
 ## Byte order
 
 - The bus is big-endian only (established, [mace] 170, section 10.1.1.1). Registers are 64-bit words.
+- Parallel DMA carries bytes in address order, the byte at the context's base first: IRIX and Linux hand their buffers
+  to it unswapped (established from software).
 - The ISA registers behind the Super I/O are 8-bit, one per 256-byte slice (established, [mace] 133; see [mace_isa_ext](../mace_isa_ext/README.md)).
 
 ## Error behaviour
 
 - Memory errors during parallel and serial DMA are reported as read-only status bits (19, 23, 29) and are fatal: DMA
-  stops (established, [mace] 125). See the serial block for recovery.
+  stops (established, [mace] 125). See the serial block for recovery. For the parallel channel, IRIX resets the
+  contexts on bit 19 (`plpintr`, established), so channel reset is taken to clear it (inferred).
 - The miscellaneous register's flash write enable sends writes to a bit bucket when clear (established, [mace] 124),
   and the flash interface accepts single-byte writes only; reads may be one to eight bytes (established, [mace] 133).
 - The specification defines only 64-bit access ([mace] 122). Shipped software also uses 4-byte accesses to the ring base
@@ -158,7 +179,9 @@ facts are software expectations from their public source.
   and `ide.IP32`'s 64-bit access helpers (inferred: the census and the trace follow constant addresses, so a pointer
   taken from a record at run time would be missed). The byte-wide external window is on
   [its own page](../mace_isa_ext/README.md#byte-order). What a byte or halfword access to an internal register does is
-  unknown.
+  unknown; one on a part, with the register read back as 64 bits, would settle it. The IRIX PROM self-test header also
+  names the low words of status and mask (`0xbf310014`, `0xbf31001c`), and no code uses those names (established, IRIX
+  source).
 - The status table types bits other than 16, 22 and 28 read-only ([mace] 125), so a write should not change them
   (inferred). IRIX `plpintr` and Linux's edge-source acknowledge write the whole word back with one bit cleared, so both
   expect the other bits' read values to be harmless to write and a written zero to clear bit 16 (inferred from software,
@@ -175,11 +198,15 @@ facts are software expectations from their public source.
 
 - The specification (revision 2.0) has no ISA revision notes and its bug list is for the PCI host bridge only
   (established, [mace] 167).
-- IRIX tests bit 4 of the ring-base register as a revision flag for its PS/2 driver, and `ide.IP32` tests the same bit
-  (`0xa00ff60c`); the bit is reserved in the specification (established; see
-  [mace_ps2](../mace_ps2/mace-ps2.md#revision-differences)).
-- Unknown: whether anything else in this block differs between MACE 1.0 and 2.0; would be settled by the MACE 1.0
-  specification (not held).
+- Ring-base bit 4 is IRIX's MACE revision flag in this block: clear is revision 1, set is revision 2 (established,
+  IRIX source: the standalone and kernel PS/2 drivers). The one behaviour that follows from it is the PS/2 reply
+  framing: with the bit clear, polled replies arrive shifted and the driver shifts them back (see
+  [mace_ps2](../mace_ps2/mace-ps2.md#revision-differences); `ide.IP32` tests the same bit at `0xa00ff60c`). No other
+  IRIX use of the bit was found.
+- The 2.0 specification's table has the bit reserved, reading zero ([mace] 123), against software that expects a
+  revision 2 part to read it set. What a fitted O2 reads is unknown; a read of the ring base on one would settle it.
+- Whether anything else in this block differs between MACE 1.0 and 2.0 is unknown; the MACE 1.0 specification (not
+  held) would settle it.
 
 ## Software expectations
 
@@ -213,12 +240,12 @@ facts are software expectations from their public source.
 ## Errata and driver workarounds
 
 - None in the specification for this block (established, [mace] 167 lists host-bridge bugs only).
-- IRIX reads ring-base bit 4 as a revision flag (see above).
-- In the output path `ecplp.o` can wait between setting the enable bit and writing the first context: when the external
-  variable `plpwardelay` is nonzero, `plp_io`
-  calls `plp_war_delay` (`0x2f50`), which in FIFO mode polls the port status register (`0x380100`) a bounded number of
-  times until the peripheral is not busy (established). What fault it works around is unknown; a description of the
-  `plpwardelay` setting would say.
+- IRIX reads ring-base bit 4 as a revision flag (see [Revision differences](#revision-differences)).
+- `plpwardelay` (default 0) is a printer workaround, not a MACE erratum. IRIX's driver configuration notes say some
+  printers, the HP DeskJet 1600C for one, corrupt data in compatibility FIFO mode; when the variable is nonzero,
+  `plp_io` calls `plp_war_delay` (`0x2f50`) between setting enable and writing the first context, which polls the port
+  status register (`0x380100`) in 1 ms steps while the printer is busy, up to that many milliseconds (established, IRIX
+  source and `ecplp.o`).
 
 ## Board wiring
 
@@ -262,7 +289,7 @@ facts are software expectations from their public source.
 | byte order | [Byte order](#byte-order) |
 | error behaviour | [Error behaviour](#error-behaviour) |
 | timing and ordering | [Timing and ordering](#timing-and-ordering) |
-| revision differences | Unknown: whether this block of MACE 1.0 differs from 2.0 (the 2.0 specification has no ISA revision notes); would be settled by a MACE 1.0 specification (none held) or a first-revision O2 capture - see [Revision differences](#revision-differences) |
+| revision differences | [Revision differences](#revision-differences) |
 | software expectations (IRIX, PROM, Linux) | [Software expectations](#software-expectations) |
 | pixel formats and arithmetic | Not applicable: the block has no pixel or numeric data path |
 | algorithms | Not applicable: the block only groups and masks interrupt bits and chains DMA contexts; it runs no hash, CRC or filter |
@@ -273,18 +300,40 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 5fc579d8fb4f on 2026-12-25: 0 gaps fixed, 12 hardware-only, 13 model approximations listed below.
+Last read at d31a21fcc0ed on 2026-12-28: 8 gaps fixed, 12 hardware-only, 16 model approximations listed below.
 
-- The mask resets to 0; the page leaves the mask reset unknown.
-- Status powers on as 0x1400 (poll bits 10 and 12 set while the PS/2 ports are idle); the page prints no status reset.
-- Poll bits 10 and 12 do not raise CRIME slot 5 when unmasked; the page leaves this unknown.
-- Miscellaneous bits 6, 7 and 8 (DP-RAM enable, timer test, SA20 enable) are not modelled: writes are logged and dropped, reads are zero. The page states them as established.
-- DP-RAM is absent: reads are zero and writes are dropped; the page leaves its contents unknown.
-- The parallel DMA registers at 0x4000 to 0x4018 are absent and read zero, so the control register reads 0 where the page gives reset 0x4.
-- No parallel engine exists, so status bits 16 to 19 never set.
-- Writes to status bits 0 to 12 and 16 to 19 are logged and have no effect, including bit 16, which is read/write on the part.
-- Ring base changes to bits 31:15 are refused, and logged, while any serial channel is out of reset; the page leaves this unknown.
-- Byte, halfword and word accesses to ring base, status and mask read zero and their writes are dropped, so the word writes to the ring base in `ide.IP32` do nothing.
-- The miscellaneous register takes a 4-byte access only with the O2 word option (zero high half, register in the low half); without it the access is a bus error.
-- Miscellaneous bit 1 follows the `password-clear-input` machine property, which defaults to 0; the page infers a board in normal use reads 1.
-- Gap offsets read zero and do not alias another register.
+Read against QEMU `sgi-origami` e5a0d98b808a (`hw/mips/sgi/mace.c`, `mace-parallel.c`, `mace-id.c` and the peripheral
+controller and parallel port sections of `docs/system/mips/sgi/hardware/mace.rst`).
+
+Hardware-only gaps, each with what would settle it above:
+- which register a gap offset aliases
+- DP-RAM contents after reset, and whether reading needs bit 6
+- the interrupt mask's reset value
+- when the ring base may change
+- whether status shows a masked source
+- what else clears DMA done bits 17 and 18
+- what the DMA diagnostic counter counts
+- what a byte or halfword access does
+- what a one written to status bit 16 does
+- what ring base bit 4 reads on a fitted part
+- whether an all-zero context is marked valid
+- other MACE 1.0 differences (or the 1.0 specification, not held)
+
+Model approximations:
+- Status powers on as `0x1400` (the PS/2 poll flags stay set while the ports are idle).
+- A status read returns every source's level whatever the mask; the page leaves that unknown.
+- The mask resets to 0; the page leaves the reset unknown.
+- DP-RAM resets to zero and can be read with bit 6 clear.
+- Ring base bit 4 reads 1 and ignores writes.
+- A change of the ring base field is refused while any serial channel is out of reset; audio channels do not count.
+- Gap offsets read zero and alias nothing.
+- The ring base also takes 4-byte accesses; status, mask and DMA registers read zero and drop writes at other widths. The
+  miscellaneous register takes 4-byte accesses only with `misc-word-pio`.
+- Writes to status bits 0 to 12 and 19 do nothing, and a one written to bit 16 does nothing.
+- The DMA diagnostic counter reports bytes left, not left minus one, so it reads 0 at the start of a 4096-byte context.
+- Done bits 17 and 18 drop on a context write, a channel reset and two driver-shaped rules.
+- A context written as all zeros is not marked valid.
+- DMA runs only in the port's FIFO and ECP modes; EPP DMA is absent.
+- A context address below `0x10000000` reaches RAM only with `crime-profile=legacy-software`.
+- Miscellaneous bit 1 follows `password-clear-input`, default 0; the page infers a board in normal use reads 1.
+- Miscellaneous bit 7 is stored without effect; bit 8 reads zero.
