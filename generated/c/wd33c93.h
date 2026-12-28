@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 2bc1461a502a4a962012bac6acbf48d2e96f2151eef2f65ad2a10e445293edd5 */
+/* input sha256 e5938107abffd5e5923c6cc12a1fa92cf76cac275c8e93c3bb6a727a45583c6e */
 /* WD33C93/WD33C93A SCSI bus interface controller as wired on the Indigo (R3000
  * and R4000 boards) */
 #ifndef WD33C93_GEN_H
@@ -140,7 +140,7 @@
  */
 /* sync_transfer: rw8, space wd33c93_index, reset 0x0 */
 #define WD33C93_SYNC_TRANSFER_OFFSET                 0x11u /* established */
-#define WD33C93_SYNC_TRANSFER_FAST_SHIFT             7 /* inferred */
+#define WD33C93_SYNC_TRANSFER_FAST_SHIFT             7 /* established */
 #define WD33C93_SYNC_TRANSFER_FAST_MASK              0x1u
 #define WD33C93_SYNC_TRANSFER_FAST_INPLACE (WD33C93_SYNC_TRANSFER_FAST_MASK << WD33C93_SYNC_TRANSFER_FAST_SHIFT)
 #define WD33C93_SYNC_TRANSFER_PERIOD_SHIFT           4 /* established */

@@ -227,7 +227,7 @@ doc = "Synchronous transfer: offset in bits 3:0 (zero means asynchronous), perio
 [registers.sync_transfer.fields]
 offset = { bits = [3, 0], grade = "established" }
 period = { bits = [6, 4], grade = "established" }
-fast   = { bits = [7, 7], grade = "inferred", doc = "WD33C93B only (E062-B item 1); IRIX never sets it." }
+fast   = { bits = [7, 7], grade = "established", doc = "WD33C93B only (E062-B item 1). The IRIX driver sets it on a B when the negotiated period is under 200 ns." }
 
 [registers.transfer_count]
 offset = 0x12

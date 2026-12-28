@@ -1,7 +1,7 @@
 <!-- generated from devices/wd33c93/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 2bc1461a502a4a962012bac6acbf48d2e96f2151eef2f65ad2a10e445293edd5 -->
+<!-- input sha256 e5938107abffd5e5923c6cc12a1fa92cf76cac275c8e93c3bb6a727a45583c6e -->
 
 # WD33C93/WD33C93A SCSI bus interface controller as wired on the Indigo (R3000 and R4000 boards)
 
@@ -97,7 +97,7 @@ Synchronous transfer: offset in bits 3:0 (zero means asynchronous), period in bi
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7 | `fast` | inferred |  | data sheet 6.2.15; IRIX startwd93 (0x2e90, writes the per-target value), sync_setup (0x2240), _sync_setup (0x1b44); PROM 4.0.5D 0xbfc14850 (reads and saves before the first reset), 0xbfc16204 | WD33C93B only (E062-B item 1); IRIX never sets it. |
+| 7 | `fast` | established |  | data sheet 6.2.15; IRIX startwd93 (0x2e90, writes the per-target value), sync_setup (0x2240), _sync_setup (0x1b44); PROM 4.0.5D 0xbfc14850 (reads and saves before the first reset), 0xbfc16204 | WD33C93B only (E062-B item 1). The IRIX driver sets it on a B when the negotiated period is under 200 ns. |
 | 6:4 | `period` | established |  | data sheet 6.2.15; IRIX startwd93 (0x2e90, writes the per-target value), sync_setup (0x2240), _sync_setup (0x1b44); PROM 4.0.5D 0xbfc14850 (reads and saves before the first reset), 0xbfc16204 |  |
 | 3:0 | `offset` | established |  | data sheet 6.2.15; IRIX startwd93 (0x2e90, writes the per-target value), sync_setup (0x2240), _sync_setup (0x1b44); PROM 4.0.5D 0xbfc14850 (reads and saves before the first reset), 0xbfc16204 |  |
 

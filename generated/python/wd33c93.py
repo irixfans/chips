@@ -1,7 +1,7 @@
 """generated from devices/wd33c93/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 2bc1461a502a4a962012bac6acbf48d2e96f2151eef2f65ad2a10e445293edd5
+input sha256 e5938107abffd5e5923c6cc12a1fa92cf76cac275c8e93c3bb6a727a45583c6e
 WD33C93/WD33C93A SCSI bus interface controller as wired on the Indigo (R3000 and R4000 boards)"""
 
 UNIT = 'wd33c93'

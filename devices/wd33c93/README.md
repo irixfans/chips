@@ -23,6 +23,8 @@ so they hold for the part, not for any board measurement.
 - **IRIX 6.5 IP20 boot objects**: `wd93.o` (the driver; function names are its own symbols, addresses are `.text` offsets in the
   object as linked for relocation) and `kernel.o` (`wd93_init`, `wd93_resetbus`, `wd93_go`, `wd93dma_flush`, `wd93_int_present`
   and the `scuzzy` table).
+- **IRIX 6.5.7 source** (the `wd93` driver, its header and tunables, the R4000 Indigo's platform file and `hinv`): read for meaning and
+  checked against the 6.5.22 R4000 Indigo miniroot kernel where the text says so. Facts are in our own words.
 - **PROM 070-8116-004**, SGI Version 4.0.5D Rev A, sha256 `e6e1f1ed...ba97f82f`; addresses in the `0xbfc00000` window. The
   4.0.5G Rev B image (070-8116-005, sha256 `ae35c097...d939bd`) was compared against it ([below](#prom-405g-against-405d-established)); the SCSI routines are the same
   except for data addresses and the SCSI DMA descriptor stride. Addresses below are 4.0.5D unless marked.
@@ -157,7 +159,7 @@ own ID `0xa8`, command 0, INT set, status 1; own ID `0x80`, command 0, status 0.
 
 Selection timeout unit (established, data sheet 6.2.5): register value = period in ms times the input clock in MHz (at the CLK pin, no divisor) divided by 80, rounded up. `0x40` is 256 ms at 20 MHz and 320 ms at 16 MHz. Zero disables the timeout.
 
-Index `0x03` after the Reset: IRIX stores this byte as the chip's revision (`wd93reset`, IP12 5.3 `wd93.o 0x2a0c`, `sb` to the info structure at `+4`; the IP12 5.3 `wd93hinv`, `0xbc0`, passes it to the inventory as the unit field, which the shipped header documents as the microcode revision for A and B parts) and `hinv` prints it. Published `hinv` captures show what the parts return with the driver's own ID `0xa8` (RAF set): a WD33C93A prints `revision 9` and a WD33C93B `revision C` or `D` (see below), so the A part does **not** read zero here: the data sheet's "registers cleared by reset" does not cover index `0x03` (**established** with own ID `0xa8`; that bit 5 is what makes the byte non-zero is **inferred**, since the data sheet calls bit 5 unused on the A and is silent on index `0x03`; **inferred** that the bytes are 9, 12 and 13, the `%X` format `hinv` prints the field with is in `sbin/hinv` but its call site was not traced). The type threshold agrees: below 11 is type 4 (A), 11 and above type 8 (B). NetBSD's `rev=0` on an R3000 Indigo is then a read without RAF (inferred from its own comment).
+Index `0x03` after the Reset: IRIX stores this byte as the chip's revision (`wd93reset`, IP12 5.3 `wd93.o 0x2a0c`, `sb` to the info structure at `+4`; the IP12 5.3 `wd93hinv`, `0xbc0`, passes it to the inventory as the unit field, which the shipped header documents as the microcode revision for A and B parts) and `hinv` prints it. Published `hinv` captures show what the parts return with the driver's own ID `0xa8` (RAF set): a WD33C93A prints `revision 9` and a WD33C93B `revision C` or `D` (see below), so the A part does **not** read zero here: the data sheet's "registers cleared by reset" does not cover index `0x03` (**established** with own ID `0xa8`; that bit 5 is what makes the byte non-zero is **inferred**, since the data sheet calls bit 5 unused on the A and is silent on index `0x03`). The bytes are 9, 12 (`0x0c`) and 13 (`0x0d`): `hinv` prints the stored byte as `, revision %X` whenever it is non-zero (**established**, 6.5.7 `hinv` source; which part prints which rests on the captures). The driver's own note says A parts report 0 to `0xA` and B parts `0xB` and up. The type threshold agrees: below 11 is type 4 (A), 11 and above type 8 (B). NetBSD's `rev=0` on an R3000 Indigo is then a read without RAF (inferred from its own comment).
 
 ## Chip revision detection (established for the sequence; revision values inferred)
 
@@ -168,8 +170,8 @@ Index `0x03` after the Reset: IRIX stores this byte as the chip's revision (`wd9
 | Queue tag register (`0x1a`) write/read-back (NetBSD only) | n/a | does not stick | sticks |
 | Status `0x01` after Reset | not reachable | yes | yes |
 
-IRIX and the PROM test only the first two rows. They do not use the queue-tag test, the B's fast SCSI bit or its tag
-messages. A model should answer as the variant it is configured for (status `0x01`; index `0x03` after a Reset with own ID bit 5 set reads 9 for the A, 12 or 13 for the B; no queue tag register on an A). **Which part boards carry (counted from published Usenet `hinv` snippets on 2026-11-27; the snippets are not kept in this repository, so the counts are second-hand and graded inferred):** R3000 Indigos report A revision 9 (39 of 97 snippets that print a variant) or B revision C or D (58); R4000 Indigos report B in 95 of 95: revision C 69, D 26, never A. The pairing with the audio revision and the board revision is on the [IP12 platform page](../../platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows). Whether an R4000 board could carry an A is open; the field-service parts list names only B-class parts for the R4000 board (inferred, [board revisions](../../platforms/ip12/board-revisions.md)). The 4.0.5D PROM
+IRIX and the PROM test only the first two rows. They do not use the queue-tag test or the B's tag messages; IRIX does set the
+B's fast SCSI bit when it negotiates synchronous transfers (below). A model should answer as the variant it is configured for (status `0x01`; index `0x03` after a Reset with own ID bit 5 set reads 9 for the A, 12 or 13 for the B; no queue tag register on an A). **Which part boards carry (counted from published Usenet `hinv` snippets on 2026-11-27; the snippets are not kept in this repository, so the counts are second-hand and graded inferred):** R3000 Indigos report A revision 9 (39 of 97 snippets that print a variant) or B revision C or D (58); R4000 Indigos report B in 95 of 95: revision C 69, D 26, never A. The pairing with the audio revision and the board revision is on the [IP12 platform page](../../platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows). Whether an R4000 board could carry an A is open; the field-service parts list names only B-class parts for the R4000 board (inferred, [board revisions](../../platforms/ip12/board-revisions.md)). The 4.0.5D PROM
 and IRIX run on both an A and a plain part, and the IRIX driver chooses its CDB-size mode from status `0x01` alone (`startwd93`
 writes the CDB length into own ID only when the chip type has bit 2 or 3 set).
 
@@ -242,6 +244,66 @@ and `0x8x` families are the requested bus phase (bit 2 message, bit 1 command or
 The driver's command phase register values (index `0x10`) are `0x00` no selection, `0x10` selected, `0x20` Identify sent, `0x30` to `0x3c` command bytes going out, `0x41` save data pointers, `0x42` disconnect message received,
 `0x43` target disconnected, `0x44` reselected, `0x45` Identify received, `0x46` data done, `0x50` status received and `0x60` command complete (established, driver header).
 
+## Negate ACK, ATN and resuming a Select-and-Transfer (established)
+
+A Transfer Info that received a message-in byte pauses (`0x20`) with ACK still asserted. Software takes the message with **Negate
+ACK** (`0x03`), or rejects it by issuing **Assert ATN** first and then Negate ACK (data sheet 7.4.5). Neither command raises an
+interrupt itself. The next bus event does: a new REQ with no command running raises the service status `0x88` plus the phase, and a
+bus free raises `0x85` (data sheet 6.2.19). ATN is valid only as a connected initiator, and the chip drops it before the last byte of a
+Message Out transfer, when the Identify of a Select-and-Transfer goes out, and on bus free (7.4.4). Transfer count zero, or the
+single-byte bit, turns the counter off and moves exactly one byte (6.2.16); after any successful transfer the count reads zero.
+
+A Select-and-Transfer issued while already connected resumes at the command phase register's value (data sheet 7.6.1):
+
+| Command phase | Resumes at | Implied Negate ACK |
+|---|---|---|
+| `0x10` | after selection | no |
+| `0x20` | after the Identify message, expecting command | yes |
+| `0x30` | command phase, with REQ already asserted | no |
+| `0x41` | after the command phase or a Save Data Pointer message: data, status or message in | yes |
+| `0x42` | completing a Disconnect message | yes |
+| `0x44` | after a reselection | no |
+| `0x45` | more data, or status or message in | yes |
+| `0x46` | data done, expecting status or a Save Data Pointer or Disconnect message | no |
+| `0x50` | completing the status phase | yes |
+| `0x60` | completing the Command Complete message | yes |
+
+## Disconnect and reselection
+
+With the control register's IDI bit set (the driver's `0x2d` and `0x8d` set it), a Disconnect message during a Select-and-Transfer
+moves the command phase to `0x42`, and the bus free that follows moves it to `0x43` and ends the command with `0x85`. With IDI clear
+the chip waits for the target to come back (data sheet 7.6.1, established). The driver then saves the data pointers from the
+transfer count, marks the request disconnected and frees the chip; a `0x85` it did not expect is an error unless it had itself
+issued Disconnect.
+
+A reselection of an idle chip with advanced features raises `0x81`, with the target ID in the source ID register (bit 3 valid) and
+the Identify byte in the data register; ACK stays asserted. Without advanced features it raises `0x80`, and the Identify byte comes
+with a following `0x8f`. The driver finds the request from the ID and LUN, reloads the sync register and DMA channel, writes command
+phase `0x45` (`0x81`, so the command negates ACK) or `0x44` (the `0x80` path) and reissues command `0x08`. If the original target
+reselects while the Select-and-Transfer is still running, no interrupt is raised: the chip expects an Identify of the form
+`10000ttt` matching the LUN register, sets command phase `0x44` then `0x45` and carries on; a wrong ID or LUN ends it with `0x27`
+(data sheet 7.6.1 and 6.2.19). A Save Data Pointer message gives `0x21`, and the driver saves the pointers and reissues the command
+at `0x41`. (Driver behaviour: established, 6.5.7 source.)
+
+## Synchronous negotiation (established)
+
+The driver negotiates on the first command other than INQUIRY to a target it has not yet tried, or when the upper driver asks.
+It is skipped for targets whose bit is clear in the `wd93_syncenable` map (`0xfe` for each adapter: every target but ID 0) and after a failed
+attempt. It offers a period of 25 in units of 4 ns (the `wd93_syncperiod` tunable; the map reads `0xfe` and the period `0x19` in the 6.5.22
+R4000 Indigo kernel), raised to 50 (200 ns) on anything but a B, with a REQ/ACK offset of 10 on an A or B and 4 on a plain part.
+The sequence:
+
+1. Write sync transfer 0, LUN 0 and destination ID, then Select with ATN (`0x11`, then `0x8e`).
+2. Transfer Info in message out with six bytes: Identify `0x80`, `01 03 01`, period, offset. A target that answers with message in
+   here gets Transfer Info and Negate ACK; if that byte is Message Reject (7) the target is marked unable.
+3. Wait for message in (`(status & 7) == 7`), read the reply with Transfer Info, then Negate ACK. A target that goes to command phase
+   instead is marked unable and gets a zero-length INQUIRY (six CDB bytes `12 00 00 00 00 00`), sent with Transfer Info, to finish
+   the connection.
+4. The register value kept for the target is the period code in bits 6:4 and the offset in bits 3:0. The offset is the smaller of
+   the two. The period is the larger of the two, encoded as `(period + 24) / 25` for 50 to 175 (on a plain part one more), 0 above
+   175, and below 50 as the fast bit (7) plus code 2 (up to 25), 3 (up to 38) or 4. So on a B with the default tunable the driver
+   writes `0xaa` to sync transfer for a 100 ns target with offset 10 or more.
+
 ## Interrupt path
 
 IRIX registers `wd93intr` as the handler for INT2 local 0 bit 2, vector 2 (`wd93_init` in `kernel.o`; see
@@ -255,6 +317,13 @@ chip's own status (`0x16`, a transfer count of zero, or a phase change).
 The PROM does not use interrupts for SCSI; it polls bit 7 of the auxiliary status register.
 
 ## The HPC1 SCSI DMA channel (what the SCSI driver does to it)
+
+The R4000 Indigo kernel's controller table has one entry of `0x24` bytes: the two ports and six channel register addresses, a flag
+byte `0x60` at `+0x20`, a clock byte `0x80` at `+0x21` and two pad bytes (6.5.22 miniroot kernel, `scuzzy` at `0x88316d28`; established).
+The flag byte is ORed with the chip type into the driver's flags: bit 5 keeps the DMA map across disconnects, so a partial
+transfer advances it instead of reloading it, and bit 6 says the PROM understands synchronous SCSI, so on halt the driver turns
+synchronous mode off per target instead of resetting the chip. The clock byte is ORed into own ID (giving `0xa8` with advanced
+features) and, being non-zero, selects the selection timeout `0x40` rather than `0x20`.
 
 Offsets are from the HPC1 window; names are NetBSD's `hpcreg.h`. The kernel's `scuzzy` table holds the channel register addresses in
 this order: address port, data port, then `+0x94` (control), `+0x88` (byte count and flags), `+0x8c` (current buffer pointer),
@@ -322,10 +391,8 @@ other code in the SCSI region sits at a constant offset of `+0x2d80` from its 4.
 - **The R4000 board's SCSI clock.** The R3000 board's is 20 MHz: a 40 MHz oscillator (U66) divided by two in a 74ACT74 (U60) makes the net `CLK.20`, which
   drives the chip's CLK pin (HP-1 schematic sheets 19 and 15, established). Both boards' software writes clock select 2 (16 to 20 MHz) and a selection timeout of `0x40`
   (256 ms at 20 MHz), so 20 MHz on the R4000 board is inferred. Route: an R4000 board schematic, or its oscillator read off a board.
-- **Exact revision bytes.** `hinv` prints 9, C and D; the driver stores one byte and the shipped header calls it the microcode revision. That the bytes are 9, 12 and 13 is inferred from the print format. Route: a debugger read of the info structure or a capture of the raw byte, or the WD33C93B data sheet, not held.
 - **Byte access under little-endian CPU mode and with halfword or word accesses.** Every shipped access is a byte at the big-endian
   lane `+2`; the HPC1 page puts the ports in bits 15:8 of the words at `+0x120` and `+0x124`, with the `+0x121` and `+0x125` byte addresses under little-endian CPU mode (established, from NetBSD's probe and the header). What the other bits of those words read, and halfword access, are unknown. Route: the HPC1 specification, or a read on a board.
-- **Driver flag bytes.** The `scuzzy` table's byte at offset `0x20` (`0x60`) is ORed with the chip type into the driver's flags byte. Bit 5 (`0x20`) tells the driver the DMA map is kept across disconnects, so it advances the map after a partial transfer instead of reloading it; bit 6 (`0x40`) says the PROM understands synchronous SCSI, so on halt the driver turns synchronous mode off per target rather than resetting the chip (established, driver header and source; neither changes anything the chip sees). The per-controller word beside it is still undecoded; route: trace its readers in `wd93.o`.
 
 ## Register map
 
@@ -377,6 +444,18 @@ The data sheet's application note E062-B lists the differences between the 33C93
 workarounds are the Last-command-ignored retry (`wd93cmd_lci` and `wait_scintr`) and the reset-complete timeout that demotes the chip to plain
 mode, both under the sections above (established).
 
+The driver also works around these chip faults (established, 6.5.7 source):
+
+- A message-in byte that is accepted while the target reasserts REQ quickly never completes its Transfer Info. To acknowledge one,
+  the driver issues Transfer Info with the single-byte bit, then Abort, empties the data register while DBR is set, waits for the
+  interrupt and issues Negate ACK.
+- The XC revision of the 93A can leave a wrong command phase after an unexpected phase change, and can report an unexpected message-in
+  where a parity error happened. The driver resumes at command phase `0x45` so the next transfer returns either the byte or `0x43`.
+- A `0x47` (bad status byte) is treated as a 93A fault and the Select-and-Transfer is resumed at the current phase.
+- A reselection can make the chip drop a pending Select-and-Transfer without setting LCI; the driver requeues it.
+- On a plain WD33C93 using synchronous mode, a data phase shorter than the CDB asked for can lose a pending REQ, so the driver
+  renegotiates asynchronous.
+
 ## Software expectations
 
 "What a model needs to boot the PROM and IRIX", with the commands in "Commands the IRIX driver and the PROM issue" and the step-by-step
@@ -419,10 +498,24 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 2968f71f4f19 on 2026-12-24: 5 gaps fixed, 5 hardware-only, 5 model approximations listed below. Partial: the per-controller driver word beside the `scuzzy` flag byte is not decoded.
+Last read at 89b6152c7893 on 2026-12-28 against the QEMU `sgi-origami` model at `e5a0d98b808a`. Added: Negate ACK, ATN and resume
+phases; disconnect and reselection; synchronous negotiation; the driver's chip workarounds; the revision bytes and the controller
+table. Non-hardware gaps left: none.
 
-- The model is a WD33C93A on the R4000 board too; the page's R4000 captures show only the B.
-- A select timeout fires at once, with no wait for the programmed period, because the model has no clock.
+Hardware-only, each listed under [Open questions](#open-questions) or in the text:
+
+- Which part and board revision an R4000 board carries, and whether any carries an A.
+- The R4000 board's SCSI clock.
+- The HPC1's answer to halfword, word or little-endian port accesses.
+- The power-on value of registers `0x01` to `0x15`, unaffected by a hard reset.
+- Whether bit 5 of own ID is what makes index `0x03` read the revision.
+
+Where the model differs from this page:
+
+- It is a WD33C93A on the R4000 board too; the R4000 captures show only the B.
+- A selection timeout fires at once, since the model has no clock.
 - A Select-and-Transfer data phase always uses the DMA channel, ignoring DMA mode 0.
-- The chip's 12-byte FIFO and DMA request handshake are not modelled.
-- The HPC1 control bit 0 pulse leaves the SCSI targets alone; on the R3000 schematic it shares a net with bus RST.
+- The 12-byte FIFO and DMA request handshake are not modelled.
+- The HPC1 control bit 0 pulse leaves the SCSI targets alone; on the R3000 schematic that net is also bus RST.
+- A single-byte Transfer Info decrements a non-zero transfer count; the data sheet turns the counter off.
+- Assert ATN does nothing and there is no disconnect, reselection or synchronous transfer. The sync register is only stored.
