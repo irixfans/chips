@@ -1,6 +1,6 @@
 # SGI Hollywood DSP audio block (HPC-attached 56000-family DSP)
 
-Also known as: Hollywood, HDSP (Indigo), the Indigo DSP audio system, the audio processor of the IP12 and IP20 Indigo, the HPC1/HPC1.5 DSP block, `hinv` audio class "Indigo DSP system" (type 0), the `hdsp` driver. The audio gate array the DSP drives is [HAL1](../hal1/README.md), the PROM's name for it (QEMU manual page `docs/system/mips/sgi/hardware/hal1.rst` on `sgi-origami`). "HPC0" below is the shipped headers' name for the first HPC on the board (physical `0x1fb80000`); the [HPC1](../hpc1/README.md) and [IP20 audio](../../platforms/ip20/audio.md) pages call the same chip HPC1 and use the same offsets.
+Also known as: Hollywood, HDSP (Indigo), the Indigo DSP audio system, the audio processor of the IP12 and IP20 Indigo, the HPC1/HPC1.5 DSP block, `hinv` audio class "Indigo DSP system" (type 0) and "Iris Audio Processor", the DSP56001, the `hdsp` driver (`/dev/hdsp`), its `hdsp.lod` microcode and `dsploader`. The audio gate array the DSP drives is [HAL1](../hal1/README.md), the PROM's name for it (QEMU manual page `docs/system/mips/sgi/hardware/hal1.rst` on `sgi-origami`). "HPC0" below is the shipped headers' name for the first HPC on the board (physical `0x1fb80000`); the [HPC1](../hpc1/README.md) and [IP20 audio](../../platforms/ip20/audio.md) pages call the same chip HPC1 and use the same offsets.
 
 Not the Sonic Solutions HDSP PCI audio card (PCI 1263:05DC), which is a different product; its driver interface is summarised in the section "The shipped programmer interface" below.
 
@@ -30,6 +30,25 @@ audio page](../../platforms/ip20/audio.md#irix-hdsp-driver-and-dsploader).
 - **A second reader of the revision word (SRAM word 1)?** None: the PROM probe is the only reader; the kernel takes the revision from the PROM's saved inventory node. **Established** for the objects read. The word's writer is the DSP program the PROM loads, which puts the gate array's revision there (**established**); that bit 7 reads set when no audio part answers is **inferred** ([HAL1 page](../hal1/README.md#common-questions-answered)).
 - **Pre-1.5 HPC1 and IP12.** The IP12 headers and `hdsp` object touch the same registers as the IP20's; whether the first-generation part has the `+0x198`/`+0x1a0` pair and the DSP interrupt is
   **unknown** (no board is known with such a part and a DSP). See [IP12 audio](../../platforms/ip12/audio.md#the-hpc1-dsp-block-against-the-r4000-boards).
+
+## PROM probe
+
+The PROM decides whether the machine has audio, and both sides of the answer are in DSP memory. It stores 1 to `+0x1b0`, writes
+`0xffffffff` to SRAM word 0, the `volume` value to word 2 and the tune number to word 3, copies its DSP program to word `0x2000`
+onward (and `0x6000` for the second halves of its long data), stores 8, waits 50 microseconds, then reads word 0 (masked to 24
+bits) and word 1. Audio is present when word 0 is 1 or 2 and bit 7 of word 1 is clear, and the low byte of word 1 is the revision.
+**Established** (both R4000 PROMs and the R3000 PROM; steps and addresses on the [IP20](../../platforms/ip20/audio.md#what-the-prom-does) and
+[IP12](../../platforms/ip12/audio.md#where-the-revision-is-read) pages).
+
+A model without a DSP core has to answer two different callers at the release, and can tell them apart by SRAM word 0:
+
+| Caller | Word 0 at the release | Answer |
+|---|---|---|
+| PROM | `0xffffff` (the stored all ones, 24 bits kept) | at once: word 1 = revision with bit 7 clear, word 0 = 1, or 2 when word 2 is zero |
+| IRIX driver | low 16 bits of the command ring's physical address, never all ones | `+0x198` = `0xffff` and status bit 1 at `+0x1a0` |
+
+The words each caller leaves are **established**; choosing by them is a model's rule, not anything the hardware does. Every published R4000 Indigo
+that lists audio shows revision 10; R3000 Indigos show 3 or 10 ([IP12 audio](../../platforms/ip12/audio.md#which-board-or-prom-gives-revision-3-and-which-gives-10)).
 
 ## Evidence and its limits
 
@@ -77,7 +96,7 @@ words for HPC0 to HPC3 at `0x1fb80000`, `0x1fb00000`, `0x1f980000`, `0x1f900000`
   the boot PROM begins at `0x1fc00000`. A control bit selects 8K or 32K of SRAM (below); every held store that runs the DSP sets that bit, and what 8K does to the window is **unknown**; the HPC1 specification (not held) or a test on a physical Indigo would settle it. The top byte of each slot is outside the contract: the diagnostic masks its readback to 24 bits ([IP20 audio page](../../platforms/ip20/audio.md#hpc1-dsp-registers-what-the-diagnostics-add)), that it reads zero is **inferred** ([HPC1 page](../hpc1/README.md)), and what a store to it does is **unknown**; the HPC1 specification (not held) or a test on a physical Indigo would settle it. **Inferred** (header and emulator agree).
 - DSP side: the DSP sees the same registers as memory-mapped words near the top of its Y space (table below), the SRAM at the upper half
   of its 64K-word space (the driver's private header gives the SRAM size as a 32768-word floor and a 65536-word ceiling in DSP words; the 5.3 loader's placement rule puts Y address `0x8000` at SRAM word 0, **established** on the [IP20 audio page](../../platforms/ip20/audio.md#what-runs-at-boot)),
-  and an on-chip serial port. The serial port, with port B, goes only to the HAL1 gate array; the converters and AES transceivers sit behind HAL1. For the R3000 board this is read from the board schematic ([HAL1 page](../hal1/README.md#common-questions-answered), row on sheets 29 to 36), **established** for that board. The R4000 board's converters are **unknown**; settled by its schematic (not held). **Inferred** for the layout.
+  and an on-chip serial port. The serial port, with port B, goes only to the HAL1 gate array; the converters and AES transceivers sit behind HAL1. For the R3000 board this is read from the board schematic ([HAL1 page](../hal1/README.md#common-questions-answered), row on sheets 29 to 36), **established** for that board. The R4000 board's parts are under [What the DSP does for audio](#what-the-dsp-does-for-audio). **Inferred** for the layout.
 - Peripheral bus: the DSP can also reach the HPC peripheral bus (20-bit address, 16-bit data), which holds the boot PROM, the serial
   controllers, the real-time clock and, per the emulator source, left and right headphone gain converters at HPC0 `+0xd30` and `+0xd34` (the DSP's `y:$fffc` and `y:$fffd`), one AD7528 dual DAC on the R3000 board
   (**established**, schematic sheet 30, [IP12 audio](../../platforms/ip12/audio.md)). On the R4000 board the PROM clears both words and the microcode writes both converters (**established**, [IP20 audio](../../platforms/ip20/audio.md)); the part is not named there, so the AD7528 is **inferred**.
@@ -98,27 +117,49 @@ All offsets are from the HPC0 base; widths are the valid bits of the 32-bit slot
 | `+0x19c` | Handshake receive | 16 | The word the host writes for the DSP; a DSP read of it raises interrupt source 4. | established (diagnostics image stores it; `hdsp.o` never does) |
 | `+0x1a0` | CPU interrupt status | 3 | One bit per source: 1 end of DMA, 2 DSP wrote the transmit word, 4 DSP read the receive word. Software clears a bit by storing 0 to the register (the diagnostics, the public NetBSD driver), by storing the value read with that bit cleared (6.5), or by storing all ones but that bit (5.3 `hdsp.o`); a bit stays set until then. The 5.3 store only works if a stored 1 leaves a bit alone, so write-zero-to-clear is **inferred** ([IP20 audio](../../platforms/ip20/audio.md)); the other behaviour, a plain read-write bit, is not excluded by the 6.5 and diagnostic stores. | established (diagnostics image at `0x8851f1d0` and `0x8851f328`; 5.3 `hdsp.o` `hdspintr`); the register's hardware clear rule unknown, settled by the HPC1.5 specification or a store of 1 to a set bit on an Indigo |
 | `+0x1a4` | CPU interrupt mask | 3 | Same three bits; 1 enables the source. Both IRIX drivers store 6 (see [the audio page](../../platforms/ip20/audio.md#what-hdspo-does-53)). | established |
-| `+0x1b0` | Miscellaneous control and status | 8 | Bit 0 hard-resets the DSP; bit 1 forces the DSP's IRQA input at the polarity in bit 2 (1 is high); bit 3 selects 32K (1) or 8K (0) of SRAM; bits 6:4 select how a narrow peripheral-bus read is widened to 32 bits (`0x70` 8-bit signed, `0x60` 16-bit signed, `0x40` 24-bit signed, `0` unsigned). Bit 7 has no stated meaning in any held source: **unknown**, and the HPC1 specification (not held) would settle it. | established for the stores (9 and 8 in `hdsp.o`, PROM and diagnostics 1, 9, 8, `0x48`; the microcode, through its own copy of the register, stores 8 and `0x48`, never bit 0); the bit meanings are header text, inferred |
+| `+0x1b0` | Miscellaneous control and status | 8 | Bit 0 hard-resets the DSP; bit 1 forces the DSP's IRQA input at the polarity in bit 2 (1 is high); bit 3 selects 32K (1) or 8K (0) of SRAM; bits 6:4 select how a narrow peripheral-bus read is sign-extended to 32 bits (`0x70` from 8 bits, `0x60` from 16, `0x40` from 24, `0` none). The only values any program stores are `0x08` and `0x48`; `0x48` is stored before DSP-to-memory moves of sample rings, so bit 23 of each word fills the top byte (**inferred**). That `0x70` and `0x60` extend from bits 7 and 15 follows from the header's names (**inferred**). Bit 7 has no stated meaning in any held source: **unknown**, and the HPC1 specification (not held) would settle it. | established for the stores (9 and 8 in `hdsp.o`, PROM and diagnostics 1, 9, 8, `0x48`; the microcode, through its own copy of the register, stores 8 and `0x48`, never bit 0); the bit meanings are header text, inferred |
+| `+0x1a8` | Interrupt configuration | 16 | DSP status bit *n* is edge sensing when configuration bit *n* is 1, level sensing when 0. Programs store `0x61` (end of DMA and the two handshake bits edge, peripheral-bus inputs level) or `0x3e1`. Named by the diagnostics only; no host code touches it. Bits 8 and 9 are **unknown**; the HPC1 specification would settle them. | established for the stores; the edge meaning is one source comment (inferred) |
+| `+0x1ac` | Interrupt polarity | 16 | Inverts the sense of the DSP status sources, bit for bit as in `+0x1a8`. Zero everywhere except the microcode's `0` then `0x80`, which raises its own status bit 7. | inferred |
 | `+0x1b4` | Burst control | 16 | The DMA "ballistics" register: burst length and spacing of the DMA on the GIO bus. Field layout not stated. | inferred (fields unknown) |
 
 HPC0 also has a byte-wide endian register at `+0xc3` (big-endian CPU) with a DSP-little-endian bit (`0x10`) and a two-bit revision field in
-bits 7:6, value 1 for the HPC1.5. **Inferred** (IP20 header). Whether the HPC1 (first generation, IP12) has the endian register at all is
-**unknown**.
+bits 7:6, value 1 for the HPC1.5. **Inferred** (IP20 header). Which shipped boards carry a part without it is **unknown** ([HPC1 page](../hpc1/README.md#which-parts-shipped)).
 
 Agreement check, afterwards: the emulator source lists the same twelve host addresses with the same names, and in addition the DSP-side
 mirror (Y-space words, 16 bits): `0xffe0` word count, `0xffe1`/`0xffe2` GIO address halves, `0xffe3` peripheral-bus address, `0xffe4` DMA
-control, `0xffe6`/`0xffe7` handshake transmit and receive, `0xffe8` interrupt status, `0xffe9` interrupt mask, `0xffea` interrupt
+control, `0xffe5` the counter, `0xffe6`/`0xffe7` handshake transmit and receive, `0xffe8` interrupt status, `0xffe9` interrupt mask, `0xffea` interrupt
 configuration, `0xffeb` interrupt polarity, `0xffec` miscellaneous, `0xffed` burst control, and `0xfffc`/`0xfffd` the left and right headphone
-converters. The DSP-side addresses are not an emulator-only fact: the shipped microcode and diagnostics use them, and [the microcode page](../../platforms/ip20/audio-microcode.md#the-hpc1-interface-as-the-dsp-programs-use-it) grades each (the address and use are **established** for `0xffe0` to `0xffe9`, `0xffec` and `0xffed`, though the fields of `0xffed` are **unknown**; `0xfffc` and `0xfffd` are on [the ring page](../../platforms/ip20/audio-rings.md)). That page also lists two registers the host table above lacks, interrupt configuration (`0xffea`, host `+0x1a8`) and interrupt polarity (`0xffeb`, host `+0x1ac`), which no shipped IRIX header names; their bits are **inferred** or **unknown** there. The held programs store `0x61` or `0x3e1` to the configuration, and nothing reads it back ([microcode page](../../platforms/ip20/audio-microcode.md#the-hpc1-interface-as-the-dsp-programs-use-it)).
+converters. The DSP-side addresses are not an emulator-only fact: the shipped microcode and diagnostics use them, and [the microcode page](../../platforms/ip20/audio-microcode.md#the-hpc1-interface-as-the-dsp-programs-use-it) grades each (the address and use are **established** for `0xffe0` to `0xffe9`, `0xffec` and `0xffed`, though the fields of `0xffed` are **unknown**; `0xfffc` and `0xfffd` are on [the ring page](../../platforms/ip20/audio-rings.md)).
+
+## The DSP's side
+
+The DSP reaches the same block at `y:$ffe0` to `$ffed`, host offset `0x180 + 4 * (address - 0xffe0)`, and the two headphone
+converters at `y:$fffc` and `$fffd`. Evidence and instruction addresses are on [the microcode page](../../platforms/ip20/audio-microcode.md#the-hpc1-interface-as-the-dsp-programs-use-it).
+
+- **Status (`y:$ffe8`)** has its own bit numbers, not the host's: bit 0 end of DMA, bit 4 peripheral-bus interrupt 1, bit 5 the host
+  read `+0x198`, bit 6 the host wrote `+0x19c`, bit 7 peripheral-bus interrupt 0 (which the microcode raises itself by flipping polarity
+  bit 7). A store of 0 to a bit clears it and a 1 leaves it (**established**, every program stores the complement).
+- **Mask (`y:$ffe9`)** enables with 1. The DSP's IRQA input is any enabled status bit (**inferred**). Bits 1 to 3 are set and cleared by
+  the microcode around its HAL1 work; what they are is **unknown** (HPC1 specification).
+- **DMA.** A store to `y:$ffe4` with bit 0 set starts a run; the DSP finds status bit 0 when it ends. The count is in DSP words, the
+  memory address is a 28-bit byte address (bits above 15 of `y:$ffe1` and above 11 of `y:$ffe2` are ignored), and the DSP-side start
+  is a `y:` address, `0x8000` being SRAM word 0 (**established** for the use).
+- **Miscellaneous (`y:$ffec`)** is the host's `+0x1b0`. Bit 0 holds the DSP in reset, so the DSP never writes 1 there.
+- **SRAM in the DSP's spaces.** `y:a` is host word `a - 0x8000`; `p:a` and `x:a` are host word `((a ^ 0x4000) - 0x8000) & 0x7fff`
+  (**established** for every address from `0x8000` up that a loader record can name). The DSP resets into `p:$e000`.
+- **Bus timing.** The programs set four wait states on external I/O, which includes this block, and none on the SRAM.
+
+A core that runs `hdsp.lod` also needs [HAL1](../hal1/README.md) behind port B, the SSI clocked by HAL1 and the transmit-block events
+the start-up polls wait for ([the start-up poll](../../platforms/ip20/audio-microcode.md#the-start-up-poll-and-the-transmit-rate)).
 
 ## DMA
 
-- Direction and mode: one DMA engine, one run at a time, moving SRAM words between the DSP's SRAM and main memory over the GIO bus.
+- Direction and mode: one DMA engine, one run at a time, moving SRAM words between the DSP's SRAM and main memory over the GIO bus. Memory words are 32 bits in the byte order the endian register's DSP bit selects (below).
   Normal mode moves one 24-bit DSP word per 32-bit memory word; folded mode pairs two DSP words with one memory word (the driver's ring-buffer
   types are "folded" and "unfolded", with a separate sign-extension bit). **Inferred.** How two 24-bit words fold into 32 bits (which bits
   survive) is **unknown**: no shipped program sets the folded bit ([microcode page](../../platforms/ip20/audio-microcode.md#folded-dma-mode-and-the-unexplained-hpc1-bits)).
   Would be settled by the HPC1 specification, or a DMA with bit 2 set from a known SRAM pattern on an Indigo.
-- Completion: the end-of-DMA interrupt source (bit 1 of status and mask). No chaining; each run is started by software. **Inferred**
+- Completion: the end-of-DMA interrupt source (bit 0 of status and mask, value 1). No chaining; each run is started by software. **Inferred**
   (no descriptor registers exist in the list).
 - The 5.3 `hdsp.o` never touches the DMA registers `+0x180` to `+0x194`, `+0x19c` or `+0x1b4` (complete scan, **established** as an absence,
   [IP20 audio page](../../platforms/ip20/audio.md#what-hdspo-does-53)): the DSP microcode programs the DMA through its own mirror of the registers.
@@ -138,25 +179,31 @@ converters. The DSP-side addresses are not an emulator-only fact: the shipped mi
 
 - Two mailbox words (handshake transmit and receive) carry commands and replies; the driver keeps two ring buffers in main memory for
   them: a command ring the host fills for the DSP, and a reply ring the DSP fills for the host. The header limits them to 300 and 20 locations (named
-  command and reply buffer sizes). The 5.3 and 6.5 drivers create them one location larger, 301 and 21 words ([ring page](../../platforms/ip20/audio-rings.md#rings-and-their-ids)). **Established** for direction and size; the word framing is on the ring page.
+  command and reply buffer sizes). The 5.3 and 6.5 drivers create them one location larger, 301 and 21 words ([ring page](../../platforms/ip20/audio-rings.md#rings-and-their-ids)). **Established** for direction and size. Each command and reply starts with its length in words and its number; the microcode, not the hardware, moves the rings by DMA and interrupts by writing a ring id (below 30) to `+0x198` ([word layout](../../platforms/ip20/audio-rings.md#words-in-the-control-rings)).
 - Five DSP commands are numbered: create a host ring buffer (1), acquire a sample ring buffer (4), free it (5), change a sample ring
-  buffer (6), change the audio parameters (7). Numbers 2 and 3 are unused in the header. **Inferred** (header only; wire format **unknown**).
+  buffer (6), change the audio parameters (7). Numbers 2 and 3 are unused in the header. The shipped drivers send only 4, 5 and 7 (**established**, [command words](../../platforms/ip20/audio-rings.md#words-in-the-control-rings)).
 - Shared SRAM words the host reads or writes at fixed word offsets: a monitor pass-through enable at 24, error flags at 28 (per-ring),
-  error types at 32, error lengths at 36, error locations at 40, and left and right monitor attenuation at 48 and 49. Units are
-  presumably DSP words. **Inferred.**
+  error types at 32, error lengths at 36, error locations at 40, and left and right monitor attenuation at 48 and 49, all SRAM
+  word numbers. The drivers write `0x7fffff` to 48 and 49 and zero to 24 before the run store (**established**,
+  [SRAM words](../../platforms/ip20/audio-rings.md#sram-words-the-driver-writes-before-running-the-dsp)); the error words are **inferred** from the header.
 - DSP state machine in the driver: reset with no microcode, initialising (microcode loading), running. The microcode reaches the DSP by
   word-by-word stores through the SRAM window: the loader `dsploader` stores each 24-bit word to the mapped window, then asks the driver to
   reset and run the DSP (**established** for the 5.3 object, [IP20 audio page](../../platforms/ip20/audio.md#what-runs-at-boot)). The image is
-  `hdsp.lod`, held in the 5.3 and 6.5 `dmedia_eoe` audio packages and decoded on [the microcode page](../../platforms/ip20/audio-microcode.md). The wire format of the
-  command and reply rings is on [the ring page](../../platforms/ip20/audio-rings.md).
+  `hdsp.lod`, held in the 5.3 and 6.5 `dmedia_eoe` audio packages and decoded on [the microcode page](../../platforms/ip20/audio-microcode.md). After its alive word it
+  copies the six ring words, waits for HAL1's transmit events and then serves the rings.
 
-## What the DSP does for audio (inferred)
+## What the DSP does for audio
 
 The driver's old-style parameter table (recovered in kudzu's page from the shared audio object, which kept the old table) lists what the
 host can set: input source (line, microphone, digital), left and right input attenuation, input and output sample rate (48000 Hz
 default), left and right output gain, monitor control, speaker mute, a system channel mode, a microphone mode, and a digital-input rate.
 That is the user-visible hardware: stereo line and microphone in, digital in (S/PDIF-class, rate read from the stream), stereo out, a
-headphone/speaker mute and gain. The converters themselves, the digital receiver and how the DSP feeds them are **unknown**.
+headphone/speaker mute and gain.
+
+The DSP's serial port goes to HAL1, and the converters sit behind it. On the R3000 board the schematic shows two AD7118 input
+attenuators, a CS5336 A/D converter, a YM3434 filter into an AD1864 D/A, a YM3436 receiver, a YM3437 transmitter and an AD7528
+for headphone and speaker level (**established**, [IP12 audio](../../platforms/ip12/audio.md#the-audio-sheets-of-the-hp-1-schematic)). On the R4000 board the
+shipped diagnostic works to an AD7118's 1.5 dB steps (**established** for the step); the other parts are **unknown**, and that board's schematic would settle them.
 
 ## The shipped programmer interface (`hdsp.h`, `hdsp_kern.h`)
 
@@ -223,7 +270,11 @@ Unknown: no document held states the reset value of any host register or of the 
 
 ## Byte order
 
-Inferred (IP20 header): the byte-wide endian register at HPC0 `+0xc3` has a DSP-little-endian bit (`0x10`); the DSP side is word-oriented (24-bit words, one per 32-bit slot) so the question is how narrow peripheral-bus reads are widened, which bits 6:4 of the miscellaneous register select (see [the register table](#host-side-register-table-hpc0-base-0x1fb80000)). How the folded mode packs two DSP words into one memory word is unknown (open question 3).
+The byte-wide endian register at HPC0 `+0xc3` has a DSP-little-endian bit (`0x10`) that orders the bytes of each 32-bit memory word
+of a DMA (**established** for the bit, [HPC1 endian byte](../hpc1/README.md#endian-and-revision-byte-0xc0)). The DSP holds 24-bit words: a DMA from memory drops the top byte
+and a DMA to memory writes zero there, or bit 23 copied up when bits 6:4 of `+0x1b0` are `4` (**inferred**). The R3000 kernel probes for the endian
+register and, where the store bus-errors, byte-swaps in software (**established**). How the folded mode packs two DSP words into one memory word is
+**unknown**: the header calls it a pair of 24-bit words to one 32-bit word, no program sets it, and the HPC1 specification would settle it.
 
 ## Error behaviour
 
@@ -233,11 +284,23 @@ Inferred (driver header): errors the DSP detects are reported through shared SRA
 
 Established (5.3 and 6.5 driver objects, [short answers](#short-answers-irix-hdsp-driver-and-the-boot)): hard reset store (9), 50 microsecond wait, fill the first SRAM words, run store (8), then an untimed wait for the DSP interrupt. DMA register write order: the host never programs it in the driver, see [DMA](#dma).
 
-Unknown: how long a DMA run takes, and whether the DSP keeps running during it. No held source gives a transfer rate; the HPC1 specification that would is not held.
+A model may finish a run at once: every program starts it and then waits for status bit 0 (**established**). The PROM allows 50 microseconds between
+the run store and its read of the answer, and the microcode's HAL1 polls have no timeout. The counter at `+0x194` (DSP `y:$ffe5`) counts up, 24 bits; the
+R3000 kernel takes its period as 30, 33.3 or 40 ns by graphics board (**inferred** to be the GIO clock), and no program depends on the rate being any
+particular value.
+
+Unknown: how long a DMA run takes, whether the DSP keeps running during it, and the counter's rate on the R4000 board. The HPC1 specification would
+settle them (not held).
 
 ## Algorithms
 
-The microcode image `hdsp.lod` is held (IRIX 5.3 and 6.5 `dmedia_eoe` packages) and decoded in the registers and ring protocol it uses, its start-up, scheduler and timer: see [the microcode page](../../platforms/ip20/audio-microcode.md), [the ring page](../../platforms/ip20/audio-rings.md) and [the DSP56001 page](../../platforms/ip20/audio-dsp56001.md). The sample-path arithmetic is covered there only as far as those pages decode it. What they give: the input gain steps of 1.5 dB (index 0 to 44), and the output volume as a linear 8-bit value with 128 as the nominal (the microcode page, Converters and gain). The mapping from a client's decibel gain to that value is built by the kernel at attach time and was not extracted. Mixing and sample-rate conversion in the microcode are not decoded; **unknown**, and settled by finishing the disassembly against the DSP56000 family manual (`dsp56000-dsp56001-users-manual-1990.pdf`, held in the Library).
+The block does no arithmetic of its own: it moves words, raises interrupts and counts. All audio processing is DSP program, so a model with a
+DSP56001 core gets it by running `hdsp.lod`. What that program does is on [the microcode page](../../platforms/ip20/audio-microcode.md), [the ring page](../../platforms/ip20/audio-rings.md) and
+[the DSP56001 page](../../platforms/ip20/audio-dsp56001.md): input attenuator indices 0 to 44 in 1.5 dB steps, and output volume as a linear 8-bit value with
+128 nominal. The gain mapping from a client's decibels is built by the kernel at attach time and was not extracted.
+
+Unknown: how the microcode mixes sample rings and converts rates. Only a model that replaces the DSP with its own mixer needs it, and finishing
+the disassembly of `hdsp.lod` against the DSP56000 family manual would settle it.
 
 ## Errata and driver workarounds
 
@@ -245,7 +308,7 @@ No erratum is published for this block in anything held. Driver behaviour that w
 
 ## Open questions
 
-Recorded in [the open questions](../../questions/README.md) as "Hollywood DSP audio block".
+Recorded in [the open questions](../../questions/README.md) as "Hollywood DSP audio block" and in [the Indigo audio questions](../../questions/ip20-audio.md).
 
 ## Sources
 
@@ -263,9 +326,9 @@ Recorded in [the open questions](../../questions/README.md) as "Hollywood DSP au
 
 | Section | Answer |
 |---|---|
-| register map | [Host-side register table](#host-side-register-table-hpc0-base-0x1fb80000) |
+| register map | [Host-side register table](#host-side-register-table-hpc0-base-0x1fb80000) and [the DSP's side](#the-dsps-side) |
 | reset values | [Reset values](#reset-values) |
-| bring-up sequence | [Short answers](#short-answers-irix-hdsp-driver-and-the-boot) (loader order) |
+| bring-up sequence | [PROM probe](#prom-probe) and [short answers](#short-answers-irix-hdsp-driver-and-the-boot) (loader order) |
 | interrupts | [Interrupts](#interrupts) |
 | DMA and descriptor formats | [DMA](#dma) and [Host-to-DSP protocol](#host-to-dsp-protocol-what-the-headers-imply) (command and reply rings) |
 | byte order | [Byte order](#byte-order) |
@@ -282,23 +345,29 @@ Checklist: complete
 
 ## Cold read
 
-Last read at c00fd4a6e64b on 2026-12-24: 10 gaps fixed, 4 hardware-only, 18 model approximations listed below.
+Last read at b5d5ff691892 on 2026-12-28, against this page, the pages it links and QEMU `sgi-origami` 470ea4fa985a (`rust/hw/misc/sgi-hpc1/src/dsp.rs`,
+`device.rs`, `hw/audio/sgi-hal1.c` and the HPC1 manual page): the PROM probe, the DSP-side register view, the interrupt configuration and polarity
+registers, the widening values, the end-of-DMA bit number and the command set were added or corrected; 10 hardware-only gaps remain.
 
-- The QEMU HPC1 model at `sgi-origami` d21ddde88792 resets every register and SRAM word to zero; the page calls reset values unknown. Partial: each register's reset value and the power-on SRAM contents.
-- The model clears `+0x1a0` bits by write-zero-to-clear; the page leaves the hardware clear rule unknown. Partial: whether a plain read-write bit fits the held stores.
-- The model keeps 32 bits of `+0x180` and `+0x1b4`; the page gives 16 valid bits for each.
-- The model keeps 16 bits of `+0x188`; the page gives 12 (inferred).
-- The model counts `+0x194` on the R3000 board at 30030 ps, or 40000 ps with two Entry graphics boards; on the R4000 board a host read gives zero, and with the DSP core on the DSP reads a 25 MHz count. Partial: the counter's rate and reset value.
-- The model reads `+0x190` bit 0 as zero after a store. Partial: whether bit 0 clears itself after a run.
-- A host store that sets the go bit is logged and starts nothing, so the host never sees end of DMA for it; the DSP side completes a transfer at once. Partial: how long a DMA run takes.
-- Folded DMA (`+0x190` bit 2) is refused and logged; the page leaves the packing unknown.
-- Host stores to `+0x198` are refused and logged. Partial: what a host store does.
-- The model drops bit 7 of `+0x1b0` and gives bits 1, 2 and 3 no effect; of the values of bits 6:4 only `4` acts, sign-extending DMA to memory. Partial: bit 7's meaning, what the 8K setting does to the window and what the other widening values do.
-- A store that clears bit 0 of `+0x1b0` from set releases the DSP; a store that leaves it clear does nothing. Partial: whether a store leaving bit 0 clear restarts the DSP.
-- Without the DSP core the interrupt line follows status bit 1 and ignores the mask at `+0x1a4`; the QEMU manual says the driver leaves the mask at zero, while the held objects leave it at 6, as the short answers say.
-- Host accesses to `+0x1a8` and `+0x1ac` are not modelled: reads return zero and stores are logged. From the DSP side both are stored, and only a change of polarity bit 7 acts. Partial: the bits of both, which the page grades inferred or unknown.
-- Without the DSP core, the release reply is `0xffff` at `+0x198` plus status bit 1, and the model reads the release source from SRAM word 0 (all ones means the PROM), a rule the page does not state. Partial: what the microcode does after its first act.
-- Without the DSP core, the model answers the R4000 board's probe by writing revision 10 to SRAM word 1, the value every published R4000 Indigo shows.
-- The R3000 board always runs the DSP core, with the handshake pair and the DSP interrupt; the page leaves whether a first-generation part has them. Partial: whether a first-generation HPC1 has the `+0x198` and `+0x1a0` pair.
-- A DSP transfer that cannot reach memory moves nothing and still sets end of DMA, and one that runs past the 32K words wraps to word 0. Partial: what the hardware does on a DMA error or past the end of SRAM.
-- SRAM top bytes read zero and drop writes. Partial: what the top byte reads.
+Hardware-only gaps, each settled by an HPC1 or HPC1.5 specification unless noted:
+
+- Reset value of every register and the power-on SRAM contents.
+- Whether `+0x1a0` is write-zero-to-clear or a plain read-write register.
+- Whether `+0x190` bit 0 clears itself, how long a run takes, and what a bus error or a run past the end of SRAM does.
+- Folded DMA packing.
+- What a host store to `+0x198` does.
+- `+0x1b0` bit 7, the 8K SRAM setting, and whether a store leaving bit 0 clear restarts the DSP.
+- The counter's rate on the R4000 board and its reset value.
+- What the SRAM's top byte reads and what a store to it does.
+- Whether a first-generation HPC1 has the handshake pair and DSP interrupt (the specification or a board with that part).
+- DSP mask bits 1 to 3, interrupt configuration bits 8 and 9 and the burst register's fields.
+
+One software question is open: the microcode's mixing and rate conversion ([Algorithms](#algorithms)), which the model does not need.
+
+Where the model differs from this page:
+
+- It keeps all 32 bits of `+0x180` and `+0x1b4` and 16 bits of `+0x188`.
+- Of the widening values only `4` acts, and `+0x1b0` bits 1 and 2 and the DSP's configuration register have no effect.
+- It does not model the peripheral-bus interrupt at DSP status bit 4, or host access to `+0x1a8` and `+0x1ac`.
+- Without a DSP core the interrupt line ignores `+0x1a4`, and the manual page says the driver leaves the mask zero; the drivers store 6.
+- Its counter is 25 MHz of virtual time on the DSP side and reads zero from the host on the R4000 board.
