@@ -37,23 +37,28 @@ model behaviour, not hardware evidence.
   on a 64-bit boundary, read and written with 64-bit programmed I/O
   (established, [mace] 61 and 62, table 26). The block decodes at the sub-address
   map's block 000 (established, [mace] 179).
-- Unknown: what a 32-bit or narrower access does. The specification defines 64-bit access only (table 26 text); would be settled by a 32-bit read and write of a register on a real O2.
+- Unknown: what a 32-bit or narrower access does. The specification defines 64-bit access only (table 26 text), and
+  would be settled by a 32-bit read and write of a register on a real O2. One shipped access is narrow: `pioflush` in the
+  IRIX 6.5.30 Ethernet driver `if_me.o` (`0x2040`) stores a zero word twice and loads a word once at `0x1f304018`, the
+  upper half of the codec status input in an image of the registers 16 KiB up, and discards the value (established). So
+  a model must accept these without a fault; what the read returns does not matter. The IRIX audio driver, the PROM,
+  Linux, OpenBSD and NetBSD use 64-bit accesses (established; `ide.IP32` was not searched for audio accesses).
 - The 64 KiB audio block repeats its registers to fill the block: the specification says
   existing registers are repeated to fill each block ([mace] 181) and does not give the period
-  (established for the repeat; the period, 128 bytes or 16 KiB, is unknown). IRIX reads the
-  status word through the copy 16 KiB up, at `0x1f304018`, to flush write buffering
-  ([the MACE page](../mace/coverage.md)). Settled by: reading a register at 0x80 and 0x4000 above
-  its address on a real O2 after changing it.
+  (established for the repeat; the period, 128 bytes or 16 KiB, is unknown). The one shipped use of a copy is the
+  Ethernet flush above ([the MACE page](../mace/coverage.md)), which either period satisfies, so a model may use either.
+  Settled by: reading a register at 0x80 and 0x4000 above its address on a real O2 after changing it.
 - Three stereo DMA channels: one stereo input (capture) and two stereo outputs
   (established, [mace] 61). The blocks sit at `0x20` (capture), `0x40`
   (playback 1) and `0x60` (playback 2), each with control, read pointer, write
   pointer and depth at +0, +8, +0x10 and +0x18 (established, [mace] table 26).
 - **Channel labels conflict.** The ring IDs in table 35 and the timer table
   call the `0x40` block output channel #1 and the `0x60` block #2. Tables 26 and 27 and the interrupt
-  table call them output channels #2 and #3. The block offset, the ring page number and
-  the timer pair addresses agree with one another, so this page and the defs
-  use the block offset. The printed numbers are not reconciled (unknown which
-  label is meant).
+  table call them output channels #2 and #3. The IRIX kernel header `sys/ad1843.h` numbers the register blocks
+  as channels 1, 2 and 3 (`0x20`, `0x40`, `0x60`), as tables 26 and 27 do, and the DMA streams 0, 1 and 2
+  (`AD1843_ADC_DMA_CHAN`, `AD1843_DAC1_DMA_CHAN`, `AD1843_DAC2_DMA_CHAN`), which are the ring IDs
+  (established). Both are labels for the same blocks: `0x40` is DAC1 with ring page 1 and `0x60` is DAC2 with
+  ring page 2. This page and the defs go by block offset.
 
 ### Codec command and response
 
@@ -101,6 +106,8 @@ model behaviour, not hardware evidence.
   the buttons). The front of the O2 has one pair labelled "Volume down/up" (established, O2 Workstation Hardware Reference
   Guide 007-3275-003, figure 1-1, page 2). That the button marked up is the one wired to bit 24 follows from the drivers
   (inferred); which end of the pair it is, taken from the label's order as the right-hand one, is inferred too.
+  The IRIX kernel header `sys/ad1843.h` names them the other way round, `VOLUME_UP` for bit 23 and `VOLUME_DOWN` for bit 24,
+  and gives a 10 ms debounce (established). The shipped 6.5.30 driver is followed here: its step is +1.5 dB for bit 24.
 - Control register bits 8:2, 15:9 and 22:16 read back the capture write pointer and the two playback read
   pointers, the pointers the engines own (established, [mace] 62, table 27).
 
@@ -153,7 +160,12 @@ All addresses are text offsets in `a3_dd.o` unless `kdsp_di.o` is named.
   its read pointer. Software owns the other pointer of each channel
   (established, [mace] 66). The register tables mark both pointers read/write,
   so whether an engine-owned pointer ignores software writes while DMA runs is
-  unknown.
+  unknown; a write and read-back on a real O2 would settle it. No shipped software depends on it: the IRIX driver, the
+  PROM, Linux, OpenBSD and NetBSD write only the software-owned pointer (established), and `sys/ad1843.h` marks the
+  engine's pointer read-only.
+- The ring base is a memory address. The PROM takes the physical form of an uncached (K1) pointer to its buffer
+  (established, IRIX 6.5.7 PROM source), so its ring is below `0x20000000`, in the low alias of memory. A real O2 plays
+  the chime from it, so MACE's DMA reaches RAM there (inferred).
 - DMA starts as soon as software moves the software-owned pointer off empty
   or full, provided DMA is enabled (established, [mace] 66).
 - Playback reads four 64-bit items from memory in one transaction (established, [mace] 65).
@@ -180,7 +192,9 @@ All addresses are text offsets in `a3_dd.o` unless `kdsp_di.o` is named.
   them and moves the read pointer (inferred from the polled path above).
 - Unknown: the capture FIFO depth, how long memory must stall to overflow it, and whether pairs that arrive
   during a full ring are dropped or partly held. The audio, peripheral and interrupt chapters of [mace] were
-  searched, and no shipped driver read here reads bit 3 other than Linux's handler.
+  searched, and no shipped driver read here reads bit 3 other than Linux's handler. The IRIX driver never enables it,
+  so a model that drops pairs on a full ring and never raises bit 3 satisfies all of them (inferred). A logic analyser or
+  a deliberately stalled capture on a real O2 would settle the hardware behaviour.
 - Channel reset holds the control register at `0x400` and clears the registers,
   the FIFO and the MSC count. Disabling DMA freezes the channel state without
   changing it (established, [mace] 64, table 33).
@@ -549,6 +563,9 @@ conversion basis (established, [ad1843] pages 38, 41 and 43). Values in hertz:
   (established, [mace] 63).
 - Playback MSC counts each DA request from the codec (established, [mace] 63
   and [ad1843] pages 20, 22 and 24).
+- Before each fresh start the IRIX driver writes zero to the channel's pair and then pulses channel reset
+  (`a3_start_dma`, `0x29c8` to `0x2a04`; established), so nothing it computes afterwards depends on the old count
+  (inferred).
 - Pair addresses: capture at `0x1f340020`, playback 1 at `0x1f340028` and playback
   2 at `0x1f340030`. A 64-bit read returns MSC in bits 63:32 and UST in bits 31:0
   (inferred: the IRIX driver reads it so, against the figure on [mace] 63; see
@@ -586,6 +603,10 @@ conversion basis (established, [ad1843] pages 38, 41 and 43). Values in hertz:
 - A sample word in a ring therefore holds, from the lowest address: byte 0 sign extension, bytes 1 and 2 the
   left sample (high byte first), byte 3 the `0xff` tag, byte 4 sign extension, bytes 5 and 6 the right sample,
   byte 7 the `0xff` tag (inferred: the sample figure on [mace] 65 mapped onto the byte order of figure 12, [mace] 170; no page prints the memory byte order of a ring word).
+- For playback the layout is what SGI's own code writes (established, IRIX 6.5.7 PROM source): each channel is one
+  big-endian 32-bit word holding the signed 16-bit sample shifted left 8, so the sample is in bytes 1 and 2, byte 0
+  is its sign extension and byte 3 is zero. The left word is at the lower address, and the PROM writes the same value
+  to both.
 - The codec side is not byte ordered: each 16-bit slot is sent most significant bit first (see Serial link).
 
 ## Bring-up sequence
@@ -648,12 +669,14 @@ capture 1, 2, 3 mean depth at least 32, 64, 96 blocks and playback 1, 2, 3 mean 
 the causes are levels recomputed after pointer or control changes and DMA, and channel reset suppresses the output. Unknown whether the MSC sample-pair count
 continues while DMA is disabled: the specification says disabling DMA freezes channel state ([mace] 64) and that MSC counts on every codec delivery or request except in
 the reset state ([mace] 63), which reads as counting continuing with DMA disabled and only channel reset stopping it, and neither is verified. Would be settled by reading the stamp counter with DMA disabled on
-hardware. The interrupt table lists a memory-error cause for each playback channel but none for capture, whose only error cause is the FIFO overflow
+hardware. A model can follow that reading: the IRIX driver zeroes the count and resets the channel at every fresh start ([Time stamps](#time-stamps)). The interrupt table lists a memory-error cause for each playback channel but none for capture, whose only error cause is the FIFO overflow
 ([mace] 125; whether a capture memory failure is reported through bit 3 is unknown, settled by faulting a capture ring write on a real O2). Unknown: how a partial ADC-valid pair is stored and stamped; the mono sum
-coefficient (the publication gives none); whether the physical codec suppresses the all-zero law code; the physical DMA FIFO depth and playback refill
+coefficient (the publication gives none; the IRIX driver, the PROM and Linux enable both ADC channels together, so no shipped software should produce a partial pair, inferred); whether the physical codec suppresses the all-zero law code; the physical DMA FIFO depth and playback refill
 latency. The last two would be settled by the codec's own data sheet and by underflow timing on a real O2.
 
-**Command path.** A codec register write returns the register's former contents in the delayed slot-1 response, not an echo of the written value, and a
+**Command path.** Around each codec register write the IRIX driver clears the codec interrupt mask (`0x1f300010`) and restores it afterwards (`write_codec_reg`, `0x2828` to `0x286c`; established). Register numbers in the IRIX driver, the PROM, Linux, OpenBSD and NetBSD are all below 29, so nothing uses the two upper bits of the 7-bit field (inferred).
+
+A codec register write returns the register's former contents in the delayed slot-1 response, not an echo of the written value, and a
 command can return the former value for a read or a write (inferred). Reading the controller's response buffer (offset `0x18`) performs no codec access
 and clears no codec status; a register 1 read snapshots and clears at the transaction, not at the host read. The frame sync pulse (SDFS) occurs one
 SCLK period before the frame starts; the frame-rate select gives 16 slots per frame with one six-slot ownership group at slots 0 to 5; "following
@@ -705,9 +728,13 @@ reset release with no new command in IRIX), so an early pass is a stale word, no
 
 ## Open questions
 
-- Which MACE channel label is printed correctly (see Controller).
 - Whether an engine-owned pointer ignores software writes while DMA runs.
   Settled by: writing the engine-owned pointer while DMA runs and reading it back, on a real O2.
+- What a narrow access does and the repeat period of the register block (see Controller).
+- Whether the MSC count runs while DMA is disabled, how a partial ADC-valid pair is stored, and whether a capture
+  memory error raises status bit 3. Settled by: a real O2.
+- The command and response latency in 32-slot mode, the law-code tie choice and the start-up and power-down
+  tolerances. Settled by: a logic analyser on the serial link, and boundary samples through a real codec.
 - The DAC gain-change timeout: 384 conversion samples or 10 to 12 ms (see Analog routing and levels).
 - The internal rate as a multiple of the reference (512 times, or the explicit
   conditions). Settled by: running a codec at a rate near 54 kHz on a real O2.

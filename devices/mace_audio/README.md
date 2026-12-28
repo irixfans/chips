@@ -35,22 +35,12 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 5fc579d8fb4f on 2026-12-25: 4 gaps fixed, 17 hardware-only, 17 model approximations listed below.
-
-- Registers repeat every 0x80 bytes; the page leaves the period (128 bytes or 16 KiB) unknown.
-- A 32-bit access to the word at offset 0 reads zero and drops writes, and offset 4 reads and writes the register; the page leaves narrower access unknown.
-- The codec-present bit reads 1 from machine reset, against a specification reset of 0; why it is set before the serial clock runs is unknown.
-- Engine-owned pointers ignore software writes only while DMA is enabled; the page leaves this unknown.
-- MSC keeps counting while DMA is disabled and only channel reset stops it; the page leaves this unknown.
-- Capture staging holds 4 pairs; a fifth is dropped, raises bit 3 and stops the channel. A full ring should not take this path ([DMA rings](mace-audio.md#dma-rings)). The FIFO depth is unknown.
-- Capture memory failures do not set bit 3; only the staging overflow does. The page leaves this unknown.
-- A capture frame with only one channel valid stops the capture channel without raising any cause; the page leaves partial pairs unknown.
-- Playback never underflows: each block is fetched at the codec request, so the fatal underflow is not modelled.
-- Clipping follows the printed rule on every input; whether silicon does is unknown.
-- A codec register address of 32 or more is ignored; the page leaves what the codec does with the upper address bits unknown.
-- A delayed DAC gain change with no zero crossing applies after 384 conversion samples; the data sheet also says 10 to 12 ms.
-- The codec command is latched once per six-slot group and a read answer appears one group later, 16 slots in 32-slot mode; the exact latency is unknown.
-- INIT clears 400 us after reset release, the low end of the 400 to 800 us range.
-- Start-up takes exactly 470 ms (474 ms with autocal) and power-down 5 ms; no tolerance is published.
-- A tie at an exact companding decision picks the lower code, and the all-zero law code is valid; the codec's choice is unknown.
-- A 64-bit read of a time stamp pair returns UST in bits 63:32 and MSC in 31:0, the reverse of the order the page infers from the IRIX driver.
+Last read at bdfe89af4436 on 2026-12-28, against the QEMU model `hw/mips/sgi/mace-audio.c`. What is left needs hardware or
+the logic design: what a 32-bit access reads and whether the registers repeat every 128 bytes or 16 KiB; why the
+codec-present bit reads 1 before software releases the codec; writes to an engine-owned pointer; MSC with DMA disabled;
+the capture FIFO depth, a capture memory error and a partial ADC-valid pair; playback underflow timing; the clip rule on
+silicon; the codec's use of register address bits above 4; the DAC gain timeout; command latency, INIT, start-up and
+power-down times; companding ties; MACE 1.0 differences; the connector wiring, XCTL pins and external sync input.
+Where the model has to choose, the page's sections give what shipped software tolerates. Software gaps closed in this
+pass: the narrow Ethernet flush access, the channel labels, the ring base address, the playback word layout, the
+volume-bit header conflict and the IRIX mask and time stamp handling.
