@@ -143,7 +143,7 @@
 | [tioca/](tioca/README.md) | TIOCA | Mode: no-spec. |
 | [tioce/](tioce/README.md) | TIOCE | Also known as / searched as: TIOCE, TIO CE, TIO PCI Express bridge, CE bridge, `tioce.h`, `tioce_provider.c`, part... |
 | [tiocp/](tiocp/README.md) | TIOCP | Also known as / searched as: TIOCP, TIO-CP, TIO PCI-X bridge, `tiocp.h`, `struct tiocp`, `TIO_CP_` register names... |
-| [tiocx/](tiocx/README.md) | TIOCX | Also known as / searched as: TIOCX, CX port, corelet extension port, TIO FPGA port, RASC FPGA bus, SSP port... |
+| [tiocx/](tiocx/README.md) | TIOCX | Also known as / searched as: TIOCX, TIO CX, CX port, CX probe, `TIO_Issue_CX_Probe`, TIO clock reset... |
 | [tl16pir552/](tl16pir552/README.md) | TI TL16PIR552 parallel port (Fuel and Origin 200) | The TL16PIR552 is a dual UART and IEEE 1284 parallel-port controller with ECP and EPP support, with a 16-byte... |
 | [tpu/](tpu/README.md) | TPU: the SGI Tensor Processing Unit XIO board | Also known as / searched as: TPU, SGI Tensor Processing Unit, XT-TPU-ORIGIN-1, `tpu.o`, `tpureg.h`, `tpudrv.h`... |
 | [tsb12lv22/](tsb12lv22/README.md) | TI TSB12LV22 PCI-to-IEEE 1394 link controller | The TSB12LV22 is Texas Instruments' PCI-to-1394 link controller. |
