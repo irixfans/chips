@@ -1,10 +1,10 @@
 # ICS1890 Ethernet PHY (Octane base I/O)
 
 The ICS1890 is Integrated Circuit Systems' 10Base-T/100Base-TX PHYceiver, the
-Ethernet transceiver on the Octane and Octane2 base I/O board (inferred: neither
-the datasheet nor a public driver names that board; the public Linux `meth.c` driver
-names this part, identifier `0x0015F42`, for the O2's MACE Ethernet, which agrees with
-the identity register below). The IOC3 Ethernet controller reaches it through the MII
+Ethernet transceiver on the Octane and Octane2 base I/O board (established as what the IRIX IP30 ethernet
+diagnostic requires, under Address on the Octane; neither the datasheet nor a public driver names that board). The
+public Linux `meth.c` driver names this part, identifier `0x0015F42`, for the O2's MACE Ethernet, which agrees with
+the identity register below. The IOC3 Ethernet controller reaches it through the MII
 management port. The register contract is
 in `devices/ics1890/registers.toml` and its reference page is `devices/ics1890/registers.md`.
 
@@ -44,11 +44,10 @@ The datasheet does not say which address a given board uses.
 
 One PHY answers at MII address 1 on one Octane2 (established, below). Three public Octane boot logs print address 1
 with identity `0x15f42` (model 2, revision 3), established for what they show (see Address on the Octane, below).
-Which address the other Octane boards strap, and whether the Octane2 part has that identity, is **unknown** here.
-The route that settles the other boards is a read of registers 2 and 3 on a board, or a
-public Octane boot log that prints the PHY address and identifier, kept with its source. The datasheet
-values above show what the part reports by default, which is consistent with
-model 2, revision 3, but do not show what an Octane board's part does.
+IRIX expects the same of every IP30 base I/O. The IP30 ethernet diagnostic (`enet_phy_reg`, IRIX 6.5.7 source)
+addresses the on-board PHY at a fixed address 1 (`SGI_PHY_ADDR`), requires register 2 to read `0x0015` and register 3
+`0xf42x` (model 2, any revision), and fails a board that does not (established: the expectation). One diagnostic serves
+Octane and Octane2, so an ICS1890 at address 1 on every IP30 base I/O revision it shipped for is inferred.
 
 Observed on one Octane2 (IP30 board `030-1467-001` revision B, PROM 4.17, read only from the PROM Command Monitor
 after firmware initialisation, 2026-10-27 or 28): the IOC3 MII management control register (offset `0x148`) held
@@ -58,13 +57,13 @@ clear, so the PROM's last MII read was register 1 of address 1, and something an
 part's Status reset value with the link down, but any 10/100 PHY with auto-negotiation and no link reads the same,
 so the word shows an address and not the part. A kernel booted afterwards logged an Ethernet link failure, which
 fits the link-down status. It is a read after firmware initialisation, not a reset value, and no identity register
-was read. The raw console capture is in the durable evidence store (`octane2-reference-reads-20261027`). Transfer of
-the address to other Octane boards, and of any of this to the Octane2's other revisions, is unknown.
+was read. The raw console capture is in the durable evidence store (`octane2-reference-reads-20261027`). This read says nothing about
+other boards; what IRIX expects of them is below.
 
-IRIX does not depend on the address. The `if_ef` probe in the IP30 6.5.30 kernel (`IP30/unix`, sha256 `607a432f441d15f747d34d593a115c691bf87bcd16275114be894db31fae125b`; probe at
+The IRIX kernel does not depend on the address. The `if_ef` probe in the IP30 6.5.30 kernel (`IP30/unix`, sha256 `607a432f441d15f747d34d593a115c691bf87bcd16275114be894db31fae125b`; probe at
 `0xa8000000200bea94`, read in full) tries MII addresses 0 to 31 in turn, forms `(register 2 << 12) | (register 3 >> 4)` and keeps the first address whose value is
-`0x15f41`, `0x15f42`, `0x15f43`, `0x181441`, `0x20005c0` or `0x20005c1`. `0x15f42` is this part's identity (model 2) and `0x15f41` and `0x15f43` are its neighbours with
-the revision nibble dropped. So the kernel accepts the part wherever it answers and learns the address from the scan (established: it shows what
+`0x15f41`, `0x15f42`, `0x15f43`, `0x181441`, `0x20005c0` or `0x20005c1`. `0x15f42` is this part's identity (model 2); the IRIX header names
+`0x15f41` the ICS1889 and `0x15f43` the ICS1892 (models 1 and 3), and the others are Quality and National parts (established, IRIX source). So the kernel accepts the part wherever it answers and learns the address from the scan (established: it shows what
 IRIX tolerates, not where the board straps the part).
 
 Three public linux-mips posts print this identity at MII address 1, with link up at 100 Mb/s on each. Each is
@@ -80,8 +79,8 @@ Three public linux-mips posts print this identity at MII address 1, with link up
 All three print the vendor word `0x15f42`, model 2, revision 3. The Linux ioc3-eth driver prints the vendor field as
 `(id1 << 12) | (id2 >> 4)`, which includes the model bits and is not an OUI, and its `meth.h` names `0x0015f42` as
 ICS1890, so the printed word is registers 2 and 3 of `0x0015` and `0xf423`. These are Octane boards, not the Octane2
-read above, which agrees on the address only. Transfer of the identity to the Octane2 board is **unknown**: its PHY
-package and straps are not described.
+read above, which agrees on the address only. The diagnostic above carries the identity to the Octane2
+board as an expectation; no register 2 or 3 read of one is held.
 Of the public OpenBSD captures, the one at miod.online.fr (OpenBSD 4.3-beta, SGI story part 4) has no Ethernet attachment line and
 establishes neither the address nor the identity.
 
@@ -153,6 +152,33 @@ and the two reserved ranges, 7 to 15 and 20 to 31. Each field has its bits, defa
   expansion registers `0x0000` are fixed; the advertisement is `0x01e1` in software-priority mode and pin-selected in hardware-priority mode (above). The pin-dependent registers have no single reset value; see the
   Register map section and Open questions.
 
+### Values software expects after reset on IP30
+
+`enet_phy_reg` issues a software reset (register 0 bit 15, polled every millisecond for up to 1000 polls), then reads
+registers 0 to 21 at address 1 and counts a mismatch in the masked bits as a failure (established, IRIX 6.5.7 source).
+These are what the IP30 board's part must return just after reset, whatever the cable is doing where the bit is masked
+in. Registers 7 to 15, 20 and 21 are read and not checked.
+
+| Register | Expected | Mask | What it fixes |
+|---|---|---|---|
+| 0 | `0x3000` | `0xff80` | not isolated, so a non-zero address; negotiation on, 100 Mb/s default |
+| 1 | `0x7809` | `0xf83f` | negotiation not yet complete, link and latched faults clear |
+| 2, 3 | `0x0015`, `0xf420` | `0xffff`, `0xfff0` | model 2 |
+| 4 | `0x01e1` | `0xe3ff` | software-priority advertisement |
+| 5, 6 | `0x0000` | `0xe3ff`, `0x001f` | no partner yet |
+| 16 | `0x0058` | `0xffff` | address 1, NRZ1 on, bit 4 one, bits 14:11 and 1 zero |
+| 17 | `0x8000` | `0xf000` | speed bit follows register 0 (100), half duplex, progress idle |
+| 18 | `0x0010` | `0xffff` | bit 4 one, reserved bits zero, polarity not reversed |
+| 19 | `0x4000` | `0xfffe` | NOD/REP low (node), HW/SW high (software priority), reserved bits and bit 10 zero |
+
+The source notes that some systems read register 19 as `0x4001`, so bit 0 is not checked; the datasheet default is 1.
+The register 16 value is also what the shipped diagnostic was seen to require (above, under the reserved bit). So on
+this board the reserved bits the datasheet leaves unspecified read zero, except register 16 bit 4, which reads one
+(established as the software expectation). QuickPoll bit 3 (signal detect) is not checked.
+
+The same routine then writes registers 0, 16 and 18 and reads them back, but its comparison applies the mask to the
+result of the inequality and not to the value, so those checks cannot fail and nothing depends on read-back through them.
+
 ## Bring-up sequence
 
 Reset, by pin or by register 0 bit 15, then either force speed and duplex in register 0 or leave
@@ -181,8 +207,17 @@ Not applicable: the datasheet's pin list has no interrupt output. Status is read
 ## Timing and ordering
 
 The reset waits above and the register 16 override-then-write rule are the ordering constraints the datasheet
-states. The datasheet gives no time for the link to come up after a forced-mode write; unknown, would be settled
-by a part measurement.
+states. Negotiation "usually takes less than half a second" (established, printed p. 9). What software tolerates:
+
+- The IRIX 6.5.7 kernel `ef` driver and the IP30 PROM poll for completion 20000 times with 100 microsecond waits, at
+  least 2 seconds, then write `0x1000` to register 0 and run at 10 Mb/s half duplex (established, IRIX source). After
+  completion they wait 1 millisecond and read register 1 once, to discard a transient link failure.
+- `enet_phy_reg` expects negotiation still incomplete and link down in the reads that directly follow a software reset
+  (table above), so completion within the first few milliseconds would fail it.
+- With `ef0mode` set, the IP30 PROM forces the mode and polls register 1 for link for the same 2 seconds or more.
+
+The datasheet gives no time for the link to come up after a forced-mode write; unknown, would be settled
+by a part measurement. No software depends on it being shorter than the 2 second wait.
 
 ## Revision differences
 
@@ -201,11 +236,15 @@ progress monitor in register 17 bits 13 to 11 reports how far the arbitration st
 ## Errata and driver workarounds
 
 The held datasheet carries no errata list. The only public discrepancy record is the five places where the NetBSD
-register header and the datasheet disagree, under Open questions; the map follows the datasheet. No Octane
-driver workaround is recorded here as a register contract. The IRIX Ethernet driver also has a workaround for a link partner
-without auto-negotiation that keeps this part from completing it; it is described on the [IOC3 page](../ioc3/README.md) (driver
-comment, established) and was not re-derived here. Whether the part really misbehaves that way is unknown; the release
-note the driver comment cites is not held, and a part measurement would settle it.
+register header and the datasheet disagree, under Open questions; the map follows the datasheet.
+
+The IRIX 6.5.7 `ef` driver and the IP30 PROM carry one workaround (established, IRIX source; the driver comment refers to
+a revision J, version 3 release note): a 100Base-TX partner without auto-negotiation may stop this part completing
+negotiation. If register 1 bit 5 is clear and register 17 bits 13:11 read 2 (parallel detection failure), they write
+register 0 with every bit but 12 set (`0xefff`, which includes reset) and then `0x1000`. The datasheet says a part in
+reset accepts no other write, and the reset default has negotiation enabled, so the end state is the same either way
+(inferred). Whether the part really misbehaves that way is unknown; the release note is not held, and a part measurement
+would settle it.
 
 ## Software expectations
 
@@ -219,7 +258,8 @@ the Ethernet driver applies after the probe. Each entry names an identity, an op
 mask and a value, and the routine at `0xa8000000200bf3a0` read-modify-writes `(old & ~mask) | (value & mask)`. The ICS1890
 entry (identity `0x15f42`, also applied to `0x15f43`) sets bit 5 of register 18, the 10Base-T operations jabber-inhibit
 bit, for any revision (established, table at `0xa800000020426840` read as data; which bit that is comes from this
-page's register map). The DP83840 entry sets bit 5 of register 23 in the same way. For this part the driver's mode
+page's register map). The IRIX 6.5.7 table (`ef_phyerrata`) labels the write "link loss inhibit", which on this part
+is bit 1; the value written is bit 5. The IP30 PROM's `phyreset` makes the same write. The DP83840 entry sets bit 5 of register 23 in the same way. For this part the driver's mode
 routine, `ef_phymode`, which is separate from the identity scan, takes link speed and duplex from register 17 bits 15
 and 14, the same QuickPoll bits the public NetBSD and OpenBSD drivers read (established, IP30
 `usr/cpu/sysgen/IP30boot/if_ef.o`, sha256 `fea4df21fb80f8d76322748a4c285164851e6c8ad83cfed09ee2b8109af014a1`, `.text` offsets `0x115c` to `0x1178`). Neither public driver writes
@@ -230,24 +270,39 @@ datasheet calls bits 3 to 1 reserved, so the OpenBSD value sets reserved bits 2 
 ## Board wiring
 
 - The MII address is set by the LED pins at reset (register 16 bits 10 to 6) and is read-only afterwards
-  (established, datasheet p. 29). The Octane and O2 strapping is not held; see Open questions. The IP30 `if_ef` identity scan reads registers 2 and 3 (read in full), and the IP32 PROM's naming routine takes the identifier it is given; neither reads register 0 or 16, so neither shows the strap. The IP32 PROM's own PHY management cycles (the set-up routine named in the PROM page) were not decoded for which registers they read; decoding them is the route to a register 0 or 16 value on an O2, and a boot log that prints them is the route on an Octane.
+  (established, datasheet p. 29). On IP30 the diagnostic expects address 1 and, on NOD/REP and HW/SW, node mode with
+  software priority (the table under [Reset](#values-software-expects-after-reset-on-ip30)). The kernel, PROM and IRIX
+  IP32 drivers find the address by scanning 0 to 31, so they do not depend on it.
+- O2: a published boot log prints `nsphy0 at mec0 phy 8: DP83840 10/100 PHY, rev. 1` (Miod Vallat, openbsd-tech,
+  2018-12-08, message-id `20181208173241.GA1850@tarentaine.gentiane.org`), so that board has a DP83840 and not this
+  part at address 8 (established for that machine). The same post reports the PHY answering at 10 or 11 for a while
+  after a cold boot. No held log shows an ICS part on an O2, although the IP32 PROM and `meth.c` name one.
 - The IOC3 reaches the PHY through its MII management port. The IOC3 page records the PHY seen on each board
   (`devices/ioc3/boards.md`). The three public Octane posts report this part at address 1 (see Address on the Octane);
   the Octane2 read above is the only address read directly.
-- The PHY reset line is IOC3 GPIO pin 5 (established). In the IP30 6.5.30 kernel (`IP30/unix`, sha256 above)
+- The PHY reset line is IOC3 GPIO pin 5 (established). The IRIX 6.5.7 `ef` driver and IP30 PROM describe it as ANDed with
+  the system reset, inverted and wired to the PHY's reset input, with 0 written to the pin holding the PHY in reset and 1
+  releasing it (established, IRIX source). The PROM pulses it and waits 500 microseconds before the first MII access. In the IP30 6.5.30 kernel (`IP30/unix`, sha256 above)
   the `if_efattach` routine calls a short routine at `0xa8000000200bea24` that writes 0 to the pin 5 register (IOC3
   offset `0x54`), writes `0x20` to the GPIO control register (offset `0x34`), waits 10 microseconds, writes 1 to pin 5 and
   waits 500 microseconds (established for the sequence: read in full). The same sequence is in the IP35 build described on
-  the [IOC3 page](../ioc3/README.md), and its public Linux and OpenBSD headers name pin 5 the PHY reset. That the pin
-  drives this part's RESET input, and its polarity at the part, are inferred; the Octane schematic would settle them.
+  the [IOC3 page](../ioc3/README.md), and its public Linux and OpenBSD headers name pin 5 the PHY reset. The part's input
+  is `RESET~`, active low (datasheet pinout).
   The part's reset needs only RESET low for two clock cycles, so the 10 microsecond pulse satisfies it
   (established, datasheet printed p. 3), and 500 microseconds is a margin the datasheet does not require.
 
 ## Open questions
 
 - **Registers 7 to 15 and 20 to 31.** The datasheet lists them as reserved by IEEE and by ICS and says a command to a
-  non-existent register is ignored. It does not say whether a read returns zeros, ones or high impedance, or whether these count
-  as existing. Route: a part read, or a later datasheet revision.
+  non-existent register is ignored. It does not say what a read returns. `enet_phy_reg` reads 7 to 15, 20 and 21 and
+  discards them, and no IRIX driver or PROM uses them, so any value serves software. Route: a part read, or a later
+  datasheet revision.
+- **Writing register 16 bit 15 while override is armed.** The datasheet says a write to any register clears the bit and
+  does not say whether the same write can set it again. No IRIX driver, PROM or diagnostic writes bit 15. Route: a part
+  read.
+- **QuickPoll bit 3 after reset.** Signal detect has no default and `enet_phy_reg` masks it. Route: a part read.
+- **Register 19 bit 0.** The default is 1, but the diagnostic's source says only some systems read `0x4001`. Why the
+  others differ is unknown; nothing checks the bit. Route: a part read with the board and part revision.
 - **The public NetBSD header against the datasheet.** The ICS PHY register header names register 18 bit 15 as a remote jabber
   bit and bit 4 as a loopback bit, register 19 bit 10 as a force-remote-fault bit and bit 1 as a 10Base-T auto power-down, and
   labels register 16 bit 15 as disabling command register overwrites. The datasheet calls register 18 bits 15 and 4 reserved
@@ -261,16 +316,12 @@ datasheet calls bits 3 to 1 reserved, so the OpenBSD value sets reserved bits 2 
   code word. The map treats it as a status field. What software should assume: write zero to the bit (the RW/0 rule) and read
   it only as the transmitted remote fault status; no public or IRIX driver written for this part writes or reads it, so
   nothing depends on the other reading. Whether a write of one sticks stays unknown. Route: a part read.
-- **Reset of the pin-dependent registers.** Control bit 10 defaults to 1 only at PHY address 0; register 16 bits 10:6 follow the
-  LED pins; register 19 bits 15:14 mirror the NOD/REP and HW/SW pins; register 17 bits 15:14 follow the pins and bit 3 has no
-  default. The datasheet does not say which pins the Octane or the O2 strap. Route: a board description or a boot log that prints
-  the PHY address and control value.
 - **The time a read takes to clear latched bits.** The datasheet says a latching bit reads as the current state on the second
   read in succession. It gives no timing and does not say whether a read of register 17 or 1 clears all latches of that register at
   once. The map's `cor` mask assumes a read clears each latch-high bit it names. Route: a part measurement.
-- **The address the Octane and O2 boards use.** Observed as 1 on one Octane2 and in three public Octane posts (Address on the
-  Octane above). Other Octane revisions and the O2 are unknown, and so is the Octane2 part's identity. Route: a read of MII registers 2 and 3 at
-  that address through the IOC3 (or the O2's MACE) on a board, or a published boot log that prints them.
+- **Parts and straps off the base I/O already covered.** No identity read of an Octane2 part is held (expected above), and
+  no O2 with an ICS part is shown, so its straps and revision are unknown. Which silicon revision (2 or 3) each IP30
+  revision carries rests on the three logs, all revision 3. Route: a published boot log or register read per board.
 
 ## Behaviour checklist
 
@@ -295,18 +346,35 @@ Checklist: complete
 
 ## Cold read
 
-Last read at c00fd4a6e64b on 2026-12-24: 5 gaps fixed, 6 hardware-only, 13 model approximations listed below.
+Last read at fccd98143ace on 2026-12-28, against this page, the datasheet unit, QEMU `sgi-origami` 723f3c0df35a
+(`hw/net/ics1890.c`) and the ICS1890 manual page: the 13 earlier model differences are answered below, and 8 gaps remain
+that only hardware or a missing document can close.
 
-- Register 16 bit 4 reads one in every state; the page says the read value is unspecified.
-- Register 16 resets to 0x0058 at address 1; the page leaves the reset unknown.
-- Register 17 reads 0x8000 just after reset with the backend link up (speed follows control bit 13); the page leaves the reset unknown (bit 3 has no default, bits 15 and 14 follow pins).
-- Register 18 resets to 0x0010; the page leaves the reset unknown.
-- Register 19 resets to 0x4001; the page leaves the reset unknown (bits 15 and 14 follow pins).
-- Registers 7 to 15 and 20 to 31 read 0xffff; the page says unknown.
-- Reserved bits with unspecified read values read zero (register 16 bits 14:11 and 1, register 18 bits 15 and 13:6, register 19 bits 12:11, 9:5 and 3:1).
-- A software reset completes at once; the page says within 500 ms.
-- Negotiation completes 100 ms after reset release or a restart, against a synthetic partner advertising 0x01e1; the page gives no delay.
-- A register 16 write that sets bit 15 while override is armed consumes the old override and does not arm again; the page does not order the two effects.
-- Power-down release clears latched history (Status 0x0012, expansion 0x0010, QuickPoll 0x07e6); the page says only that it resets all error conditions.
-- Polarity correction, squelch, jabber generation and the electrical tests are not modelled, and selecting their control bits logs unimplemented; the page describes polarity correction as automatic.
-- The o2 machine attaches the part at MII address 8; the page leaves the O2's address unknown, and the QEMU manual page says published O2s report a DP83840.
+What an implementer should do where the model makes a choice:
+
+- Register 16: return `0x0058` after reset at address 1, with bit 4 reading one and other reserved bits zero
+  ([values software expects](#values-software-expects-after-reset-on-ip30)).
+- Registers 17, 18, 19 after reset: `0x8000` in bits 15:12, `0x0010` and `0x4001` (bit 0 unchecked) meet the same table.
+- Reserved bits of registers 16, 18 and 19 read zero, apart from the two ones above.
+- Registers 7 to 15 and 20 to 31: any value; the model's `0xffff` breaks no software.
+- Software reset may finish at once, inside the 500 ms bound.
+- Negotiation may take any time longer than the few milliseconds the diagnostic needs and shorter than the drivers'
+  2 second wait; 100 ms fits. The link partner is the network backend's business, not a property of the part.
+- A register 16 write that sets bit 15 while override is armed: either order serves software.
+- Power-down: latched status bits return to their defaults (datasheet p. 3), so clearing them is what the datasheet
+  says; no IRIX code powers the part down on purpose.
+- Polarity correction, squelch, jabber and the electrical tests have no packet-level effect. The only one software writes
+  is register 18 bit 5, which must read back as written.
+- Progress value 2 (register 17 `0x1000`), which triggers the drivers' workaround, never needs to occur.
+- O2 address 8 matches a published log, where the part is a DP83840; fitting this part there is a substitution.
+
+Hardware-only gaps:
+
+- Reads of registers 7 to 15 and 20 to 31.
+- Override re-arm by a register 16 write.
+- QuickPoll bit 3 after reset, and register 19 bit 0 on systems that read it clear.
+- Whether a read clears all latches at once, and whether register 19 bit 10 keeps a written one.
+- The NetBSD header's disagreements on register 16 bit 15 and register 18 bits 15 and 4.
+- Forced-mode link-up time.
+- Whether the part really fails negotiation against a legacy 100Base-TX partner.
+- Identity reads of Octane2 and of any O2 carrying an ICS part.
