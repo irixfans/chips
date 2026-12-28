@@ -2616,7 +2616,7 @@
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":6478,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"located","row":6479,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"Partial"}
 {"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"located","row":6480,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"Partial"}
-{"doc":"devices/ioc3/README.md#what-identifies-the-chip-established","grade":"named-only","row":6481,"section":"What identifies the chip (established)","state":"To do"}
+{"doc":"devices/dual-serial-pci-card/README.md#facts","grade":"named-only","row":6481,"section":"Facts","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":6482,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":6483,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"named-only","row":6484,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"To do"}
@@ -2627,7 +2627,7 @@
 {"doc":"","grade":"named-only","row":6489,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":6490,"section":"","state":"To do"}
 {"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"named-only","row":6491,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"To do"}
-{"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"named-only","row":6492,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"To do"}
+{"doc":"devices/dual-serial-pci-card/README.md#facts","grade":"named-only","row":6492,"section":"Facts","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"located","row":6493,"section":"Unresolved window-pointer sites (triaged)","state":"Partial"}
 {"doc":"","grade":"named-only","row":6494,"section":"","state":"To do"}
 {"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"named-only","row":6495,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"To do"}
@@ -21594,7 +21594,7 @@
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":109517,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"located","row":109518,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"Partial"}
 {"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"located","row":109519,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"Partial"}
-{"doc":"devices/ioc3/README.md#what-identifies-the-chip-established","grade":"named-only","row":109520,"section":"What identifies the chip (established)","state":"To do"}
+{"doc":"devices/dual-serial-pci-card/README.md#facts","grade":"named-only","row":109520,"section":"Facts","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":109521,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":109522,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"named-only","row":109523,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"To do"}
@@ -21605,7 +21605,7 @@
 {"doc":"","grade":"named-only","row":109528,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":109529,"section":"","state":"To do"}
 {"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"named-only","row":109530,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"To do"}
-{"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"named-only","row":109531,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"To do"}
+{"doc":"devices/dual-serial-pci-card/README.md#facts","grade":"named-only","row":109531,"section":"Facts","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"located","row":109532,"section":"Unresolved window-pointer sites (triaged)","state":"Partial"}
 {"doc":"","grade":"named-only","row":109533,"section":"","state":"To do"}
 {"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"named-only","row":109534,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"To do"}
@@ -24601,7 +24601,7 @@
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":122347,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"located","row":122348,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"Partial"}
 {"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"located","row":122349,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"Partial"}
-{"doc":"devices/ioc3/README.md#what-identifies-the-chip-established","grade":"named-only","row":122350,"section":"What identifies the chip (established)","state":"To do"}
+{"doc":"devices/dual-serial-pci-card/README.md#facts","grade":"named-only","row":122350,"section":"Facts","state":"To do"}
 {"doc":"devices/ioc3/readings/IP30-sduart.a-sio_ioc3.o.md#readings-ip30usrcpusysgenip30bootsduartasio_ioc3o","grade":"located","row":122351,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/sduart.a(sio_ioc3.o)`","state":"Partial"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":122352,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"named-only","row":122353,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"To do"}
@@ -24612,7 +24612,7 @@
 {"doc":"","grade":"named-only","row":122358,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":122359,"section":"","state":"To do"}
 {"doc":"devices/ioc3/readings/IP30-sduart.a-sio_ioc3.o.md#readings-ip30usrcpusysgenip30bootsduartasio_ioc3o","grade":"located","row":122360,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/sduart.a(sio_ioc3.o)`","state":"Partial"}
-{"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"named-only","row":122361,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"To do"}
+{"doc":"devices/dual-serial-pci-card/README.md#facts","grade":"named-only","row":122361,"section":"Facts","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"located","row":122362,"section":"Unresolved window-pointer sites (triaged)","state":"Partial"}
 {"doc":"","grade":"named-only","row":122363,"section":"","state":"To do"}
 {"doc":"devices/ioc3/readings/IP30-sduart.a-sio_ioc3.o.md#readings-ip30usrcpusysgenip30bootsduartasio_ioc3o","grade":"located","row":122364,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/sduart.a(sio_ioc3.o)`","state":"Partial"}
@@ -28226,7 +28226,7 @@
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":136217,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"","grade":"named-only","row":136218,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":136219,"section":"","state":"To do"}
-{"doc":"devices/ioc3/README.md#what-identifies-the-chip-established","grade":"named-only","row":136220,"section":"What identifies the chip (established)","state":"To do"}
+{"doc":"devices/dual-serial-pci-card/README.md#facts","grade":"named-only","row":136220,"section":"Facts","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":136221,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":136222,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"named-only","row":136223,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"To do"}
@@ -28237,7 +28237,7 @@
 {"doc":"","grade":"named-only","row":136228,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":136229,"section":"","state":"To do"}
 {"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"named-only","row":136230,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"To do"}
-{"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"named-only","row":136231,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"To do"}
+{"doc":"devices/dual-serial-pci-card/README.md#facts","grade":"named-only","row":136231,"section":"Facts","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"located","row":136232,"section":"Unresolved window-pointer sites (triaged)","state":"Partial"}
 {"doc":"","grade":"named-only","row":136233,"section":"","state":"To do"}
 {"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"named-only","row":136234,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"To do"}
@@ -31679,7 +31679,7 @@
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":149926,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"located","row":149927,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"Partial"}
 {"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"located","row":149928,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"Partial"}
-{"doc":"devices/ioc3/README.md#what-identifies-the-chip-established","grade":"named-only","row":149929,"section":"What identifies the chip (established)","state":"To do"}
+{"doc":"devices/dual-serial-pci-card/README.md#facts","grade":"named-only","row":149929,"section":"Facts","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":149930,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":149931,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"named-only","row":149932,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"To do"}
@@ -31690,7 +31690,7 @@
 {"doc":"","grade":"named-only","row":149937,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":149938,"section":"","state":"To do"}
 {"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"named-only","row":149939,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"To do"}
-{"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"named-only","row":149940,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"To do"}
+{"doc":"devices/dual-serial-pci-card/README.md#facts","grade":"named-only","row":149940,"section":"Facts","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"located","row":149941,"section":"Unresolved window-pointer sites (triaged)","state":"Partial"}
 {"doc":"","grade":"named-only","row":149942,"section":"","state":"To do"}
 {"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"named-only","row":149943,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"To do"}
@@ -35441,7 +35441,7 @@
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":165194,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"","grade":"named-only","row":165195,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":165196,"section":"","state":"To do"}
-{"doc":"devices/ioc3/README.md#what-identifies-the-chip-established","grade":"named-only","row":165197,"section":"What identifies the chip (established)","state":"To do"}
+{"doc":"devices/dual-serial-pci-card/README.md#facts","grade":"named-only","row":165197,"section":"Facts","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":165198,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":165199,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"named-only","row":165200,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"To do"}
@@ -35452,7 +35452,7 @@
 {"doc":"","grade":"named-only","row":165205,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":165206,"section":"","state":"To do"}
 {"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"named-only","row":165207,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"To do"}
-{"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"named-only","row":165208,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"To do"}
+{"doc":"devices/dual-serial-pci-card/README.md#facts","grade":"named-only","row":165208,"section":"Facts","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"located","row":165209,"section":"Unresolved window-pointer sites (triaged)","state":"Partial"}
 {"doc":"","grade":"named-only","row":165210,"section":"","state":"To do"}
 {"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"named-only","row":165211,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"To do"}
@@ -39005,7 +39005,7 @@
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":179758,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"located","row":179759,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"Partial"}
 {"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"located","row":179760,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"Partial"}
-{"doc":"devices/ioc3/README.md#what-identifies-the-chip-established","grade":"named-only","row":179761,"section":"What identifies the chip (established)","state":"To do"}
+{"doc":"devices/dual-serial-pci-card/README.md#facts","grade":"named-only","row":179761,"section":"Facts","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":179762,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":179763,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"named-only","row":179764,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"To do"}
@@ -39016,7 +39016,7 @@
 {"doc":"","grade":"named-only","row":179769,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":179770,"section":"","state":"To do"}
 {"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"named-only","row":179771,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"To do"}
-{"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"named-only","row":179772,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"To do"}
+{"doc":"devices/dual-serial-pci-card/README.md#facts","grade":"named-only","row":179772,"section":"Facts","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"located","row":179773,"section":"Unresolved window-pointer sites (triaged)","state":"Partial"}
 {"doc":"","grade":"named-only","row":179774,"section":"","state":"To do"}
 {"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"named-only","row":179775,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"To do"}
@@ -46377,7 +46377,7 @@
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":211363,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"located","row":211364,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"Partial"}
 {"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"located","row":211365,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"Partial"}
-{"doc":"devices/ioc3/README.md#what-identifies-the-chip-established","grade":"named-only","row":211366,"section":"What identifies the chip (established)","state":"To do"}
+{"doc":"devices/dual-serial-pci-card/README.md#facts","grade":"named-only","row":211366,"section":"Facts","state":"To do"}
 {"doc":"devices/ioc3/readings/IP30-sduart.a-sio_ioc3.o.md#readings-ip30usrcpusysgenip30bootsduartasio_ioc3o","grade":"located","row":211367,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/sduart.a(sio_ioc3.o)`","state":"Partial"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":211368,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"named-only","row":211369,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"To do"}
@@ -46388,7 +46388,7 @@
 {"doc":"","grade":"named-only","row":211374,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":211375,"section":"","state":"To do"}
 {"doc":"devices/ioc3/readings/IP30-sduart.a-sio_ioc3.o.md#readings-ip30usrcpusysgenip30bootsduartasio_ioc3o","grade":"located","row":211376,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/sduart.a(sio_ioc3.o)`","state":"Partial"}
-{"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"named-only","row":211377,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"To do"}
+{"doc":"devices/dual-serial-pci-card/README.md#facts","grade":"named-only","row":211377,"section":"Facts","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"located","row":211378,"section":"Unresolved window-pointer sites (triaged)","state":"Partial"}
 {"doc":"","grade":"named-only","row":211379,"section":"","state":"To do"}
 {"doc":"devices/ioc3/readings/IP30-sduart.a-sio_ioc3.o.md#readings-ip30usrcpusysgenip30bootsduartasio_ioc3o","grade":"located","row":211380,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/sduart.a(sio_ioc3.o)`","state":"Partial"}
@@ -56778,7 +56778,7 @@
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":258683,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"","grade":"named-only","row":258684,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":258685,"section":"","state":"To do"}
-{"doc":"devices/ioc3/README.md#what-identifies-the-chip-established","grade":"named-only","row":258686,"section":"What identifies the chip (established)","state":"To do"}
+{"doc":"devices/dual-serial-pci-card/README.md#facts","grade":"named-only","row":258686,"section":"Facts","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":258687,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":258688,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"named-only","row":258689,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"To do"}
@@ -56789,7 +56789,7 @@
 {"doc":"","grade":"named-only","row":258694,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":258695,"section":"","state":"To do"}
 {"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"named-only","row":258696,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"To do"}
-{"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"named-only","row":258697,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"To do"}
+{"doc":"devices/dual-serial-pci-card/README.md#facts","grade":"named-only","row":258697,"section":"Facts","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"located","row":258698,"section":"Unresolved window-pointer sites (triaged)","state":"Partial"}
 {"doc":"","grade":"named-only","row":258699,"section":"","state":"To do"}
 {"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"named-only","row":258700,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"To do"}
