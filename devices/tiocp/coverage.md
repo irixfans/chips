@@ -19,8 +19,7 @@ the IRIX 6.5.30 IP35 `space.o` debug types, and the public Linux ia64 SN code of
 - **The public Linux SN code attaches TIOCP buses behind a TIO node: established** (`sn_dma_flush` in `pcibr_dma.c`
   treats an odd node number as a TIO node, and the `IS_PCI_BRIDGE_ASIC` test accepts exactly the PIC and the TIOCP as the
   platform's PCI bridges).
-  The Linux source does not name the products. Which shipped systems have a TIO is **unknown**; it needs a published
-  hardware overview of that generation. The IRIX 6.5.30 media cannot settle it.
+  The Linux source does not name the products; [the chip page](README.md#which-product-carries-a-tiocp) has what the PROM and SGI's scan lists add.
 
 ## Identification
 
@@ -89,7 +88,7 @@ Agreement by offset between a software accessor and a driver's header is two sof
 
 | question | route | discriminating test |
 |---|---|---|
-| Which product has a TIOCP | a published hardware overview of the Altix-class generation | none in software |
+| Which products besides the Altix 4700 have a TIOCP | a published hardware overview of the Altix-class generation | none in software |
 | The `+0x14000` manual-parity ATE copy and the Linux-only `+0x18000` and `+0x1c000` RAMs | the v5.3 `tiocp.h` and an Altix PCI-X bridge datasheet | write a translation entry through `+0x10000` and through `+0x14000` with deliberately bad parity; only the second may report an ATE parity error through `+0xb0` |
 | Whether a read of `+0x48` or `+0x80000` on a real TIOCP is benign | silicon only | read both with an error-capturing harness; IRIX never does, so no shipped software depends on the answer (valid end state: no software dependency) |
 | Whether `0xe000` and `0xe010` are two revisions of one chip | a part-number list for the generation | read the identification word on both; compare the revision nibble |
