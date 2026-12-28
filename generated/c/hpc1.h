@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 c06ea8f5127aeea98b7276f70be735d0629e07045732447d56a1c0116574685f */
+/* input sha256 6476562a9d9322de55740abfdd2cc6ce454d1b3e26b6dea57f0a265ee5779af5 */
 /* SGI HPC1 peripheral controller (Indigo, R3000 and R4000 boards) */
 #ifndef HPC1_GEN_H
 #define HPC1_GEN_H
@@ -30,11 +30,13 @@
 #define HPC1_ENET_XMIT_COUNT_OFFSET                  0x8u /* unknown */
 
 /*
- * Current transmit buffer pointer, by the dump label. Read by the register dump
- * only; no driver writes it.
+ * Current transmit buffer pointer, by the dump label. No driver writes it. The
+ * IRIX HPC1 diagnostic requires bits 31 and 27:0 to store (mask 0x8fffffff);
+ * how the channel updates it is not stated.
  */
-/* enet_xmit_cur_buf: rw32, space hpc1, reset unknown; shipped code */
-#define HPC1_ENET_XMIT_CUR_BUF_OFFSET                0xcu /* unknown */
+/* enet_xmit_cur_buf: rw32, space hpc1, reset unknown; shipped code; IRIX source
+ */
+#define HPC1_ENET_XMIT_CUR_BUF_OFFSET                0xcu /* inferred */
 
 /*
  * Next transmit buffer descriptor pointer: the physical address of the
@@ -49,24 +51,29 @@
 #define HPC1_ENET_XMIT_NEXT_DESC_OFFSET              0x10u /* established */
 
 /*
- * Transmit byte count of the descriptor in progress. Named by the dump and by
- * the public driver; no driver reads it in a decision.
+ * Transmit byte count of the descriptor in progress. No driver reads it in a
+ * decision. The IRIX HPC1 diagnostic requires bits 31, 15 and 12:0 to store
+ * (mask 0x80009fff).
  */
 /* enet_xbc: rw32, space hpc1, reset unknown; shipped code; NetBSD register
- * header */
+ * header; IRIX source */
 #define HPC1_ENET_XBC_OFFSET                         0x14u /* inferred */
 
 /*
- * Transmit FIFO pointer, by the dump label. Only dumped.
+ * Transmit FIFO pointer, used by the IRIX HPC1 diagnostic: write pointer (byte
+ * address) at bit 2, read pointer at bit 10; the eight flag bits of the word
+ * last read appear in bits 31:24, and are loaded with a write.
  */
-/* enet_xmit_fifo_ptr: rw32, space hpc1, reset unknown; shipped code */
-#define HPC1_ENET_XMIT_FIFO_PTR_OFFSET               0x18u /* unknown */
+/* enet_xmit_fifo_ptr: rw32, space hpc1, reset unknown; shipped code; IRIX
+ * source */
+#define HPC1_ENET_XMIT_FIFO_PTR_OFFSET               0x18u /* established */
 
 /*
- * Transmit FIFO data port, by the dump label. Only dumped.
+ * Data port of the 16-word transmit FIFO, at the pointer register's position.
  */
-/* enet_xmit_fifo_data: rw32, space hpc1, reset unknown; shipped code */
-#define HPC1_ENET_XMIT_FIFO_DATA_OFFSET              0x1cu /* unknown */
+/* enet_xmit_fifo_data: rw32, space hpc1, reset unknown; shipped code; IRIX
+ * source */
+#define HPC1_ENET_XMIT_FIFO_DATA_OFFSET              0x1cu /* established */
 
 /*
  * Current transmit buffer descriptor pointer. The drivers load it with the same
@@ -101,12 +108,13 @@
 #define HPC1_ENET_XMIT_PREV_FIRST_DESC_OFFSET        0x28u /* inferred */
 
 /*
- * Receive interrupt delay count. Bit 24 set (0x01000000) disables the delay;
- * the shipped driver writes that value at initialisation and writes its tunable
- * delay when it re-enables the delay after a received frame.
+ * Receive interrupt delay timer. It counts down: the IRIX HPC1 diagnostic
+ * writes 0x00ffffff and requires later reads to fall. Bit 24 (0x01000000) is
+ * the driver's expired value, written to turn the delay off; the driver writes
+ * its tunable delay shifted left four bits.
  */
 /* enet_intdelay: rw32, space hpc1, reset unknown; shipped code; NetBSD register
- * header */
+ * header; IRIX source */
 #define HPC1_ENET_INTDELAY_OFFSET                    0x2cu /* established */
 
 /*
@@ -203,20 +211,19 @@
 #define HPC1_ENET_RCV_CUR_DESC_OFFSET                0x54u /* established */
 
 /*
- * Receive FIFO pointer, by the dump label. The PROM's early test stores the
- * byte 0x5a to its low byte lane and reads the register after it, without a
- * recorded check.
+ * Receive FIFO pointer, used by the IRIX HPC1 diagnostic: bit 15 set for a
+ * write, write pointer (byte address) at bit 10, read pointer at bit 2.
  */
-/* enet_rcv_fifo_ptr: rw32, space hpc1, reset unknown; shipped code; Indigo PROM
- */
-#define HPC1_ENET_RCV_FIFO_PTR_OFFSET                0x58u /* unknown */
+/* enet_rcv_fifo_ptr: rw32, space hpc1, reset unknown; shipped code; Indigo
+ * PROM; IRIX source */
+#define HPC1_ENET_RCV_FIFO_PTR_OFFSET                0x58u /* established */
 
 /*
- * Receive FIFO data port, by the dump label.
+ * Data port of the 16-word receive FIFO, at the pointer register's position.
  */
 /* enet_rcv_fifo_data: rw32, space hpc1, reset unknown; shipped code; Indigo
- * PROM */
-#define HPC1_ENET_RCV_FIFO_DATA_OFFSET               0x5cu /* unknown */
+ * PROM; IRIX source */
+#define HPC1_ENET_RCV_FIFO_DATA_OFFSET               0x5cu /* established */
 
 /*
  * SCSI channel byte count of the descriptor being moved. The channel loads it
@@ -241,12 +248,14 @@
 #define HPC1_SCSI_NEXT_DESC_OFFSET                   0x90u /* established */
 
 /*
- * SCSI channel control. The reset bit holds the WD33C93 chip in reset while
- * set. The flush bit drains the channel FIFO and the start bit reads one while
- * the channel is active, so software sets flush and waits for the start bit to
- * read zero.
+ * SCSI channel control. The reset bit holds the WD33C93 chip in reset while set
+ * and is set by the HPC at reset and power-up; the PROM clears the register to
+ * release it. The flush bit drains the channel FIFO and the start bit reads one
+ * while the channel is active, so software sets flush and waits for the start
+ * bit to read zero.
  */
-/* scsi_ctrl: rw32, space hpc1, reset unknown; shipped code; Indigo PROM */
+/* scsi_ctrl: rw32, space hpc1, reset unknown; shipped code; Indigo PROM; IRIX
+ * source */
 #define HPC1_SCSI_CTRL_OFFSET                        0x94u /* established */
 #define HPC1_SCSI_CTRL_START_SHIFT                   7 /* established */
 #define HPC1_SCSI_CTRL_START_MASK                    0x1u
@@ -262,17 +271,18 @@
 #define HPC1_SCSI_CTRL_RESET_INPLACE (HPC1_SCSI_CTRL_RESET_MASK << HPC1_SCSI_CTRL_RESET_SHIFT)
 
 /*
- * SCSI FIFO pointer. The flush routine reads it as a halfword and takes bits
- * 22:16 as the byte count left in the channel FIFO. The kernel's DMA routines
- * never store to it.
+ * SCSI FIFO pointer. Bits 22:16 are the byte count left in the channel FIFO,
+ * read by the flush routine. The IRIX HPC1 diagnostic loads it with the
+ * memory-side pointer at bit 2 and the device-side pointer at bit 10 and reads
+ * four flag bits in 31:28.
  */
 /* scsi_fifo_ptr: rw32, space hpc1, reset unknown */
 #define HPC1_SCSI_FIFO_PTR_OFFSET                    0x98u /* established */
 
 /*
- * SCSI FIFO data port. When one to three bytes are left in the channel FIFO,
- * the flush routine reads one word here and copies those bytes out of it. The
- * kernel's DMA routines never store to it.
+ * Data port of the 16-word SCSI FIFO. The flush routine reads it for the last
+ * one to three bytes; the IRIX HPC1 diagnostic writes and reads it at the
+ * pointer register's position.
  */
 /* scsi_fifo: rw32, space hpc1, reset unknown */
 #define HPC1_SCSI_FIFO_OFFSET                        0x9cu /* established */
@@ -342,23 +352,22 @@
 #define HPC1_PAR_CTRL_RESET_INPLACE (HPC1_PAR_CTRL_RESET_MASK << HPC1_PAR_CTRL_RESET_SHIFT)
 
 /*
- * Parallel FIFO status. Bits 22:16 hold the number of bytes still in the port
- * FIFO; the stop routine drains that many bytes by hand when the count is under
- * four.
+ * Parallel FIFO pointer. Bits 22:16 are the bytes still in the port FIFO, read
+ * by the stop routine; the IRIX HPC1 diagnostic loads it as it does the SCSI
+ * FIFO pointer.
  */
-/* par_fifo: r32, space hpc1, reset unknown; shipped code; NetBSD register
- * header */
-#define HPC1_PAR_FIFO_OFFSET                         0xb8u /* inferred */
+/* par_fifo: rw32, space hpc1, reset unknown; shipped code; NetBSD register
+ * header; IRIX source */
+#define HPC1_PAR_FIFO_OFFSET                         0xb8u /* established */
 
 /*
- * Named parallel DMA configuration by the NetBSD header. The IRIX stop routine
- * reads this word as the FIFO data word to copy out the last one to three bytes
- * of a port-to-memory transfer (established); what else it holds, and its reset
- * value, are unknown.
+ * Data port of the 16-word parallel FIFO, named DMA configuration by the NetBSD
+ * header. The IRIX stop routine reads it for the last one to three bytes of a
+ * port-to-memory transfer; the IRIX HPC1 diagnostic writes and reads it.
  */
 /* par_dmacfg: rw32, space hpc1, reset unknown; NetBSD register header; IRIX
- * parallel-port driver stop routine */
-#define HPC1_PAR_DMACFG_OFFSET                       0xbcu /* inferred */
+ * source */
+#define HPC1_PAR_DMACFG_OFFSET                       0xbcu /* established */
 
 /*
  * DMA byte order of each channel and the controller revision. A set bit makes
@@ -422,11 +431,11 @@
 #define HPC1_WD33C93_DATA_DATA_INPLACE (HPC1_WD33C93_DATA_DATA_MASK << HPC1_WD33C93_DATA_DATA_SHIFT)
 
 /*
- * Parallel port external status and remote register, one byte in bits 23:16 of
- * the word. A DMA read start stores 1 and a write start stores 3; the reset
- * routine clears it then stores 3.
+ * Parallel port status and remote register, one byte in bits 23:16. Written:
+ * bit 0 releases the device from reset, bit 1 selects output to the device.
+ * Read: bits 3:0 are fault, paper-out, ink-out and on-line.
  */
-/* par_status: rw32, space hpc1, reset unknown; shipped code */
+/* par_status: rw32, space hpc1, reset unknown; shipped code; IRIX source */
 #define HPC1_PAR_STATUS_OFFSET                       0x134u /* established */
 
 /*

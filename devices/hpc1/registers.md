@@ -1,7 +1,7 @@
 <!-- generated from devices/hpc1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 c06ea8f5127aeea98b7276f70be735d0629e07045732447d56a1c0116574685f -->
+<!-- input sha256 6476562a9d9322de55740abfdd2cc6ce454d1b3e26b6dea57f0a265ee5779af5 -->
 
 # SGI HPC1 peripheral controller (Indigo, R3000 and R4000 boards)
 
@@ -24,15 +24,15 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 |---|---|---|---|---|---|---|---|---|
 | `enet_presence` | 0x0 | r | 32 |  | hpc1 | unknown | inferred | shipped code |
 | `enet_xmit_count` | 0x8 | rw | 32 |  | hpc1 | unknown | unknown | shipped code |
-| `enet_xmit_cur_buf` | 0xc | rw | 32 |  | hpc1 | unknown | unknown | shipped code |
+| `enet_xmit_cur_buf` | 0xc | rw | 32 |  | hpc1 | unknown | inferred | shipped code; IRIX source |
 | `enet_xmit_next_desc` | 0x10 | rw | 32 |  | hpc1 | unknown | established | shipped code; NetBSD register header |
-| `enet_xbc` | 0x14 | rw | 32 |  | hpc1 | unknown | inferred | shipped code; NetBSD register header |
-| `enet_xmit_fifo_ptr` | 0x18 | rw | 32 |  | hpc1 | unknown | unknown | shipped code |
-| `enet_xmit_fifo_data` | 0x1c | rw | 32 |  | hpc1 | unknown | unknown | shipped code |
+| `enet_xbc` | 0x14 | rw | 32 |  | hpc1 | unknown | inferred | shipped code; NetBSD register header; IRIX source |
+| `enet_xmit_fifo_ptr` | 0x18 | rw | 32 |  | hpc1 | unknown | established | shipped code; IRIX source |
+| `enet_xmit_fifo_data` | 0x1c | rw | 32 |  | hpc1 | unknown | established | shipped code; IRIX source |
 | `enet_xmit_cur_desc` | 0x20 | rw | 32 |  | hpc1 | unknown | established | shipped code; NetBSD register header |
 | `enet_xmit_cur_first_desc` | 0x24 | rw | 32 |  | hpc1 | unknown | established | shipped code; NetBSD register header |
 | `enet_xmit_prev_first_desc` | 0x28 | rw | 32 |  | hpc1 | unknown | inferred | shipped code; NetBSD register header |
-| `enet_intdelay` | 0x2c | rw | 32 |  | hpc1 | unknown | established | shipped code; NetBSD register header |
+| `enet_intdelay` | 0x2c | rw | 32 |  | hpc1 | unknown | established | shipped code; NetBSD register header; IRIX source |
 | `enet_xmit_status` | 0x34 | rw | 32 |  | hpc1 | unknown | established | shipped code; NetBSD register header |
 | `enet_rcv_status` | 0x38 | rw | 32 |  | hpc1 | unknown | established | shipped code; NetBSD register header |
 | `enet_ctl` | 0x3c | rw | 32 |  | hpc1 | unknown | established | shipped code; NetBSD register header; Indigo PROM |
@@ -41,25 +41,25 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `enet_rcv_cur_buf` | 0x4c | rw | 32 |  | hpc1 | unknown | inferred | shipped code |
 | `enet_rcv_next_desc` | 0x50 | rw | 32 |  | hpc1 | unknown | established | shipped code; NetBSD register header |
 | `enet_rcv_cur_desc` | 0x54 | rw | 32 |  | hpc1 | unknown | established | shipped code; NetBSD register header |
-| `enet_rcv_fifo_ptr` | 0x58 | rw | 32 |  | hpc1 | unknown | unknown | shipped code; Indigo PROM |
-| `enet_rcv_fifo_data` | 0x5c | rw | 32 |  | hpc1 | unknown | unknown | shipped code; Indigo PROM |
+| `enet_rcv_fifo_ptr` | 0x58 | rw | 32 |  | hpc1 | unknown | established | shipped code; Indigo PROM; IRIX source |
+| `enet_rcv_fifo_data` | 0x5c | rw | 32 |  | hpc1 | unknown | established | shipped code; Indigo PROM; IRIX source |
 | `scsi_bc` | 0x88 | rw | 32 |  | hpc1 | unknown | established | shipped code; Indigo PROM |
 | `scsi_cbp` | 0x8c | rw | 32 |  | hpc1 | unknown | established | shipped code; Indigo PROM |
 | `scsi_next_desc` | 0x90 | rw | 32 |  | hpc1 | unknown | established | shipped code |
-| `scsi_ctrl` | 0x94 | rw | 32 |  | hpc1 | unknown | established | shipped code; Indigo PROM |
-| `scsi_fifo_ptr` | 0x98 | rw | 32 |  | hpc1 | unknown | established | IRIX 5.3 IP12 kernel, flush routine |
-| `scsi_fifo` | 0x9c | rw | 32 |  | hpc1 | unknown | established | IRIX 5.3 IP12 kernel, flush routine |
+| `scsi_ctrl` | 0x94 | rw | 32 |  | hpc1 | unknown | established | shipped code; Indigo PROM; IRIX source |
+| `scsi_fifo_ptr` | 0x98 | rw | 32 |  | hpc1 | unknown | established | IRIX 5.3 IP12 kernel, flush routine; IRIX source |
+| `scsi_fifo` | 0x9c | rw | 32 |  | hpc1 | unknown | established | IRIX 5.3 IP12 kernel, flush routine; IRIX source |
 | `par_bc` | 0xa8 | rw | 32 |  | hpc1 | unknown | established | shipped code |
 | `par_cbp` | 0xac | rw | 32 |  | hpc1 | unknown | established | shipped code; Indigo PROM |
 | `par_next_desc` | 0xb0 | rw | 32 |  | hpc1 | unknown | established | shipped code |
 | `par_ctrl` | 0xb4 | rw | 32 |  | hpc1 | unknown | established | shipped code |
-| `par_fifo` | 0xb8 | r | 32 |  | hpc1 | unknown | inferred | shipped code; NetBSD register header |
-| `par_dmacfg` | 0xbc | rw | 32 |  | hpc1 | unknown | inferred | NetBSD register header; IRIX parallel-port driver stop routine |
+| `par_fifo` | 0xb8 | rw | 32 |  | hpc1 | unknown | established | shipped code; NetBSD register header; IRIX source |
+| `par_dmacfg` | 0xbc | rw | 32 |  | hpc1 | unknown | established | NetBSD register header; IRIX source |
 | `endian` | 0xc0 | rw | 32 |  | hpc1 | unknown | established | shipped code; NetBSD register header; Indigo PROM |
 | `seeq` | 0x100 | rw | 32 | 8 | hpc1 | unknown | established | shipped code; NetBSD register header |
 | `wd33c93_address` | 0x120 | rw | 32 |  | hpc1 | unknown | established | shipped code; Indigo PROM |
 | `wd33c93_data` | 0x124 | rw | 32 |  | hpc1 | unknown | established | shipped code; Indigo PROM |
-| `par_status` | 0x134 | rw | 32 |  | hpc1 | unknown | established | shipped code |
+| `par_status` | 0x134 | rw | 32 |  | hpc1 | unknown | established | shipped code; IRIX source |
 | `dsp_dma_count` | 0x180 | rw | 32 |  | hpc1 | unknown | established | shipped code (host and DSP sides); shipped code |
 | `dsp_gio_low` | 0x184 | rw | 32 |  | hpc1 | unknown | established | shipped code |
 | `dsp_gio_high` | 0x188 | rw | 32 |  | hpc1 | unknown | established | shipped code |
@@ -89,7 +89,7 @@ Transmit count register. The driver's register dump prints it and nothing writes
 
 ### Register `enet_xmit_cur_buf`
 
-Current transmit buffer pointer, by the dump label. Read by the register dump only; no driver writes it.
+Current transmit buffer pointer, by the dump label. No driver writes it. The IRIX HPC1 diagnostic requires bits 31 and 27:0 to store (mask 0x8fffffff); how the channel updates it is not stated.
 
 ### Register `enet_xmit_next_desc`
 
@@ -97,15 +97,15 @@ Next transmit buffer descriptor pointer: the physical address of the descriptor 
 
 ### Register `enet_xbc`
 
-Transmit byte count of the descriptor in progress. Named by the dump and by the public driver; no driver reads it in a decision.
+Transmit byte count of the descriptor in progress. No driver reads it in a decision. The IRIX HPC1 diagnostic requires bits 31, 15 and 12:0 to store (mask 0x80009fff).
 
 ### Register `enet_xmit_fifo_ptr`
 
-Transmit FIFO pointer, by the dump label. Only dumped.
+Transmit FIFO pointer, used by the IRIX HPC1 diagnostic: write pointer (byte address) at bit 2, read pointer at bit 10; the eight flag bits of the word last read appear in bits 31:24, and are loaded with a write.
 
 ### Register `enet_xmit_fifo_data`
 
-Transmit FIFO data port, by the dump label. Only dumped.
+Data port of the 16-word transmit FIFO, at the pointer register's position.
 
 ### Register `enet_xmit_cur_desc`
 
@@ -121,7 +121,7 @@ Previous first transmit buffer descriptor pointer: the first descriptor of the f
 
 ### Register `enet_intdelay`
 
-Receive interrupt delay count. Bit 24 set (0x01000000) disables the delay; the shipped driver writes that value at initialisation and writes its tunable delay when it re-enables the delay after a received frame.
+Receive interrupt delay timer. It counts down: the IRIX HPC1 diagnostic writes 0x00ffffff and requires later reads to fall. Bit 24 (0x01000000) is the driver's expired value, written to turn the delay off; the driver writes its tunable delay shifted left four bits.
 
 ### Register `enet_xmit_status`
 
@@ -176,11 +176,11 @@ Current receive buffer descriptor pointer. The shipped driver loads it with the 
 
 ### Register `enet_rcv_fifo_ptr`
 
-Receive FIFO pointer, by the dump label. The PROM's early test stores the byte 0x5a to its low byte lane and reads the register after it, without a recorded check.
+Receive FIFO pointer, used by the IRIX HPC1 diagnostic: bit 15 set for a write, write pointer (byte address) at bit 10, read pointer at bit 2.
 
 ### Register `enet_rcv_fifo_data`
 
-Receive FIFO data port, by the dump label.
+Data port of the 16-word receive FIFO, at the pointer register's position.
 
 ### Register `scsi_bc`
 
@@ -196,22 +196,22 @@ SCSI next descriptor pointer. Software writes the physical address of the first 
 
 ### Register `scsi_ctrl`
 
-SCSI channel control. The reset bit holds the WD33C93 chip in reset while set. The flush bit drains the channel FIFO and the start bit reads one while the channel is active, so software sets flush and waits for the start bit to read zero.
+SCSI channel control. The reset bit holds the WD33C93 chip in reset while set and is set by the HPC at reset and power-up; the PROM clears the register to release it. The flush bit drains the channel FIFO and the start bit reads one while the channel is active, so software sets flush and waits for the start bit to read zero.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7 | `start` | established |  | shipped code; Indigo PROM | Write 1 with a descriptor address loaded to start the DMA; reads 1 while the channel is active. |
-| 4 | `direction` | established | scsi_direction (to_device=0, to_memory=1) | shipped code; Indigo PROM | 1 moves data from the device to memory. |
-| 1 | `flush` | established |  | shipped code; Indigo PROM | Flush the SCSI channel buffers. |
-| 0 | `reset` | established |  | shipped code; Indigo PROM | Hold the WD33C93 reset line; the shipped bus reset sets it for 25 microseconds and then clears the whole register. |
+| 7 | `start` | established |  | shipped code; Indigo PROM; IRIX source | Write 1 with a descriptor address loaded to start the DMA; reads 1 while the channel is active. |
+| 4 | `direction` | established | scsi_direction (to_device=0, to_memory=1) | shipped code; Indigo PROM; IRIX source | 1 moves data from the device to memory. |
+| 1 | `flush` | established |  | shipped code; Indigo PROM; IRIX source | Flush the SCSI channel buffers. |
+| 0 | `reset` | established |  | shipped code; Indigo PROM; IRIX source | Hold the WD33C93 reset line; the shipped bus reset sets it for 25 microseconds and then clears the whole register. |
 
 ### Register `scsi_fifo_ptr`
 
-SCSI FIFO pointer. The flush routine reads it as a halfword and takes bits 22:16 as the byte count left in the channel FIFO. The kernel's DMA routines never store to it.
+SCSI FIFO pointer. Bits 22:16 are the byte count left in the channel FIFO, read by the flush routine. The IRIX HPC1 diagnostic loads it with the memory-side pointer at bit 2 and the device-side pointer at bit 10 and reads four flag bits in 31:28.
 
 ### Register `scsi_fifo`
 
-SCSI FIFO data port. When one to three bytes are left in the channel FIFO, the flush routine reads one word here and copies those bytes out of it. The kernel's DMA routines never store to it.
+Data port of the 16-word SCSI FIFO. The flush routine reads it for the last one to three bytes; the IRIX HPC1 diagnostic writes and reads it at the pointer register's position.
 
 ### Register `par_bc`
 
@@ -245,11 +245,11 @@ Parallel port control. The driver ORs a default strobe-timing word, 0x7f702100, 
 
 ### Register `par_fifo`
 
-Parallel FIFO status. Bits 22:16 hold the number of bytes still in the port FIFO; the stop routine drains that many bytes by hand when the count is under four.
+Parallel FIFO pointer. Bits 22:16 are the bytes still in the port FIFO, read by the stop routine; the IRIX HPC1 diagnostic loads it as it does the SCSI FIFO pointer.
 
 ### Register `par_dmacfg`
 
-Named parallel DMA configuration by the NetBSD header. The IRIX stop routine reads this word as the FIFO data word to copy out the last one to three bytes of a port-to-memory transfer (established); what else it holds, and its reset value, are unknown.
+Data port of the 16-word parallel FIFO, named DMA configuration by the NetBSD header. The IRIX stop routine reads it for the last one to three bytes of a port-to-memory transfer; the IRIX HPC1 diagnostic writes and reads it.
 
 ### Register `endian`
 
@@ -288,7 +288,7 @@ The WD33C93's data port, on the same byte lane.
 
 ### Register `par_status`
 
-Parallel port external status and remote register, one byte in bits 23:16 of the word. A DMA read start stores 1 and a write start stores 3; the reset routine clears it then stores 3.
+Parallel port status and remote register, one byte in bits 23:16. Written: bit 0 releases the device from reset, bit 1 selects output to the device. Read: bits 3:0 are fault, paper-out, ink-out and on-line.
 
 ### Register `dsp_dma_count`
 

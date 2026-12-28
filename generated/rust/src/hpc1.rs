@@ -1,7 +1,7 @@
 // @generated from devices/hpc1/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 c06ea8f5127aeea98b7276f70be735d0629e07045732447d56a1c0116574685f
+// input sha256 6476562a9d9322de55740abfdd2cc6ce454d1b3e26b6dea57f0a265ee5779af5
 // SGI HPC1 peripheral controller (Indigo, R3000 and R4000 boards)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -46,7 +46,7 @@ pub mod enet_xmit_count {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x8;
 }
-/// Current transmit buffer pointer, by the dump label. Read by the register dump only; no driver writes it. (unknown)
+/// Current transmit buffer pointer, by the dump label. No driver writes it. The IRIX HPC1 diagnostic requires bits 31 and 27:0 to store (mask 0x8fffffff) (inferred)
 pub mod enet_xmit_cur_buf {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xc;
@@ -56,17 +56,17 @@ pub mod enet_xmit_next_desc {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x10;
 }
-/// Transmit byte count of the descriptor in progress. Named by the dump and by the public driver; no driver reads it in a decision. (inferred)
+/// Transmit byte count of the descriptor in progress. No driver reads it in a decision. The IRIX HPC1 diagnostic requires bits 31, 15 and 12:0 to store ( (inferred)
 pub mod enet_xbc {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x14;
 }
-/// Transmit FIFO pointer, by the dump label. Only dumped. (unknown)
+/// Transmit FIFO pointer, used by the IRIX HPC1 diagnostic: write pointer (byte address) at bit 2, read pointer at bit 10; the eight flag bits of the wor (established)
 pub mod enet_xmit_fifo_ptr {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x18;
 }
-/// Transmit FIFO data port, by the dump label. Only dumped. (unknown)
+/// Data port of the 16-word transmit FIFO, at the pointer register's position. (established)
 pub mod enet_xmit_fifo_data {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x1c;
@@ -86,7 +86,7 @@ pub mod enet_xmit_prev_first_desc {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x28;
 }
-/// Receive interrupt delay count. Bit 24 set (0x01000000) disables the delay; the shipped driver writes that value at initialisation and writes its tunab (established)
+/// Receive interrupt delay timer. It counts down: the IRIX HPC1 diagnostic writes 0x00ffffff and requires later reads to fall. Bit 24 (0x01000000) is the (established)
 pub mod enet_intdelay {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x2c;
@@ -231,12 +231,12 @@ pub mod enet_rcv_cur_desc {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x54;
 }
-/// Receive FIFO pointer, by the dump label. The PROM's early test stores the byte 0x5a to its low byte lane and reads the register after it, without a re (unknown)
+/// Receive FIFO pointer, used by the IRIX HPC1 diagnostic: bit 15 set for a write, write pointer (byte address) at bit 10, read pointer at bit 2. (established)
 pub mod enet_rcv_fifo_ptr {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x58;
 }
-/// Receive FIFO data port, by the dump label. (unknown)
+/// Data port of the 16-word receive FIFO, at the pointer register's position. (established)
 pub mod enet_rcv_fifo_data {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x5c;
@@ -256,7 +256,7 @@ pub mod scsi_next_desc {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x90;
 }
-/// SCSI channel control. The reset bit holds the WD33C93 chip in reset while set. The flush bit drains the channel FIFO and the start bit reads one while (established)
+/// SCSI channel control. The reset bit holds the WD33C93 chip in reset while set and is set by the HPC at reset and power-up; the PROM clears the registe (established)
 pub mod scsi_ctrl {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x94;
@@ -303,12 +303,12 @@ pub mod scsi_ctrl {
         }
     }
 }
-/// SCSI FIFO pointer. The flush routine reads it as a halfword and takes bits 22:16 as the byte count left in the channel FIFO. The kernel's DMA routines (established)
+/// SCSI FIFO pointer. Bits 22:16 are the byte count left in the channel FIFO, read by the flush routine. The IRIX HPC1 diagnostic loads it with the memor (established)
 pub mod scsi_fifo_ptr {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x98;
 }
-/// SCSI FIFO data port. When one to three bytes are left in the channel FIFO, the flush routine reads one word here and copies those bytes out of it. The (established)
+/// Data port of the 16-word SCSI FIFO. The flush routine reads it for the last one to three bytes; the IRIX HPC1 diagnostic writes and reads it at the po (established)
 pub mod scsi_fifo {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x9c;
@@ -443,12 +443,12 @@ pub mod par_ctrl {
         }
     }
 }
-/// Parallel FIFO status. Bits 22:16 hold the number of bytes still in the port FIFO; the stop routine drains that many bytes by hand when the count is un (inferred)
+/// Parallel FIFO pointer. Bits 22:16 are the bytes still in the port FIFO, read by the stop routine; the IRIX HPC1 diagnostic loads it as it does the SCS (established)
 pub mod par_fifo {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xb8;
 }
-/// Named parallel DMA configuration by the NetBSD header. The IRIX stop routine reads this word as the FIFO data word to copy out the last one to three b (inferred)
+/// Data port of the 16-word parallel FIFO, named DMA configuration by the NetBSD header. The IRIX stop routine reads it for the last one to three bytes o (established)
 pub mod par_dmacfg {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xbc;
@@ -555,7 +555,7 @@ pub mod wd33c93_data {
         }
     }
 }
-/// Parallel port external status and remote register, one byte in bits 23:16 of the word. A DMA read start stores 1 and a write start stores 3; the reset (established)
+/// Parallel port status and remote register, one byte in bits 23:16. Written: bit 0 releases the device from reset, bit 1 selects output to the device. R (established)
 pub mod par_status {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x134;

@@ -64,6 +64,9 @@ clock, the interrupt controller and the DSP firmware interface. This page record
   the DSP register block at its own HPC offsets other than by pointer, so those registers stay inferred.
 - **The shipped developer headers** (IP20 board header, HPC1 header, NVRAM header). They name the registers and the descriptor
   bitfields; each is read as established (never hardware-established) and checked against object code where the table says so.
+- **IRIX source of the IP20 diagnostics and standalone drivers**: the HPC1 register and FIFO diagnostic (shell command `hpc1`), the DSP
+  SRAM and DSP function diagnostics, the parallel loopback diagnostic, and the PROM's standalone Ethernet, endian and SCSI start-up code.
+  No shipped IP20 diagnostic binary is held, so what rests on the diagnostics is not confirmed against an object.
 - **Indigo PROMs.** IP20 4.0.5D Rev A (070-8116-004) was disassembled over the whole image; the 4.0.5G Rev B image (070-8116-005, sha256
   `ae35c097...`) was read later, so a PROM address below is a 4.0.5D address unless it is marked 4.0.5G. The 4.0.5D against 4.0.5G comparison is in the
   cross-check section at the end. The
@@ -82,6 +85,10 @@ clock, the interrupt controller and the DSP firmware interface. This page record
 | IP20 revision | The IP20 PROM reads the endian register at `+0xc0` as its first HPC access and the header names its bits 7:6 the revision, "01 for HPC1.5". The PROM never reads the revision bits. An OpenBSD boot log of an R4000 Indigo (published console capture, OpenBSD 5.1 on a 100 MHz R4000, imc revision 1) prints "SGI HPC1 (onboard)", from a driver that prints ".5" when it reads revision 1 in bits 7:6 of the endian register and "HPC1" when the read fails or reads anything else. So that board's on-board part was not an HPC1.5 by that test; whether it lacks the register or reports another revision is not visible. | the log line: established; "this IP20 board's part is an HPC1": inferred; whether any shipped IP20 carries an HPC1.5: **unknown** |
 | IP12 on-board HPC | At `0x1fb80000` too (Hollywood HPC-1 in the header comments). A NetBSD 2.0 boot log of an R3000 Indigo prints "SGI HPC1" (no ".5"). The 4.0.1 Rev C image 070-8088-xxx stores zero to `+0xc0` once at start-up (`0xbfc0022c`); image 070-8086-002 never touches `+0xc0`. | the log line: established; PROM accesses: established; reading the PROM difference as a part difference: inferred |
 | Second and third HPC | The kernel's Ethernet driver reaches a unit in a GIO slot through `setgiovector` and the on-board one through the local interrupt vector (`if_ec2.o+0x2e0`, `+0x31c`). | established |
+
+IRIX itself expects both parts on the R4000 board: the PROM's standalone start-up code (IRIX source) probes `+0xc3` with a guarded store,
+treats a fault as the first-generation HPC1 (a little-endian kernel then swaps DMA data in software) and otherwise sets or clears the
+five byte-order bits. **Established.**
 
 The revision values in the IRIX header (bits 7:6 = 1 for the 1.5) and NetBSD's (`HPC1_REV15`) agree. HPC1.5 hardware is documented on GIO option
 boards (the public driver comment lists "additional HPC1.5" parts in slots 0 and 1 of the Indigo and Indy). How the revisions differ beyond
@@ -133,8 +140,9 @@ a byte store of **zero** to `+0xc3` (`0xbfc2a5b0` with size 1; it returns 0 when
 byte store to `+0xc3` must therefore not fault, and a model that keeps bits 7:6 read-only sees them survive that zero store. The PROM never
 compares anything read from `+0xc0` to a value, so no particular read value is required, only that the word read at `0xbfc003fc` does not fault. The IP20 PROM's first access
 (`0xbfc003fc`, before it touches memory) reads the word and, if bit 0 is set, stores zero, so that every channel is big-endian even when the
-CPU came out of reset little-endian. **Established.** Reset value, and whether bit 0 is a read-only strap or a writable bit that the zero
-store clears, are **unknown**; the word-wide store implies that bits 7:6 also take the zero, so a model should keep the revision bits
+CPU came out of reset little-endian. **Established.** Bit 0 is writable: the little-endian build of the PROM's
+start-up code stores 1 to it when it reads 0, and the big-endian build stores 0 when it reads 1 (IRIX source, **established**). Its reset
+value is **unknown** (the header describes it as the CPU's byte order at reset); the word-wide store implies that bits 7:6 also take the zero, so a model should keep the revision bits
 read-only. **Inferred.**
 
 QEMU qtest hooks: a write of `0x1f` to `+0xc0` and a read back; a write of zero followed by a read; that bits 7:6 survive a zero store
@@ -180,6 +188,9 @@ and clears it itself when reclaiming, and stops reclaiming (and never frees a sl
 reclaimed; NetBSD states that the HPC1 does not tag sent descriptors. The transmit pointer registers and the whole lifecycle are on
 [the Indigo Ethernet page](../../platforms/ip20/ethernet.md#transmit-descriptor-lifecycle-and-ring-wrap).
 
+The IP20 kernel places SCSI descriptors, not only data buffers, below 128 MiB, its comment saying that the chip fetches descriptors the
+same way it moves data (IRIX source, **established** as software behaviour).
+
 Both drivers pass physical addresses with bits 31:29 clear (`and 0x1fffffff`, `if_ec2.o+0xf8`) and keep the top nibble of word 1 for the flag
 that they set separately (`and 0xf0000000` at `if_ec2.o+0x1ac`). Whether memory above 128 MiB is reachable at all is **unknown**; the SCSI
 driver bounces transfers through low memory when more than 128 MiB is installed (header comment on the fourth word) and the IP20 PROM page
@@ -201,12 +212,54 @@ bit, check both buffers are consumed, the end-of-chain flag stops the channel an
 | Endian | one register for all channels (HPC1.5; HPC1 revision 0 unknown) | per-channel bits | inferred for HPC1 |
 | Between HPC1 and HPC1.5 | the 1.5 adds the endian register and revision field; nothing else is known | | inferred |
 
+## Register storage, the delay timer and the FIFOs
+
+The IRIX IP20 diagnostic for the HPC1 (`hpc1`) tests what the drivers never touch. **Established** (IRIX source) as what the diagnostic
+demands of a good part.
+
+**Storage.** After pulsing bit 0 of `+0x3c` (Ethernet) or of `+0xb4` (parallel), and with the SCSI channel as the PROM left it, it writes
+patterns confined to a mask to each register and requires the whole word to read back equal. Bits outside the mask read zero after zero is
+written; what they do when written one is not tested.
+
+| Registers | Mask |
+|---|---|
+| `+0x0c`, `+0x4c` (current buffer pointers) | `0x8fffffff` |
+| `+0x10`, `+0x20`, `+0x24`, `+0x28`, `+0x50`, `+0x54` (descriptor pointers) | `0x0fffffff` |
+| `+0x14` (transmit byte count and flags) | `0x80009fff` |
+| `+0x48` (receive byte count) | `0x000001ff` |
+| `+0x88`, `+0xa8` (SCSI and parallel byte counts) | `0x000001ff` |
+| `+0x8c`, `+0xac` (SCSI and parallel buffer pointers) | `0x8fffffff` |
+| `+0x90`, `+0xb0` (SCSI and parallel descriptor pointers) | `0x0fffffff` |
+
+The count masks are narrower than the 13-bit descriptor count, so bits 12:9 are not tested there.
+
+**`+0x2c` counts down.** The diagnostic writes `0x00ffffff` and reads the register three times 10 microseconds apart: each value must be
+below the last and the first below `0x00ffffff`. So it is a running timer, not a plain latch. The driver calls bit 24 (`0x01000000`)
+"expired" and writes it to turn the receive interrupt delay off; its tunable delay (default 13333, described as units of 30 ns, 0.4 ms) is
+shifted left four bits before it is written, and the PROM writes 0. That reads as bits 23:4 counting 30 ns units (**inferred**); what bits
+3:0 do, and the value a read returns after expiry, are **unknown**.
+
+**FIFOs.** Each of the four channels has a 16-word FIFO that software can read and write through a pointer register and a data register
+while the channel is idle. Write: load the pointer register, store the word to the data register. Read: load the pointer, load the data
+register, then read the flag bits back from the pointer register. Pointers are byte addresses (the diagnostic uses word index times 4).
+
+| Channel | Pointer, data | Pointer register | Set-up |
+|---|---|---|---|
+| Ethernet transmit | `+0x18`, `+0x1c` | write pointer at bit 2, read pointer at bit 10, eight flag bits per word at 31:24 | store 0 to byte `+0x5f` first |
+| Ethernet receive | `+0x58`, `+0x5c` | bit 15 set for a write; write pointer at bit 10, read pointer at bit 2; no flags | store 0 to byte `+0x5b` first |
+| SCSI | `+0x98`, `+0x9c` | memory-side pointer at bit 2, device-side pointer at bit 10, four flag bits at 31:28 | `+0x94` = 0 to write, `0x10` to read |
+| Parallel | `+0xb8`, `+0xbc` | as SCSI | `+0xb4` = 0 to write, `0x10` to read |
+
+The diagnostic's comments call the two byte stores to `+0x5f` and `+0x5b` the Ethernet chip's transmit and receive addresses, written to
+keep the chip from changing the FIFO under test. Those bytes are the low lanes of the receive FIFO words, so what the stores reach is
+**unknown**. The same two offsets are the ones the PROM's power-on check reads and writes.
+
 ## Ethernet DMA
 
 Registers and bits are in [registers.md](registers.md). The names come from the register dump routine in the IRIX Ethernet driver
 (`idbg_ec2_dump`, which prints twenty-two registers in an order that fixes their offsets: the dump reads `+0x08` through `+0x5c` then
-`+0x118` and `+0x11c` against the label strings in order). **Established** for every offset; the meaning of `xcount`, `cxbp`, `xpntr`, `xfifo`,
-`rcount` and the two FIFO ports is **unknown** (nothing writes them).
+`+0x118` and `+0x11c` against the label strings in order). **Established** for every offset; the two FIFO ports are described
+[above](#register-storage-the-delay-timer-and-the-fifos); the meaning of `xcount` and `rcount` is **unknown** (nothing writes them), and `cxbp` is known only as a stored word.
 
 Sequence that the IRIX driver issues, which is what the receive and transmit channels must support:
 
@@ -225,8 +278,17 @@ Sequence that the IRIX driver issues, which is what the receive and transmit cha
 The kernel and the PROM write the same registers at the same offsets. The PROM's reset writes 5 to `+0x3c` where the kernel writes 7 (the PROM sets
 reset and bit 2, without clearing an interrupt). **Established.**
 
-**Unknown:** what `+0x34` and `+0x38` return above the channel bit (public drivers and the dump treat them as the Ethernet chip's status
-shifted up; no decision of the IRIX driver depends on it); whether `+0x2c` counts anything the model needs; the effect of reading `+0x3c`. An HPC1 specification, or reads of those registers around a transfer on a board, would settle them.
+**A frame longer than the armed count stops the receive channel.** When the IRIX kernel driver or the PROM's standalone driver finds the
+receive channel stopped (`+0x38` bit 14 clear) with bit 3 of `+0x3c` set, and `+0x54` is not the last armed descriptor (which would mean
+the ring ran out), it calls the cause a packet too long, clears bit 3 by writing it, takes the descriptor at `+0x54` as the one the frame
+was going into, and restarts from its successor. **Established** (IRIX source) as software behaviour; what the chip had written to that descriptor and
+buffer is **unknown**.
+
+**Unknown:** what `+0x34` and `+0x38` return above the channel bit (the drivers and the dump treat them as the Ethernet chip's status
+shifted up; the IRIX driver reads transmit underflow, 16 collisions and success from bits 16, 18 and 19); the effect of reading `+0x3c`. An HPC1 specification, or reads of those registers around a transfer on a board, would settle them.
+
+No source gives either channel a limit on descriptors per frame or frames per start. The IRIX IP20 driver uses a descriptor per buffer,
+two when a buffer crosses a page, and the channel follows next pointers until the end-of-chain flag.
 
 QEMU qtest hooks: write 7 then 4 to `+0x3c` and read bit 1; start a receive with a descriptor ring and a frame injected on the chip side;
 `+0x34` bit 22 reading one while a transmit is queued and zero after.
@@ -236,8 +298,14 @@ QEMU qtest hooks: write 7 then 4 to `+0x3c` and read bit 1; start a receive with
 The IRIX driver (`wd93_go`, `kernel.o+0x4550`) loads the physical address of the first descriptor into `+0x90` and then writes `+0x94`: `0x90` for a
 transfer to memory, `0x80` for a transfer to the device. The channel then follows the chain by itself. **Established.** To finish or to cut
 a transfer short, `wd93dma_flush` (`kernel.o+0x46e4`) sets bit 1 (flush) with a read-modify-write and polls the control register until bit 7 reads
-zero, 512 times at most, before it reads how much was moved from the descriptors; the PROM's version prints "SCSI DMA in progress bit never cleared" if
-the poll runs out. A bus reset writes 1 to `+0x94`, waits 25 microseconds and writes zero (`kernel.o+0x4500`). The PROM does the same in
+zero, 512 times at most. It then works out how much moved from the SCSI chip's transfer count, not from anything the HPC wrote to memory,
+and updates the descriptor's count and address itself before a reconnect. The PROM's version of the routine prints "SCSI DMA in progress bit
+never cleared" if the poll runs out. A disconnect with no flush writes 0 to `+0x94`, which discards what the HPC had already fetched into its FIFO; on a write it may have
+prefetched up to 64 bytes, so the current buffer pointer can be ahead of the data the device took (IRIX source comments, **established**
+as software behaviour).
+
+**Reset.** `+0x94` bit 0, the chip's reset line, is set by the HPC at reset and power-up, and the PROM's start-up code clears the register
+to release it (IRIX source, **established**). A bus reset writes 1 to `+0x94`, waits 25 microseconds and writes zero (`kernel.o+0x4500`). The PROM does the same in
 its flush routine (`0xbfc27794`) and clears the control register at `0xbfc00974`. **Established.**
 
 A descriptor moves at most 8191 bytes (13-bit count). The flush routine walks the chain in 4096-byte steps when it works out how much was
@@ -256,7 +324,7 @@ register appears in the kernel's DMA routines. **Established** (IRIX 5.3 IP12 ke
 calls `+0x98` the DMA configuration and `+0x9c` the device FIFO pointer; no NetBSD code reads or writes either, and the IRIX reads show a FIFO count
 and a FIFO data port.
 
-**Unknown:** the reset value of `+0x94`; whether the channel raises an interrupt of its own at end of chain (the driver takes completion from the
+**Unknown:** the reset value of the other bits of `+0x94`; whether the channel raises an interrupt of its own at end of chain (the driver takes completion from the
 chip). Settled by an HPC1 specification, or by reading INT2 local 0 status after a SCSI transfer on a board with the chip's own interrupt masked.
 
 QEMU qtest hooks: flush bit self-clears and start bit reads back; the address/data ports pass a byte to the chip model; `+0x94` write 1 resets
@@ -272,6 +340,12 @@ control register with `0x90` (port to memory) or `0x80` (memory to port). `plp_s
 clears the status byte, stores 3 into it and pulses soft-ack (bit 3). **Established.** The port's interrupt arrives as local source 1.
 
 **Strobe timing (established).** The IRIX driver keeps a default word `0x7f702100` and ORs it into every write of the control register, so the full store is `0x7f702190` (port to memory) or `0x7f702180` (memory to port), the bare `0x90` and `0x80` above being the low byte. The header names the three seven-bit fields of that word: bits 30:24 strobe duty cycle (default `0x7f`), 22:16 leading edge (`0x70`), 14:8 trailing edge (`0x21`). The units are not stated anywhere held. The driver's own register structure comments `+0xb8` and `+0xbc` "unused", but its DMA-stop routine reads both (above): `+0xb8` bits 22:16 are the port FIFO byte count and `+0xbc` is read as a word of FIFO data when that count is one to three, as `+0x98` and `+0x9c` are for SCSI (**established**, IRIX source).
+
+**Status byte (`+0x134`, bits 23:16).** Written, bit 0 releases the device from reset (0 holds it in reset) and bit 1 selects output
+to the device (3 before a write, 1 before a read). Read, bits 3:0 are the printer's status lines: 0 fault (inverted by the driver), 1 and 2
+paper-out and ink-out (the IP20 driver notes they are swapped on this board), 3 on-line. The loopback diagnostic expects all four to read
+one after a write and zero after a read, with its loopback plug. After a transfer `+0xa8` holds the bytes not moved: the diagnostic
+subtracts it from the descriptor's count. **Established** (IRIX source).
 
 **Unknown:** the strobe field units; the reset values (see [Open](#open)).
 
@@ -291,6 +365,10 @@ the audio revision is then word 1 masked with `0xff`, any other result is -1. A 
 The PROM also stores two words ahead of the tables: word 2 (from an environment variable, or 0 when the caller's first argument is 1) and word 3 (the caller's second argument). The DSP-to-host interrupt is local interrupt source 12 (`VECTOR_DSP`, header).
 
 **Settled by the DSP programs** (see [the microcode page](../../platforms/ip20/audio-microcode.md#the-hpc1-interface-as-the-dsp-programs-use-it)): the units and widths of the DMA registers, the handshake and status behaviour and the mask polarity. **Still unknown:** folded mode (no program selects it), the burst register's fields, the counter's rate and the polarity of the interrupt configuration bits 7 to 9 (see [Open](#open)). Checked against the microcode, both host drivers and the public sources: miscellaneous bits 1 and 2 are never set by any program; the interrupt configuration register at `+0x1a8` takes `$61` or `$3e1` and, by the slot test's comment, a set bit means edge sensing for its status source; the details and the evidence are in [the microcode page](../../platforms/ip20/audio-microcode.md#folded-dma-mode-and-the-unexplained-hpc1-bits). The host driver objects are held (IRIX 5.3 `IP20boot/hdsp.o`, IRIX 6.5 `indigo_dd.o`): [the audio page](../../platforms/ip20/audio.md#irix-hdsp-driver-and-dsploader) records every register it touches (`+0x198`, `+0x1a0`, `+0x1a4`, `+0x1b0`) and that it never touches the DMA registers. The IP20 `kdsp` archive reaches no register.
+
+The diagnostics add two things. With the DSP held in reset the SRAM test writes 24-bit patterns to all 32K words and requires the whole
+32-bit word to read back equal, so bits 31:24 read zero. The DSP function test stores 0 to `+0x1a0` and requires bits 2:0 to read zero.
+**Established** (IRIX source).
 
 ## Serial windows, keyboard and mouse, clock
 
@@ -484,7 +562,7 @@ vector. **Established** (header, `if_ec2.o+0x31c`, `wd93.o` and `hpcplp.o` vecto
 
 The vector numbers for SCSI, Ethernet and serial are read from the driver objects (see the interrupt page); the parallel one is the header's, because
 `hpcplp.o` registers a handler but its vector argument was not read (graded **inferred** on the [interrupt page](../../platforms/ip20/interrupts.md)). Software
-clears each flag at its own register: write bit 1 of `+0x3c` for Ethernet, bit 1 of `+0xb4` for parallel, and the `+0x1a0` bits for the DSP (write zero to clear, **inferred**).
+clears each flag at its own register: write bit 1 of `+0x3c` for Ethernet, bit 1 of `+0xb4` for parallel, and the `+0x1a0` bits for the DSP (write zero to clear, **established**: the DSP diagnostic stores zero and expects them clear).
 Whether the SCSI and Ethernet channels raise a separate interrupt at the end of a chain is **unknown** (see [SCSI DMA channel](#scsi-dma-channel-and-the-wd33c93-window)); an
 HPC1 specification, or a read of INT2 local 0 status after a transfer with the peripheral chip's own interrupt masked, would settle it.
 
@@ -533,18 +611,17 @@ accesses; the register names are NetBSD's for the DP8573A (**inferred** for the 
 
 ## Misc, reset and unexplored
 
-- **Reset values:** none known. The PROM clears `+0x94` and writes the Ethernet and DSP controls before it uses them, which rules out
-  relying on a power-on state; no PROM or kernel path reads a register before first writing it.
-- **PROM power-on probes:** the IP20 PROM walks one bit through the parallel current-buffer pointer (`+0xac`) and the Ethernet receive FIFO pointer
-  and port at `+0x5b`/`+0x5f` and through several peripheral registers, to check the HPC's own paths. The bytes it checks establish the
-  registers hold written values; nothing more is read from them.
+- **Reset values:** only the SCSI reset bit (`+0x94` bit 0, set at reset) is stated by a source. The PROM writes the other controls before
+  it uses them.
+- **PROM power-on probes:** the IP20 PROM walks one bit through the parallel current-buffer pointer (`+0xac`), reads byte `+0x5f` and stores
+  `0x5a` to byte `+0x5b`.
 - **Unreached:** `+0x00` content, `+0x04`, `+0x30`, `+0x40`, `+0x60` to `+0x84`, `+0xc4` to `+0xfc` (other than the Seeq window and the
   WD33C93 pair) show no software access.
 
 ## Errors
 
 - **Absent controller or window.** An access to a missing HPC or an empty window must fail, not read zeros: the Ethernet driver's guarded write to each slot's `+0x10` and the parallel driver's guarded word read of `+0x00` rely on the bus error ([address window](#address-window)). The R3000 board's missing endian register is detected the same way ([endian byte](#endian-and-revision-byte-0xc0)). **Established** as software behaviour.
-- **DMA channel failures.** The HPC1 has no error status register. A SCSI or parallel flush that never clears bit 7 is a driver timeout (512 and 100 polls), the PROM prints "SCSI DMA in progress bit never cleared", and an Ethernet receive overflow is cleared by writing 12 to `+0x3c`. No bus-error or parity report from a DMA is known.
+- **DMA channel failures.** The HPC1 has no error status register. A SCSI or parallel flush that never clears bit 7 is a driver timeout (512 and 100 polls), the PROM prints "SCSI DMA in progress bit never cleared", and an Ethernet receive overflow (a frame too long for its descriptor) stops the receive channel and is cleared by writing bit 3 of `+0x3c`. No bus-error or parity report from a DMA is known.
 - **EEPROM.** A write that never raises DO is the only failure path, reported by the PROM as "did not complete" after its poll budget.
 
 ## Errata and driver workarounds
@@ -555,6 +632,11 @@ accesses; the register names are NetBSD's for the DP8573A (**inferred** for the 
 - SCSI descriptor stride: the 4.0.5D PROM packs entries 12 bytes apart where the kernel and 4.0.5G use 16; the HPC follows each next pointer, so either works.
 - EEPROM: the PROM's byte-order flip rewrites word 0, which shares bits with the NVRAM checksum byte (see [Open](#open)).
 
+- Probing a GIO slot: the IRIX driver's comment names a possible HPC1.5 fault that lets an access to an empty slot succeed some of the time, so
+  it writes `0xaaaa` to `+0x10` and `0x5555` to `+0x50` and reads `+0x10` back before it believes a controller is there. The same driver
+  turns carrier detection off on the GIO-slot units, citing an HPC fault it does not describe.
+- The DSP diagnostic calls its `0x4100` store to `+0x1b4` a workaround for an HPC1 fault.
+
 All are software accounts of the drivers and PROMs; none is a measured hardware erratum.
 
 ## Register-contract test hooks, one line per block
@@ -564,13 +646,15 @@ All are software accounts of the drivers and PROMs; none is a measured hardware 
 | `+0xc0` endian | write `0x1f`, read it back; write 0, read it back; bits 7:6 unchanged by either |
 | `+0x10`..`+0x5c` Ethernet DMA | after a start write (`+0x34` bit 22, `+0x38` bit 14) the bit reads 1 until the chain ends, then 0; a chain ending in a descriptor with word-1 bit 31 stops the channel |
 | `+0x3c` | 7 then 4 resets the channel and chip; bit 1 reads 1 only with an interrupt pending and clears on a write of bit 1 |
-| `+0x2c` | `0x01000000` and any other value read back unchanged |
+| `+0x2c` | after `0x00ffffff`, two reads 10 microseconds apart each return a smaller value |
+| `+0x0c`..`+0x54`, `+0x88`..`+0xb0` storage | each register in the storage table reads back its mask's patterns |
+| FIFOs | 16 words written through each pointer and data pair read back, flags included |
 | `+0x100`..`+0x11c` | eight words, byte in bits 7:0, reach the Ethernet chip registers n at 4n |
 | `+0x88`..`+0x94` | next-descriptor write plus control `0x80`/`0x90` starts a chain; control bit 7 clears at the end of the chain; flush bit 1 forces it clear; control 1 then 0 resets the chip |
 | `+0x120`, `+0x124` | a byte written to the data port after 0x02 in the address port reads back; 0x17 then 0xa5 in the same way |
 | `+0xa8`..`+0xb8` parallel | the same descriptor chain and start/flush behaviour with control `0x90`/`0x80`; `+0xac` holds 28 bits; control bit 1 reads pending and clears on write |
 | `+0x134` | byte in bits 23:16, no side effect |
-| `+0x180`..`+0x1b4` | stores and loads of the DSP registers; misc bit 0 holds the DSP in reset; SRAM at `+0x60000` reads back what was written, 24 bits, upper 8 bits zero (inferred) |
+| `+0x180`..`+0x1b4` | stores and loads of the DSP registers; misc bit 0 holds the DSP in reset; SRAM at `+0x60000` reads back what was written, 24 bits, upper 8 bits zero; a store of 0 to `+0x1a0` clears it |
 | `+0x1bc` | EEPROM: the read cycle returns word 0; a write without enable does not stick; bit 4 reads 1 when the write completes; bit 0 is preserved |
 | `+0x1c0`..`+0x1ff`, `+0xd00`.., `+0xe00`.. | window decode only; see the INT2 page and the serial and clock pages |
 | `+0xe14` | the clock's 1/100 s counter changes between two reads taken a few thousand instructions apart (the PROM's clock probe) |
@@ -582,10 +666,11 @@ All **unknown** after the held sources unless marked. No HPC1 specification is h
 
 - **Which HPC revision each Indigo carries.** Two public boot logs (an R4000 and an R3000 Indigo) print HPC1, not HPC1.5; the header says the endian register's bits 7:6 hold 1 on the 1.5. Both PROMs and the 4.0.5G image make identical `+0xc0` accesses (a bit-0 test with a zero store, and a guarded zero byte store at `+0xc3`), so they add nothing. Settled by a read of `+0xc0` on each board.
 - **Reach of the buffer address.** Descriptors carry 28 address bits (header bitfields `cbp:28`, `nbp:28`), and both drivers mask physical addresses to the 29 low bits before use. The Indigo's memory starts at `0x08000000`, so a 28-bit field reaches physical `0x0fffffff` and no further: only the first 128 MiB of memory is addressable, which fits the SCSI driver building its bounce maps when more than 128 MiB is installed. **Inferred** from the field width and that threshold; whether the chip drops, wraps or extends the top bit is unknown. Settled by an HPC1 specification, or a DMA test above 128 MiB.
-- **Ethernet registers nothing writes.** `+0x08`, `+0x0c`, `+0x14`, `+0x18`, `+0x1c`, `+0x28`, `+0x44`, `+0x4c`, `+0x58`, `+0x5c`: the driver dump labels fix the names; meanings and side effects are unknown. The PROM stores `0x5a` to the byte at `+0x5b` and reads `+0x5f` during its power-on check. Settled by an HPC1 specification.
+- **Registers no driver writes.** `+0x08` and `+0x44` (transmit and receive counts) have names only. For `+0x0c`, `+0x14`, `+0x48` and `+0x4c` the diagnostic gives the stored width but not how the channel updates them. What byte stores to `+0x5b` and `+0x5f` reach is unknown. Settled by an HPC1 specification, or reads around a transfer on a board.
+- **The delay timer `+0x2c`.** Its rate, the role of bits 3:0 and the value after expiry. Settled by an HPC1 specification, or timed reads on a board.
 - **The units of the strobe timing fields** in the control register (above). Named by the header and the public driver. Settled by an HPC1 specification or a scope measurement. (`+0xbc` is the FIFO data word the stop routine reads; its reset value and whether any other access has an effect are unknown, see the Reset values item below.)
 - **DSP interface.** Folded mode (`+0x190` bit 2), the fields of the burst register `+0x1b4` (the DSP programs store `0x4100`), the rate of the counter `+0x194`, the meaning of interrupt-configuration bits 7 to 9 and whether a pre-1.5 part has the handshake pair. The other fields are settled by the DSP programs ([table](../../platforms/ip20/audio-microcode.md#the-hpc1-interface-as-the-dsp-programs-use-it)). Settled by an HPC1 specification, or a hardware read of the counter against a known clock.
-- **Reset values.** None of the HPC1 registers has a known reset value: no PROM or kernel path reads one before writing it. Settled by a read of a never-written register on a board.
+- **Reset values.** Apart from the SCSI reset bit no HPC1 register has a known reset value. Settled by a read of a never-written register on a board.
 - **Protect-register details of the EEPROM.** The FM93CS56 data sheet (Rev. C.1) settles the instruction set, the ready rule and the 8-bit read. It does not say what a blank part's protect register holds, whether the register is non-volatile apart from the permanent lock (**inferred** yes, since PRWRITE and PRDS are self-timed programming cycles), or how the board wires the PE pin. `SER_WRALL` is named by the header; no code was seen issuing it. Settled by a board photograph for the part and the PE strap, or a read of an unwritten part's protect register.
 - **EEPROM word 0 after the byte-order flip.** The flip XORs `0x8400` into word 0, whose high byte is the NVRAM checksum byte; the checksum algorithm excludes that byte, so the stored checksum would no longer validate. The MC specification says the first three EEROM bits are the MC's (endian mode, HPC interface width, one reserved) and that the endian bit is duplicated later for the processor, so `0x8400` is consistent with flipping the MC's bit 15 and the processor's copy (**inferred**; MC specification 1.15, section 2.9, page 15). The checksum byte is rewritten by the reinitialisation that the next boot's validity gate triggers (see the open point above; 4.0.5G has the same routine). What is still unknown is how the MC takes its mode from bits that the checksum then overwrites. Settled by a read of word 0 on a board after a flip and again after the next boot (the MC specification text is already used above), or a trace of those two boots.
 
@@ -593,14 +678,14 @@ All **unknown** after the held sources unless marked. No HPC1 specification is h
 
 | Section | Answer |
 |---|---|
-| register map | [Address window](#address-window); full list in [registers.md](registers.md) |
-| reset values | Unknown: no register has an established reset value and no code reads one before writing it; would be settled by a read of a never-written register on a board or an HPC1 specification |
+| register map | [Address window](#address-window), [register storage and FIFOs](#register-storage-the-delay-timer-and-the-fifos); full list in [registers.md](registers.md) |
+| reset values | `+0x94` bit 0 set at reset ([SCSI](#scsi-dma-channel-and-the-wd33c93-window)); every other value unknown, would be settled by a read of a never-written register on a board or an HPC1 specification |
 | bring-up sequence | [What the IP20 PROM touches in the HPC1 window](#what-the-ip20-prom-touches-in-the-hpc1-window-and-who-owns-each-register) and the per-channel sequences under [Ethernet DMA](#ethernet-dma) |
 | interrupts | [Interrupt status](#interrupt-status) |
 | DMA and descriptor formats | [Descriptor format and byte order](#descriptor-format-and-byte-order) |
 | byte order | [Endian and revision byte](#endian-and-revision-byte-0xc0) |
 | error behaviour | [Errors](#errors) |
-| timing and ordering | [SCSI DMA channel](#scsi-dma-channel-and-the-wd33c93-window) (start, flush and poll limits), [Ethernet DMA](#ethernet-dma) (reset waits) and [parallel-port DMA](#parallel-port-dma) |
+| timing and ordering | [SCSI DMA channel](#scsi-dma-channel-and-the-wd33c93-window) (start, flush and poll limits), [Ethernet DMA](#ethernet-dma) (reset waits), [parallel-port DMA](#parallel-port-dma) and the [delay timer](#register-storage-the-delay-timer-and-the-fifos) |
 | revision differences | [Which parts shipped](#which-parts-shipped) and [how the HPC1 differs from the HPC1.5 and the HPC3](#how-the-hpc1-differs-from-the-hpc15-and-the-hpc3) |
 | software expectations | [What the IP20 PROM touches in the HPC1 window](#what-the-ip20-prom-touches-in-the-hpc1-window-and-who-owns-each-register) and [register-contract test hooks](#register-contract-test-hooks-one-line-per-block) |
 | pixel formats and arithmetic | Not applicable: the HPC1 moves bytes between memory and peripherals and never interprets pixels (the DSP block carries 24-bit audio words, covered under [DSP audio interface](#dsp-audio-interface)) |
@@ -612,16 +697,29 @@ Checklist: complete
 
 ## Cold read
 
-Last read at be23cad5e188 on 2026-12-21: 4 gaps fixed, 10 hardware-only, 11 model approximations listed below.
+Last read at 245c7150ded4 on 2026-12-28, against the QEMU model at 470ea4fa985a. The read closed the software-side questions the model's
+approximations raised: what a too-long frame does to the receive channel, what the SCSI FIFO and descriptor registers hold, what the
+parallel status byte reads, and whether the pre-1.5 part faults on `+0xc3` (it does).
 
-- Every reset value is zero (the page leaves all unknown); the endian word's revision bits read zero and the pre-1.5 variant raises a bus error on a store to `+0xc0`.
-- The parallel channel is a placeholder except `+0xac`, which drops bits 31:28; `+0x134` and the control register read zero.
-- Receive completion clears both bit 31 and bit 30 of descriptor word 0; the two leading buffer bytes are written as zero.
-- Ethernet channels run a whole chain inside the start write; a frame over 4096 bytes, one over 32 descriptors, an empty frame and more than 256 frames per start are model limits the page does not state.
-- A received frame larger than the armed count is dropped and sets overflow; it does not spill into the next descriptor.
-- The Ethernet interrupt is raised for a chip interrupt or a descriptor with bit 15; the hardware rule is unknown.
-- SCSI: `+0x98` and `+0x9c` read zero (no FIFO), descriptors are not written back, a chain of more than 16 empty descriptors stops the channel, transfers are instant.
-- DSP without the DSP core: a synthetic reply sets `+0x198` to `0xffff` and status bit 1 when bit 0 of `+0x1b0` clears with word 0 not all ones, and a stand-in writes revision 10 and the run state; `+0x194` reads zero on the R4000 board.
-- DSP DMA completes instantly, folded mode is refused, and a transfer outside memory still sets end of DMA.
-- Empty GIO slots answer every access with a bus error; unlisted window ranges read zero and drop writes.
-- The `board-rev` word is a model property, default 0, inverted into bits 14:12 only.
+Where the model and this page differ (model work, not open questions):
+
+- `+0x2c` reads back what was stored; the page has it counting down.
+- No FIFO ports, no `+0x08`, `+0x0c`, `+0x14`, `+0x28`, `+0x44` to `+0x4c`; `+0x8c` and `+0xac` drop bit 31. The IRIX `hpc1` diagnostic would fail.
+- `+0x94` resets to zero, not with the chip's reset bit set.
+- A frame too long for its descriptor is dropped with bit 3 set but the receive channel keeps running.
+- The parallel control and status registers read zero.
+
+The model's limits of 4096 bytes, 32 descriptors and 256 frames per start, its 16 empty SCSI descriptors and its stand-in for the DSP are
+its own bounds; no source gives the hardware any.
+
+Hardware-only gaps that remain:
+
+1. Reset values, other than the SCSI reset bit.
+2. Which HPC revision each Indigo carries, and the revision bits it reads.
+3. Which descriptor bits the chip clears on completion, the two leading receive bytes, and what a too-long frame leaves in memory.
+4. The rule that raises the Ethernet interrupt, and whether a channel interrupts at end of chain.
+5. The delay timer's rate, and what the byte stores to `+0x5b` and `+0x5f` reach.
+6. What the chip does with an address above 128 MiB.
+7. The strobe timing units.
+8. DSP folded mode, the burst register's fields, the counter's rate and the interrupt-configuration bits.
+9. The EEPROM's blank protect register, its PE strap, and what the MC loads after a byte-order flip.

@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "c06ea8f5127aeea98b7276f70be735d0629e07045732447d56a1c0116574685f",
+ "input_sha256": "6476562a9d9322de55740abfdd2cc6ce454d1b3e26b6dea57f0a265ee5779af5",
  "schema": "defs-flat/1",
  "source": "devices/hpc1/registers.toml",
  "profile": "public",
@@ -45,8 +45,8 @@
    "stride": 4,
    "space": "hpc1",
    "reset": "unknown",
-   "grade": "unknown",
-   "from": "shipped code"
+   "grade": "inferred",
+   "from": "shipped code; IRIX source"
   },
   {
    "unit": "hpc1",
@@ -74,7 +74,7 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "inferred",
-   "from": "shipped code; NetBSD register header"
+   "from": "shipped code; NetBSD register header; IRIX source"
   },
   {
    "unit": "hpc1",
@@ -87,8 +87,8 @@
    "stride": 4,
    "space": "hpc1",
    "reset": "unknown",
-   "grade": "unknown",
-   "from": "shipped code"
+   "grade": "established",
+   "from": "shipped code; IRIX source"
   },
   {
    "unit": "hpc1",
@@ -101,8 +101,8 @@
    "stride": 4,
    "space": "hpc1",
    "reset": "unknown",
-   "grade": "unknown",
-   "from": "shipped code"
+   "grade": "established",
+   "from": "shipped code; IRIX source"
   },
   {
    "unit": "hpc1",
@@ -158,7 +158,7 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "established",
-   "from": "shipped code; NetBSD register header"
+   "from": "shipped code; NetBSD register header; IRIX source"
   },
   {
    "unit": "hpc1",
@@ -373,8 +373,8 @@
    "stride": 4,
    "space": "hpc1",
    "reset": "unknown",
-   "grade": "unknown",
-   "from": "shipped code; Indigo PROM"
+   "grade": "established",
+   "from": "shipped code; Indigo PROM; IRIX source"
   },
   {
    "unit": "hpc1",
@@ -387,8 +387,8 @@
    "stride": 4,
    "space": "hpc1",
    "reset": "unknown",
-   "grade": "unknown",
-   "from": "shipped code; Indigo PROM"
+   "grade": "established",
+   "from": "shipped code; Indigo PROM; IRIX source"
   },
   {
    "unit": "hpc1",
@@ -444,7 +444,7 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "established",
-   "from": "shipped code; Indigo PROM"
+   "from": "shipped code; Indigo PROM; IRIX source"
   },
   {
    "unit": "hpc1",
@@ -453,7 +453,7 @@
    "hi": 7,
    "lo": 7,
    "grade": "established",
-   "from": "shipped code; Indigo PROM"
+   "from": "shipped code; Indigo PROM; IRIX source"
   },
   {
    "unit": "hpc1",
@@ -462,7 +462,7 @@
    "hi": 4,
    "lo": 4,
    "grade": "established",
-   "from": "shipped code; Indigo PROM"
+   "from": "shipped code; Indigo PROM; IRIX source"
   },
   {
    "unit": "hpc1",
@@ -487,7 +487,7 @@
    "hi": 1,
    "lo": 1,
    "grade": "established",
-   "from": "shipped code; Indigo PROM"
+   "from": "shipped code; Indigo PROM; IRIX source"
   },
   {
    "unit": "hpc1",
@@ -496,7 +496,7 @@
    "hi": 0,
    "lo": 0,
    "grade": "established",
-   "from": "shipped code; Indigo PROM"
+   "from": "shipped code; Indigo PROM; IRIX source"
   },
   {
    "unit": "hpc1",
@@ -684,14 +684,14 @@
    "kind": "register",
    "name": "par_fifo",
    "offset": 184,
-   "access": "r",
+   "access": "rw",
    "width": 32,
    "count": 1,
    "stride": 4,
    "space": "hpc1",
    "reset": "unknown",
-   "grade": "inferred",
-   "from": "shipped code; NetBSD register header"
+   "grade": "established",
+   "from": "shipped code; NetBSD register header; IRIX source"
   },
   {
    "unit": "hpc1",
@@ -704,8 +704,8 @@
    "stride": 4,
    "space": "hpc1",
    "reset": "unknown",
-   "grade": "inferred",
-   "from": "NetBSD register header; IRIX parallel-port driver stop routine"
+   "grade": "established",
+   "from": "NetBSD register header; IRIX source"
   },
   {
    "unit": "hpc1",
@@ -847,7 +847,7 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "established",
-   "from": "shipped code"
+   "from": "shipped code; IRIX source"
   },
   {
    "unit": "hpc1",
