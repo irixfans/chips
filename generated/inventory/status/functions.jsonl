@@ -1691,7 +1691,7 @@
 {"doc":"","grade":"named-only","row":3639,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":3640,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":3641,"section":"","state":"To do"}
-{"doc":"software/kernel/ip35/usb-ohci-driver.md#dma-which-memory-is-swapped","grade":"named-only","row":3642,"section":"DMA: which memory is swapped","state":"To do"}
+{"doc":"devices/emu10k2/README.md#dma-and-descriptor-formats","grade":"named-only","row":3642,"section":"DMA and descriptor formats","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":3643,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
 {"doc":"software/kernel/ip35/usb-ohci-driver.md#dma-which-memory-is-swapped","grade":"named-only","row":3644,"section":"DMA: which memory is swapped","state":"To do"}
 {"doc":"","grade":"named-only","row":3645,"section":"","state":"To do"}
@@ -17193,7 +17193,7 @@
 {"doc":"","grade":"named-only","row":93841,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":93842,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":93843,"section":"","state":"To do"}
-{"doc":"software/kernel/ip35/usb-ohci-driver.md#dma-which-memory-is-swapped","grade":"named-only","row":93844,"section":"DMA: which memory is swapped","state":"To do"}
+{"doc":"devices/emu10k2/README.md#dma-and-descriptor-formats","grade":"named-only","row":93844,"section":"DMA and descriptor formats","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":93845,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
 {"doc":"software/kernel/ip35/usb-ohci-driver.md#dma-which-memory-is-swapped","grade":"named-only","row":93846,"section":"DMA: which memory is swapped","state":"To do"}
 {"doc":"","grade":"named-only","row":93847,"section":"","state":"To do"}
@@ -20583,7 +20583,7 @@
 {"doc":"","grade":"named-only","row":106614,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":106615,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":106616,"section":"","state":"To do"}
-{"doc":"software/kernel/ip35/usb-ohci-driver.md#dma-which-memory-is-swapped","grade":"named-only","row":106617,"section":"DMA: which memory is swapped","state":"To do"}
+{"doc":"devices/emu10k2/README.md#dma-and-descriptor-formats","grade":"named-only","row":106617,"section":"DMA and descriptor formats","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":106618,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
 {"doc":"software/kernel/ip35/usb-ohci-driver.md#dma-which-memory-is-swapped","grade":"named-only","row":106619,"section":"DMA: which memory is swapped","state":"To do"}
 {"doc":"","grade":"named-only","row":106620,"section":"","state":"To do"}
@@ -23692,7 +23692,7 @@
 {"doc":"","grade":"named-only","row":119631,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":119632,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":119633,"section":"","state":"To do"}
-{"doc":"software/kernel/ip35/usb-ohci-driver.md#dma-which-memory-is-swapped","grade":"named-only","row":119634,"section":"DMA: which memory is swapped","state":"To do"}
+{"doc":"devices/emu10k2/README.md#dma-and-descriptor-formats","grade":"named-only","row":119634,"section":"DMA and descriptor formats","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":119635,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
 {"doc":"software/kernel/ip35/usb-ohci-driver.md#dma-which-memory-is-swapped","grade":"named-only","row":119636,"section":"DMA: which memory is swapped","state":"To do"}
 {"doc":"","grade":"named-only","row":119637,"section":"","state":"To do"}
@@ -27023,7 +27023,7 @@
 {"doc":"","grade":"named-only","row":132483,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":132484,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":132485,"section":"","state":"To do"}
-{"doc":"software/kernel/ip35/usb-ohci-driver.md#dma-which-memory-is-swapped","grade":"named-only","row":132486,"section":"DMA: which memory is swapped","state":"To do"}
+{"doc":"devices/emu10k2/README.md#dma-and-descriptor-formats","grade":"named-only","row":132486,"section":"DMA and descriptor formats","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":132487,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
 {"doc":"software/kernel/ip35/usb-ohci-driver.md#dma-which-memory-is-swapped","grade":"named-only","row":132488,"section":"DMA: which memory is swapped","state":"To do"}
 {"doc":"","grade":"named-only","row":132489,"section":"","state":"To do"}
@@ -30718,7 +30718,7 @@
 {"doc":"","grade":"named-only","row":146977,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":146978,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":146979,"section":"","state":"To do"}
-{"doc":"software/kernel/ip35/usb-ohci-driver.md#dma-which-memory-is-swapped","grade":"named-only","row":146980,"section":"DMA: which memory is swapped","state":"To do"}
+{"doc":"devices/emu10k2/README.md#dma-and-descriptor-formats","grade":"named-only","row":146980,"section":"DMA and descriptor formats","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":146981,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
 {"doc":"software/kernel/ip35/usb-ohci-driver.md#dma-which-memory-is-swapped","grade":"named-only","row":146982,"section":"DMA: which memory is swapped","state":"To do"}
 {"doc":"","grade":"named-only","row":146983,"section":"","state":"To do"}
@@ -34268,7 +34268,7 @@
 {"doc":"","grade":"named-only","row":160972,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":160973,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":160974,"section":"","state":"To do"}
-{"doc":"software/kernel/ip35/usb-ohci-driver.md#dma-which-memory-is-swapped","grade":"named-only","row":160975,"section":"DMA: which memory is swapped","state":"To do"}
+{"doc":"devices/emu10k2/README.md#dma-and-descriptor-formats","grade":"named-only","row":160975,"section":"DMA and descriptor formats","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":160976,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
 {"doc":"software/kernel/ip35/usb-ohci-driver.md#dma-which-memory-is-swapped","grade":"named-only","row":160977,"section":"DMA: which memory is swapped","state":"To do"}
 {"doc":"","grade":"named-only","row":160978,"section":"","state":"To do"}
@@ -37967,7 +37967,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":176894,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":176895,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":176896,"section":"Readings: `IP27/unix`","state":"To do"}
-{"doc":"software/kernel/ip35/usb-ohci-driver.md#dma-which-memory-is-swapped","grade":"named-only","row":176897,"section":"DMA: which memory is swapped","state":"To do"}
+{"doc":"devices/emu10k2/README.md#dma-and-descriptor-formats","grade":"named-only","row":176897,"section":"DMA and descriptor formats","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":176898,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
 {"doc":"software/kernel/ip35/usb-ohci-driver.md#dma-which-memory-is-swapped","grade":"named-only","row":176899,"section":"DMA: which memory is swapped","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":176900,"section":"Readings: `IP27/unix`","state":"To do"}
@@ -45441,7 +45441,7 @@
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":208483,"section":"Readings: `IP30/unix`","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":208484,"section":"Readings: `IP30/unix`","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":208485,"section":"Readings: `IP30/unix`","state":"To do"}
-{"doc":"software/kernel/ip35/usb-ohci-driver.md#dma-which-memory-is-swapped","grade":"named-only","row":208486,"section":"DMA: which memory is swapped","state":"To do"}
+{"doc":"devices/emu10k2/README.md#dma-and-descriptor-formats","grade":"named-only","row":208486,"section":"DMA and descriptor formats","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":208487,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
 {"doc":"software/kernel/ip35/usb-ohci-driver.md#dma-which-memory-is-swapped","grade":"named-only","row":208488,"section":"DMA: which memory is swapped","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":208489,"section":"Readings: `IP30/unix`","state":"To do"}
@@ -55518,7 +55518,7 @@
 {"doc":"","grade":"named-only","row":254638,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":254639,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":254640,"section":"","state":"To do"}
-{"doc":"software/kernel/ip35/usb-ohci-driver.md#dma-which-memory-is-swapped","grade":"named-only","row":254641,"section":"DMA: which memory is swapped","state":"To do"}
+{"doc":"devices/emu10k2/README.md#dma-and-descriptor-formats","grade":"named-only","row":254641,"section":"DMA and descriptor formats","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":254642,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
 {"doc":"software/kernel/ip35/usb-ohci-driver.md#dma-which-memory-is-swapped","grade":"named-only","row":254643,"section":"DMA: which memory is swapped","state":"To do"}
 {"doc":"","grade":"named-only","row":254644,"section":"","state":"To do"}
@@ -56191,21 +56191,28 @@
 {"doc":"references/binaries-scope-kernel-objects.md#scope-questions","grade":"named-only","row":256806,"section":"Scope questions","state":"To do"}
 {"doc":"devices/emu10k2/README.md#creative-emu10k2-audio-controller-pci-11020004-ip35-build-driver-emu_ddo","grade":"named-only","row":256823,"section":"Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`)","state":"To do"}
 {"doc":"devices/emu10k2/README.md#creative-emu10k2-audio-controller-pci-11020004-ip35-build-driver-emu_ddo","grade":"named-only","row":256824,"section":"Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`)","state":"To do"}
+{"doc":"devices/emu10k2/README.md#software-expectations","grade":"named-only","row":256826,"section":"Software expectations","state":"To do"}
 {"doc":"devices/emu10k2/README.md#creative-emu10k2-audio-controller-pci-11020004-ip35-build-driver-emu_ddo","grade":"named-only","row":256829,"section":"Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`)","state":"To do"}
 {"doc":"devices/emu10k2/README.md#creative-emu10k2-audio-controller-pci-11020004-ip35-build-driver-emu_ddo","grade":"named-only","row":256830,"section":"Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`)","state":"To do"}
+{"doc":"devices/emu10k2/README.md#voices-and-streams","grade":"named-only","row":256836,"section":"Voices and streams","state":"To do"}
 {"doc":"devices/emu10k2/README.md#creative-emu10k2-audio-controller-pci-11020004-ip35-build-driver-emu_ddo","grade":"named-only","row":256842,"section":"Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`)","state":"To do"}
 {"doc":"devices/emu10k2/README.md#creative-emu10k2-audio-controller-pci-11020004-ip35-build-driver-emu_ddo","grade":"named-only","row":256843,"section":"Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`)","state":"To do"}
 {"doc":"","grade":"named-only","row":256846,"section":"","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip35-build-device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":256848,"section":"IP35 build: device drivers and input objects (scope rule 4)","state":"To do"}
+{"doc":"devices/emu10k2/README.md#voices-and-streams","grade":"named-only","row":256848,"section":"Voices and streams","state":"To do"}
 {"doc":"devices/emu10k2/README.md#creative-emu10k2-audio-controller-pci-11020004-ip35-build-driver-emu_ddo","grade":"named-only","row":256849,"section":"Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`)","state":"To do"}
 {"doc":"devices/emu10k2/README.md#creative-emu10k2-audio-controller-pci-11020004-ip35-build-driver-emu_ddo","grade":"named-only","row":256853,"section":"Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`)","state":"To do"}
+{"doc":"devices/emu10k2/README.md#voices-and-streams","grade":"named-only","row":256855,"section":"Voices and streams","state":"To do"}
+{"doc":"devices/emu10k2/README.md#voices-and-streams","grade":"named-only","row":256856,"section":"Voices and streams","state":"To do"}
 {"doc":"devices/emu10k2/README.md#creative-emu10k2-audio-controller-pci-11020004-ip35-build-driver-emu_ddo","grade":"named-only","row":256859,"section":"Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`)","state":"To do"}
 {"doc":"devices/emu10k2/README.md#creative-emu10k2-audio-controller-pci-11020004-ip35-build-driver-emu_ddo","grade":"named-only","row":256860,"section":"Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`)","state":"To do"}
+{"doc":"devices/emu10k2/README.md#effects-program","grade":"named-only","row":256861,"section":"Effects program","state":"To do"}
 {"doc":"devices/emu10k2/README.md#creative-emu10k2-audio-controller-pci-11020004-ip35-build-driver-emu_ddo","grade":"named-only","row":256862,"section":"Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`)","state":"To do"}
-{"doc":"devices/emu10k2/README.md#dma-and-descriptor-formats","grade":"named-only","row":256866,"section":"DMA and descriptor formats","state":"To do"}
+{"doc":"devices/emu10k2/README.md#voices-and-streams","grade":"named-only","row":256863,"section":"Voices and streams","state":"To do"}
+{"doc":"devices/emu10k2/README.md#voices-and-streams","grade":"named-only","row":256864,"section":"Voices and streams","state":"To do"}
+{"doc":"devices/emu10k2/README.md#voices-and-streams","grade":"named-only","row":256865,"section":"Voices and streams","state":"To do"}
+{"doc":"devices/emu10k2/README.md#voices-and-streams","grade":"named-only","row":256866,"section":"Voices and streams","state":"To do"}
 {"doc":"devices/emu10k2/README.md#creative-emu10k2-audio-controller-pci-11020004-ip35-build-driver-emu_ddo","grade":"named-only","row":256867,"section":"Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`)","state":"To do"}
 {"doc":"devices/emu10k2/README.md#creative-emu10k2-audio-controller-pci-11020004-ip35-build-driver-emu_ddo","grade":"named-only","row":256868,"section":"Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`)","state":"To do"}
-{"doc":"devices/emu10k2/README.md#dma-and-descriptor-formats","grade":"named-only","row":256870,"section":"DMA and descriptor formats","state":"To do"}
 {"doc":"devices/emu10k2/README.md#creative-emu10k2-audio-controller-pci-11020004-ip35-build-driver-emu_ddo","grade":"named-only","row":256873,"section":"Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`)","state":"To do"}
 {"doc":"devices/emu10k2/README.md#creative-emu10k2-audio-controller-pci-11020004-ip35-build-driver-emu_ddo","grade":"named-only","row":256874,"section":"Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`)","state":"To do"}
 {"doc":"devices/ice1724/README.md#identification","grade":"named-only","row":256882,"section":"Identification","state":"To do"}
@@ -58794,21 +58801,28 @@
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":269730,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"devices/emu10k2/README.md#creative-emu10k2-audio-controller-pci-11020004-ip35-build-driver-emu_ddo","grade":"named-only","row":269733,"section":"Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`)","state":"To do"}
 {"doc":"devices/emu10k2/README.md#creative-emu10k2-audio-controller-pci-11020004-ip35-build-driver-emu_ddo","grade":"named-only","row":269734,"section":"Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`)","state":"To do"}
+{"doc":"devices/emu10k2/README.md#software-expectations","grade":"named-only","row":269736,"section":"Software expectations","state":"To do"}
 {"doc":"devices/emu10k2/README.md#creative-emu10k2-audio-controller-pci-11020004-ip35-build-driver-emu_ddo","grade":"named-only","row":269739,"section":"Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`)","state":"To do"}
 {"doc":"devices/emu10k2/README.md#creative-emu10k2-audio-controller-pci-11020004-ip35-build-driver-emu_ddo","grade":"named-only","row":269740,"section":"Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`)","state":"To do"}
+{"doc":"devices/emu10k2/README.md#voices-and-streams","grade":"named-only","row":269746,"section":"Voices and streams","state":"To do"}
 {"doc":"devices/emu10k2/README.md#creative-emu10k2-audio-controller-pci-11020004-ip35-build-driver-emu_ddo","grade":"named-only","row":269752,"section":"Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`)","state":"To do"}
 {"doc":"devices/emu10k2/README.md#creative-emu10k2-audio-controller-pci-11020004-ip35-build-driver-emu_ddo","grade":"named-only","row":269753,"section":"Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`)","state":"To do"}
 {"doc":"devices/ice1724/README.md#multitrack-registers-bar1-mt","grade":"named-only","row":269756,"section":"Multitrack registers (BAR1, \"MT\")","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip35-build-device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":269758,"section":"IP35 build: device drivers and input objects (scope rule 4)","state":"To do"}
+{"doc":"devices/emu10k2/README.md#voices-and-streams","grade":"named-only","row":269758,"section":"Voices and streams","state":"To do"}
 {"doc":"devices/emu10k2/README.md#creative-emu10k2-audio-controller-pci-11020004-ip35-build-driver-emu_ddo","grade":"named-only","row":269759,"section":"Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`)","state":"To do"}
 {"doc":"devices/emu10k2/README.md#creative-emu10k2-audio-controller-pci-11020004-ip35-build-driver-emu_ddo","grade":"named-only","row":269763,"section":"Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`)","state":"To do"}
+{"doc":"devices/emu10k2/README.md#voices-and-streams","grade":"named-only","row":269765,"section":"Voices and streams","state":"To do"}
+{"doc":"devices/emu10k2/README.md#voices-and-streams","grade":"named-only","row":269766,"section":"Voices and streams","state":"To do"}
 {"doc":"devices/emu10k2/README.md#creative-emu10k2-audio-controller-pci-11020004-ip35-build-driver-emu_ddo","grade":"named-only","row":269769,"section":"Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`)","state":"To do"}
 {"doc":"devices/emu10k2/README.md#creative-emu10k2-audio-controller-pci-11020004-ip35-build-driver-emu_ddo","grade":"named-only","row":269770,"section":"Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`)","state":"To do"}
+{"doc":"devices/emu10k2/README.md#effects-program","grade":"named-only","row":269771,"section":"Effects program","state":"To do"}
 {"doc":"devices/emu10k2/README.md#creative-emu10k2-audio-controller-pci-11020004-ip35-build-driver-emu_ddo","grade":"named-only","row":269772,"section":"Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`)","state":"To do"}
-{"doc":"devices/emu10k2/README.md#dma-and-descriptor-formats","grade":"named-only","row":269776,"section":"DMA and descriptor formats","state":"To do"}
+{"doc":"devices/emu10k2/README.md#voices-and-streams","grade":"named-only","row":269773,"section":"Voices and streams","state":"To do"}
+{"doc":"devices/emu10k2/README.md#voices-and-streams","grade":"named-only","row":269774,"section":"Voices and streams","state":"To do"}
+{"doc":"devices/emu10k2/README.md#voices-and-streams","grade":"named-only","row":269775,"section":"Voices and streams","state":"To do"}
+{"doc":"devices/emu10k2/README.md#voices-and-streams","grade":"named-only","row":269776,"section":"Voices and streams","state":"To do"}
 {"doc":"devices/emu10k2/README.md#creative-emu10k2-audio-controller-pci-11020004-ip35-build-driver-emu_ddo","grade":"named-only","row":269777,"section":"Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`)","state":"To do"}
 {"doc":"devices/emu10k2/README.md#creative-emu10k2-audio-controller-pci-11020004-ip35-build-driver-emu_ddo","grade":"named-only","row":269778,"section":"Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`)","state":"To do"}
-{"doc":"devices/emu10k2/README.md#dma-and-descriptor-formats","grade":"named-only","row":269780,"section":"DMA and descriptor formats","state":"To do"}
 {"doc":"devices/emu10k2/README.md#creative-emu10k2-audio-controller-pci-11020004-ip35-build-driver-emu_ddo","grade":"named-only","row":269783,"section":"Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`)","state":"To do"}
 {"doc":"devices/emu10k2/README.md#creative-emu10k2-audio-controller-pci-11020004-ip35-build-driver-emu_ddo","grade":"named-only","row":269784,"section":"Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":269805,"section":"Command / response path","state":"To do"}

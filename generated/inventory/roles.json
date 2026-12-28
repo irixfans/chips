@@ -498,6 +498,7 @@
 "HAL2_VOLUME_OFFSET":["w space pio reset unknown established"],
 "HCCPARAMS":["the interrupt pins inta intb and intc belong to ohci # ohci # and the ehci in that order read from the manual s configuration tables as well as the data sheet"],
 "HCControlSet":["hccontrolset id lps id"],
+"HCFG":["id and the gpio register id reading back what was written"],
 "HCNTRL":["id bit # id requests a latched pause and reading it gives the pause acknowledge state", "id id and id id match the book s register summary and register text pdf # # and #"],
 "HDONE":["id means the host count is zero and the last host block transfer has finished including any temporary host block bytes"],
 "HEART_MEM_REF":["w reset unknown established"],
