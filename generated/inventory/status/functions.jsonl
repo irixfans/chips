@@ -127,6 +127,7 @@
 {"doc":"devices/int2/README.md#8254-timer-block-established","grade":"named-only","row":281,"section":"8254 timer block (established)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":282,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":283,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
+{"doc":"devices/crime/README.md#interrupt-registers-0x10-to-0x28","grade":"named-only","row":284,"section":"Interrupt registers (`0x10` to `0x28`)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":285,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/int2/README.md#8254-timer-block-established","grade":"named-only","row":286,"section":"8254 timer block (established)","state":"To do"}
 {"doc":"","grade":"named-only","row":287,"section":"","state":"To do"}
@@ -5719,6 +5720,7 @@
 {"doc":"platforms/ip20/gio.md#interrupts","grade":"named-only","row":26696,"section":"Interrupts","state":"To do"}
 {"doc":"platforms/ip20/gio.md#interrupts","grade":"named-only","row":26697,"section":"Interrupts","state":"To do"}
 {"doc":"platforms/ip20/gio.md#interrupts","grade":"named-only","row":26698,"section":"Interrupts","state":"To do"}
+{"doc":"devices/crime/README.md#interrupt-registers-0x10-to-0x28","grade":"named-only","row":26699,"section":"Interrupt registers (`0x10` to `0x28`)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":26702,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"platforms/ip20/README.md#memory","grade":"named-only","row":26703,"section":"Memory","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":26704,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
@@ -9428,6 +9430,7 @@
 {"doc":"devices/int2/README.md#8254-timer-block-established","grade":"named-only","row":48711,"section":"8254 timer block (established)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":48712,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":48713,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
+{"doc":"devices/crime/README.md#interrupt-registers-0x10-to-0x28","grade":"named-only","row":48714,"section":"Interrupt registers (`0x10` to `0x28`)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":48715,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/int2/README.md#8254-timer-block-established","grade":"named-only","row":48716,"section":"8254 timer block (established)","state":"To do"}
 {"doc":"","grade":"named-only","row":48717,"section":"","state":"To do"}
@@ -16940,6 +16943,7 @@
 {"doc":"devices/int2/README.md#8254-timer-block-established","grade":"named-only","row":93200,"section":"8254 timer block (established)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":93201,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":93202,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
+{"doc":"devices/crime/README.md#interrupt-registers-0x10-to-0x28","grade":"named-only","row":93203,"section":"Interrupt registers (`0x10` to `0x28`)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":93204,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/int2/README.md#8254-timer-block-established","grade":"named-only","row":93205,"section":"8254 timer block (established)","state":"To do"}
 {"doc":"","grade":"named-only","row":93206,"section":"","state":"To do"}
@@ -17115,7 +17119,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":93732,"section":"IP35 build: device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":93734,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":93735,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"devices/mace/README.md#pci-error-path-established-mace_pci_error-pci_error_intr-badaddr-vec_dbe-mlreset","grade":"named-only","row":93770,"section":"PCI error path (established: `mace_pci_error`, `pci_error_intr`, `badaddr`, `VEC_dbe`, `mlreset`)","state":"To do"}
+{"doc":"devices/crime/README.md#write-error-questions","grade":"named-only","row":93770,"section":"Write-error questions","state":"To do"}
 {"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"named-only","row":93771,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"named-only","row":93772,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"named-only","row":93773,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"To do"}
@@ -52793,6 +52797,7 @@
 {"doc":"devices/int2/README.md#8254-timer-block-established","grade":"named-only","row":241027,"section":"8254 timer block (established)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":241028,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":241029,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
+{"doc":"devices/crime/README.md#interrupt-registers-0x10-to-0x28","grade":"named-only","row":241030,"section":"Interrupt registers (`0x10` to `0x28`)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":241031,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/int2/README.md#8254-timer-block-established","grade":"named-only","row":241032,"section":"8254 timer block (established)","state":"To do"}
 {"doc":"","grade":"named-only","row":241033,"section":"","state":"To do"}

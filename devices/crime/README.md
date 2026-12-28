@@ -210,14 +210,19 @@ bits. So the counter is writable and 32 bits of it are used; the PROM's 66 ticks
   `crime_intr_enable` and `crime_intr_disable` set and clear one bit in the level-0 entry of that table only (see their routine entries), so the hardware mask changes on the next priority change.
 - `mlreset` stores 0 to `0x18` and `0x10`, then registers vectors with `setcrimevector(bit, level, handler, ...)`: bit 28
   level 1 (`synthclock`), bit 29 level 2 (`synthackkgclock`), bits 21 and 20 level 3, both with `buserror_intr`.
-  Inferred: the level argument is the R10000 interrupt number minus 3. All four registrations agree with the
-  specification's Table 5-5 under that rule (bit 28 to IP4, 29 to IP5, 20 and 21 to IP6); `setcrimevector` accepts 0 to 5.
+  `setcrimevector` accepts 0 to 5. Inferred: the level is the priority the handler runs at, not a processor line.
+- Processor line (established for the software): every CRIME input reaches IRIX on Cause IP2 alone. `intr` indexes byte
+  tables at `.data` `0xc10` and `0xc20` by the pending Cause bits to pick a 16-byte entry of the table at `.data` `0x580`.
+  Only the IP2 entry calls the CRIME dispatcher (`0xa2cc`); IP1 and IP3 to IP6 go to a routine that only reports and
+  counts (`0x9ef0`), and IP7 to `r4kcount_intr`. An IP2 with nothing pending in status under the mask is ignored.
+  Inferred: shipped parts drive only IP2, which Linux also assumes; the five-line grouping above is the 1.5 draft's
+  design. A model that boots IRIX must raise IP2 for every input.
 - Software interrupt (`0x20`): `synthclock` clears bit 28 (AND `0xefffffff`). `synthackkgclock` clears bit 29 (AND `0xdfffffff`); `intr` reads the register and stores it back with bit 28 or 29 set
   from the pending-clock counters `cause_ip5_count` and `cause_ip6_count`. Established. `intr` returns 0 or 1.
 - Hardware interrupt (`0x28`): the graphics object's `crime_init` reads it, ANDs `0xfff0ffff` and stores it back,
   clearing the four GBE interrupt bits 19:16 (the specification says a GBE interrupt is cleared by writing 0 to its bit).
   The probes test bits 21, 20 and 7 (below).
-- Writable bits (established, specification Table 5-13, printed pages 5-29 and 5-30, and section 5.7.2, printed page 5-21): the hardware register's read/write bits are 30, 29:28, 24:22 and 19:16, every other bit is read-only, and bit 31 is a registered copy of the 100 MHz VICE interrupt pin. The software interrupt register (Table 5-12, printed page 5-29) is read/write in bits 31:30, 29:28 and 24:0, and the enable register (Table 5-11) in all 32 bits; every reset value is 0. The scanned code writes this register only to clear bits 19:16 and, in the PROM, with 0. QEMU's legacy profile latches bit 31 where the specification latches bit 30 (a model difference; the specification's side looks right, and no scanned code depends on it).
+- Writable bits (established, specification Table 5-13, printed pages 5-29 and 5-30, and section 5.7.2, printed page 5-21): the hardware register's read/write bits are 30, 29:28, 24:22 and 19:16, every other bit is read-only, and bit 31 is a registered copy of the 100 MHz VICE interrupt pin. The software interrupt register (Table 5-12, printed page 5-29) is read/write in bits 31:30, 29:28 and 24:0, and the enable register (Table 5-11) in all 32 bits; every reset value is 0. The scanned code writes this register only to clear bits 19:16 and, in the PROM, with 0.
 - Cross-references to the graphics side: `crimeFifoFullHandler` reads `0x10` and tests bit 26 (rendering engine FIFO full,
   level sensitive). `0x8168` is the body that follows the 8-byte `add_ioboard` symbol in IP32's `kernel.o` (the symbol at `0x8160`
   is a bare return; objdump labels the body `add_ioboard+0x8`, past the recorded size). It writes two registers in the VICE window
@@ -334,8 +339,9 @@ numbers are printed pages of the CRIME 1.5 Specification, revision 0.3.
   0xa1, which the specification gives for Petty Crime (ID 0xa, revision 0) and CRIME 1.1 (ID 0xa, revision 1).
 - CPU interface control (pp. 5-26 to 5-27): bits 13:12 SysADC controls, 11 cold reset, 10 soft reset, 9 watchdog enable.
   The values the code stores (`0x3000`, `0x400`, `0x800`, bit 9 cleared) are those bits.
-- Interrupt bit assignment (Table 5-5, pp. 5-18 to 5-20): bits 28 and 29 software interrupts and their IP levels, bit 20
-  CPU interface error and bit 21 memory error, both at IP6, bit 31 VICE, bit 26 RE FIFO full (level), bits 19:16 GBE (edge).
+- Interrupt bit assignment (Table 5-5, pp. 5-18 to 5-20): bits 28 and 29 software interrupts, bit 20
+  CPU interface error and bit 21 memory error, bit 31 VICE, bit 26 RE FIFO full (level), bits 19:16 GBE (edge). The
+  table's processor lines are not what IRIX uses ([Interrupt registers](#interrupt-registers-0x10-to-0x28)).
 - CPU error status (p. 5-32): bit 2 CPU illegal address, bit 1 VICE write parity, bit 0 CPU write parity: exactly the
   kernel's three-bit layout. The address register (p. 5-32) is treated by the kernel as an opaque doubleword.
 - Memory error status (pp. 6-32 to 6-33): bits 27, 26, 25 invalid address (RMW, write, read), 24 ECC read error during
@@ -428,7 +434,9 @@ not known.
    accelerated writes are not supported to I/O (p. 9-5). Inferred: a CPU access to a physical address nothing in Table 3-1
    decodes (p. 3-4) sets it. Unknown: which reserved ranges count, whether read and write differ in the three-bit layout
    (the ten-bit layout has separate bits 9 and 1), and whether a wrong-width access is an illegal address. The kernel
-   never causes the error on purpose; its probes accept any of bits 21, 20 and 7.
+   never causes the error on purpose; its probes accept any of bits 21, 20 and 7. A processor access to memory space
+   that matches no bank is a memory error, not this one
+   ([crime repository](https://github.com/jamesbraid/crime/blob/main/devices/crime/errors.md#which-processor-access-sets-which-error)).
 2. **What is latched on a failed uncached write or read?** Established: the exception paths and the save routine read the
    CPU error address (`0x40`), status (`0x48`), VICE address (`0x58`) and the memory error pair, and print the address
    raw. Established by the specification: the address register holds address bits 33:2 and the address of the error
@@ -436,21 +444,25 @@ not known.
    code reads that case and the CPU error text is silent), whether status bits 8:3 are implemented, and what `0x58` holds after a CPU error. A test on a 1.5 part: store to an address no table decodes, then read `0x40`, `0x4048`, `0x48` and `0x58`, and repeat with a second bad address before clearing.
 3. **How does the kernel learn that an uncached store failed?** Established: the five-step probe above (drain, read the
    hardware interrupt register, test bits 21, 20 and 7); it never reads the status register to tell a write from a read.
-   Unknown: whether the same failed store also takes a bus error exception on an R10000, and whether an uncached read of
-   an undecoded address returns data or only sets the bits (the probe does not look at the value).
-4. **Which interrupts fire?** Established: the kernel registers `buserror_intr` for CRIME interrupt bits 21 and 20. A
-   handler for the MACE PCI error exists (`pci_error_intr`, `0x10b48`): it reads the MACE flags at `0xbf080004`, panics
-   ("catastrophic error on PCI bus") for any of flag bits `0x3d000000` and otherwise clears them. No object read registers
-   it, so which CRIME bit it is attached to is not read (the specification's Table 5-5 gives bit 7, "MACE PCI Error
-   Conditions", IP6). `crmerr_intr` (`0x9f54`) only prints "CRIME/VICE error" and is likewise unregistered in the objects
-   read. Inferred: bits 20 and 21 reach processor interrupt 6 (level argument 3 plus the specification's table). Unknown:
-   the order between the exception and the interrupt for one failure, and whether the interrupt asserts with its enable
-   bit clear (the probes read the unmasked hardware register; the enable register at `0x18` gates delivery per Table 5-11).
-5. **Timed-out accesses.** Established (absence in the scanned code) and the specification: nothing in the scanned code or the specification gives CRIME a bus time-out other
-   than the watchdog (`0x30`, pp. 5-30 to 5-31). A MACE-side failure appears as bit 7 and the MACE flags. Unknown: whether
-   any CPU access to MACE space can time out inside CRIME. Route: the MACE chip page (not read here).
-6. **Memory addresses.** Established by the specification (section 6.2.5, printed page 6-25, Table 6-16): a memory address error is a request address that matches no bank control register, and it sets status bits 25, 26 or 27 (read, write, R/M/W) with the source bit and the address; the kernel decode above reads the same bits. The invalid range is therefore the addresses outside every bank's compare window (Table 6-14), holes and the area above the populated total included. Unknown: whether a CPU uncached store to such an address is posted and reported only through these bits. The PROM's sizing
-   probes unpopulated ranges without reading `0x250` in the routines read, so it does not show it.
+   Established for the processor (R10000 User's Manual 2.0, Table 6-1): a write gets no completion response, so a failed
+   store takes no bus error and shows only in CRIME's status and interrupt. A refused read can raise a bus error, and the
+   specification's Table 5-1 gives an error response for reads only, so IRIX's bus error vectors find the status set.
+   Unknown: which reads CRIME answers with that error rather than data; a load from each reserved range on a part would
+   settle it.
+4. **Which interrupts fire?** Established: `mlreset` registers `buserror_intr` for CRIME interrupt bits 21 and 20, and
+   the PCI driver (`pcimh.o`, `pcimh_attach` `0x4c`) registers the MACE PCI error handler on bit 7. `crmerr_intr`
+   (`0x9f54`, a "CRIME/VICE error" panic) and `pci_error_intr` (`0x10b48`) are referenced by no IP32boot object, so this
+   kernel installs neither. All arrive on IP2. The enable register (`0x18`) gates delivery (Table 5-11); the probes read
+   the hardware register, which is unmasked. Unknown: the order between the exception and the interrupt for one failed
+   read; only a part can show it.
+5. **Timed-out accesses.** Established (absence in the scanned code and the specification): CRIME has no bus time-out
+   other than the watchdog (`0x30`, pp. 5-30 to 5-31). A refused PCI access sets MACE's error flags and bit 7, and the
+   MACE specification gives an ISA access that is never answered no timeout or error flag
+   ([MACE, error reporting](../mace/README.md#error-reporting-for-a-refused-or-timed-out-cpu-access)). Unknown: what
+   such an ISA access does; a PIO to an address with no device behind it on an O2 would settle it.
+6. **Memory addresses.** Established by the specification (section 6.2.5, printed page 6-25, Table 6-16): a memory address error is a request address that matches no bank control register, and it sets status bits 25, 26 or 27 (read, write, R/M/W) with the source bit and the address; the kernel decode above reads the same bits. The invalid range is therefore the addresses outside every bank's compare window (Table 6-14), holes and the area above the populated total included. A processor store to such an address is reported only through these bits and the interrupt, since the R10000 waits for
+   no write response. The PROM's sizing never makes one: it points bank controls at each probe window, so every probe
+   matches a bank ([crime repository](https://github.com/jamesbraid/crime/blob/main/devices/crime/errors.md#memory-sizing-raises-no-error)).
 7. **Second errors and clears.** Established by the specification (Tables 5-17 and 6-16, printed pages 5-32 and 6-32): the status bits are set by hardware and cleared by software; the kernel and both public
    drivers store 0 to clear. Unknown: whether a store of 1 does anything, and what a new error between
    the read and the clear does.
@@ -586,10 +598,10 @@ The specification's text for these is missing, blank or self-contradictory. The 
 [the crime repository](https://github.com/jamesbraid/crime/blob/main/devices/re/registers.md) own the answers; in short:
 
 - `Fog.Fs` and `Fog.dfdx` (`0x2178`, `0x2180`): the register map (Table 7-3, p. 7-13) gives 9.12 two's complement; the stepper text (section 7.3.7.9, Table 7-18, p. 7-50) gives 1.20. The shipped library writes the factor times 255 times 4096, truncated, which is the 9.12 reading (established).
-- `Antialias.line` (`0x2190`): slope in bits 31:16 and ideal minor coordinate in 15:0, 2.12 in the register map and 2.14 in the register table (p. 7-24); the precision is unresolved, and the library's arithmetic fits 2.14 (inferred). `Antialias.cov` (`0x2194`): two 7-bit coverage values; the library puts the start value in bits 15:8 and the end value in 7:0 (inferred).
+- `Antialias.line` (`0x2190`): slope in bits 31:16 and ideal minor coordinate in 15:0, 2.12 in the register map and 2.14 in the register table (p. 7-24); the library writes 2.14 (established for the software; the hardware's precision is unknown). `Antialias.cov` (`0x2194`): two 7-bit coverage values; the library puts the start value in bits 15:8 and the end value in 7:0 (inferred).
 - `Blend.constColor` (`0x21a0`): the library packs red in 31:24, green in 23:16, blue in 15:8, alpha in 7:0 (established); the specification draws no layout.
 - `Depth.func` (`0x21c0`): func in bits 27:25 (never 0 to always 7, the GL order) and the 24-bit clear depth in 23:0, from what the driver stores (inferred). The specification's field table is empty.
-- `Stencil.mode` (`0x21e0`): reference 31:24, comparison mask 23:16, comparison code 14:12, then three operation codes in 11:8, 7:4 and 3:0, from what the library builds (established; engine meaning inferred). The specification calls the section TBD.
+- `Stencil.mode` (`0x21e0`): reference 31:24, comparison mask 23:16, comparison code 14:12, then three operation codes in 11:8, 7:4 and 3:0, from what the library builds (established; operation codes and compare order match O2 readbacks, see the crime repository's pixel arithmetic page). The specification calls the section TBD.
 - `Texture.format` (`0x2118`): the library writes `10 - log2(size)` into the two 4-bit shift fields (bits 47:44 for s, 43:40 for t; inferred from the library's scaling). The specification names the fields without describing them.
 - `MTE.stippleMask` (`0x3010`): the X server builds a word whose pixel 0 is bit 31 and rotates it by the start column masked with 31, 15 or 7 for 8, 16 or 32-bit pixels; the engine is inferred to number bits from the 32-byte block that holds the row's first byte, most significant first (inferred).
 
@@ -834,7 +846,8 @@ depth test at 0x3350 instead. One global register of the group, `Fog.color`, is 
   The loader stores it fourth in the group: `lw` at 0x3340, `sw` at 0x3344. The specification gives its field table
   (slope [31:16], ideal start [15:0], p. 7-24) as 2.14 two's complement, the register map as 2.12, and section
   7.3.7.10 (p. 7-51) asks the host for a 2.12 slope in [-1, 1]. Which of 2.12 and 2.14 the hardware uses is unknown from the
-  loader, which copies the word unchanged; the shipped library's arithmetic fits 2.14 (inferred, see Field layouts the specification leaves open). Table byte 0.
+  loader, which copies the word unchanged; the shipped library computes both halves as 2.14 (established for the
+  software). A line of known slope drawn on a part, measured for drift, would settle it. Table byte 0.
 - `0x15002194` (`0x2194`): `Antialias.cov`, the start and end endpoint coverage values of an antialiased line (CRIME 1.5
   Specification rev 0.3, Table 7-3 p. 7-13). Established.
   The map describes two 7-bit coverage values and gives no bit positions; the library puts the start value in bits 15:8 and the end value in 7:0 (inferred, see Field layouts the specification leaves open). Last of the group: `lw` at 0x3348, `sw` at 0x334c. Table byte 0; the byte at 0x2198 is 1.
@@ -882,7 +895,9 @@ All three are global registers (table byte 1) copied by the global loader in the
   stencil operations (CRIME 1.5 Specification rev 0.3, Table 7-3 p. 7-13; Tables 7-26 and 7-27 p. 7-58). Established.
   The function values are the eight of Table 7-26 and the operations ZERO, KEEP, REPLACE, INCR, DECR and INVERT. The
   specification's stencil test text says "TBD" and its register layout table has no body in the extracted pages.
-  The library builds the word as reference 31:24, comparison mask 23:16, comparison code 14:12 and three operation codes in 11:8, 7:4 and 3:0 (established; what the engine does with them is inferred, see Field layouts the specification leaves open). Unknown: the hardware's own field positions; the route is the unpublished field table of the 1.5 specification. Global (table byte 1): the second copy of the
+  The library builds the word as reference 31:24, comparison mask 23:16, comparison code 14:12 and three operation codes in 11:8, 7:4 and 3:0 (established). O2 readbacks confirm the operation codes and that the comparison takes the API's operand order; they
+  do not exercise the mask or the depth-fail field
+  ([crime repository](https://github.com/jamesbraid/crime/blob/main/devices/re/pixel-arithmetic.md)). Global (table byte 1): the second copy of the
   global loader's flag-0x20 group, `lw` at 0x3540 and `sw` at 0x3544 from shadow +0x1e0.
 - `0x150021e8` (`0x21e8`): `Stencil.mask`, the stencil buffer bit mask (CRIME 1.5 Specification rev 0.3, Table 7-3
   p. 7-14). Established.
@@ -927,8 +942,11 @@ member objects, not for the PROM, diagnostic or monitor images).
   Established.
   The map gives it 32 bits. The loader's `lw` at 0x33f0 and `sw` at 0x33f4 copy shadow +0x130, and a second word copy
   follows at 0x33f8 and 0x33fc from shadow +0x134 to `0x2134`, an address the specification's map leaves empty. The
-  shipped table gives byte 0 for `0x2134`, so the debug check treats it as a non-global register word. Inferred: it is
-  the unused second half of a doubleword slot, not a second register. Unknown: whether the chip decodes it; a store to `0x2134` and a read-back on a part (owner approval), or the engine's RTL, would settle it.
+  shipped table gives byte 0 for `0x2134`, so the debug check treats it as a non-global register word. It is
+  `Texture.stflags`: libGLcore flags a coordinate with a large range in bit 0 (s) or bit 1 (t) and scales that
+  coordinate's stepper by 2^39 instead of 2^43
+  ([crime repository](https://github.com/jamesbraid/crime/blob/main/devices/re/memory.md#texturestflags-at-0x2134), established for the software; that the engine
+  reads a flagged stepper with the smaller scale is inferred).
 - `0x15002138` (`0x2138`): `Texture.dsqdx`, the per-pixel step of s/w in x (CRIME 1.5 Specification rev 0.3, Table 7-3
   p. 7-12). Established.
   Doubleword, `ld` at 0x3400 and `sd` at 0x3404 from shadow +0x138. The specification prints "d(s/w)/dx" for both this
@@ -1293,8 +1311,8 @@ tile index, and the word at +4 counts the tiles the record holds.
 
 See [questions/README.md](../../questions/README.md): the identification upper word, the status register location on
 CRIME 1.5, the write-error questions above, the unreached registers (refresh counter, replacement select, JUICE field,
-watchdog), the PROM's indexed sizing loops (the census records only the bases) and the diagnostic's stripped CRIME
-routines (the census names them by address only).
+watchdog). The census records only the bases of the PROM's indexed sizing loops and names the diagnostic's stripped CRIME
+routines by address; the loops are read by hand in [Access sequences](#access-sequences).
 
 ## Behaviour checklist
 
@@ -1321,17 +1339,37 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 5fc579d8fb4f on 2026-12-25: 4 gaps fixed, 13 hardware-only, 12 model approximations listed below.
+Last read at 5c15b762dd17 on 2026-12-28, against this page and QEMU `sgi-origami` a92743acb4c0: 6 gaps fixed (processor line,
+MACE error handlers, failed stores, ISA time-out, stencil fields, `Texture.stflags`), 12 hardware-only, the model
+approximations listed below.
 
-- The software interrupt register accepts only bits 29:28 (30:28 in the legacy profile); the specification makes bits 31:30, 29:28 and 24:0 writable.
-- The legacy profile latches hardware interrupt bit 31 where the specification latches bit 30.
-- The legacy profile, which the `o2` machine fits, ORs every enabled cause into processor line IP2, where the specification groups them onto IP2 to IP6.
-- No CPU access sets hardware interrupt bits 20 or 21 or the CPU error registers, so IRIX's bad-address probes (which test bits 21, 20 and 7 of `0x28`) never see a failure from CRIME.
-- The memory error status sets only bits 25 and 26, none of the client, multiple-error or ECC bits; a write of zero is refused, ignored or honoured depending on profile.
-- The control register reads `0x120` (1.5 profile) or `0x100` (legacy), so the coherent-read limit reads 001 or 000 where the reset is 001, and a write that sets bit 11 with any other bit is refused.
-- The watchdog is not modelled and reads zero.
-- Eight-bank profile: a bank with no backing reads zero and drops writes (a real empty bank's answer is unknown), and a 128 MiB bank set to 16 Mbit geometry (bit 8 clear) faults.
-- ECC is not modelled: `0x200` keeps only the enable bit under the transfer engine and otherwise reads zero, `0x260` and `0x268` read zero or are unsupported, and `0x270` holds only the stored replacement byte.
-- The timer counts virtual time, or the first vCPU thread's CPU time with `x-timer-clock=cpu-time`.
-- The default drawing engine raises none of the rendering engine's interrupts (bits 27:22); `x-engine=iris` raises only the idle and empty edges.
-- The rendering and memory transfer engines execute only a subset of the drawing and transfer modes and fail the access for the rest; without the functional transfer engine their pages are not decoded.
+Hardware-only, or needing a chip document that is not held:
+
+- The upper identification word a unit carries, what a 1.5 holds there and whether any part reads `0xb1`.
+- Whether a 1.5 answers the CPU error status at `0x48`, `0x4048` or both.
+- What 8-bit and 16-bit accesses and 32-bit writes do, and a store to the read-only status register.
+- Reset values of `0x50`, `0x58`, the refresh counter, error status bits 8:3 and the coherent-read limit on shipped parts.
+- Which addresses and reads are refused, what `0x58` latches, and what a second error or a write of 1 does.
+- Whether control bit 0 disables ECC, as the PROM's messages suggest.
+- The differences between revisions 1.2, 1.3 and 1.4.
+- Register write latency, the arbiter's choice within a round and the frame and depth windows' tile mapping.
+- The order of the bus error and the interrupt for one failed read.
+- What an ISA access that nothing answers does.
+- The R5000 and RM7000 modules' byte-order and mode-stream wiring.
+- In the pixel pipeline: the line word's precision, the coverage placement, and whether `PixPipeNull` is global.
+
+Model approximations:
+
+- The `o2` machine's `legacy-software` profile raises IP2 for every cause, as IRIX needs; the 1.5 profile uses the
+  draft's five lines, which IRIX does not service.
+- The legacy profile reads ID `0xa1` with a zero upper word, and control resets to 0, so the coherent-read limit reads
+  000 where the draft says 001.
+- A narrow read returns its lane and a narrow write is dropped.
+- Memory errors are only invalid-address ones from the processor and MACE: no read-modify-write, ECC, multiple-error,
+  GBE, VICE or engine-source bits.
+- CPU error bit 2 is set for two ranges above memory, a stand-in for the unknown set.
+- ECC is not modelled: `0x200` stores bits 1:0, `0x260` and `0x268` read 0, `0x270` holds one byte.
+- `0x248` stores 11 bits and does not count, `0x50` writes are ignored and `0x58` reads 0.
+- A bank with no RAM reads 0 and drops writes, as does a 128 MiB bank set to 16 Mbit geometry.
+- The timer runs from the emulator's clock.
+- The rendering and transfer engines execute a subset of modes and log and skip other commands.
