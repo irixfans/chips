@@ -36,7 +36,7 @@ the DSP, and the DSP program drives the part. Every register fact below is there
 port B**, learned from two DSP programs that touch it: the PROM's boot-tune program (shipped in both IP20 PROMs) and the public IRIX audio
 diagnostic (the audio diagnostic DSP program; the other public DSP diagnostic only exercises the HPC1, the serial controllers and the clock).
 **Basis tags** used below: **[PROM]** read in the shipped PROM table; **[source]** stated by the public 6.5.7 files; **[lod]** read in the shipped IRIX microcode `hdsp.lod`
-(see [the microcode page](../../platforms/ip20/audio-microcode.md#hal1-as-the-microcode-drives-it)); an untagged established fact is **[PROM]** and also in the source. A **[source]** fact is established. The audio diagnostic's DSP program also ships compiled, in the data of the 6.5 `ide.IP20` ("SGI Version 6.5 IP20 IDE field Apr 29, 1998", sha256 `5ede622e...4fea0`, program table at `0xa85e2b10`), so the interrupt enable, clear, force and status-read stores tagged **[source]** below are also read in a shipped binary (**established**); the "no shipped binary" notes in [the register files](registers.md) predate this reading, and their open question on what a zero status write forces predates [the inference below](#interrupts). **No HAL1 specification, schematic or data sheet is held.** What a given register value does is
+(see [the microcode page](../../platforms/ip20/audio-microcode.md#hal1-as-the-microcode-drives-it)); an untagged established fact is **[PROM]** and also in the source. A **[source]** fact is established. The audio diagnostic's DSP program also ships compiled, in the data of the 6.5 `ide.IP20` ("SGI Version 6.5 IP20 IDE field Apr 29, 1998", sha256 `5ede622e...4fea0`, program table at `0xa85e2b10`), so the interrupt enable, clear, force and status-read stores tagged **[source]** below are also read in a shipped binary (**established**). **No HAL1 specification, schematic or data sheet is held.** What a given register value does is
 read from the call order, the surrounding stores and the programs' own comments, never from the part's documentation. A model of
 the part is a model of that observed contract; anything the programs never exercise is unknown.
 
@@ -58,13 +58,21 @@ is `0x7fff` for a write cycle (all outputs) and `0x7f00` for a read cycle (low b
 The register file and its observed values are in [registers.md](registers.md). Reads are used for exactly three things:
 the revision key (index 5, **[PROM]**; **[lod]** reads it once and discards it), the interrupt status (index 8, **[source]** and **[lod]**) and received non-audio data (index 3, **[source]** and **[lod]**).
 
-**Register 3, received non-audio data** (established, diagnostic and microcode): an 8-bit read-only byte with no valid bit read. The diagnostic reads it once after each receive non-audio interrupt, thirteen interrupts in a row, and stores each byte; the microcode reads it four times per block from its handler. Byte order within a block, and what the register returns with no digital input, are **unknown** (a model that returns 0 and logs the read is **inferred**; a read after each non-audio interrupt that returns the same byte twice would discriminate).
+### Register 3: received non-audio bytes
+
+An 8-bit read-only byte with no valid bit. Software takes one byte per receive non-audio interrupt, in block order, starting after the receive block interrupt (**established**, both readers below).
+
+- `hdsp.lod` (6.5): the receive block handler (load address `p:$e5ed`) zeroes a byte count and writes register 7 = 0, which enables the non-audio source. Each non-audio interrupt (`p:$d60e`) acknowledges with `0x12`, reads register 3 once into `y:$00c7` plus the count, and after the fourth byte writes register 7 = 2 (source masked again) and register 2 = its shadow with bit 6 set.
+- The four bytes are channel-status bytes 0 to 3 of the incoming stream, with channel-status bit 0 in register bit 0 (**established**, the consumer at `p:$d514`): bit 0 of the first byte picks professional or consumer; for consumer the fourth byte is passed on as the sampling-frequency code (0 is 44.1 kHz, 2 is 48, 3 is 32); for professional, bits 7:6 of the first byte give it (bit 7 alone 48, bit 6 alone 44.1, both 32). This runs only while register 10 selects the AES clock, so that the output can copy the input's rate.
+- The audio diagnostic reads thirteen bytes per block with the digital output looped to the input (**established [source]**). With a consumer block, bytes 0 to 3 are the four channel-status bytes it sent through registers 12 (type 0) and 11, bytes 4 to 7 the four user bytes (type 1), and bytes 8 to 12 read 0. With a professional block, bytes 0 to 3 are again the channel-status bytes; bytes 4 and 5 are not checked (its comment calls them clock bytes), 6 and 7 read 0, byte 8 reads `0x20` in its top three bits, and 9 to 12 read `0x60`, `0xa4`, `0xe8`, `0x0c`. It never compares against the general-control bytes (type 2) it sends.
+
+The diagnostic's comment sends the reader to the YM3436 document for byte 8, so the R4000 board's receiver is the same Yamaha part the R3000 schematic draws (**inferred**). What the register reads with no digital input is **unknown**; a digital input left unconnected on a board, or the YM3436 and gate array documentation, would settle it.
 
 **Bits of the other writable registers** (all **[PROM]** or **[source]** values, meaning **inferred**; the full list is [registers.md](registers.md)):
 
 | Index | Name | Bits seen |
 |---|---|---|
-| 2 | `aes_ctl` | bit 4 set in every "unreset and go" value (`0x17`, `0x1f`, `0x5f`), clear in "unreset, no go" (`0x07`); bit 2 set in every value the programs call unreset (`0x07`, `0x17`, `0x1f`, `0x5f`) and clear in the two called reset (`0x00`, `0x01`); bits 3 and 6 appear only in diagnostic test variants. The microcode writes 6 then 7 |
+| 2 | `aes_ctl` | bit 4 set in every "unreset and go" value (`0x17`, `0x1f`, `0x5f`), clear in "unreset, no go" (`0x07`); bit 2 set in every value the programs call unreset (`0x07`, `0x17`, `0x1f`, `0x5f`) and clear in the two called reset (`0x00`, `0x01`). The microcode writes 6 then 7, and sets bit 6 on top of its shadow after the fourth received byte; the diagnostic has bit 6 set (`0x5f`) in its receive test, so bit 6 belongs to the receive side (**inferred**). Bit 3 appears only in diagnostic variants |
 | 6 | `sim` | written `0x00` once by the PROM program, whose comment calls it a simulation register; nothing else is ever written |
 | 9 | `adc_ctl` | bit 0 enables the A/D converter; bits 6:1 are the rate field (same layout as register 10's) |
 | 12 | `nonaudio_type` | bits 1:0 select the transmit non-audio data type (0 channel status, 1 user, 2 general), bit 6 pulses the sample-address clock reset |
@@ -88,8 +96,8 @@ the two registers at DSP addresses `y:$fffc` (left) and `y:$fffd` (right). The D
 that they are the two converters the PROM's host code clears at `HPC1+0xd30` and `+0xd34` is **inferred** from the
 [HPC1 page](../hpc1/README.md)'s reading of that block as the headphone gain converters, not shown by any binary.
 
-What the converters themselves are (codec parts, ADC and DAC part numbers, the digital transceiver part) is **unknown**: no part
-number is named in any held software. The diagnostics call the digital input and output "AES" and an on-board 48 kHz clock; the
+The R3000 board's converter and transceiver parts are on its schematic ([board wiring](#board-wiring)). For the R4000 board, held
+software names only the AD7118 attenuator and, by a comment, the YM3436 receiver; its ADC, DAC and transmitter are **unknown** (its schematic or a board photograph would settle them). The diagnostics call the digital input and output "AES" and an on-board 48 kHz clock; the
 audio parameter header lists line, microphone and digital inputs, stereo analogue output, and a default sample rate of 48 kHz.
 
 The input gain index attenuates: each step up takes 1.5 dB off, over 45 indices (0 to 44), established from the diagnostic's tables ([registers.md](registers.md#register-adc_left)). The headphone and speaker level written at `y:$fffc` and `y:$fffd` is linear in an 8-bit value, 128 nominal ([microcode page](../../platforms/ip20/audio-microcode.md#converters-and-gain)).
@@ -107,6 +115,7 @@ for the PROM in SRAM word 1. Details, the pass criterion and what a minimal mode
 - **For the PROM check and IRIX attach (no sound):** nothing of HAL1 itself, because there is no DSP core to drive it. A model of the
   HPC1 DSP window that answers the PROM's run handshake (SRAM word 0 becomes 1 or 2, word 1 is a revision byte below `0x80`) never
   consults HAL1. See the platform page for what IRIX's driver needs beyond that: this is **unknown**.
+- **For digital input:** a receive block event, then one receive non-audio event per byte, with register 3 returning the next byte (channel-status byte 0 first, [register 3](#register-3-received-non-audio-bytes)). The microcode needs four such events per block, the diagnostic thirteen. The spacing inside a block is **unknown**; one byte every 8 frames, the AES3 rate of channel status, is **inferred**.
 - **With a DSP56001 core executing real microcode:** register index 5 must read a value with bit 7 clear (present), register 8 must
   report and clear the five interrupt sources (with the IRQB output raised to the DSP), registers 2, 9 and 10 gate the receive and
   transmit sides and must change the SSI ready flags the programs poll (the diagnostics time out if the ready flags never rise), and
@@ -138,10 +147,9 @@ Also searched as "Actel A1020", "AUD1", "hdsp.lod", "HDSP", "Iris Audio Processo
 Established **[PROM]**: the port word format and every register value stored by the PROM's DSP program (the two PROM builds carry
 identical tables; the port B and SSI constants in them match the public source of the same program). Read in the audio diagnostic only (source and compiled copy): every
 value the audio diagnostic stores or reads that neither the PROM nor `hdsp.lod` does, including the soft source and the receive data order; the microcode also stores registers 0, 1, 7, 8 and 11 and reads register 3.
-Inferred: the meaning of each value, the field layout inside them, the active-low sense of the interrupt enable register and of the interrupt
+Inferred: the meaning of most values and the active-low sense of the interrupt enable register and of the interrupt
 status reads. Unknown: everything the three programs do not
-exercise, the part's identity, the revision value any real board returns, and why the host loader names the revision register
-differently from the register index the DSP stores (the DSP instruction reads index 5; the diagnostic's index 7 is the interrupt enable). Listed in [questions/ip20-audio.md](../../questions/ip20-audio.md). Would be settled by the host-side loader that names the revision register (the IRIX 5.3 DSP host driver, not in the held set) or by writing and reading indices 5 and 7 on a real board.
+exercise, and the part's identity. Listed in [questions/ip20-audio.md](../../questions/ip20-audio.md). The PROM loader's comment calls the revision key register 7; the DSP instruction it loads reads index 5, and index 7 is the interrupt enable that the other programs write, so the comment is wrong (**inferred**).
 
 ## Revision values seen on boards
 
@@ -160,7 +168,7 @@ The two PROM builds carry identical tables, decoded by hand against the DSP56001
 - Of the public diagnostics, only the audio diagnostic touches HAL1.
 - The revision values come from published `hinv` captures ([revision values](#revision-values-seen-on-boards)).
 
-Register 5 against 7 stays open: the DSP instruction reads index 5 while the diagnostic's index 7 is the interrupt enable. The status polarity and everything about registers 0, 1, 3, 7, 8 and 11 rest on the diagnostic and the microcode. The shipped microcode agrees on the status read and write sense and the enable sense, and writes registers 0, 1, 7, 8 and 11 itself; the soft source and the receive data order rest on the diagnostic alone. The microcode's own traffic is on [the microcode page](../../platforms/ip20/audio-microcode.md): the register 5 read at start-up is discarded, the start-up polls (status bit 2, then bit 3) are unbounded and independent of the clock rate (internal 48 kHz source), register 7 bit 4 is never set and the soft interrupt is never raised, and the rate fields of registers 9 and 10 match the shipped header's macros with the 2/3 scaling applied before the divide (44.1 kHz is `0x05`).
+The status polarity and everything about registers 0, 1, 3, 7, 8 and 11 rest on the diagnostic and the microcode. The shipped microcode agrees on the status read and write sense and the enable sense, and writes registers 0, 1, 7, 8 and 11 itself; the soft source rests on the diagnostic alone. The microcode's own traffic is on [the microcode page](../../platforms/ip20/audio-microcode.md): the register 5 read at start-up is discarded, the start-up polls (status bit 2, then bit 3) are unbounded and independent of the clock rate (internal 48 kHz source), register 7 bit 4 is never set and the soft interrupt is never raised, and the rate fields of registers 9 and 10 match the shipped header's macros with the 2/3 scaling applied before the divide (44.1 kHz is `0x05`).
 
 The chime tune in both PROMs is equal-tempered C4, E4, G4 and C5 at a 48 kHz frame rate and 146.7 cents flat at 44.1 kHz, so it was written for 48 kHz (established; [the tune table](../../platforms/ip20/audio.md#the-prom-tune-player)). The PROM's `tx_ctl` of `0x8d` is source 3 (AES receiver) by the shipped header's macros, the diagnostic's table and the PROM source's comment; the 44.1 kHz crystal is `0x85` (established). What clock source 3 delivers with no digital input, and the sense of bit 7, stay **unknown** ([clocks section](../../platforms/ip20/audio-microcode.md#clocks-and-timing)).
 
@@ -180,7 +188,7 @@ before any write (needs the owner's approval; no Indigo is owned).
   and a soft interrupt (bit 4), enabled by register 7 and read and cleared through register 8 (fields in [registers.md](registers.md)). Status (register 8)
   reads active low: a pending source reads 0 and writing ones clears. Enable (register 7, write only) is the
   complement of the bit (**inferred**: the microcode and the diagnostic agree; no part document says it).
-- **With enable `0x0f` (bits 3:0 masked, bit 4 clear) the soft source reaches IRQB** (established, the audio diagnostic only, IRIX source): its soft-interrupt test stores enable `0x0f`, clears with `0x1f`, forces with a status write of `0x00`, waits for an IRQB interrupt and fails unless status bit 4 reads 0 in the handler. No program sets enable bit 4, so whether bit 4 gates the soft source is **unknown**. The diagnostic's block and non-audio tests wait for IRQB too, so the output carries all five sources (established, the same program).
+- **With enable `0x0f` (bits 3:0 masked, bit 4 clear) the soft source reaches IRQB** (established, the audio diagnostic only, IRIX source): its soft-interrupt test stores enable `0x0f`, clears with `0x1f`, forces with a status write of `0x00`, waits for an IRQB interrupt and fails unless status bit 4 reads 0 in the handler. No program sets enable bit 4, so whether bit 4 gates the soft source is **unknown**: every store in the PROM program, the diagnostic and `hdsp.lod` has it clear, and only a force with bit 4 set on a board, or the gate array's documentation, would tell. The diagnostic's block and non-audio tests wait for IRQB too, so the output carries all five sources (established, the same program).
 - **A status write of 0 is used only to force the soft source**, and it does not force bits 3:0 (**inferred**). `hdsp.lod` acknowledges one source with `0x14`, `0x18`, `0x11` or `0x12`, which writes 0 to the other three while bits 0, 2 and 3 are enabled (enable `0x02`); if a 0 forced its source, each acknowledge would raise the others again and IRQB would never go quiet ([microcode page](../../platforms/ip20/audio-microcode.md#hal1-as-the-microcode-drives-it)). A special decode of the all-zero byte is not ruled out: the only program that writes it has bits 3:0 masked.
 - The PROM program and the microcode never raise the soft interrupt, and no program writes a 1 to enable bit 4 (the compiled diagnostic's stores are `0x0f`, `0x0b`, `0x07`, `0x0e` and `0x0d`, **established**); only the audio diagnostic raises it.
 - The host never sees this interrupt. The DSP program handles it and tells the host through the ring protocol and the HPC1 handshake
@@ -200,8 +208,9 @@ no multi-byte register or memory access exists to order. The sample word order o
 
 ## Error behaviour
 
-**Unknown.** No program reads an error or validity status from the AES receiver, and the interrupt block has no error source. The page
-shows no behaviour for a missing digital input beyond the clock question below. Settled by the gate array's documentation, or by a hardware test
+**Unknown.** The R3000 schematic wires the receiver's `LOCK`, `VFL`, `EMP`, `ERR`, `FS0`, `FS1` and `CDO` outputs to the gate array
+(**established**), but no program reads a lock, error or validity status from the array and the interrupt block has no error source, so whether
+they appear in any register is not shown. `CDO`, the channel-status output, is the likely source of register 3 (**inferred**). Settled by the gate array's documentation, or by a hardware test
 with the digital input unplugged and a status read.
 
 ## Timing and ordering
@@ -214,8 +223,11 @@ event at any time after register 8 is cleared with `0x1f`, with no timeout and n
 
 ## Algorithms
 
-**Unknown.** Whether the gate array computes AES/EBU framing items (subframe parity, the channel-status CRC, the 192-frame block counter) is not
-shown by any program: the programs only see the five interrupt events and the received non-audio byte. Settled by the gate array's documentation.
+Software supplies only four bytes of each non-audio type per block, so the rest of the block on the wire comes from hardware (**inferred**). In
+professional mode the looped-back block carries bytes software never wrote, two of them called clock bytes by the diagnostic, and register 12
+bit 6 resets a sample address clock, so the transmit side inserts a running sample address (**inferred**). Whether the gate array or the
+transmitter part does this, and the parity, CRC and block counting, are **unknown**; the gate array's documentation or a capture of the digital
+output would settle them.
 
 ## Errata and driver workarounds
 
@@ -249,12 +261,12 @@ All **established** from the IP12 schematic sheets 29 to 36 unless marked ([IP12
 | interrupts | [Interrupts](#interrupts) |
 | DMA and descriptor formats | [DMA and descriptors](#dma-and-descriptors) |
 | byte order | [Byte order](#byte-order) |
-| error behaviour | Unknown: no program reads an error or validity status and the interrupt block has no error source; would be settled by the gate array's documentation or a hardware test with the digital input unplugged ([details](#error-behaviour)) |
+| error behaviour | Unknown: no program reads a lock, error or validity status and the interrupt block has no error source; would be settled by the gate array's documentation or a hardware test with the digital input unplugged ([details](#error-behaviour)) |
 | timing and ordering | [Timing and ordering](#timing-and-ordering) |
 | revision differences | [Revision values seen on boards](#revision-values-seen-on-boards) |
 | software expectations (IRIX, PROM, Linux) | [What the production microcode adds](#what-the-production-microcode-adds) |
 | pixel formats and arithmetic | [The sample path (SSI) and converters](#the-sample-path-ssi-and-converters) |
-| algorithms | Unknown: whether the gate array computes AES framing items such as parity and the channel-status CRC; would be settled by the gate array's documentation ([details](#algorithms)) |
+| algorithms | [Algorithms](#algorithms) |
 | errata and driver workarounds | Unknown: no HAL1 erratum is held; would be settled by the part's documentation or an SGI service note ([details](#errata-and-driver-workarounds)) |
 | board wiring | [Board wiring](#board-wiring) |
 
@@ -262,15 +274,17 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 2968f71f4f19 on 2026-12-24: 5 gaps fixed, 3 hardware-only, 10 model approximations listed below. Partial: whether enable bit 4 gates the soft source (every shipped store has it clear; a DSP program that forces with bit 4 set, or the gate array's documentation, would settle it).
+Last read at d7210cac04da on 2026-12-28 against the QEMU model: the received-byte order, the revision register's index and the microcode's register 2 traffic were settled from software. The gaps below need a board or the part's documentation; the model picks a value for each.
 
-- Writes take the byte on the write strobe's rising edge; the page leaves the latching edge unknown.
-- Register index bit 12 is decoded as address bit 4 (mask `0x1f`); the page leaves the decode unknown.
-- Reset sets status and enable to `0x1f` and clears the HAL1 registers; the page gives no reset values.
-- Enable bit 4 gates the soft source (active low); the page leaves that role unknown.
-- The AES receiver and video clock sources run at 48 kHz with no input; the page leaves both rates unknown (48 kHz for the AES source is its inferred model value).
-- The audio revision defaults to 10 (AUD1), with 3 (HAL1) selectable; the page leaves which board revision returns which unknown.
-- Reads of register 3 return 0 and log once; the page leaves byte order and the no-input value unknown.
-- Transmit block and non-audio events fire every 192 frames (4 ms at 48 kHz); the page leaves the block length unknown.
-- The DSP runs at 20 MHz on both boards; the page leaves the R4000 board's clock unknown.
-- `tx_ctl` bit 7 has no effect; the page leaves its function and sense unknown.
+- Which strobe edge latches a write.
+- Whether index bit 12 is decoded.
+- Every register's reset value.
+- Whether enable bit 4 gates the soft source.
+- The AES receiver and video clock rates with no input, and what register 3 then reads.
+- The transmit block length and the spacing of the block and non-audio events.
+- The sense of `tx_ctl` bit 7.
+- Which board revision returns 3 and which 10.
+- The R4000 board's DSP crystal (20 MHz is inferred) and its converter parts.
+- Whether receiver lock and error status reach any register.
+
+The model has no receive path: no receive events, and register 3 reads 0. An implementer adding one has the event order and byte order above.

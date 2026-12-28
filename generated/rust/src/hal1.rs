@@ -1,7 +1,7 @@
 // @generated from devices/hal1/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 3c23f6a0d8782548d354bb261dd06d74e1aa6e6cd719c67e8b7429d9b860f99a
+// input sha256 5dfd435feb233e2e4daa73a9b8a4800d419c230eb11225504063ac60d2d9174e
 // HAL1 audio gate array behind the Indigo's DSP56001 (R3000 and R4000 boards)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -62,7 +62,7 @@ pub mod aes_ctl {
         }
     }
 }
-/// Read-only. After a receive non-audio interrupt the DSP reads this register thirteen times to collect the received channel-status bytes; the diagnostic (inferred)
+/// Read-only. One byte per receive non-audio interrupt, in block order from the receive block interrupt. The IRIX microcode takes four, which are channel (established)
 pub mod rx_nonaudio_data {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x3;
