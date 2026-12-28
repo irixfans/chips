@@ -21058,9 +21058,10 @@
 {"doc":"devices/ak4355/README.md#audio-data-and-arithmetic","grade":"named-only","row":108139,"section":"Audio data and arithmetic","state":"To do"}
 {"doc":"devices/ak5380/README.md#akm-ak5380-stereo-adc-dmediapro-dm8-unverified","grade":"named-only","row":108140,"section":"AKM AK5380 stereo ADC (DMediaPro DM8, unverified)","state":"To do"}
 {"doc":"devices/ak4355/README.md#akm-ak4355-six-channel-dac-dmediapro-dm8-inferred","grade":"named-only","row":108145,"section":"AKM AK4355 six-channel DAC (DMediaPro DM8, inferred)","state":"To do"}
-{"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":108146,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
+{"doc":"devices/ak4381/README.md#bring-up-sequence","grade":"named-only","row":108146,"section":"Bring-up sequence","state":"To do"}
 {"doc":"devices/ak4355/README.md#board-wiring","grade":"named-only","row":108147,"section":"Board wiring","state":"To do"}
 {"doc":"devices/ak4355/README.md#board-wiring","grade":"named-only","row":108148,"section":"Board wiring","state":"To do"}
+{"doc":"devices/ak4381/README.md#byte-order","grade":"named-only","row":108149,"section":"Byte order","state":"To do"}
 {"doc":"devices/ak4381/README.md#akm-ak4381-stereo-dac-dmediapro-dm8-inferred","grade":"named-only","row":108150,"section":"AKM AK4381 stereo DAC (DMediaPro DM8, inferred)","state":"To do"}
 {"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":108151,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
 {"doc":"devices/ak4355/README.md#board-wiring","grade":"named-only","row":108152,"section":"Board wiring","state":"To do"}
@@ -24090,9 +24091,10 @@
 {"doc":"devices/ak4355/README.md#audio-data-and-arithmetic","grade":"named-only","row":121065,"section":"Audio data and arithmetic","state":"To do"}
 {"doc":"devices/ak5380/README.md#akm-ak5380-stereo-adc-dmediapro-dm8-unverified","grade":"named-only","row":121066,"section":"AKM AK5380 stereo ADC (DMediaPro DM8, unverified)","state":"To do"}
 {"doc":"devices/ak4355/README.md#akm-ak4355-six-channel-dac-dmediapro-dm8-inferred","grade":"named-only","row":121071,"section":"AKM AK4355 six-channel DAC (DMediaPro DM8, inferred)","state":"To do"}
-{"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":121072,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
+{"doc":"devices/ak4381/README.md#bring-up-sequence","grade":"named-only","row":121072,"section":"Bring-up sequence","state":"To do"}
 {"doc":"devices/ak4355/README.md#board-wiring","grade":"named-only","row":121073,"section":"Board wiring","state":"To do"}
 {"doc":"devices/ak4355/README.md#board-wiring","grade":"named-only","row":121074,"section":"Board wiring","state":"To do"}
+{"doc":"devices/ak4381/README.md#byte-order","grade":"named-only","row":121075,"section":"Byte order","state":"To do"}
 {"doc":"devices/ak4381/README.md#akm-ak4381-stereo-dac-dmediapro-dm8-inferred","grade":"named-only","row":121076,"section":"AKM AK4381 stereo DAC (DMediaPro DM8, inferred)","state":"To do"}
 {"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":121077,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
 {"doc":"devices/ak4355/README.md#board-wiring","grade":"named-only","row":121078,"section":"Board wiring","state":"To do"}
@@ -27665,9 +27667,10 @@
 {"doc":"devices/ak4355/README.md#audio-data-and-arithmetic","grade":"named-only","row":134526,"section":"Audio data and arithmetic","state":"To do"}
 {"doc":"devices/ak5380/README.md#akm-ak5380-stereo-adc-dmediapro-dm8-unverified","grade":"named-only","row":134527,"section":"AKM AK5380 stereo ADC (DMediaPro DM8, unverified)","state":"To do"}
 {"doc":"devices/ak4355/README.md#akm-ak4355-six-channel-dac-dmediapro-dm8-inferred","grade":"named-only","row":134532,"section":"AKM AK4355 six-channel DAC (DMediaPro DM8, inferred)","state":"To do"}
-{"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":134533,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
+{"doc":"devices/ak4381/README.md#bring-up-sequence","grade":"named-only","row":134533,"section":"Bring-up sequence","state":"To do"}
 {"doc":"devices/ak4355/README.md#board-wiring","grade":"named-only","row":134534,"section":"Board wiring","state":"To do"}
 {"doc":"devices/ak4355/README.md#board-wiring","grade":"named-only","row":134535,"section":"Board wiring","state":"To do"}
+{"doc":"devices/ak4381/README.md#byte-order","grade":"named-only","row":134536,"section":"Byte order","state":"To do"}
 {"doc":"devices/ak4381/README.md#akm-ak4381-stereo-dac-dmediapro-dm8-inferred","grade":"named-only","row":134537,"section":"AKM AK4381 stereo DAC (DMediaPro DM8, inferred)","state":"To do"}
 {"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":134538,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
 {"doc":"devices/ak4355/README.md#board-wiring","grade":"named-only","row":134539,"section":"Board wiring","state":"To do"}
@@ -38425,9 +38428,10 @@
 {"doc":"devices/ak4355/README.md#audio-data-and-arithmetic","grade":"named-only","row":178307,"section":"Audio data and arithmetic","state":"To do"}
 {"doc":"devices/ak5380/README.md#akm-ak5380-stereo-adc-dmediapro-dm8-unverified","grade":"named-only","row":178308,"section":"AKM AK5380 stereo ADC (DMediaPro DM8, unverified)","state":"To do"}
 {"doc":"devices/ak4355/README.md#akm-ak4355-six-channel-dac-dmediapro-dm8-inferred","grade":"named-only","row":178313,"section":"AKM AK4355 six-channel DAC (DMediaPro DM8, inferred)","state":"To do"}
-{"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":178314,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
+{"doc":"devices/ak4381/README.md#bring-up-sequence","grade":"named-only","row":178314,"section":"Bring-up sequence","state":"To do"}
 {"doc":"devices/ak4355/README.md#board-wiring","grade":"named-only","row":178315,"section":"Board wiring","state":"To do"}
 {"doc":"devices/ak4355/README.md#board-wiring","grade":"named-only","row":178316,"section":"Board wiring","state":"To do"}
+{"doc":"devices/ak4381/README.md#byte-order","grade":"named-only","row":178317,"section":"Byte order","state":"To do"}
 {"doc":"devices/ak4381/README.md#akm-ak4381-stereo-dac-dmediapro-dm8-inferred","grade":"named-only","row":178318,"section":"AKM AK4381 stereo DAC (DMediaPro DM8, inferred)","state":"To do"}
 {"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":178319,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
 {"doc":"devices/ak4355/README.md#board-wiring","grade":"named-only","row":178320,"section":"Board wiring","state":"To do"}
@@ -43103,9 +43107,10 @@
 {"doc":"devices/ak4355/README.md#audio-data-and-arithmetic","grade":"named-only","row":195832,"section":"Audio data and arithmetic","state":"To do"}
 {"doc":"devices/ak5380/README.md#akm-ak5380-stereo-adc-dmediapro-dm8-unverified","grade":"named-only","row":195833,"section":"AKM AK5380 stereo ADC (DMediaPro DM8, unverified)","state":"To do"}
 {"doc":"devices/ak4355/README.md#akm-ak4355-six-channel-dac-dmediapro-dm8-inferred","grade":"named-only","row":195838,"section":"AKM AK4355 six-channel DAC (DMediaPro DM8, inferred)","state":"To do"}
-{"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":195839,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
+{"doc":"devices/ak4381/README.md#bring-up-sequence","grade":"named-only","row":195839,"section":"Bring-up sequence","state":"To do"}
 {"doc":"devices/ak4355/README.md#board-wiring","grade":"named-only","row":195840,"section":"Board wiring","state":"To do"}
 {"doc":"devices/ak4355/README.md#board-wiring","grade":"named-only","row":195841,"section":"Board wiring","state":"To do"}
+{"doc":"devices/ak4381/README.md#byte-order","grade":"named-only","row":195842,"section":"Byte order","state":"To do"}
 {"doc":"devices/ak4381/README.md#akm-ak4381-stereo-dac-dmediapro-dm8-inferred","grade":"named-only","row":195843,"section":"AKM AK4381 stereo DAC (DMediaPro DM8, inferred)","state":"To do"}
 {"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":195844,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
 {"doc":"devices/ak4355/README.md#board-wiring","grade":"named-only","row":195845,"section":"Board wiring","state":"To do"}
@@ -45817,9 +45822,10 @@
 {"doc":"devices/ak4355/README.md#audio-data-and-arithmetic","grade":"named-only","row":210008,"section":"Audio data and arithmetic","state":"To do"}
 {"doc":"devices/ak5380/README.md#akm-ak5380-stereo-adc-dmediapro-dm8-unverified","grade":"named-only","row":210009,"section":"AKM AK5380 stereo ADC (DMediaPro DM8, unverified)","state":"To do"}
 {"doc":"devices/ak4355/README.md#akm-ak4355-six-channel-dac-dmediapro-dm8-inferred","grade":"named-only","row":210014,"section":"AKM AK4355 six-channel DAC (DMediaPro DM8, inferred)","state":"To do"}
-{"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":210015,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
+{"doc":"devices/ak4381/README.md#bring-up-sequence","grade":"named-only","row":210015,"section":"Bring-up sequence","state":"To do"}
 {"doc":"devices/ak4355/README.md#board-wiring","grade":"named-only","row":210016,"section":"Board wiring","state":"To do"}
 {"doc":"devices/ak4355/README.md#board-wiring","grade":"named-only","row":210017,"section":"Board wiring","state":"To do"}
+{"doc":"devices/ak4381/README.md#byte-order","grade":"named-only","row":210018,"section":"Byte order","state":"To do"}
 {"doc":"devices/ak4381/README.md#akm-ak4381-stereo-dac-dmediapro-dm8-inferred","grade":"named-only","row":210019,"section":"AKM AK4381 stereo DAC (DMediaPro DM8, inferred)","state":"To do"}
 {"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":210020,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
 {"doc":"devices/ak4355/README.md#board-wiring","grade":"named-only","row":210021,"section":"Board wiring","state":"To do"}
@@ -49700,9 +49706,10 @@
 {"doc":"devices/ak4355/README.md#audio-data-and-arithmetic","grade":"named-only","row":226544,"section":"Audio data and arithmetic","state":"To do"}
 {"doc":"devices/ak5380/README.md#akm-ak5380-stereo-adc-dmediapro-dm8-unverified","grade":"named-only","row":226545,"section":"AKM AK5380 stereo ADC (DMediaPro DM8, unverified)","state":"To do"}
 {"doc":"devices/ak4355/README.md#akm-ak4355-six-channel-dac-dmediapro-dm8-inferred","grade":"named-only","row":226550,"section":"AKM AK4355 six-channel DAC (DMediaPro DM8, inferred)","state":"To do"}
-{"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":226551,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
+{"doc":"devices/ak4381/README.md#bring-up-sequence","grade":"named-only","row":226551,"section":"Bring-up sequence","state":"To do"}
 {"doc":"devices/ak4355/README.md#board-wiring","grade":"named-only","row":226552,"section":"Board wiring","state":"To do"}
 {"doc":"devices/ak4355/README.md#board-wiring","grade":"named-only","row":226553,"section":"Board wiring","state":"To do"}
+{"doc":"devices/ak4381/README.md#byte-order","grade":"named-only","row":226554,"section":"Byte order","state":"To do"}
 {"doc":"devices/ak4381/README.md#akm-ak4381-stereo-dac-dmediapro-dm8-inferred","grade":"named-only","row":226555,"section":"AKM AK4381 stereo DAC (DMediaPro DM8, inferred)","state":"To do"}
 {"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":226556,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
 {"doc":"devices/ak4355/README.md#board-wiring","grade":"named-only","row":226557,"section":"Board wiring","state":"To do"}
@@ -56161,9 +56168,10 @@
 {"doc":"devices/ak4355/README.md#audio-data-and-arithmetic","grade":"named-only","row":256919,"section":"Audio data and arithmetic","state":"To do"}
 {"doc":"devices/ak5380/README.md#akm-ak5380-stereo-adc-dmediapro-dm8-unverified","grade":"named-only","row":256920,"section":"AKM AK5380 stereo ADC (DMediaPro DM8, unverified)","state":"To do"}
 {"doc":"devices/ak4355/README.md#akm-ak4355-six-channel-dac-dmediapro-dm8-inferred","grade":"named-only","row":256925,"section":"AKM AK4355 six-channel DAC (DMediaPro DM8, inferred)","state":"To do"}
-{"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":256926,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
+{"doc":"devices/ak4381/README.md#bring-up-sequence","grade":"named-only","row":256926,"section":"Bring-up sequence","state":"To do"}
 {"doc":"devices/ak4355/README.md#board-wiring","grade":"named-only","row":256927,"section":"Board wiring","state":"To do"}
 {"doc":"devices/ak4355/README.md#board-wiring","grade":"named-only","row":256928,"section":"Board wiring","state":"To do"}
+{"doc":"devices/ak4381/README.md#byte-order","grade":"named-only","row":256929,"section":"Byte order","state":"To do"}
 {"doc":"devices/ak4381/README.md#akm-ak4381-stereo-dac-dmediapro-dm8-inferred","grade":"named-only","row":256930,"section":"AKM AK4381 stereo DAC (DMediaPro DM8, inferred)","state":"To do"}
 {"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":256931,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
 {"doc":"devices/ak4355/README.md#board-wiring","grade":"named-only","row":256932,"section":"Board wiring","state":"To do"}
@@ -60849,9 +60857,10 @@
 {"doc":"devices/ak4355/README.md#audio-data-and-arithmetic","grade":"named-only","row":275985,"section":"Audio data and arithmetic","state":"To do"}
 {"doc":"devices/ak5380/README.md#akm-ak5380-stereo-adc-dmediapro-dm8-unverified","grade":"named-only","row":275986,"section":"AKM AK5380 stereo ADC (DMediaPro DM8, unverified)","state":"To do"}
 {"doc":"devices/ak4355/README.md#akm-ak4355-six-channel-dac-dmediapro-dm8-inferred","grade":"named-only","row":275991,"section":"AKM AK4355 six-channel DAC (DMediaPro DM8, inferred)","state":"To do"}
-{"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":275992,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
+{"doc":"devices/ak4381/README.md#bring-up-sequence","grade":"named-only","row":275992,"section":"Bring-up sequence","state":"To do"}
 {"doc":"devices/ak4355/README.md#board-wiring","grade":"named-only","row":275993,"section":"Board wiring","state":"To do"}
 {"doc":"devices/ak4355/README.md#board-wiring","grade":"named-only","row":275994,"section":"Board wiring","state":"To do"}
+{"doc":"devices/ak4381/README.md#byte-order","grade":"named-only","row":275995,"section":"Byte order","state":"To do"}
 {"doc":"devices/ak4381/README.md#akm-ak4381-stereo-dac-dmediapro-dm8-inferred","grade":"named-only","row":275996,"section":"AKM AK4381 stereo DAC (DMediaPro DM8, inferred)","state":"To do"}
 {"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":275997,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
 {"doc":"devices/ak4355/README.md#board-wiring","grade":"named-only","row":275998,"section":"Board wiring","state":"To do"}
