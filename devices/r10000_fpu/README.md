@@ -1,8 +1,8 @@
 # R10000 family floating-point denormal inputs
 
-This page covers the R10000 family floating-point unit's rule for an arithmetic instruction with a denormalized operand while the flush-to-zero bit (FS) of the floating-point control register is clear, the Cause E bit that reports the trap, the R12000 rules with FS set, the conversion-to-long range, and what is unknown for the R16000. The FCSR field masks, including Cause E, are in [devices/r10000_fpu/registers.toml](registers.toml), generated to [devices/r10000_fpu/registers.md](registers.md). Nothing here was read from silicon or from a running machine.
+This page covers the R10000 family floating-point unit's rule for an arithmetic instruction with a denormalized or NaN operand while the flush-to-zero bit (FS) of the floating-point control register is clear, the Cause E bit that reports the trap, the R12000 rules with FS set, the range limits on conversions to and from long, and what is unknown for the R16000. The FCSR field masks, including Cause E, are in [devices/r10000_fpu/registers.toml](registers.toml), generated to [devices/r10000_fpu/registers.md](registers.md). The floating-point implementation register (FIR, control register 0) is on [the identity page](../r10000_identity/README.md). Nothing here was read from silicon or from a running machine.
 
-Also searched as: FCSR, FSR, floating-point control register 31, CP1 control register, flush to zero, FS bit, unimplemented operation, denormal trap, FPE exception, softfp, CVT.L, subnormal.
+Also searched as: FCSR, FSR, floating-point control register 31, CP1 control register, flush to zero, FS bit, unimplemented operation, denormal trap, FPE exception, softfp, CVT.L, TRUNC.L, CVT.W, NaN trap, subnormal, CP1, FPU, FIR, FCR0, FCR31.
 
 The family covers the R10000, R12000, R14000 and R16000. The R12000 FS-set rules are recorded as facts. The rules for the R14000 and R16000 are inferred from them, and are marked as such.
 
@@ -31,6 +31,7 @@ Every fact below marked established is stated by the manual named with it. Cause
 ## Denormalized inputs
 
 - The R10000 takes Unimplemented Operation when an arithmetic instruction receives a denormalized input. The manual gives NaN inputs the same treatment. Established (NEC UM p. 349). The manual presents the R12000's suppression of this trap, with FS set, as the change. Its chapter 12 states the R10000 trap with no FS condition and says the R12000 suppresses "these traps" when FS is set (p. 276), and the R4400 manual lists a denormalized operand with no FS condition while it conditions a denormalized result on FS (p. 196). So the R10000 takes the trap whatever FS says (inferred: no manual says it for an R10000 with FS set in so many words). IRIX's software floating-point emulator, which handles the trap, flushes a denormal input to zero and sets Inexact when FS is set in the saved control register, the result the R12000 gives in hardware (established, IRIX source).
+- The NaN case is as broad: an R10000 arithmetic instruction with a NaN operand takes Unimplemented Operation in hardware, and software produces the IEEE result (Invalid for a signalling NaN, a quiet NaN otherwise). Established for the trap (NEC UM pp. 276, 349); the results are the architecture's. A compare with a NaN operand is inferred not to trap, because the R4400 manual traps only computational and convert instructions (p. 196).
 - The R12000 with FS clear behaves as the R10000. Established (NEC UM p. 349).
 - With FS set the R10000 does not flush the denormal input of ABS, NEG or a compare: the manual lists their flushing as an R12000 change "different from the behavior of the R8000, R4400 and R10000" (NEC UM p. 349). Established by that contrast. ABS and NEG are arithmetic instructions, so a NaN operand signals Invalid Operation (NEC instruction manual, ABS.fmt and NEG.fmt). Established. A denormal input to ABS or NEG takes Unimplemented Operation on the R10000, and a denormal input to a compare does not. Inferred: the R4400 manual traps denormal operands of computational and convert instructions, moves excepted, but not of compares (p. 196) and counts absolute value and negate as computational (p. 170), and the NEC UM groups the R10000 with the R4400 on these three instructions (p. 349). No manual says it for the R10000.
 - The architecture leaves denormal-input handling with FS set implementation specific: zero may be used in place of the denormal (NEC instruction manual p. 233). Established.
@@ -54,12 +55,12 @@ The manual also describes these R12000 rules with FS set. They are recorded here
 ## Conversion to long (CVT.L)
 
 - The R10000 takes Unimplemented Operation when CVT.L cannot represent its result in 51 bits. The R10000 manual v2.0 prints "only up to 51 bits" under an Errata heading (p. 312). The v1.1 manual had said 52; its errata sheet (for that edition's p. 288) changes "52 bits" to "51 bits", and v2.0 carries the corrected figure. Established for the R10000.
-- The representable range is -2^51 to 2^51 - 1, a signed reading of "51 bits" of magnitude. Inferred: the R10000 manual does not give the boundaries, and NEC's VR5000 manual states its own 53-bit limit as a result above 2^53 - 1 or below -2^53 (p. 212).
-- The NEC manual says the R10000 trapped on a conversion whose result cannot be represented and that the R12000 continues to, with FS affecting only denormal inputs, but gives no bit count. Established (NEC UM p. 350). So the R12000 keeps the R10000's 51-bit bound (inferred: the appendix records no change to it).
-- The R14000 and R16000 bounds are unknown.
-
-- Architecturally CVT.L of an infinity, a NaN or a value rounding outside -2^63 to 2^63 - 1 is Invalid with default result 2^63 - 1, and Unimplemented Operation exists so hardware can leave operations to software (same manual, pp. 241, 269). The R4400 converted up to 53 bits, and on the R10000 a back-conversion from a 51-bit long no longer traps (R10000 manual v2.0 p. 312). Established.
-- The R10000 clears the upper 32 bits of the destination of single-precision and 32-bit fixed-format results, including MOV.S and the conditional moves MOVT.S, MOVF.S, MOVZ.S and MOVN.S even when the condition is false; the R4400 and R4200 keep them (R10000 manual p. 313). Established for the R10000; the R12000 appendix lists no change (inferred, from absence).
+- The representable range is -2^51 to 2^51 - 1, a signed reading of "51 bits". Inferred: the R10000 manual does not give the boundaries, and NEC's VR5000 manual states its own 53-bit limit as a result above 2^53 - 1 or below -2^53 (p. 212).
+- ROUND.L, TRUNC.L, CEIL.L and FLOOR.L have the same limit. Inferred: the R10000 manual names only CVT.L, but the VR5000 manual lists all five under one bound (p. 212).
+- The R10000 also takes Unimplemented Operation for any floating-point to integer conversion, to word or to long, whose value the target format cannot hold, which takes in NaN and infinity. The R12000 continues to. Established (NEC UM p. 350). Software then delivers the architectural result: Invalid, and with Invalid disabled 2^31 - 1 or 2^63 - 1 (NEC instruction manual, CVT.W.fmt and CVT.L.fmt, pp. 269 and 271). Established.
+- The R12000 appendix records no change to the 51-bit limit, so the R12000 keeps it. Inferred. The R14000 and R16000 limits are unknown.
+- The R10000 manual v2.0 says a back-conversion (CVT.S.L, CVT.D.L) from a 51-bit long no longer takes Unimplemented Operation as it did on the R4400 (p. 312). Established. What it does with a wider long is unknown.
+- The R10000 clears the upper 32 bits of the destination of single-precision and 32-bit fixed-format results, including MOV.S and the conditional moves MOVT.S, MOVF.S, MOVZ.S and MOVN.S even when the condition is false; the R4400 and R4200 keep them. With Status.FR set, MTC1 and LWC1 clear them too. Only control registers 0 and 31 exist; access to any other is undefined (R10000 manual p. 313). Established for the R10000; the R12000 appendix lists no change (inferred, from absence).
 - The IRIX 6.5.30m IP35 emulator's FS-set path replaces a denormal source with a signed zero, ORs `0x1004` (Inexact in Cause and Flags) into the saved control register and posts SIGFPE if Inexact is enabled (`unix.IP35` at `0xc000000000070d1c`). Its compare, ABS and NEG routines do not use that path, so they do not flush (`0xc000000000071810`, `0xc00000000007a118`, `0xc00000000007a1b4`). Its long conversion converts the full 64-bit range and, with Invalid disabled, stores 2^63 - 1 for a NaN, an infinity or an out-of-range source of either sign, except -2^63 exactly (`0xc0000000000715f0`). Established.
 
 ## R16000 (inferred)
@@ -74,12 +75,13 @@ The manual also describes these R12000 rules with FS set. They are recorded here
 
 ## Unknown, and what would settle it
 
-- **ABS, NEG and compare on the part.** The answer under Denormalized inputs rests on the R4400 manual. No R10000 manual states it, and the IRIX emulator, which handles all three, does not show which inputs the hardware sends it. Confirmed or refuted by a trap test with a denormal input and FS clear on an R10000 or R12000.
-- **Cause-bit exclusivity.** Whether any other cause bit is set on the trap. Settled by reading FCSR at the exception handler on a real part.
-- **Physical capture.** No FCSR capture for this rule exists in this repository. The manual states the family rule. A capture from an R10000 or R12000 would show what the part does under a single denormal input with FS clear.
-- **Revision-specific behavior.** The R10000 silicon errata for revisions 2.3 to 2.5 (ten items, dated 18 July 1996) and the manual errata for versions 1.0 and 1.1 were read: none concerns denormal handling, FS or the FCSR, and the only CVT.L item is the 51-bit correction above. No R12000, R14000 or R16000 errata sheet is held (Library searched by title on 2026-12-17). Whether a later stepping or another part changed these rules is unknown; an errata or specification-update sheet for those parts would settle it.
-- **R16000 denormal inputs with FS set.** Whether the R16000 flushes a denormal input in hardware or traps to software. Both give the same architectural result, so software cannot tell them apart. Settled by a timing or trap-count test on an R16000 part, comparing a denormal-input loop with FS set against the same loop with normal operands.
-- **CVT.L bound on the R14000 and R16000.** Unknown: the number of bits that CVT.L converts without a trap on these parts. No manual is held, and the IRIX emulator converts the full range whatever the hardware sends it. Settled by a trap test on the part, with FS clear, over values either side of the R10000 limit; the same test would confirm the inferred bound on the R10000 and R12000.
+- **ABS, NEG and compare on the part.** The answer under Denormalized inputs rests on the R4400 manual. No R10000 manual states it, and the IRIX emulator, which handles all three, does not show which inputs the hardware sends it. Settled by a trap test with a denormal input and FS clear on an R10000 or R12000.
+- **Cause-bit exclusivity.** Whether any other cause bit is set on the denormal trap. Settled by reading FCSR at the exception handler on a part; no such capture is held.
+- **CVT.L limit on the R14000 and R16000.** No manual is held, the IRIX emulator converts the full range whatever the hardware sends it, and a scan of the held PROM images and standalone diagnostics as stored, without unpacking compressed segments, found no CVT.L instruction. Settled by a trap test with FS clear over values either side of the R10000 limit, which would also confirm the inferred signed bounds on the R10000 and R12000.
+- **Long to floating point beyond 51 bits.** Whether CVT.S.L or CVT.D.L of a wider long traps or converts in hardware, on any part in the family. Settled by the same kind of trap test on such a long. Software sees the same result either way.
+- **R16000 denormal inputs with FS set.** Whether the R16000 flushes in hardware or traps to software. Both give the same architectural result, so software cannot tell them apart. Settled by timing a denormal-input loop with FS set against the same loop with normal operands on an R16000.
+- **Later steppings and parts.** The R10000 silicon errata for revisions 2.3 to 2.5 (ten items, dated 18 July 1996) and the manual errata for versions 1.0 and 1.1 were read: none concerns denormal handling, FS or the FCSR, and the only CVT.L item is the 51-bit correction above. No R12000, R14000 or R16000 errata sheet is held. An errata or specification-update sheet for those parts would settle whether they changed these rules.
+- **FCSR value after reset.** No manual gives one (below). Settled by a read at reset, before firmware writes it.
 
 ## FCSR layout, reset and bring-up
 
@@ -106,22 +108,26 @@ The manual also describes these R12000 rules with FS set. They are recorded here
 | byte order | Not applicable: floating-point registers hold values, not memory bytes; load and store byte order is the integer unit's |
 | error behaviour | [Denormalized inputs](#denormalized-inputs), [Exceptions, ordering and revision differences](#exceptions-ordering-and-revision-differences) |
 | timing and ordering | [Exceptions, ordering and revision differences](#exceptions-ordering-and-revision-differences) |
-| revision differences | [R12000 with FS set, other operations](#r12000-with-fs-set-other-operations), [R16000 (inferred)](#r16000-inferred) |
+| revision differences | [R12000 with FS set, other operations](#r12000-with-fs-set-other-operations), [R16000 (inferred)](#r16000-inferred), [Unknown, and what would settle it](#unknown-and-what-would-settle-it) |
 | software expectations | [FCSR layout, reset and bring-up](#fcsr-layout-reset-and-bring-up) |
 | pixel formats and arithmetic | [Denormalized inputs](#denormalized-inputs), [Conversion to long (CVT.L)](#conversion-to-long-cvtl) |
 | algorithms | Not applicable: the page records rules for denormal handling and trap conditions, and the manual gives no hash, filter or table algorithm for this unit |
-| errata and driver workarounds | Unknown: the CVT.L representable bound on the R14000 and R16000; would be settled by a trap test on a part. The CVT.L 51-bit erratum is under Conversion to long. See [Conversion to long (CVT.L)](#conversion-to-long-cvtl) and [Unknown, and what would settle it](#unknown-and-what-would-settle-it) |
+| errata and driver workarounds | The 51-bit CVT.L manual correction, under [Conversion to long (CVT.L)](#conversion-to-long-cvtl); the silicon errata read have nothing on this unit, under [Unknown, and what would settle it](#unknown-and-what-would-settle-it) |
 | board wiring | Not applicable: the floating-point unit is inside the processor and has no board connection |
 
 Checklist: complete
 
 ## Cold read
 
-Last read at 2968f71f4f19 on 2026-12-24: 5 gaps fixed, 3 hardware-only, 6 model approximations listed below. Partial: the CVT.L trap bound on the R14000 and R16000.
+Last read at f5c909ab on 2026-12-28: 5 gaps fixed, 7 hardware-only, 8 model approximations listed below.
+
+The hardware-only gaps are the items under [Unknown, and what would settle it](#unknown-and-what-would-settle-it).
 
 - The denormal-input trap is applied only to ADD.S and DIV.S, not to every arithmetic and convert instruction the page lists.
+- A NaN operand does not trap; the model produces the result itself.
 - A denormal input is trapped only with FS clear, so with FS set the R10000 does not trap, where the page infers it does.
-- With FS set the R12000 does not flush denormal inputs, where the page records the flush.
-- With FS set, ABS and NEG flush a denormal to a signed zero on the R10000, where the page says the R10000 does not flush them.
-- The R10000's 51-bit CVT.L limit is applied to the R14000 and R16000, whose bounds are unknown.
-- CVT.L of a NaN, an infinity or an out-of-range source raises Unimplemented Operation where the architecture gives Invalid with a default result.
+- With FS set the R12000 does not flush denormal inputs of arithmetic, compare or conversion instructions, where the page records the flush and Inexact.
+- With FS set, ABS and NEG flush a denormal to a signed zero without Inexact, on every part; the page says the R10000 does not flush and the R12000 reports Inexact.
+- The R10000's 51-bit CVT.L limit is applied to the R14000 and R16000, whose limits are unknown.
+- ROUND.L, TRUNC.L, CEIL.L and FLOOR.L have no 51-bit limit.
+- An unrepresentable conversion to word delivers the Invalid default directly, where the R10000 traps first. The result software sees is the same.
