@@ -1,11 +1,193 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "5fe541118615730ea41637c493d88e08372d6e00e9a878093e57ffc3b5480033",
+ "input_sha256": "1076fde432b9bfabf396c6c66d485fb601d8978845eaac8ab6f687d7d4d4668e",
  "schema": "defs-flat/1",
  "source": "devices/mace_uart/registers.toml",
  "profile": "public",
  "rows": [
+  {
+   "unit": "mace_uart",
+   "kind": "register",
+   "name": "data",
+   "offset": 0,
+   "access": "rw",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 25 to 27"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "register",
+   "name": "ier",
+   "offset": 256,
+   "access": "rw",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": null,
+   "reset": 0,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 27"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "field",
+   "name": "ier.modem_status",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 27"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "field",
+   "name": "ier.line_status",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 27"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "field",
+   "name": "ier.tx_empty",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 27"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "field",
+   "name": "ier.rx_data",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 27"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "register",
+   "name": "iir",
+   "offset": 512,
+   "access": "r",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": null,
+   "reset": 1,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 27 to 28"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "field",
+   "name": "iir.fifos_enabled",
+   "hi": 7,
+   "lo": 6,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 27 to 28"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "field",
+   "name": "iir.id",
+   "hi": 3,
+   "lo": 1,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 27 to 28"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "field",
+   "name": "iir.no_interrupt",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 27 to 28"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "register",
+   "name": "lcr",
+   "offset": 768,
+   "access": "rw",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": null,
+   "reset": 0,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 29 to 30"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "field",
+   "name": "lcr.dlab",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 29 to 30"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "field",
+   "name": "lcr.set_break",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 29 to 30"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "field",
+   "name": "lcr.stick_parity",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 29 to 30"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "field",
+   "name": "lcr.even_parity",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 29 to 30"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "field",
+   "name": "lcr.parity_enable",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 29 to 30"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "field",
+   "name": "lcr.stop_bits",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 29 to 30"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "field",
+   "name": "lcr.word_length",
+   "hi": 1,
+   "lo": 0,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 29 to 30"
+  },
   {
    "unit": "mace_uart",
    "kind": "register",
@@ -17,8 +199,26 @@
    "stride": 1,
    "space": null,
    "reset": 0,
-   "grade": "inferred",
-   "from": "TI TL16PIR552PH data sheet, SLLS222A (December 1995, revised August 1996)"
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 25, 30 to 31"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "field",
+   "name": "mcr.autoflow",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 25, 30 to 31"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "field",
+   "name": "mcr.loopback",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 25, 30 to 31"
   },
   {
    "unit": "mace_uart",
@@ -26,8 +226,207 @@
    "name": "mcr.ext_int_enable",
    "hi": 3,
    "lo": 3,
-   "grade": "inferred",
-   "from": "TI TL16PIR552PH data sheet, SLLS222A (December 1995, revised August 1996)"
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 25, 30 to 31"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "field",
+   "name": "mcr.out1",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 25, 30 to 31"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "field",
+   "name": "mcr.rts",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 25, 30 to 31"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "field",
+   "name": "mcr.dtr",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 25, 30 to 31"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "register",
+   "name": "lsr",
+   "offset": 1280,
+   "access": "r",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": null,
+   "reset": 96,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 31 to 32"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "field",
+   "name": "lsr.fifo_error",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 31 to 32"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "field",
+   "name": "lsr.tx_empty",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 31 to 32"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "field",
+   "name": "lsr.tx_holding_empty",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 31 to 32"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "field",
+   "name": "lsr.break_received",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 31 to 32"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "field",
+   "name": "lsr.framing_error",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 31 to 32"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "field",
+   "name": "lsr.parity_error",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 31 to 32"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "field",
+   "name": "lsr.overrun",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 31 to 32"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "field",
+   "name": "lsr.data_ready",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 31 to 32"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "register",
+   "name": "msr",
+   "offset": 1536,
+   "access": "r",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 32 to 33"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "field",
+   "name": "msr.dcd",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 32 to 33"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "field",
+   "name": "msr.ri",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 32 to 33"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "field",
+   "name": "msr.dsr",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 32 to 33"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "field",
+   "name": "msr.cts",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 32 to 33"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "field",
+   "name": "msr.delta_dcd",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 32 to 33"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "field",
+   "name": "msr.ring_trailing_edge",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 32 to 33"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "field",
+   "name": "msr.delta_dsr",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 32 to 33"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "field",
+   "name": "msr.delta_cts",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 32 to 33"
   },
   {
    "unit": "mace_uart",
@@ -40,8 +439,127 @@
    "stride": 1,
    "space": null,
    "reset": "unknown",
-   "grade": "inferred",
-   "from": "TI TL16PIR552PH data sheet, SLLS222A (December 1995, revised August 1996)"
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 25, 33"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "register",
+   "name": "dll",
+   "offset": 0,
+   "access": "rw",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": "dlab",
+   "reset": "unknown",
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 25, 34"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "register",
+   "name": "dlm",
+   "offset": 256,
+   "access": "rw",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": "dlab",
+   "reset": "unknown",
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 25, 34"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "register",
+   "name": "prescaler",
+   "offset": 1792,
+   "access": "unknown",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": "dlab",
+   "reset": "unknown",
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 33 to 34; MACE 2.0 specification table 55, p. 126"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "field",
+   "name": "prescaler.divide",
+   "hi": 5,
+   "lo": 0,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 33 to 34; MACE 2.0 specification table 55, p. 126"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "register",
+   "name": "fcr",
+   "offset": 512,
+   "access": "w",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": "fcr",
+   "reset": 0,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 28 to 29"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "field",
+   "name": "fcr.rx_trigger",
+   "hi": 7,
+   "lo": 6,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 28 to 29"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "field",
+   "name": "fcr.dma_mode",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 28 to 29"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "field",
+   "name": "fcr.tx_reset",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 28 to 29"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "field",
+   "name": "fcr.rx_reset",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 28 to 29"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "field",
+   "name": "fcr.enable",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A, p. 28 to 29"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "constant",
+   "name": "FIFO_DEPTH",
+   "value": 16,
+   "count": 1,
+   "grade": "established",
+   "from": "published MACE 2.0 I/O ASIC specification, section 1.1"
   },
   {
    "unit": "mace_uart",
@@ -50,7 +568,7 @@
    "value": 256,
    "count": 1,
    "grade": "established",
-   "from": "TI TL16PIR552PH data sheet, SLLS222A (December 1995, revised August 1996)"
+   "from": "published MACE 2.0 I/O ASIC specification, table 68, p. 133"
   },
   {
    "unit": "mace_uart",
@@ -59,7 +577,7 @@
    "value": 523829248,
    "count": 1,
    "grade": "established",
-   "from": "TI TL16PIR552PH data sheet, SLLS222A (December 1995, revised August 1996)"
+   "from": "published MACE 2.0 I/O ASIC specification, table 68, p. 133"
   },
   {
    "unit": "mace_uart",
@@ -68,7 +586,7 @@
    "value": 523862016,
    "count": 1,
    "grade": "established",
-   "from": "TI TL16PIR552PH data sheet, SLLS222A (December 1995, revised August 1996)"
+   "from": "published MACE 2.0 I/O ASIC specification, table 68, p. 133"
   }
  ]
 }

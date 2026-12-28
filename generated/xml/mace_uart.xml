@@ -2,17 +2,91 @@
 <!-- generated from devices/mace_uart/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 5fe541118615730ea41637c493d88e08372d6e00e9a878093e57ffc3b5480033 -->
-<genxml unit="mace_uart" prefix="MACE_UART" title="O2 MACE external 16550-compatible serial port: modem control and scratch registers" from="TI TL16PIR552PH data sheet, SLLS222A (December 1995, revised August 1996)">
-  <doc>One external serial port of the MACE chip, a 16550-compatible UART. Offsets are from each port's base (the SERIAL_A_BASE and SERIAL_B_BASE constants here). Only the modem control and scratch registers are defined here; the rest of the register set is on the TL16PIR552 page, devices/tl16pir552/README.md.</doc>
-  <struct name="MCR" size="1" grade="inferred" from="TI TL16PIR552PH data sheet, SLLS222A (December 1995, revised August 1996)" register="yes" offset="0x400" access="rw" reset="0x0">
-    <doc>Modem control register of one port. Master reset clears every bit, and bits 6 and 7 are permanently zero (inferred, printed page 25). Bit 3 enables the port's external serial interrupt output (inferred, printed page 30).</doc>
-    <field name="ext_int_enable" start="3" size="1" type="uint" grade="inferred"/>
+<!-- input sha256 1076fde432b9bfabf396c6c66d485fb601d8978845eaac8ab6f687d7d4d4668e -->
+<genxml unit="mace_uart" prefix="MACE_UART" title="O2 MACE external 16550-compatible serial port (TI TL16PIR552 UART)" from="TI TL16PIR552PH data sheet, SLLS222A (December 1995, revised August 1996)">
+  <doc>One external serial port of the MACE chip, a 16550-compatible UART. Offsets are from each port's base (the SERIAL_A_BASE and SERIAL_B_BASE constants here). The registers are those of the UART channels of the TI TL16PIR552PH. Each is one byte; DLAB (line control bit 7) swaps in the divisor latches and the prescaler, and the identification register shares its slot with the write-only FIFO control register.</doc>
+  <space name="fcr" unit="byte"/>
+  <space name="dlab" unit="byte"/>
+  <struct name="DATA" size="1" grade="established" from="TI TL16PIR552PH data sheet, SLLS222A, p. 25 to 27" register="yes" offset="0x0" access="rw" reset="unknown">
+    <doc>Read: receiver buffer (the receive FIFO). Write: transmitter holding register (the transmit FIFO).</doc>
   </struct>
-  <struct name="SCRATCH" size="1" grade="inferred" from="TI TL16PIR552PH data sheet, SLLS222A (December 1995, revised August 1996)" register="yes" offset="0x700" access="rw" reset="unknown">
-    <doc>Scratch byte for programmer use, with DLAB clear. Master reset has no effect on it (inferred, printed page 25). With DLAB set, the same position holds the clock prescaler and the infrared select. That use has no field here: the MACE specification gives the infrared select as bit 7 and the TI data sheet only calls it the seventh bit, which platforms/ip32/mace-base.md records.</doc>
+  <struct name="IER" size="1" grade="established" from="TI TL16PIR552PH data sheet, SLLS222A, p. 27" register="yes" offset="0x100" access="rw" reset="0x0">
+    <doc>Interrupt enable.</doc>
+    <field name="modem_status" start="3" size="1" type="uint" grade="established"/>
+    <field name="line_status" start="2" size="1" type="uint" grade="established"/>
+    <field name="tx_empty" start="1" size="1" type="uint" grade="established"/>
+    <field name="rx_data" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <constant name="REG_STRIDE" value="0x100" grade="established"/>
-  <constant name="SERIAL_A_BASE" value="0x1f390000" grade="established"/>
-  <constant name="SERIAL_B_BASE" value="0x1f398000" grade="established"/>
+  <struct name="IIR" size="1" grade="established" from="TI TL16PIR552PH data sheet, SLLS222A, p. 27 to 28" register="yes" offset="0x200" access="r" reset="0x1">
+    <doc>Interrupt identification, read only. Priority: line status (0x06), received data (0x04) or character time-out (0x0c, no FIFO activity for four character times with data waiting), transmitter empty (0x02), modem status (0x00). Bit 0 set means nothing is pending.</doc>
+    <field name="fifos_enabled" start="6" size="2" type="uint" grade="established"/>
+    <field name="id" start="1" size="3" type="uint" grade="established"/>
+    <field name="no_interrupt" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="LCR" size="1" grade="established" from="TI TL16PIR552PH data sheet, SLLS222A, p. 29 to 30" register="yes" offset="0x300" access="rw" reset="0x0">
+    <doc>Line control.</doc>
+    <field name="dlab" start="7" size="1" type="uint" grade="established"/>
+    <field name="set_break" start="6" size="1" type="uint" grade="established"/>
+    <field name="stick_parity" start="5" size="1" type="uint" grade="established"/>
+    <field name="even_parity" start="4" size="1" type="uint" grade="established"/>
+    <field name="parity_enable" start="3" size="1" type="uint" grade="established"/>
+    <field name="stop_bits" start="2" size="1" type="uint" grade="established"/>
+    <field name="word_length" start="0" size="2" type="uint" grade="established"/>
+  </struct>
+  <struct name="MCR" size="1" grade="established" from="TI TL16PIR552PH data sheet, SLLS222A, p. 25, 30 to 31" register="yes" offset="0x400" access="rw" reset="0x0">
+    <doc>Modem control. Master reset clears every bit; bits 6 and 7 read 0.</doc>
+    <field name="autoflow" start="5" size="1" type="uint" grade="established"/>
+    <field name="loopback" start="4" size="1" type="uint" grade="established"/>
+    <field name="ext_int_enable" start="3" size="1" type="uint" grade="established"/>
+    <field name="out1" start="2" size="1" type="uint" grade="established"/>
+    <field name="rts" start="1" size="1" type="uint" grade="established"/>
+    <field name="dtr" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="LSR" size="1" grade="established" from="TI TL16PIR552PH data sheet, SLLS222A, p. 31 to 32" register="yes" offset="0x500" access="r" reset="0x60">
+    <doc>Line status, read. Reading clears the overrun, parity, framing and break bits.</doc>
+    <field name="fifo_error" start="7" size="1" type="uint" grade="established"/>
+    <field name="tx_empty" start="6" size="1" type="uint" grade="established"/>
+    <field name="tx_holding_empty" start="5" size="1" type="uint" grade="established"/>
+    <field name="break_received" start="4" size="1" type="uint" grade="established"/>
+    <field name="framing_error" start="3" size="1" type="uint" grade="established"/>
+    <field name="parity_error" start="2" size="1" type="uint" grade="established"/>
+    <field name="overrun" start="1" size="1" type="uint" grade="established"/>
+    <field name="data_ready" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="MSR" size="1" grade="established" from="TI TL16PIR552PH data sheet, SLLS222A, p. 32 to 33" register="yes" offset="0x600" access="r" reset="unknown">
+    <doc>Modem status. Bits 4 to 7 are the inverted input pins; bits 0 to 3 record changes and clear on read.</doc>
+    <field name="dcd" start="7" size="1" type="uint" grade="established"/>
+    <field name="ri" start="6" size="1" type="uint" grade="established"/>
+    <field name="dsr" start="5" size="1" type="uint" grade="established"/>
+    <field name="cts" start="4" size="1" type="uint" grade="established"/>
+    <field name="delta_dcd" start="3" size="1" type="uint" grade="established"/>
+    <field name="ring_trailing_edge" start="2" size="1" type="uint" grade="established"/>
+    <field name="delta_dsr" start="1" size="1" type="uint" grade="established"/>
+    <field name="delta_cts" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="SCRATCH" size="1" grade="established" from="TI TL16PIR552PH data sheet, SLLS222A, p. 25, 33" register="yes" offset="0x700" access="rw" reset="unknown">
+    <doc>Scratch byte while DLAB is clear. Master reset does not change it.</doc>
+  </struct>
+  <struct name="DLL" size="1" grade="established" from="TI TL16PIR552PH data sheet, SLLS222A, p. 25, 34" register="yes" offset="0x0" access="rw" space="dlab" reset="unknown">
+    <doc>Divisor latch, low byte. Baud rate is the prescaled clock / (16 x divisor). Master reset does not change it.</doc>
+  </struct>
+  <struct name="DLM" size="1" grade="established" from="TI TL16PIR552PH data sheet, SLLS222A, p. 25, 34" register="yes" offset="0x100" access="rw" space="dlab" reset="unknown">
+    <doc>Divisor latch, high byte.</doc>
+  </struct>
+  <struct name="PRESCALER" size="1" grade="established" from="TI TL16PIR552PH data sheet, SLLS222A, p. 33 to 34; MACE 2.0 specification table 55, p. 126" register="yes" offset="0x700" access="unknown" space="dlab" reset="unknown">
+    <doc>Clock prescaler and infrared select, at the scratch offset while DLAB is set. Software writes it; no shipped software reads it, and the MACE table types it read only, so read-back is unknown.</doc>
+    <field name="divide" start="0" size="6" type="uint" grade="established"/>
+  </struct>
+  <struct name="FCR" size="1" grade="established" from="TI TL16PIR552PH data sheet, SLLS222A, p. 28 to 29" register="yes" offset="0x200" access="w" space="fcr" reset="0x0">
+    <doc>FIFO control, write only. The other bits are not programmed unless bit 0 is written as 1; changing bit 0 clears the FIFOs.</doc>
+    <field name="rx_trigger" start="6" size="2" type="uint" grade="established"/>
+    <field name="dma_mode" start="3" size="1" type="uint" grade="established"/>
+    <field name="tx_reset" start="2" size="1" type="uint" grade="established"/>
+    <field name="rx_reset" start="1" size="1" type="uint" grade="established"/>
+    <field name="enable" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <constant name="FIFO_DEPTH" value="0x10" grade="established" from="published MACE 2.0 I/O ASIC specification, section 1.1"/>
+  <constant name="REG_STRIDE" value="0x100" grade="established" from="published MACE 2.0 I/O ASIC specification, table 68, p. 133"/>
+  <constant name="SERIAL_A_BASE" value="0x1f390000" grade="established" from="published MACE 2.0 I/O ASIC specification, table 68, p. 133"/>
+  <constant name="SERIAL_B_BASE" value="0x1f398000" grade="established" from="published MACE 2.0 I/O ASIC specification, table 68, p. 133"/>
 </genxml>

@@ -1,62 +1,70 @@
 # mace_uart
 
-One external serial port of the MACE chip, a 16550-compatible UART. Offsets are from each port's base (the SERIAL_A_BASE and SERIAL_B_BASE constants here). Only the modem control and scratch registers are defined here; the rest of the register set is on [the TL16PIR552 page](../tl16pir552/README.md).
+One external serial port of the MACE chip, a 16550-compatible UART. Offsets are from each port's base (the SERIAL_A_BASE and SERIAL_B_BASE constants here). The part is the Texas Instruments TL16PIR552PH, whose parallel half is on [the TL16PIR552 page](../tl16pir552/README.md); the whole UART register set is here.
 
-Also known as: O2 serial ports, MACE COM1 and COM2, `ttyS0` and `ttyS1`, the 16550 behind the MACE ISA window (`0x1f390000`, `0x1f398000`), `tty/1` and `tty/2` (IRIX), the O2 UART scratch and prescaler register.
+Also known as: O2 serial ports, MACE COM1 and COM2, `ttyS0` and `ttyS1`, the 16550 behind the MACE ISA window (`0x1f390000`, `0x1f398000`), `tty/1` and `tty/2` (IRIX), the O2 UART scratch and prescaler register, TL16PIR552PH UART channels, `sio_ti16550.o`.
 
 Source: TI TL16PIR552PH data sheet, SLLS222A (December 1995, revised August 1996).
 
 The values are in [registers.toml](registers.toml), each graded and sourced, and the generated reference page is [registers.md](registers.md). Offsets are from the block base; the block is one device of the MACE I/O ASIC, described on [the MACE chip page](../mace/README.md).
 
 In the sections below, [mace] is SGI, *MACE I/O ASIC Specification*, chip revision 2.0 (printed pages), and [ti] is
-Texas Instruments, *TL16PIR552PH data sheet*, SLLS222A (December 1995, revised August 1996). The specification calls the
-Super I/O a Texas Instruments part with two 16C550C UARTs and an IEEE 1284 port ([mace] 121 and 126). Which exact TI
-part the O2 fits is not established by a held document; [ti] is the nearest published description and is used here
-for what the part does, not as proof of the fitted part. The complete 16550 register set and the part's other registers
-are on [the TL16PIR552 page](../tl16pir552/README.md); the MACE-side wiring, interrupt and baud-clock facts are in
-[the MACE page](../mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux).
+Texas Instruments, *TL16PIR552PH data sheet*, SLLS222A (December 1995, revised August 1996).
+
+The fitted part is the TL16PIR552PH (established): Linux's IP32 parallel-port driver (`drivers/parport/parport_ip32.c`)
+names it and says the serial ports are on the same chip, the specification calls the Super I/O a TI part with two
+16C550C UARTs and an IEEE 1284 port ([mace] 121 and 126), and IRIX programs its TI-specific prescaler. The MACE-side
+wiring and interrupt facts are in [the MACE page](../mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux).
 
 ## Reset values
 
-- Master reset (established for the TI part, inferred for the O2's fitted part) clears the modem control register to zero (bits 6 and 7 permanently zero), and leaves the scratch,
-  divisor-latch, receiver-buffer and transmitter-holding registers unchanged. The line status register resets with
-  the transmitter-empty bits (5 and 6) set; the interrupt enable and line control registers reset to zero ([ti] 25,
-  table 2). The reset input is active high ([ti] 5) and its pulse must last at least 1 microsecond (system timing table, the
-  `tw3` row, in the electrical section of [ti]).
-- MACE drives that reset from bit 0 of the ring-base register, which resets to 1 ([mace] 123); that the output
-  reaches the UART's master reset pin is inferred (the specification calls it the reset of the external
-  serial and parallel chips, [mace] 123).
-- After reset, UART 0 is in infrared mode and UART 1 is in ordinary UART mode ([ti] 33). Which UART of the part is
-  O2 serial port 1 is not established (unknown; would be settled by an O2 schematic or a read of the infrared select
-  bit before any write).
-- The infrared select is bit 7 of the scratch position with DLAB set and bit 6 is reserved ([mace] 126, table 55, which
-  types every field of that register read-only although the prescaler must be written); [ti] 33 says only "the seventh
-  bit", and its register figure numbers the scratch bits 0 to 7, so bit 6 or 7 are both possible readings (unknown;
-  would be settled by reading the position with DLAB set after a reset, where the select resets to 1 on UART 0 and 0
-  on UART 1).
-- What a register access does while MACE holds the part in reset (ring-base bit 0 set) is not stated by either
-  document; [ti] gives the pin's pulse width only (unknown; would be settled by reading a UART register on an O2 with
-  that bit set).
+- Per-register values are in [registers.md](registers.md#registers). Master reset clears the interrupt enable, FIFO
+  control, line control and modem control registers, leaves the line status register at `0x60` (transmitter empty) and
+  the identification register at `0x01`, and leaves the scratch, divisor-latch, receiver-buffer and
+  transmitter-holding registers unchanged (established, [ti] 25, table 2). The reset input is active high ([ti] 5) with
+  a pulse of at least 1 microsecond (`tw3`).
+- MACE drives that reset from bit 0 of the ring-base register, which resets to 1 ([mace] 123); that the output reaches
+  the UART's reset pin is inferred (the specification calls it the reset of the external serial and parallel chips).
+- After reset, UART 0 is in infrared mode and UART 1 in UART mode ([ti] 33). No shipped software leaves infrared
+  selected: the PROM writes `0x18` to the prescaler position at each port's initialisation and IRIX writes 6 to 29 on
+  each configuration, both with the upper bits clear (established). A model can ignore the select.
+- Which of the part's two UARTs is O2 port 1 is unknown; settled by an O2 schematic, or by reading the infrared select
+  on each port before firmware writes it.
+- The infrared select is bit 7 with bit 6 reserved in the specification ([mace] 126, table 55), while [ti] 33 says only
+  "the seventh bit", which its bit numbering from 0 makes bit 6 or 7. Which bit is unknown; settled by reading the
+  position after reset on the port where the select resets to 1.
+- The prescaler's power-on value and whether it reads back are unknown; settled by a read on an O2 before firmware
+  writes it, and after. The PROM writes it before using a port and no shipped software reads it.
+- What an access does while ring-base bit 0 holds the part in reset is unknown; settled by reading a UART register on
+  an O2 with the bit set. The PROM clears the bit before touching a UART register, so no shipped software depends on it.
 
 ## Bring-up sequence
 
-- Before any register access, clear bit 0 of the ring-base register. It holds the external controller in reset from
-  power-on, and software releases it by writing zero ([mace] 123; see [the MACE ISA page](../mace_isa/README.md#bring-up-sequence)).
-- IRIX sets the FIFO-enable bit of the FIFO control register and reads the interrupt-identification, line-status and
-  modem-status registers once to clear stale causes; the PROM console is polled and writes IER 0, MCR 3 and FCR 7
-  (established, [the MACE page](../mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux)).
-- The baud clock is set through the prescaler in the scratch position while DLAB is set: the PROM stores `0x18`
-  (divide by 12 of 22 MHz), and IRIX picks the prescaler 6 to 29 that gives the smallest baud error (established, see the same section).
+- Clear ring-base bit 0 first: it holds the external controller in reset from power-on ([mace] 123; see
+  [the MACE ISA page](../mace_isa/README.md#bring-up-sequence)).
+- PROM, per port: store 0 to the two words of the ring-base register, set line control `0x80`, write `0x18` to the
+  prescaler, then divisor low and high, line control 3, interrupt enable 0, modem control 3, FIFO control 7
+  (established, [console driver](../../software/firmware/ip32/prom-firmware-console.md#ports-and-registers-established)).
+- IRIX: FIFO control with enable, both FIFO resets, trigger 14 and DMA mode 1, then one read each of the
+  identification, line status and modem status registers to clear stale causes. Each speed change writes line control `0x80`, the prescaler, divisor high, divisor low and then
+  the line format (established, [the MACE page](../mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux)).
+  Its modem control writes come from a software copy that starts at zero, so they drop bit 3 (established).
 
 ## Interrupts
 
-- Each UART's interrupt request is peripheral status bit 20 or 26, level, read-only, into CRIME slot 4
+- Each UART's interrupt request is peripheral status bit 20 (port 1) or 26 (port 2), level, read-only, into CRIME slot 4
   ([mace] 125; see [mace_isa](../mace_isa/README.md#interrupts)).
-- MCR bit 3 (OUT2 on a standard 16550) enables the external serial interrupt output on the TI part ([ti] 30, registers
-  page above). Whether the O2 gates the MACE input with it is unknown; settled by a serial interrupt test on a part with MCR bit 3 clear and then set (a pending transmit-empty cause and the ISA status bit read in each state), or by an O2 schematic showing which output pin of the part feeds the MACE input. IRIX never sets it and Linux's 8250 core does
-  ([the MACE page](../mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux)).
-- Established ([ti] 28, Table 4): the part's four interrupt sources clear by software action: receiver line status by reading the line-status register, received data and character time-out by reading the receiver buffer, modem status by reading the modem-status register, and transmitter-holding-register empty by reading the interrupt-identification register (only when that interrupt is the one identified) or writing the transmitter holding register. A read of the identification register can therefore acknowledge a transmitter-empty interrupt. Whether the MACE-side status bit follows the part's output directly is as above.
-- With DMA enabled only the modem-status interrupt may be enabled ([mace] 129; see
+- The part's sources, in priority order, clear as follows (established, [ti] 28, table 4): line status on reading the
+  line status register; received data on draining the receive buffer below the trigger; character time-out (four
+  character times with data waiting and no FIFO activity) on reading the buffer; transmitter empty on reading the
+  identification register, when it is the source identified, or writing the holding register; modem status on
+  reading the modem status register.
+- Modem control bit 3 (OUT2) enables the TI part's interrupt output ([ti] 30). Whether the MACE input follows it is
+  unknown; settled by a serial interrupt test on an O2 with bit 3 clear and then set, or a schematic showing which pin
+  feeds MACE. IRIX leaves the bit clear, and its driver notes that the status bit does not show carrier-detect
+  changes, so it reads modem status on every serial interrupt, DMA ones included. That fits a gated line but does not
+  prove it. Linux sets the bit. IRIX does not depend on the line for modem changes either way.
+- With DMA enabled only the modem status interrupt may be enabled ([mace] 129; see
   [mace_serial_dma](../mace_serial_dma/mace-serial-dma.md#uart-interaction)).
 
 ## DMA and descriptor formats
@@ -66,29 +74,32 @@ are on [the TL16PIR552 page](../tl16pir552/README.md); the MACE-side wiring, int
 
 ## Byte order
 
-- Each register is 8 bits in a 256-byte slice, in byte lane 7 of its 64-bit slot (see
-  [mace_isa_ext](../mace_isa_ext/README.md#byte-order)). The serial frame is least significant bit first with
-  start, data, optional parity and stop bits ([ti] pages on the line control register).
+- Each register is 8 bits in a 256-byte slice. The specification and the PROM use byte lane 7 (see
+  [mace_isa_ext](../mace_isa_ext/README.md#byte-order)); Linux's IP32 parallel driver says each register repeats at all
+  256 addresses of its slice, serial ports included (established from that driver; not measured).
+- The serial frame is start, data least significant bit first, optional parity and stop bits.
 
 ## Error behaviour
 
-- Line status flags (overrun, parity, framing, break) set and clear as in a standard 16550, cleared by reading the
-  line status register ([ti] 31 to 32, line status register). In DMA mode they travel
-  in the receive pair's control byte instead (see [mace_serial_dma](../mace_serial_dma/mace-serial-dma.md#receive-pairs-engine-to-memory)).
+- Overrun, parity, framing and break are flagged in the line status register and clear when it is read ([ti] 31 to 32).
+  On overrun with FIFOs on, the FIFO keeps its contents and the byte in the shift register is lost. In DMA mode the
+  flags travel in the receive pair's control byte (see
+  [mace_serial_dma](../mace_serial_dma/mace-serial-dma.md#receive-pairs-engine-to-memory)).
 
 ## Timing and ordering
 
 - The UART clock is the 22 MHz input divided by the prescaler value (0 to 31.5 in half steps); the baud rate is that
-  clock divided by 16 times the divisor latch ([ti] 33, prescaler description and table 9). The divisor and prescaler loading rules and the FIFO timeout are on [the TL16PIR552 page](../tl16pir552/README.md).
+  clock divided by 16 times the divisor latch ([ti] 33 to 34). Writing either latch byte reloads the baud counter
+  ([ti] 34). The receive time-out is four character times ([ti] 28).
 - Each UART's transmit and receive FIFOs hold 16 bytes (established: [mace] section 1.1, "16 byte FIFOs"; the [ti] feature
   list and description).
 
 ## Revision differences
 
-- The MACE specification has no UART revision notes and its bug list is host-bridge only ([mace] 167). The TI part's
-  revision history is the data sheet's own (A, August 1996).
-- Unknown: whether an O2 board revision changes the Super I/O part; would be settled by board photographs of several
-  revisions.
+- The MACE specification has no UART revision notes and its bug list is host-bridge only ([mace] 167). The TI data
+  sheet is revision A (August 1996).
+- Neither the IRIX serial driver nor Linux tests a board or part revision, so no shipped software depends on one
+  (established). Whether later O2 boards fit another part is unknown; settled by board photographs of several revisions.
 
 ## Software expectations
 
@@ -99,8 +110,7 @@ are on [the TL16PIR552 page](../tl16pir552/README.md); the MACE-side wiring, int
 
 - Parity: LCR bit 3 enables it, bit 4 selects even (1) or odd (0) parity over the data and parity bits, and bit 5 makes
   it stick: with bits 3, 4 and 5 all set the parity bit is sent and checked as 0, with bits 3 and 5 set and bit 4 clear
-  as 1. The parity bit sits between the last data bit and the first stop bit ([ti] 30). Established for the TI part;
-  inferred for the O2, whose fitted part is not established (see above).
+  as 1. The parity bit sits between the last data bit and the first stop bit ([ti] 30). Established.
 - Baud rate: the baud generator divides its clock by a 16-bit divisor latch, `divisor = clock / (16 x baud)` ([ti] 34).
   On MACE the generator's clock is the prescaler output: the 22 MHz input ([mace] 126) divided by the six-bit
   prescaler value in the scratch position with DLAB set, read as value/2: 0 stops the clock, 1 to 3 divide by 1, 4 to
@@ -126,25 +136,23 @@ are on [the TL16PIR552 page](../tl16pir552/README.md); the MACE-side wiring, int
 
 ## Errata and driver workarounds
 
-- The one possible workaround is the OUT2 gating above. Linux sets MCR bit 3, as the 8250 core does (established); whether
-  an O2 driver must do the same is unknown (see Interrupts).
-- Linux never writes the prescaler and so depends on the PROM's value; a driver that sets it must use 22 MHz (see the
-  MACE page).
+- No workaround specific to the UART is known. Linux sets modem control bit 3 as its 8250 core does for any port; whether
+  the O2 needs it is the open question under [Interrupts](#interrupts).
+- Linux never writes the prescaler and so depends on the PROM's value; a driver that sets it must use 22 MHz.
 
 ## Board wiring
 
 - Port 1 is at `0x1f390000` and port 2 at `0x1f398000`; interrupts are status bits 20 and 26 (established, [mace] 125
   and 133).
 - Connector: nine-pin serial, pin 1 DCD, 2 RD, 3 TD, 4 DTR, 5 signal ground, 6 DSR, 7 RTS, 8 CTS, 9 RI (established,
-  SGI *O2 Workstation Hardware Reference Guide*, 007-3275-002, appendix A, table A-1, page 182). The IR link of each
-  UART has no connector on the O2 in any held document (unknown).
-- Which UART of the part drives which O2 port is not given by the specification (see Reset values).
+  SGI *O2 Workstation Hardware Reference Guide*, 007-3275-002, appendix A, table A-1, page 182). No held document shows
+  an infrared connector, and no shipped software selects infrared.
 
 ## Behaviour checklist
 
 | Section | Answer |
 |---|---|
-| register map | [Registers](registers.md#registers), [TL16PIR552 registers](../tl16pir552/registers.md#registers) |
+| register map | [Registers](registers.md#registers) |
 | reset values | [Reset values](#reset-values) |
 | bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
 | interrupts | [Interrupts](#interrupts) |
@@ -152,7 +160,7 @@ are on [the TL16PIR552 page](../tl16pir552/README.md); the MACE-side wiring, int
 | byte order | [Byte order](#byte-order) |
 | error behaviour | [Error behaviour](#error-behaviour) |
 | timing and ordering | [Timing and ordering](#timing-and-ordering) |
-| revision differences | Unknown: whether an O2 board revision changes the Super I/O part or the MACE UART wiring; would be settled by board photographs of several O2 revisions or an O2 schematic (the 2.0 specification has no UART revision notes) - see [Revision differences](#revision-differences) |
+| revision differences | [Revision differences](#revision-differences) |
 | software expectations (IRIX, PROM, Linux) | [Software expectations](#software-expectations) |
 | pixel formats and arithmetic | Not applicable: a UART carries serial characters, not pixels |
 | algorithms | [Algorithms](#algorithms) (parity generation and checking, baud divisor and prescaler formula) |
@@ -163,12 +171,19 @@ Checklist: complete
 
 ## Cold read
 
-Last read at c00fd4a6e64b on 2026-12-24: 3 gaps fixed, 6 hardware-only, 7 model approximations listed below.
+Last read at a2c6a60eb48a on 2026-12-28, against the QEMU model (`hw/mips/sgi/mace.c` and `hw/char/serial.c`). Software-side
+gaps closed: the UART register map, the fitted part, the bring-up write order, interrupt clearing and the IRIX handling
+of carrier detect.
 
-- Master reset: the model sets the modem control register to OUT2 (0x08) on reset; the page says master reset clears every bit.
-- Scratch: the model clears the scratch register on device reset; the page says master reset has no effect on it.
-- Divisor latch: the model resets it to 0x0C; the page says master reset has no effect on it.
-- Receiver buffer: the model clears it on device reset; the page says master reset has no effect on it.
-- Prescaler and infrared position (scratch with DLAB set): the model reads 0 and drops writes; the baud clock is fixed at a 115200 base, not the 22 MHz prescaler.
-- Partial: reads and writes while ring-base bit 0 is set return 0 and drop writes with a log line; the page leaves this unknown, and only an O2 read settles it.
-- Partial: MCR bit 3 does not gate the model's UART interrupt output; the page leaves the O2 gating unknown, settled only by a serial test or an O2 schematic.
+Where the model differs from this page:
+
+- Reset sets modem control to `0x08` and the divisor to 12, and clears the scratch and receive buffer registers.
+- Modem control keeps bits 4 to 0 only, so the autoflow bit IRIX sets is dropped and there is no autoflow.
+- The interrupt output ignores modem control bit 3.
+- Reading the prescaler position returns 0; the prescaler paces DMA receive only, and everything else uses a 1.8432 MHz
+  clock.
+- Accesses while ring-base bit 0 is set return 0 and drop writes.
+
+Hardware-only gaps: which UART is port 1; which bit selects infrared; the prescaler's power-on value and read-back;
+access while held in reset; whether modem control bit 3 gates the MACE input; whether MACE's reset output reaches the
+UART's reset pin; parts fitted on later board revisions.
