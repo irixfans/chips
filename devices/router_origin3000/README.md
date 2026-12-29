@@ -5,12 +5,12 @@ status and error, protection configuration, port reset mask, global parameters 0
 (`jbus`) register: [registers.md](registers.md). The six UART-register slots at `0x240` to `0x268` that the brick
 controller's console routines use are in [registers-extra.md](registers-extra.md) (`jbus1_0` to `jbus1_5`, role inferred
 from the routines' names). Offsets are established as accesses made by the shipped routines; names are the public Linux
-SN router header's (`include/asm-ia64/sn/router.h`), matched by offset; meanings are inferred. Reset values are unknown
-for this chip: [Reset state](../router/behaviour.md#reset-state) gives values only for the Origin 2000 router, and
-they carry over to this chip only by inference. The field positions of every register of part `0x3017`, from the SHub 1
-PROM's table, are on [the NUMAlink 3 router page](../router_nl3/README.md).
+SN router header's (`include/asm-ia64/sn/router.h`), matched by offset; meanings are inferred. The two generated tables
+are census output and carry no reset values; those are [below](#reset-values). Every register and field of part `0x3017`,
+with access modes, is on [the NUMAlink 3 router page](../router_nl3/README.md).
 
-Also called: the IP35 router vector registers, the R-brick router census, `RR_` register numbers.
+Also called: the Origin 3000 router, R-brick router, NUMAlink 3 (NL3) router, SN1 router, part `0x3017`, the IP35 router
+vector registers, the R-brick router census, `RR_` register numbers.
 
 Router behaviour, not just offsets, is on shared pages: [the Router behaviour page](../router/behaviour.md) for reset
 state, routing-table encoding, fences, errors and the PROM's bring-up, and [the Router census](../router/README.md) for
@@ -28,8 +28,8 @@ Per port, the kernel reaches:
 - `+0x0`: port parameters, read and written (not in `registers.md`).
 - `+0x8`: status and error, read (the flat `port_status_error` row at `0x8` is this register, not a chip-wide one).
 - `+0x18`: reset mask, read and written (the flat `port_reset_mask` row).
-- `+0x20` and `+0x28`: histogram 0 and 1, written with zero. They share offsets with the chip-wide
-  `global_parms0` and `global_parms1` rows, which the kernel also reaches.
+- `+0x20` and `+0x28`: histogram 0 and 1, written with zero. The flat `global_parms0` and `global_parms1` rows are the
+  same offsets without a port base, which the kernel also reaches.
 - `+0x88`: error clear, read once.
 
 Chip-wide `0x8` is not the status register: it is port reset, with bit 0 the local block, bit `L` link `L` (1 to 8)
@@ -59,47 +59,140 @@ field positions the code uses; their meanings are inferred from the header names
 The Origin 2000 router's PROM takes the arrival port from bits 48:46 and the revision from bits 7:4
 ([behaviour.md](../router/behaviour.md#bring-up-as-the-prom-performs-it)). Neither position applies to this chip.
 
+The rest of the word is manufacturer `0x24` in bits 11:1, a hardwired 1 in bit 0 and four local error flags, write one
+to clear, in bits 35:32. An idle revision 1 router with no link up reads `0x13017049` plus the arrival port, 1 to 8
+(inferred; the router diagnostic requires that word, [chip ID](../router_sn1/README.md#chip-id)). The same word answers
+at `0x600000`: PROM and kernel probe a neighbour there and take part `0x3017` as a router, `0x3012` as a node
+([vector I/O](../bedrock_lb/README.md#vector-read-and-write-as-the-prom-uses-them), established).
+
+The two link bits of a port read 0 went down, 1 reset failed, 2 up, 3 not used. PROM discovery tests only the
+link-working bit, so a port with no cable must read it clear or the PROM probes it (inferred from
+[the discovery test](../../platforms/bricks/rbrick.md#partition-fences-and-reset)). Which of 0 and 1 real silicon reads
+there is unknown; a status read from a router with an empty port would settle it.
+
+## Reset values
+
+From the register description in IP35 PROM 6.210 (established as SGI's description of the part, not a measurement;
+table layout on [the NUMAlink 3 page](../router_nl3/README.md#the-tables-and-how-to-read-them-again)). Registers not
+listed reset to 0.
+
+| Register | Reset |
+|---|---|
+| `0x0` status | `0x13017049` |
+| `0x10` protection configuration | `0xff`: every link may reset the chip, meta id 0, force-local off |
+| `0x20` global parameters 0 | `0x01d7fffff01ff7e1` |
+| `0x28` global parameters 1 | `0x00000000ffffe000` |
+| `0x50` JBus control | `0x32020`; bits 23:20 come from pins |
+| port `+0x0` parameters | `0x0f001bf0` |
+| port `+0x10` channel test | `0x0a5fffff` |
+| port `+0x18` reset mask | `0xff` |
+
+Scratch 1 and 2 (`0x108`, `0x110` and their aliases `0x508`, `0x510`) and both routing tables have no described reset.
+Their contents are unknown; a read of an idle router before firmware writes would settle them. The PROM writes both
+tables before anything routes through them. SGI's router diagnostic expects `0x01d7ff3ff01ff7e1` from `0x20` after a
+local reset, two bits (39:38) short of the value above; reading `0x20` before and after that reset would settle whether
+the two differ.
+
+## What each register must do
+
+Access modes and fields are the PROM table's ([registers](../router_nl3/registers.md#registers)). All registers are
+64-bit. Bits no field names are best read as zero (inferred; for `0x10` the diagnostic requires all ones to read back
+`0x3fff`).
+
+| Register | Behaviour | What shipped software does |
+|---|---|---|
+| `0x8` port reset | write only, special action: bit 0 local block, bit `L` link `L`, bit 9 warm reset | the router diagnostic writes 1; no PROM or kernel routine found writes it |
+| `0x10` | read/write: bits 7:0 reset permits, 11:8 meta id, 12 force-local, 13 directory-compare disable | PROM and kernel read-modify-write it (established) |
+| `0x18` global port definition, `0x38` to `0x48` debug and L2 | read/write fields | none of the routines read needs more than storage |
+| `0x30` diagnostic parameters | read/write; send-data-error bits act on access | the PROM writes it |
+| `0x20`, `0x28` global parameters | read/write; arbitration and timeouts | the PROM sets the age rate (`0x28` bits 11:8) to 7 and the kernel rewrites fields of both ([R-brick routers](../../platforms/bricks/rbrick.md#shipped-firmware-and-kernel-readings-inferred)); storage with readback is all that is needed (inferred) |
+| `0x50` | read/write timing fields; bits 23:20 read-only position pins | PROM reads bits 21:20, inverts them: bit 0 MetaRouter, bit 1 repeat router ([role values](../../platforms/ip35/metarouter-route-and-roles.md#role-values-e-for-the-prom-i-for-the-pins)) |
+| `0x100` to `0x120` scratch 0 to 4 | 0 to 2 are 64-bit, 3 and 4 one bit | scratch 0 bit 63 marks the router booted, bits 62:56 hold its number, bits 47:0 its serial |
+| `0x500` to `0x510`, `0x518`, `0x520` | write-if-zero aliases of scratch 0 to 2; set-on-read aliases of 3 and 4 (inferred from the `_WZ`, `_SZ` names) | lock: read `0x518` until bit 0 is 0, release by writing 0 to `0x118` (established) |
+| `0x240` to `0x278` | byte-wide 16550 to the L1, register `i` at `0x240 + 8 * i` | [router-side UART](../l1/README.md#router-side-uart-ip35-rtr_uart_-in-l1o) |
+| `0x8000` barrier | one register in the table, 32 contexts in the public header | none found |
+| port `+0x8` status and error | every flag and count write one to clear | read; reading must not clear it |
+| port `+0x88` error clear | same positions, clear on read; bit 38 is write one to clear | read once per port at kernel start; `rstat` reads it; the PROM also writes it, so accept writes |
+| port `+0x20`, `+0x28` histograms | write one to clear; `+0x30`, `+0x38` are read-clear aliases | written with zero; a model that counts nothing reads zero (inferred) |
+
+Port flag positions are on [the NUMAlink 3 page](../router_nl3/README.md#status-port-errors-and-routing-tables). Which
+events set them, what each port-reset bit clears and whether a zero write clears a histogram are unknown; a real router
+with an injected link error, read around each operation, would settle all three.
+
+## Vector access
+
+Software reaches the router only by vector read (type 0) and write (type 1) from a node; the IP35 does not use exchange.
+The route is one 4-bit exit port per hop, first hop in bits 3:0, and the router where it ends answers. The reply's
+status must echo the type, ids and address; no shipped software reads the return route
+([vector I/O](../bedrock_lb/README.md#vector-read-and-write-as-the-prom-uses-them), established). Error replies are
+codes 4 address, 5 command and 6 protection. Which one the router returns for a register number it does not have is
+unknown; a vector read of such a number on a real router would settle it.
+
+## Routing
+
+An entry is a turn count: a message entering port `p` with turn `t` leaves port `((p - 1 + t) mod 8) + 1`. The router
+looks up the next router's turn in the tables of the port the message entered by: local entry `D & 0x7f` when
+destination node `D >> 7` equals the meta id (`0x10` bits 11:8) or force-local is set, else global entry `D >> 7`
+(inferred: it is how [the PROM fills the tables](../../platforms/ip35/metarouter-route-and-roles.md#what-a-table-entry-holds-and-how-it-is-used-established)).
+A local entry keeps bits 11:0, three 4-bit slots, and a global entry bits 3:0. The PROM writes only bits 3:0, with 0 to
+7 or `0xf` for unset. When the silicon uses the other two local slots is unknown; a traced route with the three slots
+set differently would settle it.
+
+## Resets
+
+Protection bit `L - 1` clear means a reset arriving on link `L` does not reset this chip. The PROM writes the same value
+to `0x10` bits 7:0 and to all eight masks, so which way a mask bit points is not visible in the writes; the working
+reading is that mask `n` bit `p - 1` lets a reset arriving on `p` leave by `n`
+([arrival permit and mask direction](../../platforms/bricks/rbrick.md#partition-fences-and-reset), inferred). What an
+accepted warm reset clears is unknown; reading `0x10`, the masks and scratch around one would settle it. A real chip
+reset gives the values under [Reset values](#reset-values) (inferred).
+
 ## Behaviour checklist
 
 | Section | Answer |
 |---|---|
-| register map | [registers.md](registers.md#registers), with the per-port offsets in [Port blocks](#port-blocks) |
-| reset values | Unknown for this router: the [Router reset state](../router/behaviour.md#reset-state) section holds values for the Origin 2000 router only (IP35: no held source); would be settled by a Router register document or a read of an idle router before firmware writes |
-| bring-up sequence | [Router bring-up](../router/behaviour.md#bring-up-as-the-prom-performs-it). That section reads the Origin 2000 PROM: its 16 local and 32 meta entries are the six-port chip's split, and this chip's tables are 128 local and 16 meta ([routing tables](../router/README.md#routing-tables-and-remote-reset-mask-public-header-only)) |
-| interrupts | Unknown: whether the router has an interrupt or error pin toward a Hub; no held software reads one and polling is all that is seen ([Link state](../router/behaviour.md#link-state)); would be settled by an SGI router specification or a capture of a router port error with no poll in flight |
+| register map | [registers.md](registers.md#registers), [Port blocks](#port-blocks) and [What each register must do](#what-each-register-must-do) |
+| reset values | [Reset values](#reset-values) |
+| bring-up sequence | [Reads during discovery](../router_sn1/README.md#reads-during-discovery-established) and [writes during router setup](../router_sn1/README.md#writes-during-router-setup-established), both the IP35 PROM; [fences](../../platforms/bricks/rbrick.md#partition-fences-and-reset) |
+| interrupts | Inferred: none. The register description has no interrupt enable, pending or destination field, and the software that watches a router polls it |
 | DMA and descriptor formats | Not applicable: the router forwards packets and holds no descriptors or DMA engine |
-| byte order | [Revision, byte order and wiring](../router/behaviour.md#revision-byte-order-and-wiring) |
-| error behaviour | [Error and status registers](../router_sn1/README.md#error-and-status-registers-as-the-code-needs-them); [Errors and counters](../router/behaviour.md#errors-and-counters) reads the Origin 2000 chip |
-| timing and ordering | [Reset fences](../router/behaviour.md#reset-fences) |
-| revision differences | [Port block addressing](../router/README.md#port-block-addressing-established-per-build-the-two-builds-differ) |
-| software expectations | [Bring-up as the PROM performs it](../router/behaviour.md#bring-up-as-the-prom-performs-it) |
+| byte order | Registers are whole 64-bit vector payloads; [Vector access](#vector-access) |
+| error behaviour | [Status word](#status-word), [What each register must do](#what-each-register-must-do) and [counter output](../router_sn1/README.md#link-counter-output) |
+| timing and ordering | Unknown: packet and register latency. Software only needs a reply within its vector poll, 25.6 ms per try ([vector I/O](../bedrock_lb/README.md#vector-read-and-write-as-the-prom-uses-them)); a timed vector read on a real router would settle it |
+| revision differences | Inferred: only revision 1 appears (reset value of `0x0`, IRIX inventory). [Port block addressing](../router/README.md#port-block-addressing-established-per-build-the-two-builds-differ) differs from the Origin 2000 router |
+| software expectations | [What each register must do](#what-each-register-must-do) and [link-down messages](../router_sn1/README.md#messages-when-links-are-down-prom-6210-text-established-triggers-as-noted) |
 | pixel formats and arithmetic | Not applicable: the router carries packets, never pixel data |
-| algorithms | [What a table entry holds](../../platforms/ip35/metarouter-route-and-roles.md#what-a-table-entry-holds-and-how-it-is-used-established): turns are modulo 8. The [lookup rule](../router/behaviour.md#routing-table-entries-and-lookup) on the Router behaviour page is the six-port chip's (modulo 6) |
-| errata and driver workarounds | [Parameters](../router/behaviour.md#parameters) |
-| board wiring | [R-brick NUMAlink 3 ports](../../platforms/bricks/rbrick.md#numalink-3-ports): rear connectors A to H are numbered 1 to 8, with C-bricks on 2 to 5. Whether those numbers are the chip's link numbers is unknown there; a PROM boot or router probe naming the ports of a known cabling would settle it |
+| algorithms | [Routing](#routing) |
+| errata and driver workarounds | Inferred: none. No revision test or workaround for this part appears in the router accessors, the PROM routines read or the public header |
+| board wiring | [R-brick NUMAlink 3 ports](../../platforms/bricks/rbrick.md#numalink-3-ports): rear connectors A to H are numbered 1 to 8, with C-bricks on 2 to 5. Unknown: whether those numbers are the chip's link numbers; a PROM boot or router probe naming the ports of a known cabling would settle it |
 
 Checklist: complete
 
 ## Cold read
 
-Last read at 5fc579d8 on 2026-12-25: 5 gaps fixed, 4 hardware-only, 19 model approximations listed below.
+Last read at eecc0776f on 2026-12-28, against this page, the pages it links and the QEMU `sgi-origami` model at
+0530deaf1b40 (`hw/misc/sgi-sn1-router.c` and `sn1-router.rst`). Reset values, access modes, the unconnected-port rule,
+routing lookup, vector replies and the interrupt question are answered above. What is left needs hardware or a router
+specification:
 
-- Cold reset zeroes every register, table and image; the page calls every IP35 reset value unknown.
-- Protection configuration keeps all 64 bits (ordinary profile) or bits 13:0 (diagnostic), and the warm-reset gate reads bit L-1 for links 1 to 8; the IP27 fence section gives bits 5:0, and the IP35 code uses bits 7:0.
-- Global parameters 0 and 1 are stored with no effect; the kernel's bypass, age and tail-timeout edits do nothing.
-- Chip-level `0x8` is a port reset (writing 1 in the diagnostic profile only); the page's status-read reading of that offset is the port's `+0x8`.
-- Status revision is fixed at 1 in bits 31:28, the field the IP35 kernel reads; a published Origin 300 inventory prints 1, but the silicon revision and other values are unknown.
-- Arrival port is written as 1 to 8 at bits 55:52, where the IP35 PROM and kernel read it, and as 0 for a direct memory-region access; how the silicon fills the field is unmeasured.
-- Diagnostic profile sets link bit `34+2p` for an unconnected port and bits 6:0 to `0x49`; the page leaves the unconnected-port reading unknown.
-- No interrupt is raised toward a Hub; the page leaves whether the chip has an interrupt or error pin unknown.
-- Routing turn arithmetic is modulo 8 over eight ports, as the IP35 PROM's table fill computes it ([MetaRouter page](../../platforms/ip35/metarouter-route-and-roles.md)); the silicon's decode is inferred.
-- Table entries keep bits 3:0 (ordinary profile) or all 64 bits (diagnostic), where the router diagnostic requires bits 11:0 to read back in a local entry and bits 3:0 in a global one.
-- The local table lookup reads bits 2:0 of each entry in the ingress link's bank, the first of the three slots the NUMAlink 3 table names. Partial: how the silicon picks a slot is unknown.
-- The global (meta) table is stored and never read in routing; the page's lookup rule takes the meta table for remote destinations.
-- Warm reset takes the first reading of the per-port mask direction; the page leaves the direction open.
-- An accepted warm reset keeps every register; the page leaves whether it clears permits or masks open.
-- Per-port status (`+0x8`) and error clear (`+0x88`) read zero, so no port error is ever reported; the kernel's per-port read is established by census.
-- Histograms `+0x20` and `+0x28` read zero and count nothing; the IP35 kernel writes them to zero at port setup, and the PROM's `rstat` command reads them.
-- Remote reset mask stores bits 7:0 and resets to zero; bits 63:8 and the power-up value are unknown ([router_sn1](../router_sn1/README.md#per-link-reset-masks-power-up-value) infers `0xff` for connected links).
-- Power loss or reset hold refuses every access and clears all state; what a real held chip keeps is unknown. Partial: whether any register survives a held reset is unsettled.
-- Unlisted offsets are refused; the page does not say what an unmapped vector gets back on this chip.
+- What each port-reset bit and an accepted warm reset clear, and which way a reset-mask bit points.
+- Scratch 1 and 2 and routing-table contents at power-on, and whether a local reset restores bits 39:38 of `0x20`.
+- What an empty port reads in its link bits, and what a held or unpowered chip keeps.
+- Which events set the error flags, and whether writing zero clears a histogram.
+- When a local entry's other two slots are used.
+- What the router replies for an unlisted register number, and what `0x50000` (read once by the SHub 1 PROM's UART
+  set-up) holds.
+- Barrier, timeout and arbitration behaviour, what is wired to the bank at `0x200`, and latency.
+- Which R-brick connector is which link number.
+
+Where the model differs from this page:
+
+- A cold reset zeroes every register; `0x10`, `0x20`, `0x28`, `0x50` and port `+0x0`, `+0x10`, `+0x18` reset non-zero.
+- Manufacturer id and bit 0 of `0x0` read only with synthetic diagnostics on.
+- `0x10` keeps all 64 bits on a plain router; `0x18` reads zero and refuses writes there; `0x30` refuses writes.
+- `0x200` to `0x238`, `0x500` to `0x510` and `0x520` are absent; `0x8000` is 32 words.
+- `0x8` refuses writes apart from a local reset in diagnostic mode.
+- Port `+0x8` has no flags and no write-one-to-clear; `+0x88` reads zero and refuses writes; the `+0x30`, `+0x38`
+  aliases are absent.
+- A plain router's table entries keep 4 bits. Routing reads only the local table and ignores the meta id and
+  force-local.
