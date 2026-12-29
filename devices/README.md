@@ -145,7 +145,7 @@
 | [tiocp/](tiocp/README.md) | TIOCP | Also known as / searched as: TIOCP, TIO-CP, TIO PCI-X bridge, `tiocp.h`, `struct tiocp`, `TIO_CP_` register names... |
 | [tiocx/](tiocx/README.md) | TIOCX | Also known as / searched as: TIOCX, TIO CX, CX port, CX probe, `TIO_Issue_CX_Probe`, TIO clock reset... |
 | [tl16pir552/](tl16pir552/README.md) | TI TL16PIR552 parallel port (O2, Fuel and Origin 200) | The TL16PIR552 is a dual UART and IEEE 1284 parallel-port controller with ECP and EPP support, with a 16-byte... |
-| [tpu/](tpu/README.md) | TPU: the SGI Tensor Processing Unit XIO board | Also known as / searched as: TPU, SGI Tensor Processing Unit, XT-TPU-ORIGIN-1, `tpu.o`, `tpureg.h`, `tpudrv.h`... |
+| [tpu/](tpu/README.md) | TPU: the SGI Tensor Processing Unit XIO board | Also known as / searched as: TPU, SGI Tensor Processing Unit, XT-TPU-ORIGIN-1, `tpu.o`, `tpureg.h`, `tpudrv.h`, Mesa... |
 | [tsb12lv22/](tsb12lv22/README.md) | TI TSB12LV22 PCI-to-IEEE 1394 link controller | The TSB12LV22 is Texas Instruments' PCI-to-1394 link controller. |
 | [tvo/](tvo/README.md) | TVO option board (HD GVO) of the InfiniteReality DG5-2: overview, identity, interfaces and sources | Status: first pass, not independently reviewed. |
 | [upd720101/](upd720101/README.md) | NEC µPD720101 USB 2.0 host controller (the Altix 330's "NEC USB Host Controller"), under ohci-pci and ehci-pci | Also searched as: NEC USB OHCI/EHCI, NEC USB Host Controller, uPD720101, uPD72010x, upd720100, `1033:0035`... |

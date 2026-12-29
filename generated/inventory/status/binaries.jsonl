@@ -646,7 +646,7 @@
 {"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2449,"section":"How the tree is filled","state":"To do"}
 {"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2474,"section":"How the tree is filled","state":"To do"}
 {"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2527,"section":"How the tree is filled","state":"To do"}
-{"doc":"devices/router_sn1/README.md#unknowns-and-what-would-settle-them","grade":"named-only","row":2592,"section":"Unknowns and what would settle them","state":"To do"}
+{"doc":"references/irix-files.md#irix-files-this-repository-reads","grade":"named-only","row":2592,"section":"IRIX files this repository reads","state":"To do"}
 {"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2593,"section":"How the tree is filled","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-device-drivers-and-input-objects-scope-rule-4","grade":"understood","row":2594,"section":"IP35 build: device drivers and input objects (scope rule 4)","state":"Done"}
 {"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2595,"section":"How the tree is filled","state":"To do"}
@@ -845,13 +845,13 @@
 {"doc":"software/firmware/prom-images.md#held-images-not-in-the-table-above","grade":"named-only","row":3360,"section":"Held images not in the table above","state":"To do"}
 {"doc":"software/firmware/prom-images.md#held-images-not-in-the-table-above","grade":"named-only","row":3361,"section":"Held images not in the table above","state":"To do"}
 {"doc":"software/firmware/prom-images.md#held-images-not-in-the-table-above","grade":"named-only","row":3362,"section":"Held images not in the table above","state":"To do"}
-{"doc":"devices/mace/README.md#calendar-clock-established-sequences-inferred-chip","grade":"named-only","row":3367,"section":"Calendar clock (established sequences, inferred chip)","state":"To do"}
+{"doc":"devices/mace/README.md#ip32-prom-image-layout-established-usrcpufirmwareip32promimage-of-irix-6530-431872-bytes","grade":"named-only","row":3367,"section":"IP32 PROM image layout (established, `usr/cpu/firmware/ip32prom.image` of IRIX 6.5.30, 431872 bytes)","state":"To do"}
 {"doc":"devices/at29c040a/README.md#unloaded-positions-in-a-partial-load-unknown","grade":"named-only","row":3368,"section":"Unloaded positions in a partial load (unknown)","state":"To do"}
 {"doc":"software/firmware/ip32/prom-r5000.md#where-the-prom-writes-config","grade":"understood","row":3369,"section":"Where the PROM writes Config","state":"Done"}
 {"doc":"software/firmware/ip30/prom-keyboard-diagnostic.md#the-image-and-where-code-and-strings-sit","grade":"understood","row":3370,"section":"The image and where code and strings sit","state":"Done"}
 {"doc":"devices/cad-duo-pci-card/README.md#configuration-space-and-what-guests-see","grade":"named-only","row":3371,"section":"Configuration space and what guests see","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":3372,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
-{"doc":"devices/crosstown-ktown/README.md#unknowns-and-the-test-that-settles-each","grade":"named-only","row":3374,"section":"Unknowns and the test that settles each","state":"To do"}
+{"doc":"devices/scan/README.md#l2-and-the-rack-controller-image","grade":"named-only","row":3374,"section":"L2 and the rack controller image","state":"To do"}
 {"doc":"devices/heart/README.md#heart","grade":"named-only","row":3375,"section":"HEART","state":"To do"}
 {"doc":"devices/crime/README.md#crime","grade":"named-only","row":3376,"section":"CRIME","state":"To do"}
 {"doc":"devices/mace/README.md#mace","grade":"named-only","row":3377,"section":"MACE","state":"To do"}
