@@ -33,9 +33,10 @@ installation guide 007-3502-003, p. 11, prints an example line reading 12.0, whi
 - **Are `0xa4` and `0xac` real on the PCI board (board mode 13), and what do they do?** The IRIX header names `0xa4` the clock-generator remainder register (the fraction part of a rational divisor) and `0xac` the select for frequency synthesiser 2 (the same header lists synthesisers 3 to 0 at `0xa8`, `0xac`, `0xb0`, `0xb4`). Those are names from the header, not a silicon record: whether the PCI board's die implements `0xac` is **unknown**. The driver stores `0xa4` on every board mode, from `rad_set_clockgen` and the rate-update routine; `0xffff` there means remainder 0 over denominator 1, a whole-number divisor, so the model should treat it as a normal clock write, not an unimplemented register (**established** for the stores). On board 13 the driver never stores `0xac` or `0xa8`, only `0xb4` and `0xb0`, so a write to `0xac` from a board-13 guest is unexpected (**established** for the code). What the bits do in hardware is **unknown**; a write of a known divisor followed by a frequency-counter measurement of the synthesiser output on a MediaIO or board-13 card, or a register read-back after the driver's rate writes, would settle it. Detail: [facts-outside-registers.md](facts-outside-registers.md#clock-generator-writes-irix-6530-ip30-rad_ddo).
 - **Are the Origin 2000 MediaIO audio inputs analog or digital?** Both are wired. The MediaIO daughtercard (RAD1 board mode 7) carries a TLC320AD58 stereo codec for analog in and out, a CS8412 AES3 receiver, a CS3310 volume control, and the optical ADAT and AES3 connectors. Which jack feeds which RAD1 channel is selected by the guest opening the analog (A/D), AES3 or ADAT input engine; the register start value for the analog engine on mode 7 is `0x05000000`. How the AES3 and ADAT paths split between RAD1, the CS8412 and the codec is **unknown** (no schematic or board capture is held). See [baseio](../baseio/README.md). Capture on the modelled board is a statement about our emulator and is not answered here.
 - **Is the RAD board 030-0950-001/-002 the same board as 030-1649-001?** Not established. The board guide's Table 1-2 lists both; -0950 is the early board that is barred from the Onyx 3000 and the 320/540 Visual Workstations, which fits 5 V-only signalling (inferred), while -1649 and -1441 are marked "all platforms". They share the RAD1 driver and the hinv text. Whether -1649 is a respin of -0950 is **unknown**; settled by a photograph of both or the board guide's revision notes.
-- **What polarity does genlock sync-present have in register `0x34`?** **Unknown.** The IRIX header names the register `RAD_GPIO_STATUS` (the read side of the general-purpose pins); the register file here calls it `sync_status` on the strength of the driver's status-slot copy only (the QEMU model uses the register file's name). No source shows the polarity. Settled by a read of the register on a MediaIO card with and without a genlock reference.
-- **What is the subcode record rate on the MediaIO?** **Unknown.** The AES3 and ADAT subcode channels (types 6 and 7) are driven by the engines' own framing; no source gives a record rate. Settled by a capture of the subcode ring with a known AES3 stream.
-- **What are the DA1100's registers, BARs, interrupt and subsystem IDs?** The registers are the RAD1 register file ([registers.md](registers.md)). BAR0 is mapped by the driver as `0x2000` bytes (memory space) and the register file ends at `0x121f`. Interrupt pin and line, class code, and subsystem vendor and device IDs are **unknown**: the IRIX driver never reads config `0x2c` or `0x3c`, imports no interrupt call (completion and position are polled), and no Windows capture is held. Settled by the hardware-ID lines (`PCI\VEN_10A9&DEV_0005&SUBSYS_...`) in the `sgirad` driver's install file, by Windows Device Manager's hardware IDs for a DA1100, or by a configuration-space dump (`0x00` to `0x3f`) of the card on a Visual Workstation, published verbatim; none is held. Full table: [facts-outside-registers.md](facts-outside-registers.md#the-da1100-as-a-pci-card-on-the-visual-workstations-host). Whether the register interface is enough to model the card: yes for the register contract, no for config space, interrupt and the receiver and ADAT paths.
+- **What polarity does genlock sync-present have in register `0x34`?** **Unknown.** The header names the register `RAD_GPIO_STATUS`, the read side of the general-purpose pins (the register file calls it `sync_status`). No source shows the polarity. Settled by a read of the register on a MediaIO card with and without a genlock reference.
+- **Which clock paces the AES3 and ADAT outputs?** The clock generator named in bits 31:29 of each control register: 2 for AES3 and 3 for ADAT as the drivers set them, fed by the master select of that generator ([clocks](facts-outside-registers.md#clocks-resets-and-rams-from-the-vendor-headers-diagnostic-and-prom)).
+- **What is the subcode record rate?** One record per 192-frame block, **inferred** from the driver advancing each subcode stream by 192 per record for both the AES3 and ADAT channels.
+- **What are the DA1100's registers, BARs, interrupt and subsystem IDs?** The registers are the RAD1 register file ([registers.md](registers.md)). BAR0 is mapped by the driver as `0x2000` bytes (memory space) and the internal RAMs reach `0x1fff`, so the decode is at least that. Interrupt pin and line, class code, and subsystem vendor and device IDs are **unknown**: the IRIX driver never reads config `0x2c` or `0x3c`, imports no interrupt call (completion and position are polled), and no Windows capture is held. Settled by the hardware-ID lines (`PCI\VEN_10A9&DEV_0005&SUBSYS_...`) in the `sgirad` driver's install file, by Windows Device Manager's hardware IDs for a DA1100, or by a configuration-space dump (`0x00` to `0x3f`) of the card on a Visual Workstation, published verbatim; none is held. Full table: [facts-outside-registers.md](facts-outside-registers.md#the-da1100-as-a-pci-card-on-the-visual-workstations-host). Whether the register interface is enough to model the card: yes for the register contract, no for config space, interrupt and the receiver and ADAT paths.
 
 ## Used by
 
@@ -50,7 +51,7 @@ This page is about the SGI RAD audio ASIC (PCI `10a9:0005`). The PsiTech RAD1 gr
 | Section | Answer |
 |---|---|
 | register map | [registers.md](registers.md#registers) |
-| reset values | Unknown: no reset value is recorded for any register. The Octane2 PROM monitor reads taken before IRIX loaded (the configuration header, including `0x04` = `0x04800006`, and BAR0 `0x30` = 0) follow firmware initialisation and are not reset values ([PCI reads](facts-outside-registers.md#pci-reads-on-the-onboard-rad-board-12-at-the-prom-and-under-linux)); would be settled by a register dump of a freshly reset card, which is a physical test needing agreement |
+| reset values | Unknown: no reset value is recorded for any register (the drivers and the PROM write whole words and rely on none; the vendor register tests list a default of 0 and an all-ones mask for every register, identity included, so they are placeholders). The Octane2 PROM monitor reads taken before IRIX loaded (the configuration header, including `0x04` = `0x04800006`, and BAR0 `0x30` = 0) follow firmware initialisation and are not reset values ([PCI reads](facts-outside-registers.md#pci-reads-on-the-onboard-rad-board-12-at-the-prom-and-under-linux)); would be settled by a register dump of a freshly reset card, which is a physical test needing agreement |
 | bring-up sequence | [PCI configuration](facts-outside-registers.md#pci-configuration), [startup values by board mode](facts-outside-registers.md#startup-values-by-board-mode), [board-13 startup writes](facts-outside-registers.md#startup-writes-that-differ-from-board-12) and the probe record above |
 | interrupts | [Interrupts and DMA](facts-outside-registers.md#interrupts-and-dma): the shipped drivers connect none and poll |
 | DMA and descriptor formats | [channel types](facts-outside-registers.md#the-eight-channel-types), [ring header](facts-outside-registers.md#ring-header-and-pointer-handling), [DMA request](facts-outside-registers.md#dma-request), [status DMA and descriptors](facts-outside-registers.md#status-dma-and-descriptors) and the descriptor registers in [registers.md](registers.md#registers) |
@@ -60,7 +61,7 @@ This page is about the SGI RAD audio ASIC (PCI `10a9:0005`). The PsiTech RAD1 gr
 | revision differences | [board 13 against board 12](facts-outside-registers.md#pci-digital-audio-board-revision-0xd0-board-13) |
 | software expectations | [public Linux driver](facts-outside-registers.md#public-linux-driver-2008-posting) and [answers for an NT driver design](facts-outside-registers.md#answers-for-an-nt-audio-driver-design) |
 | pixel formats and arithmetic | Not applicable: an audio controller moves samples, not pixels; its rate arithmetic is under algorithms |
-| algorithms | [clock generator writes](facts-outside-registers.md#clock-generator-writes-irix-6530-ip30-rad_ddo) |
+| algorithms | [clock generator writes](facts-outside-registers.md#clock-generator-writes-irix-6530-ip30-rad_ddo) and [clocks, resets and RAMs](facts-outside-registers.md#clocks-resets-and-rams-from-the-vendor-headers-diagnostic-and-prom) |
 | errata and driver workarounds | [a write to a descriptor entry while its channel runs](facts-outside-registers.md#a-software-write-to-a-descriptor-ram-entry-while-its-channel-runs) and [answers for an NT driver design](facts-outside-registers.md#answers-for-an-nt-audio-driver-design) |
 | board wiring | [placement](facts-outside-registers.md#placement) and [where the card sits](facts-outside-registers.md#where-the-card-sits) |
 
@@ -68,29 +69,18 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 2968f71f4f19 on 2026-12-24: 5 gaps fixed, 12 hardware-only, 24 model approximations listed below.
+Last read at 3af22b8839d9 on 2026-12-28, with the QEMU model at 0530deaf1b40: no software-side gap is left open.
 
-- Reset: the model zeroes every register, descriptor, position, pointer and subcode word; no reset value is recorded.
-- BAR0 size: the model's sizing write reads back `0xffffe000`; the BAR size is unknown.
-- Class, status and pin: MediaIO class `0x0401`; the PCI card borrows the Octane's class, subsystem, BAR flags, Status `0x0480` and pin 0; MediaIO Status reads `0x0280` (medium DEVSEL, fast back-to-back). All unknown for those parts.
-- MediaIO UST: one tick per 800 ns from reset; the page gives 800 or 960 ns, unknown which.
-- Board 13 UST: 800 ns tick; the page gives 960 ns or a Bedrock-computed value, and which a Fuel or Tezro gets is unknown.
-- Octane UST: stopped and disarmed at reset, and `0x02` holds the count; power-up state and resume after disable are unknown.
-- Register `0x34`: BAR0 reads are unimplemented (MediaIO returns zero, the Octane fails the access) and its status-slot mirror reads zero; the page grades it readable with unknown values.
-- Registers `0x38` and `0x3c`: BAR0 reads are unimplemented in the same way; the register file lists them readable.
-- `0x70` bit 8 and the `0x7c` gain bytes are stored with no audio effect; the page calls their meanings inferred and their effects unknown.
-- Octane `0x88` = 2 or `0x8c` = 3 silences the analog output while the transfer runs on; the mute reading is inferred.
-- Clocks: MediaIO and the PCI card store `0xa0`, `0xa4`, `0xb0`, `0xb4` with no rate change and run the outputs at 44.1 kHz; the Octane decodes them for the analog pair and runs the digital outputs at the analog output's rate. ADAT input runs at 48 kHz, as does AES3 input with no source. Which clock paces the outputs and the no-source behaviour are unknown.
-- Octane `0x58` accepts one generator-select bit, `0x20000000` or `0x40000000`, with bit 0 only when the output descriptor is usable; other bits and combinations are unknown.
-- Descriptor RAM: on the Octane, a write to an entry of a running channel is refused; the page says the chip may accept, ignore or share it.
-- Status ring timing: a one-shot completes before its write returns. Continuous completions run on an absolute schedule with catch-up, and restart after more than a ring behind; free-running behaviour is unknown.
-- Status ring geometry: the Octane accepts only the driver's geometry; MediaIO raises an interval below 330 clocks to 330. Other interval values are unknown.
-- Genlock: field events alternate `0x80` and `0x100` by parity, and the `0x34` sync flags stay zero. Which bit marks which field and the polarity are unknown.
-- Subcode windows: an Octane 4-byte access at `+0` selects the low half, and every subcode record is zero. Physical packing and record contents are unknown.
-- Subcode rate: MediaIO gives one record per parent frame, while the page calls its rate unknown. Octane AES3 gives one per 192-frame block at 48 kHz; the block size is inferred.
-- Positions: the UST latch goes only into the A words, and a subcode channel moves only bits 17:4, though the driver's running update reads bits 31:18 of that word. Shared-field behaviour is unknown.
-- Host timing: a 40 ms output lead, a 50 ms input hold and a 170 ms output queue. No hardware source describes them.
-- Board 13 analog: the analog enables log unimplemented and start nothing, though the analog channel registers are on the die (inferred).
-- Board 13 `0xa8` and `0xac`: log unimplemented and read zero; whether the silicon implements them is unknown.
-- Board 13 `0x40`: stored and read back with no effect; the bit meanings are unknown.
-- Octane ADAT-input subcode enable (`0x44` bit 2) is refused; no traced run started that channel, so its behaviour is unknown.
+What an implementer should take from these pages over the current model: the clock select in bits 31:29 of each channel control register, the working registers in the odd words of the status slot, readable `0x34`, `0x38` and `0x3c` with the two PLL-unlocked bits clear once locked, the `0x40` restart on MediaIO, the status descriptor at `0x504` (so any ring geometry it encodes is valid), and the word layout of the subcode buffers. Its host-side latencies (40 ms output lead, 50 ms input hold, 170 ms queue) are model choices, not chip behaviour.
+
+Hardware-only gaps:
+
+- Reset values of every register, and the Octane counter's power-up and disabled behaviour.
+- The BAR0 size (at least `0x2000`), and MediaIO and PCI-card class, subsystem, Status and interrupt pin.
+- Writing a descriptor entry while its channel runs.
+- Whether the status ring free-runs, what it does when the reader falls behind, and the smallest interval.
+- Which status bit marks which video field, and the sync-present polarity in `0x34`.
+- Bit order within subcode words, and the effect of `0x54` bits 2 and 3.
+- The remaining bits of `0x34`, `0x38`, `0x3c`, `0x40`, `0x70` and `0x90`.
+- When the position fields and the UST latch are sampled, and how a shared position field moves with only the subcode channel running.
+- Whether board 13 silicon has the analog registers and `0xa8` and `0xac`.

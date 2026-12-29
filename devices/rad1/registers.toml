@@ -41,7 +41,7 @@ CLOCKGEN_ANALOG_IN = { value = 0, grade = "established", from = "public Linux RA
 CLOCKGEN_ANALOG_OUT = { value = 1, grade = "established", from = "public Linux RAD1 driver (Linux/MIPS mailing list posting of 2008-07-31, message-id 48914C74.6090309@gentoo.org) snd_rad1_setrate_pipe", doc = "Clock generator that sets the analog output rate" }
 CLOCKGEN_AES_OUT = { value = 2, grade = "established", from = "public Linux RAD1 driver (Linux/MIPS mailing list posting of 2008-07-31, message-id 48914C74.6090309@gentoo.org) snd_rad1_setrate_pipe", doc = "Clock generator that sets the AES3 output rate" }
 PCI_CLASS_OCTANE = { value = 0, grade = "established", from = "public Linux lspci capture of the onboard RAD, linux-pci-list message 20170213224512.GA8080@bhelgaas-glaptop.roam.corp.google.com (2017-02-13), bus 0 device 3 function 0", doc = "PCI class code of the onboard RAD on the Octane board: the 24-bit class field (config offset 0x08 bits 31:8) reads zero. Revision 0xc0 is the same listing's byte (REV_OCTANE)" }
-UST_TICK_NS_FIXED = { value = 960, grade = "established", from = "IRIX 6.5.30 IP35 rad_dd.o (SHA-256 e19248075cd2bb245f722f6b10792db5629f199eb71b7276eae87ecaec5438fc) rad_reset_ust, board 13 path", doc = "Tick period in nanoseconds that the reset routine stores for the counter at 0x30. The other choice is computed from the Bedrock register (see devices/rad1/facts-outside-registers.md). Which choice a given machine gets is unknown" }
+UST_TICK_NS_FIXED = { value = 960, grade = "established", from = "IRIX 6.5.30 IP35 rad_dd.o (SHA-256 e19248075cd2bb245f722f6b10792db5629f199eb71b7276eae87ecaec5438fc) rad_reset_ust, board 13 path", doc = "Tick period in nanoseconds that the reset routine stores for the counter at 0x30. The other choice is computed from the Bedrock register (see devices/rad1/facts-outside-registers.md)" }
 UST_BEDROCK_FLAG_MASK = { value = 0xf000, grade = "established", from = "IRIX 6.5.30 IP35 rad_dd.o (SHA-256 e19248075cd2bb245f722f6b10792db5629f199eb71b7276eae87ecaec5438fc), 64-bit load of the Bedrock real-time clock control register at load", doc = "Mask applied to the value read from the Bedrock real-time clock control register (0x604200 in the local block) at load" }
 UST_BEDROCK_FLAG_VALUE = { value = 0x4000, grade = "established", from = "IRIX 6.5.30 IP35 rad_dd.o (SHA-256 e19248075cd2bb245f722f6b10792db5629f199eb71b7276eae87ecaec5438fc), same load", doc = "Masked value that sets the driver's UST flag. Bit 14 of the Bedrock register is undefined in the local block (see devices/bedrock_lb/README.md)" }
 STATUS_ONESHOT_POLLS = { value = 100, grade = "established", from = "IRIX 6.5.30 IP35 rad_dd.o (SHA-256 e19248075cd2bb245f722f6b10792db5629f199eb71b7276eae87ecaec5438fc), one-shot status routine", doc = "Most times the driver polls the status slot's completion word after starting a one-shot transfer" }
@@ -53,7 +53,7 @@ RBUF_REQUEST_BOARD12 = { value = 3, grade = "established", from = "IRIX 6.5.30 I
 values = { adat_in = { value = 0x00, grade = "established" }, aes_in = { value = 0x08, grade = "established" }, analog_in = { value = 0x10, grade = "established" }, adat_in_subcode = { value = 0x18, grade = "established" }, aes_in_subcode = { value = 0x20, grade = "established" }, adat_out = { value = 0x28, grade = "established" }, aes_out = { value = 0x30, grade = "established" }, analog_out = { value = 0x38, grade = "established" } }
 
 [enums.clockgen_source]
-values = { xtal_44k1 = { value = 0, grade = "established" }, xtal_48k = { value = 1, grade = "established" }, adat_recovered = { value = 2, grade = "established" }, aes_recovered = { value = 3, grade = "established" } }
+values = { xtal_44k1 = { value = 0, grade = "established" }, xtal_48k = { value = 1, grade = "established" }, adat_recovered = { value = 2, grade = "established" }, aes_recovered = { value = 3, grade = "established" }, aux_0 = { value = 4, grade = "established" }, aux_1 = { value = 5, grade = "established" } }
 
 [enums.channel_type]
 values = { analog_in = { value = 0, grade = "established" }, analog_out = { value = 1, grade = "established" }, aes_in = { value = 2, grade = "established" }, aes_out = { value = 3, grade = "established" }, adat_in = { value = 4, grade = "established" }, adat_out = { value = 5, grade = "established" }, aes_in_subcode = { value = 6, grade = "inferred" }, adat_in_subcode = { value = 7, grade = "inferred" } }
@@ -242,7 +242,7 @@ access = "r"
 width = 32
 grade = "established"
 from = "IRIX 6.5.30 IP30 rad_dd.o rad_set_ust_offset .text 0x110c-0x111c; also rad_start_dma"
-doc = "Free-running counter that the driver reads for timestamps and a liveness check: two reads 10 microseconds apart must differ by at least 3. No write to it exists. The tick period is inferred to be about 1 microsecond (the driver scales by 800 or 960 ns); the reset routine that runs on the PCI audio board stores 960 ns (UST_TICK_NS_FIXED) or a period computed from the Bedrock register, and the choice is unknown. Reset value, wrap, and read side effects are unknown. On board mode 7 it runs from reset with no enable write."
+doc = "Free-running counter that the driver reads for timestamps and a liveness check: two reads 10 microseconds apart must differ by at least 3. No write to it exists. The driver scales it by 800 ns or 960 ns (inferred to be the tick period): the MediaIO reset routine uses 800 ns on Origin 2000 and Onyx2 and 960 ns on an Origin 200 whose counter does not restart on a 4/0 write; the PCI board path stores 960 ns (UST_TICK_NS_FIXED) or a period computed from the Bedrock register. Reset value, wrap, and read side effects are unknown. No enable write is made on board mode 7; the reset routine writes 4 then 0 to 0x40 there."
 
 [registers.ust_counter.fields]
 count = { bits = [31, 0], grade = "inferred", doc = "Counter value; tick period inferred, not measured" }
@@ -253,7 +253,7 @@ access = "r"
 width = 32
 grade = "inferred"
 from = "IRIX 6.5.30 IP30 rad_dd.o rad_update_subsys (reads slot +0x74, the mirror of this register)"
-doc = "Receiver and video-reference status. The driver reads it only through the status slot copy. The bits are undecoded: the status-slot mirror is established, the register's role is inferred, and the sync-present polarity is unknown."
+doc = "GPIO status: receiver and video-reference inputs. The driver reads it only through the status slot copy. The vendor DMA test waits for per-stream bits of this word to clear (0 analog output, 1 AES3 out, 2 ADAT out, 3 analog in, 5 AES3 in, 7 ADAT in), which reads as per-stream busy (inferred). The other bits and the sync-present polarity are unknown."
 
 [registers.chip_status1]
 offset = 0x38
@@ -261,7 +261,11 @@ access = "r"
 width = 32
 grade = "inferred"
 from = "IRIX 6.5.30 IP30 rad_dd.o status slot word at offset 0x78 (mirror rule: slot offset = register offset + 0x40); public Linux RAD1 driver (Linux/MIPS mailing list posting, 2008-07-31) struct rad1regs (chip_status1)"
-doc = "Receiver and video-event status. The shipped driver reads it only through its status-slot copy (STATUS_FLAGS); Linux names the register but never reads it. That the slot word is the mirror of this register follows the driver's slot rule (inferred; the rule is established for registers 0x04 to 0x34)."
+doc = "Chip status 1. The shipped driver reads it only through its status-slot copy (STATUS_FLAGS); Linux names the register but never reads it. The vendor PLL test polls bit 2 (ADAT recovered-clock PLL not locked) and bit 5 (AES3 PLL not locked) until clear."
+
+[registers.chip_status1.fields]
+adat_pll_unlocked = { bits = [2, 2], grade = "established", from = "IRIX source vendor bring-up diagnostic for this ASIC", doc = "Set while the ADAT recovered-clock PLL is not locked" }
+aes_pll_unlocked = { bits = [5, 5], grade = "established", from = "IRIX source vendor bring-up diagnostic for this ASIC", doc = "Set while the AES3 recovered-clock PLL is not locked" }
 
 [registers.chip_status0]
 offset = 0x3c
@@ -279,8 +283,8 @@ offset = 0x40
 access = "w"
 width = 32
 grade = "inferred"
-from = "IRIX 6.5.30 IP30 rad_dd.o rad_enable_ust .text 0x1050 (board modes other than 7 and 13: 0x0e then 0x0a to enable), rad_disable_ust 0x1084 (0x02 to disable) and rad_reset_ust 0x10ac (modes 7 and 13: 4 then 0)"
-doc = "Controls the counter on the Octane board. The bit meanings, whether the writes are pulses, and whether the counter resets are unknown. On the PCI audio board (mode 13) the reset routine writes 6 then 2 when the Bedrock flag is set or the brick type is 55, 56, 57, 69 or 81, and 4 then 0 otherwise (see devices/rad1/facts-outside-registers.md)."
+from = "IRIX 6.5.30 IP30 rad_dd.o rad_enable_ust .text 0x1050, rad_disable_ust 0x1084, rad_reset_ust 0x10ac; IRIX 6.5.30 IP27 rad_dd.o rad_start_subsys and rad_reset_ust (.text 0x11cc)"
+doc = "UST clock control for the counter at 0x30. Octane (mode 12): the driver writes 0x0e then 0x0a to enable and 0x02 to disable. MediaIO and the PCI board (modes 7 and 13): the reset routine writes 4 then 0, which restarts the count (inferred: on Origin 200 the driver writes 4, 0, waits 10 us and expects the counter below 16), or 6 then 2 on the machines that run the counter at 960 ns (see devices/rad1/facts-outside-registers.md). The other bit meanings are unknown."
 
 [registers.adat_in_ctrl]
 offset = 0x44
@@ -317,6 +321,9 @@ doc = "Analog input channel control. Start value is 0x03000000 on board mode 12 
 [registers.analog_in_ctrl.fields]
 enable = { bits = [0, 0], grade = "established", doc = "Channel DMA enable" }
 mux_clock = { bits = [27, 27], grade = "established", doc = "Mux serial clock, mode 7 only" }
+clock_select = { bits = [31, 29], grade = "established", from = "IRIX source vendor bring-up diagnostic for this ASIC (a three-bit clock-input field written with the generator number); the values the drivers and the PROM write agree", doc = "Number of the clock generator that paces the channel" }
+line_mux = { bits = [25, 25], grade = "inferred", from = "IRIX source vendor bring-up diagnostic for this ASIC", doc = "Line input multiplexer select, set by the diagnostic before analog capture; effect not described" }
+output_enable = { bits = [24, 24], grade = "inferred", from = "IRIX source vendor bring-up diagnostic for this ASIC", doc = "Set by the diagnostic together with line_mux; effect not described" }
 
 [registers.adat_out_ctrl]
 offset = 0x50
@@ -324,10 +331,15 @@ access = "rw"
 width = 32
 grade = "established"
 from = "IRIX 6.5.30 IP30 rad_dd.o rad_start_subsys .text 0x9b8-0x9c0; rad_start_dma"
-doc = "ADAT output channel control. Start value 0x60000000 on modes 7 and 12; on mode 13 the driver's conditional move leaves the value register as 0x20000000 (loaded just before for 0x58), so 0x20000000 is written there (established, three driver builds agree). The shadow word is written whole; the driver clears the enable at subsystem start."
+doc = "ADAT output channel control. Start value 0x60000000 (clock generator 3) on modes 7 and 12 and 0x20000000 (generator 1) on mode 13, which creates no analog generators, so the AES3 output gets generator 0 and the ADAT output generator 1 (established for the values, inferred for the generator assignment on 13). The shadow word is written whole; the driver clears the enable at subsystem start."
 
 [registers.adat_out_ctrl.fields]
 enable = { bits = [0, 0], grade = "established", doc = "Channel DMA enable" }
+clock_select = { bits = [31, 29], grade = "established", from = "IRIX source vendor bring-up diagnostic for this ASIC (a three-bit clock-input field written with the generator number); the values the drivers and the PROM write agree", doc = "Number of the clock generator that paces the channel" }
+
+[[registers.adat_out_ctrl.tests]]
+value = 0x60000000
+expect = { enable = 0, clock_select = 3 }
 
 [registers.aes_out_ctrl]
 offset = 0x54
@@ -335,11 +347,12 @@ access = "rw"
 width = 32
 grade = "established"
 from = "IRIX 6.5.30 IP30 rad_dd.o rad_start_subsys .text 0x97c-0x98c; rad_start_dma"
-doc = "AES3 output channel control. Start value 0x40000000 on modes 7 and 12 and 0 on mode 13. The driver sets bits 2 and 3 as output metadata flags without starting audio. Linux pairs 0x40000000 with clock generator 2. The shadow word is written whole; the driver clears the enable at subsystem start."
+doc = "AES3 output channel control. Start value 0x40000000 (clock generator 2) on modes 7 and 12 and 0 (generator 0) on mode 13. The driver sets bits 2 and 3 as output metadata flags without starting audio. The shadow word is written whole; the driver clears the enable at subsystem start."
 
 [registers.aes_out_ctrl.fields]
 enable = { bits = [0, 0], grade = "established", doc = "Channel DMA enable" }
-metadata_flags = { bits = [3, 2], grade = "inferred", doc = "Metadata flag bits the subcode writer changes; meaning inferred" }
+metadata_flags = { bits = [3, 2], grade = "inferred", doc = "Metadata flag bits the subcode writer changes; meaning inferred. Their tests are of bytes 0x28 and 0x70 of the output subcode buffer, which fall in the channel-status stream" }
+clock_select = { bits = [31, 29], grade = "established", from = "IRIX source vendor bring-up diagnostic for this ASIC (a three-bit clock-input field written with the generator number); the values the drivers and the PROM write agree", doc = "Number of the clock generator that paces the channel" }
 
 [registers.analog_out_ctrl]
 offset = 0x58
@@ -347,17 +360,21 @@ access = "rw"
 width = 32
 grade = "established"
 from = "IRIX 6.5.30 IP30 rad_dd.o rad_start_subsys .text 0x950-0x958; rad_start_dma .text 0x34b0-0x3504"
-doc = "Analog output channel control. Idle value 0x20000000, running 0x20000001. Software treats bit 0 as the start and the Octane PROM as busy: it waits for the bit to read clear after a one-shot transfer, so hardware clears it when the last descriptor ends. A stop routine reads the register back twice after clearing the enable."
+doc = "Analog output channel control. Idle value 0x20000000 (clock generator 1), running 0x20000001; the Octane PROM uses 0x40000000 (generator 2). Software treats bit 0 as the start and the Octane PROM as busy: it waits for the bit to read clear after a one-shot transfer, so hardware clears it when the last descriptor ends. A stop routine reads the register back twice after clearing the enable."
 
 [registers.analog_out_ctrl.fields]
 enable = { bits = [0, 0], grade = "established", doc = "Start and busy" }
-line_mux = { bits = [25, 25], grade = "unknown", doc = "Set by a vendor diagnostic as a line-output multiplexer select; effect unknown" }
-clock_gen1 = { bits = [29, 29], grade = "inferred", doc = "Selects clock generator 1; set in the IRIX and Linux idle value" }
-clock_gen2 = { bits = [30, 30], grade = "inferred", doc = "Selects clock generator 2; used by the Octane PROM. The pattern bit 28 + n selects generator n fits all three writers but no source states it" }
+line_mux = { bits = [25, 25], grade = "inferred", from = "IRIX source vendor bring-up diagnostic for this ASIC", doc = "Line output multiplexer select; effect not described" }
+output_enable = { bits = [24, 24], grade = "inferred", from = "IRIX source vendor bring-up diagnostic for this ASIC", doc = "Set by the diagnostic together with line_mux; effect not described" }
+clock_select = { bits = [31, 29], grade = "established", from = "IRIX source vendor bring-up diagnostic for this ASIC (a three-bit clock-input field written with the generator number); the values the drivers and the PROM write agree", doc = "Number of the clock generator that paces the channel" }
 
 [[registers.analog_out_ctrl.tests]]
 value = 0x20000001
-expect = { enable = 1, clock_gen1 = 1, clock_gen2 = 0 }
+expect = { enable = 1, clock_select = 1 }
+
+[[registers.analog_out_ctrl.tests]]
+value = 0x40000000
+expect = { enable = 0, clock_select = 2 }
 
 [registers.status_ctrl]
 offset = 0x5c
@@ -365,7 +382,7 @@ access = "w"
 width = 32
 grade = "established"
 from = "IRIX 6.5.30 IP30 rad_dd.o rad_start_status_dma .text 0x316c-0x3194, rad_stop_status_dma .text 0x31d4-0x31ec, rad_one_shot_status"
-doc = "Starts and stops the status ring. One shot is 0x40001, continuous is the interval field plus 0x40003, stop is 0x1fffc. Bit meanings beyond the grade of each field are undecoded."
+doc = "Starts and stops the status ring. One shot is 0x40001, continuous is the interval field plus 0x40003, stop is 0x1fffc. The vendor diagnostic polls bit 0 until it reads clear after a one-shot transfer and uses bit 1 for a retriggering one; it starts one without bit 18."
 
 [registers.status_ctrl.fields]
 start = { bits = [0, 0], grade = "inferred", doc = "Set to start a transfer; clear in the stop word" }
@@ -383,27 +400,38 @@ access = "w"
 width = 32
 grade = "inferred"
 from = "IRIX 6.5.30 IP30 rad_dd.o rad_start_subsys .text 0x9e8-0x9f0 (0x1500), rad_halt .text 0x4f40, rad_set_analog_out_if_params"
-doc = "Output control shadow. Bring-up value 0x1500; halt ORs bit 8 on board modes 7 and 12 and writes nothing here on mode 13 (the halt routine tests the mode before the store). A vendor PROM writes 0x480. Write-and-shadow: the drivers never read it back."
+doc = "Miscellaneous output control shadow. Bring-up value 0x1500; halt ORs bit 8 on board modes 7 and 12 and writes nothing here on mode 13 (the halt routine tests the mode before the store). The Octane PROM writes 0x480 and the bring-up diagnostic 0x580, the PROM calling its value the default with the output mute left clear. Write-and-shadow: the drivers never read it back."
 
 [registers.output_misc.fields]
-mute = { bits = [8, 8], grade = "inferred", doc = "Analog output mute; set when the analog-output interface parameter is above zero and at halt. Name inferred" }
+ram_test = { bits = [5, 5], grade = "established", from = "IRIX source vendor bring-up diagnostic for this ASIC", doc = "Test mode: the internal data and subcode RAMs are readable and writable only while set" }
+in_mute_reset = { bits = [7, 7], grade = "inferred", from = "IRIX source register headers for this ASIC", doc = "Input mute reset; polarity not described" }
+digital_out_select = { bits = [9, 9], grade = "inferred", from = "IRIX source register headers for this ASIC", doc = "Digital output select (connector choice); polarity not described" }
+mute = { bits = [8, 8], grade = "established", doc = "Analog output mute reset; set when the analog-output interface parameter is above zero and at halt. Name inferred" }
 subcode_enable = { bits = [6, 6], grade = "inferred", doc = "Output subcode transmit enable; set by the subcode transmit start and cleared at subsystem start" }
 
 [registers.config_74]
 offset = 0x74
 access = "w"
 width = 32
-grade = "unknown"
-from = "IRIX 6.5.30 IP30 rad_dd.o rad_start_subsys .text 0x918"
-doc = "Written 0x08000010 once at start on every board mode. Linux writes the same value and names the register the PCI hold-off; the name is the only hint to its purpose, so the purpose stays unknown. The Linux value was taken from a run of the IRIX driver, so the agreement is not independent."
+grade = "established"
+from = "IRIX source Octane PROM boot-tune code; IRIX source vendor bring-up diagnostic for this ASIC; IRIX 6.5.30 IP30 rad_dd.o rad_start_subsys .text 0x918"
+doc = "PCI hold-off and retry timer. Written 0x08000010 once at start on every board mode: retry timer 64, hold-off 16 in the Octane PROM's reading. The bring-up diagnostic writes 0."
+
+[registers.config_74.fields]
+retry_timer = { bits = [31, 21], grade = "inferred", doc = "PCI retry timer" }
+holdoff = { bits = [7, 0], grade = "inferred", doc = "Hold-off value" }
+
+[[registers.config_74.tests]]
+value = 0x08000010
+expect = { retry_timer = 64, holdoff = 16 }
 
 [registers.config_78]
 offset = 0x78
 access = "w"
 width = 32
-grade = "unknown"
-from = "IRIX 6.5.30 IP30 rad_dd.o rad_start_subsys .text 0x928"
-doc = "Written 0x00fac688 once at start on every board mode. Linux writes the same value and names the register the PCI arbitration control (same caveat as config_74); the purpose stays unknown."
+grade = "inferred"
+from = "IRIX source Octane PROM boot-tune code; IRIX 6.5.30 IP30 rad_dd.o rad_start_subsys .text 0x928"
+doc = "PCI arbitration control. Written 0x00fac688 once at start on every board mode; the Octane PROM calls it the default priority. The value reads as eight three-bit fields holding 0 to 7 in order (inferred), which would be an identity priority map."
 
 [registers.gain]
 offset = 0x7c
@@ -411,7 +439,7 @@ access = "w"
 width = 32
 grade = "established"
 from = "IRIX 6.5.30 IP30 rad_dd.o rad_start_subsys .text 0xae8-0xaf8; IRIX 6.5.30 IP27 rad_dd.o rad_vl_write_MUX_SEL_RADICAL .text 0x6f80-0x6f88"
-doc = "On analog-capable boards: four gain bytes, each the driver's dB value plus 0x48, with 0 meaning mute; the whole shadow is written on each change. Start value 0xd6d6d6d6. On the PCI board (mode 13) the register instead carries the video-clock mux word."
+doc = "On analog-capable boards: four gain bytes, each the driver's dB step plus 0x48, with 0 meaning mute; the whole shadow is written on each change. Start value 0xd6d6d6d6; the Octane PROM treats 192 (0xc0) as neutral. On the MediaIO card the bytes feed a Cirrus CS3310, whose datasheet (DS82PP4) gives gain = (code - 192) / 2 dB, 255 = +31.5 dB, 1 = -95.5 dB, 0 = mute (inferred to be what the register carries). Which part reads the bytes on Octane is unknown. On the PCI board (mode 13) the register instead carries the video-clock mux word."
 
 [registers.gain.fields]
 in_left = { bits = [7, 0], grade = "established", doc = "Input left gain byte" }
@@ -427,15 +455,21 @@ expect = { in_left = 214, in_right = 214, out_left = 214, out_right = 214 }
 offset = 0x80
 access = "w"
 width = 32
-grade = "inferred"
+grade = "established"
 from = "IRIX 6.5.30 IP30 rad_dd.o rad_start_subsys .text 0x8bc, 0x908, 0xa28, 0xa88, 0xab8; rad_check_adat_rx; rad_set_clockgen"
-doc = "Block reset and receiver control, written whole from a shadow. At start the driver writes 0xffffffff, 0xffe3cffe, 0xffe3c0fe, 0xffe24070, then 0xffe20000, with 1 ms delays in between, so a set bit is read as holding a block in reset. Linux brackets each clock-generator load with 0xffe20000 | (0x100 << n) before and 0xffe20000 after. Whole-register meaning is inferred; the bits below are the ones the drivers name by use."
+doc = "Block reset and receiver control, written whole from a shadow. A set bit holds its block in reset and clearing it releases the block: the Octane PROM writes 0xfffffffe to leave everything in reset and then releases blocks one at a time, and Linux brackets each clock-generator load by setting and clearing that generator's bit. (One diagnostic comment says the opposite, against its own sequence.) At start the driver writes 0xffffffff, 0xffe3cffe, 0xffe3c0fe, 0xffe24070, then 0xffe20000, with 1 ms delays in between."
 
 [registers.central_ctrl.fields]
+int_dac_reset = { bits = [1, 1], grade = "established", from = "IRIX source vendor bring-up diagnostic and Octane PROM", doc = "Internal D-to-A interface held in reset while set" }
+aes_tx_reset = { bits = [2, 2], grade = "established", from = "IRIX source vendor bring-up diagnostic", doc = "AES3 transmitter held in reset while set" }
+int_adc_reset = { bits = [4, 4], grade = "established", from = "IRIX source vendor bring-up diagnostic", doc = "Internal A-to-D interface held in reset while set" }
+clock_divider_reset = { bits = [12, 12], grade = "established", from = "IRIX source vendor bring-up diagnostic", doc = "Clock-generator divider held in reset while set" }
+pi_divider_reset = { bits = [13, 13], grade = "established", from = "IRIX source vendor bring-up diagnostic", doc = "PI divider held in reset while set" }
+ext_adc_reset = { bits = [15, 15], grade = "established", from = "IRIX source vendor bring-up diagnostic", doc = "External A-to-D converter held in reset while set" }
 adat_rx_enable = { bits = [6, 6], grade = "inferred", doc = "ADAT receiver enable; cleared when starting an ADAT input with no signal. Name inferred" }
 adat_rx_resync = { bits = [7, 7], grade = "inferred", doc = "ADAT receiver resync pulse, pulsed every 1024th status pass while locked. Name inferred" }
-clockgen_reset = { bits = [11, 8], grade = "inferred", doc = "Bit 8 + n holds clock generator n in reset; cleared by the load routine. Inferred from the driver and Linux" }
-analog_out_if_reset = { bits = [14, 14], grade = "inferred", doc = "External analog-output interface reset; cleared by every board's start routine. Name inferred" }
+clockgen_reset = { bits = [11, 8], grade = "established", doc = "Bit 8 + n holds clock generator n in reset; cleared by the load routine. Inferred from the driver and Linux" }
+analog_out_if_reset = { bits = [14, 14], grade = "established", from = "IRIX source vendor bring-up diagnostic and Octane PROM", doc = "External D-to-A converter held in reset while set; cleared by every board's start routine" }
 
 [[registers.central_ctrl.tests]]
 value = 0xffe20000
@@ -455,10 +489,10 @@ access = "w"
 width = 32
 grade = "inferred"
 from = "IRIX 6.5.30 IP30 rad_dd.o rad_halt .text 0x4f64-0x4f74 (2, then 0), rad_start_subsys mode 12 tail .text 0x1000 (3); IRIX 6.5.30 IP27 rad_dd.o rad_vl_write_MUX_SEL_MIO .text 0x6f58-0x6f6c (2, then 3)"
-doc = "General-purpose output 1. On the Octane board a vendor PROM treats it as the analog-output relay: 3 releases the mute and 2 applies it; halt writes 2 then 0 on board mode 12 only (not on 7 or 13). On the MediaIO card the mux routine writes 2 then 3 after its 16 shifted bits, which latches the word into the clock-selection logic (the latch strobe; effect inferred). It has no effect on any DMA channel as far as the sources show. On the PCI audio board (mode 13) a second reading of the shipped drivers finds 0 written here at start, which the reading above does not cover."
+doc = "General-purpose output 1. On the Octane board the PROM treats it as the analog-output relay: 3 releases the mute and 2 applies it; halt writes 2 then 0 on board mode 12 only (not on 7 or 13). On the MediaIO card the mux routine writes 2 then 3 after its 16 shifted bits, which latches the word into the clock-selection logic (effect inferred). It has no effect on any DMA channel as far as the sources show. On the PCI audio board (mode 13) a second reading of the shipped drivers finds 0 written here at start, which the reading above does not cover."
 
 [registers.gpio_relay.fields]
-bit0 = { bits = [0, 0], grade = "inferred", doc = "Written 1 to release the relay mute and to finish a mux latch, 0 at halt" }
+bit0 = { bits = [0, 0], grade = "inferred", doc = "Written 1 to release the relay mute (mode 12, PROM) and to finish a mux latch, 0 at halt" }
 bit1 ={ bits = [1, 1], grade = "inferred", doc = "Written 1 in the latch-start and mute values" }
 
 [[registers.gpio_relay.tests]]
@@ -503,7 +537,7 @@ access = "w"
 width = 32
 grade = "established"
 from = "IRIX 6.5.30 IP30 rad_dd.o rad_set_clockgen .text 0x4a74-0x4ac8; rad_update_ksync .text 0x7234, 0x7300; rad_mclk_update_cg .text 0x3c58; rad_start_subsys .text 0xa38 (0x02000001); public Linux RAD1 driver (Linux/MIPS mailing list posting, 2008-07-31) snd_rad1_set_cg"
-doc = "Loads one clock generator: set select bit 28 + n and the integer divisor minus one in the low bits. Rate = master / (divisor + remainder / denominator), with the remainder in clockgen_frac. In the Octane driver build every store here that reaches the register block is a 32-bit sw (0x3c58, 0x4ac8, 0xa38, 0x7234, 0x7300). Two sd stores also use this offset: 0x19e4 in rad_create_ifs, into a software structure (inferred), and 0x2140 in rad_create_subcodes, onto the stack. Bring-up value 0x02000001 loads no generator (bit 25 is set in such words; meaning unknown). Linux writes flag bits 10:9 as 0x600 or 0x200 and the Octane PROM 0x400; their effect is unknown."
+doc = "Loads one clock generator: set select bit 28 + n and the integer divisor minus one in the low bits. Rate = master / (divisor + remainder / denominator), with the remainder in clockgen_frac. In the Octane driver build every store here that reaches the register block is a 32-bit sw (0x3c58, 0x4ac8, 0xa38, 0x7234, 0x7300). Two sd stores also use this offset: 0x19e4 in rad_create_ifs, into a software structure (inferred), and 0x2140 in rad_create_subcodes, onto the stack. Bring-up value 0x02000001 loads no generator: the diagnostic calls bit 25 the converter load and bits 4:0 its range select. Linux writes flag bits 10:9 as 0x600 or 0x200 and the Octane PROM 0x400; their effect is unknown."
 
 [registers.clockgen_load.fields]
 divisor_minus_1 = { bits = [7, 0], grade = "established", from = "IRIX 6.5.30 IP30 rad_dd.o rad_set_clockgen .text 0x4a94-0x4a9c (divisor minus one masked with 0xff before it is added to the word)", doc = "Integer divisor less one, eight bits. The IRIX driver masks it to eight bits; Linux does not mask, so a divisor above 256 is not a case either driver exercises" }
@@ -536,7 +570,7 @@ access = "w"
 width = 32
 grade = "established"
 from = "IRIX 6.5.30 IP30 rad_dd.o rad_set_clockgen .text 0x49d0-0x49f8 (the master object's select value, masked with 7, stored at the offset taken from the .rodata table 0xb4, 0xb0, 0xac, 0xa8 indexed by generator number); public Linux RAD1 driver (Linux/MIPS mailing list posting, 2008-07-31) snd_rad1_set_cg"
-doc = "Master clock select of clock generator 3 (the offset is 0xb4 - 4 * n for generator n). Three bits: the select number of the master clock object the generator is attached to. Linux uses only 0 and 1, which it calls the 176.4 kHz and 192 kHz masters; the IRIX driver's master objects carry the select numbers in the enum clockgen_source. The IRIX driver also stores a factor of 4 in every master object next to the select, read (inferred) as the generator input running at four times the object's rate."
+doc = "Master clock select of clock generator 3 (the offset is 0xb4 - 4 * n for generator n). Three bits: the select number of the master clock object the generator is attached to. Linux uses only 0 and 1, which it calls the 176.4 kHz and 192 kHz masters; the IRIX driver's master objects carry the select numbers in the enum clockgen_source. Select 0 is the 44.1 kHz oscillator, 1 the 48 kHz oscillator, 2 the ADAT recovered-clock PLL, 3 the AES3 recovered-clock PLL, 4 and 5 auxiliary inputs the drivers never select. The divisor runs against four times the rate family, 176400 or 192000 Hz (inferred): the PROM's 0x40000405 on select 1 gives 192000 / 6 = 32000, which its comment calls 32 kHz."
 
 [registers.clockgen_master_3.fields]
 source = { bits = [2, 0], grade = "established", enum = "clockgen_source", doc = "Master clock select." }
@@ -547,7 +581,7 @@ access = "w"
 width = 32
 grade = "established"
 from = "IRIX 6.5.30 IP30 rad_dd.o rad_set_clockgen .text 0x49d0-0x49f8 (the master object's select value, masked with 7, stored at the offset taken from the .rodata table 0xb4, 0xb0, 0xac, 0xa8 indexed by generator number); public Linux RAD1 driver (Linux/MIPS mailing list posting, 2008-07-31) snd_rad1_set_cg"
-doc = "Master clock select of clock generator 2 (the offset is 0xb4 - 4 * n for generator n). Three bits: the select number of the master clock object the generator is attached to. Linux uses only 0 and 1, which it calls the 176.4 kHz and 192 kHz masters; the IRIX driver's master objects carry the select numbers in the enum clockgen_source. The IRIX driver also stores a factor of 4 in every master object next to the select, read (inferred) as the generator input running at four times the object's rate."
+doc = "Master clock select of clock generator 2 (the offset is 0xb4 - 4 * n for generator n). Three bits: the select number of the master clock object the generator is attached to. Linux uses only 0 and 1, which it calls the 176.4 kHz and 192 kHz masters; the IRIX driver's master objects carry the select numbers in the enum clockgen_source. Select 0 is the 44.1 kHz oscillator, 1 the 48 kHz oscillator, 2 the ADAT recovered-clock PLL, 3 the AES3 recovered-clock PLL, 4 and 5 auxiliary inputs the drivers never select. The divisor runs against four times the rate family, 176400 or 192000 Hz (inferred): the PROM's 0x40000405 on select 1 gives 192000 / 6 = 32000, which its comment calls 32 kHz."
 
 [registers.clockgen_master_2.fields]
 source = { bits = [2, 0], grade = "established", enum = "clockgen_source", doc = "Master clock select." }
@@ -558,7 +592,7 @@ access = "w"
 width = 32
 grade = "established"
 from = "IRIX 6.5.30 IP30 rad_dd.o rad_set_clockgen .text 0x49d0-0x49f8 (the master object's select value, masked with 7, stored at the offset taken from the .rodata table 0xb4, 0xb0, 0xac, 0xa8 indexed by generator number); public Linux RAD1 driver (Linux/MIPS mailing list posting, 2008-07-31) snd_rad1_set_cg"
-doc = "Master clock select of clock generator 1 (the offset is 0xb4 - 4 * n for generator n). Three bits: the select number of the master clock object the generator is attached to. Linux uses only 0 and 1, which it calls the 176.4 kHz and 192 kHz masters; the IRIX driver's master objects carry the select numbers in the enum clockgen_source. The IRIX driver also stores a factor of 4 in every master object next to the select, read (inferred) as the generator input running at four times the object's rate."
+doc = "Master clock select of clock generator 1 (the offset is 0xb4 - 4 * n for generator n). Three bits: the select number of the master clock object the generator is attached to. Linux uses only 0 and 1, which it calls the 176.4 kHz and 192 kHz masters; the IRIX driver's master objects carry the select numbers in the enum clockgen_source. Select 0 is the 44.1 kHz oscillator, 1 the 48 kHz oscillator, 2 the ADAT recovered-clock PLL, 3 the AES3 recovered-clock PLL, 4 and 5 auxiliary inputs the drivers never select. The divisor runs against four times the rate family, 176400 or 192000 Hz (inferred): the PROM's 0x40000405 on select 1 gives 192000 / 6 = 32000, which its comment calls 32 kHz."
 
 [registers.clockgen_master_1.fields]
 source = { bits = [2, 0], grade = "established", enum = "clockgen_source", doc = "Master clock select." }
@@ -569,7 +603,7 @@ access = "w"
 width = 32
 grade = "established"
 from = "IRIX 6.5.30 IP30 rad_dd.o rad_set_clockgen .text 0x49d0-0x49f8 (the master object's select value, masked with 7, stored at the offset taken from the .rodata table 0xb4, 0xb0, 0xac, 0xa8 indexed by generator number); public Linux RAD1 driver (Linux/MIPS mailing list posting, 2008-07-31) snd_rad1_set_cg"
-doc = "Master clock select of clock generator 0 (the offset is 0xb4 - 4 * n for generator n). Three bits: the select number of the master clock object the generator is attached to. Linux uses only 0 and 1, which it calls the 176.4 kHz and 192 kHz masters; the IRIX driver's master objects carry the select numbers in the enum clockgen_source. The IRIX driver also stores a factor of 4 in every master object next to the select, read (inferred) as the generator input running at four times the object's rate."
+doc = "Master clock select of clock generator 0 (the offset is 0xb4 - 4 * n for generator n). Three bits: the select number of the master clock object the generator is attached to. Linux uses only 0 and 1, which it calls the 176.4 kHz and 192 kHz masters; the IRIX driver's master objects carry the select numbers in the enum clockgen_source. Select 0 is the 44.1 kHz oscillator, 1 the 48 kHz oscillator, 2 the ADAT recovered-clock PLL, 3 the AES3 recovered-clock PLL, 4 and 5 auxiliary inputs the drivers never select. The divisor runs against four times the rate family, 176400 or 192000 Hz (inferred): the PROM's 0x40000405 on select 1 gives 192000 / 6 = 32000, which its comment calls 32 kHz."
 
 [registers.clockgen_master_0.fields]
 source = { bits = [2, 0], grade = "established", enum = "clockgen_source", doc = "Master clock select." }
@@ -579,16 +613,16 @@ offset = 0xb8
 access = "w"
 width = 32
 grade = "unknown"
-from = "IRIX 6.5.30 IP30 rad_dd.o rad_start_subsys .text 0xa00"
-doc = "Written once at start on every board mode with a 32-bit mask of all ones except bits 30 and 29. Purpose unknown."
+from = "IRIX source register headers for this ASIC (name); IRIX 6.5.30 IP30 rad_dd.o rad_start_subsys .text 0xa00"
+doc = "MPLL0 lock control. Written once at start on every board mode with a 32-bit mask of all ones except bits 30 and 29. The fields are undecoded."
 
 [registers.config_bc]
 offset = 0xbc
 access = "w"
 width = 32
 grade = "unknown"
-from = "IRIX 6.5.30 IP30 rad_dd.o rad_start_subsys .text 0xa08"
-doc = "Written with the same all-ones-but-bits-30:29 mask as config_b8, immediately after it. Purpose unknown."
+from = "IRIX source register headers for this ASIC (name); IRIX 6.5.30 IP30 rad_dd.o rad_start_subsys .text 0xa08"
+doc = "MPLL1 lock control. Written with the same all-ones-but-bits-30:29 mask as config_b8, immediately after it. The fields are undecoded."
 
 # ---------------------------------------------------------------- descriptor RAM
 [registers.desc_lo]
@@ -827,8 +861,8 @@ offset = 0x504
 access = "rw"
 width = 32
 grade = "established"
-from = "IRIX 6.5.30 IP30 rad_dd.o rad_start_status_dma .text 0x3140-0x3168; rad_one_shot_status"
-doc = "Status ring limit and wrap: the driver writes 0x78 minus slot count times 0x80, and 0xfffffffc for one shot. Field layout undecoded."
+from = "IRIX 6.5.30 IP30 rad_dd.o rad_start_status_dma .text 0x3140-0x3168, rad_one_shot_status; IRIX source vendor bring-up diagnostic for this ASIC (programs status DMA with a standard descriptor)"
+doc = "Control word of the status ring's descriptor, in the DESC_WORD layout: 0x78 minus slot count times 0x80 is a count of -n 128-byte units linking to entry 15; 0xfffffffc, the one-shot value, is one unit, next entry 15, end of descriptor set."
 
 [registers.status_hi]
 offset = 0x528
@@ -846,8 +880,8 @@ width = 64
 count = 15
 stride = 8
 grade = "established"
-from = "IRIX 6.5.30 IP30 rad_dd.o subcode writers at .text 0x826c-0x83d8 (AES3 out) and 0x83d8-0x8454 (ADAT out)"
-doc = "ADAT output subcode buffer A: 15 doublewords written with 64-bit stores. Physical packing is unknown. The ADAT-output writer also clears one doubleword inside these ranges that belongs to the neighbouring buffer; do not infer a cross-buffer effect from that."
+from = "IRIX source register headers for this ASIC (word layout); IRIX 6.5.30 IP30 rad_dd.o subcode writers .text 0x83d8-0x8454"
+doc = "ADAT output subcode buffer A. Four user-bit streams U0 to U3, six 32-bit words each, in order from the base (0x1000 to 0x105f); the rest of the window is unused. The driver writes 15 doublewords, running into the unused space. Bit order within a word is unknown."
 
 [registers.adat_out_subcode_b]
 offset = 0x1080
@@ -856,8 +890,8 @@ width = 64
 count = 15
 stride = 8
 grade = "established"
-from = "IRIX 6.5.30 IP30 rad_dd.o subcode writers at .text 0x826c-0x83d8 (AES3 out) and 0x83d8-0x8454 (ADAT out)"
-doc = "ADAT output subcode buffer B: 15 doublewords written with 64-bit stores. Physical packing is unknown. The ADAT-output writer also clears one doubleword inside these ranges that belongs to the neighbouring buffer; do not infer a cross-buffer effect from that."
+from = "IRIX source register headers for this ASIC (word layout); IRIX 6.5.30 IP30 rad_dd.o subcode writers .text 0x83d8-0x8454"
+doc = "ADAT output subcode buffer B. Four user-bit streams U0 to U3, six 32-bit words each, in order from the base (0x1080 to 0x10df); the rest of the window is unused. The driver writes 15 doublewords, running into the unused space. Bit order within a word is unknown."
 
 [registers.aes_out_subcode_a]
 offset = 0x1100
@@ -866,8 +900,8 @@ width = 64
 count = 16
 stride = 8
 grade = "established"
-from = "IRIX 6.5.30 IP30 rad_dd.o subcode writers at .text 0x826c-0x83d8 (AES3 out) and 0x83d8-0x8454 (ADAT out)"
-doc = "AES3 output subcode buffer A: 16 doublewords written with 64-bit stores. Physical packing is unknown. The ADAT-output writer also clears one doubleword inside these ranges that belongs to the neighbouring buffer; do not infer a cross-buffer effect from that."
+from = "IRIX source register headers for this ASIC (word layout); IRIX 6.5.30 IP30 rad_dd.o subcode writers .text 0x826c-0x83d8"
+doc = "AES3 output subcode buffer A. Six 32-bit words each for left user, left channel-status, left validity, right user, right channel-status and the first two words of right validity, from 0x1100; the other four right-validity words are in the extra registers of buffer A. Bit order within a word is unknown."
 
 [registers.aes_out_subcode_b]
 offset = 0x1180
@@ -876,8 +910,8 @@ width = 64
 count = 16
 stride = 8
 grade = "established"
-from = "IRIX 6.5.30 IP30 rad_dd.o subcode writers at .text 0x826c-0x83d8 (AES3 out) and 0x83d8-0x8454 (ADAT out)"
-doc = "AES3 output subcode buffer B: 16 doublewords written with 64-bit stores. Physical packing is unknown. The ADAT-output writer also clears one doubleword inside these ranges that belongs to the neighbouring buffer; do not infer a cross-buffer effect from that."
+from = "IRIX source register headers for this ASIC (word layout); IRIX 6.5.30 IP30 rad_dd.o subcode writers .text 0x826c-0x83d8"
+doc = "AES3 output subcode buffer B. Six 32-bit words each for left user, left channel-status, left validity, right user, right channel-status and the first two words of right validity, from 0x1180; the other four right-validity words are in the extra registers of buffer B. Bit order within a word is unknown."
 
 [registers.aes_out_subcode_extra_a]
 offset = 0x1200
@@ -886,8 +920,8 @@ width = 64
 count = 2
 stride = 8
 grade = "established"
-from = "IRIX 6.5.30 IP30 rad_dd.o subcode writers at .text 0x826c-0x83d8 (AES3 out) and 0x83d8-0x8454 (ADAT out)"
-doc = "extra AES3 subcode doublewords of buffer A: 2 doublewords written with 64-bit stores. Physical packing is unknown. The ADAT-output writer also clears one doubleword inside these ranges that belongs to the neighbouring buffer; do not infer a cross-buffer effect from that."
+from = "IRIX source register headers for this ASIC (word layout); IRIX 6.5.30 IP30 rad_dd.o subcode writers .text 0x826c-0x83d8"
+doc = "Right-channel validity words 2 to 5 of AES3 output subcode buffer A."
 
 [registers.aes_out_subcode_extra_b]
 offset = 0x1210
@@ -896,6 +930,6 @@ width = 64
 count = 2
 stride = 8
 grade = "established"
-from = "IRIX 6.5.30 IP30 rad_dd.o subcode writers at .text 0x826c-0x83d8 (AES3 out) and 0x83d8-0x8454 (ADAT out)"
-doc = "extra AES3 subcode doublewords of buffer B: 2 doublewords written with 64-bit stores. Physical packing is unknown. The ADAT-output writer also clears one doubleword inside these ranges that belongs to the neighbouring buffer; do not infer a cross-buffer effect from that."
+from = "IRIX source register headers for this ASIC (word layout); IRIX 6.5.30 IP30 rad_dd.o subcode writers .text 0x826c-0x83d8"
+doc = "Right-channel validity words 2 to 5 of AES3 output subcode buffer B."
 

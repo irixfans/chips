@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 546e81a538dddfd7c06e35357548e5cfa7882fd742c3a50062a6ed4b7832fb59 */
+/* input sha256 c24d13f370540aca52138382f194b59c815ac29706b32b8fd3feba6832d4010a */
 /* SGI RAD digital audio ASIC (PCI 10a9:0005) register contract */
 #ifndef RAD1_GEN_H
 #define RAD1_GEN_H
@@ -25,6 +25,8 @@
 #define RAD1_CLOCKGEN_SOURCE_XTAL_48K                1 /* established */
 #define RAD1_CLOCKGEN_SOURCE_ADAT_RECOVERED          2 /* established */
 #define RAD1_CLOCKGEN_SOURCE_AES_RECOVERED           3 /* established */
+#define RAD1_CLOCKGEN_SOURCE_AUX_0                   4 /* established */
+#define RAD1_CLOCKGEN_SOURCE_AUX_1                   5 /* established */
 
 /* enum status_pointer_slot */
 #define RAD1_STATUS_POINTER_SLOT_ADAT_IN             0 /* established */
@@ -224,11 +226,13 @@
 /*
  * Free-running counter that the driver reads for timestamps and a liveness
  * check: two reads 10 microseconds apart must differ by at least 3. No write to
- * it exists. The tick period is inferred to be about 1 microsecond (the driver
- * scales by 800 or 960 ns); the reset routine that runs on the PCI audio board
- * stores 960 ns (UST_TICK_NS_FIXED) or a period computed from the Bedrock
- * register, and the choice is unknown. Reset value, wrap, and read side effects
- * are unknown. On board mode 7 it runs from reset with no enable write.
+ * it exists. The driver scales it by 800 ns or 960 ns (inferred to be the tick
+ * period): the MediaIO reset routine uses 800 ns on Origin 2000 and Onyx2 and
+ * 960 ns on an Origin 200 whose counter does not restart on a 4/0 write; the
+ * PCI board path stores 960 ns (UST_TICK_NS_FIXED) or a period computed from
+ * the Bedrock register. Reset value, wrap, and read side effects are unknown.
+ * No enable write is made on board mode 7; the reset routine writes 4 then 0 to
+ * 0x40 there.
  */
 /* ust_counter: r32, reset unknown */
 #define RAD1_UST_COUNTER_OFFSET                      0x30u /* established */
@@ -237,22 +241,29 @@
 #define RAD1_UST_COUNTER_COUNT_INPLACE (RAD1_UST_COUNTER_COUNT_MASK << RAD1_UST_COUNTER_COUNT_SHIFT)
 
 /*
- * Receiver and video-reference status. The driver reads it only through the
- * status slot copy. The bits are undecoded: the status-slot mirror is
- * established, the register's role is inferred, and the sync-present polarity
- * is unknown.
+ * GPIO status: receiver and video-reference inputs. The driver reads it only
+ * through the status slot copy. The vendor DMA test waits for per-stream bits
+ * of this word to clear (0 analog output, 1 AES3 out, 2 ADAT out, 3 analog in,
+ * 5 AES3 in, 7 ADAT in), which reads as per-stream busy (inferred). The other
+ * bits and the sync-present polarity are unknown.
  */
 /* sync_status: r32, reset unknown */
 #define RAD1_SYNC_STATUS_OFFSET                      0x34u /* inferred */
 
 /*
- * Receiver and video-event status. The shipped driver reads it only through its
- * status-slot copy (STATUS_FLAGS); Linux names the register but never reads it.
- * That the slot word is the mirror of this register follows the driver's slot
- * rule (inferred; the rule is established for registers 0x04 to 0x34).
+ * Chip status 1. The shipped driver reads it only through its status-slot copy
+ * (STATUS_FLAGS); Linux names the register but never reads it. The vendor PLL
+ * test polls bit 2 (ADAT recovered-clock PLL not locked) and bit 5 (AES3 PLL
+ * not locked) until clear.
  */
 /* chip_status1: r32, reset unknown */
 #define RAD1_CHIP_STATUS1_OFFSET                     0x38u /* inferred */
+#define RAD1_CHIP_STATUS1_AES_PLL_UNLOCKED_SHIFT     5 /* established */
+#define RAD1_CHIP_STATUS1_AES_PLL_UNLOCKED_MASK      0x1u
+#define RAD1_CHIP_STATUS1_AES_PLL_UNLOCKED_INPLACE (RAD1_CHIP_STATUS1_AES_PLL_UNLOCKED_MASK << RAD1_CHIP_STATUS1_AES_PLL_UNLOCKED_SHIFT)
+#define RAD1_CHIP_STATUS1_ADAT_PLL_UNLOCKED_SHIFT    2 /* established */
+#define RAD1_CHIP_STATUS1_ADAT_PLL_UNLOCKED_MASK     0x1u
+#define RAD1_CHIP_STATUS1_ADAT_PLL_UNLOCKED_INPLACE (RAD1_CHIP_STATUS1_ADAT_PLL_UNLOCKED_MASK << RAD1_CHIP_STATUS1_ADAT_PLL_UNLOCKED_SHIFT)
 
 /*
  * AES3 input status. Bits 26:24 are the received sample-rate code, the same
@@ -269,11 +280,13 @@
 #define RAD1_CHIP_STATUS0_AES_RATE_CODE_INPLACE (RAD1_CHIP_STATUS0_AES_RATE_CODE_MASK << RAD1_CHIP_STATUS0_AES_RATE_CODE_SHIFT)
 
 /*
- * Controls the counter on the Octane board. The bit meanings, whether the
- * writes are pulses, and whether the counter resets are unknown. On the PCI
- * audio board (mode 13) the reset routine writes 6 then 2 when the Bedrock flag
- * is set or the brick type is 55, 56, 57, 69 or 81, and 4 then 0 otherwise (see
- * devices/rad1/facts-outside-registers.md).
+ * UST clock control for the counter at 0x30. Octane (mode 12): the driver
+ * writes 0x0e then 0x0a to enable and 0x02 to disable. MediaIO and the PCI
+ * board (modes 7 and 13): the reset routine writes 4 then 0, which restarts the
+ * count (inferred: on Origin 200 the driver writes 4, 0, waits 10 us and
+ * expects the counter below 16), or 6 then 2 on the machines that run the
+ * counter at 960 ns (see devices/rad1/facts-outside-registers.md). The other
+ * bit meanings are unknown.
  */
 /* ust_control: w32, reset unknown */
 #define RAD1_UST_CONTROL_OFFSET                      0x40u /* inferred */
@@ -313,34 +326,50 @@
  */
 /* analog_in_ctrl: rw32, reset unknown */
 #define RAD1_ANALOG_IN_CTRL_OFFSET                   0x4cu /* established */
+#define RAD1_ANALOG_IN_CTRL_CLOCK_SELECT_SHIFT       29 /* established */
+#define RAD1_ANALOG_IN_CTRL_CLOCK_SELECT_MASK        0x7u
+#define RAD1_ANALOG_IN_CTRL_CLOCK_SELECT_INPLACE (RAD1_ANALOG_IN_CTRL_CLOCK_SELECT_MASK << RAD1_ANALOG_IN_CTRL_CLOCK_SELECT_SHIFT)
 #define RAD1_ANALOG_IN_CTRL_MUX_CLOCK_SHIFT          27 /* established */
 #define RAD1_ANALOG_IN_CTRL_MUX_CLOCK_MASK           0x1u
 #define RAD1_ANALOG_IN_CTRL_MUX_CLOCK_INPLACE (RAD1_ANALOG_IN_CTRL_MUX_CLOCK_MASK << RAD1_ANALOG_IN_CTRL_MUX_CLOCK_SHIFT)
+#define RAD1_ANALOG_IN_CTRL_LINE_MUX_SHIFT           25 /* inferred */
+#define RAD1_ANALOG_IN_CTRL_LINE_MUX_MASK            0x1u
+#define RAD1_ANALOG_IN_CTRL_LINE_MUX_INPLACE (RAD1_ANALOG_IN_CTRL_LINE_MUX_MASK << RAD1_ANALOG_IN_CTRL_LINE_MUX_SHIFT)
+#define RAD1_ANALOG_IN_CTRL_OUTPUT_ENABLE_SHIFT      24 /* inferred */
+#define RAD1_ANALOG_IN_CTRL_OUTPUT_ENABLE_MASK       0x1u
+#define RAD1_ANALOG_IN_CTRL_OUTPUT_ENABLE_INPLACE (RAD1_ANALOG_IN_CTRL_OUTPUT_ENABLE_MASK << RAD1_ANALOG_IN_CTRL_OUTPUT_ENABLE_SHIFT)
 #define RAD1_ANALOG_IN_CTRL_ENABLE_SHIFT             0 /* established */
 #define RAD1_ANALOG_IN_CTRL_ENABLE_MASK              0x1u
 #define RAD1_ANALOG_IN_CTRL_ENABLE_INPLACE (RAD1_ANALOG_IN_CTRL_ENABLE_MASK << RAD1_ANALOG_IN_CTRL_ENABLE_SHIFT)
 
 /*
- * ADAT output channel control. Start value 0x60000000 on modes 7 and 12; on
- * mode 13 the driver's conditional move leaves the value register as 0x20000000
- * (loaded just before for 0x58), so 0x20000000 is written there (established,
- * three driver builds agree). The shadow word is written whole; the driver
- * clears the enable at subsystem start.
+ * ADAT output channel control. Start value 0x60000000 (clock generator 3) on
+ * modes 7 and 12 and 0x20000000 (generator 1) on mode 13, which creates no
+ * analog generators, so the AES3 output gets generator 0 and the ADAT output
+ * generator 1 (established for the values, inferred for the generator
+ * assignment on 13). The shadow word is written whole; the driver clears the
+ * enable at subsystem start.
  */
 /* adat_out_ctrl: rw32, reset unknown */
 #define RAD1_ADAT_OUT_CTRL_OFFSET                    0x50u /* established */
+#define RAD1_ADAT_OUT_CTRL_CLOCK_SELECT_SHIFT        29 /* established */
+#define RAD1_ADAT_OUT_CTRL_CLOCK_SELECT_MASK         0x7u
+#define RAD1_ADAT_OUT_CTRL_CLOCK_SELECT_INPLACE (RAD1_ADAT_OUT_CTRL_CLOCK_SELECT_MASK << RAD1_ADAT_OUT_CTRL_CLOCK_SELECT_SHIFT)
 #define RAD1_ADAT_OUT_CTRL_ENABLE_SHIFT              0 /* established */
 #define RAD1_ADAT_OUT_CTRL_ENABLE_MASK               0x1u
 #define RAD1_ADAT_OUT_CTRL_ENABLE_INPLACE (RAD1_ADAT_OUT_CTRL_ENABLE_MASK << RAD1_ADAT_OUT_CTRL_ENABLE_SHIFT)
 
 /*
- * AES3 output channel control. Start value 0x40000000 on modes 7 and 12 and 0
- * on mode 13. The driver sets bits 2 and 3 as output metadata flags without
- * starting audio. Linux pairs 0x40000000 with clock generator 2. The shadow
- * word is written whole; the driver clears the enable at subsystem start.
+ * AES3 output channel control. Start value 0x40000000 (clock generator 2) on
+ * modes 7 and 12 and 0 (generator 0) on mode 13. The driver sets bits 2 and 3
+ * as output metadata flags without starting audio. The shadow word is written
+ * whole; the driver clears the enable at subsystem start.
  */
 /* aes_out_ctrl: rw32, reset unknown */
 #define RAD1_AES_OUT_CTRL_OFFSET                     0x54u /* established */
+#define RAD1_AES_OUT_CTRL_CLOCK_SELECT_SHIFT         29 /* established */
+#define RAD1_AES_OUT_CTRL_CLOCK_SELECT_MASK          0x7u
+#define RAD1_AES_OUT_CTRL_CLOCK_SELECT_INPLACE (RAD1_AES_OUT_CTRL_CLOCK_SELECT_MASK << RAD1_AES_OUT_CTRL_CLOCK_SELECT_SHIFT)
 #define RAD1_AES_OUT_CTRL_METADATA_FLAGS_SHIFT       2 /* inferred */
 #define RAD1_AES_OUT_CTRL_METADATA_FLAGS_MASK        0x3u
 #define RAD1_AES_OUT_CTRL_METADATA_FLAGS_INPLACE (RAD1_AES_OUT_CTRL_METADATA_FLAGS_MASK << RAD1_AES_OUT_CTRL_METADATA_FLAGS_SHIFT)
@@ -349,31 +378,33 @@
 #define RAD1_AES_OUT_CTRL_ENABLE_INPLACE (RAD1_AES_OUT_CTRL_ENABLE_MASK << RAD1_AES_OUT_CTRL_ENABLE_SHIFT)
 
 /*
- * Analog output channel control. Idle value 0x20000000, running 0x20000001.
- * Software treats bit 0 as the start and the Octane PROM as busy: it waits for
- * the bit to read clear after a one-shot transfer, so hardware clears it when
- * the last descriptor ends. A stop routine reads the register back twice after
- * clearing the enable.
+ * Analog output channel control. Idle value 0x20000000 (clock generator 1),
+ * running 0x20000001; the Octane PROM uses 0x40000000 (generator 2). Software
+ * treats bit 0 as the start and the Octane PROM as busy: it waits for the bit
+ * to read clear after a one-shot transfer, so hardware clears it when the last
+ * descriptor ends. A stop routine reads the register back twice after clearing
+ * the enable.
  */
 /* analog_out_ctrl: rw32, reset unknown */
 #define RAD1_ANALOG_OUT_CTRL_OFFSET                  0x58u /* established */
-#define RAD1_ANALOG_OUT_CTRL_CLOCK_GEN2_SHIFT        30 /* inferred */
-#define RAD1_ANALOG_OUT_CTRL_CLOCK_GEN2_MASK         0x1u
-#define RAD1_ANALOG_OUT_CTRL_CLOCK_GEN2_INPLACE (RAD1_ANALOG_OUT_CTRL_CLOCK_GEN2_MASK << RAD1_ANALOG_OUT_CTRL_CLOCK_GEN2_SHIFT)
-#define RAD1_ANALOG_OUT_CTRL_CLOCK_GEN1_SHIFT        29 /* inferred */
-#define RAD1_ANALOG_OUT_CTRL_CLOCK_GEN1_MASK         0x1u
-#define RAD1_ANALOG_OUT_CTRL_CLOCK_GEN1_INPLACE (RAD1_ANALOG_OUT_CTRL_CLOCK_GEN1_MASK << RAD1_ANALOG_OUT_CTRL_CLOCK_GEN1_SHIFT)
-#define RAD1_ANALOG_OUT_CTRL_LINE_MUX_SHIFT          25 /* unknown */
+#define RAD1_ANALOG_OUT_CTRL_CLOCK_SELECT_SHIFT      29 /* established */
+#define RAD1_ANALOG_OUT_CTRL_CLOCK_SELECT_MASK       0x7u
+#define RAD1_ANALOG_OUT_CTRL_CLOCK_SELECT_INPLACE (RAD1_ANALOG_OUT_CTRL_CLOCK_SELECT_MASK << RAD1_ANALOG_OUT_CTRL_CLOCK_SELECT_SHIFT)
+#define RAD1_ANALOG_OUT_CTRL_LINE_MUX_SHIFT          25 /* inferred */
 #define RAD1_ANALOG_OUT_CTRL_LINE_MUX_MASK           0x1u
 #define RAD1_ANALOG_OUT_CTRL_LINE_MUX_INPLACE (RAD1_ANALOG_OUT_CTRL_LINE_MUX_MASK << RAD1_ANALOG_OUT_CTRL_LINE_MUX_SHIFT)
+#define RAD1_ANALOG_OUT_CTRL_OUTPUT_ENABLE_SHIFT     24 /* inferred */
+#define RAD1_ANALOG_OUT_CTRL_OUTPUT_ENABLE_MASK      0x1u
+#define RAD1_ANALOG_OUT_CTRL_OUTPUT_ENABLE_INPLACE (RAD1_ANALOG_OUT_CTRL_OUTPUT_ENABLE_MASK << RAD1_ANALOG_OUT_CTRL_OUTPUT_ENABLE_SHIFT)
 #define RAD1_ANALOG_OUT_CTRL_ENABLE_SHIFT            0 /* established */
 #define RAD1_ANALOG_OUT_CTRL_ENABLE_MASK             0x1u
 #define RAD1_ANALOG_OUT_CTRL_ENABLE_INPLACE (RAD1_ANALOG_OUT_CTRL_ENABLE_MASK << RAD1_ANALOG_OUT_CTRL_ENABLE_SHIFT)
 
 /*
  * Starts and stops the status ring. One shot is 0x40001, continuous is the
- * interval field plus 0x40003, stop is 0x1fffc. Bit meanings beyond the grade
- * of each field are undecoded.
+ * interval field plus 0x40003, stop is 0x1fffc. The vendor diagnostic polls bit
+ * 0 until it reads clear after a one-shot transfer and uses bit 1 for a
+ * retriggering one; it starts one without bit 18.
  */
 /* status_ctrl: w32, reset unknown */
 #define RAD1_STATUS_CTRL_OFFSET                      0x5cu /* established */
@@ -391,41 +422,61 @@
 #define RAD1_STATUS_CTRL_START_INPLACE (RAD1_STATUS_CTRL_START_MASK << RAD1_STATUS_CTRL_START_SHIFT)
 
 /*
- * Output control shadow. Bring-up value 0x1500; halt ORs bit 8 on board modes 7
- * and 12 and writes nothing here on mode 13 (the halt routine tests the mode
- * before the store). A vendor PROM writes 0x480. Write-and-shadow: the drivers
- * never read it back.
+ * Miscellaneous output control shadow. Bring-up value 0x1500; halt ORs bit 8 on
+ * board modes 7 and 12 and writes nothing here on mode 13 (the halt routine
+ * tests the mode before the store). The Octane PROM writes 0x480 and the
+ * bring-up diagnostic 0x580, the PROM calling its value the default with the
+ * output mute left clear. Write-and-shadow: the drivers never read it back.
  */
 /* output_misc: w32, reset unknown */
 #define RAD1_OUTPUT_MISC_OFFSET                      0x70u /* inferred */
-#define RAD1_OUTPUT_MISC_MUTE_SHIFT                  8 /* inferred */
+#define RAD1_OUTPUT_MISC_DIGITAL_OUT_SELECT_SHIFT    9 /* inferred */
+#define RAD1_OUTPUT_MISC_DIGITAL_OUT_SELECT_MASK     0x1u
+#define RAD1_OUTPUT_MISC_DIGITAL_OUT_SELECT_INPLACE (RAD1_OUTPUT_MISC_DIGITAL_OUT_SELECT_MASK << RAD1_OUTPUT_MISC_DIGITAL_OUT_SELECT_SHIFT)
+#define RAD1_OUTPUT_MISC_MUTE_SHIFT                  8 /* established */
 #define RAD1_OUTPUT_MISC_MUTE_MASK                   0x1u
 #define RAD1_OUTPUT_MISC_MUTE_INPLACE (RAD1_OUTPUT_MISC_MUTE_MASK << RAD1_OUTPUT_MISC_MUTE_SHIFT)
+#define RAD1_OUTPUT_MISC_IN_MUTE_RESET_SHIFT         7 /* inferred */
+#define RAD1_OUTPUT_MISC_IN_MUTE_RESET_MASK          0x1u
+#define RAD1_OUTPUT_MISC_IN_MUTE_RESET_INPLACE (RAD1_OUTPUT_MISC_IN_MUTE_RESET_MASK << RAD1_OUTPUT_MISC_IN_MUTE_RESET_SHIFT)
 #define RAD1_OUTPUT_MISC_SUBCODE_ENABLE_SHIFT        6 /* inferred */
 #define RAD1_OUTPUT_MISC_SUBCODE_ENABLE_MASK         0x1u
 #define RAD1_OUTPUT_MISC_SUBCODE_ENABLE_INPLACE (RAD1_OUTPUT_MISC_SUBCODE_ENABLE_MASK << RAD1_OUTPUT_MISC_SUBCODE_ENABLE_SHIFT)
+#define RAD1_OUTPUT_MISC_RAM_TEST_SHIFT              5 /* established */
+#define RAD1_OUTPUT_MISC_RAM_TEST_MASK               0x1u
+#define RAD1_OUTPUT_MISC_RAM_TEST_INPLACE (RAD1_OUTPUT_MISC_RAM_TEST_MASK << RAD1_OUTPUT_MISC_RAM_TEST_SHIFT)
 
 /*
- * Written 0x08000010 once at start on every board mode. Linux writes the same
- * value and names the register the PCI hold-off; the name is the only hint to
- * its purpose, so the purpose stays unknown. The Linux value was taken from a
- * run of the IRIX driver, so the agreement is not independent.
+ * PCI hold-off and retry timer. Written 0x08000010 once at start on every board
+ * mode: retry timer 64, hold-off 16 in the Octane PROM's reading. The bring-up
+ * diagnostic writes 0.
  */
 /* config_74: w32, reset unknown */
-#define RAD1_CONFIG_74_OFFSET                        0x74u /* unknown */
+#define RAD1_CONFIG_74_OFFSET                        0x74u /* established */
+#define RAD1_CONFIG_74_RETRY_TIMER_SHIFT             21 /* inferred */
+#define RAD1_CONFIG_74_RETRY_TIMER_MASK              0x7ffu
+#define RAD1_CONFIG_74_RETRY_TIMER_INPLACE (RAD1_CONFIG_74_RETRY_TIMER_MASK << RAD1_CONFIG_74_RETRY_TIMER_SHIFT)
+#define RAD1_CONFIG_74_HOLDOFF_SHIFT                 0 /* inferred */
+#define RAD1_CONFIG_74_HOLDOFF_MASK                  0xffu
+#define RAD1_CONFIG_74_HOLDOFF_INPLACE (RAD1_CONFIG_74_HOLDOFF_MASK << RAD1_CONFIG_74_HOLDOFF_SHIFT)
 
 /*
- * Written 0x00fac688 once at start on every board mode. Linux writes the same
- * value and names the register the PCI arbitration control (same caveat as
- * config_74); the purpose stays unknown.
+ * PCI arbitration control. Written 0x00fac688 once at start on every board
+ * mode; the Octane PROM calls it the default priority. The value reads as eight
+ * three-bit fields holding 0 to 7 in order (inferred), which would be an
+ * identity priority map.
  */
 /* config_78: w32, reset unknown */
-#define RAD1_CONFIG_78_OFFSET                        0x78u /* unknown */
+#define RAD1_CONFIG_78_OFFSET                        0x78u /* inferred */
 
 /*
- * On analog-capable boards: four gain bytes, each the driver's dB value plus
+ * On analog-capable boards: four gain bytes, each the driver's dB step plus
  * 0x48, with 0 meaning mute; the whole shadow is written on each change. Start
- * value 0xd6d6d6d6. On the PCI board (mode 13) the register instead carries the
+ * value 0xd6d6d6d6; the Octane PROM treats 192 (0xc0) as neutral. On the
+ * MediaIO card the bytes feed a Cirrus CS3310, whose datasheet (DS82PP4) gives
+ * gain = (code - 192) / 2 dB, 255 = +31.5 dB, 1 = -95.5 dB, 0 = mute (inferred
+ * to be what the register carries). Which part reads the bytes on Octane is
+ * unknown. On the PCI board (mode 13) the register instead carries the
  * video-clock mux word.
  */
 /* gain: w32, reset unknown */
@@ -444,19 +495,29 @@
 #define RAD1_GAIN_IN_LEFT_INPLACE (RAD1_GAIN_IN_LEFT_MASK << RAD1_GAIN_IN_LEFT_SHIFT)
 
 /*
- * Block reset and receiver control, written whole from a shadow. At start the
- * driver writes 0xffffffff, 0xffe3cffe, 0xffe3c0fe, 0xffe24070, then
- * 0xffe20000, with 1 ms delays in between, so a set bit is read as holding a
- * block in reset. Linux brackets each clock-generator load with 0xffe20000 |
- * (0x100 << n) before and 0xffe20000 after. Whole-register meaning is inferred;
- * the bits below are the ones the drivers name by use.
+ * Block reset and receiver control, written whole from a shadow. A set bit
+ * holds its block in reset and clearing it releases the block: the Octane PROM
+ * writes 0xfffffffe to leave everything in reset and then releases blocks one
+ * at a time, and Linux brackets each clock-generator load by setting and
+ * clearing that generator's bit. (One diagnostic comment says the opposite,
+ * against its own sequence.) At start the driver writes 0xffffffff, 0xffe3cffe,
+ * 0xffe3c0fe, 0xffe24070, then 0xffe20000, with 1 ms delays in between.
  */
 /* central_ctrl: w32, reset unknown */
-#define RAD1_CENTRAL_CTRL_OFFSET                     0x80u /* inferred */
-#define RAD1_CENTRAL_CTRL_ANALOG_OUT_IF_RESET_SHIFT  14 /* inferred */
+#define RAD1_CENTRAL_CTRL_OFFSET                     0x80u /* established */
+#define RAD1_CENTRAL_CTRL_EXT_ADC_RESET_SHIFT        15 /* established */
+#define RAD1_CENTRAL_CTRL_EXT_ADC_RESET_MASK         0x1u
+#define RAD1_CENTRAL_CTRL_EXT_ADC_RESET_INPLACE (RAD1_CENTRAL_CTRL_EXT_ADC_RESET_MASK << RAD1_CENTRAL_CTRL_EXT_ADC_RESET_SHIFT)
+#define RAD1_CENTRAL_CTRL_ANALOG_OUT_IF_RESET_SHIFT  14 /* established */
 #define RAD1_CENTRAL_CTRL_ANALOG_OUT_IF_RESET_MASK   0x1u
 #define RAD1_CENTRAL_CTRL_ANALOG_OUT_IF_RESET_INPLACE (RAD1_CENTRAL_CTRL_ANALOG_OUT_IF_RESET_MASK << RAD1_CENTRAL_CTRL_ANALOG_OUT_IF_RESET_SHIFT)
-#define RAD1_CENTRAL_CTRL_CLOCKGEN_RESET_SHIFT       8 /* inferred */
+#define RAD1_CENTRAL_CTRL_PI_DIVIDER_RESET_SHIFT     13 /* established */
+#define RAD1_CENTRAL_CTRL_PI_DIVIDER_RESET_MASK      0x1u
+#define RAD1_CENTRAL_CTRL_PI_DIVIDER_RESET_INPLACE (RAD1_CENTRAL_CTRL_PI_DIVIDER_RESET_MASK << RAD1_CENTRAL_CTRL_PI_DIVIDER_RESET_SHIFT)
+#define RAD1_CENTRAL_CTRL_CLOCK_DIVIDER_RESET_SHIFT  12 /* established */
+#define RAD1_CENTRAL_CTRL_CLOCK_DIVIDER_RESET_MASK   0x1u
+#define RAD1_CENTRAL_CTRL_CLOCK_DIVIDER_RESET_INPLACE (RAD1_CENTRAL_CTRL_CLOCK_DIVIDER_RESET_MASK << RAD1_CENTRAL_CTRL_CLOCK_DIVIDER_RESET_SHIFT)
+#define RAD1_CENTRAL_CTRL_CLOCKGEN_RESET_SHIFT       8 /* established */
 #define RAD1_CENTRAL_CTRL_CLOCKGEN_RESET_MASK        0xfu
 #define RAD1_CENTRAL_CTRL_CLOCKGEN_RESET_INPLACE (RAD1_CENTRAL_CTRL_CLOCKGEN_RESET_MASK << RAD1_CENTRAL_CTRL_CLOCKGEN_RESET_SHIFT)
 #define RAD1_CENTRAL_CTRL_ADAT_RX_RESYNC_SHIFT       7 /* inferred */
@@ -465,6 +526,15 @@
 #define RAD1_CENTRAL_CTRL_ADAT_RX_ENABLE_SHIFT       6 /* inferred */
 #define RAD1_CENTRAL_CTRL_ADAT_RX_ENABLE_MASK        0x1u
 #define RAD1_CENTRAL_CTRL_ADAT_RX_ENABLE_INPLACE (RAD1_CENTRAL_CTRL_ADAT_RX_ENABLE_MASK << RAD1_CENTRAL_CTRL_ADAT_RX_ENABLE_SHIFT)
+#define RAD1_CENTRAL_CTRL_INT_ADC_RESET_SHIFT        4 /* established */
+#define RAD1_CENTRAL_CTRL_INT_ADC_RESET_MASK         0x1u
+#define RAD1_CENTRAL_CTRL_INT_ADC_RESET_INPLACE (RAD1_CENTRAL_CTRL_INT_ADC_RESET_MASK << RAD1_CENTRAL_CTRL_INT_ADC_RESET_SHIFT)
+#define RAD1_CENTRAL_CTRL_AES_TX_RESET_SHIFT         2 /* established */
+#define RAD1_CENTRAL_CTRL_AES_TX_RESET_MASK          0x1u
+#define RAD1_CENTRAL_CTRL_AES_TX_RESET_INPLACE (RAD1_CENTRAL_CTRL_AES_TX_RESET_MASK << RAD1_CENTRAL_CTRL_AES_TX_RESET_SHIFT)
+#define RAD1_CENTRAL_CTRL_INT_DAC_RESET_SHIFT        1 /* established */
+#define RAD1_CENTRAL_CTRL_INT_DAC_RESET_MASK         0x1u
+#define RAD1_CENTRAL_CTRL_INT_DAC_RESET_INPLACE (RAD1_CENTRAL_CTRL_INT_DAC_RESET_MASK << RAD1_CENTRAL_CTRL_INT_DAC_RESET_SHIFT)
 
 /*
  * Written 0 at start on board modes 7 and 13; skipped on mode 12. Purpose
@@ -474,14 +544,14 @@
 #define RAD1_MODE_84_OFFSET                          0x84u /* unknown */
 
 /*
- * General-purpose output 1. On the Octane board a vendor PROM treats it as the
+ * General-purpose output 1. On the Octane board the PROM treats it as the
  * analog-output relay: 3 releases the mute and 2 applies it; halt writes 2 then
  * 0 on board mode 12 only (not on 7 or 13). On the MediaIO card the mux routine
  * writes 2 then 3 after its 16 shifted bits, which latches the word into the
- * clock-selection logic (the latch strobe; effect inferred). It has no effect
- * on any DMA channel as far as the sources show. On the PCI audio board (mode
- * 13) a second reading of the shipped drivers finds 0 written here at start,
- * which the reading above does not cover.
+ * clock-selection logic (effect inferred). It has no effect on any DMA channel
+ * as far as the sources show. On the PCI audio board (mode 13) a second reading
+ * of the shipped drivers finds 0 written here at start, which the reading above
+ * does not cover.
  */
 /* gpio_relay: w32, reset unknown */
 #define RAD1_GPIO_RELAY_OFFSET                       0x88u /* inferred */
@@ -533,9 +603,9 @@
  * 0x4ac8, 0xa38, 0x7234, 0x7300). Two sd stores also use this offset: 0x19e4 in
  * rad_create_ifs, into a software structure (inferred), and 0x2140 in
  * rad_create_subcodes, onto the stack. Bring-up value 0x02000001 loads no
- * generator (bit 25 is set in such words; meaning unknown). Linux writes flag
- * bits 10:9 as 0x600 or 0x200 and the Octane PROM 0x400; their effect is
- * unknown.
+ * generator: the diagnostic calls bit 25 the converter load and bits 4:0 its
+ * range select. Linux writes flag bits 10:9 as 0x600 or 0x200 and the Octane
+ * PROM 0x400; their effect is unknown.
  */
 /* clockgen_load: w32, reset unknown */
 #define RAD1_CLOCKGEN_LOAD_OFFSET                    0xa0u /* established */
@@ -567,9 +637,12 @@
  * generator n). Three bits: the select number of the master clock object the
  * generator is attached to. Linux uses only 0 and 1, which it calls the 176.4
  * kHz and 192 kHz masters; the IRIX driver's master objects carry the select
- * numbers in the enum clockgen_source. The IRIX driver also stores a factor of
- * 4 in every master object next to the select, read (inferred) as the generator
- * input running at four times the object's rate.
+ * numbers in the enum clockgen_source. Select 0 is the 44.1 kHz oscillator, 1
+ * the 48 kHz oscillator, 2 the ADAT recovered-clock PLL, 3 the AES3
+ * recovered-clock PLL, 4 and 5 auxiliary inputs the drivers never select. The
+ * divisor runs against four times the rate family, 176400 or 192000 Hz
+ * (inferred): the PROM's 0x40000405 on select 1 gives 192000 / 6 = 32000, which
+ * its comment calls 32 kHz.
  */
 /* clockgen_master_3: w32, reset unknown */
 #define RAD1_CLOCKGEN_MASTER_3_OFFSET                0xa8u /* established */
@@ -582,9 +655,12 @@
  * generator n). Three bits: the select number of the master clock object the
  * generator is attached to. Linux uses only 0 and 1, which it calls the 176.4
  * kHz and 192 kHz masters; the IRIX driver's master objects carry the select
- * numbers in the enum clockgen_source. The IRIX driver also stores a factor of
- * 4 in every master object next to the select, read (inferred) as the generator
- * input running at four times the object's rate.
+ * numbers in the enum clockgen_source. Select 0 is the 44.1 kHz oscillator, 1
+ * the 48 kHz oscillator, 2 the ADAT recovered-clock PLL, 3 the AES3
+ * recovered-clock PLL, 4 and 5 auxiliary inputs the drivers never select. The
+ * divisor runs against four times the rate family, 176400 or 192000 Hz
+ * (inferred): the PROM's 0x40000405 on select 1 gives 192000 / 6 = 32000, which
+ * its comment calls 32 kHz.
  */
 /* clockgen_master_2: w32, reset unknown */
 #define RAD1_CLOCKGEN_MASTER_2_OFFSET                0xacu /* established */
@@ -597,9 +673,12 @@
  * generator n). Three bits: the select number of the master clock object the
  * generator is attached to. Linux uses only 0 and 1, which it calls the 176.4
  * kHz and 192 kHz masters; the IRIX driver's master objects carry the select
- * numbers in the enum clockgen_source. The IRIX driver also stores a factor of
- * 4 in every master object next to the select, read (inferred) as the generator
- * input running at four times the object's rate.
+ * numbers in the enum clockgen_source. Select 0 is the 44.1 kHz oscillator, 1
+ * the 48 kHz oscillator, 2 the ADAT recovered-clock PLL, 3 the AES3
+ * recovered-clock PLL, 4 and 5 auxiliary inputs the drivers never select. The
+ * divisor runs against four times the rate family, 176400 or 192000 Hz
+ * (inferred): the PROM's 0x40000405 on select 1 gives 192000 / 6 = 32000, which
+ * its comment calls 32 kHz.
  */
 /* clockgen_master_1: w32, reset unknown */
 #define RAD1_CLOCKGEN_MASTER_1_OFFSET                0xb0u /* established */
@@ -612,9 +691,12 @@
  * generator n). Three bits: the select number of the master clock object the
  * generator is attached to. Linux uses only 0 and 1, which it calls the 176.4
  * kHz and 192 kHz masters; the IRIX driver's master objects carry the select
- * numbers in the enum clockgen_source. The IRIX driver also stores a factor of
- * 4 in every master object next to the select, read (inferred) as the generator
- * input running at four times the object's rate.
+ * numbers in the enum clockgen_source. Select 0 is the 44.1 kHz oscillator, 1
+ * the 48 kHz oscillator, 2 the ADAT recovered-clock PLL, 3 the AES3
+ * recovered-clock PLL, 4 and 5 auxiliary inputs the drivers never select. The
+ * divisor runs against four times the rate family, 176400 or 192000 Hz
+ * (inferred): the PROM's 0x40000405 on select 1 gives 192000 / 6 = 32000, which
+ * its comment calls 32 kHz.
  */
 /* clockgen_master_0: w32, reset unknown */
 #define RAD1_CLOCKGEN_MASTER_0_OFFSET                0xb4u /* established */
@@ -623,15 +705,15 @@
 #define RAD1_CLOCKGEN_MASTER_0_SOURCE_INPLACE (RAD1_CLOCKGEN_MASTER_0_SOURCE_MASK << RAD1_CLOCKGEN_MASTER_0_SOURCE_SHIFT)
 
 /*
- * Written once at start on every board mode with a 32-bit mask of all ones
- * except bits 30 and 29. Purpose unknown.
+ * MPLL0 lock control. Written once at start on every board mode with a 32-bit
+ * mask of all ones except bits 30 and 29. The fields are undecoded.
  */
 /* config_b8: w32, reset unknown */
 #define RAD1_CONFIG_B8_OFFSET                        0xb8u /* unknown */
 
 /*
- * Written with the same all-ones-but-bits-30:29 mask as config_b8, immediately
- * after it. Purpose unknown.
+ * MPLL1 lock control. Written with the same all-ones-but-bits-30:29 mask as
+ * config_b8, immediately after it. The fields are undecoded.
  */
 /* config_bc: w32, reset unknown */
 #define RAD1_CONFIG_BC_OFFSET                        0xbcu /* unknown */
@@ -811,8 +893,10 @@
 #define RAD1_STATUS_LO_OFFSET                        0x500u /* established */
 
 /*
- * Status ring limit and wrap: the driver writes 0x78 minus slot count times
- * 0x80, and 0xfffffffc for one shot. Field layout undecoded.
+ * Control word of the status ring's descriptor, in the DESC_WORD layout: 0x78
+ * minus slot count times 0x80 is a count of -n 128-byte units linking to entry
+ * 15; 0xfffffffc, the one-shot value, is one unit, next entry 15, end of
+ * descriptor set.
  */
 /* status_limit: rw32, reset unknown */
 #define RAD1_STATUS_LIMIT_OFFSET                     0x504u /* established */
@@ -872,10 +956,10 @@
 #define RAD1_STATUS_HI_OFFSET                        0x528u /* established */
 
 /*
- * ADAT output subcode buffer A: 15 doublewords written with 64-bit stores.
- * Physical packing is unknown. The ADAT-output writer also clears one
- * doubleword inside these ranges that belongs to the neighbouring buffer; do
- * not infer a cross-buffer effect from that.
+ * ADAT output subcode buffer A. Four user-bit streams U0 to U3, six 32-bit
+ * words each, in order from the base (0x1000 to 0x105f); the rest of the window
+ * is unused. The driver writes 15 doublewords, running into the unused space.
+ * Bit order within a word is unknown.
  */
 /* adat_out_subcode_a: rw64, reset unknown */
 #define RAD1_ADAT_OUT_SUBCODE_A_OFFSET               0x1000u /* established */
@@ -883,10 +967,10 @@
 #define RAD1_ADAT_OUT_SUBCODE_A_STRIDE               8
 
 /*
- * ADAT output subcode buffer B: 15 doublewords written with 64-bit stores.
- * Physical packing is unknown. The ADAT-output writer also clears one
- * doubleword inside these ranges that belongs to the neighbouring buffer; do
- * not infer a cross-buffer effect from that.
+ * ADAT output subcode buffer B. Four user-bit streams U0 to U3, six 32-bit
+ * words each, in order from the base (0x1080 to 0x10df); the rest of the window
+ * is unused. The driver writes 15 doublewords, running into the unused space.
+ * Bit order within a word is unknown.
  */
 /* adat_out_subcode_b: rw64, reset unknown */
 #define RAD1_ADAT_OUT_SUBCODE_B_OFFSET               0x1080u /* established */
@@ -894,10 +978,10 @@
 #define RAD1_ADAT_OUT_SUBCODE_B_STRIDE               8
 
 /*
- * AES3 output subcode buffer A: 16 doublewords written with 64-bit stores.
- * Physical packing is unknown. The ADAT-output writer also clears one
- * doubleword inside these ranges that belongs to the neighbouring buffer; do
- * not infer a cross-buffer effect from that.
+ * AES3 output subcode buffer A. Six 32-bit words each for left user, left
+ * channel-status, left validity, right user, right channel-status and the first
+ * two words of right validity, from 0x1100; the other four right-validity words
+ * are in the extra registers of buffer A. Bit order within a word is unknown.
  */
 /* aes_out_subcode_a: rw64, reset unknown */
 #define RAD1_AES_OUT_SUBCODE_A_OFFSET                0x1100u /* established */
@@ -905,10 +989,10 @@
 #define RAD1_AES_OUT_SUBCODE_A_STRIDE                8
 
 /*
- * AES3 output subcode buffer B: 16 doublewords written with 64-bit stores.
- * Physical packing is unknown. The ADAT-output writer also clears one
- * doubleword inside these ranges that belongs to the neighbouring buffer; do
- * not infer a cross-buffer effect from that.
+ * AES3 output subcode buffer B. Six 32-bit words each for left user, left
+ * channel-status, left validity, right user, right channel-status and the first
+ * two words of right validity, from 0x1180; the other four right-validity words
+ * are in the extra registers of buffer B. Bit order within a word is unknown.
  */
 /* aes_out_subcode_b: rw64, reset unknown */
 #define RAD1_AES_OUT_SUBCODE_B_OFFSET                0x1180u /* established */
@@ -916,10 +1000,7 @@
 #define RAD1_AES_OUT_SUBCODE_B_STRIDE                8
 
 /*
- * extra AES3 subcode doublewords of buffer A: 2 doublewords written with 64-bit
- * stores. Physical packing is unknown. The ADAT-output writer also clears one
- * doubleword inside these ranges that belongs to the neighbouring buffer; do
- * not infer a cross-buffer effect from that.
+ * Right-channel validity words 2 to 5 of AES3 output subcode buffer A.
  */
 /* aes_out_subcode_extra_a: rw64, reset unknown */
 #define RAD1_AES_OUT_SUBCODE_EXTRA_A_OFFSET          0x1200u /* established */
@@ -927,10 +1008,7 @@
 #define RAD1_AES_OUT_SUBCODE_EXTRA_A_STRIDE          8
 
 /*
- * extra AES3 subcode doublewords of buffer B: 2 doublewords written with 64-bit
- * stores. Physical packing is unknown. The ADAT-output writer also clears one
- * doubleword inside these ranges that belongs to the neighbouring buffer; do
- * not infer a cross-buffer effect from that.
+ * Right-channel validity words 2 to 5 of AES3 output subcode buffer B.
  */
 /* aes_out_subcode_extra_b: rw64, reset unknown */
 #define RAD1_AES_OUT_SUBCODE_EXTRA_B_OFFSET          0x1210u /* established */

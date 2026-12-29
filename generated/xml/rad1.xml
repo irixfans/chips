@@ -2,7 +2,7 @@
 <!-- generated from devices/rad1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 546e81a538dddfd7c06e35357548e5cfa7882fd742c3a50062a6ed4b7832fb59 -->
+<!-- input sha256 c24d13f370540aca52138382f194b59c815ac29706b32b8fd3feba6832d4010a -->
 <genxml unit="rad1" prefix="RAD1" title="SGI RAD digital audio ASIC (PCI 10a9:0005) register contract">
   <doc>Register file of the RAD audio ASIC seen on the Octane base board (PCI revision 0xc0) and on the Onyx2 and Origin 2000 MediaIO card (revision 0x70). Offsets are in PCI BAR0, which the shipped driver maps as 0x2000 bytes. The shipped drivers touch the chip only with aligned 32-bit accesses, except the subcode buffers (64-bit). Grades say how the layout was derived from software; none of it is a silicon measurement, and reset values are unknown unless stated. Board variants are called modes after the PCI revision's high nibble: 7 for MediaIO, 12 (0xc) for the Octane base board, 13 (0xd) for the PCI audio board; the three modes write a different subset of the registers at start. Interrupts: the shipped drivers connect no data or status interrupt (they poll a completion word in host memory and read position registers), and register only a PCI error handler. Whether the silicon can raise one is unknown. DMA: a descriptor RAM of 12-byte entries, a per-channel working descriptor, and a host-memory status ring that mirrors the position registers; see the DMA items below.</doc>
   <enum name="channel_type">
@@ -20,6 +20,8 @@
     <value name="xtal_48k" value="1" grade="established"/>
     <value name="adat_recovered" value="2" grade="established"/>
     <value name="aes_recovered" value="3" grade="established"/>
+    <value name="aux_0" value="4" grade="established"/>
+    <value name="aux_1" value="5" grade="established"/>
   </enum>
   <enum name="status_pointer_slot">
     <value name="adat_in" value="0" grade="established"/>
@@ -89,21 +91,23 @@
     <field name="ust_latch" start="0" size="18" type="uint" grade="inferred"/>
   </struct>
   <struct name="UST_COUNTER" size="4" grade="established" register="yes" offset="0x30" access="r" reset="unknown">
-    <doc>Free-running counter that the driver reads for timestamps and a liveness check: two reads 10 microseconds apart must differ by at least 3. No write to it exists. The tick period is inferred to be about 1 microsecond (the driver scales by 800 or 960 ns); the reset routine that runs on the PCI audio board stores 960 ns (UST_TICK_NS_FIXED) or a period computed from the Bedrock register, and the choice is unknown. Reset value, wrap, and read side effects are unknown. On board mode 7 it runs from reset with no enable write.</doc>
+    <doc>Free-running counter that the driver reads for timestamps and a liveness check: two reads 10 microseconds apart must differ by at least 3. No write to it exists. The driver scales it by 800 ns or 960 ns (inferred to be the tick period): the MediaIO reset routine uses 800 ns on Origin 2000 and Onyx2 and 960 ns on an Origin 200 whose counter does not restart on a 4/0 write; the PCI board path stores 960 ns (UST_TICK_NS_FIXED) or a period computed from the Bedrock register. Reset value, wrap, and read side effects are unknown. No enable write is made on board mode 7; the reset routine writes 4 then 0 to 0x40 there.</doc>
     <field name="count" start="0" size="32" type="uint" grade="inferred"/>
   </struct>
   <struct name="SYNC_STATUS" size="4" grade="inferred" register="yes" offset="0x34" access="r" reset="unknown">
-    <doc>Receiver and video-reference status. The driver reads it only through the status slot copy. The bits are undecoded: the status-slot mirror is established, the register's role is inferred, and the sync-present polarity is unknown.</doc>
+    <doc>GPIO status: receiver and video-reference inputs. The driver reads it only through the status slot copy. The vendor DMA test waits for per-stream bits of this word to clear (0 analog output, 1 AES3 out, 2 ADAT out, 3 analog in, 5 AES3 in, 7 ADAT in), which reads as per-stream busy (inferred). The other bits and the sync-present polarity are unknown.</doc>
   </struct>
   <struct name="CHIP_STATUS1" size="4" grade="inferred" register="yes" offset="0x38" access="r" reset="unknown">
-    <doc>Receiver and video-event status. The shipped driver reads it only through its status-slot copy (STATUS_FLAGS); Linux names the register but never reads it. That the slot word is the mirror of this register follows the driver's slot rule (inferred; the rule is established for registers 0x04 to 0x34).</doc>
+    <doc>Chip status 1. The shipped driver reads it only through its status-slot copy (STATUS_FLAGS); Linux names the register but never reads it. The vendor PLL test polls bit 2 (ADAT recovered-clock PLL not locked) and bit 5 (AES3 PLL not locked) until clear.</doc>
+    <field name="aes_pll_unlocked" start="5" size="1" type="uint" grade="established"/>
+    <field name="adat_pll_unlocked" start="2" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="CHIP_STATUS0" size="4" grade="inferred" register="yes" offset="0x3c" access="r" reset="unknown">
     <doc>AES3 input status. Bits 26:24 are the received sample-rate code, the same field the shipped driver takes from the status slot (STATUS_DONE). Linux reads the register directly and decodes the code with an eight-entry table: 0 no lock (it keeps the last rate), 1 48000, 2 44100, 3 32000, 4 48000, 5 44100, 6 44056, 7 32000 Hz. The IRIX table in the shipped driver, decoded under STATUS_DONE, has the same entries 1 to 7.</doc>
     <field name="aes_rate_code" start="24" size="3" type="uint" grade="inferred"/>
   </struct>
   <struct name="UST_CONTROL" size="4" grade="inferred" register="yes" offset="0x40" access="w" reset="unknown">
-    <doc>Controls the counter on the Octane board. The bit meanings, whether the writes are pulses, and whether the counter resets are unknown. On the PCI audio board (mode 13) the reset routine writes 6 then 2 when the Bedrock flag is set or the brick type is 55, 56, 57, 69 or 81, and 4 then 0 otherwise (see devices/rad1/facts-outside-registers.md).</doc>
+    <doc>UST clock control for the counter at 0x30. Octane (mode 12): the driver writes 0x0e then 0x0a to enable and 0x02 to disable. MediaIO and the PCI board (modes 7 and 13): the reset routine writes 4 then 0, which restarts the count (inferred: on Origin 200 the driver writes 4, 0, waits 10 us and expects the counter below 16), or 6 then 2 on the machines that run the counter at 960 ns (see devices/rad1/facts-outside-registers.md). The other bit meanings are unknown.</doc>
   </struct>
   <struct name="ADAT_IN_CTRL" size="4" grade="established" register="yes" offset="0x44" access="rw" reset="unknown">
     <doc>ADAT input channel control. Start value 0xa0000008 is written unconditionally; the other bits are undecoded. The shadow word is written whole; the driver clears the enable at subsystem start.</doc>
@@ -117,32 +121,44 @@
   </struct>
   <struct name="ANALOG_IN_CTRL" size="4" grade="established" register="yes" offset="0x4c" access="rw" reset="unknown">
     <doc>Analog input channel control. Start value is 0x03000000 on board mode 12 and 0x05000000 on modes 7 and 13. On mode 7 bit 27 is also the serial clock of the video-clock mux interface: the driver clears it and sets it once per shifted bit, preserving the enable bit.</doc>
+    <field name="clock_select" start="29" size="3" type="uint" grade="established"/>
     <field name="mux_clock" start="27" size="1" type="uint" grade="established"/>
+    <field name="line_mux" start="25" size="1" type="uint" grade="inferred"/>
+    <field name="output_enable" start="24" size="1" type="uint" grade="inferred"/>
     <field name="enable" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="ADAT_OUT_CTRL" size="4" grade="established" register="yes" offset="0x50" access="rw" reset="unknown">
-    <doc>ADAT output channel control. Start value 0x60000000 on modes 7 and 12; on mode 13 the driver's conditional move leaves the value register as 0x20000000 (loaded just before for 0x58), so 0x20000000 is written there (established, three driver builds agree). The shadow word is written whole; the driver clears the enable at subsystem start.</doc>
+    <doc>ADAT output channel control. Start value 0x60000000 (clock generator 3) on modes 7 and 12 and 0x20000000 (generator 1) on mode 13, which creates no analog generators, so the AES3 output gets generator 0 and the ADAT output generator 1 (established for the values, inferred for the generator assignment on 13). The shadow word is written whole; the driver clears the enable at subsystem start.</doc>
+    <field name="clock_select" start="29" size="3" type="uint" grade="established"/>
     <field name="enable" start="0" size="1" type="uint" grade="established"/>
+    <test value="0x60000000" kind="vector">
+      <expect field="enable" value="0"/>
+      <expect field="clock_select" value="3"/>
+    </test>
   </struct>
   <struct name="AES_OUT_CTRL" size="4" grade="established" register="yes" offset="0x54" access="rw" reset="unknown">
-    <doc>AES3 output channel control. Start value 0x40000000 on modes 7 and 12 and 0 on mode 13. The driver sets bits 2 and 3 as output metadata flags without starting audio. Linux pairs 0x40000000 with clock generator 2. The shadow word is written whole; the driver clears the enable at subsystem start.</doc>
+    <doc>AES3 output channel control. Start value 0x40000000 (clock generator 2) on modes 7 and 12 and 0 (generator 0) on mode 13. The driver sets bits 2 and 3 as output metadata flags without starting audio. The shadow word is written whole; the driver clears the enable at subsystem start.</doc>
+    <field name="clock_select" start="29" size="3" type="uint" grade="established"/>
     <field name="metadata_flags" start="2" size="2" type="uint" grade="inferred"/>
     <field name="enable" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="ANALOG_OUT_CTRL" size="4" grade="established" register="yes" offset="0x58" access="rw" reset="unknown">
-    <doc>Analog output channel control. Idle value 0x20000000, running 0x20000001. Software treats bit 0 as the start and the Octane PROM as busy: it waits for the bit to read clear after a one-shot transfer, so hardware clears it when the last descriptor ends. A stop routine reads the register back twice after clearing the enable.</doc>
-    <field name="clock_gen2" start="30" size="1" type="uint" grade="inferred"/>
-    <field name="clock_gen1" start="29" size="1" type="uint" grade="inferred"/>
-    <field name="line_mux" start="25" size="1" type="uint" grade="unknown"/>
+    <doc>Analog output channel control. Idle value 0x20000000 (clock generator 1), running 0x20000001; the Octane PROM uses 0x40000000 (generator 2). Software treats bit 0 as the start and the Octane PROM as busy: it waits for the bit to read clear after a one-shot transfer, so hardware clears it when the last descriptor ends. A stop routine reads the register back twice after clearing the enable.</doc>
+    <field name="clock_select" start="29" size="3" type="uint" grade="established"/>
+    <field name="line_mux" start="25" size="1" type="uint" grade="inferred"/>
+    <field name="output_enable" start="24" size="1" type="uint" grade="inferred"/>
     <field name="enable" start="0" size="1" type="uint" grade="established"/>
     <test value="0x20000001" kind="vector">
       <expect field="enable" value="1"/>
-      <expect field="clock_gen1" value="1"/>
-      <expect field="clock_gen2" value="0"/>
+      <expect field="clock_select" value="1"/>
+    </test>
+    <test value="0x40000000" kind="vector">
+      <expect field="enable" value="0"/>
+      <expect field="clock_select" value="2"/>
     </test>
   </struct>
   <struct name="STATUS_CTRL" size="4" grade="established" register="yes" offset="0x5c" access="w" reset="unknown">
-    <doc>Starts and stops the status ring. One shot is 0x40001, continuous is the interval field plus 0x40003, stop is 0x1fffc. Bit meanings beyond the grade of each field are undecoded.</doc>
+    <doc>Starts and stops the status ring. One shot is 0x40001, continuous is the interval field plus 0x40003, stop is 0x1fffc. The vendor diagnostic polls bit 0 until it reads clear after a one-shot transfer and uses bit 1 for a retriggering one; it starts one without bit 18.</doc>
     <field name="go" start="18" size="1" type="uint" grade="unknown"/>
     <field name="interval" start="2" size="15" type="uint" grade="inferred"/>
     <field name="continuous" start="1" size="1" type="uint" grade="inferred"/>
@@ -155,18 +171,27 @@
     </test>
   </struct>
   <struct name="OUTPUT_MISC" size="4" grade="inferred" register="yes" offset="0x70" access="w" reset="unknown">
-    <doc>Output control shadow. Bring-up value 0x1500; halt ORs bit 8 on board modes 7 and 12 and writes nothing here on mode 13 (the halt routine tests the mode before the store). A vendor PROM writes 0x480. Write-and-shadow: the drivers never read it back.</doc>
-    <field name="mute" start="8" size="1" type="uint" grade="inferred"/>
+    <doc>Miscellaneous output control shadow. Bring-up value 0x1500; halt ORs bit 8 on board modes 7 and 12 and writes nothing here on mode 13 (the halt routine tests the mode before the store). The Octane PROM writes 0x480 and the bring-up diagnostic 0x580, the PROM calling its value the default with the output mute left clear. Write-and-shadow: the drivers never read it back.</doc>
+    <field name="digital_out_select" start="9" size="1" type="uint" grade="inferred"/>
+    <field name="mute" start="8" size="1" type="uint" grade="established"/>
+    <field name="in_mute_reset" start="7" size="1" type="uint" grade="inferred"/>
     <field name="subcode_enable" start="6" size="1" type="uint" grade="inferred"/>
+    <field name="ram_test" start="5" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="CONFIG_74" size="4" grade="unknown" register="yes" offset="0x74" access="w" reset="unknown">
-    <doc>Written 0x08000010 once at start on every board mode. Linux writes the same value and names the register the PCI hold-off; the name is the only hint to its purpose, so the purpose stays unknown. The Linux value was taken from a run of the IRIX driver, so the agreement is not independent.</doc>
+  <struct name="CONFIG_74" size="4" grade="established" register="yes" offset="0x74" access="w" reset="unknown">
+    <doc>PCI hold-off and retry timer. Written 0x08000010 once at start on every board mode: retry timer 64, hold-off 16 in the Octane PROM's reading. The bring-up diagnostic writes 0.</doc>
+    <field name="retry_timer" start="21" size="11" type="uint" grade="inferred"/>
+    <field name="holdoff" start="0" size="8" type="uint" grade="inferred"/>
+    <test value="0x8000010" kind="vector">
+      <expect field="retry_timer" value="64"/>
+      <expect field="holdoff" value="16"/>
+    </test>
   </struct>
-  <struct name="CONFIG_78" size="4" grade="unknown" register="yes" offset="0x78" access="w" reset="unknown">
-    <doc>Written 0x00fac688 once at start on every board mode. Linux writes the same value and names the register the PCI arbitration control (same caveat as config_74); the purpose stays unknown.</doc>
+  <struct name="CONFIG_78" size="4" grade="inferred" register="yes" offset="0x78" access="w" reset="unknown">
+    <doc>PCI arbitration control. Written 0x00fac688 once at start on every board mode; the Octane PROM calls it the default priority. The value reads as eight three-bit fields holding 0 to 7 in order (inferred), which would be an identity priority map.</doc>
   </struct>
   <struct name="GAIN" size="4" grade="established" register="yes" offset="0x7c" access="w" reset="unknown">
-    <doc>On analog-capable boards: four gain bytes, each the driver's dB value plus 0x48, with 0 meaning mute; the whole shadow is written on each change. Start value 0xd6d6d6d6. On the PCI board (mode 13) the register instead carries the video-clock mux word.</doc>
+    <doc>On analog-capable boards: four gain bytes, each the driver's dB step plus 0x48, with 0 meaning mute; the whole shadow is written on each change. Start value 0xd6d6d6d6; the Octane PROM treats 192 (0xc0) as neutral. On the MediaIO card the bytes feed a Cirrus CS3310, whose datasheet (DS82PP4) gives gain = (code - 192) / 2 dB, 255 = +31.5 dB, 1 = -95.5 dB, 0 = mute (inferred to be what the register carries). Which part reads the bytes on Octane is unknown. On the PCI board (mode 13) the register instead carries the video-clock mux word.</doc>
     <field name="out_right" start="24" size="8" type="uint" grade="established"/>
     <field name="out_left" start="16" size="8" type="uint" grade="established"/>
     <field name="in_right" start="8" size="8" type="uint" grade="established"/>
@@ -178,12 +203,18 @@
       <expect field="out_right" value="214"/>
     </test>
   </struct>
-  <struct name="CENTRAL_CTRL" size="4" grade="inferred" register="yes" offset="0x80" access="w" reset="unknown">
-    <doc>Block reset and receiver control, written whole from a shadow. At start the driver writes 0xffffffff, 0xffe3cffe, 0xffe3c0fe, 0xffe24070, then 0xffe20000, with 1 ms delays in between, so a set bit is read as holding a block in reset. Linux brackets each clock-generator load with 0xffe20000 | (0x100 &lt;&lt; n) before and 0xffe20000 after. Whole-register meaning is inferred; the bits below are the ones the drivers name by use.</doc>
-    <field name="analog_out_if_reset" start="14" size="1" type="uint" grade="inferred"/>
-    <field name="clockgen_reset" start="8" size="4" type="uint" grade="inferred"/>
+  <struct name="CENTRAL_CTRL" size="4" grade="established" register="yes" offset="0x80" access="w" reset="unknown">
+    <doc>Block reset and receiver control, written whole from a shadow. A set bit holds its block in reset and clearing it releases the block: the Octane PROM writes 0xfffffffe to leave everything in reset and then releases blocks one at a time, and Linux brackets each clock-generator load by setting and clearing that generator's bit. (One diagnostic comment says the opposite, against its own sequence.) At start the driver writes 0xffffffff, 0xffe3cffe, 0xffe3c0fe, 0xffe24070, then 0xffe20000, with 1 ms delays in between.</doc>
+    <field name="ext_adc_reset" start="15" size="1" type="uint" grade="established"/>
+    <field name="analog_out_if_reset" start="14" size="1" type="uint" grade="established"/>
+    <field name="pi_divider_reset" start="13" size="1" type="uint" grade="established"/>
+    <field name="clock_divider_reset" start="12" size="1" type="uint" grade="established"/>
+    <field name="clockgen_reset" start="8" size="4" type="uint" grade="established"/>
     <field name="adat_rx_resync" start="7" size="1" type="uint" grade="inferred"/>
     <field name="adat_rx_enable" start="6" size="1" type="uint" grade="inferred"/>
+    <field name="int_adc_reset" start="4" size="1" type="uint" grade="established"/>
+    <field name="aes_tx_reset" start="2" size="1" type="uint" grade="established"/>
+    <field name="int_dac_reset" start="1" size="1" type="uint" grade="established"/>
     <test value="0xffe20000" kind="vector">
       <expect field="adat_rx_enable" value="0"/>
       <expect field="adat_rx_resync" value="0"/>
@@ -195,7 +226,7 @@
     <doc>Written 0 at start on board modes 7 and 13; skipped on mode 12. Purpose unknown.</doc>
   </struct>
   <struct name="GPIO_RELAY" size="4" grade="inferred" register="yes" offset="0x88" access="w" reset="unknown">
-    <doc>General-purpose output 1. On the Octane board a vendor PROM treats it as the analog-output relay: 3 releases the mute and 2 applies it; halt writes 2 then 0 on board mode 12 only (not on 7 or 13). On the MediaIO card the mux routine writes 2 then 3 after its 16 shifted bits, which latches the word into the clock-selection logic (the latch strobe; effect inferred). It has no effect on any DMA channel as far as the sources show. On the PCI audio board (mode 13) a second reading of the shipped drivers finds 0 written here at start, which the reading above does not cover.</doc>
+    <doc>General-purpose output 1. On the Octane board the PROM treats it as the analog-output relay: 3 releases the mute and 2 applies it; halt writes 2 then 0 on board mode 12 only (not on 7 or 13). On the MediaIO card the mux routine writes 2 then 3 after its 16 shifted bits, which latches the word into the clock-selection logic (effect inferred). It has no effect on any DMA channel as far as the sources show. On the PCI audio board (mode 13) a second reading of the shipped drivers finds 0 written here at start, which the reading above does not cover.</doc>
     <field name="bit1" start="1" size="1" type="uint" grade="inferred"/>
     <field name="bit0" start="0" size="1" type="uint" grade="inferred"/>
     <test value="0x2" kind="vector">
@@ -224,7 +255,7 @@
     <doc>Analog-output level or mode. Written 2 on board modes 7 and 12, 0 on mode 13, and 2 or 3 when the output's interface parameter selects it. What the settings select is unknown.</doc>
   </struct>
   <struct name="CLOCKGEN_LOAD" size="4" grade="established" register="yes" offset="0xa0" access="w" reset="unknown">
-    <doc>Loads one clock generator: set select bit 28 + n and the integer divisor minus one in the low bits. Rate = master / (divisor + remainder / denominator), with the remainder in clockgen_frac. In the Octane driver build every store here that reaches the register block is a 32-bit sw (0x3c58, 0x4ac8, 0xa38, 0x7234, 0x7300). Two sd stores also use this offset: 0x19e4 in rad_create_ifs, into a software structure (inferred), and 0x2140 in rad_create_subcodes, onto the stack. Bring-up value 0x02000001 loads no generator (bit 25 is set in such words; meaning unknown). Linux writes flag bits 10:9 as 0x600 or 0x200 and the Octane PROM 0x400; their effect is unknown.</doc>
+    <doc>Loads one clock generator: set select bit 28 + n and the integer divisor minus one in the low bits. Rate = master / (divisor + remainder / denominator), with the remainder in clockgen_frac. In the Octane driver build every store here that reaches the register block is a 32-bit sw (0x3c58, 0x4ac8, 0xa38, 0x7234, 0x7300). Two sd stores also use this offset: 0x19e4 in rad_create_ifs, into a software structure (inferred), and 0x2140 in rad_create_subcodes, onto the stack. Bring-up value 0x02000001 loads no generator: the diagnostic calls bit 25 the converter load and bits 4:0 its range select. Linux writes flag bits 10:9 as 0x600 or 0x200 and the Octane PROM 0x400; their effect is unknown.</doc>
     <field name="select" start="28" size="4" type="uint" grade="established"/>
     <field name="flags" start="9" size="2" type="uint" grade="unknown"/>
     <field name="divisor_minus_1" start="0" size="8" type="uint" grade="established"/>
@@ -244,26 +275,26 @@
     </test>
   </struct>
   <struct name="CLOCKGEN_MASTER_3" size="4" grade="established" register="yes" offset="0xa8" access="w" reset="unknown">
-    <doc>Master clock select of clock generator 3 (the offset is 0xb4 - 4 * n for generator n). Three bits: the select number of the master clock object the generator is attached to. Linux uses only 0 and 1, which it calls the 176.4 kHz and 192 kHz masters; the IRIX driver's master objects carry the select numbers in the enum clockgen_source. The IRIX driver also stores a factor of 4 in every master object next to the select, read (inferred) as the generator input running at four times the object's rate.</doc>
+    <doc>Master clock select of clock generator 3 (the offset is 0xb4 - 4 * n for generator n). Three bits: the select number of the master clock object the generator is attached to. Linux uses only 0 and 1, which it calls the 176.4 kHz and 192 kHz masters; the IRIX driver's master objects carry the select numbers in the enum clockgen_source. Select 0 is the 44.1 kHz oscillator, 1 the 48 kHz oscillator, 2 the ADAT recovered-clock PLL, 3 the AES3 recovered-clock PLL, 4 and 5 auxiliary inputs the drivers never select. The divisor runs against four times the rate family, 176400 or 192000 Hz (inferred): the PROM's 0x40000405 on select 1 gives 192000 / 6 = 32000, which its comment calls 32 kHz.</doc>
     <field name="source" start="0" size="3" type="clockgen_source" grade="established"/>
   </struct>
   <struct name="CLOCKGEN_MASTER_2" size="4" grade="established" register="yes" offset="0xac" access="w" reset="unknown">
-    <doc>Master clock select of clock generator 2 (the offset is 0xb4 - 4 * n for generator n). Three bits: the select number of the master clock object the generator is attached to. Linux uses only 0 and 1, which it calls the 176.4 kHz and 192 kHz masters; the IRIX driver's master objects carry the select numbers in the enum clockgen_source. The IRIX driver also stores a factor of 4 in every master object next to the select, read (inferred) as the generator input running at four times the object's rate.</doc>
+    <doc>Master clock select of clock generator 2 (the offset is 0xb4 - 4 * n for generator n). Three bits: the select number of the master clock object the generator is attached to. Linux uses only 0 and 1, which it calls the 176.4 kHz and 192 kHz masters; the IRIX driver's master objects carry the select numbers in the enum clockgen_source. Select 0 is the 44.1 kHz oscillator, 1 the 48 kHz oscillator, 2 the ADAT recovered-clock PLL, 3 the AES3 recovered-clock PLL, 4 and 5 auxiliary inputs the drivers never select. The divisor runs against four times the rate family, 176400 or 192000 Hz (inferred): the PROM's 0x40000405 on select 1 gives 192000 / 6 = 32000, which its comment calls 32 kHz.</doc>
     <field name="source" start="0" size="3" type="clockgen_source" grade="established"/>
   </struct>
   <struct name="CLOCKGEN_MASTER_1" size="4" grade="established" register="yes" offset="0xb0" access="w" reset="unknown">
-    <doc>Master clock select of clock generator 1 (the offset is 0xb4 - 4 * n for generator n). Three bits: the select number of the master clock object the generator is attached to. Linux uses only 0 and 1, which it calls the 176.4 kHz and 192 kHz masters; the IRIX driver's master objects carry the select numbers in the enum clockgen_source. The IRIX driver also stores a factor of 4 in every master object next to the select, read (inferred) as the generator input running at four times the object's rate.</doc>
+    <doc>Master clock select of clock generator 1 (the offset is 0xb4 - 4 * n for generator n). Three bits: the select number of the master clock object the generator is attached to. Linux uses only 0 and 1, which it calls the 176.4 kHz and 192 kHz masters; the IRIX driver's master objects carry the select numbers in the enum clockgen_source. Select 0 is the 44.1 kHz oscillator, 1 the 48 kHz oscillator, 2 the ADAT recovered-clock PLL, 3 the AES3 recovered-clock PLL, 4 and 5 auxiliary inputs the drivers never select. The divisor runs against four times the rate family, 176400 or 192000 Hz (inferred): the PROM's 0x40000405 on select 1 gives 192000 / 6 = 32000, which its comment calls 32 kHz.</doc>
     <field name="source" start="0" size="3" type="clockgen_source" grade="established"/>
   </struct>
   <struct name="CLOCKGEN_MASTER_0" size="4" grade="established" register="yes" offset="0xb4" access="w" reset="unknown">
-    <doc>Master clock select of clock generator 0 (the offset is 0xb4 - 4 * n for generator n). Three bits: the select number of the master clock object the generator is attached to. Linux uses only 0 and 1, which it calls the 176.4 kHz and 192 kHz masters; the IRIX driver's master objects carry the select numbers in the enum clockgen_source. The IRIX driver also stores a factor of 4 in every master object next to the select, read (inferred) as the generator input running at four times the object's rate.</doc>
+    <doc>Master clock select of clock generator 0 (the offset is 0xb4 - 4 * n for generator n). Three bits: the select number of the master clock object the generator is attached to. Linux uses only 0 and 1, which it calls the 176.4 kHz and 192 kHz masters; the IRIX driver's master objects carry the select numbers in the enum clockgen_source. Select 0 is the 44.1 kHz oscillator, 1 the 48 kHz oscillator, 2 the ADAT recovered-clock PLL, 3 the AES3 recovered-clock PLL, 4 and 5 auxiliary inputs the drivers never select. The divisor runs against four times the rate family, 176400 or 192000 Hz (inferred): the PROM's 0x40000405 on select 1 gives 192000 / 6 = 32000, which its comment calls 32 kHz.</doc>
     <field name="source" start="0" size="3" type="clockgen_source" grade="established"/>
   </struct>
   <struct name="CONFIG_B8" size="4" grade="unknown" register="yes" offset="0xb8" access="w" reset="unknown">
-    <doc>Written once at start on every board mode with a 32-bit mask of all ones except bits 30 and 29. Purpose unknown.</doc>
+    <doc>MPLL0 lock control. Written once at start on every board mode with a 32-bit mask of all ones except bits 30 and 29. The fields are undecoded.</doc>
   </struct>
   <struct name="CONFIG_BC" size="4" grade="unknown" register="yes" offset="0xbc" access="w" reset="unknown">
-    <doc>Written with the same all-ones-but-bits-30:29 mask as config_b8, immediately after it. Purpose unknown.</doc>
+    <doc>MPLL1 lock control. Written with the same all-ones-but-bits-30:29 mask as config_b8, immediately after it. The fields are undecoded.</doc>
   </struct>
   <struct name="DESC_LO" size="4" grade="established" register="yes" offset="0x400" access="rw" count="16" stride="12" reset="unknown">
     <doc>Descriptor RAM, low 32 bits of the buffer's PCI address of each entry; 16 entries of 12 bytes from 0x400 (lowest address, highest address, control). Entry n of data channel type n holds the descriptor the channel's working registers link to for the next lap; the status ring's descriptor is inferred to be entry 15. Whether the RAM is shared by every channel's engine, and what a write to a live entry does, are unknown: no shipped software does it.</doc>
@@ -326,7 +357,7 @@
     <doc>Status ring, base PCI address low. A one-shot transfer uses the same registers with the limit set to 0xfffffffc.</doc>
   </struct>
   <struct name="STATUS_LIMIT" size="4" grade="established" register="yes" offset="0x504" access="rw" reset="unknown">
-    <doc>Status ring limit and wrap: the driver writes 0x78 minus slot count times 0x80, and 0xfffffffc for one shot. Field layout undecoded.</doc>
+    <doc>Control word of the status ring's descriptor, in the DESC_WORD layout: 0x78 minus slot count times 0x80 is a count of -n 128-byte units linking to entry 15; 0xfffffffc, the one-shot value, is one unit, next entry 15, end of descriptor set.</doc>
   </struct>
   <struct name="WORK_ADAT_IN_HI" size="4" grade="established" register="yes" offset="0x508" access="rw" reset="unknown">
     <doc>Working descriptor of channel type 4 (adat_in), address high.</doc>
@@ -356,22 +387,22 @@
     <doc>Status ring, base PCI address high.</doc>
   </struct>
   <struct name="ADAT_OUT_SUBCODE_A" size="8" grade="established" register="yes" offset="0x1000" access="rw" count="15" stride="8" reset="unknown">
-    <doc>ADAT output subcode buffer A: 15 doublewords written with 64-bit stores. Physical packing is unknown. The ADAT-output writer also clears one doubleword inside these ranges that belongs to the neighbouring buffer; do not infer a cross-buffer effect from that.</doc>
+    <doc>ADAT output subcode buffer A. Four user-bit streams U0 to U3, six 32-bit words each, in order from the base (0x1000 to 0x105f); the rest of the window is unused. The driver writes 15 doublewords, running into the unused space. Bit order within a word is unknown.</doc>
   </struct>
   <struct name="ADAT_OUT_SUBCODE_B" size="8" grade="established" register="yes" offset="0x1080" access="rw" count="15" stride="8" reset="unknown">
-    <doc>ADAT output subcode buffer B: 15 doublewords written with 64-bit stores. Physical packing is unknown. The ADAT-output writer also clears one doubleword inside these ranges that belongs to the neighbouring buffer; do not infer a cross-buffer effect from that.</doc>
+    <doc>ADAT output subcode buffer B. Four user-bit streams U0 to U3, six 32-bit words each, in order from the base (0x1080 to 0x10df); the rest of the window is unused. The driver writes 15 doublewords, running into the unused space. Bit order within a word is unknown.</doc>
   </struct>
   <struct name="AES_OUT_SUBCODE_A" size="8" grade="established" register="yes" offset="0x1100" access="rw" count="16" stride="8" reset="unknown">
-    <doc>AES3 output subcode buffer A: 16 doublewords written with 64-bit stores. Physical packing is unknown. The ADAT-output writer also clears one doubleword inside these ranges that belongs to the neighbouring buffer; do not infer a cross-buffer effect from that.</doc>
+    <doc>AES3 output subcode buffer A. Six 32-bit words each for left user, left channel-status, left validity, right user, right channel-status and the first two words of right validity, from 0x1100; the other four right-validity words are in the extra registers of buffer A. Bit order within a word is unknown.</doc>
   </struct>
   <struct name="AES_OUT_SUBCODE_B" size="8" grade="established" register="yes" offset="0x1180" access="rw" count="16" stride="8" reset="unknown">
-    <doc>AES3 output subcode buffer B: 16 doublewords written with 64-bit stores. Physical packing is unknown. The ADAT-output writer also clears one doubleword inside these ranges that belongs to the neighbouring buffer; do not infer a cross-buffer effect from that.</doc>
+    <doc>AES3 output subcode buffer B. Six 32-bit words each for left user, left channel-status, left validity, right user, right channel-status and the first two words of right validity, from 0x1180; the other four right-validity words are in the extra registers of buffer B. Bit order within a word is unknown.</doc>
   </struct>
   <struct name="AES_OUT_SUBCODE_EXTRA_A" size="8" grade="established" register="yes" offset="0x1200" access="rw" count="2" stride="8" reset="unknown">
-    <doc>extra AES3 subcode doublewords of buffer A: 2 doublewords written with 64-bit stores. Physical packing is unknown. The ADAT-output writer also clears one doubleword inside these ranges that belongs to the neighbouring buffer; do not infer a cross-buffer effect from that.</doc>
+    <doc>Right-channel validity words 2 to 5 of AES3 output subcode buffer A.</doc>
   </struct>
   <struct name="AES_OUT_SUBCODE_EXTRA_B" size="8" grade="established" register="yes" offset="0x1210" access="rw" count="2" stride="8" reset="unknown">
-    <doc>extra AES3 subcode doublewords of buffer B: 2 doublewords written with 64-bit stores. Physical packing is unknown. The ADAT-output writer also clears one doubleword inside these ranges that belongs to the neighbouring buffer; do not infer a cross-buffer effect from that.</doc>
+    <doc>Right-channel validity words 2 to 5 of AES3 output subcode buffer B.</doc>
   </struct>
   <struct name="DESC_WORD" size="4" grade="inferred">
     <doc>Control word of a descriptor, in the RAM entry and in the working descriptor of a channel. The driver builds it as ((tag &amp; 0xf) &lt;&lt; 3) + (-length_units &lt;&lt; 7), so bits 2:0 are zero in every driver-written word.</doc>

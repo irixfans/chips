@@ -1,7 +1,7 @@
 // @generated from devices/rad1/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 546e81a538dddfd7c06e35357548e5cfa7882fd742c3a50062a6ed4b7832fb59
+// input sha256 c24d13f370540aca52138382f194b59c815ac29706b32b8fd3feba6832d4010a
 // SGI RAD digital audio ASIC (PCI 10a9:0005) register contract
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -63,12 +63,16 @@ pub mod enums {
         pub const XTAL_48K: u32 = 1; // established
         pub const ADAT_RECOVERED: u32 = 2; // established
         pub const AES_RECOVERED: u32 = 3; // established
+        pub const AUX_0: u32 = 4; // established
+        pub const AUX_1: u32 = 5; // established
         #[derive(Debug, Clone, Copy, PartialEq, Eq)]
         pub enum Value {
             Xtal44k1,
             Xtal48k,
             AdatRecovered,
             AesRecovered,
+            Aux0,
+            Aux1,
             Other(u32),
         }
         impl Value {
@@ -78,6 +82,8 @@ pub mod enums {
                     1 => Self::Xtal48k,
                     2 => Self::AdatRecovered,
                     3 => Self::AesRecovered,
+                    4 => Self::Aux0,
+                    5 => Self::Aux1,
                     _ => Self::Other(v),
                 }
             }
@@ -87,6 +93,8 @@ pub mod enums {
                     Self::Xtal48k => 1,
                     Self::AdatRecovered => 2,
                     Self::AesRecovered => 3,
+                    Self::Aux0 => 4,
+                    Self::Aux1 => 5,
                     Self::Other(v) => v,
                 }
             }
@@ -454,15 +462,35 @@ pub mod ust_counter {
         }
     }
 }
-/// Receiver and video-reference status. The driver reads it only through the status slot copy. The bits are undecoded: the status-slot mirror is establis (inferred)
+/// GPIO status: receiver and video-reference inputs. The driver reads it only through the status slot copy. The vendor DMA test waits for per-stream bits (inferred)
 pub mod sync_status {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x34;
 }
-/// Receiver and video-event status. The shipped driver reads it only through its status-slot copy (STATUS_FLAGS); Linux names the register but never read (inferred)
+/// Chip status 1. The shipped driver reads it only through its status-slot copy (STATUS_FLAGS); Linux names the register but never reads it. The vendor P (inferred)
 pub mod chip_status1 {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x38;
+    pub mod aes_pll_unlocked { // bits 5:5, established
+        pub const SHIFT: u32 = 5;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod adat_pll_unlocked { // bits 2:2, established
+        pub const SHIFT: u32 = 2;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
 }
 /// AES3 input status. Bits 26:24 are the received sample-rate code, the same field the shipped driver takes from the status slot (STATUS_DONE). Linux rea (inferred)
 pub mod chip_status0 {
@@ -479,7 +507,7 @@ pub mod chip_status0 {
         }
     }
 }
-/// Controls the counter on the Octane board. The bit meanings, whether the writes are pulses, and whether the counter resets are unknown. On the PCI audi (inferred)
+/// UST clock control for the counter at 0x30. Octane (mode 12): the driver writes 0x0e then 0x0a to enable and 0x02 to disable. MediaIO and the PCI board (inferred)
 pub mod ust_control {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x40;
@@ -538,6 +566,16 @@ pub mod aes_in_ctrl {
 pub mod analog_in_ctrl {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x4c;
+    pub mod clock_select { // bits 31:29, established
+        pub const SHIFT: u32 = 29;
+        pub const MASK: u32 = 0x7;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
     pub mod mux_clock { // bits 27:27, established
         pub const SHIFT: u32 = 27;
         pub const MASK: u32 = 0x1;
@@ -548,6 +586,26 @@ pub mod analog_in_ctrl {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
+    pub mod line_mux { // bits 25:25, inferred
+        pub const SHIFT: u32 = 25;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod output_enable { // bits 24:24, inferred
+        pub const SHIFT: u32 = 24;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
     pub mod enable { // bits 0:0, established
         pub const SHIFT: u32 = 0;
         pub const MASK: u32 = 0x1;
@@ -559,10 +617,20 @@ pub mod analog_in_ctrl {
         }
     }
 }
-/// ADAT output channel control. Start value 0x60000000 on modes 7 and 12; on mode 13 the driver's conditional move leaves the value register as 0x2000000 (established)
+/// ADAT output channel control. Start value 0x60000000 (clock generator 3) on modes 7 and 12 and 0x20000000 (generator 1) on mode 13, which creates no an (established)
 pub mod adat_out_ctrl {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x50;
+    pub mod clock_select { // bits 31:29, established
+        pub const SHIFT: u32 = 29;
+        pub const MASK: u32 = 0x7;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
     pub mod enable { // bits 0:0, established
         pub const SHIFT: u32 = 0;
         pub const MASK: u32 = 0x1;
@@ -574,10 +642,20 @@ pub mod adat_out_ctrl {
         }
     }
 }
-/// AES3 output channel control. Start value 0x40000000 on modes 7 and 12 and 0 on mode 13. The driver sets bits 2 and 3 as output metadata flags without  (established)
+/// AES3 output channel control. Start value 0x40000000 (clock generator 2) on modes 7 and 12 and 0 (generator 0) on mode 13. The driver sets bits 2 and 3 (established)
 pub mod aes_out_ctrl {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x54;
+    pub mod clock_select { // bits 31:29, established
+        pub const SHIFT: u32 = 29;
+        pub const MASK: u32 = 0x7;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
     pub mod metadata_flags { // bits 3:2, inferred
         pub const SHIFT: u32 = 2;
         pub const MASK: u32 = 0x3;
@@ -599,22 +677,22 @@ pub mod aes_out_ctrl {
         }
     }
 }
-/// Analog output channel control. Idle value 0x20000000, running 0x20000001. Software treats bit 0 as the start and the Octane PROM as busy: it waits for (established)
+/// Analog output channel control. Idle value 0x20000000 (clock generator 1), running 0x20000001; the Octane PROM uses 0x40000000 (generator 2). Software  (established)
 pub mod analog_out_ctrl {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x58;
-    pub mod clock_gen2 { // bits 30:30, inferred
-        pub const SHIFT: u32 = 30;
-        pub const MASK: u32 = 0x1;
-        pub const fn get(v: u32) -> u32 {
-            (v >> SHIFT) & MASK
-        }
-        pub const fn set(v: u32, x: u32) -> u32 {
-            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
-        }
-    }
-    pub mod clock_gen1 { // bits 29:29, inferred
+    pub mod clock_select { // bits 31:29, established
         pub const SHIFT: u32 = 29;
+        pub const MASK: u32 = 0x7;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod line_mux { // bits 25:25, inferred
+        pub const SHIFT: u32 = 25;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
             (v >> SHIFT) & MASK
@@ -623,8 +701,8 @@ pub mod analog_out_ctrl {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod line_mux { // bits 25:25, unknown
-        pub const SHIFT: u32 = 25;
+    pub mod output_enable { // bits 24:24, inferred
+        pub const SHIFT: u32 = 24;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
             (v >> SHIFT) & MASK
@@ -644,7 +722,7 @@ pub mod analog_out_ctrl {
         }
     }
 }
-/// Starts and stops the status ring. One shot is 0x40001, continuous is the interval field plus 0x40003, stop is 0x1fffc. Bit meanings beyond the grade o (established)
+/// Starts and stops the status ring. One shot is 0x40001, continuous is the interval field plus 0x40003, stop is 0x1fffc. The vendor diagnostic polls bit (established)
 pub mod status_ctrl {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x5c;
@@ -689,12 +767,32 @@ pub mod status_ctrl {
         }
     }
 }
-/// Output control shadow. Bring-up value 0x1500; halt ORs bit 8 on board modes 7 and 12 and writes nothing here on mode 13 (the halt routine tests the mo (inferred)
+/// Miscellaneous output control shadow. Bring-up value 0x1500; halt ORs bit 8 on board modes 7 and 12 and writes nothing here on mode 13 (the halt routin (inferred)
 pub mod output_misc {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x70;
-    pub mod mute { // bits 8:8, inferred
+    pub mod digital_out_select { // bits 9:9, inferred
+        pub const SHIFT: u32 = 9;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod mute { // bits 8:8, established
         pub const SHIFT: u32 = 8;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod in_mute_reset { // bits 7:7, inferred
+        pub const SHIFT: u32 = 7;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
             (v >> SHIFT) & MASK
@@ -713,18 +811,48 @@ pub mod output_misc {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
+    pub mod ram_test { // bits 5:5, established
+        pub const SHIFT: u32 = 5;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
 }
-/// Written 0x08000010 once at start on every board mode. Linux writes the same value and names the register the PCI hold-off; the name is the only hint t (unknown)
+/// PCI hold-off and retry timer. Written 0x08000010 once at start on every board mode: retry timer 64, hold-off 16 in the Octane PROM's reading. The brin (established)
 pub mod config_74 {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x74;
+    pub mod retry_timer { // bits 31:21, inferred
+        pub const SHIFT: u32 = 21;
+        pub const MASK: u32 = 0x7ff;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod holdoff { // bits 7:0, inferred
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u32 = 0xff;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
 }
-/// Written 0x00fac688 once at start on every board mode. Linux writes the same value and names the register the PCI arbitration control (same caveat as c (unknown)
+/// PCI arbitration control. Written 0x00fac688 once at start on every board mode; the Octane PROM calls it the default priority. The value reads as eight (inferred)
 pub mod config_78 {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x78;
 }
-/// On analog-capable boards: four gain bytes, each the driver's dB value plus 0x48, with 0 meaning mute; the whole shadow is written on each change. Star (established)
+/// On analog-capable boards: four gain bytes, each the driver's dB step plus 0x48, with 0 meaning mute; the whole shadow is written on each change. Start (established)
 pub mod gain {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x7c;
@@ -769,11 +897,21 @@ pub mod gain {
         }
     }
 }
-/// Block reset and receiver control, written whole from a shadow. At start the driver writes 0xffffffff, 0xffe3cffe, 0xffe3c0fe, 0xffe24070, then 0xffe20 (inferred)
+/// Block reset and receiver control, written whole from a shadow. A set bit holds its block in reset and clearing it releases the block: the Octane PROM  (established)
 pub mod central_ctrl {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x80;
-    pub mod analog_out_if_reset { // bits 14:14, inferred
+    pub mod ext_adc_reset { // bits 15:15, established
+        pub const SHIFT: u32 = 15;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod analog_out_if_reset { // bits 14:14, established
         pub const SHIFT: u32 = 14;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -783,7 +921,27 @@ pub mod central_ctrl {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod clockgen_reset { // bits 11:8, inferred
+    pub mod pi_divider_reset { // bits 13:13, established
+        pub const SHIFT: u32 = 13;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod clock_divider_reset { // bits 12:12, established
+        pub const SHIFT: u32 = 12;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod clockgen_reset { // bits 11:8, established
         pub const SHIFT: u32 = 8;
         pub const MASK: u32 = 0xf;
         pub const fn get(v: u32) -> u32 {
@@ -813,13 +971,43 @@ pub mod central_ctrl {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
+    pub mod int_adc_reset { // bits 4:4, established
+        pub const SHIFT: u32 = 4;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod aes_tx_reset { // bits 2:2, established
+        pub const SHIFT: u32 = 2;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod int_dac_reset { // bits 1:1, established
+        pub const SHIFT: u32 = 1;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
 }
 /// Written 0 at start on board modes 7 and 13; skipped on mode 12. Purpose unknown. (unknown)
 pub mod mode_84 {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x84;
 }
-/// General-purpose output 1. On the Octane board a vendor PROM treats it as the analog-output relay: 3 releases the mute and 2 applies it; halt writes 2  (inferred)
+/// General-purpose output 1. On the Octane board the PROM treats it as the analog-output relay: 3 releases the mute and 2 applies it; halt writes 2 then  (inferred)
 pub mod gpio_relay {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x88;
@@ -1002,12 +1190,12 @@ pub mod clockgen_master_0 {
         pub use super::super::enums::clockgen_source::Value;
     }
 }
-/// Written once at start on every board mode with a 32-bit mask of all ones except bits 30 and 29. Purpose unknown. (unknown)
+/// MPLL0 lock control. Written once at start on every board mode with a 32-bit mask of all ones except bits 30 and 29. The fields are undecoded. (unknown)
 pub mod config_b8 {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xb8;
 }
-/// Written with the same all-ones-but-bits-30:29 mask as config_b8, immediately after it. Purpose unknown. (unknown)
+/// MPLL1 lock control. Written with the same all-ones-but-bits-30:29 mask as config_b8, immediately after it. The fields are undecoded. (unknown)
 pub mod config_bc {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xbc;
@@ -1118,7 +1306,7 @@ pub mod status_lo {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x500;
 }
-/// Status ring limit and wrap: the driver writes 0x78 minus slot count times 0x80, and 0xfffffffc for one shot. Field layout undecoded. (established)
+/// Control word of the status ring's descriptor, in the DESC_WORD layout: 0x78 minus slot count times 0x80 is a count of -n 128-byte units linking to ent (established)
 pub mod status_limit {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x504;
@@ -1168,42 +1356,42 @@ pub mod status_hi {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x528;
 }
-/// ADAT output subcode buffer A: 15 doublewords written with 64-bit stores. Physical packing is unknown. The ADAT-output writer also clears one doublewor (established)
+/// ADAT output subcode buffer A. Four user-bit streams U0 to U3, six 32-bit words each, in order from the base (0x1000 to 0x105f); the rest of the window (established)
 pub mod adat_out_subcode_a {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x1000;
     pub const COUNT: u32 = 15;
     pub const STRIDE: u64 = 8;
 }
-/// ADAT output subcode buffer B: 15 doublewords written with 64-bit stores. Physical packing is unknown. The ADAT-output writer also clears one doublewor (established)
+/// ADAT output subcode buffer B. Four user-bit streams U0 to U3, six 32-bit words each, in order from the base (0x1080 to 0x10df); the rest of the window (established)
 pub mod adat_out_subcode_b {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x1080;
     pub const COUNT: u32 = 15;
     pub const STRIDE: u64 = 8;
 }
-/// AES3 output subcode buffer A: 16 doublewords written with 64-bit stores. Physical packing is unknown. The ADAT-output writer also clears one doublewor (established)
+/// AES3 output subcode buffer A. Six 32-bit words each for left user, left channel-status, left validity, right user, right channel-status and the first  (established)
 pub mod aes_out_subcode_a {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x1100;
     pub const COUNT: u32 = 16;
     pub const STRIDE: u64 = 8;
 }
-/// AES3 output subcode buffer B: 16 doublewords written with 64-bit stores. Physical packing is unknown. The ADAT-output writer also clears one doublewor (established)
+/// AES3 output subcode buffer B. Six 32-bit words each for left user, left channel-status, left validity, right user, right channel-status and the first  (established)
 pub mod aes_out_subcode_b {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x1180;
     pub const COUNT: u32 = 16;
     pub const STRIDE: u64 = 8;
 }
-/// extra AES3 subcode doublewords of buffer A: 2 doublewords written with 64-bit stores. Physical packing is unknown. The ADAT-output writer also clears  (established)
+/// Right-channel validity words 2 to 5 of AES3 output subcode buffer A. (established)
 pub mod aes_out_subcode_extra_a {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x1200;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 8;
 }
-/// extra AES3 subcode doublewords of buffer B: 2 doublewords written with 64-bit stores. Physical packing is unknown. The ADAT-output writer also clears  (established)
+/// Right-channel validity words 2 to 5 of AES3 output subcode buffer B. (established)
 pub mod aes_out_subcode_extra_b {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x1210;
@@ -1384,10 +1572,21 @@ mod tests {
     use super::*;
 
     #[test]
+    fn adat_out_ctrl_60000000() {
+        assert_eq!(adat_out_ctrl::enable::get(0x60000000), 0);
+        assert_eq!(adat_out_ctrl::clock_select::get(0x60000000), 3);
+    }
+
+    #[test]
     fn analog_out_ctrl_20000001() {
         assert_eq!(analog_out_ctrl::enable::get(0x20000001), 1);
-        assert_eq!(analog_out_ctrl::clock_gen1::get(0x20000001), 1);
-        assert_eq!(analog_out_ctrl::clock_gen2::get(0x20000001), 0);
+        assert_eq!(analog_out_ctrl::clock_select::get(0x20000001), 1);
+    }
+
+    #[test]
+    fn analog_out_ctrl_40000000() {
+        assert_eq!(analog_out_ctrl::enable::get(0x40000000), 0);
+        assert_eq!(analog_out_ctrl::clock_select::get(0x40000000), 2);
     }
 
     #[test]
@@ -1396,6 +1595,12 @@ mod tests {
         assert_eq!(status_ctrl::continuous::get(0x480ef), 1);
         assert_eq!(status_ctrl::interval::get(0x480ef), 8251);
         assert_eq!(status_ctrl::go::get(0x480ef), 1);
+    }
+
+    #[test]
+    fn config_74_8000010() {
+        assert_eq!(config_74::retry_timer::get(0x8000010), 64);
+        assert_eq!(config_74::holdoff::get(0x8000010), 16);
     }
 
     #[test]

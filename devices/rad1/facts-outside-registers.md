@@ -163,6 +163,44 @@ treats `0xa4` as present on every board and `0xac` as used on the other board mo
 PCI board's silicon implements `0xac`, and whether the analog boards respond at `0xa4`, is **unknown**; a read of both
 on each board type after reset settles it.
 
+### Clocks, resets and RAMs from the vendor headers, diagnostic and PROM
+
+These come from the IRIX source: register headers for this ASIC, the vendor bring-up diagnostic and the Octane PROM's
+boot-tune code. They show what software expects and are not silicon measurements.
+
+- **Stream clocks.** Bits 31:29 of each channel control register (`0x4c`, `0x50`, `0x54`, `0x58`) hold the number of
+  the clock generator that paces the channel (**established**). The analog input is on generator 0, analog output on 1,
+  AES3 output on 2 and ADAT output on 3; the Octane PROM puts the analog output on generator 2. Board 13 creates no
+  analog generators, so its AES3 output takes generator 0 and its ADAT output generator 1, which is why `0x50` starts
+  at `0x20000000` there (**inferred**).
+- **Rate.** The master select of generator n is at `0xb4 - 4n`: 0 and 1 are the 44.1 and 48 kHz oscillators, 2 and 3
+  the PLLs recovering the ADAT and AES3 clocks, 4 and 5 auxiliary inputs the drivers never select (**established**). The rate is the
+  family's four-times reference (176400 or 192000 Hz) over the divisor (**inferred**). The PROM's `0x40000405` on
+  select 1 gives 32000, which it calls 32 kHz; `0x40000403` gives 48000, and on select 0 it gives 44100.
+- **Resets.** A set bit of `0x80` holds its block in reset. The names are in [registers.md](registers.md): internal and
+  external converters, AES3 transmitter, the four generators and the two dividers (**established**). The PROM writes
+  `0xfffffffe`, leaves everything in reset and releases blocks one at a time. One diagnostic comment says 0 means reset,
+  against its own sequence.
+- **RAMs.** Bit 5 of `0x70` puts the chip in a test mode in which the internal RAMs can be read and written: transmit
+  data at `0x1400` (ADAT), `0x1600` (AES3) and `0x1700` (analog), receive data at `0x1c00`, `0x1e00` and `0x1f00`,
+  receive subcode at `0x1800` to `0x1a1f`, besides the descriptor RAM and working registers. The register space so runs
+  to at least `0x1fff` (**established** that the diagnostic uses these offsets).
+- **Lock and busy.** `0x38` bit 2 reads set while the ADAT PLL is unlocked and bit 5 while the AES3 PLL is
+  (**established**). Before stopping, the DMA test waits for per-stream bits of `0x34` to clear (0 analog output,
+  1 AES3 out, 2 ADAT out, 3 analog in, 5 AES3 in, 7 ADAT in), read through the status slot; these look like busy bits
+  (**inferred**).
+- **Status slot.** Slot `+0x00` to `+0x3f` mirrors the working registers `0x4c0` to `0x4fc`, which includes the words
+  the drivers never read (**established** by the status DMA diagnostic). Slot word n for n of 16 and up mirrors register
+  `(n - 16) * 4`, so `+0x74`, `+0x78` and `+0x7c` are images of `0x34`, `0x38` and `0x3c`; `+0x7c` reads `0x80000000`
+  after a one-shot (**inferred** that the completion bit is part of the `0x3c` image).
+- **Status descriptor.** `0x504` is an ordinary descriptor control word: `0x78 - n * 0x80` is n units of 128 bytes
+  linking to entry 15, and the one-shot `0xfffffffc` is one unit with next 15 and the end bit set. So entry 15 is the
+  status ring's descriptor (**established**).
+- **Subcode buffers.** ADAT output holds four user-bit streams of six words each. AES3 output holds six words each of
+  left user, channel status and validity, then right user, channel status and validity, the last with its final four
+  words apart at `0x1200` or `0x1210` (**established** at word level, bit order **unknown**). The two validity words the
+  `0x54` bits 2 and 3 test (offsets `0x28` and `0x70`) fall in the channel-status streams.
+
 ### A software write to a descriptor RAM entry while its channel runs
 
 **Unknown: whether the entry accepts the write, ignores it or is not shared with the running engine; settled by
@@ -228,7 +266,8 @@ emulator; the emulator reads show what IRIX did and what the driver code compute
   host channel, so IRIX writes left into the first word and right into the second (**established** for the ring IRIX
   writes). That the hardware DAC plays the first word as left is **inferred**. The generator object's `+0x1a0` read
   `0x0000ac44_00000000`, 44100 in 32.32 fixed point (what `kdsp_get_clockgen_params` returns for parameter `0x1000000d`,
-  `kdsp_di.o` `0x9b9c` to `0x9bbc`); how hardware produces 44.1 kHz from `0xa0`/`0xa4` for that generator is **unknown**.
+  `kdsp_di.o` `0x9b9c` to `0x9bbc`); the 44.1 kHz oscillator on master select 0 gives this rate, with `0xa0`/`0xa4` dividing
+  its four-times reference (see the clocks above).
   Whether position register A counts frames or words is **unknown** (the driver credits frames and reads register A bits
   31:18 into the stream counter `device[0x308]`, which suggests frames; **inferred**).
 
@@ -423,7 +462,8 @@ Addresses are relocatable-object `.text` addresses, not linked kernel addresses.
   slot's completion word in memory with 5 microsecond delays, at most 100 times. Success is a real memory transfer.
 - Continuous status (`rad_start_status_dma`, `0x5300` to `0x548c`): clears 128 slots of `0x80` bytes, does the
   initial one shot, then writes the same address and limit (`0x78 - count * 0x80`) to `0x4b4`, `0x4b8` and `0x4bc`, which the register
-  file reads as descriptor entry 15 (**inferred**; how that entry relates to `0x500`, `0x528`, `0x504` is **unknown**), and starts with
+  file reads as descriptor entry 15, the entry `0x504` links to; `0x500`, `0x528` and `0x504` are its address and control
+  word for the transfer in progress (**inferred**), and starts with
   `(((interval * 33 + 1) & 0x7fff) << 2) + 0x40003`. Interval 250 (stored at `0x4e20` to `0x4e28`) gives `0x480ef`
   with field 8251; reading 8251 as 33 MHz clocks, about 250 microseconds, is **inferred**. `0x1fffc` to `0x5c` stops
   it. Individual bits of `0x5c` are undecoded.
@@ -486,7 +526,8 @@ result, so these show intent, not hardware readback or writable bits.
   `0x71f8`; bit 8 as mute is **inferred**), `0x7c` gets `0xd6d6d6d6` (`0x2db0`; parameter handling packs four
   independently selected gain bytes into it at `0x8d98` to `0x8e38`; gain meaning is **inferred**), `0x88` gets 3
   (`0x32b8`) with halt writing 2 then 0 (`0x721c`, `0x722c`), `0xa0` gets `0x02000001` (`0x2cf0`), and `0xb8` and `0xbc` get
-  `0x9fffffff` (`0x2cb8`, `0x2cc0`). Field meanings of `0x74`, `0x78`, `0x88`, `0x8c`, `0x90`, `0xb8` and `0xbc` are **unknown**.
+  `0x9fffffff` (`0x2cb8`, `0x2cc0`). `0x74` and `0x78` are the PCI hold-off and arbitration registers, `0x88` and `0x8c` general-purpose outputs and `0xb8`, `0xbc`
+  the PLL lock controls (names from the headers); the fields of `0x90`, `0xb8` and `0xbc` are **unknown**.
   Parameter handling also writes 3 to `0x90` (`0x8e48` to `0x8e60`).
 - The per-device start routine (`0x3914` to `0x39a4`) clears bit 0 for ordinary channels and bit 2 for types 6
   and 7 before writing their interface controls.
@@ -514,12 +555,12 @@ result, so these show intent, not hardware readback or writable bits.
   `0x20000603`/`0x0000ffff`. All seven decode to the intended rate exactly with the layout in the clock section.
   **Established**, taken from a guest run on an emulator's RAD1 model with the `0xa0` writes logged (the
   words are the driver's; the raw log was not kept). IRIX also writes `0x0200000N` to `0xa0` with no select bit; it loads
-  no generator (**inferred**), and bit 25 and flag bits 10:9 of `0xa0` have **unknown** meaning. The drivers use eight divisor bits,
+  no generator (**inferred**); the diagnostic calls bit 25 the converter load, and flag bits 10:9 have **unknown** meaning. The drivers use eight divisor bits,
   7:0 ([`clockgen_load`](registers.md#register-clockgen_load)); whether bit 8 belongs to the divisor is **unknown**. Linux brackets each generator
   load with `0x80` = `0xffe20000 | (0x100 << n)` before and `0xffe20000` after, and IRIX does the same
-  (**established**); what the bracket does in hardware is **unknown**. The rate before any generator is
-  loaded, and what generator 3 clocks, are **unknown**; Linux uses generator 0 for analog input, 1 for analog output and
-  2 for AES3 output.
+  (**established**); it holds that generator in reset across the load (see the clocks above). The rate before any
+  generator is loaded is **unknown**. Generator 0 paces the analog input, 1 the analog output, 2 the AES3 output and 3
+  the ADAT output.
 - Output subcode metadata (writers at `0x826c` to `0x83d8` and `0x83d8` to `0x8454`): 64-bit aligned stores. The
   first performs 16 stores at base `0x1100` or `0x1180` (callers `0x6a80`, `0x6b60`, `0x6b70`, `0x6b8c`), plus two
   more doublewords at `0x1200`/`0x1208` or `0x1210`/`0x1218` on conditional paths, and clears `0x1060` with a 64-bit
@@ -528,7 +569,7 @@ result, so these show intent, not hardware readback or writable bits.
   (no hardware effect is claimed). Layout: two ADAT-output buffers `0x1000`-`0x1077` and `0x1080`-`0x10f7`
   (15 doublewords each), two AES3-output buffers `0x1100`-`0x117f` and `0x1180`-`0x11ff` (16 each), and two extra
   AES3 doublewords per buffer at `0x1200`-`0x120f` and `0x1210`-`0x121f`. Holes at `0x1078`-`0x107f` and
-  `0x10f8`-`0x10ff`, and bytes beyond `0x121f`, are not used by the driver. The physical subcode packing and narrow-access behaviour are **unknown**.
+  `0x10f8`-`0x10ff`, and bytes beyond `0x121f`, are not used by the driver. The word-level packing is given with the clocks above; bit order and narrow-access behaviour are **unknown**.
 - Bridge splitting of doubleword stores to the RAD window: `Device(3)` bit 22 set gives one eight-byte cycle,
   clear gives two four-byte cycles with the lower address first; bit 13 swaps programmed accesses independently of the DMA
   swap bits 19 and 20 (*Bridge ASIC Specification* 4.0, Table 36, printed pages 41 to 43; Appendix A Tables 68 and 76,
@@ -617,6 +658,11 @@ board-13 points the driver shows:
   `(value & 0xf000) == 0x4000` (`UST_BEDROCK_FLAG_MASK`, `UST_BEDROCK_FLAG_VALUE`).
   **Established**. Bit 14 is undefined in the local block
   ([the Bedrock local block page](../bedrock_lb/README.md)).
+- **MediaIO.** The IP27 reset routine (`rad_reset_ust`, `.text` `0x11cc`, modes 7 and 13) writes `0x40` with 4 then 0 and
+  stores a tick of 800 ns, which is what an Origin 2000 or Onyx2 gets (**established**). On Origin 200 the start routine
+  first writes 4 then 0, waits 10 microseconds and reads `0x30`: below 16 means the counter restarted, otherwise reset
+  writes 6 then 2 and uses 960 ns (`.text` `0xf20` to `0xf7c`, `0x10d0`, `0x1214` to `0x1228`, `0x1298` to `0x12a8`). Its
+  messages blame incompatible IP29 and PCI mother boards. So value 4 restarts the count from zero (**inferred**).
 - The board-13 reset routine raises the interrupt level, then writes `0x40` with
   `6` and then `2` when the flag is set or the brick type is 55, 56, 57, 69 or 81.
   Otherwise it writes `4` and then `0`. It then stores a software UST offset.
@@ -920,8 +966,9 @@ write index, both in 32-bit words from the ring start. `rad_start_dma` zeroes th
 write index with a pre-roll (the generator object's field `0x1d8` shifted by the device's words-per-frame shift); for an input it
 seeds 0. Afterwards `rad_update_dev` reads each channel's pointer from the copy of the last completed status slot (not from
 live registers); if it equals the last pointer seen it does nothing, otherwise it stores `(pointer - ring start) >> 2` as the read
-index of an output or the write index of an input and credits the pointer's advance in frames. The odd words of status-slot
-bytes `+0x00` to `+0x38` are not read by the driver and their content is **unknown**. **Established.**
+index of an output or the write index of an input and credits the pointer's advance in frames. The driver does not read
+the odd words of status-slot bytes `+0x00` to `+0x38`; the vendor diagnostic shows they are the working control words.
+**Established.**
 
 ### Sample byte order through the Bridge
 
@@ -952,8 +999,8 @@ its limit because the model moved only `frames << 18` and left bits 17:4 alone.
 - **`0x54` bits 2 and 3.** `rad_write_aes_out_subcode` sets bit 2 when bits 31:24 of the staged subcode doubleword at buffer offset
   `0x28` are all ones and clears it otherwise, sets bit 3 by the same test on the doubleword at offset `0x70`, and writes `0x54`
   only when one of them changes. The staged buffer is three streams of six words per channel, one channel from offset 0 and the
-  other from `0x48`, so those offsets fall in the second stream of each channel. Which subcode stream that is, and what the two bits
-  do in hardware, is **unknown**.
+  other from `0x48`, so those offsets fall in the second stream of each channel, channel status. What the two bits do in
+  hardware is **unknown**; comparing the transmitted subcode with each bit set and clear would show it.
 - **Type 4 and type 5 clocks.** Type 5 follows master clock +`0x498` and type 4 follows +`0x658`, the ADAT clock, whose rate field
   is set to 48000 at creation and never rewritten in the object; `rad_start_dma` does not test ADAT input for type 5, so an ADAT
   output stream needs neither an ADAT input nor an external clock. Type 3 follows +`0x498` by default and type 2 follows +`0x818`.
@@ -974,8 +1021,9 @@ its limit because the model moved only `frames << 18` and left bits 17:4 alone.
 - Input subcode arrives by DMA. `rad_update_dev` services the base devices, copies their positions to the stream devices and
   unpacks each new record: six 32-bit words per stream from the record offsets `+0x00` and `+0x48`, with bytes remapped through a
   driver table; for AES, bit 0 of the record's word `+0xfc` decides whether bytes `+0x90` to `+0x9f` are first copied to `+0x80`
-  to `+0x8f`. The record layout beyond those offsets is **unknown**, and so is how many audio frames one record covers
-  (one 192-frame AES3 block is **inferred**: six words, 192 bits, per stream per record; type 7 has no equivalent evidence).
+  to `+0x8f`. That copy looks like the last four right-validity words of the second block being moved into place, and the
+  AES3 record is likely in the same order as the output buffers (**inferred**). One record covers one 192-frame block: the
+  driver advances each stream by `0xc0` per record for types 6 and 7, and six words hold 192 bits (**inferred**).
 - Starting a subcode stream device starts its base device by a recursive call if the base is idle, copies the base's position and
   timestamp fields into the stream device and writes no register for the stream. Starting type 2 or 4 never starts a base. Live,
   `sfrecord -device AESIn` and `-device ADATIn` started types 2 and 4 alone and left the bases idle, so the subcode start was not
@@ -1024,10 +1072,9 @@ Rev 4.17 tune is in [the PROM boot tune](../../software/firmware/ip30/prom-boot-
   generator 2 out of reset; bit 10 matches Linux's `0x100 << n`; the roles of bits 12 and 13 are **unknown**), then one more bit
   for the internal interface, waits, and clears bit 14 (the external analog-output interface). Rev 4.17 reaches `0xffffcbfc` in
   one step.
-- `0x58` bit 30 selects clock generator 2 (the PROM's own comment); IRIX and Linux use bit 29 with generator 1. Bit 31, bit
-  combinations, and the meaning with none of them set are **unknown**; no source assigns bits 28:26 or 24:1. Bit 25 is set by a
-  vendor analog-output diagnostic described there as the line-output multiplexer select (effect **unknown**). The analog output
-  is therefore not hard-wired to generator 1.
+- `0x58` bits 31:29 name the clock generator (see above): the PROM uses 2 and the drivers 1, so the analog output is not
+  hard-wired to generator 1. Bits 25 and 24 are the diagnostic's line multiplexer select and output enable (effect
+  **unknown**); no source assigns bits 28:26 or 23:1.
 - `0x7c` volume: 192 is the neutral gain byte; the PROM scales a volume setting of 0 to 80 onto 0 to 192 and 81 to 255 onto about
   192 to 254 (its comment says 193 to 255; its arithmetic gives 192 and 254). `0x70` bit 8 is described as the output mute
   reset and the PROM writes `0x480`.
@@ -1056,7 +1103,7 @@ Rev 4.17 tune is in [the PROM boot tune](../../software/firmware/ip30/prom-boot-
   the `4` then `0` writes for boards 7 and 13 are in `rad_reset_ust` (`0x10ac`). The board 12
   reset routine writes nothing to `0x40` because the board test skips it. The `4`-then-`0` pair therefore belongs to `rad_reset_ust`, not
   to `rad_enable_ust`. In the IP35 object `rad_enable_ust` (`0x10ec`) and `rad_disable_ust` (`0x1120`) skip modes 7 and 13 exactly as the IP30 ones do, and `rad_reset_ust` (`0x1148`) writes 6 then 2 for modes 7 and 13 on a recognised platform and 4 then 0 otherwise (established).
-- **The `0x50` start value on board 13.** The IP30 object's `rad_start_subsys` (`.text` `0x950` to `0x9c0`)
+- **The `0x50` start value on board 13** is explained by the clock generator number (see the clocks above). The IP30 object's `rad_start_subsys` (`.text` `0x950` to `0x9c0`)
   loads `0x20000000` into a register for `0x58`, then picks `0x60000000` with a conditional move only when the board
   mode is not 13, so on board 13 the same register, `0x20000000`, is stored to `0x50`. The IP27 and IP35 readings agree.
   **Established** (all three objects).
@@ -1066,13 +1113,16 @@ Rev 4.17 tune is in [the PROM boot tune](../../software/firmware/ip30/prom-boot-
 - Which part numbers report board 13.
 - The Status half of config `0x04` on any board-13 card.
 - What `0x604200` holds on a Fuel or Tezro (the condition that chooses the 960 ns or computed tick is now read; see the UST section).
-- Bit 14 of the Bedrock register, and the meaning of the bits written to `0x40`.
+- Bit 14 of the Bedrock register, and the meaning of the bits written to `0x40` other than the restart.
 - Byte order, data-phase width and dual-address cycles on the card's DMA side.
 - The PCI class code, subsystem IDs and interrupt pin of the card.
 - Whether a RAD runs in a Fuel.
 - For the Visual Workstation's DA1100: the revision byte and BAR size it reports, whether the six-pin sync header is the board guide's feature
   connector, how the CS8412 and the optical jack choice reach RAD1, and what `sgirad.sys` writes that IRIX does not (see
   [the DA1100 section](#the-da1100-as-a-pci-card-on-the-visual-workstations-host)).
+
+The PCI revision the vendor diagnostic expects for a RAD card in a PCI expansion box is `0xd0`, and `0xc0` for the onboard
+part (**established**, from what the diagnostic expects); it says nothing about class or subsystem ids.
 
 Settling any of these needs a card document, a PCI-side capture on a machine that
 carries the card, or a read of the IP30 routines named above. A register capture

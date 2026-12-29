@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "546e81a538dddfd7c06e35357548e5cfa7882fd742c3a50062a6ed4b7832fb59",
+ "input_sha256": "c24d13f370540aca52138382f194b59c815ac29706b32b8fd3feba6832d4010a",
  "schema": "defs-flat/1",
  "source": "devices/rad1/registers.toml",
  "profile": "public",
@@ -390,6 +390,22 @@
   },
   {
    "unit": "rad1",
+   "kind": "field",
+   "name": "chip_status1.aes_pll_unlocked",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "rad1",
+   "kind": "field",
+   "name": "chip_status1.adat_pll_unlocked",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "rad1",
    "kind": "register",
    "name": "chip_status0",
    "offset": 60,
@@ -496,10 +512,34 @@
   {
    "unit": "rad1",
    "kind": "field",
+   "name": "analog_in_ctrl.clock_select",
+   "hi": 31,
+   "lo": 29,
+   "grade": "established"
+  },
+  {
+   "unit": "rad1",
+   "kind": "field",
    "name": "analog_in_ctrl.mux_clock",
    "hi": 27,
    "lo": 27,
    "grade": "established"
+  },
+  {
+   "unit": "rad1",
+   "kind": "field",
+   "name": "analog_in_ctrl.line_mux",
+   "hi": 25,
+   "lo": 25,
+   "grade": "inferred"
+  },
+  {
+   "unit": "rad1",
+   "kind": "field",
+   "name": "analog_in_ctrl.output_enable",
+   "hi": 24,
+   "lo": 24,
+   "grade": "inferred"
   },
   {
    "unit": "rad1",
@@ -525,6 +565,14 @@
   {
    "unit": "rad1",
    "kind": "field",
+   "name": "adat_out_ctrl.clock_select",
+   "hi": 31,
+   "lo": 29,
+   "grade": "established"
+  },
+  {
+   "unit": "rad1",
+   "kind": "field",
    "name": "adat_out_ctrl.enable",
    "hi": 0,
    "lo": 0,
@@ -541,6 +589,14 @@
    "stride": 4,
    "space": null,
    "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "rad1",
+   "kind": "field",
+   "name": "aes_out_ctrl.clock_select",
+   "hi": 31,
+   "lo": 29,
    "grade": "established"
   },
   {
@@ -575,18 +631,10 @@
   {
    "unit": "rad1",
    "kind": "field",
-   "name": "analog_out_ctrl.clock_gen2",
-   "hi": 30,
-   "lo": 30,
-   "grade": "inferred"
-  },
-  {
-   "unit": "rad1",
-   "kind": "field",
-   "name": "analog_out_ctrl.clock_gen1",
-   "hi": 29,
+   "name": "analog_out_ctrl.clock_select",
+   "hi": 31,
    "lo": 29,
-   "grade": "inferred"
+   "grade": "established"
   },
   {
    "unit": "rad1",
@@ -594,7 +642,15 @@
    "name": "analog_out_ctrl.line_mux",
    "hi": 25,
    "lo": 25,
-   "grade": "unknown"
+   "grade": "inferred"
+  },
+  {
+   "unit": "rad1",
+   "kind": "field",
+   "name": "analog_out_ctrl.output_enable",
+   "hi": 24,
+   "lo": 24,
+   "grade": "inferred"
   },
   {
    "unit": "rad1",
@@ -665,9 +721,25 @@
   {
    "unit": "rad1",
    "kind": "field",
+   "name": "output_misc.digital_out_select",
+   "hi": 9,
+   "lo": 9,
+   "grade": "inferred"
+  },
+  {
+   "unit": "rad1",
+   "kind": "field",
    "name": "output_misc.mute",
    "hi": 8,
    "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "rad1",
+   "kind": "field",
+   "name": "output_misc.in_mute_reset",
+   "hi": 7,
+   "lo": 7,
    "grade": "inferred"
   },
   {
@@ -680,6 +752,14 @@
   },
   {
    "unit": "rad1",
+   "kind": "field",
+   "name": "output_misc.ram_test",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "rad1",
    "kind": "register",
    "name": "config_74",
    "offset": 116,
@@ -689,7 +769,23 @@
    "stride": 4,
    "space": null,
    "reset": "unknown",
-   "grade": "unknown"
+   "grade": "established"
+  },
+  {
+   "unit": "rad1",
+   "kind": "field",
+   "name": "config_74.retry_timer",
+   "hi": 31,
+   "lo": 21,
+   "grade": "inferred"
+  },
+  {
+   "unit": "rad1",
+   "kind": "field",
+   "name": "config_74.holdoff",
+   "hi": 7,
+   "lo": 0,
+   "grade": "inferred"
   },
   {
    "unit": "rad1",
@@ -702,7 +798,7 @@
    "stride": 4,
    "space": null,
    "reset": "unknown",
-   "grade": "unknown"
+   "grade": "inferred"
   },
   {
    "unit": "rad1",
@@ -760,7 +856,15 @@
    "stride": 4,
    "space": null,
    "reset": "unknown",
-   "grade": "inferred"
+   "grade": "established"
+  },
+  {
+   "unit": "rad1",
+   "kind": "field",
+   "name": "central_ctrl.ext_adc_reset",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established"
   },
   {
    "unit": "rad1",
@@ -768,7 +872,23 @@
    "name": "central_ctrl.analog_out_if_reset",
    "hi": 14,
    "lo": 14,
-   "grade": "inferred"
+   "grade": "established"
+  },
+  {
+   "unit": "rad1",
+   "kind": "field",
+   "name": "central_ctrl.pi_divider_reset",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established"
+  },
+  {
+   "unit": "rad1",
+   "kind": "field",
+   "name": "central_ctrl.clock_divider_reset",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established"
   },
   {
    "unit": "rad1",
@@ -776,7 +896,7 @@
    "name": "central_ctrl.clockgen_reset",
    "hi": 11,
    "lo": 8,
-   "grade": "inferred"
+   "grade": "established"
   },
   {
    "unit": "rad1",
@@ -793,6 +913,30 @@
    "hi": 6,
    "lo": 6,
    "grade": "inferred"
+  },
+  {
+   "unit": "rad1",
+   "kind": "field",
+   "name": "central_ctrl.int_adc_reset",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "rad1",
+   "kind": "field",
+   "name": "central_ctrl.aes_tx_reset",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "rad1",
+   "kind": "field",
+   "name": "central_ctrl.int_dac_reset",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
   },
   {
    "unit": "rad1",
@@ -995,6 +1139,20 @@
   },
   {
    "unit": "rad1",
+   "kind": "enum_value",
+   "name": "clockgen_master_3.source.aux_0",
+   "value": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "rad1",
+   "kind": "enum_value",
+   "name": "clockgen_master_3.source.aux_1",
+   "value": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "rad1",
    "kind": "register",
    "name": "clockgen_master_2",
    "offset": 172,
@@ -1040,6 +1198,20 @@
    "kind": "enum_value",
    "name": "clockgen_master_2.source.aes_recovered",
    "value": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "rad1",
+   "kind": "enum_value",
+   "name": "clockgen_master_2.source.aux_0",
+   "value": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "rad1",
+   "kind": "enum_value",
+   "name": "clockgen_master_2.source.aux_1",
+   "value": 5,
    "grade": "established"
   },
   {
@@ -1093,6 +1265,20 @@
   },
   {
    "unit": "rad1",
+   "kind": "enum_value",
+   "name": "clockgen_master_1.source.aux_0",
+   "value": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "rad1",
+   "kind": "enum_value",
+   "name": "clockgen_master_1.source.aux_1",
+   "value": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "rad1",
    "kind": "register",
    "name": "clockgen_master_0",
    "offset": 180,
@@ -1138,6 +1324,20 @@
    "kind": "enum_value",
    "name": "clockgen_master_0.source.aes_recovered",
    "value": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "rad1",
+   "kind": "enum_value",
+   "name": "clockgen_master_0.source.aux_0",
+   "value": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "rad1",
+   "kind": "enum_value",
+   "name": "clockgen_master_0.source.aux_1",
+   "value": 5,
    "grade": "established"
   },
   {
