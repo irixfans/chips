@@ -1,7 +1,8 @@
 # Router (SN0 and SN1 network router)
 
-Also called: the CrayLink router, NUMAlink router, Origin 2000 and Onyx2 router (`ROUTER-IR1`), Star Router, Null Router,
-MetaRouter, the Origin 3000 R-brick router chip (part field `0x3017` in its status word; `0x3012` is the node chip), `RR_` registers.
+Also called: Spider (SGI's published paper), NL3 router (the Origin 3000 part), the CrayLink router, NUMAlink router,
+Origin 2000 and Onyx2 router (`ROUTER-IR1`), Star Router, Null Router, MetaRouter, the Origin 3000 R-brick router chip
+(part field `0x3017` in its status word; `0x3012` is the node chip), `RR_` registers.
 
 Mode: **no-spec** (see [references/documents/specs.md](../../references/documents/specs.md): no specification is held). The router is the crossbar chip
 between node controllers in the Origin 200/2000-class and Origin 3000-class machines. It has no memory window. Software
@@ -31,9 +32,9 @@ Census: [census/](census/) (`census.tsv`, `census-sites.tsv`, `call-sites.tsv`, 
 - Six sites were read by hand where the pass loses its state at a branch target. They are listed in the config's
   `by_hand` entries and flagged in `census.tsv`.
 - The census gives no reset value: no kernel code reads a register before writing it. The IP27 (Origin 2000) router's reset
-  values rest on the IRIX register description for that chip (established) and are in
-  [behaviour.md](behaviour.md#reset-state). The IP35 router has no held source for any reset value: unknown, settled by
-  a router register document or a read of an idle router before firmware writes it.
+  values rest on the IRIX register description for that chip (established) and the IP35 (Origin 3000) router's on the
+  register description in the IP35 PROM, read in [router_nl3](../router_nl3/README.md#reset-values) (established as what
+  the description states; neither is a hardware read). See [behaviour.md](behaviour.md#reset-state).
 - One IP35 routine reaches router registers by a different route and is not in this census: `router_acquire_port_info`
   calls `read_rr_reg`, which the member `read_reg.o` of the IP35 boot set defines, and which drives a scan-chain (JTAG)
   interface (`simp_jtag_open`, `scancmd_init`, `simp_process_scancmd`). That is a second access path to the same chip, read in
@@ -80,7 +81,7 @@ Roles and names here are call-census readings; [the IRIX register description](#
 | number | name | access | routines | what the code does | grade |
 |---|---|---|---|---|---|
 | `0x0` | `RR_STATUS_REV_ID` (LED write path) | rw | `router_init`, `router_print_state_specific`, the routine with no symbol at `0xc00000000001c63c` | read by the three routines. `router_set_leds` (`IP27/unix` `0xc00000000001b454`, 84 bytes, read in full) writes it with bits 21:16 taken from the low six bits of the byte at record +7 and bits 15:12 kept from the doubleword at record +16 (the last status read). | established |
-| `0x18` | `RR_GLOBAL_PARMS` (the SN1 header calls the offset `RR_GLOBAL_PORT_DEF`) | rw | `router_init`, `router_acquire_info` | read by `router_init`, which tests bits 35:28 (age wrap) against 32, the age-wrap value the kernel wants (`0x20`), then writes it back with a literal-pool mask applied and the constant `0x57f` shifted left 37 or-ed in. That constant is `0xafe` at bit 36: the tail-timeout wrap in bits 47:36 (the field layout is in [the Origin 2000 router register map](../router_origin2000/register-map.md)). `router_acquire_info` writes it twice. | established for the access and the field decode (IRIX register description and kernel source name the same fields and the `0xafe` wrap); inferred that the literal-pool mask clears exactly bits 47:36 (the mask was not decoded) |
+| `0x18` | `RR_GLOBAL_PARMS` (the SN1 header calls the offset `RR_GLOBAL_PORT_DEF`) | rw | `router_init`, `router_acquire_info` | read by `router_init`, which tests bits 35:28 (age wrap) against 32, the age-wrap value the kernel wants (`0x20`), then writes it back with a literal-pool mask applied and the constant `0x57f` shifted left 37 or-ed in. That constant is `0xafe` at bit 36, the tail-timeout wrap. The masks are literal-pool doublewords: `0xfffffff00fffffff` clears the age wrap (applied with `1 << 33`, only when the age wrap is not already `0x20`) and `0xffff000fffffffff` clears bits 47:36 (always). Bit 0, bypass enable, is cleared when `craylnk_bypass_disable` or `hasmetarouter` is nonzero and set otherwise. (The field layout is in [the Origin 2000 router register map](../router_origin2000/register-map.md)). `router_acquire_info` writes it twice. | established (`router_init`, `IP27/unix` `0xc00000000001c084`; literals read from `.lit8`); field names from the IRIX register description |
 | `0x38` | `RR_NIC_ULAN` (the Linux header's `RR_DEBUG_ADDR` is another name for the offset) | rw | routine at `0xc00000000001b3a4` | writes a value built from two arguments (shifted by 10 and 2) and the result of `nic_get_phase_bits`, then reads it back until bit 1 (done) is set and returns bit 0 (received data): one bit slot on the one-wire bus to the board's identity chip, pulse width at bits 19:10 and sample point at bits 9:2. | established (IRIX register description) |
 | `0x10` | `RR_PROT_CONF` | rw | `router_set_fences` | same use as IP35: read and written once. | established |
 
@@ -107,7 +108,7 @@ The two IP27 tables above are call-argument censuses with roles inferred from th
 - Chip-wide `0x20` and `0x28` are two scratch registers: scratch 0 holds the cached one-wire number, the local identifier (bits 59:56) and a booted flag (bit 60); scratch 1 is a 16-bit lock taken by exchanging `0xffff` into it (success when the old low 16 bits read zero) and released by writing zero.
 - `0x30` is `RR_DIAG_PARMS`; the PROM read-modify-writes bits 14:12 on the power-fail path and IRIX does so at boot and power-off. The census missed this because it loses state at branch targets.
 - `0x38` is `RR_NIC_ULAN`, the one-wire master for the board's identity chip (the Linux header's `RR_DEBUG_ADDR` is a different name for the offset). Its divider fields are bits 33:27 and 26:20 (reset `0x31`), pulse 19:10 and sample 9:2.
-- Reset values exist in that table for every register (established, see [Reset state](behaviour.md#reset-state)); the statement here that they are all unknown applies only to the IP35 build.
+- Reset values exist in that table for every register (established, see [Reset state](behaviour.md#reset-state)).
 
 ## Public-header comparison
 
@@ -117,8 +118,10 @@ histogram field positions agree with the edits made.
 Conflicts and gaps:
 - The header lists registers the kernels never touch by constant: `RR_PORT_RESET` `0x8`, `RR_DIAG_PARMS` `0x30`,
   `RR_LB_TO_L2` `0x40`, `RR_L2_TO_LB` `0x48`, `RR_JBUS_CONTROL` `0x50`, `RR_SCRATCH_REG0` to `4` at `0x100` to `0x120`,
-  `RR_VECTOR_HW_BAR` at `0x8000`, `RR_CHANNEL_TEST`, the global and local routing tables. They may be reached through
-  computed indexes (the routing tables) or only by the controller firmware; the census cannot tell.
+  `RR_VECTOR_HW_BAR` at `0x8000`, `RR_CHANNEL_TEST`, the global and local routing tables. The IP35 PROM reads
+  `0x50` and writes the routing tables ([router_sn1](../router_sn1/README.md#what-the-prom-and-the-kernel-do-with-this-router));
+  no PROM or kernel routine read there touches `0x38` to `0x48`, the barrier registers or the channel test
+  (established for the images read).
 - The header places `RR_DEBUG_ADDR` at `0x38`; the IP27 kernel uses `0x38` for a serial-number sequence (above).
 - The IP27 router has six ports and a 16-bit port stride; the header has eight and the 11/15-bit formula.
 
@@ -149,8 +152,9 @@ Linux v2.5.0, and they match; the other macros were not compared. The machine-re
   `P(L)+0x100+8i`, one per destination meta number (destination node number >> 7), each a single 0 to 15 value in its
   low bits, for each of the eight links ([platforms/ip35/metarouter-route-and-roles.md](../../platforms/ip35/metarouter-route-and-roles.md#router-table-distribution-e)).
   Size 16 and the 8-byte stride are therefore established. The IP35 kernel never reaches it (below).
-- **Meta routing table (U).** 16 entries (E), with no offset in the header. It has the global table's entry count;
-  inferred to be the same table (both are indexed by the destination's upper bits), not established.
+- **Meta routing table (E for the PROM's use).** The header's 16-entry meta table is the table at `+0x100`: the IP35
+  register description names it `GLOBAL_TABLE`, and the PROM indexes it by destination node number >> 7
+  ([lookup rule](behaviour.md#routing-table-entries-and-lookup)).
 - **Remote reset mask (established for the bit, unknown for the reset).** At the port base plus `0x18`. Bit `L-1` is the reset-allowed bit
   for link `L`. This is the register the IP35 kernel's `router_set_fences` writes, above.
 - **Turn arithmetic (E as arithmetic).** `RR_TURN` and `RR_DISTANCE` count clockwise turns over the eight ports. They
@@ -173,12 +177,12 @@ The IP27 registers `0x10`, `0x18` and `0x20` are the protection configuration, t
 
 Unknown: the router silicon's decode of a table value (a register specification, or a dump of a real router after
 firmware has written the tables, would settle it; the header cannot), and the contents of the IP35 tables before firmware
-writes them (a read of an idle router).
+writes them (a read of an idle router; the register description gives no table reset value).
 
 ## Open
 
-The router register map of the IP27 chip, the routing tables and the scan-chain path are listed in
-[questions/README.md](../../questions/README.md).
+The scan-chain path's unknowns are listed in [questions/README.md](../../questions/README.md); what only hardware
+settles is under [Cold read](#cold-read).
 
 ## Behaviour checklist
 
@@ -188,8 +192,8 @@ Behaviour that is not a register is in [behaviour.md](behaviour.md).
 |---|---|
 | register map | [Global registers (IP35 build)](#global-registers-ip35-build-names-are-the-public-headers) and [Per-port registers](#per-port-registers-offset-from-the-port-base) |
 | reset values | [Reset state](behaviour.md#reset-state) |
-| bring-up sequence | [Bring-up as the PROM performs it](behaviour.md#bring-up-as-the-prom-performs-it) |
-| interrupts | Unknown: whether the router has an interrupt or error pin toward a Hub; no held software reads one and polling is all that is seen ([Link state](behaviour.md#link-state)); would be settled by an SGI router specification or a capture of a router port error with no poll in flight |
+| bring-up sequence | [Bring-up as the PROM performs it](behaviour.md#bring-up-as-the-prom-performs-it) (IP27); [discovery](../router_sn1/README.md#reads-during-discovery-established) and [router setup](../router_sn1/README.md#writes-during-router-setup-established) (IP35) |
+| interrupts | [Interrupts](behaviour.md#interrupts) |
 | DMA and descriptor formats | Not applicable: the router forwards packets and holds no descriptors or DMA engine |
 | byte order | [Revision, byte order and wiring](behaviour.md#revision-byte-order-and-wiring) |
 | error behaviour | [Errors and counters](behaviour.md#errors-and-counters) |
@@ -205,15 +209,29 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 5fc579d8fb4f on 2026-12-25: 2 gaps fixed, 7 hardware-only, 10 model approximations listed below.
+Last read at cea64e1b7 on 2026-12-28, against this page, [behaviour.md](behaviour.md), the pages they link and QEMU
+`sgi-origami` 0530deaf1b40 (`hw/misc/sgi-router.c`, `hw/misc/sgi-sn1-router.c` and their manual pages). Closed in this
+pass: the IP35 reset values, the router interrupt question, the IP35 lookup rule and meta table, and the IP27 kernel's
+global-parameter masks.
 
-- IP35 cold reset clears every register and table to zero; the page calls all IP35 reset values unknown.
-- IP35 protection configuration and remote reset mask reset to zero, bits 63:8 of the mask are not stored.
-- No interrupt is raised toward a Hub on any port error; the page leaves whether a Router has such a pin unknown.
-- IP27 model refuses table directions 6 to 15; the page calls the chip's response unknown.
-- IP27 model refuses every lookup when force-local and meta-identifier-valid are both clear; the page calls that case unknown.
-- IP27 model holds an unwritten table entry as invalid: a read gives zero and a lookup that selects it is refused; the page calls reset contents undefined.
-- IP35 model's ordinary profile keeps only bits 3:0 of each local table entry, where the page gives three 4-bit slots, bits 11:0 (inferred); its global entries keep the page's 3:0. The diagnostic profile keeps all 64 bits.
-- IP27 model reports revision 1 in status bits 7:4; production Routers read 2.
-- IP35 model clears every register, table and image when it goes offline (unpowered or held in reset); the page states nothing about this, and the QEMU manual page calls what such a chip keeps unknown.
-- IP35 model does not route through the meta table ("meta routing is not modelled"), so the 16-entry meta table is stored and never used to route.
+Hardware-only gaps, each needing a router specification or a real router:
+
+- What a register keeps across a local, link or warm reset, and whether the fences apply to a link reset.
+- How the silicon decodes table values: IP27 directions 6 to 15, lookups with force-local and meta-identifier-valid both
+  clear, and the IP35 local entry's plus-global and minus-global slots and virtual-channel bit.
+- Contents of the routing tables and IP35 scratch 1 and 2 before firmware writes them.
+- The status code of an unconnected port, what raises the bad-direction error, and the reply to an unmapped address.
+- The reply source field, whether exchange is conditional, and what happens to traffic on a link being reset.
+- When the histograms sample age and queue occupancy, and whether routing can be adaptive.
+- The direction of the per-port reset mask and the absence of an interrupt, both inferred.
+
+Where the model differs from this page (model work, not open questions):
+
+- The IP35 cold reset clears every register to zero, where the register description gives protection configuration and
+  reset masks `0xff` and nonzero global parameters, JBus control, port parameters and channel test.
+- The IP35 ordinary profile reads status bits 11:0 as zero (the page: `0x049`), refuses port-reset writes and
+  keeps 4 bits of a local table entry (the page: 12).
+- The IP35 model does not use the global table: it refuses destinations above 127.
+- The IP35 model clears everything when offline, which no source describes.
+- The IP27 model reports revision 1; production Routers read 2.
+- The IP27 model refuses directions 6 to 15, lookups with both mode bits clear and entries never written.

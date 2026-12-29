@@ -9,17 +9,30 @@ so transfer to that chip is inferred, not established.
 ## Reset state
 
 For the IP27 router, the IRIX register library (the PROM's router register description, compiled identically into the
-crash analyser; established as what that description states, and established, not a hardware measurement)
-lists a default for every field. For the IP35 router no held source states any reset value: unknown. The IP27 defaults: identity 1, revision 1 (production Routers read 2, [register map](../router_origin2000/register-map.md#register-map)), chip outputs 1, every link-state bit clear, no local
-errors, LEDs off, every reset permit set (protection configuration bits 5:0 and every port's reset mask all ones), meta
-identifier 0 and not valid, force-local clear, partition 0, global parameters at their table values with bypass enabled,
-diagnostic parameters 0, both scratch registers 0, every port's parameters at null-timeout 6 and maximum burst `0x3f0`,
-error and histogram registers 0, self-test ready 0, one-wire dividers at 49 with done set. The routing tables hold
-undefined values. The PROM's discovery relies on both scratch registers being zero after a reset and on the tables being
-unprogrammed (established, from the PROM's own precondition list). The register table's age wrap reset (`0x0a`) and tail-timeout wrap reset (`0xffe`) differ from what the PROM
-and kernel later write (below). The port-reset register has three scopes: bits 1 to 6 reset one link engine, bit 0 the
-local administration block, bit 7 a warm whole-chip reset; no register-retention table exists in any held source. Settled
-by a Router register document or a read of the registers on an idle router before firmware writes.
+crash analyser; established as what that description states, and established, not a hardware measurement) lists a
+default for every field. The IP35 (Origin 3000) router's table is the one in the IP35 PROM (below). The IP27 defaults:
+identity 1, revision 1 (production Routers read 2, [register map](../router_origin2000/register-map.md#register-map)),
+chip outputs 1, every link-state bit clear, no local errors, LEDs off, every reset permit set (protection configuration
+bits 5:0 and every port's reset mask all ones), meta identifier 0 and not valid, force-local clear, partition 0, global
+parameters at their table values with bypass enabled, diagnostic parameters 0, both scratch registers 0, every port's
+parameters at null-timeout 6 and maximum burst `0x3f0`, error and histogram registers 0, self-test ready 0, one-wire
+dividers at 49 with done set. The routing tables hold undefined values. The PROM's discovery relies on both scratch
+registers being zero after a reset and on the tables being unprogrammed (established, from the PROM's own precondition
+list). The register table's age wrap reset (`0x0a`) and tail-timeout wrap reset (`0xffe`) differ from what the PROM and
+kernel later write (below). The port-reset register has three scopes: bits 1 to 6 reset one link engine, bit 0 the local
+administration block, bit 7 a warm whole-chip reset; no register-retention table exists in any held source. The IP35
+router's port-reset register is bit 0 the local block, bit L link L (1 to 8) and bit 9 a warm reset. Settled by a Router
+register document or a read of the registers on an idle router before firmware writes.
+
+For the IP35 router the IP35 PROM's register description gives these (established as what it states;
+[every register and field](../router_nl3/README.md#reset-values)): status and identity `0x13017049` (revision 1, part
+`0x3017`, manufacturer `0x24`, bit 0 set, link and error bits clear), protection configuration `0xff` (every reset
+permit set, meta identifier 0, force-local clear), every port's reset mask `0xff`, global parameters 0
+`0x01d7fffff01ff7e1`, global parameters 1 `0xffffe000`, JBus control `0x32020`, port parameters `0x0f001bf0`, channel
+test `0x0a5fffff`, everything else it lists 0. It states none for scratch 1 and 2 or any routing-table entry. The PROM
+agrees where it depends on reset state: it identifies a router only while scratch 0 bits 47:0 are zero and takes its lock
+when scratch 3 reads 0 ([discovery](../router_sn1/README.md#reads-during-discovery-established)), and the kernel only
+clears reset permits and mask bits, so those of a connected link must already be set.
 
 ## Link state
 
@@ -29,7 +42,15 @@ bits clear as a port that came up and then dropped; which an unconnected port re
 reader of a Router's status register learns the arrival port from bits 48:46, which the chip fills per request; the PROM
 uses that field to learn the topology and to pick the per-port error register of the link it just crossed. A port shuts
 down after the retry limit is exceeded (the Galles paper) and its link-working bit clears; software sees this only by
-polling, and the kernel polls every router every 2 seconds. Nothing read raises an interrupt from a Router to a Hub.
+polling, and the kernel polls every router every 2 seconds.
+
+## Interrupts
+
+The router raises no interrupt toward a Hub (inferred). Neither register description, IP27's or IP35's, has an interrupt
+enable, pending or destination register; the IRIX list of Hub interrupt levels has no router source; the kernel reads
+router state from its 2-second poll and when dumping errors after a Hub network-interface error interrupt, which the
+Hub raises for its own end of a link; and the designer's paper has software examine a shut-down port's error state. An
+SGI router specification would make this established.
 
 ## Errors and counters
 
@@ -46,29 +67,38 @@ polling, and the kernel polls every router every 2 seconds. Nothing read raises 
 ## Reset fences
 
 Two registers implement a fence, programmed together under the router lock. The protection configuration's bits 5:0 are
-chip-level permits: bit p-1 clear means a reset arriving on port p does not reset this chip. Each port n's reset mask bits
-5:0 control propagation of a reset between port p and port n. For a router in the booting partition the PROM computes the
-set F of fenced ports (unconnected, peer in another partition, or toward a MetaRouter that need not pass resets), clears the
-permit bits of F and the bits of F in every port's reset mask, then sets the bits for the other ports. A MetaRouter attached
-to the partition gets all six permits cleared. The kernel, after each router comes up, clears the permit bit of every down
-port and every down port's bit in every up port's mask. The direction of the per-port mask is not fixed by the code: either
-"a reset arriving on p is forwarded out n" or the reverse; the first reading is the working reading. A real partition reset
-would settle it.
+chip-level permits: bit p-1 clear means a reset arriving on port p does not reset this chip. Each port n's reset mask
+bits 5:0 control propagation of a reset between port p and port n. For a router in the booting partition the PROM
+computes the set F of fenced ports (unconnected, peer in another partition, or toward a MetaRouter that need not pass
+resets), clears the permit bits of F and the bits of F in every port's reset mask, then sets the bits for the other
+ports. A MetaRouter attached to the partition gets all six permits cleared. The kernel, after each router comes up,
+clears the permit bit of every down port and every down port's bit in every up port's mask. The direction of the
+per-port mask is not fixed by the code: either "a reset arriving on p is forwarded out n" or the reverse; the first
+reading is the working reading (inferred): the kernel's stated aim is to stop a reset from a port that is down now,
+should something be plugged in later, and it does that by clearing the down ports' bits in every up port's mask, which
+only the first reading achieves. A real partition reset would confirm it.
 
 ## Routing-table entries and lookup
 
-A table direction is a turn count relative to the port the message enters on, not an absolute exit port. The PROM computes
-every entry as (exit port minus entry port) modulo 6, a value 0 to 5, and the chip resolves direction d received on port e to
-exit port e+d, wrapping from 6 to 1. While forwarding, router R looks up the direction the next chip will use: it picks the
-local table if the destination's meta bits (node number bits 8:4) equal R's meta identifier or R's force-local bit is set,
-else the meta table, indexes it by the local bits (3:0) or the meta bits, and takes the 4-bit field for exit port x as the
-next chip's turn count, which replaces d in the outgoing header. Firmware initialises entries to `0xffffff` and builds
-fields only where a later router needs a direction, so a one-router path ends successfully with the selected entry still
-`0xffffff`. Values 6 to 15 consumed at a router are unsupported and the chip's response to them is unknown, as is the
-meaning of the meta-identifier-valid bit when clear. One PROM routine that clears tables writes an 18-bit pattern and has
-no caller; table fields are 4 bits wide everywhere on the boot path. The bit split above is the IP27 router's (32 meta
-entries, 16 local). The IP35 PROM indexes its 16-entry global table (inferred to be the header's meta table) by node number
->> 7 and its 128-entry local table by the low seven bits ([routing tables](README.md#routing-tables-and-remote-reset-mask-public-header-only)).
+A table direction is a turn count relative to the port the message enters on, not an absolute exit port. The PROM
+computes every entry as (exit port minus entry port) modulo 6, a value 0 to 5, and the chip resolves direction d
+received on port e to exit port e+d, wrapping from 6 to 1. While forwarding, router R looks up the direction the next
+chip will use: it picks the local table if the destination's meta bits (node number bits 8:4) equal R's meta identifier
+or R's force-local bit is set, else the meta table, indexes it by the local bits (3:0) or the meta bits, and takes the
+4-bit field for exit port x as the next chip's turn count, which replaces d in the outgoing header. Firmware initialises
+entries to `0xffffff` and builds fields only where a later router needs a direction, so a one-router path ends
+successfully with the selected entry still `0xffffff`. Values 6 to 15 consumed at a router are unsupported and the
+chip's response to them is unknown, as is the meaning of the meta-identifier-valid bit when clear. One PROM routine that
+clears tables writes an 18-bit pattern and has no caller; table fields are 4 bits wide everywhere on the boot path. The
+bit split above is the IP27 router's (32 meta entries, 16 local).
+
+The IP35 router leaves by port `((entry - 1 + turn) mod 8) + 1`, turn 0 going back out of the entry port. It has 128
+local and 16 global (meta) entries in each link's port block, and looks up the next router's turn in the block of the
+link the message entered by: local entry `destination & 0x7f` when `destination >> 7` equals its own meta identifier
+(protection configuration bits 11:8) or force-local is set, else global entry `destination >> 7`. The turn is in bits 2:0
+with a virtual-channel bit at 3; `0xf` marks an entry no path set. Inferred from the PROM's route calculation and table
+writes ([what a table entry holds](../../platforms/ip35/metarouter-route-and-roles.md#what-a-table-entry-holds-and-how-it-is-used-established));
+the plus-global and minus-global slots of a local entry are on [the NUMAlink 3 page](../router_nl3/README.md#status-port-errors-and-routing-tables).
 
 ## Parameters
 

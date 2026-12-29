@@ -267,7 +267,7 @@ Problems in the list, not fixed here.
 - **Settling tests added in the gap-fill pass.** *[route: mixed, each item names its own]* Each unknown below already carries its test next to the fact; this list is the index.
   FC: whether the bank-select nibbles select banks separately (hardware read; the `0xff` question is answered, it is a scratch-window store);
   FC: the on-chip microcode's completion status (devices/xio_fc/README.md, loop initialisation); IOC4: ATA DMA words 0, 3 and 4 (devices/ioc4/README.md);
-  router: the literal-pool mask that `router_init` applies to the global parameters word, `RR_GLOBAL_PARMS` at `0x18` (devices/router/README.md; the field decode is settled); PIC: widget control bits 55:48 and 47:40 (devices/bridge/family.md);
+  PIC: widget control bits 55:48 and 47:40 (devices/bridge/family.md);
   Crossbow: the Origin 200 GIGAchannel revision, the reset fence and link control reset values (devices/xbow/family.md); Bedrock: every reset value (devices/bedrock/README.md);
   CRIME: the refresh counter and error-status address reset values (devices/crime/README.md, "Reset expectations"); Hub: the remaining fields of the link log word (devices/crosstalk/README.md); fetch-and-op across a Crossbow (devices/crosstalk/README.md);
   sideband bit encoding (devices/crosstalk/packets.md); Bedrock host-end interrupt address (devices/crosstalk/packets.md).
