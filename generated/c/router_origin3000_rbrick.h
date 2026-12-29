@@ -2,7 +2,7 @@
  * do not edit, change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 d8874c287335a3c4ce0e1851f5ce84e8ca8b7c7a41f0a912c74202105812f03f */
+/* input sha256 943f84ef4c7fe646d5625cf71c3c854dc5a03fe5c55ade76c66a5cc53532254f */
 /* Origin 3000 R-brick router registers outside the census (vector space) */
 #ifndef RBRICK_ROUTER_GEN_H
 #define RBRICK_ROUTER_GEN_H
@@ -21,9 +21,10 @@
  * part, stores the top nibble (the arrival port of the vector request) and
  * treats a port as active when its link-working bit is set. Each link has a
  * two-bit state. The census names the same word as the status and revision
- * register. Reset unknown.
+ * register. The PROM reads it at the alias 0x600000. SGI's router diagnostic
+ * expects 0x13017049 plus the arrival port and link states.
  */
-/* status: r64, space vector, reset unknown; shipped kernel and firmware
+/* status: r64, space vector, reset 0x13017049; shipped kernel and firmware
  * readings; names from the public Linux SN1 router header */
 #define RBRICK_ROUTER_STATUS_OFFSET                  0x0u /* inferred */
 #define RBRICK_ROUTER_STATUS_INPORT_SHIFT            52 /* established */
@@ -62,18 +63,20 @@
 #define RBRICK_ROUTER_STATUS_CHIP_SHIFT              12 /* inferred */
 #define RBRICK_ROUTER_STATUS_CHIP_MASK               0xffffull
 #define RBRICK_ROUTER_STATUS_CHIP_INPLACE (RBRICK_ROUTER_STATUS_CHIP_MASK << RBRICK_ROUTER_STATUS_CHIP_SHIFT)
-#define RBRICK_ROUTER_STATUS_MFG_ID_SHIFT            1 /* unknown */
+#define RBRICK_ROUTER_STATUS_MFG_ID_SHIFT            1 /* inferred */
 #define RBRICK_ROUTER_STATUS_MFG_ID_MASK             0x7ffull
 #define RBRICK_ROUTER_STATUS_MFG_ID_INPLACE (RBRICK_ROUTER_STATUS_MFG_ID_MASK << RBRICK_ROUTER_STATUS_MFG_ID_SHIFT)
+#define RBRICK_ROUTER_STATUS_ID_ONE_SHIFT            0 /* inferred */
+#define RBRICK_ROUTER_STATUS_ID_ONE_MASK             0x1ull
+#define RBRICK_ROUTER_STATUS_ID_ONE_INPLACE (RBRICK_ROUTER_STATUS_ID_ONE_MASK << RBRICK_ROUTER_STATUS_ID_ONE_SHIFT)
 
 /*
  * Protection configuration. Each low bit lets a reset arriving on that link
  * through. The census gives the access and offset of the same word; the field
- * names come from the public header. Reset value unknown. A diagnostic for the
- * Origin 300 router expects an all-ones write to read back 0x3fff, which is the
- * 14 named bits (see the SN1 router page).
+ * names come from the public header. SGI's router diagnostic requires a written
+ * pattern to read back masked to 0x3fff, the 14 named bits.
  */
-/* prot_conf: rw64, space vector, reset unknown; shipped kernel and firmware
+/* prot_conf: rw64, space vector, reset 0xff; shipped kernel and firmware
  * readings; names from the public Linux SN1 router header */
 #define RBRICK_ROUTER_PROT_CONF_OFFSET               0x10u /* inferred */
 #define RBRICK_ROUTER_PROT_CONF_DIR_COMPARE_OFF_SHIFT 13 /* inferred */
@@ -92,12 +95,13 @@
 /*
  * JBus control word (public header RR_JBUS_CONTROL). The PROM reads it during
  * discovery for the router's two role flags; the census does not name this
- * offset. Reset unknown: the position bits are driven by the brick controller,
- * which writes the stored router type (0xf, 0xe or 0xc) into the expander
- * before it releases the chip, so they carry the board's value and not a chip
- * reset value (established, L1 1.44.0; the pin-to-bit order is inferred).
+ * offset. The timing fields are read/write and reset to 0x32020; the position
+ * bits are read-only pins, driven by the brick controller, which writes the
+ * stored router type (0xf, 0xe or 0xc) into the expander before it releases the
+ * chip, so they carry the board's value and not a chip reset value
+ * (established, L1 1.44.0; the pin-to-bit order is inferred).
  */
-/* position: r64, space vector, reset unknown; shipped kernel and firmware
+/* position: rw64, space vector, reset 0x32020; shipped kernel and firmware
  * readings; names from the public Linux SN1 router header */
 #define RBRICK_ROUTER_POSITION_OFFSET                0x50u /* inferred */
 #define RBRICK_ROUTER_POSITION_POS_UNUSED_SHIFT      22 /* inferred */
@@ -123,7 +127,7 @@
  * Scratch register 3. Bit 0 is the router lock: writing 0 releases it. The
  * header names this word as the scratch register itself.
  */
-/* scratch3: rw64, space vector, reset unknown; shipped kernel and firmware
+/* scratch3: rw64, space vector, reset 0x0; shipped kernel and firmware
  * readings; names from the public Linux SN1 router header */
 #define RBRICK_ROUTER_SCRATCH3_OFFSET                0x118u /* inferred */
 #define RBRICK_ROUTER_SCRATCH3_LOCK_SHIFT            0 /* inferred */
@@ -144,12 +148,12 @@
 
 /*
  * Error status of link 1. The layout is the public header's, and the firmware's
- * error decoder prints the same seven flags in the same order. Bits 31:0 hold
- * two 4-bit timeout fields and the retry, check-bit and sequence-number counts;
- * they are on the SN1 router page, not repeated here. Reset and the effect of a
- * read are unknown.
+ * error decoder prints the same seven flags in the same order. Flags are write
+ * one to clear. Bits 31:0 hold two 4-bit timeout fields and the retry,
+ * check-bit and sequence-number counts; they are on the SN1 router page, not
+ * repeated here. A read must not clear it.
  */
-/* error_link1: r64, space vector, reset unknown; shipped kernel and firmware
+/* error_link1: r64, space vector, reset 0x0; shipped kernel and firmware
  * readings; names from the public Linux SN1 router header */
 #define RBRICK_ROUTER_ERROR_LINK1_OFFSET             0x10008u /* inferred */
 #define RBRICK_ROUTER_ERROR_LINK1_POWER_NOT_OK_SHIFT 38 /* inferred */
@@ -176,10 +180,11 @@
 
 /*
  * Reset mask of link 1. Bit n-1 names a link n. The direction in which the mask
- * applies is inferred, not established.
+ * applies is inferred, not established. SGI's router diagnostic requires bits
+ * 63:8 to read zero.
  */
-/* reset_mask_link1: rw64, space vector, reset unknown; shipped kernel and
- * firmware readings; names from the public Linux SN1 router header */
+/* reset_mask_link1: rw64, space vector, reset 0xff; shipped kernel and firmware
+ * readings; names from the public Linux SN1 router header */
 #define RBRICK_ROUTER_RESET_MASK_LINK1_OFFSET        0x10018u /* inferred */
 #define RBRICK_ROUTER_RESET_MASK_LINK1_RESET_OK_SHIFT 0 /* inferred */
 #define RBRICK_ROUTER_RESET_MASK_LINK1_RESET_OK_MASK 0xffull
@@ -188,7 +193,7 @@
 /*
  * Error status of link 2. Same layout as link 1.
  */
-/* error_link2: r64, space vector, reset unknown; shipped kernel and firmware
+/* error_link2: r64, space vector, reset 0x0; shipped kernel and firmware
  * readings; names from the public Linux SN1 router header */
 #define RBRICK_ROUTER_ERROR_LINK2_OFFSET             0x10808u /* inferred */
 #define RBRICK_ROUTER_ERROR_LINK2_POWER_NOT_OK_SHIFT 38 /* inferred */
@@ -216,8 +221,8 @@
 /*
  * Reset mask of link 2. Same layout as link 1.
  */
-/* reset_mask_link2: rw64, space vector, reset unknown; shipped kernel and
- * firmware readings; names from the public Linux SN1 router header */
+/* reset_mask_link2: rw64, space vector, reset 0xff; shipped kernel and firmware
+ * readings; names from the public Linux SN1 router header */
 #define RBRICK_ROUTER_RESET_MASK_LINK2_OFFSET        0x10818u /* inferred */
 #define RBRICK_ROUTER_RESET_MASK_LINK2_RESET_OK_SHIFT 0 /* inferred */
 #define RBRICK_ROUTER_RESET_MASK_LINK2_RESET_OK_MASK 0xffull
@@ -226,7 +231,7 @@
 /*
  * Error status of link 3. Same layout as link 1.
  */
-/* error_link3: r64, space vector, reset unknown; shipped kernel and firmware
+/* error_link3: r64, space vector, reset 0x0; shipped kernel and firmware
  * readings; names from the public Linux SN1 router header */
 #define RBRICK_ROUTER_ERROR_LINK3_OFFSET             0x20008u /* inferred */
 #define RBRICK_ROUTER_ERROR_LINK3_POWER_NOT_OK_SHIFT 38 /* inferred */
@@ -254,8 +259,8 @@
 /*
  * Reset mask of link 3. Same layout as link 1.
  */
-/* reset_mask_link3: rw64, space vector, reset unknown; shipped kernel and
- * firmware readings; names from the public Linux SN1 router header */
+/* reset_mask_link3: rw64, space vector, reset 0xff; shipped kernel and firmware
+ * readings; names from the public Linux SN1 router header */
 #define RBRICK_ROUTER_RESET_MASK_LINK3_OFFSET        0x20018u /* inferred */
 #define RBRICK_ROUTER_RESET_MASK_LINK3_RESET_OK_SHIFT 0 /* inferred */
 #define RBRICK_ROUTER_RESET_MASK_LINK3_RESET_OK_MASK 0xffull
@@ -264,7 +269,7 @@
 /*
  * Error status of link 4. Same layout as link 1.
  */
-/* error_link4: r64, space vector, reset unknown; shipped kernel and firmware
+/* error_link4: r64, space vector, reset 0x0; shipped kernel and firmware
  * readings; names from the public Linux SN1 router header */
 #define RBRICK_ROUTER_ERROR_LINK4_OFFSET             0x20808u /* inferred */
 #define RBRICK_ROUTER_ERROR_LINK4_POWER_NOT_OK_SHIFT 38 /* inferred */
@@ -292,8 +297,8 @@
 /*
  * Reset mask of link 4. Same layout as link 1.
  */
-/* reset_mask_link4: rw64, space vector, reset unknown; shipped kernel and
- * firmware readings; names from the public Linux SN1 router header */
+/* reset_mask_link4: rw64, space vector, reset 0xff; shipped kernel and firmware
+ * readings; names from the public Linux SN1 router header */
 #define RBRICK_ROUTER_RESET_MASK_LINK4_OFFSET        0x20818u /* inferred */
 #define RBRICK_ROUTER_RESET_MASK_LINK4_RESET_OK_SHIFT 0 /* inferred */
 #define RBRICK_ROUTER_RESET_MASK_LINK4_RESET_OK_MASK 0xffull
@@ -302,7 +307,7 @@
 /*
  * Error status of link 5. Same layout as link 1.
  */
-/* error_link5: r64, space vector, reset unknown; shipped kernel and firmware
+/* error_link5: r64, space vector, reset 0x0; shipped kernel and firmware
  * readings; names from the public Linux SN1 router header */
 #define RBRICK_ROUTER_ERROR_LINK5_OFFSET             0x30008u /* inferred */
 #define RBRICK_ROUTER_ERROR_LINK5_POWER_NOT_OK_SHIFT 38 /* inferred */
@@ -330,8 +335,8 @@
 /*
  * Reset mask of link 5. Same layout as link 1.
  */
-/* reset_mask_link5: rw64, space vector, reset unknown; shipped kernel and
- * firmware readings; names from the public Linux SN1 router header */
+/* reset_mask_link5: rw64, space vector, reset 0xff; shipped kernel and firmware
+ * readings; names from the public Linux SN1 router header */
 #define RBRICK_ROUTER_RESET_MASK_LINK5_OFFSET        0x30018u /* inferred */
 #define RBRICK_ROUTER_RESET_MASK_LINK5_RESET_OK_SHIFT 0 /* inferred */
 #define RBRICK_ROUTER_RESET_MASK_LINK5_RESET_OK_MASK 0xffull
@@ -340,7 +345,7 @@
 /*
  * Error status of link 6. Same layout as link 1.
  */
-/* error_link6: r64, space vector, reset unknown; shipped kernel and firmware
+/* error_link6: r64, space vector, reset 0x0; shipped kernel and firmware
  * readings; names from the public Linux SN1 router header */
 #define RBRICK_ROUTER_ERROR_LINK6_OFFSET             0x30808u /* inferred */
 #define RBRICK_ROUTER_ERROR_LINK6_POWER_NOT_OK_SHIFT 38 /* inferred */
@@ -368,8 +373,8 @@
 /*
  * Reset mask of link 6. Same layout as link 1.
  */
-/* reset_mask_link6: rw64, space vector, reset unknown; shipped kernel and
- * firmware readings; names from the public Linux SN1 router header */
+/* reset_mask_link6: rw64, space vector, reset 0xff; shipped kernel and firmware
+ * readings; names from the public Linux SN1 router header */
 #define RBRICK_ROUTER_RESET_MASK_LINK6_OFFSET        0x30818u /* inferred */
 #define RBRICK_ROUTER_RESET_MASK_LINK6_RESET_OK_SHIFT 0 /* inferred */
 #define RBRICK_ROUTER_RESET_MASK_LINK6_RESET_OK_MASK 0xffull
@@ -378,7 +383,7 @@
 /*
  * Error status of link 7. Same layout as link 1.
  */
-/* error_link7: r64, space vector, reset unknown; shipped kernel and firmware
+/* error_link7: r64, space vector, reset 0x0; shipped kernel and firmware
  * readings; names from the public Linux SN1 router header */
 #define RBRICK_ROUTER_ERROR_LINK7_OFFSET             0x40008u /* inferred */
 #define RBRICK_ROUTER_ERROR_LINK7_POWER_NOT_OK_SHIFT 38 /* inferred */
@@ -406,8 +411,8 @@
 /*
  * Reset mask of link 7. Same layout as link 1.
  */
-/* reset_mask_link7: rw64, space vector, reset unknown; shipped kernel and
- * firmware readings; names from the public Linux SN1 router header */
+/* reset_mask_link7: rw64, space vector, reset 0xff; shipped kernel and firmware
+ * readings; names from the public Linux SN1 router header */
 #define RBRICK_ROUTER_RESET_MASK_LINK7_OFFSET        0x40018u /* inferred */
 #define RBRICK_ROUTER_RESET_MASK_LINK7_RESET_OK_SHIFT 0 /* inferred */
 #define RBRICK_ROUTER_RESET_MASK_LINK7_RESET_OK_MASK 0xffull
@@ -416,7 +421,7 @@
 /*
  * Error status of link 8. Same layout as link 1.
  */
-/* error_link8: r64, space vector, reset unknown; shipped kernel and firmware
+/* error_link8: r64, space vector, reset 0x0; shipped kernel and firmware
  * readings; names from the public Linux SN1 router header */
 #define RBRICK_ROUTER_ERROR_LINK8_OFFSET             0x40808u /* inferred */
 #define RBRICK_ROUTER_ERROR_LINK8_POWER_NOT_OK_SHIFT 38 /* inferred */
@@ -446,8 +451,8 @@
  * linear: links come in pairs 64 KiB apart, with the second link of a pair
  * 0x800 above the first.
  */
-/* reset_mask_link8: rw64, space vector, reset unknown; shipped kernel and
- * firmware readings; names from the public Linux SN1 router header */
+/* reset_mask_link8: rw64, space vector, reset 0xff; shipped kernel and firmware
+ * readings; names from the public Linux SN1 router header */
 #define RBRICK_ROUTER_RESET_MASK_LINK8_OFFSET        0x40818u /* inferred */
 #define RBRICK_ROUTER_RESET_MASK_LINK8_RESET_OK_SHIFT 0 /* inferred */
 #define RBRICK_ROUTER_RESET_MASK_LINK8_RESET_OK_MASK 0xffull

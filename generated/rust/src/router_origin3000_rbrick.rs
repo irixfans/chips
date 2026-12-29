@@ -1,7 +1,7 @@
 // @generated from devices/router_origin3000_rbrick/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 d8874c287335a3c4ce0e1851f5ce84e8ca8b7c7a41f0a912c74202105812f03f
+// input sha256 943f84ef4c7fe646d5625cf71c3c854dc5a03fe5c55ade76c66a5cc53532254f
 // Origin 3000 R-brick router registers outside the census (vector space)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -184,9 +184,19 @@ pub mod status {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod mfg_id { // bits 11:1, unknown
+    pub mod mfg_id { // bits 11:1, inferred
         pub const SHIFT: u32 = 1;
         pub const MASK: u64 = 0x7ff;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod id_one { // bits 0:0, inferred
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u64 = 0x1;
         pub const fn get(v: u64) -> u64 {
             (v >> SHIFT) & MASK
         }
@@ -335,7 +345,7 @@ pub mod scratch3_setzero {
         }
     }
 }
-/// Error status of link 1. The layout is the public header's, and the firmware's error decoder prints the same seven flags in the same order. Bits 31:0 h (inferred)
+/// Error status of link 1. The layout is the public header's, and the firmware's error decoder prints the same seven flags in the same order. Flags are w (inferred)
 pub mod error_link1 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x10008;
@@ -410,7 +420,7 @@ pub mod error_link1 {
         }
     }
 }
-/// Reset mask of link 1. Bit n-1 names a link n. The direction in which the mask applies is inferred, not established. (inferred)
+/// Reset mask of link 1. Bit n-1 names a link n. The direction in which the mask applies is inferred, not established. SGI's router diagnostic requires b (inferred)
 pub mod reset_mask_link1 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x10018;

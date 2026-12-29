@@ -2,9 +2,9 @@
 <!-- generated from devices/router_origin3000_rbrick/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 d8874c287335a3c4ce0e1851f5ce84e8ca8b7c7a41f0a912c74202105812f03f -->
+<!-- input sha256 943f84ef4c7fe646d5625cf71c3c854dc5a03fe5c55ade76c66a5cc53532254f -->
 <genxml unit="router_origin3000_rbrick" prefix="RBRICK_ROUTER" title="Origin 3000 R-brick router registers outside the census (vector space)" from="shipped kernel and firmware readings; names from the public Linux SN1 router header">
-  <doc>Router register fields and link addresses that the shipped firmware and kernel use, and that the census of the router's vector accesses does not give. Every item here is established read from shipped code or a public header, not a hardware measurement. The register space is named apart from the census so that offsets which the census already names (the status word, the protection configuration) are not claimed twice.</doc>
+  <doc>Router register fields and link addresses that the shipped firmware and kernel use, and that the census of the router's vector accesses does not give. Every item here comes from shipped code or a public header, not a hardware measurement. The register space is named apart from the census so that offsets which the census already names (the status word, the protection configuration) are not claimed twice.</doc>
   <space name="vector" unit="byte"/>
   <enum name="link_state">
     <value name="wentdown" value="0" grade="inferred"/>
@@ -12,8 +12,8 @@
     <value name="linkup" value="2" grade="inferred"/>
     <value name="notused" value="3" grade="inferred"/>
   </enum>
-  <struct name="STATUS" size="8" grade="inferred" from="shipped kernel and firmware readings; names from the public Linux SN1 router header" register="yes" offset="0x0" access="r" space="vector" reset="unknown">
-    <doc>Status word. The kernel refuses a chip whose part field is not the router part, stores the top nibble (the arrival port of the vector request) and treats a port as active when its link-working bit is set. Each link has a two-bit state. The census names the same word as the status and revision register. Reset unknown.</doc>
+  <struct name="STATUS" size="8" grade="inferred" from="shipped kernel and firmware readings; names from the public Linux SN1 router header" register="yes" offset="0x0" access="r" space="vector" reset="0x13017049">
+    <doc>Status word. The kernel refuses a chip whose part field is not the router part, stores the top nibble (the arrival port of the vector request) and treats a port as active when its link-working bit is set. Each link has a two-bit state. The census names the same word as the status and revision register. The PROM reads it at the alias 0x600000. SGI's router diagnostic expects 0x13017049 plus the arrival port and link states.</doc>
     <field name="inport" start="52" size="4" type="uint" grade="established"/>
     <field name="link8_state" start="50" size="2" type="link_state" grade="inferred"/>
     <field name="link7_state" start="48" size="2" type="link_state" grade="inferred"/>
@@ -26,17 +26,18 @@
     <field name="local_errors" start="32" size="4" type="uint" grade="inferred"/>
     <field name="rev" start="28" size="4" type="uint" grade="inferred"/>
     <field name="chip" start="12" size="16" type="uint" grade="inferred"/>
-    <field name="mfg_id" start="1" size="11" type="uint" grade="unknown"/>
+    <field name="mfg_id" start="1" size="11" type="uint" grade="inferred"/>
+    <field name="id_one" start="0" size="1" type="uint" grade="inferred"/>
   </struct>
-  <struct name="PROT_CONF" size="8" grade="inferred" from="shipped kernel and firmware readings; names from the public Linux SN1 router header" register="yes" offset="0x10" access="rw" space="vector" reset="unknown">
-    <doc>Protection configuration. Each low bit lets a reset arriving on that link through. The census gives the access and offset of the same word; the field names come from the public header. Reset value unknown. A diagnostic for the Origin 300 router expects an all-ones write to read back 0x3fff, which is the 14 named bits (see the SN1 router page).</doc>
+  <struct name="PROT_CONF" size="8" grade="inferred" from="shipped kernel and firmware readings; names from the public Linux SN1 router header" register="yes" offset="0x10" access="rw" space="vector" reset="0xff">
+    <doc>Protection configuration. Each low bit lets a reset arriving on that link through. The census gives the access and offset of the same word; the field names come from the public header. SGI's router diagnostic requires a written pattern to read back masked to 0x3fff, the 14 named bits.</doc>
     <field name="dir_compare_off" start="13" size="1" type="uint" grade="inferred"/>
     <field name="force_local" start="12" size="1" type="uint" grade="inferred"/>
     <field name="meta_id" start="8" size="4" type="uint" grade="inferred"/>
     <field name="reset_ok" start="0" size="8" type="uint" grade="inferred"/>
   </struct>
-  <struct name="POSITION" size="8" grade="inferred" from="shipped kernel and firmware readings; names from the public Linux SN1 router header" register="yes" offset="0x50" access="r" space="vector" reset="unknown">
-    <doc>JBus control word (public header RR_JBUS_CONTROL). The PROM reads it during discovery for the router's two role flags; the census does not name this offset. Reset unknown: the position bits are driven by the brick controller, which writes the stored router type (0xf, 0xe or 0xc) into the expander before it releases the chip, so they carry the board's value and not a chip reset value (established, L1 1.44.0; the pin-to-bit order is inferred).</doc>
+  <struct name="POSITION" size="8" grade="inferred" from="shipped kernel and firmware readings; names from the public Linux SN1 router header" register="yes" offset="0x50" access="rw" space="vector" reset="0x32020">
+    <doc>JBus control word (public header RR_JBUS_CONTROL). The PROM reads it during discovery for the router's two role flags; the census does not name this offset. The timing fields are read/write and reset to 0x32020; the position bits are read-only pins, driven by the brick controller, which writes the stored router type (0xf, 0xe or 0xc) into the expander before it releases the chip, so they carry the board's value and not a chip reset value (established, L1 1.44.0; the pin-to-bit order is inferred).</doc>
     <field name="pos_unused" start="22" size="2" type="uint" grade="inferred"/>
     <field name="repeater_flag" start="21" size="1" type="uint" grade="inferred"/>
     <field name="meta_flag" start="20" size="1" type="uint" grade="inferred"/>
@@ -44,7 +45,7 @@
     <field name="oe_we_hold" start="8" size="8" type="uint" grade="inferred"/>
     <field name="addr_set_hold" start="0" size="8" type="uint" grade="inferred"/>
   </struct>
-  <struct name="SCRATCH3" size="8" grade="inferred" from="shipped kernel and firmware readings; names from the public Linux SN1 router header" register="yes" offset="0x118" access="rw" space="vector" reset="unknown">
+  <struct name="SCRATCH3" size="8" grade="inferred" from="shipped kernel and firmware readings; names from the public Linux SN1 router header" register="yes" offset="0x118" access="rw" space="vector" reset="0x0">
     <doc>Scratch register 3. Bit 0 is the router lock: writing 0 releases it. The header names this word as the scratch register itself.</doc>
     <field name="lock" start="0" size="1" type="uint" grade="inferred"/>
   </struct>
@@ -52,8 +53,8 @@
     <doc>Set-if-zero alias of scratch register 3. A read returns the old lock bit and sets it, so the firmware takes the lock by reading it until the read returns 0.</doc>
     <field name="lock" start="0" size="1" type="uint" grade="inferred"/>
   </struct>
-  <struct name="ERROR_LINK1" size="8" grade="inferred" from="shipped kernel and firmware readings; names from the public Linux SN1 router header" register="yes" offset="0x10008" access="r" space="vector" reset="unknown">
-    <doc>Error status of link 1. The layout is the public header's, and the firmware's error decoder prints the same seven flags in the same order. Bits 31:0 hold two 4-bit timeout fields and the retry, check-bit and sequence-number counts; they are on the SN1 router page, not repeated here. Reset and the effect of a read are unknown.</doc>
+  <struct name="ERROR_LINK1" size="8" grade="inferred" from="shipped kernel and firmware readings; names from the public Linux SN1 router header" register="yes" offset="0x10008" access="r" space="vector" reset="0x0">
+    <doc>Error status of link 1. The layout is the public header's, and the firmware's error decoder prints the same seven flags in the same order. Flags are write one to clear. Bits 31:0 hold two 4-bit timeout fields and the retry, check-bit and sequence-number counts; they are on the SN1 router page, not repeated here. A read must not clear it.</doc>
     <field name="power_not_ok" start="38" size="1" type="uint" grade="inferred"/>
     <field name="deadlock" start="37" size="1" type="uint" grade="inferred"/>
     <field name="warm_reset_rx" start="36" size="1" type="uint" grade="inferred"/>
@@ -62,11 +63,11 @@
     <field name="fifo_overflow" start="33" size="1" type="uint" grade="inferred"/>
     <field name="illegal_port" start="32" size="1" type="uint" grade="inferred"/>
   </struct>
-  <struct name="RESET_MASK_LINK1" size="8" grade="inferred" from="shipped kernel and firmware readings; names from the public Linux SN1 router header" register="yes" offset="0x10018" access="rw" space="vector" reset="unknown">
-    <doc>Reset mask of link 1. Bit n-1 names a link n. The direction in which the mask applies is inferred, not established.</doc>
+  <struct name="RESET_MASK_LINK1" size="8" grade="inferred" from="shipped kernel and firmware readings; names from the public Linux SN1 router header" register="yes" offset="0x10018" access="rw" space="vector" reset="0xff">
+    <doc>Reset mask of link 1. Bit n-1 names a link n. The direction in which the mask applies is inferred, not established. SGI's router diagnostic requires bits 63:8 to read zero.</doc>
     <field name="reset_ok" start="0" size="8" type="uint" grade="inferred"/>
   </struct>
-  <struct name="ERROR_LINK2" size="8" grade="inferred" from="shipped kernel and firmware readings; names from the public Linux SN1 router header" register="yes" offset="0x10808" access="r" space="vector" reset="unknown">
+  <struct name="ERROR_LINK2" size="8" grade="inferred" from="shipped kernel and firmware readings; names from the public Linux SN1 router header" register="yes" offset="0x10808" access="r" space="vector" reset="0x0">
     <doc>Error status of link 2. Same layout as link 1.</doc>
     <field name="power_not_ok" start="38" size="1" type="uint" grade="inferred"/>
     <field name="deadlock" start="37" size="1" type="uint" grade="inferred"/>
@@ -76,11 +77,11 @@
     <field name="fifo_overflow" start="33" size="1" type="uint" grade="inferred"/>
     <field name="illegal_port" start="32" size="1" type="uint" grade="inferred"/>
   </struct>
-  <struct name="RESET_MASK_LINK2" size="8" grade="inferred" from="shipped kernel and firmware readings; names from the public Linux SN1 router header" register="yes" offset="0x10818" access="rw" space="vector" reset="unknown">
+  <struct name="RESET_MASK_LINK2" size="8" grade="inferred" from="shipped kernel and firmware readings; names from the public Linux SN1 router header" register="yes" offset="0x10818" access="rw" space="vector" reset="0xff">
     <doc>Reset mask of link 2. Same layout as link 1.</doc>
     <field name="reset_ok" start="0" size="8" type="uint" grade="inferred"/>
   </struct>
-  <struct name="ERROR_LINK3" size="8" grade="inferred" from="shipped kernel and firmware readings; names from the public Linux SN1 router header" register="yes" offset="0x20008" access="r" space="vector" reset="unknown">
+  <struct name="ERROR_LINK3" size="8" grade="inferred" from="shipped kernel and firmware readings; names from the public Linux SN1 router header" register="yes" offset="0x20008" access="r" space="vector" reset="0x0">
     <doc>Error status of link 3. Same layout as link 1.</doc>
     <field name="power_not_ok" start="38" size="1" type="uint" grade="inferred"/>
     <field name="deadlock" start="37" size="1" type="uint" grade="inferred"/>
@@ -90,11 +91,11 @@
     <field name="fifo_overflow" start="33" size="1" type="uint" grade="inferred"/>
     <field name="illegal_port" start="32" size="1" type="uint" grade="inferred"/>
   </struct>
-  <struct name="RESET_MASK_LINK3" size="8" grade="inferred" from="shipped kernel and firmware readings; names from the public Linux SN1 router header" register="yes" offset="0x20018" access="rw" space="vector" reset="unknown">
+  <struct name="RESET_MASK_LINK3" size="8" grade="inferred" from="shipped kernel and firmware readings; names from the public Linux SN1 router header" register="yes" offset="0x20018" access="rw" space="vector" reset="0xff">
     <doc>Reset mask of link 3. Same layout as link 1.</doc>
     <field name="reset_ok" start="0" size="8" type="uint" grade="inferred"/>
   </struct>
-  <struct name="ERROR_LINK4" size="8" grade="inferred" from="shipped kernel and firmware readings; names from the public Linux SN1 router header" register="yes" offset="0x20808" access="r" space="vector" reset="unknown">
+  <struct name="ERROR_LINK4" size="8" grade="inferred" from="shipped kernel and firmware readings; names from the public Linux SN1 router header" register="yes" offset="0x20808" access="r" space="vector" reset="0x0">
     <doc>Error status of link 4. Same layout as link 1.</doc>
     <field name="power_not_ok" start="38" size="1" type="uint" grade="inferred"/>
     <field name="deadlock" start="37" size="1" type="uint" grade="inferred"/>
@@ -104,11 +105,11 @@
     <field name="fifo_overflow" start="33" size="1" type="uint" grade="inferred"/>
     <field name="illegal_port" start="32" size="1" type="uint" grade="inferred"/>
   </struct>
-  <struct name="RESET_MASK_LINK4" size="8" grade="inferred" from="shipped kernel and firmware readings; names from the public Linux SN1 router header" register="yes" offset="0x20818" access="rw" space="vector" reset="unknown">
+  <struct name="RESET_MASK_LINK4" size="8" grade="inferred" from="shipped kernel and firmware readings; names from the public Linux SN1 router header" register="yes" offset="0x20818" access="rw" space="vector" reset="0xff">
     <doc>Reset mask of link 4. Same layout as link 1.</doc>
     <field name="reset_ok" start="0" size="8" type="uint" grade="inferred"/>
   </struct>
-  <struct name="ERROR_LINK5" size="8" grade="inferred" from="shipped kernel and firmware readings; names from the public Linux SN1 router header" register="yes" offset="0x30008" access="r" space="vector" reset="unknown">
+  <struct name="ERROR_LINK5" size="8" grade="inferred" from="shipped kernel and firmware readings; names from the public Linux SN1 router header" register="yes" offset="0x30008" access="r" space="vector" reset="0x0">
     <doc>Error status of link 5. Same layout as link 1.</doc>
     <field name="power_not_ok" start="38" size="1" type="uint" grade="inferred"/>
     <field name="deadlock" start="37" size="1" type="uint" grade="inferred"/>
@@ -118,11 +119,11 @@
     <field name="fifo_overflow" start="33" size="1" type="uint" grade="inferred"/>
     <field name="illegal_port" start="32" size="1" type="uint" grade="inferred"/>
   </struct>
-  <struct name="RESET_MASK_LINK5" size="8" grade="inferred" from="shipped kernel and firmware readings; names from the public Linux SN1 router header" register="yes" offset="0x30018" access="rw" space="vector" reset="unknown">
+  <struct name="RESET_MASK_LINK5" size="8" grade="inferred" from="shipped kernel and firmware readings; names from the public Linux SN1 router header" register="yes" offset="0x30018" access="rw" space="vector" reset="0xff">
     <doc>Reset mask of link 5. Same layout as link 1.</doc>
     <field name="reset_ok" start="0" size="8" type="uint" grade="inferred"/>
   </struct>
-  <struct name="ERROR_LINK6" size="8" grade="inferred" from="shipped kernel and firmware readings; names from the public Linux SN1 router header" register="yes" offset="0x30808" access="r" space="vector" reset="unknown">
+  <struct name="ERROR_LINK6" size="8" grade="inferred" from="shipped kernel and firmware readings; names from the public Linux SN1 router header" register="yes" offset="0x30808" access="r" space="vector" reset="0x0">
     <doc>Error status of link 6. Same layout as link 1.</doc>
     <field name="power_not_ok" start="38" size="1" type="uint" grade="inferred"/>
     <field name="deadlock" start="37" size="1" type="uint" grade="inferred"/>
@@ -132,11 +133,11 @@
     <field name="fifo_overflow" start="33" size="1" type="uint" grade="inferred"/>
     <field name="illegal_port" start="32" size="1" type="uint" grade="inferred"/>
   </struct>
-  <struct name="RESET_MASK_LINK6" size="8" grade="inferred" from="shipped kernel and firmware readings; names from the public Linux SN1 router header" register="yes" offset="0x30818" access="rw" space="vector" reset="unknown">
+  <struct name="RESET_MASK_LINK6" size="8" grade="inferred" from="shipped kernel and firmware readings; names from the public Linux SN1 router header" register="yes" offset="0x30818" access="rw" space="vector" reset="0xff">
     <doc>Reset mask of link 6. Same layout as link 1.</doc>
     <field name="reset_ok" start="0" size="8" type="uint" grade="inferred"/>
   </struct>
-  <struct name="ERROR_LINK7" size="8" grade="inferred" from="shipped kernel and firmware readings; names from the public Linux SN1 router header" register="yes" offset="0x40008" access="r" space="vector" reset="unknown">
+  <struct name="ERROR_LINK7" size="8" grade="inferred" from="shipped kernel and firmware readings; names from the public Linux SN1 router header" register="yes" offset="0x40008" access="r" space="vector" reset="0x0">
     <doc>Error status of link 7. Same layout as link 1.</doc>
     <field name="power_not_ok" start="38" size="1" type="uint" grade="inferred"/>
     <field name="deadlock" start="37" size="1" type="uint" grade="inferred"/>
@@ -146,11 +147,11 @@
     <field name="fifo_overflow" start="33" size="1" type="uint" grade="inferred"/>
     <field name="illegal_port" start="32" size="1" type="uint" grade="inferred"/>
   </struct>
-  <struct name="RESET_MASK_LINK7" size="8" grade="inferred" from="shipped kernel and firmware readings; names from the public Linux SN1 router header" register="yes" offset="0x40018" access="rw" space="vector" reset="unknown">
+  <struct name="RESET_MASK_LINK7" size="8" grade="inferred" from="shipped kernel and firmware readings; names from the public Linux SN1 router header" register="yes" offset="0x40018" access="rw" space="vector" reset="0xff">
     <doc>Reset mask of link 7. Same layout as link 1.</doc>
     <field name="reset_ok" start="0" size="8" type="uint" grade="inferred"/>
   </struct>
-  <struct name="ERROR_LINK8" size="8" grade="inferred" from="shipped kernel and firmware readings; names from the public Linux SN1 router header" register="yes" offset="0x40808" access="r" space="vector" reset="unknown">
+  <struct name="ERROR_LINK8" size="8" grade="inferred" from="shipped kernel and firmware readings; names from the public Linux SN1 router header" register="yes" offset="0x40808" access="r" space="vector" reset="0x0">
     <doc>Error status of link 8. Same layout as link 1.</doc>
     <field name="power_not_ok" start="38" size="1" type="uint" grade="inferred"/>
     <field name="deadlock" start="37" size="1" type="uint" grade="inferred"/>
@@ -160,7 +161,7 @@
     <field name="fifo_overflow" start="33" size="1" type="uint" grade="inferred"/>
     <field name="illegal_port" start="32" size="1" type="uint" grade="inferred"/>
   </struct>
-  <struct name="RESET_MASK_LINK8" size="8" grade="inferred" from="shipped kernel and firmware readings; names from the public Linux SN1 router header" register="yes" offset="0x40818" access="rw" space="vector" reset="unknown">
+  <struct name="RESET_MASK_LINK8" size="8" grade="inferred" from="shipped kernel and firmware readings; names from the public Linux SN1 router header" register="yes" offset="0x40818" access="rw" space="vector" reset="0xff">
     <doc>Reset mask of link 8. Same layout as link 1. The eight mask addresses are not linear: links come in pairs 64 KiB apart, with the second link of a pair 0x800 above the first.</doc>
     <field name="reset_ok" start="0" size="8" type="uint" grade="inferred"/>
   </struct>

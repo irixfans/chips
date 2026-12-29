@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "d8874c287335a3c4ce0e1851f5ce84e8ca8b7c7a41f0a912c74202105812f03f",
+ "input_sha256": "943f84ef4c7fe646d5625cf71c3c854dc5a03fe5c55ade76c66a5cc53532254f",
  "schema": "defs-flat/1",
  "source": "devices/router_origin3000_rbrick/registers.toml",
  "profile": "public",
@@ -16,7 +16,7 @@
    "count": 1,
    "stride": 8,
    "space": "vector",
-   "reset": "unknown",
+   "reset": 318861385,
    "grade": "inferred",
    "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
   },
@@ -390,7 +390,16 @@
    "name": "status.mfg_id",
    "hi": 11,
    "lo": 1,
-   "grade": "unknown",
+   "grade": "inferred",
+   "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
+  },
+  {
+   "unit": "router_origin3000_rbrick",
+   "kind": "field",
+   "name": "status.id_one",
+   "hi": 0,
+   "lo": 0,
+   "grade": "inferred",
    "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
   },
   {
@@ -403,7 +412,7 @@
    "count": 1,
    "stride": 8,
    "space": "vector",
-   "reset": "unknown",
+   "reset": 255,
    "grade": "inferred",
    "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
   },
@@ -448,12 +457,12 @@
    "kind": "register",
    "name": "position",
    "offset": 80,
-   "access": "r",
+   "access": "rw",
    "width": 64,
    "count": 1,
    "stride": 8,
    "space": "vector",
-   "reset": "unknown",
+   "reset": 204832,
    "grade": "inferred",
    "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
   },
@@ -521,7 +530,7 @@
    "count": 1,
    "stride": 8,
    "space": "vector",
-   "reset": "unknown",
+   "reset": 0,
    "grade": "inferred",
    "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
   },
@@ -567,7 +576,7 @@
    "count": 1,
    "stride": 8,
    "space": "vector",
-   "reset": "unknown",
+   "reset": 0,
    "grade": "inferred",
    "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
   },
@@ -644,7 +653,7 @@
    "count": 1,
    "stride": 8,
    "space": "vector",
-   "reset": "unknown",
+   "reset": 255,
    "grade": "inferred",
    "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
   },
@@ -667,7 +676,7 @@
    "count": 1,
    "stride": 8,
    "space": "vector",
-   "reset": "unknown",
+   "reset": 0,
    "grade": "inferred",
    "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
   },
@@ -744,7 +753,7 @@
    "count": 1,
    "stride": 8,
    "space": "vector",
-   "reset": "unknown",
+   "reset": 255,
    "grade": "inferred",
    "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
   },
@@ -767,7 +776,7 @@
    "count": 1,
    "stride": 8,
    "space": "vector",
-   "reset": "unknown",
+   "reset": 0,
    "grade": "inferred",
    "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
   },
@@ -844,7 +853,7 @@
    "count": 1,
    "stride": 8,
    "space": "vector",
-   "reset": "unknown",
+   "reset": 255,
    "grade": "inferred",
    "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
   },
@@ -867,7 +876,7 @@
    "count": 1,
    "stride": 8,
    "space": "vector",
-   "reset": "unknown",
+   "reset": 0,
    "grade": "inferred",
    "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
   },
@@ -944,7 +953,7 @@
    "count": 1,
    "stride": 8,
    "space": "vector",
-   "reset": "unknown",
+   "reset": 255,
    "grade": "inferred",
    "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
   },
@@ -967,7 +976,7 @@
    "count": 1,
    "stride": 8,
    "space": "vector",
-   "reset": "unknown",
+   "reset": 0,
    "grade": "inferred",
    "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
   },
@@ -1044,7 +1053,7 @@
    "count": 1,
    "stride": 8,
    "space": "vector",
-   "reset": "unknown",
+   "reset": 255,
    "grade": "inferred",
    "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
   },
@@ -1067,7 +1076,7 @@
    "count": 1,
    "stride": 8,
    "space": "vector",
-   "reset": "unknown",
+   "reset": 0,
    "grade": "inferred",
    "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
   },
@@ -1144,7 +1153,7 @@
    "count": 1,
    "stride": 8,
    "space": "vector",
-   "reset": "unknown",
+   "reset": 255,
    "grade": "inferred",
    "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
   },
@@ -1167,7 +1176,7 @@
    "count": 1,
    "stride": 8,
    "space": "vector",
-   "reset": "unknown",
+   "reset": 0,
    "grade": "inferred",
    "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
   },
@@ -1244,7 +1253,7 @@
    "count": 1,
    "stride": 8,
    "space": "vector",
-   "reset": "unknown",
+   "reset": 255,
    "grade": "inferred",
    "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
   },
@@ -1267,7 +1276,7 @@
    "count": 1,
    "stride": 8,
    "space": "vector",
-   "reset": "unknown",
+   "reset": 0,
    "grade": "inferred",
    "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
   },
@@ -1344,7 +1353,7 @@
    "count": 1,
    "stride": 8,
    "space": "vector",
-   "reset": "unknown",
+   "reset": 255,
    "grade": "inferred",
    "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
   },
