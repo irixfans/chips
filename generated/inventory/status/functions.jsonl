@@ -1434,7 +1434,7 @@
 {"doc":"devices/xbow/readings/IP27-xbow.o.md#readings-ip27usrcpusysgenip27bootxbowo","grade":"named-only","row":3220,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbow.o`","state":"To do"}
 {"doc":"devices/xbow/README.md#registers-whose-use-is-established-by-reading-the-code","grade":"named-only","row":3221,"section":"Registers whose use is established by reading the code","state":"To do"}
 {"doc":"devices/xbow/readings/IP27-xbow.o.md#readings-ip27usrcpusysgenip27bootxbowo","grade":"located","row":3222,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbow.o`","state":"Partial"}
-{"doc":"devices/xbow/README.md#access-sequences","grade":"named-only","row":3223,"section":"Access sequences","state":"To do"}
+{"doc":"devices/xbow/README.md#what-the-ip27-prom-does-to-a-crossbow","grade":"named-only","row":3223,"section":"What the IP27 PROM does to a Crossbow","state":"To do"}
 {"doc":"devices/xbow/README.md#registers-whose-use-is-established-by-reading-the-code","grade":"named-only","row":3224,"section":"Registers whose use is established by reading the code","state":"To do"}
 {"doc":"devices/crosstalk/packets.md#7-routing-by-widget-number","grade":"named-only","row":3225,"section":"7. Routing by widget number","state":"To do"}
 {"doc":"devices/xbow/README.md#graded-register-table","grade":"named-only","row":3226,"section":"Graded register table","state":"To do"}
@@ -20279,7 +20279,7 @@
 {"doc":"devices/xbow/readings/IP27-xbow.o.md#readings-ip27usrcpusysgenip27bootxbowo","grade":"named-only","row":106102,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbow.o`","state":"To do"}
 {"doc":"devices/xbow/README.md#registers-whose-use-is-established-by-reading-the-code","grade":"named-only","row":106103,"section":"Registers whose use is established by reading the code","state":"To do"}
 {"doc":"devices/xbow/readings/IP27-xbow.o.md#readings-ip27usrcpusysgenip27bootxbowo","grade":"located","row":106104,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbow.o`","state":"Partial"}
-{"doc":"devices/xbow/README.md#access-sequences","grade":"named-only","row":106105,"section":"Access sequences","state":"To do"}
+{"doc":"devices/xbow/README.md#what-the-ip27-prom-does-to-a-crossbow","grade":"named-only","row":106105,"section":"What the IP27 PROM does to a Crossbow","state":"To do"}
 {"doc":"devices/xbow/README.md#registers-whose-use-is-established-by-reading-the-code","grade":"named-only","row":106106,"section":"Registers whose use is established by reading the code","state":"To do"}
 {"doc":"devices/crosstalk/packets.md#7-routing-by-widget-number","grade":"named-only","row":106107,"section":"7. Routing by widget number","state":"To do"}
 {"doc":"devices/xbow/README.md#graded-register-table","grade":"named-only","row":106108,"section":"Graded register table","state":"To do"}
@@ -23331,7 +23331,7 @@
 {"doc":"devices/xbow/readings/IP27-xbow.o.md#readings-ip27usrcpusysgenip27bootxbowo","grade":"named-only","row":119098,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbow.o`","state":"To do"}
 {"doc":"devices/xbow/README.md#registers-whose-use-is-established-by-reading-the-code","grade":"named-only","row":119099,"section":"Registers whose use is established by reading the code","state":"To do"}
 {"doc":"devices/xbow/readings/IP27-xbow.o.md#readings-ip27usrcpusysgenip27bootxbowo","grade":"located","row":119100,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbow.o`","state":"Partial"}
-{"doc":"devices/xbow/README.md#access-sequences","grade":"named-only","row":119101,"section":"Access sequences","state":"To do"}
+{"doc":"devices/xbow/README.md#what-the-ip27-prom-does-to-a-crossbow","grade":"named-only","row":119101,"section":"What the IP27 PROM does to a Crossbow","state":"To do"}
 {"doc":"devices/xbow/README.md#registers-whose-use-is-established-by-reading-the-code","grade":"named-only","row":119102,"section":"Registers whose use is established by reading the code","state":"To do"}
 {"doc":"devices/crosstalk/packets.md#7-routing-by-widget-number","grade":"named-only","row":119103,"section":"7. Routing by widget number","state":"To do"}
 {"doc":"devices/xbow/README.md#graded-register-table","grade":"named-only","row":119104,"section":"Graded register table","state":"To do"}
@@ -26739,7 +26739,7 @@
 {"doc":"devices/xbow/readings/IP27-xbow.o.md#readings-ip27usrcpusysgenip27bootxbowo","grade":"named-only","row":131953,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbow.o`","state":"To do"}
 {"doc":"devices/xbow/README.md#registers-whose-use-is-established-by-reading-the-code","grade":"named-only","row":131954,"section":"Registers whose use is established by reading the code","state":"To do"}
 {"doc":"devices/xbow/readings/IP27-xbow.o.md#readings-ip27usrcpusysgenip27bootxbowo","grade":"located","row":131955,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbow.o`","state":"Partial"}
-{"doc":"devices/xbow/README.md#access-sequences","grade":"named-only","row":131956,"section":"Access sequences","state":"To do"}
+{"doc":"devices/xbow/README.md#what-the-ip27-prom-does-to-a-crossbow","grade":"named-only","row":131956,"section":"What the IP27 PROM does to a Crossbow","state":"To do"}
 {"doc":"devices/xbow/README.md#registers-whose-use-is-established-by-reading-the-code","grade":"named-only","row":131957,"section":"Registers whose use is established by reading the code","state":"To do"}
 {"doc":"devices/crosstalk/packets.md#7-routing-by-widget-number","grade":"named-only","row":131958,"section":"7. Routing by widget number","state":"To do"}
 {"doc":"devices/xbow/README.md#graded-register-table","grade":"named-only","row":131959,"section":"Graded register table","state":"To do"}
@@ -30451,7 +30451,7 @@
 {"doc":"devices/xbow/readings/IP27-xbow.o.md#readings-ip27usrcpusysgenip27bootxbowo","grade":"named-only","row":146453,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbow.o`","state":"To do"}
 {"doc":"devices/xbow/README.md#registers-whose-use-is-established-by-reading-the-code","grade":"named-only","row":146454,"section":"Registers whose use is established by reading the code","state":"To do"}
 {"doc":"devices/xbow/readings/IP27-xbow.o.md#readings-ip27usrcpusysgenip27bootxbowo","grade":"located","row":146455,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbow.o`","state":"Partial"}
-{"doc":"devices/xbow/README.md#access-sequences","grade":"named-only","row":146456,"section":"Access sequences","state":"To do"}
+{"doc":"devices/xbow/README.md#what-the-ip27-prom-does-to-a-crossbow","grade":"named-only","row":146456,"section":"What the IP27 PROM does to a Crossbow","state":"To do"}
 {"doc":"devices/xbow/README.md#registers-whose-use-is-established-by-reading-the-code","grade":"named-only","row":146457,"section":"Registers whose use is established by reading the code","state":"To do"}
 {"doc":"devices/crosstalk/packets.md#7-routing-by-widget-number","grade":"named-only","row":146458,"section":"7. Routing by widget number","state":"To do"}
 {"doc":"devices/xbow/README.md#graded-register-table","grade":"named-only","row":146459,"section":"Graded register table","state":"To do"}
@@ -34006,7 +34006,7 @@
 {"doc":"devices/xbow/readings/IP27-xbow.o.md#readings-ip27usrcpusysgenip27bootxbowo","grade":"named-only","row":160430,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbow.o`","state":"To do"}
 {"doc":"devices/xbow/README.md#registers-whose-use-is-established-by-reading-the-code","grade":"named-only","row":160431,"section":"Registers whose use is established by reading the code","state":"To do"}
 {"doc":"devices/xbow/readings/IP27-xbow.o.md#readings-ip27usrcpusysgenip27bootxbowo","grade":"located","row":160432,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbow.o`","state":"Partial"}
-{"doc":"devices/xbow/README.md#access-sequences","grade":"named-only","row":160433,"section":"Access sequences","state":"To do"}
+{"doc":"devices/xbow/README.md#what-the-ip27-prom-does-to-a-crossbow","grade":"named-only","row":160433,"section":"What the IP27 PROM does to a Crossbow","state":"To do"}
 {"doc":"devices/xbow/README.md#registers-whose-use-is-established-by-reading-the-code","grade":"named-only","row":160434,"section":"Registers whose use is established by reading the code","state":"To do"}
 {"doc":"devices/crosstalk/packets.md#7-routing-by-widget-number","grade":"named-only","row":160435,"section":"7. Routing by widget number","state":"To do"}
 {"doc":"devices/xbow/README.md#graded-register-table","grade":"named-only","row":160436,"section":"Graded register table","state":"To do"}
@@ -37750,7 +37750,7 @@
 {"doc":"devices/xbow/readings/IP27-xbow.o.md#readings-ip27usrcpusysgenip27bootxbowo","grade":"named-only","row":176383,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbow.o`","state":"To do"}
 {"doc":"devices/xbow/README.md#registers-whose-use-is-established-by-reading-the-code","grade":"named-only","row":176384,"section":"Registers whose use is established by reading the code","state":"To do"}
 {"doc":"devices/xbow/readings/IP27-xbow.o.md#readings-ip27usrcpusysgenip27bootxbowo","grade":"located","row":176385,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbow.o`","state":"Partial"}
-{"doc":"devices/xbow/README.md#access-sequences","grade":"named-only","row":176386,"section":"Access sequences","state":"To do"}
+{"doc":"devices/xbow/README.md#what-the-ip27-prom-does-to-a-crossbow","grade":"named-only","row":176386,"section":"What the IP27 PROM does to a Crossbow","state":"To do"}
 {"doc":"devices/xbow/README.md#registers-whose-use-is-established-by-reading-the-code","grade":"named-only","row":176387,"section":"Registers whose use is established by reading the code","state":"To do"}
 {"doc":"devices/crosstalk/packets.md#7-routing-by-widget-number","grade":"named-only","row":176388,"section":"7. Routing by widget number","state":"To do"}
 {"doc":"devices/xbow/README.md#graded-register-table","grade":"named-only","row":176389,"section":"Graded register table","state":"To do"}
@@ -45181,7 +45181,7 @@
 {"doc":"devices/xbow/readings/IP27-xbow.o.md#readings-ip27usrcpusysgenip27bootxbowo","grade":"named-only","row":207951,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbow.o`","state":"To do"}
 {"doc":"devices/xbow/README.md#registers-whose-use-is-established-by-reading-the-code","grade":"named-only","row":207952,"section":"Registers whose use is established by reading the code","state":"To do"}
 {"doc":"devices/xbow/readings/IP27-xbow.o.md#readings-ip27usrcpusysgenip27bootxbowo","grade":"located","row":207953,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbow.o`","state":"Partial"}
-{"doc":"devices/xbow/README.md#access-sequences","grade":"named-only","row":207954,"section":"Access sequences","state":"To do"}
+{"doc":"devices/xbow/README.md#what-the-ip27-prom-does-to-a-crossbow","grade":"named-only","row":207954,"section":"What the IP27 PROM does to a Crossbow","state":"To do"}
 {"doc":"devices/xbow/README.md#registers-whose-use-is-established-by-reading-the-code","grade":"named-only","row":207955,"section":"Registers whose use is established by reading the code","state":"To do"}
 {"doc":"devices/crosstalk/packets.md#7-routing-by-widget-number","grade":"named-only","row":207956,"section":"7. Routing by widget number","state":"To do"}
 {"doc":"devices/xbow/README.md#graded-register-table","grade":"named-only","row":207957,"section":"Graded register table","state":"To do"}
@@ -55399,7 +55399,7 @@
 {"doc":"devices/xbow/readings/IP27-xbow.o.md#readings-ip27usrcpusysgenip27bootxbowo","grade":"named-only","row":254109,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbow.o`","state":"To do"}
 {"doc":"devices/xbow/README.md#registers-whose-use-is-established-by-reading-the-code","grade":"named-only","row":254110,"section":"Registers whose use is established by reading the code","state":"To do"}
 {"doc":"devices/xbow/readings/IP27-xbow.o.md#readings-ip27usrcpusysgenip27bootxbowo","grade":"located","row":254111,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbow.o`","state":"Partial"}
-{"doc":"devices/xbow/README.md#access-sequences","grade":"named-only","row":254112,"section":"Access sequences","state":"To do"}
+{"doc":"devices/xbow/README.md#what-the-ip27-prom-does-to-a-crossbow","grade":"named-only","row":254112,"section":"What the IP27 PROM does to a Crossbow","state":"To do"}
 {"doc":"devices/xbow/README.md#registers-whose-use-is-established-by-reading-the-code","grade":"named-only","row":254113,"section":"Registers whose use is established by reading the code","state":"To do"}
 {"doc":"devices/crosstalk/packets.md#7-routing-by-widget-number","grade":"named-only","row":254114,"section":"7. Routing by widget number","state":"To do"}
 {"doc":"devices/xbow/README.md#graded-register-table","grade":"named-only","row":254115,"section":"Graded register table","state":"To do"}
