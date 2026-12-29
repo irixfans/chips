@@ -40,7 +40,7 @@ UV2_SOFT_ACK_PERIOD = { value = 15, grade = "established", doc = "Soft ack timeo
 [words.DESC_HDR_LO]
 width = 64
 grade = "established"
-doc = "Low dword of the UV2 and UV3 message header (descriptor bytes 0x20 to 0x27 and the high dword DESC_HDR_HI at 0x28 to 0x2f: the message header follows the 32-byte distribution vector and precedes the payload, in the driver's struct order). Only fields the driver sets or reads are listed; the rest are reserved or payload."
+doc = "Low dword of the UV2 to UV4 message header (descriptor bytes 0x20 to 0x27 and the high dword DESC_HDR_HI at 0x28 to 0x2f: the message header follows the 32-byte distribution vector and precedes the payload, in the driver's struct order). Only fields the driver sets or reads are listed; the rest are reserved or payload."
 [words.DESC_HDR_LO.fields]
 base_dest_nasid = { bits = [14, 0], grade = "established", doc = "Nasid of the first destination in the distribution vector." }
 dest_subnodeid = { bits = [19, 15], grade = "established", doc = "Must be 0x10, the local block." }
@@ -52,7 +52,7 @@ swack_flag = { bits = [52, 52], grade = "established", doc = "Destination interr
 [words.DESC_HDR_HI]
 width = 64
 grade = "established"
-doc = "High dword of the UV2 and UV3 message header at descriptor bytes 0x28 to 0x2f (the 16-byte header starts at 0x20: the driver's struct places it after the 32-byte distribution vector), bit positions counted from the dword (header bit minus 64)."
+doc = "High dword of the UV2 to UV4 message header at descriptor bytes 0x28 to 0x2f (the 16-byte header starts at 0x20: the driver's struct places it after the 32-byte distribution vector), bit positions counted from the dword (header bit minus 64)."
 [words.DESC_HDR_HI.fields]
 fairness = { bits = [13, 11], grade = "established", doc = "Usually zero." }
 sequence = { bits = [29, 14], grade = "established", doc = "Message sequence number." }
