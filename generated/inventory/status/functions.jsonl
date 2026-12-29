@@ -28,6 +28,7 @@
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":72,"section":"Graphics DMA engine","state":"To do"}
 {"doc":"devices/int2/README.md#which-cpu-interrupt-each-output-drives","grade":"named-only","row":73,"section":"Which CPU interrupt each output drives","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":77,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/rm5271/README.md#instruction-set-and-fpu","grade":"named-only","row":79,"section":"Instruction set and FPU","state":"To do"}
 {"doc":"devices/crime/README.md#pixel-transfer-stipple-and-colour","grade":"named-only","row":83,"section":"Pixel transfer, stipple and colour","state":"To do"}
 {"doc":"","grade":"named-only","row":84,"section":"","state":"To do"}
 {"doc":"platforms/ip22/beeper.md#what-the-kernel-does-established","grade":"named-only","row":87,"section":"What the kernel does (established)","state":"To do"}
@@ -2988,6 +2989,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":8471,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":8473,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":8476,"section":"What software keys on (established)","state":"To do"}
+{"doc":"devices/rm5271/README.md#instruction-set-and-fpu","grade":"named-only","row":8479,"section":"Instruction set and FPU","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":8481,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":8484,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":8485,"section":"Real-time clock use and header cites","state":"To do"}
@@ -4942,6 +4944,7 @@
 {"doc":"devices/dm2/README.md#4-dma-dm2","grade":"named-only","row":20263,"section":"4. DMA (DM2)","state":"To do"}
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"named-only","row":20282,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"To do"}
 {"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":20286,"section":"What software keys on (established)","state":"To do"}
+{"doc":"devices/rm5271/README.md#instruction-set-and-fpu","grade":"named-only","row":20289,"section":"Instruction set and FPU","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":20291,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":20294,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":20295,"section":"Real-time clock use and header cites","state":"To do"}
@@ -6837,6 +6840,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":31919,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":31921,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":31924,"section":"What software keys on (established)","state":"To do"}
+{"doc":"devices/rm5271/README.md#instruction-set-and-fpu","grade":"named-only","row":31927,"section":"Instruction set and FPU","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":31929,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":31932,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":31933,"section":"Real-time clock use and header cites","state":"To do"}
@@ -8593,6 +8597,7 @@
 {"doc":"devices/dm2/README.md#4-dma-dm2","grade":"named-only","row":42295,"section":"4. DMA (DM2)","state":"To do"}
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"named-only","row":42314,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"To do"}
 {"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":42318,"section":"What software keys on (established)","state":"To do"}
+{"doc":"devices/rm5271/README.md#instruction-set-and-fpu","grade":"named-only","row":42321,"section":"Instruction set and FPU","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":42323,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":42326,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":42327,"section":"Real-time clock use and header cites","state":"To do"}
@@ -9348,6 +9353,7 @@
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":48502,"section":"Graphics DMA engine","state":"To do"}
 {"doc":"devices/int2/README.md#which-cpu-interrupt-each-output-drives","grade":"named-only","row":48503,"section":"Which CPU interrupt each output drives","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":48507,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/rm5271/README.md#instruction-set-and-fpu","grade":"named-only","row":48509,"section":"Instruction set and FPU","state":"To do"}
 {"doc":"devices/crime/README.md#pixel-transfer-stipple-and-colour","grade":"named-only","row":48513,"section":"Pixel transfer, stipple and colour","state":"To do"}
 {"doc":"","grade":"named-only","row":48514,"section":"","state":"To do"}
 {"doc":"platforms/ip22/beeper.md#what-the-kernel-does-established","grade":"named-only","row":48517,"section":"What the kernel does (established)","state":"To do"}
@@ -12329,6 +12335,7 @@
 {"doc":"devices/dm2/README.md#4-dma-dm2","grade":"named-only","row":64880,"section":"4. DMA (DM2)","state":"To do"}
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"named-only","row":64899,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"To do"}
 {"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":64903,"section":"What software keys on (established)","state":"To do"}
+{"doc":"devices/rm5271/README.md#instruction-set-and-fpu","grade":"named-only","row":64906,"section":"Instruction set and FPU","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":64908,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":64911,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":64912,"section":"Real-time clock use and header cites","state":"To do"}
@@ -14202,6 +14209,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":76147,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":76149,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":76152,"section":"What software keys on (established)","state":"To do"}
+{"doc":"devices/rm5271/README.md#instruction-set-and-fpu","grade":"named-only","row":76155,"section":"Instruction set and FPU","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":76157,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":76160,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":76161,"section":"Real-time clock use and header cites","state":"To do"}
@@ -16094,6 +16102,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":86880,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":86882,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":86885,"section":"What software keys on (established)","state":"To do"}
+{"doc":"devices/rm5271/README.md#instruction-set-and-fpu","grade":"named-only","row":86888,"section":"Instruction set and FPU","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":86890,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":86893,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":86894,"section":"Real-time clock use and header cites","state":"To do"}
@@ -16863,6 +16872,7 @@
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":92923,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"devices/int2/README.md#which-cpu-interrupt-each-output-drives","grade":"named-only","row":92926,"section":"Which CPU interrupt each output drives","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":92930,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/rm5271/README.md#instruction-set-and-fpu","grade":"named-only","row":92932,"section":"Instruction set and FPU","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":92934,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/crime/README.md#pixel-transfer-stipple-and-colour","grade":"named-only","row":92936,"section":"Pixel transfer, stipple and colour","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"located","row":92937,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Partial"}
@@ -22007,6 +22017,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":111589,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":111591,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":111594,"section":"What software keys on (established)","state":"To do"}
+{"doc":"devices/rm5271/README.md#instruction-set-and-fpu","grade":"named-only","row":111597,"section":"Instruction set and FPU","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":111599,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":111602,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":111603,"section":"Real-time clock use and header cites","state":"To do"}
@@ -24920,6 +24931,7 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":123325,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":123331,"section":"Behaviour summary","state":"To do"}
 {"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":123382,"section":"What software keys on (established)","state":"To do"}
+{"doc":"devices/rm5271/README.md#instruction-set-and-fpu","grade":"named-only","row":123385,"section":"Instruction set and FPU","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":123387,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":123390,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":123391,"section":"Real-time clock use and header cites","state":"To do"}
@@ -28705,6 +28717,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":138318,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":138320,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":138323,"section":"What software keys on (established)","state":"To do"}
+{"doc":"devices/rm5271/README.md#instruction-set-and-fpu","grade":"named-only","row":138326,"section":"Instruction set and FPU","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":138328,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":138331,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":138332,"section":"Real-time clock use and header cites","state":"To do"}
@@ -32127,6 +32140,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":152031,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":152033,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":152036,"section":"What software keys on (established)","state":"To do"}
+{"doc":"devices/rm5271/README.md#instruction-set-and-fpu","grade":"named-only","row":152039,"section":"Instruction set and FPU","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":152041,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":152044,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":152045,"section":"Real-time clock use and header cites","state":"To do"}
@@ -35943,6 +35957,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":167328,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":167330,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":167333,"section":"What software keys on (established)","state":"To do"}
+{"doc":"devices/rm5271/README.md#instruction-set-and-fpu","grade":"named-only","row":167336,"section":"Instruction set and FPU","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":167338,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":167341,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":167342,"section":"Real-time clock use and header cites","state":"To do"}
@@ -39480,6 +39495,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":181929,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":181931,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":181934,"section":"What software keys on (established)","state":"To do"}
+{"doc":"devices/rm5271/README.md#instruction-set-and-fpu","grade":"named-only","row":181937,"section":"Instruction set and FPU","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":181939,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":181942,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":181943,"section":"Real-time clock use and header cites","state":"To do"}
@@ -43495,6 +43511,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":198622,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":198648,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":198665,"section":"What software keys on (established)","state":"To do"}
+{"doc":"devices/rm5271/README.md#instruction-set-and-fpu","grade":"named-only","row":198668,"section":"Instruction set and FPU","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":198670,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":198673,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":198674,"section":"Real-time clock use and header cites","state":"To do"}
@@ -46774,6 +46791,7 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":212398,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":212404,"section":"Behaviour summary","state":"To do"}
 {"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":212456,"section":"What software keys on (established)","state":"To do"}
+{"doc":"devices/rm5271/README.md#instruction-set-and-fpu","grade":"named-only","row":212459,"section":"Instruction set and FPU","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":212461,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":212464,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":212465,"section":"Real-time clock use and header cites","state":"To do"}
@@ -50082,6 +50100,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":228893,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":228919,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":228936,"section":"What software keys on (established)","state":"To do"}
+{"doc":"devices/rm5271/README.md#instruction-set-and-fpu","grade":"named-only","row":228939,"section":"Instruction set and FPU","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":228941,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":228944,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":228945,"section":"Real-time clock use and header cites","state":"To do"}
@@ -52825,6 +52844,7 @@
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":240750,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"devices/int2/README.md#which-cpu-interrupt-each-output-drives","grade":"named-only","row":240753,"section":"Which CPU interrupt each output drives","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":240757,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/rm5271/README.md#instruction-set-and-fpu","grade":"named-only","row":240759,"section":"Instruction set and FPU","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":240761,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/crime/README.md#pixel-transfer-stipple-and-colour","grade":"named-only","row":240763,"section":"Pixel transfer, stipple and colour","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"located","row":240764,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Partial"}
@@ -57359,6 +57379,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":260897,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":260899,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":260902,"section":"What software keys on (established)","state":"To do"}
+{"doc":"devices/rm5271/README.md#instruction-set-and-fpu","grade":"named-only","row":260905,"section":"Instruction set and FPU","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":260907,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":260910,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":260911,"section":"Real-time clock use and header cites","state":"To do"}
@@ -61307,6 +61328,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":278578,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":278604,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":278621,"section":"What software keys on (established)","state":"To do"}
+{"doc":"devices/rm5271/README.md#instruction-set-and-fpu","grade":"named-only","row":278624,"section":"Instruction set and FPU","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":278626,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":278629,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":278630,"section":"Real-time clock use and header cites","state":"To do"}
