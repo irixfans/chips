@@ -27761,6 +27761,11 @@
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":134417,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":134421,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":134432,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
+{"doc":"devices/wacom_penpartner/README.md#the-irix-usb-tablet-driver","grade":"named-only","row":134434,"section":"The IRIX USB tablet driver","state":"To do"}
+{"doc":"devices/wacom_penpartner/README.md#the-irix-usb-tablet-driver","grade":"named-only","row":134438,"section":"The IRIX USB tablet driver","state":"To do"}
+{"doc":"devices/wacom_penpartner/README.md#the-irix-usb-tablet-driver","grade":"named-only","row":134439,"section":"The IRIX USB tablet driver","state":"To do"}
+{"doc":"devices/wacom_penpartner/README.md#the-irix-usb-tablet-driver","grade":"named-only","row":134440,"section":"The IRIX USB tablet driver","state":"To do"}
+{"doc":"devices/wacom_penpartner/README.md#the-irix-usb-tablet-driver","grade":"named-only","row":134445,"section":"The IRIX USB tablet driver","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":134452,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":134453,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":134454,"section":"IP35 build: process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -56374,6 +56379,11 @@
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":256752,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":256756,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":256767,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
+{"doc":"devices/wacom_penpartner/README.md#the-irix-usb-tablet-driver","grade":"named-only","row":256769,"section":"The IRIX USB tablet driver","state":"To do"}
+{"doc":"devices/wacom_penpartner/README.md#the-irix-usb-tablet-driver","grade":"named-only","row":256773,"section":"The IRIX USB tablet driver","state":"To do"}
+{"doc":"devices/wacom_penpartner/README.md#the-irix-usb-tablet-driver","grade":"named-only","row":256774,"section":"The IRIX USB tablet driver","state":"To do"}
+{"doc":"devices/wacom_penpartner/README.md#the-irix-usb-tablet-driver","grade":"named-only","row":256775,"section":"The IRIX USB tablet driver","state":"To do"}
+{"doc":"devices/wacom_penpartner/README.md#the-irix-usb-tablet-driver","grade":"named-only","row":256780,"section":"The IRIX USB tablet driver","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":256787,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":256788,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":256789,"section":"IP35 build: process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -62409,6 +62419,11 @@
 {"doc":"devices/ioc3/readings/IP35-ioc3_pckm.o.md#readings-ip35usrcpusysgenip35bootioc3_pckmo","grade":"named-only","row":284257,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#answers","grade":"named-only","row":284270,"section":"Answers","state":"To do"}
 {"doc":"devices/ioc3/readings/IP35-ioc3_pckm.o.md#readings-ip35usrcpusysgenip35bootioc3_pckmo","grade":"named-only","row":284271,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/ioc3_pckm.o`","state":"To do"}
+{"doc":"devices/wacom_penpartner/README.md#the-irix-usb-tablet-driver","grade":"named-only","row":284276,"section":"The IRIX USB tablet driver","state":"To do"}
+{"doc":"devices/wacom_penpartner/README.md#the-irix-usb-tablet-driver","grade":"named-only","row":284281,"section":"The IRIX USB tablet driver","state":"To do"}
+{"doc":"devices/wacom_penpartner/README.md#the-irix-usb-tablet-driver","grade":"named-only","row":284282,"section":"The IRIX USB tablet driver","state":"To do"}
+{"doc":"devices/wacom_penpartner/README.md#the-irix-usb-tablet-driver","grade":"named-only","row":284283,"section":"The IRIX USB tablet driver","state":"To do"}
+{"doc":"devices/wacom_penpartner/README.md#the-irix-usb-tablet-driver","grade":"named-only","row":284288,"section":"The IRIX USB tablet driver","state":"To do"}
 {"doc":"devices/ice1724/README.md#register-and-dma-facts-in-the-public-drivers","grade":"named-only","row":284901,"section":"Register and DMA facts in the public drivers","state":"To do"}
 {"doc":"platforms/ip22/eisa-slots.md#byte-lanes-from-the-cpu","grade":"named-only","row":284904,"section":"Byte lanes from the CPU","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":284968,"section":"IP27 build","state":"To do"}

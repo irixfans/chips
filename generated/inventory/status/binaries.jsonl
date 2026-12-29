@@ -825,6 +825,7 @@
 {"doc":"software/kernel/ip35/usb-ohci-driver.md#dma-which-memory-is-swapped","grade":"named-only","row":3236,"section":"DMA: which memory is swapped","state":"To do"}
 {"doc":"platforms/bricks/graphics-topology.md#question-3-the-graphics-console-keyboard","grade":"named-only","row":3237,"section":"Question 3: the graphics console keyboard","state":"To do"}
 {"doc":"platforms/bricks/graphics-topology.md#question-3-the-graphics-console-keyboard","grade":"named-only","row":3238,"section":"Question 3: the graphics console keyboard","state":"To do"}
+{"doc":"devices/wacom_penpartner/README.md#the-irix-usb-tablet-driver","grade":"named-only","row":3239,"section":"The IRIX USB tablet driver","state":"To do"}
 {"doc":"questions/README.md#open-questions","grade":"named-only","row":3240,"section":"Open questions","state":"To do"}
 {"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":3241,"section":"How the tree is filled","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":3266,"section":"IP35 build","state":"Done"}

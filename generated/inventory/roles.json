@@ -1458,7 +1458,7 @@
 "PROMOP_REG":["id holds a magic id mask id plus a command in bits # # and options in bits # #"],
 "PageMask":["pagemask outside the seven legal values leaves translation undefined", "pagemask resets to #"],
 "Partition":["id then id and the path id naming its own c brick each partition has one cpu bearing hub so it is its own master and sets its ii scratch # bit #"],
-"PenPartner":["the public linux driver at commit id id id id the usb id table and id the pen device mode select and the usb hid # # specification report id global item get report get set protocol boot mouse format printed pp"],
+"PenPartner":["the public linux driver at commit id id id id the usb id table and id the pen device mode select and the usb hid # # specification report id global item get report get set protocol boot mouse format printed pp", "wacom penpartner ct # u ct u usb id irix id id", "wacom s small usb pen tablet id id what it sends and what the linux netbsd and irix drivers do with it"],
 "PerfControl":["code id is slip cycles on # x and external cache misses on # x"],
 "Ph_ResetSCSI":["id # saves scb bytes id and id writes them id and id writes id # clears them id id writes id # assert scsi reset unpauses polls id for id writes id # clears the reset interrupt in id id reads id writes id id id the value read with bit # cleared id # then calls the delay routine with # restores the saved scb bytes and sets id established nt"],
 "Ph_set_scratchmem":["refill the host completion area with id and reset its index to # clear the target busy pages again set scratch id # and id id id and rewrite the pointers at id id id id and id to id"],

@@ -67948,10 +67948,10 @@
       "done": 628,
       "grades": {
         "located": 5,
-        "named-only": 228,
+        "named-only": 229,
         "no-software-dependency": 0,
         "understood": 628,
-        "undocumented": 2522
+        "undocumented": 2521
       },
       "out_of_scope": 0,
       "partial": 5,

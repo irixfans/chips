@@ -1,6 +1,10 @@
 # Wacom PenPartner USB tablet: native report format
 
-Source: the public Linux driver at commit `db2ddb871435`, `drivers/hid/wacom_wac.c` (`wacom_penpartner_irq`, `wacom_features_0x00`, the USB id table) and `drivers/hid/wacom_sys.c` (the pen-device mode select), and the USB HID 1.11 specification (Report ID global item, Get_Report, Get/Set_Protocol, boot mouse format, printed pp. 36, 51, 54 and 61). The packet layouts below are **established** as the driver's reading of them; other claims carry their own label. No physical report descriptor or packet capture of a `056a:0000` PenPartner is held, so what the real device sends in other states is **unknown**. The tablet is a third-party USB device, not an SGI part. Whether SGI workstations shipped with it is **unknown**: no held source says so.
+Wacom's small USB pen tablet, id `056a:0000`: what it sends and what the Linux, NetBSD and IRIX drivers do with it.
+
+Also searched as: Wacom PenPartner, CT-0405-U, CT0405U, USB `056a:0000`, IRIX `usb_tablet`, `usb-wacom-tablet`.
+
+Source: the public Linux driver at commit `db2ddb871435`, `drivers/hid/wacom_wac.c` (`wacom_penpartner_irq`, `wacom_features_0x00`, the USB id table) and `drivers/hid/wacom_sys.c` (the pen-device mode select), and the USB HID 1.11 specification (Report ID global item, Get_Report, Get/Set_Protocol, boot mouse format, printed pp. 36, 51, 54 and 61). The packet layouts below are **established** as the driver's reading of them; other claims carry their own label. No physical report descriptor or packet capture of a `056a:0000` PenPartner is held, so what the real device sends in other states is **unknown**. The tablet is a third-party USB device, not an SGI part. IRIX supports USB tablets as a class from 6.5.21 ([below](#the-irix-usb-tablet-driver)); whether SGI sold or shipped this one is **unknown**, and an SGI price list or supported-peripherals note naming a model would settle it.
 
 ## USB identity of a real tablet
 
@@ -21,6 +25,20 @@ The udev record attached to [Ubuntu bug 573295](https://bugs.launchpad.net/bugs/
 ## Power-up behaviour
 
 A Linux 2000 patch ([Pavlik, "Support for Wacom PenPartner"](https://marc.info/?l=linux-usb&m=95346489200249&w=2)) added the tablet to the generic HID driver by handling the digitizer Invert usage and a pressure usage with no tip switch, with no mode write, and a 1999 post says the USB PenPartner follows the HID specification and needs only an X driver ([Augustsson](https://marc.info/?l=linux-usb&m=96207383416486&w=2), NetBSD). So the power-up report is probably a HID digitizer report with pressure and an eraser (inferred). The 2000 listing's author saw the cursor hop around when the boot mouse driver `usb_mouse` bound it, which fits a power-up report that is not the boot mouse layout (inferred). The report's bytes are **unknown**: a search on 2026-12-24 of the PenPartner mail on marc.info found no dump of its report descriptor, so a descriptor or packet capture from a tablet would settle them.
+
+## Other drivers' set-up writes
+
+Linux 2.4.31 `drivers/usb/wacom.c` (PenPartner support credited there to Olaf van Es) sends Set_Idle with duration 0, starts the interrupt pipe with a 7-byte buffer, then writes feature report 2 as the two bytes `02 02`, followed by zero-length writes of feature reports 5 and 6, ignoring errors. It does this for every Wacom tablet it lists. So a shipped driver ran the PenPartner with a two-byte feature report 2 and a 7-byte report (**inferred** for the real tablet's acceptance, since no error is checked). NetBSD's `uhidev.c` (revision 1.97) sends Set_Idle(0, 0) and Set_Protocol(1) to HID interfaces and, for product `0000`, neither writes the mode nor replaces the tablet's own report descriptor (**established** for the file).
+
+## The IRIX USB tablet driver
+
+IRIX 6.5.21 added support for USB tablets (IRIX 6.5.21 Update Guide, 007-3897-021; **established**). The 6.5.30 IP35 object `usr/cpu/sysgen/IP35boot/usb_tablet.o` is a generic HID digitizer driver, not a Wacom one. All of this is **established** from that object; offsets are into its `.text`:
+
+- It takes an interface of class 3 whose report descriptor holds a collection with usage page `0x0d` (Digitizer), usage 1. It does not look at the vendor or product id (`usb_tablet_accept` 0x6d0, `rdesc_istablet` 0x6a4).
+- It reads the HID and report descriptors and opens the interrupt pipe. It sends no Set_Report, Set_Protocol or Set_Idle, so the tablet stays in whatever mode it powers up in (`usb_tablet_attach` 0x898, `tablet_open` 0x0).
+- For each interrupt report it takes the first byte as the report ID, if the descriptor uses IDs, and looks in the matching input items for X and Y (usage page 1, `0x30` and `0x31`), Tip Pressure (page `0x0d`, `0x30`) and buttons 1 to 3 (page 9). X, Y and pressure are each read as one signed byte at the field's byte offset, so only the low byte of a 16-bit field is seen. Buttons 1, 2 and 3 become bits 0, 2 and 1 of its button state (`usb_tablet_report_handler` 0x1084).
+
+No capture shows what this driver does with a real PenPartner. That needs the tablet's power-up descriptor.
 
 ## A sibling's report descriptor
 
@@ -52,14 +70,14 @@ The driver selects the native mode by writing feature report 2 with the value 2,
 |---|---|
 | register map | Not applicable: a USB HID device with no host-visible registers; the report layouts are [above](#native-input-report-report-id-2-seven-bytes) |
 | reset values | Unknown: the report bytes after a USB reset or a Set_Protocol ([what is inferred](#power-up-behaviour)); would be settled by a packet capture from a real PenPartner |
-| bring-up sequence | [Mode select](#mode-select) and [power-up behaviour](#power-up-behaviour) |
+| bring-up sequence | [Mode select](#mode-select), [power-up behaviour](#power-up-behaviour), [other drivers' set-up writes](#other-drivers-set-up-writes); IRIX [writes nothing](#the-irix-usb-tablet-driver) |
 | interrupts | Not applicable: the tablet is an interrupt-IN USB endpoint; the host controller owns the interrupt |
 | DMA and descriptor formats | [Native input report (report ID 2)](#native-input-report-report-id-2-seven-bytes) and [report ID 1](#native-input-report-report-id-1-a-different-layout); the report descriptor itself is unknown, settled by a descriptor capture; the QEMU model carries a descriptor with report IDs 1, 2, 99 and 3, none shown to come from a `056a:0000` tablet, so treat it as a reconstruction ([a sibling's descriptor](#a-siblings-report-descriptor) is close to it). Its interface triple, USB id, endpoint size and 10 ms interval match the [real tablet's identity](#usb-identity-of-a-real-tablet); its speed, bcdUSB, bcdDevice, power draw and strings do not |
 | byte order | X and Y are 16-bit little-endian ([report ID 2](#native-input-report-report-id-2-seven-bytes)) |
-| error behaviour | Unknown: what a real tablet returns when an interrupt read is shorter than a complete report (the USB HID 1.11 specification leaves it to the device); would be settled by a packet capture of a real PenPartner polled with a short buffer |
-| timing and ordering | Unknown: how a real tablet answers Set_Idle with a non-zero duration (HID 1.11 makes idle requests optional for boot mice and similar devices); would be settled by a packet capture of a real PenPartner receiving Set_Idle with a non-zero duration |
+| error behaviour | Unknown: what a real tablet returns when an interrupt read is shorter than a complete report (the USB HID 1.11 specification leaves it to the device); no driver read above relies on it; would be settled by a packet capture of a real PenPartner polled with a short buffer |
+| timing and ordering | Unknown: how a real tablet answers Set_Idle with a non-zero duration (HID 1.11 makes idle requests optional for boot mice and similar devices); the drivers above send duration 0 or nothing; would be settled by a packet capture of a real PenPartner receiving Set_Idle with a non-zero duration |
 | revision differences | Not applicable: one product is covered, the driver's table gives no revision split, and both [identity records](#usb-identity-of-a-real-tablet) show bcdDevice 1.01 |
-| software expectations | [The whole page](#wacom-penpartner-usb-tablet-native-report-format): the Linux driver's reading of the packets |
+| software expectations | The current Linux driver's [report reading](#native-input-report-report-id-2-seven-bytes) and [mode select](#mode-select), [older Linux and NetBSD](#other-drivers-set-up-writes), and [IRIX](#the-irix-usb-tablet-driver) |
 | pixel formats and arithmetic | Not applicable: the tablet reports positions and pressure, no pixels |
 | algorithms | Not applicable: the pressure offset and touch thresholds are in [report ID 2](#native-input-report-report-id-2-seven-bytes) and are the only arithmetic |
 | errata and driver workarounds | Unknown: no tablet errata sheet is held; the purpose of report ID 99 and feature report ID 3, which [a sibling product declares](#a-siblings-report-descriptor), is not public; whether `056a:0000` declares them would be settled by a descriptor capture |
@@ -69,7 +87,15 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 2968f71f4f19 on 2026-12-24: 7 gaps fixed, 9 hardware-only, 14 model approximations listed below.
+Last read at 375d3e75c338 on 2026-12-28, against this page and QEMU `sgi-origami` b77f03453484 (`hw/usb/dev-wacom.c`; there is no QEMU manual page for this device): no software item open. The hardware-only gaps are the unknowns above:
+
+- The power-up report descriptor and report bytes, and the replies under Set_Protocol 0 and mode value 1.
+- The declared length of feature report 2, and the reply to reading it.
+- Whether the pen reaches the maxima, and the flags and pressure with no button held or from each button.
+- The reply to a short interrupt read and to a non-zero Set_Idle.
+- What, if anything, report ID 99 and feature report 3 carry.
+
+Model approximations:
 
 - Reset: after a USB reset the model sets mode 1 (relative) and protocol 1 (report), and zeroes axes and buttons.
 - Feature report 2 accepts mode value 1 as relative; any other Set_Report stalls.
@@ -85,3 +111,4 @@ Last read at 2968f71f4f19 on 2026-12-24: 7 gaps fixed, 9 hardware-only, 14 model
 - Identity: the model reports bcdUSB 1.10, bcdDevice `0x4210`, bMaxPower 40 (80 mA), strings QEMU and Wacom PenPartner and a serial number; the real tablet reports 1.00, 1.01, 100 mA, Tablet and CT-0405-U, with no serial listed.
 - Speed: the model is a full-speed device; the real tablet is low speed.
 - Power-up: the model starts as a relative mouse; the real tablet appears to start as an absolute HID digitizer.
+- IRIX: the driver never selects a mode, so on the model it reads relative report ID 1 and passes the movement bytes on as tablet values (inferred; no pointer behaviour was checked). The model's report ID 2 has no X or Y usage that IRIX could read.
