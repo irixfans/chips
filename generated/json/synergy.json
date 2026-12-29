@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "252e386be9de518bc0114bda4297081fd97f9bf612b4cb7c5ffc833dd422416e",
+ "input_sha256": "0de179db60aace43d68ede2ea53501660f486be8818b3c7b120422c1df1cfb11",
  "schema": "defs-flat/1",
  "source": "devices/synergy/registers.toml",
  "profile": "public",
@@ -363,6 +363,15 @@
    "kind": "constant",
    "name": "PERF_COUNTER_BITS",
    "value": 40,
+   "count": 1,
+   "grade": "established",
+   "from": "Linux 2.4.18 IA-64 patch series and Linux v2.5.0, SGI SN1 IA-64 platform code (Synergy header and driver, cache flush, I/O barrier, fake PROM)"
+  },
+  {
+   "unit": "synergy",
+   "kind": "constant",
+   "name": "REMOTE_WINDOW_BYTES",
+   "value": 16777216,
    "count": 1,
    "grade": "established",
    "from": "Linux 2.4.18 IA-64 patch series and Linux v2.5.0, SGI SN1 IA-64 platform code (Synergy header and driver, cache flush, I/O barrier, fake PROM)"

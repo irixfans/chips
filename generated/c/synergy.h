@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 252e386be9de518bc0114bda4297081fd97f9bf612b4cb7c5ffc833dd422416e */
+/* input sha256 0de179db60aace43d68ede2ea53501660f486be8818b3c7b120422c1df1cfb11 */
 /* Synergy: the Itanium processor-bus ASIC of the SN1 IA-64 node (register
  * offsets the Linux port uses) */
 #ifndef SYN_GEN_H
@@ -222,6 +222,8 @@
 /* established */
 #define SYN_LOCAL_BASE                               0xe0000000000ull
 #define SYN_PERF_COUNTER_BITS                        0x28u /* established */
+/* established */
+#define SYN_REMOTE_WINDOW_BYTES                      0x1000000u
 /* established */
 #define SYN_REMOTE_WINDOW_SYN0                       0x34000000u
 /* established */

@@ -1,7 +1,7 @@
 """generated from devices/synergy/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 252e386be9de518bc0114bda4297081fd97f9bf612b4cb7c5ffc833dd422416e
+input sha256 0de179db60aace43d68ede2ea53501660f486be8818b3c7b120422c1df1cfb11
 Synergy: the Itanium processor-bus ASIC of the SN1 IA-64 node (register offsets the Linux port uses)"""
 
 UNIT = 'synergy'
@@ -10,7 +10,7 @@ WORDS = {}
 FIELDS = {'vec_mask3_a': {}, 'vec_mask3_b': {}, 'vec_mask2_a': {}, 'vec_mask2_b': {}, 'vec_mask1_a': {}, 'vec_mask1_b': {}, 'vec_mask0_a': {}, 'vec_mask0_b': {}, 'gbl_perf_a': {}, 'gbl_perf_b': {}, 'fsb_config': {'nasid': (23, 16), 'synergy': (9, 9)}, 'perf_cntl0_a': {'enable': (45, 45)}, 'perf_cntl0_b': {}, 'perf_cntl1_a': {}, 'perf_cntl1_b': {}, 'perf_cntr0_a': {}, 'perf_cntr0_b': {}, 'syn_tag_disable_way': {'way_disable': (7, 0)}, 'perf_cntr1_a': {}, 'perf_cntr1_b': {}}
 ENUMS = {}
 FIELD_ENUM = {}
-CONSTANTS = {'L4_BLOCK_BYTES': {'value': 512, 'count': 1, 'stride': 1}, 'L4_BYTES': {'value': 67108864, 'count': 1, 'stride': 1}, 'L4_WAYS': {'value': 8, 'count': 1, 'stride': 1}, 'LOCAL_BASE': {'value': 15393162788864, 'count': 1, 'stride': 1}, 'PERF_COUNTER_BITS': {'value': 40, 'count': 1, 'stride': 1}, 'REMOTE_WINDOW_SYN0': {'value': 872415232, 'count': 1, 'stride': 1}, 'REMOTE_WINDOW_SYN1': {'value': 889192448, 'count': 1, 'stride': 1}}
+CONSTANTS = {'L4_BLOCK_BYTES': {'value': 512, 'count': 1, 'stride': 1}, 'L4_BYTES': {'value': 67108864, 'count': 1, 'stride': 1}, 'L4_WAYS': {'value': 8, 'count': 1, 'stride': 1}, 'LOCAL_BASE': {'value': 15393162788864, 'count': 1, 'stride': 1}, 'PERF_COUNTER_BITS': {'value': 40, 'count': 1, 'stride': 1}, 'REMOTE_WINDOW_BYTES': {'value': 16777216, 'count': 1, 'stride': 1}, 'REMOTE_WINDOW_SYN0': {'value': 872415232, 'count': 1, 'stride': 1}, 'REMOTE_WINDOW_SYN1': {'value': 889192448, 'count': 1, 'stride': 1}}
 TESTS = []
 
 

@@ -137,7 +137,7 @@
 | [shub/](shub/README.md) | SHub (SN2 node controller), SHub 1 and SHub 2 | SHub is the node controller of the Altix 3000 family and its successors (SGI's SN2 platform): one chip per node that... |
 | [shub_ii/](shub_ii/README.md) | SHub 1 I/O interface (II) | Also known as / searched as: SHub 1 II, SHub II, SN2 Crosstalk interface, XIO interface of the Altix node chip... |
 | [sii680/](sii680/README.md) | Silicon Image SiI680 (PCI0680) ATA/133 controller (Altix 330 DVD-ROM), under pata_sil680 and the old siimage driver | The SiI680 is Silicon Image's PCI to ATA/133 bridge, the Altix 330's DVD-ROM controller. |
-| [synergy/](synergy/README.md) | Synergy (Itanium processor-bus ASIC, SN1 IA-64 node) | Also called: the processor bridge logic or bridge ASIC (SGI's patents), the "synergy bridge chip" (Bedrock patent)... |
+| [synergy/](synergy/README.md) | Synergy (Itanium processor-bus ASIC, SN1 IA-64 node) | Also called: Synergy, the Synergy ASIC (SGI's manual), the processor bridge logic or bridge ASIC (SGI's patents)... |
 | [tigon/](tigon/README.md) | Tigon Ethernet controller: PCI width and the IRIX eg driver contract | The Tigon and Tigon II are Alteon Networks Gigabit Ethernet controllers, sold as the AceNIC and fitted to SGI's IRIS... |
 | [tio/](tio/README.md) | TIO | Also known as / searched as: TIO, Altix I/O ASIC, Prism TIO, TIO node, ionode, SN2 I/O node, `tio.h`, `TIO_`... |
 | [tioca/](tioca/README.md) | TIOCA | Mode: no-spec. |
