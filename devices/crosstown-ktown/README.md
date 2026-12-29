@@ -442,7 +442,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 332069aba1f7 on 2026-12-28 against the QEMU model (`sgi-origami` `a92743acb4c0`), which has no
+Last read at 332069ab46ec on 2026-12-28 against the QEMU model (`sgi-origami` `a92743acb4c0`), which has no
 converter device: cables are wiring, and the boards show only as one-wire records. The XC register and reset
 question, the cable's width and rate, speed selection, record order, the print conditions, the name classifier,
 the cabinet's one-wire line and the VME board were closed from the public IRIX source, the L1 firmware,

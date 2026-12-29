@@ -110,4 +110,4 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 6082b0857f02 on 2026-12-28: 6 gaps fixed, 4 hardware-only, 0 model approximations listed below. There is no QEMU model of the UV hub, so the read was of this page against what an implementer would need. Hardware-only: the reset value of each register; what the hub does on a bad MMR access, a NUMAlink error or a nonexistent node; whether the hub completes register stores in order; the electrical path from the BMC to the HARP and which HARP port each external NUMAlink connector is.
+Last read at 6082b08535d7 on 2026-12-28: 6 gaps fixed, 4 hardware-only, 0 model approximations listed below. There is no QEMU model of the UV hub, so the read was of this page against what an implementer would need. Hardware-only: the reset value of each register; what the hub does on a bad MMR access, a NUMAlink error or a nonexistent node; whether the hub completes register stores in order; the electrical path from the BMC to the HARP and which HARP port each external NUMAlink connector is.
