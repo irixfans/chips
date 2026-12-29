@@ -2,7 +2,7 @@
 <!-- generated from devices/uv2/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 c59e7a41853c921a6a6a36884d5fc4d7aef44ed75d582bcc7bf8cd89d640ea17 -->
+<!-- input sha256 6cd040514522cf655122b62f9fc44fe9b8210b852ef3b9921fc7d298fbe3620b -->
 <genxml unit="uv2" prefix="UV2" title="UV2 (UV 2000 and 3000 generation) hub MMR map">
   <doc>Offsets are relative to the hub local MMR window (or the pnode-indexed global window). Offsets, field positions and access letters are definitions in SGI-written Linux platform code. Field positions are the header bitfield structs read least-significant first; reserved and undefined bits are omitted. Role text is a paraphrase of how the kernel uses the register and is inferred. Reset values are unknown: the header states none.</doc>
   <struct name="NODE_ID" size="8" grade="established" register="yes" offset="0x0" access="rw" reset="unknown">
@@ -225,6 +225,13 @@
   </struct>
   <struct name="SCRATCH5_ALIAS_2" size="8" grade="established" register="yes" offset="0x2d0210" access="rw" reset="unknown">
     <doc>Header name UVH_SCRATCH5_ALIAS_2. Alias of the preceding register used by software to clear or acknowledge bits; the header defines no fields for it.</doc>
+  </struct>
+  <struct name="APICID" size="8" grade="established" register="yes" offset="0x2d0e00" access="r" reset="unknown">
+    <doc>Header name UVH_APICID, defined in the hub helper header, not the MMR header. APIC id layout; software only reads it.</doc>
+    <field name="pnode_shift" start="56" size="5" type="uint" grade="established"/>
+    <field name="pnode_mask" start="32" size="24" type="uint" grade="established"/>
+    <field name="local_apic_shift" start="24" size="5" type="uint" grade="established"/>
+    <field name="local_apic_mask" start="0" size="24" type="uint" grade="established"/>
   </struct>
   <struct name="LB_BAU_SB_DESCRIPTOR_BASE" size="8" grade="established" register="yes" offset="0x320010" access="rw" reset="unknown">
     <doc>Header name UVH_LB_BAU_SB_DESCRIPTOR_BASE. Base of the 64 sets of selective-broadcast descriptors in memory: page address and the home node id.</doc>

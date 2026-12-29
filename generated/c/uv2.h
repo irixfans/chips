@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 c59e7a41853c921a6a6a36884d5fc4d7aef44ed75d582bcc7bf8cd89d640ea17 */
+/* input sha256 6cd040514522cf655122b62f9fc44fe9b8210b852ef3b9921fc7d298fbe3620b */
 /* UV2 (UV 2000 and 3000 generation) hub MMR map */
 #ifndef UV2_GEN_H
 #define UV2_GEN_H
@@ -628,6 +628,25 @@
  */
 /* scratch5_alias_2: rw64, reset unknown */
 #define UV2_SCRATCH5_ALIAS_2                         0x2d0210 /* established */
+
+/*
+ * Header name UVH_APICID, defined in the hub helper header, not the MMR header.
+ * APIC id layout; software only reads it.
+ */
+/* apicid: r64, reset unknown */
+#define UV2_APICID                                   0x2d0e00 /* established */
+#define UV2_APICID_PNODE_SHIFT_SHIFT                 56 /* established */
+#define UV2_APICID_PNODE_SHIFT_MASK                  0x1full
+#define UV2_APICID_PNODE_SHIFT_INPLACE (UV2_APICID_PNODE_SHIFT_MASK << UV2_APICID_PNODE_SHIFT_SHIFT)
+#define UV2_APICID_PNODE_MASK_SHIFT                  32 /* established */
+#define UV2_APICID_PNODE_MASK_MASK                   0xffffffull
+#define UV2_APICID_PNODE_MASK_INPLACE (UV2_APICID_PNODE_MASK_MASK << UV2_APICID_PNODE_MASK_SHIFT)
+#define UV2_APICID_LOCAL_APIC_SHIFT_SHIFT            24 /* established */
+#define UV2_APICID_LOCAL_APIC_SHIFT_MASK             0x1full
+#define UV2_APICID_LOCAL_APIC_SHIFT_INPLACE (UV2_APICID_LOCAL_APIC_SHIFT_MASK << UV2_APICID_LOCAL_APIC_SHIFT_SHIFT)
+#define UV2_APICID_LOCAL_APIC_MASK_SHIFT             0 /* established */
+#define UV2_APICID_LOCAL_APIC_MASK_MASK              0xffffffull
+#define UV2_APICID_LOCAL_APIC_MASK_INPLACE (UV2_APICID_LOCAL_APIC_MASK_MASK << UV2_APICID_LOCAL_APIC_MASK_SHIFT)
 
 /*
  * Header name UVH_LB_BAU_SB_DESCRIPTOR_BASE. Base of the 64 sets of

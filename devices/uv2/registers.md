@@ -1,7 +1,7 @@
 <!-- generated from devices/uv2/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 c59e7a41853c921a6a6a36884d5fc4d7aef44ed75d582bcc7bf8cd89d640ea17 -->
+<!-- input sha256 6cd040514522cf655122b62f9fc44fe9b8210b852ef3b9921fc7d298fbe3620b -->
 
 # UV2 (UV 2000 and 3000 generation) hub MMR map
 
@@ -37,6 +37,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `scratch5` | 0x2d0200 | rw | 64 |  |  | unknown | established | Linux SGI UV platform MMR header (GPL), the references/code/linux-5.3 pin 4d856f72c10e (Linux 5.3) |
 | `scratch5_alias` | 0x2d0208 | rw | 64 |  |  | unknown | established | Linux SGI UV platform MMR header (GPL), the references/code/linux-5.3 pin 4d856f72c10e (Linux 5.3) |
 | `scratch5_alias_2` | 0x2d0210 | rw | 64 |  |  | unknown | established | Linux SGI UV platform MMR header (GPL), the references/code/linux-5.3 pin 4d856f72c10e (Linux 5.3) |
+| `apicid` | 0x2d0e00 | r | 64 |  |  | unknown | established | Linux SGI UV platform MMR header (GPL), the references/code/linux-5.3 pin 4d856f72c10e (Linux 5.3) |
 | `lb_bau_sb_descriptor_base` | 0x320010 | rw | 64 |  |  | unknown | established | Linux SGI UV platform MMR header (GPL), the references/code/linux-5.3 pin 4d856f72c10e (Linux 5.3) |
 | `lb_bau_sb_activation_control` | 0x320020 | rw | 64 |  |  | unknown | established | Linux SGI UV platform MMR header (GPL), the references/code/linux-5.3 pin 4d856f72c10e (Linux 5.3) |
 | `lb_bau_sb_activation_status_0` | 0x320030 | rw | 64 |  |  | unknown | established | Linux SGI UV platform MMR header (GPL), the references/code/linux-5.3 pin 4d856f72c10e (Linux 5.3) |
@@ -360,6 +361,17 @@ Header name UVH_SCRATCH5_ALIAS. Alias of the preceding register used by software
 ### Register `scratch5_alias_2`
 
 Header name UVH_SCRATCH5_ALIAS_2. Alias of the preceding register used by software to clear or acknowledge bits; the header defines no fields for it.
+
+### Register `apicid`
+
+Header name UVH_APICID, defined in the hub helper header, not the MMR header. APIC id layout; software only reads it.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 60:56 | `pnode_shift` | established |  | Linux SGI UV platform MMR header (GPL), the references/code/linux-5.3 pin 4d856f72c10e (Linux 5.3) | Shift applied to the pnode in the extra x2APIC id bits. |
+| 55:32 | `pnode_mask` | established |  | Linux SGI UV platform MMR header (GPL), the references/code/linux-5.3 pin 4d856f72c10e (Linux 5.3) | Position from the bitfield struct. |
+| 28:24 | `local_apic_shift` | established |  | Linux SGI UV platform MMR header (GPL), the references/code/linux-5.3 pin 4d856f72c10e (Linux 5.3) | Position from the bitfield struct. |
+| 23:0 | `local_apic_mask` | established |  | Linux SGI UV platform MMR header (GPL), the references/code/linux-5.3 pin 4d856f72c10e (Linux 5.3) | Position from the bitfield struct. |
 
 ### Register `lb_bau_sb_descriptor_base`
 
