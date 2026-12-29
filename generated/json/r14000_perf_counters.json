@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "48eafc2b87318b5ee00d3ec1a1e0b6edd65feec5aa89f10db96bd7c713ad61b6",
+ "input_sha256": "dec8b092f1557d4e917a87039dd50f5374da171ea0cdc823aa8f0475e7b6b1dd",
  "schema": "defs-flat/1",
  "source": "devices/r14000_perf_counters/registers.toml",
  "profile": "public",
@@ -13,7 +13,7 @@
    "value": 32,
    "count": 1,
    "grade": "established",
-   "from": "IRIX 6.5.30 IP35 kernel, r1nkperf register access routines (0xc000000000063514 to 0xc0000000000636ac)"
+   "from": "IRIX kernel"
   },
   {
    "unit": "r14000_perf_counters",
@@ -22,7 +22,7 @@
    "value": 31,
    "count": 1,
    "grade": "established",
-   "from": "IRIX 6.5.30 IP35 kernel, r12k_perf_overflow_intr (0xc000000000063484)"
+   "from": "IRIX kernel"
   },
   {
    "unit": "r14000_perf_counters",
@@ -31,7 +31,7 @@
    "value": 25,
    "count": 1,
    "grade": "established",
-   "from": "IRIX 6.5.30 IP35 kernel, r1nkperf register access routines (0xc000000000063514 to 0xc0000000000636ac)"
+   "from": "IRIX kernel"
   },
   {
    "unit": "r14000_perf_counters",
@@ -40,7 +40,7 @@
    "value": 992,
    "count": 1,
    "grade": "established",
-   "from": "IRIX 6.5.30 IP35 kernel, r1nk_perf_start_counters (0xc00000000007ab2c); NEC VR10000 Series user's manual"
+   "from": "IRIX kernel; NEC VR10000 Series user's manual"
   },
   {
    "unit": "r14000_perf_counters",
@@ -49,7 +49,7 @@
    "value": 5,
    "count": 1,
    "grade": "established",
-   "from": "IRIX 6.5.30 IP35 kernel, l2_sbe_start_perfcnt and r1nk_perf_start_counters"
+   "from": "IRIX kernel"
   },
   {
    "unit": "r14000_perf_counters",
@@ -58,7 +58,7 @@
    "value": 1,
    "count": 1,
    "grade": "established",
-   "from": "IRIX 6.5.30 IP35 kernel, r1nk_perf_init_counters (0xc00000000007ad38); NEC VR10000 Series user's manual, Table 11-28"
+   "from": "IRIX kernel; NEC VR10000 Series user's manual, Table 11-28"
   },
   {
    "unit": "r14000_perf_counters",
@@ -67,7 +67,7 @@
    "value": 16,
    "count": 1,
    "grade": "established",
-   "from": "IRIX 6.5.30 IP35 kernel, r12k_perf_overflow_intr (0xc000000000063484)"
+   "from": "IRIX kernel"
   },
   {
    "unit": "r14000_perf_counters",
@@ -76,7 +76,7 @@
    "value": 2,
    "count": 1,
    "grade": "established",
-   "from": "IRIX 6.5.30 IP35 kernel, l2_sbe_start_perfcnt (0xc00000000007b618)"
+   "from": "IRIX kernel"
   },
   {
    "unit": "r14000_perf_counters",
@@ -94,7 +94,7 @@
    "value": 8,
    "count": 1,
    "grade": "established",
-   "from": "IRIX 6.5.30 IP35 kernel, l2_sbe_start_perfcnt (0xc00000000007b618)"
+   "from": "IRIX kernel"
   },
   {
    "unit": "r14000_perf_counters",
@@ -193,7 +193,7 @@
    "value": 1,
    "count": 1,
    "grade": "established",
-   "from": "IRIX 6.5.30 IP35 kernel, r1nkperf register access routines (0xc000000000063514 to 0xc0000000000636ac)"
+   "from": "IRIX kernel"
   },
   {
    "unit": "r14000_perf_counters",
@@ -202,7 +202,7 @@
    "value": 0,
    "count": 1,
    "grade": "established",
-   "from": "IRIX 6.5.30 IP35 kernel, r1nkperf register access routines (0xc000000000063514 to 0xc0000000000636ac)"
+   "from": "IRIX kernel"
   },
   {
    "unit": "r14000_perf_counters",
@@ -211,7 +211,7 @@
    "value": 3,
    "count": 1,
    "grade": "established",
-   "from": "IRIX 6.5.30 IP35 kernel, r1nkperf register access routines (0xc000000000063514 to 0xc0000000000636ac)"
+   "from": "IRIX kernel"
   },
   {
    "unit": "r14000_perf_counters",
@@ -220,7 +220,7 @@
    "value": 2,
    "count": 1,
    "grade": "established",
-   "from": "IRIX 6.5.30 IP35 kernel, r1nkperf register access routines (0xc000000000063514 to 0xc0000000000636ac)"
+   "from": "IRIX kernel"
   },
   {
    "unit": "r14000_perf_counters",
@@ -229,7 +229,7 @@
    "value": 5,
    "count": 1,
    "grade": "established",
-   "from": "IRIX 6.5.30 IP35 kernel, r1nkperf register access routines (0xc000000000063514 to 0xc0000000000636ac)"
+   "from": "IRIX kernel"
   },
   {
    "unit": "r14000_perf_counters",
@@ -238,7 +238,7 @@
    "value": 4,
    "count": 1,
    "grade": "established",
-   "from": "IRIX 6.5.30 IP35 kernel, r1nkperf register access routines (0xc000000000063514 to 0xc0000000000636ac)"
+   "from": "IRIX kernel"
   },
   {
    "unit": "r14000_perf_counters",
@@ -247,7 +247,7 @@
    "value": 7,
    "count": 1,
    "grade": "established",
-   "from": "IRIX 6.5.30 IP35 kernel, r1nkperf register access routines (0xc000000000063514 to 0xc0000000000636ac)"
+   "from": "IRIX kernel"
   },
   {
    "unit": "r14000_perf_counters",
@@ -256,7 +256,7 @@
    "value": 6,
    "count": 1,
    "grade": "established",
-   "from": "IRIX 6.5.30 IP35 kernel, r1nkperf register access routines (0xc000000000063514 to 0xc0000000000636ac)"
+   "from": "IRIX kernel"
   },
   {
    "unit": "r14000_perf_counters",
@@ -265,7 +265,7 @@
    "value": 4,
    "count": 1,
    "grade": "established",
-   "from": "IRIX 6.5.30 IP35 kernel, mlreset (0xc00000000004d950) and r12k_perf_overflow_intr (0xc000000000063484)"
+   "from": "IRIX kernel"
   },
   {
    "unit": "r14000_perf_counters",

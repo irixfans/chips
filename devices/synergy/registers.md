@@ -1,7 +1,7 @@
 <!-- generated from devices/synergy/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 0de179db60aace43d68ede2ea53501660f486be8818b3c7b120422c1df1cfb11 -->
+<!-- input sha256 146352142d5e86a505a3571d35273c9338baa80977f199a797dc9fce123fd832 -->
 
 # Synergy: the Itanium processor-bus ASIC of the SN1 IA-64 node (register offsets the Linux port uses)
 
@@ -139,6 +139,6 @@ Performance counter 1, B. Defined, unused.
 | `L4_WAYS` | 0x8 | established | Linux 2.4.18 IA-64 patch series and Linux v2.5.0, SGI SN1 IA-64 platform code (Synergy header and driver, cache flush, I/O barrier, fake PROM) | Associativity of the L4 cache in the kernel's model. |
 | `LOCAL_BASE` | 0xe0000000000 | established | Linux 2.4.18 IA-64 patch series and Linux v2.5.0, SGI SN1 IA-64 platform code (Synergy header and driver, cache flush, I/O barrier, fake PROM) | Physical address of the local register space as an Itanium on this bus sees it (the code's SSPEC_BASE). Which Synergy answers is the one on the issuing processor's bus; the code leaves the choice open. |
 | `PERF_COUNTER_BITS` | 0x28 | established | Linux 2.4.18 IA-64 patch series and Linux v2.5.0, SGI SN1 IA-64 platform code (Synergy header and driver, cache flush, I/O barrier, fake PROM) | The kernel masks a counter read to 40 bits (0xffffffffff). The counter may be wider; this is what software uses. |
-| `REMOTE_WINDOW_BYTES` | 0x1000000 | established | Linux 2.4.18 IA-64 patch series and Linux v2.5.0, SGI SN1 IA-64 platform code (Synergy header and driver, cache flush, I/O barrier, fake PROM) | Size of each remote window: the IP35 PROM 6.210 register dictionary (file offset 0x1652b8) lists 2097152 64-bit words per Synergy. |
+| `REMOTE_WINDOW_BYTES` | 0x1000000 | established | Linux 2.4.18 IA-64 patch series and Linux v2.5.0, SGI SN1 IA-64 platform code (Synergy header and driver, cache flush, I/O barrier, fake PROM); IP35 PROM 6.210 register dictionary, file offset 0x1652b8 | Size of each remote window: the boot PROM's register dictionary lists 2097152 64-bit words per Synergy. |
 | `REMOTE_WINDOW_SYN0` | 0x34000000 | established | Linux 2.4.18 IA-64 patch series and Linux v2.5.0, SGI SN1 IA-64 platform code (Synergy header and driver, cache flush, I/O barrier, fake PROM) | Offset inside a node's hub special space of Synergy 0's registers as seen from another node: the remote register window (0x30000000 into the space) plus 0x04000000. |
 | `REMOTE_WINDOW_SYN1` | 0x35000000 | established | Linux 2.4.18 IA-64 patch series and Linux v2.5.0, SGI SN1 IA-64 platform code (Synergy header and driver, cache flush, I/O barrier, fake PROM) | Same for Synergy 1: the remote register window plus 0x05000000. |

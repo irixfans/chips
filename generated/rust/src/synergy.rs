@@ -1,7 +1,7 @@
 // @generated from devices/synergy/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 0de179db60aace43d68ede2ea53501660f486be8818b3c7b120422c1df1cfb11
+// input sha256 146352142d5e86a505a3571d35273c9338baa80977f199a797dc9fce123fd832
 // Synergy: the Itanium processor-bus ASIC of the SN1 IA-64 node (register offsets the Linux port uses)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]

@@ -1,7 +1,7 @@
 <!-- generated from devices/hub_pi/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 6cb64008a76134107019d4612ecaebbbe69740cd5109d2ef397d4ceda4bf8f72 -->
+<!-- input sha256 4d470382226935e469f537c262b15f5f766129402b9450a6f83ef96aeea11f79 -->
 
 # Hub processor interface registers, bit layouts and constants outside the census
 
@@ -52,7 +52,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `pi_err_status1_a` | 0x440 | r | 64 |  |  | unknown | established | census: 3 sites, 3 routines |
 | `pi_err_status1_a_rclr` | 0x448 | r | 64 |  |  | unknown | established | census: 2 sites, 2 routines |
 | `pi_err_status0_b` | 0x450 | r | 64 |  |  | unknown | established | census: 5 sites, 4 routines |
-| `pi_err_status0_b_rclr` | 0x458 | r | 64 |  |  | unknown | established | IRIX software (source not cited), PI_ERR_STATUS0_B_RCLR |
+| `pi_err_status0_b_rclr` | 0x458 | r | 64 |  |  | unknown | established | IRIX software (source not cited), PI_ERR_STATUS0_B_RCLR; PROM 6.156, processor B bus-error probe path at 0x1fc565e4 |
 | `pi_err_status1_b` | 0x460 | r | 64 |  |  | unknown | established | census: 3 sites, 3 routines |
 | `pi_err_status1_b_rclr` | 0x468 | r | 64 |  |  | unknown | established | census: 2 sites, 2 routines |
 | `pi_spool_cmp_a` | 0x470 | rw | 64 |  |  | unknown | established | IRIX software (source not cited), PI_SPOOL_CMP_A |
@@ -367,7 +367,7 @@ Established by the header's comment 'clear on read' for the whole register: the 
 
 ### Register `pi_err_status0_b_rclr`
 
-Clear-on-read alias of error status 0 for processor B, named PI_ERR_STATUS0_B_RCLR in the header. The header's comment says a read clears the register. The IRIX register table confirms the access. Established by the header's comment 'clear on read' for the whole register: the cor mask is all bits. PROM 6.156 stores a 64-bit zero to it on processor B's bus-error probe path (0x1fc565e4), as processor A does to its alias; nonzero values and narrower stores: unknown.
+Clear-on-read alias of error status 0 for processor B, named PI_ERR_STATUS0_B_RCLR in the header. The header's comment says a read clears the register. The IRIX register table confirms the access. Established by the header's comment 'clear on read' for the whole register: the cor mask is all bits. PROM 6.156 stores a 64-bit zero to it on processor B's bus-error probe path, as processor A does to its alias; nonzero values and narrower stores: unknown.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

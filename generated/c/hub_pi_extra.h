@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 6cb64008a76134107019d4612ecaebbbe69740cd5109d2ef397d4ceda4bf8f72 */
+/* input sha256 4d470382226935e469f537c262b15f5f766129402b9450a6f83ef96aeea11f79 */
 /* Hub processor interface registers, bit layouts and constants outside the
  * census */
 #ifndef HUB_GEN_H
@@ -662,8 +662,8 @@
  * the register. The IRIX register table confirms the access. Established by the
  * header's comment 'clear on read' for the whole register: the cor mask is all
  * bits. PROM 6.156 stores a 64-bit zero to it on processor B's bus-error probe
- * path (0x1fc565e4), as processor A does to its alias; nonzero values and
- * narrower stores: unknown.
+ * path, as processor A does to its alias; nonzero values and narrower stores:
+ * unknown.
  */
 /* pi_err_status0_b_rclr: r64, reset unknown */
 #define HUB_PI_ERR_STATUS0_B_RCLR_OFFSET             0x458u /* established */

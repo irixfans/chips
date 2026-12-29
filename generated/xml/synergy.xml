@@ -2,7 +2,7 @@
 <!-- generated from devices/synergy/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 0de179db60aace43d68ede2ea53501660f486be8818b3c7b120422c1df1cfb11 -->
+<!-- input sha256 146352142d5e86a505a3571d35273c9338baa80977f199a797dc9fce123fd832 -->
 <genxml unit="synergy" prefix="SYN" title="Synergy: the Itanium processor-bus ASIC of the SN1 IA-64 node (register offsets the Linux port uses)" from="Linux 2.4.18 IA-64 patch series and Linux v2.5.0, SGI SN1 IA-64 platform code (Synergy header and driver, cache flush, I/O barrier, fake PROM)">
   <doc>Offsets are in the Synergy's own register space, all 64-bit. Every offset and access sequence comes from SGI's Linux SN1 IA-64 platform code, so every "established" below is established (the grade column takes only established, inferred or unknown; none is measured or taken from a Synergy document); field meanings beyond what a comment or an operand states are inferred or unknown. No Synergy specification is held. Reset values are unknown throughout: the only writer of a power-on state is a simulator-only fake PROM.</doc>
   <struct name="VEC_MASK3_A" size="8" grade="established" from="Linux 2.4.18 IA-64 patch series and Linux v2.5.0, SGI SN1 IA-64 platform code (Synergy header and driver, cache flush, I/O barrier, fake PROM)" register="yes" offset="0x2a0" access="rw" reset="unknown">

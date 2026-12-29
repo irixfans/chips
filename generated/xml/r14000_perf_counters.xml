@@ -2,19 +2,19 @@
 <!-- generated from devices/r14000_perf_counters/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 48eafc2b87318b5ee00d3ec1a1e0b6edd65feec5aa89f10db96bd7c713ad61b6 -->
-<genxml unit="r14000_perf_counters" prefix="R14KPC" title="R14000 CP0 performance counters: selectors, control fields and event numbers" from="IRIX 6.5.30 IP35 kernel, Linux MIPS performance-event driver (pinned tree), SGI SpeedShop User's Guide 007-3311-011, NEC VR10000 Series user's manual U10278EJ4V0UM00">
-  <doc>Constants for the performance counters that the MIPS R12000, R14000 and R16000 expose through CP0 register 25: the four control and counter pairs and their selectors, the control field positions, the counter width and overflow bit, and the event numbers SGI's profiling guide names. R14000 claims rest on the IRIX 6.5.30 IP35 kernel, the public Linux MIPS performance driver and SGI's guide. R12000 claims come from the NEC VR10000 Series manual and say so in their text. This unit holds constants only. The reading, the unknowns and what would settle them are in devices/r14000_perf_counters/README.md, generated to devices/r14000_perf_counters/registers.md. Grades: established means a shipped binary or a published manual states it, which for the R14000 is what software does, not a silicon measurement; inferred means a public driver or a reasoned reading shows it; unknown means the field's R14000 behaviour is not established.</doc>
-  <constant name="CNT_BITS" value="0x20" grade="established" from="IRIX 6.5.30 IP35 kernel, r1nkperf register access routines (0xc000000000063514 to 0xc0000000000636ac)"/>
-  <constant name="CNT_OVERFLOW_BIT" value="0x1f" grade="established" from="IRIX 6.5.30 IP35 kernel, r12k_perf_overflow_intr (0xc000000000063484)"/>
-  <constant name="CP0_REG" value="0x19" grade="established" from="IRIX 6.5.30 IP35 kernel, r1nkperf register access routines (0xc000000000063514 to 0xc0000000000636ac)"/>
-  <constant name="CTL_EVENT_MASK" value="0x3e0" grade="established" from="IRIX 6.5.30 IP35 kernel, r1nk_perf_start_counters (0xc00000000007ab2c); NEC VR10000 Series user's manual"/>
-  <constant name="CTL_EVENT_SHIFT" value="0x5" grade="established" from="IRIX 6.5.30 IP35 kernel, l2_sbe_start_perfcnt and r1nk_perf_start_counters"/>
-  <constant name="CTL_EXL" value="0x1" grade="established" from="IRIX 6.5.30 IP35 kernel, r1nk_perf_init_counters (0xc00000000007ad38); NEC VR10000 Series user's manual, Table 11-28"/>
-  <constant name="CTL_IE" value="0x10" grade="established" from="IRIX 6.5.30 IP35 kernel, r12k_perf_overflow_intr (0xc000000000063484)"/>
-  <constant name="CTL_K" value="0x2" grade="established" from="IRIX 6.5.30 IP35 kernel, l2_sbe_start_perfcnt (0xc00000000007b618)"/>
+<!-- input sha256 dec8b092f1557d4e917a87039dd50f5374da171ea0cdc823aa8f0475e7b6b1dd -->
+<genxml unit="r14000_perf_counters" prefix="R14KPC" title="R14000 CP0 performance counters: selectors, control fields and event numbers" from="IRIX kernel, Linux MIPS performance-event driver (pinned tree), SGI SpeedShop User's Guide 007-3311-011, NEC VR10000 Series user's manual U10278EJ4V0UM00">
+  <doc>Constants for the performance counters that the MIPS R12000, R14000 and R16000 expose through CP0 register 25: the four control and counter pairs and their selectors, the control field positions, the counter width and overflow bit, and the event numbers SGI's profiling guide names. R14000 claims rest on the IRIX kernel, the public Linux MIPS performance driver and SGI's guide. R12000 claims come from the NEC VR10000 Series manual and say so in their text. This unit holds constants only. The reading, the unknowns and what would settle them are in devices/r14000_perf_counters/README.md, generated to devices/r14000_perf_counters/registers.md. Grades: established means a shipped binary or a published manual states it, which for the R14000 is what software does, not a silicon measurement; inferred means a public driver or a reasoned reading shows it; unknown means the field's R14000 behaviour is not established.</doc>
+  <constant name="CNT_BITS" value="0x20" grade="established" from="IRIX kernel"/>
+  <constant name="CNT_OVERFLOW_BIT" value="0x1f" grade="established" from="IRIX kernel"/>
+  <constant name="CP0_REG" value="0x19" grade="established" from="IRIX kernel"/>
+  <constant name="CTL_EVENT_MASK" value="0x3e0" grade="established" from="IRIX kernel; NEC VR10000 Series user's manual"/>
+  <constant name="CTL_EVENT_SHIFT" value="0x5" grade="established" from="IRIX kernel"/>
+  <constant name="CTL_EXL" value="0x1" grade="established" from="IRIX kernel; NEC VR10000 Series user's manual, Table 11-28"/>
+  <constant name="CTL_IE" value="0x10" grade="established" from="IRIX kernel"/>
+  <constant name="CTL_K" value="0x2" grade="established" from="IRIX kernel"/>
   <constant name="CTL_S" value="0x4" grade="inferred" from="Linux MIPS performance-event driver and generic MIPS register header (pinned tree); NEC VR10000 Series user's manual, Table 11-28 (printed p. 250)"/>
-  <constant name="CTL_U" value="0x8" grade="established" from="IRIX 6.5.30 IP35 kernel, l2_sbe_start_perfcnt (0xc00000000007b618)"/>
+  <constant name="CTL_U" value="0x8" grade="established" from="IRIX kernel"/>
   <constant name="EV_CYCLES" value="0x0" grade="established" from="SGI SpeedShop User's Guide 007-3311-011, Table 4-3"/>
   <constant name="EV_DECODED_INSTR" value="0x1" grade="established" from="SGI SpeedShop User's Guide 007-3311-011, Table 4-3"/>
   <constant name="EV_FAILED_SC" value="0x5" grade="established" from="SGI SpeedShop User's Guide 007-3311-011, Table 4-3"/>
@@ -25,15 +25,15 @@
   <constant name="EV_SCACHE_ECC_CORRECTABLE" value="0x8" grade="established" from="NEC VR10000 Series user's manual, Table 11-24; SGI SpeedShop User's Guide Table 4-3"/>
   <constant name="EV_TLB_MISS" value="0x17" grade="established" from="SGI SpeedShop User's Guide 007-3311-011, Table 4-3"/>
   <constant name="EV_UNIMPLEMENTED" value="0xe" grade="established" from="SGI SpeedShop User's Guide 007-3311-011, Table 4-3"/>
-  <constant name="PAIR0_CNT_SEL" value="0x1" grade="established" from="IRIX 6.5.30 IP35 kernel, r1nkperf register access routines (0xc000000000063514 to 0xc0000000000636ac)"/>
-  <constant name="PAIR0_CTL_SEL" value="0x0" grade="established" from="IRIX 6.5.30 IP35 kernel, r1nkperf register access routines (0xc000000000063514 to 0xc0000000000636ac)"/>
-  <constant name="PAIR1_CNT_SEL" value="0x3" grade="established" from="IRIX 6.5.30 IP35 kernel, r1nkperf register access routines (0xc000000000063514 to 0xc0000000000636ac)"/>
-  <constant name="PAIR1_CTL_SEL" value="0x2" grade="established" from="IRIX 6.5.30 IP35 kernel, r1nkperf register access routines (0xc000000000063514 to 0xc0000000000636ac)"/>
-  <constant name="PAIR2_CNT_SEL" value="0x5" grade="established" from="IRIX 6.5.30 IP35 kernel, r1nkperf register access routines (0xc000000000063514 to 0xc0000000000636ac)"/>
-  <constant name="PAIR2_CTL_SEL" value="0x4" grade="established" from="IRIX 6.5.30 IP35 kernel, r1nkperf register access routines (0xc000000000063514 to 0xc0000000000636ac)"/>
-  <constant name="PAIR3_CNT_SEL" value="0x7" grade="established" from="IRIX 6.5.30 IP35 kernel, r1nkperf register access routines (0xc000000000063514 to 0xc0000000000636ac)"/>
-  <constant name="PAIR3_CTL_SEL" value="0x6" grade="established" from="IRIX 6.5.30 IP35 kernel, r1nkperf register access routines (0xc000000000063514 to 0xc0000000000636ac)"/>
-  <constant name="PAIRS" value="0x4" grade="established" from="IRIX 6.5.30 IP35 kernel, mlreset (0xc00000000004d950) and r12k_perf_overflow_intr (0xc000000000063484)"/>
+  <constant name="PAIR0_CNT_SEL" value="0x1" grade="established" from="IRIX kernel"/>
+  <constant name="PAIR0_CTL_SEL" value="0x0" grade="established" from="IRIX kernel"/>
+  <constant name="PAIR1_CNT_SEL" value="0x3" grade="established" from="IRIX kernel"/>
+  <constant name="PAIR1_CTL_SEL" value="0x2" grade="established" from="IRIX kernel"/>
+  <constant name="PAIR2_CNT_SEL" value="0x5" grade="established" from="IRIX kernel"/>
+  <constant name="PAIR2_CTL_SEL" value="0x4" grade="established" from="IRIX kernel"/>
+  <constant name="PAIR3_CNT_SEL" value="0x7" grade="established" from="IRIX kernel"/>
+  <constant name="PAIR3_CTL_SEL" value="0x6" grade="established" from="IRIX kernel"/>
+  <constant name="PAIRS" value="0x4" grade="established" from="IRIX kernel"/>
   <constant name="R12K_CTL0_TRIGGER_MASK" value="0x18000" grade="unknown" from="NEC VR10000 Series user's manual, printed p. 247"/>
   <constant name="R12K_CTL3_LEVEL_BIT" value="0x8000" grade="unknown" from="NEC VR10000 Series user's manual, printed p. 247"/>
   <constant name="R12K_CTL_COND_MASK" value="0x7c00" grade="unknown" from="NEC VR10000 Series user's manual, printed p. 247"/>
