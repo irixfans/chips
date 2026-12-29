@@ -3639,6 +3639,7 @@
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":13624,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":13625,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":13626,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#registers-the-driver-reads-back","grade":"named-only","row":13629,"section":"Registers the driver reads back","state":"To do"}
 {"doc":"devices/xio_fc/README.md#datasheet-sgi-xio-fibre-channel-board-xt-fc-2p--x9-fc-2p-family-adaptec-aic-1160","grade":"named-only","row":13630,"section":"Datasheet: SGI XIO Fibre Channel board (XT-FC-2P / X9-FC-2P family, Adaptec AIC-1160)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#done-queue-and-consumer-index","grade":"located","row":13631,"section":"Done queue and consumer index","state":"Partial"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":13632,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
@@ -22621,6 +22622,7 @@
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":116683,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":116684,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":116685,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#registers-the-driver-reads-back","grade":"named-only","row":116688,"section":"Registers the driver reads back","state":"To do"}
 {"doc":"devices/xio_fc/README.md#datasheet-sgi-xio-fibre-channel-board-xt-fc-2p--x9-fc-2p-family-adaptec-aic-1160","grade":"named-only","row":116689,"section":"Datasheet: SGI XIO Fibre Channel board (XT-FC-2P / X9-FC-2P family, Adaptec AIC-1160)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#done-queue-and-consumer-index","grade":"located","row":116690,"section":"Done queue and consumer index","state":"Partial"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":116691,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
@@ -25591,6 +25593,7 @@
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":129158,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":129159,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":129160,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#registers-the-driver-reads-back","grade":"named-only","row":129163,"section":"Registers the driver reads back","state":"To do"}
 {"doc":"devices/xio_fc/README.md#datasheet-sgi-xio-fibre-channel-board-xt-fc-2p--x9-fc-2p-family-adaptec-aic-1160","grade":"named-only","row":129164,"section":"Datasheet: SGI XIO Fibre Channel board (XT-FC-2P / X9-FC-2P family, Adaptec AIC-1160)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#done-queue-and-consumer-index","grade":"located","row":129165,"section":"Done queue and consumer index","state":"Partial"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":129166,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
@@ -32814,6 +32817,7 @@
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":157284,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":157285,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":157286,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#registers-the-driver-reads-back","grade":"named-only","row":157289,"section":"Registers the driver reads back","state":"To do"}
 {"doc":"devices/xio_fc/README.md#datasheet-sgi-xio-fibre-channel-board-xt-fc-2p--x9-fc-2p-family-adaptec-aic-1160","grade":"named-only","row":157290,"section":"Datasheet: SGI XIO Fibre Channel board (XT-FC-2P / X9-FC-2P family, Adaptec AIC-1160)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#done-queue-and-consumer-index","grade":"located","row":157291,"section":"Done queue and consumer index","state":"Partial"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":157292,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
@@ -40084,6 +40088,7 @@
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":186484,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":186485,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":186486,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#registers-the-driver-reads-back","grade":"named-only","row":186489,"section":"Registers the driver reads back","state":"To do"}
 {"doc":"devices/xio_fc/README.md#datasheet-sgi-xio-fibre-channel-board-xt-fc-2p--x9-fc-2p-family-adaptec-aic-1160","grade":"named-only","row":186490,"section":"Datasheet: SGI XIO Fibre Channel board (XT-FC-2P / X9-FC-2P family, Adaptec AIC-1160)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#done-queue-and-consumer-index","grade":"located","row":186491,"section":"Done queue and consumer index","state":"Partial"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":186492,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
@@ -41316,6 +41321,7 @@
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":190583,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":190584,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":190585,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#registers-the-driver-reads-back","grade":"named-only","row":190588,"section":"Registers the driver reads back","state":"To do"}
 {"doc":"devices/xio_fc/README.md#datasheet-sgi-xio-fibre-channel-board-xt-fc-2p--x9-fc-2p-family-adaptec-aic-1160","grade":"named-only","row":190589,"section":"Datasheet: SGI XIO Fibre Channel board (XT-FC-2P / X9-FC-2P family, Adaptec AIC-1160)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#done-queue-and-consumer-index","grade":"understood","row":190590,"section":"Done queue and consumer index","state":"Done"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":190591,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
@@ -47470,6 +47476,7 @@
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":218336,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":218337,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":218338,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#registers-the-driver-reads-back","grade":"named-only","row":218341,"section":"Registers the driver reads back","state":"To do"}
 {"doc":"devices/xio_fc/README.md#datasheet-sgi-xio-fibre-channel-board-xt-fc-2p--x9-fc-2p-family-adaptec-aic-1160","grade":"named-only","row":218342,"section":"Datasheet: SGI XIO Fibre Channel board (XT-FC-2P / X9-FC-2P family, Adaptec AIC-1160)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#done-queue-and-consumer-index","grade":"located","row":218343,"section":"Done queue and consumer index","state":"Partial"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":218344,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}

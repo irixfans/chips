@@ -1,7 +1,7 @@
 <!-- generated from devices/xio_fc/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 977fef3f6c47f74cd0a93397784403833de0312fdb6f569f1e2c885a65fd9c9c -->
+<!-- input sha256 cc4236536bcbc374d53d7cdafc862e0911073dfab1fdba54199a69d841799f7d -->
 
 # XIO Fibre Channel adapter (Adaptec AIC-1160 board), command and register contract
 
@@ -34,7 +34,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `INT_HOST_CLOCK_EXPIRY` | 0x400 | inferred | shipped XIO Fibre Channel adapter driver objects, read directly; no public programming manual exists | register 0x25 bit 2: CRTC_HST_INT in the IRIX source, host real-time-clock expiry, not a completion; neither interrupt routine tests it on its own, and the driver does not depend on it |
 | `INT_LOOP_ATTENTION` | 0x8 | established | shipped XIO Fibre Channel adapter driver objects, read directly; no public programming manual exists | register 0x24 bit 3: the back-end routine then selects bank 1 and reads the loop-state register at 0xa1 |
 | `INT_PCI_ERROR` | 0x8000 | established | shipped XIO Fibre Channel adapter driver objects, read directly; no public programming manual exists | register 0x25 bit 7 |
-| `INT_SEQ_COMPLETION` | 0x1000 | established | shipped XIO Fibre Channel adapter driver objects, read directly; no public programming manual exists | register 0x25 bit 4: the done-queue completion bit; the driver drains the queue by scanning pass bytes regardless of this bit. Whether the per-source enable at 0x99 bit 4 is needed is [U] |
+| `INT_SEQ_COMPLETION` | 0x1000 | established | shipped XIO Fibre Channel adapter driver objects, read directly; no public programming manual exists | register 0x25 bit 4: the done-queue completion bit; the driver drains the queue by scanning pass bytes regardless of this bit. its enable, 0x99 bit 4, is left off by the driver, and how the line is raised for a completion is [U] |
 | `INT_SEQ_READY_FOR_LIP` | 0x100 | established | shipped XIO Fibre Channel adapter driver objects, read directly; no public programming manual exists | register 0x25 bit 0 (SEQ_LIP_INT in the IRIX source, LIP READY): tested by the back-end routine on its saved copy of the status byte; set means the mainline microcode is ready to be replaced by the loop microcode and the host may deliver the LIP command block; the driver raises its own suspended flag and, if a LIP is wanted, posts the block. What on-chip event raises it is [U] |
 | `INT_SOFTWARE_ERROR` | 0x2000 | established | shipped XIO Fibre Channel adapter driver objects, read directly; no public programming manual exists | register 0x25 bit 5 |
 | `LINK_CTRL_LINK_ENABLE` | 0x40 | established | shipped XIO Fibre Channel adapter driver objects, read directly; no public programming manual exists | written second by the initialiser; name [I] |

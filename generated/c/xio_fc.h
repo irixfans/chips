@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 977fef3f6c47f74cd0a93397784403833de0312fdb6f569f1e2c885a65fd9c9c */
+/* input sha256 cc4236536bcbc374d53d7cdafc862e0911073dfab1fdba54199a69d841799f7d */
 /* XIO Fibre Channel adapter (Adaptec AIC-1160 board), command and register
  * contract */
 #ifndef XIO_FC_GEN_H
