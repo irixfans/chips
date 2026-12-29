@@ -1,7 +1,7 @@
 <!-- generated from devices/tio/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 8f571d75120cb733ef6069fce7889a6e61a3df41a61cd04575b505aad281ae6f -->
+<!-- input sha256 416482b2407d45ccb86e30c11a293df3dd7be4c53d5dc11ed2bd7ac034696c64 -->
 
 # TIO (NUMAlink I/O node ASIC of the Altix generation), from SGI's Linux platform code and IST register table
 
@@ -981,7 +981,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | 49:20 | `base` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 | 19:4 | `pid` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 | 3 | `agt` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
-| 2:0 | `type` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `type` | established |  | hwr2perl register table tio_01_mmrs.pm | Interrupt type. Read as the IA-64 delivery mode (0 interrupt, 2 PMI, 4 NMI, 5 INIT), as in the SHub's interrupt registers; inferred. The SHub 2 PROM writes 0. |
 
 ### Register `int1`
 
@@ -998,7 +998,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | 49:20 | `base` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 | 19:4 | `pid` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 | 3 | `agt` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
-| 2:0 | `type` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `type` | established |  | hwr2perl register table tio_01_mmrs.pm | Interrupt type. Read as the IA-64 delivery mode (0 interrupt, 2 PMI, 4 NMI, 5 INIT), as in the SHub's interrupt registers; inferred. The SHub 2 PROM writes 0. |
 
 ### Register `int2`
 
@@ -1015,7 +1015,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | 49:20 | `base` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 | 19:4 | `pid` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 | 3 | `agt` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
-| 2:0 | `type` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `type` | established |  | hwr2perl register table tio_01_mmrs.pm | Interrupt type. Read as the IA-64 delivery mode (0 interrupt, 2 PMI, 4 NMI, 5 INIT), as in the SHub's interrupt registers; inferred. The SHub 2 PROM writes 0. |
 
 ### Register `int3`
 
@@ -1032,7 +1032,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | 49:20 | `base` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 | 19:4 | `pid` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 | 3 | `agt` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
-| 2:0 | `type` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `type` | established |  | hwr2perl register table tio_01_mmrs.pm | Interrupt type. Read as the IA-64 delivery mode (0 interrupt, 2 PMI, 4 NMI, 5 INIT), as in the SHub's interrupt registers; inferred. The SHub 2 PROM writes 0. |
 
 ### Register `int4`
 
@@ -1049,7 +1049,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | 49:20 | `base` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 | 19:4 | `pid` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 | 3 | `agt` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
-| 2:0 | `type` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `type` | established |  | hwr2perl register table tio_01_mmrs.pm | Interrupt type. Read as the IA-64 delivery mode (0 interrupt, 2 PMI, 4 NMI, 5 INIT), as in the SHub's interrupt registers; inferred. The SHub 2 PROM writes 0. |
 
 ### Register `int5`
 
@@ -1066,7 +1066,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | 49:20 | `base` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 | 19:4 | `pid` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 | 3 | `agt` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
-| 2:0 | `type` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `type` | established |  | hwr2perl register table tio_01_mmrs.pm | Interrupt type. Read as the IA-64 delivery mode (0 interrupt, 2 PMI, 4 NMI, 5 INIT), as in the SHub's interrupt registers; inferred. The SHub 2 PROM writes 0. |
 
 ### Register `int6`
 
@@ -1083,7 +1083,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | 49:20 | `base` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 | 19:4 | `pid` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 | 3 | `agt` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
-| 2:0 | `type` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `type` | established |  | hwr2perl register table tio_01_mmrs.pm | Interrupt type. Read as the IA-64 delivery mode (0 interrupt, 2 PMI, 4 NMI, 5 INIT), as in the SHub's interrupt registers; inferred. The SHub 2 PROM writes 0. |
 
 ### Register `int7`
 
@@ -1100,7 +1100,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | 49:20 | `base` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 | 19:4 | `pid` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 | 3 | `agt` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
-| 2:0 | `type` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `type` | established |  | hwr2perl register table tio_01_mmrs.pm | Interrupt type. Read as the IA-64 delivery mode (0 interrupt, 2 PMI, 4 NMI, 5 INIT), as in the SHub's interrupt registers; inferred. The SHub 2 PROM writes 0. |
 
 ### Register `int0_enable`
 

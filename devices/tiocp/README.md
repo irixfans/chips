@@ -146,6 +146,9 @@ The SGI driver guides' rules (PIO writes are posted, a PIO read does not flush p
   banks are not an IRIX accessor either, but the SHub 2 PROM zeroes them at attach ([attach page](prom-attach.md), step 5).
   All are named registers of the extra unit.
 
+- What a pin does when `cp_int_addr` holds no Crosstalk address (for example the unwritten value) is unknown: the PROM writes the address before it sets the pin's enable ([stores](../tio/bridge-interrupts-prom.md#what-a-tiocp-stores-established-pcibr_intr_alloc-0xff5911d0)), so no software read here depends on it. A TIOCP specification or a bus capture would settle it.
+- Which revision a real TIOCP reports in identification bits 31:28 is unknown. SGI's register table states 0 as the reset value of every field, part number included, so its 0 says nothing; the PROM and Linux compare the bridge's revision with nothing. A read of `+0x0` on an Altix 4700 or a captured PROM `bridge_discover` line would settle it.
+
 ## Interrupt pins
 
 INTA and INTC of device *d* reach bridge pin *d* - 1, INTB and INTD pin *d* + 3 (inferred). This is the PROM's rule for

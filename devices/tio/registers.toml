@@ -378,7 +378,7 @@ node_id = { bits = [63, 50], grade = "established" }
 base = { bits = [49, 20], grade = "established" }
 pid = { bits = [19, 4], grade = "established" }
 agt = { bits = [3, 3], grade = "established" }
-type = { bits = [2, 0], grade = "established" }
+type = { bits = [2, 0], grade = "established", doc = "Interrupt type. Read as the IA-64 delivery mode (0 interrupt, 2 PMI, 4 NMI, 5 INIT), as in the SHub's interrupt registers; inferred. The SHub 2 PROM writes 0." }
 
 [registers.int1]
 offset = 0x90001100
@@ -406,7 +406,7 @@ node_id = { bits = [63, 50], grade = "established" }
 base = { bits = [49, 20], grade = "established" }
 pid = { bits = [19, 4], grade = "established" }
 agt = { bits = [3, 3], grade = "established" }
-type = { bits = [2, 0], grade = "established" }
+type = { bits = [2, 0], grade = "established", doc = "Interrupt type. Read as the IA-64 delivery mode (0 interrupt, 2 PMI, 4 NMI, 5 INIT), as in the SHub's interrupt registers; inferred. The SHub 2 PROM writes 0." }
 
 [registers.int2]
 offset = 0x90001200
@@ -434,7 +434,7 @@ node_id = { bits = [63, 50], grade = "established" }
 base = { bits = [49, 20], grade = "established" }
 pid = { bits = [19, 4], grade = "established" }
 agt = { bits = [3, 3], grade = "established" }
-type = { bits = [2, 0], grade = "established" }
+type = { bits = [2, 0], grade = "established", doc = "Interrupt type. Read as the IA-64 delivery mode (0 interrupt, 2 PMI, 4 NMI, 5 INIT), as in the SHub's interrupt registers; inferred. The SHub 2 PROM writes 0." }
 
 [registers.int3]
 offset = 0x90001300
@@ -462,7 +462,7 @@ node_id = { bits = [63, 50], grade = "established" }
 base = { bits = [49, 20], grade = "established" }
 pid = { bits = [19, 4], grade = "established" }
 agt = { bits = [3, 3], grade = "established" }
-type = { bits = [2, 0], grade = "established" }
+type = { bits = [2, 0], grade = "established", doc = "Interrupt type. Read as the IA-64 delivery mode (0 interrupt, 2 PMI, 4 NMI, 5 INIT), as in the SHub's interrupt registers; inferred. The SHub 2 PROM writes 0." }
 
 [registers.int4]
 offset = 0x90001400
@@ -490,7 +490,7 @@ node_id = { bits = [63, 50], grade = "established" }
 base = { bits = [49, 20], grade = "established" }
 pid = { bits = [19, 4], grade = "established" }
 agt = { bits = [3, 3], grade = "established" }
-type = { bits = [2, 0], grade = "established" }
+type = { bits = [2, 0], grade = "established", doc = "Interrupt type. Read as the IA-64 delivery mode (0 interrupt, 2 PMI, 4 NMI, 5 INIT), as in the SHub's interrupt registers; inferred. The SHub 2 PROM writes 0." }
 
 [registers.int5]
 offset = 0x90001500
@@ -518,7 +518,7 @@ node_id = { bits = [63, 50], grade = "established" }
 base = { bits = [49, 20], grade = "established" }
 pid = { bits = [19, 4], grade = "established" }
 agt = { bits = [3, 3], grade = "established" }
-type = { bits = [2, 0], grade = "established" }
+type = { bits = [2, 0], grade = "established", doc = "Interrupt type. Read as the IA-64 delivery mode (0 interrupt, 2 PMI, 4 NMI, 5 INIT), as in the SHub's interrupt registers; inferred. The SHub 2 PROM writes 0." }
 
 [registers.int6]
 offset = 0x90001600
@@ -546,7 +546,7 @@ node_id = { bits = [63, 50], grade = "established" }
 base = { bits = [49, 20], grade = "established" }
 pid = { bits = [19, 4], grade = "established" }
 agt = { bits = [3, 3], grade = "established" }
-type = { bits = [2, 0], grade = "established" }
+type = { bits = [2, 0], grade = "established", doc = "Interrupt type. Read as the IA-64 delivery mode (0 interrupt, 2 PMI, 4 NMI, 5 INIT), as in the SHub's interrupt registers; inferred. The SHub 2 PROM writes 0." }
 
 [registers.int7]
 offset = 0x90001700
@@ -574,7 +574,7 @@ node_id = { bits = [63, 50], grade = "established" }
 base = { bits = [49, 20], grade = "established" }
 pid = { bits = [19, 4], grade = "established" }
 agt = { bits = [3, 3], grade = "established" }
-type = { bits = [2, 0], grade = "established" }
+type = { bits = [2, 0], grade = "established", doc = "Interrupt type. Read as the IA-64 delivery mode (0 interrupt, 2 PMI, 4 NMI, 5 INIT), as in the SHub's interrupt registers; inferred. The SHub 2 PROM writes 0." }
 
 [registers.int0_enable]
 offset = 0x90001800

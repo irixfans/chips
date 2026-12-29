@@ -34,19 +34,32 @@ The record is the one the PROM keeps at the node-information pointer (`[0x100004
 ## 4. The L1 side and Linux
 
 - **ARM L1 1.62.1** (the SN2 compute-brick L1; handler `0xc9ddc`, identical in 1.60.3, established in full in sysco): status 0 and the system serial as a string, taken from a per-brick hook or non-volatile setting 13; status `-104` when the text is empty. The request is not validated on read.
-- **Format of the stored value** (ColdFire L1 1.44.0, Origin 300 and 350 family, sysco `serial-number-requests.md`): 8 characters and a NUL; the first a letter fixed per brick family (`M` for the 2U Origin 350 profile), the second `0` to `3`, then six digits; there is no checksum; it is enforced on `serial set` and at power-up, not on request `0x0008`. Which letter an Altix or Prism L1 accepts, and the factory default of setting 13 on those bricks, are not read (the ARM settings-defaults page has no serial entry); a blank L1 returns `-104`.
+- **Format of the stored value** (ColdFire L1 1.44.0, Origin 300 and 350 family, sysco `serial-number-requests.md`): 8 characters and a NUL; the first a letter fixed per brick family (`M` for the 2U Origin 350 profile), the second `0` to `3`, then six digits; there is no checksum; it is enforced on `serial set` and at power-up, not on request `0x0008`. The factory default of setting 13 on Altix bricks is not read (the ARM settings-defaults page has no serial entry); a blank L1 returns `-104`.
+- **Letter in the ARM L1 1.62.1 `l1` program** (established; package 4 of `l1.bin` from IST 3.24, `/stand/sysco/bin/l1`, sha256 `22cb6287...45bfc5`). `serial set` (`0xd3578`) calls `SerNumValid` (`0xfc180`): 8 characters, the letter in byte `+0x14` of the `brickOps` record, `0` to `3`, six digits, and not `9999999` or `3999999` after the letter; a letter of 0 accepts any string. The per-family `*_BrickOpsInit` routines set the byte, chosen by `brickInit` (`0x214fc`) from the type character:
+
+  | type character | routine | letter |
+  |---|---|---|
+  | `@` | Vortix | `N` |
+  | any type not listed here | Unknown | `N` |
+  | `M`, `{` | IP67, IP71 | `T` |
+  | `F`, `L` | Opus TIO, Dorado | `R` |
+  | `.`, `}` | TH191010, TH1955 | `U`, `W` |
+  | `B`, `$`, `+`, `J`, `K`, `,`, `-`, `D`, `S`, `^` | Gemini, IP69, Athena, PA, TH1932, QDRTR, NL4R, NL4S, TIO test | 0, or no store seen |
+
+  Some router probes overwrite the byte (`Y`, `U`). Which of these characters a given Altix 4700 blade takes is unknown. The stored value is not rechecked by request `0x0008` (`0xc9ddc`).
+- **Published values.** `/proc/sgi_sn/system_serial_number` prints `N0000002` in SGI's CXFS guide `007-4016-021`, chapter 2 (an Altix example; the model is not named). `N` with seven digits is therefore a form real Altix systems print (established for the printed example).
 - **Linux** (established): the serial is reached only through SAL `SN_SAL_SYS_SERIAL_GET` (`0x02000038`, `arch/ia64/include/asm/sn/sn_sal.h:57`, `ia64_sn_sys_serial_get(buf)` at `:549`), called lazily by `sn_system_serial_number()` (`:560`) into a 128-byte `sn_system_serial_number_string` (`arch/ia64/sn/kernel/setup.c:79`), and read only by `/proc/sgi_sn/system_serial_number` (`arch/ia64/sn/kernel/sn2/sn_proc_fs.c:21` to `:62`). Nothing in the boot path depends on its value.
 
 ## 5. Implementer checklist
 
-1. Answer `0x0008` (task 6, no arguments) with status 0, count 1, tag 1 and exactly 8 printable characters. For the Altix and Prism families use the family's letter, then `0`..`3`, then six digits (inferred from the ColdFire rule; the ARM rule is unread). `L0000000` style values are accepted by the PROM.
+1. Answer `0x0008` (task 6, no arguments) with status 0, count 1, tag 1 and exactly 8 printable characters. For Altix use `N`, then `0`..`3`, then six digits, unless the modelled blade's type has another letter in [section 4](#4-the-l1-side-and-linux). `L0000000` style values are accepted by the PROM.
 2. Do not answer with an error unless the aim is to see the warning: the PROM then prints `WARNING: unable to retrieve system serial number` and continues with `00000000`.
 3. Expect `Serial Number:<text>` in the topology table and, in a guest, the same text from `/proc/sgi_sn/system_serial_number` through SAL `0x02000038` (the PROM's SAL handler for it was not traced).
 4. A model that runs the PROM under the simulator CPU marker never sees the warning and gets `N0000105` after a failed request.
 
 ## Still unknown, and what would settle it
 
-- **What a real Altix or Prism L1 returns, and its letter and default.** Route: ARM L1 1.62.1 setting 13 defaults (decode the default-record writer in sysco), or a captured `serial` output of an Altix or Prism.
+- **The factory default of setting 13, and the type character (so the letter) of each Altix 4700 blade.** Route: the default-record writer in ARM L1 1.62.1 and its blade probes (`IP73_Probe`).
 - **Where `Serial Number:%s` takes its text from, and whether the PROM's `0x02000038` handler is `0xffb1c6c0`.** Route: trace the callers of `0xffaaa160` and the SAL dispatch index for `0x38`.
 - **Why the stored copy is salted with the boot clock and keyed to the serial's digits.** Route: callers of the getter; a PROM licence or ownership check would show there.
 - **Whether `0xffa14f90` is a plain string copy.** Route: read its body (not read).

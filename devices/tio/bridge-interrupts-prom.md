@@ -64,7 +64,9 @@ with the shift and the chiplet bit written as the constants `40` and `0x40_0000_
 
 Release (`release` = 1) subtracts 1 from the slot's use count and, at zero, writes enable := 0 and then configuration := 0.
 
-So **the address a TIOCP, TIOCA or TIOCE stores and writes is a register of its own TIO**, not of a SHub; the TIO converts the write into an interrupt for the processor named in the slot. What the write's data must carry is not in the PROM. The trigger register takes the vector in bits 7:0 and the slot configuration has no vector field, so the bridge must send the vector as the data (inferred).
+So **the address a TIOCP, TIOCA or TIOCE stores and writes is a register of its own TIO**, not of a SHub; the TIO converts the write into an interrupt for the processor named in the slot. What the write's data must carry is not in the PROM. The trigger register takes the vector in bits 7:0 and the slot configuration has no vector field, so the bridge must send the vector as the data, in bits 7:0 (inferred). The `INT_FLD` byte at bits 63:56 of [`cp_int_addr`](../tiocp/README.md) is where the bridge's own register keeps the vector, not the data lane it drives. A PIC, which keeps it in its own register too, targets SHub 1's `II_INT0`, whose vector field is also 7:0 ([what the PIC writes](../shub/interrupts.md#where-a-pic-interrupt-lands-on-shub-1), inferred).
+
+**Slot enable and type.** SGI's register table describes `TIO_INTn_ENABLE` bit 0 as the enable of that interrupt, and the PROM sets it only after writing the configuration, so a disabled slot should send nothing (inferred; whether a trigger is dropped or held until enable is unknown). `type` in configuration bits 2:0 is taken to be the IA-64 delivery mode that the SHub uses in the same position, 0 interrupt, 2 PMI, 4 NMI, 5 INIT (established for `ipi_int` and `SH_II_INT0_CONFIG` as Linux defines them, inferred for this slot). The PROM writes only 0.
 
 ## Delivery to a SHub 2 processor
 

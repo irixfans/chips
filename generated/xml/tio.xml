@@ -2,7 +2,7 @@
 <!-- generated from devices/tio/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 8f571d75120cb733ef6069fce7889a6e61a3df41a61cd04575b505aad281ae6f -->
+<!-- input sha256 416482b2407d45ccb86e30c11a293df3dd7be4c53d5dc11ed2bd7ac034696c64 -->
 <genxml unit="tio" prefix="TIO" title="TIO (NUMAlink I/O node ASIC of the Altix generation), from SGI's Linux platform code and IST register table">
   <doc>The constants and the first registers come from SGI's Linux Altix platform code (header and driver, v5.3) and the SHub 1 PROM; the rest of the list is SGI's own register table for design revision 01, shipped with the IST diagnostics, which states no access direction and no usable reset value. Offsets are node offsets inside the TIO's address space, not CPU addresses.</doc>
   <struct name="INT_NODE_ID_CONFIG" size="8" grade="established" register="yes" offset="0x90000300" access="unknown" reset="unknown">
