@@ -2045,7 +2045,6 @@
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":4743,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":4744,"section":"Parallel-port DMA","state":"To do"}
 {"doc":"devices/ecplp/README.md#where-the-registers-are","grade":"named-only","row":4745,"section":"Where the registers are","state":"To do"}
-{"doc":"devices/tl16pir552/README.md#bring-up-sequence","grade":"named-only","row":4747,"section":"Bring-up sequence","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_rns.o.md#readings-ip27usrcpusysgenip27bootif_rnso","grade":"named-only","row":4751,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_rns.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_rns.o.md#readings-ip27usrcpusysgenip27bootif_rnso","grade":"named-only","row":4752,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_rns.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":4766,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -31171,7 +31170,6 @@
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":148089,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":148090,"section":"Parallel-port DMA","state":"To do"}
 {"doc":"devices/ecplp/README.md#where-the-registers-are","grade":"named-only","row":148091,"section":"Where the registers are","state":"To do"}
-{"doc":"devices/tl16pir552/README.md#bring-up-sequence","grade":"named-only","row":148093,"section":"Bring-up sequence","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_rns.o.md#readings-ip27usrcpusysgenip27bootif_rnso","grade":"named-only","row":148097,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_rns.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_rns.o.md#readings-ip27usrcpusysgenip27bootif_rnso","grade":"named-only","row":148098,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_rns.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":148112,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -34912,7 +34910,6 @@
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":162515,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":162516,"section":"Parallel-port DMA","state":"To do"}
 {"doc":"devices/ecplp/README.md#where-the-registers-are","grade":"named-only","row":162517,"section":"Where the registers are","state":"To do"}
-{"doc":"devices/tl16pir552/README.md#bring-up-sequence","grade":"named-only","row":162519,"section":"Bring-up sequence","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_rns.o.md#readings-ip27usrcpusysgenip27bootif_rnso","grade":"named-only","row":162523,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_rns.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_rns.o.md#readings-ip27usrcpusysgenip27bootif_rnso","grade":"named-only","row":162524,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_rns.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":162538,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -41167,7 +41164,6 @@
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":190317,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":190318,"section":"Parallel-port DMA","state":"To do"}
 {"doc":"devices/ecplp/README.md#where-the-registers-are","grade":"named-only","row":190319,"section":"Where the registers are","state":"To do"}
-{"doc":"devices/tl16pir552/README.md#bring-up-sequence","grade":"named-only","row":190321,"section":"Bring-up sequence","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":190322,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":190323,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":190324,"section":"File-system objects in the kernel builds","state":"To do"}
@@ -48429,7 +48425,6 @@
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":221955,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":221956,"section":"Parallel-port DMA","state":"To do"}
 {"doc":"devices/ecplp/README.md#where-the-registers-are","grade":"named-only","row":221957,"section":"Where the registers are","state":"To do"}
-{"doc":"devices/tl16pir552/README.md#bring-up-sequence","grade":"named-only","row":221959,"section":"Bring-up sequence","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":221960,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":221961,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":221962,"section":"File-system objects in the kernel builds","state":"To do"}
@@ -58893,7 +58888,6 @@
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":269562,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":269563,"section":"Parallel-port DMA","state":"To do"}
 {"doc":"devices/ecplp/README.md#where-the-registers-are","grade":"named-only","row":269564,"section":"Where the registers are","state":"To do"}
-{"doc":"devices/tl16pir552/README.md#bring-up-sequence","grade":"named-only","row":269566,"section":"Bring-up sequence","state":"To do"}
 {"doc":"software/firmware/ip35/readings/IP35-eeprom.o.md#readings-ip35usrcpusysgenip35booteepromo","grade":"located","row":269567,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/eeprom.o`","state":"Partial"}
 {"doc":"software/firmware/ip35/readings/IP35-eeprom.o.md#readings-ip35usrcpusysgenip35booteepromo","grade":"located","row":269568,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/eeprom.o`","state":"Partial"}
 {"doc":"software/firmware/ip35/readings/IP35-eeprom.o.md#readings-ip35usrcpusysgenip35booteepromo","grade":"located","row":269569,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/eeprom.o`","state":"Partial"}
