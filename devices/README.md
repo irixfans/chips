@@ -153,7 +153,7 @@
 | [uv2/](uv2/README.md) | UV2 (UV 2000 and 3000 generation) hub registers | Also known as / searched as: UV2, UV 2000, UV 3000 (UV2 generation), UV2000, HARP (the ASIC that holds two hubs), UV... |
 | [uv3/](uv3/README.md) | UV3 (UV 300 generation) hub registers | Also known as / searched as: UV3, UV 300, UV300, hub part 0x9578 or 0x4321, `uv_mmrs.h` UV3 section, HARP (the... |
 | [uv4/](uv4/README.md) | UV4 (UV 400 generation, including UV4A) hub registers | Also known as / searched as: UV4, UV 400, UV400, UV4A, hub part 0x99a1, `uv_mmrs.h` UV4 section. |
-| [uv5/](uv5/README.md) | UV5 (UV 500 generation) hub registers | Also known as / searched as: UV5, UV 500, UV500, hub part 0xa171, RH10 address map, `uv_mmrs.h` UV5 section. |
+| [uv5/](uv5/README.md) | UV5 (UV 500 generation) hub registers | Also known as / searched as: UV5, UV 500, UV500, hub part 0xa171, software hub revision 9, the kernel's `UVY` hub... |
 | [uv_bau/](uv_bau/README.md) | UV broadcast assist unit (BAU) | Also known as / searched as: UV BAU, broadcast assist unit, TLB shootdown assist, `tlb_uv.c`, `uv_bau.h`, `lb_bau_*`... |
 | [uv_gru/](uv_gru/README.md) | UV global reference unit (GRU) | Also known as / searched as: UV GRU, global reference unit, `sgi-gru` driver, `gru_instructions.h`, GRU control... |
 | [vice/](vice/README.md) | VICE | Mode: spec-backed (see references/documents/specs.md). |

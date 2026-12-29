@@ -5105,7 +5105,7 @@
 "UV4_SCRATCH5":["rw reset unknown established"],
 "UV4_SCRATCH5_ALIAS":["rw reset unknown established"],
 "UV4_SCRATCH5_ALIAS_2":["rw reset unknown established"],
-"UV5":["offsets and field positions come from the header s address macros and field masks and are established as definitions", "registers toml registers md", "uv uv # uv hub part # rh address map id uv section"],
+"UV5":["offsets and field positions come from the header s address macros and field masks and are established as definitions", "registers toml registers md", "uv uv # uv hub part # software hub revision # the kernel s id hub class rh address map id uv section"],
 "UV5_EVENT_OCCURRED0":["rw reset unknown established"],
 "UV5_EVENT_OCCURRED0_ALIAS":["rw reset unknown established"],
 "UV5_EVENT_OCCURRED1":["rw reset unknown established"],
