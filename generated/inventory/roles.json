@@ -6168,7 +6168,6 @@
 "idev.o":["the input device event layer that the tablet and dial drivers use # routines in a # byte object"],
 "if.o":["the generic network interface layer # routines in a # byte member", "the generic network interface layer a # byte member with # routines"],
 "ifAdminStatus":["id and id use the rfc s enumerations # for up and # for down spelled out in the same header"],
-"ifSpeed":["whether firmware writes ifspeed"],
 "if_cl.o":["the network interface over the cluster link # routines in a # byte object"],
 "if_ecf.o":["one entry per routine filed here from the reading batches by binary"],
 "if_ecfattach":["attach routine for one adapter found on the pci bus arg a is the pci connection point"],
