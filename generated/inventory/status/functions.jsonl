@@ -34935,13 +34935,31 @@
 {"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"understood","row":162582,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Done"}
 {"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":162583,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
 {"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":162588,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
-{"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":162589,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
-{"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":162622,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
-{"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":162624,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
+{"doc":"devices/xframe/README.md#link-state","grade":"named-only","row":162589,"section":"Link state","state":"To do"}
+{"doc":"devices/xframe/README.md#receive-path","grade":"named-only","row":162591,"section":"Receive path","state":"To do"}
+{"doc":"devices/xframe/README.md#bring-up-phy-and-serdes","grade":"named-only","row":162594,"section":"Bring-up: PHY and SerDes","state":"To do"}
+{"doc":"devices/xframe/README.md#multicast","grade":"named-only","row":162601,"section":"Multicast","state":"To do"}
+{"doc":"devices/xframe/README.md#multicast","grade":"named-only","row":162603,"section":"Multicast","state":"To do"}
+{"doc":"devices/xframe/README.md#programming-model","grade":"named-only","row":162607,"section":"Programming model","state":"To do"}
+{"doc":"devices/xframe/README.md#interrupts","grade":"named-only","row":162626,"section":"Interrupts","state":"To do"}
+{"doc":"devices/xframe/README.md#byte-order-and-dma","grade":"named-only","row":162630,"section":"Byte order and DMA","state":"To do"}
+{"doc":"devices/xframe/README.md#link-state","grade":"named-only","row":162634,"section":"Link state","state":"To do"}
+{"doc":"devices/xframe/README.md#programming-model","grade":"named-only","row":162635,"section":"Programming model","state":"To do"}
+{"doc":"devices/xframe/README.md#interrupts","grade":"named-only","row":162639,"section":"Interrupts","state":"To do"}
+{"doc":"devices/xframe/README.md#interrupts","grade":"named-only","row":162650,"section":"Interrupts","state":"To do"}
+{"doc":"devices/xframe/README.md#interrupts","grade":"named-only","row":162651,"section":"Interrupts","state":"To do"}
+{"doc":"devices/xframe/README.md#link-state","grade":"named-only","row":162666,"section":"Link state","state":"To do"}
+{"doc":"devices/xframe/README.md#receive-path","grade":"named-only","row":162667,"section":"Receive path","state":"To do"}
 {"doc":"devices/xframe/README.md#interrupts","grade":"named-only","row":162669,"section":"Interrupts","state":"To do"}
+{"doc":"devices/xframe/README.md#link-state","grade":"named-only","row":162673,"section":"Link state","state":"To do"}
+{"doc":"devices/xframe/README.md#the-irix-drivers-transmit-gate-and-drop-counters","grade":"named-only","row":162685,"section":"The IRIX driver's transmit gate and drop counters","state":"To do"}
 {"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":162691,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
-{"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":162692,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
-{"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":162711,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
+{"doc":"devices/xframe/README.md#the-irix-drivers-transmit-gate-and-drop-counters","grade":"named-only","row":162692,"section":"The IRIX driver's transmit gate and drop counters","state":"To do"}
+{"doc":"devices/xframe/README.md#interrupts","grade":"named-only","row":162703,"section":"Interrupts","state":"To do"}
+{"doc":"devices/xframe/README.md#receive-path","grade":"named-only","row":162706,"section":"Receive path","state":"To do"}
+{"doc":"devices/xframe/README.md#the-irix-drivers-transmit-gate-and-drop-counters","grade":"named-only","row":162711,"section":"The IRIX driver's transmit gate and drop counters","state":"To do"}
+{"doc":"devices/xframe/README.md#receive-path","grade":"named-only","row":162713,"section":"Receive path","state":"To do"}
+{"doc":"devices/xframe/README.md#receive-path","grade":"named-only","row":162722,"section":"Receive path","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":162736,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":162737,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":162740,"section":"What the IRIX driver needs from the PHY","state":"To do"}
@@ -56292,13 +56310,31 @@
 {"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"understood","row":256241,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Done"}
 {"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":256242,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
 {"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":256247,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
-{"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":256248,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
-{"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":256281,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
-{"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":256283,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
+{"doc":"devices/xframe/README.md#link-state","grade":"named-only","row":256248,"section":"Link state","state":"To do"}
+{"doc":"devices/xframe/README.md#receive-path","grade":"named-only","row":256250,"section":"Receive path","state":"To do"}
+{"doc":"devices/xframe/README.md#bring-up-phy-and-serdes","grade":"named-only","row":256253,"section":"Bring-up: PHY and SerDes","state":"To do"}
+{"doc":"devices/xframe/README.md#multicast","grade":"named-only","row":256260,"section":"Multicast","state":"To do"}
+{"doc":"devices/xframe/README.md#multicast","grade":"named-only","row":256262,"section":"Multicast","state":"To do"}
+{"doc":"devices/xframe/README.md#programming-model","grade":"named-only","row":256266,"section":"Programming model","state":"To do"}
+{"doc":"devices/xframe/README.md#interrupts","grade":"named-only","row":256285,"section":"Interrupts","state":"To do"}
+{"doc":"devices/xframe/README.md#byte-order-and-dma","grade":"named-only","row":256289,"section":"Byte order and DMA","state":"To do"}
+{"doc":"devices/xframe/README.md#link-state","grade":"named-only","row":256293,"section":"Link state","state":"To do"}
+{"doc":"devices/xframe/README.md#programming-model","grade":"named-only","row":256294,"section":"Programming model","state":"To do"}
+{"doc":"devices/xframe/README.md#interrupts","grade":"named-only","row":256298,"section":"Interrupts","state":"To do"}
+{"doc":"devices/xframe/README.md#interrupts","grade":"named-only","row":256309,"section":"Interrupts","state":"To do"}
+{"doc":"devices/xframe/README.md#interrupts","grade":"named-only","row":256310,"section":"Interrupts","state":"To do"}
+{"doc":"devices/xframe/README.md#link-state","grade":"named-only","row":256325,"section":"Link state","state":"To do"}
+{"doc":"devices/xframe/README.md#receive-path","grade":"named-only","row":256326,"section":"Receive path","state":"To do"}
 {"doc":"devices/xframe/README.md#interrupts","grade":"named-only","row":256328,"section":"Interrupts","state":"To do"}
+{"doc":"devices/xframe/README.md#link-state","grade":"named-only","row":256332,"section":"Link state","state":"To do"}
+{"doc":"devices/xframe/README.md#the-irix-drivers-transmit-gate-and-drop-counters","grade":"named-only","row":256344,"section":"The IRIX driver's transmit gate and drop counters","state":"To do"}
 {"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":256350,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
-{"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":256351,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
-{"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":256370,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
+{"doc":"devices/xframe/README.md#the-irix-drivers-transmit-gate-and-drop-counters","grade":"named-only","row":256351,"section":"The IRIX driver's transmit gate and drop counters","state":"To do"}
+{"doc":"devices/xframe/README.md#interrupts","grade":"named-only","row":256362,"section":"Interrupts","state":"To do"}
+{"doc":"devices/xframe/README.md#receive-path","grade":"named-only","row":256365,"section":"Receive path","state":"To do"}
+{"doc":"devices/xframe/README.md#the-irix-drivers-transmit-gate-and-drop-counters","grade":"named-only","row":256370,"section":"The IRIX driver's transmit gate and drop counters","state":"To do"}
+{"doc":"devices/xframe/README.md#receive-path","grade":"named-only","row":256372,"section":"Receive path","state":"To do"}
+{"doc":"devices/xframe/README.md#receive-path","grade":"named-only","row":256381,"section":"Receive path","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":256395,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":256396,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":256399,"section":"What the IRIX driver needs from the PHY","state":"To do"}
@@ -59598,13 +59634,31 @@
 {"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"understood","row":271960,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Done"}
 {"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":271961,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
 {"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":271966,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
-{"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":271967,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
-{"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":272000,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
-{"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":272002,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
+{"doc":"devices/xframe/README.md#link-state","grade":"named-only","row":271967,"section":"Link state","state":"To do"}
+{"doc":"devices/xframe/README.md#receive-path","grade":"named-only","row":271969,"section":"Receive path","state":"To do"}
+{"doc":"devices/xframe/README.md#bring-up-phy-and-serdes","grade":"named-only","row":271972,"section":"Bring-up: PHY and SerDes","state":"To do"}
+{"doc":"devices/xframe/README.md#multicast","grade":"named-only","row":271979,"section":"Multicast","state":"To do"}
+{"doc":"devices/xframe/README.md#multicast","grade":"named-only","row":271981,"section":"Multicast","state":"To do"}
+{"doc":"devices/xframe/README.md#programming-model","grade":"named-only","row":271985,"section":"Programming model","state":"To do"}
+{"doc":"devices/xframe/README.md#interrupts","grade":"named-only","row":272004,"section":"Interrupts","state":"To do"}
+{"doc":"devices/xframe/README.md#byte-order-and-dma","grade":"named-only","row":272008,"section":"Byte order and DMA","state":"To do"}
+{"doc":"devices/xframe/README.md#link-state","grade":"named-only","row":272012,"section":"Link state","state":"To do"}
+{"doc":"devices/xframe/README.md#programming-model","grade":"named-only","row":272013,"section":"Programming model","state":"To do"}
+{"doc":"devices/xframe/README.md#interrupts","grade":"named-only","row":272017,"section":"Interrupts","state":"To do"}
+{"doc":"devices/xframe/README.md#interrupts","grade":"named-only","row":272028,"section":"Interrupts","state":"To do"}
+{"doc":"devices/xframe/README.md#interrupts","grade":"named-only","row":272029,"section":"Interrupts","state":"To do"}
+{"doc":"devices/xframe/README.md#link-state","grade":"named-only","row":272044,"section":"Link state","state":"To do"}
+{"doc":"devices/xframe/README.md#receive-path","grade":"named-only","row":272045,"section":"Receive path","state":"To do"}
 {"doc":"devices/xframe/README.md#interrupts","grade":"named-only","row":272047,"section":"Interrupts","state":"To do"}
+{"doc":"devices/xframe/README.md#link-state","grade":"named-only","row":272051,"section":"Link state","state":"To do"}
+{"doc":"devices/xframe/README.md#the-irix-drivers-transmit-gate-and-drop-counters","grade":"named-only","row":272063,"section":"The IRIX driver's transmit gate and drop counters","state":"To do"}
 {"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":272069,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
-{"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":272070,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
-{"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":272089,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
+{"doc":"devices/xframe/README.md#the-irix-drivers-transmit-gate-and-drop-counters","grade":"named-only","row":272070,"section":"The IRIX driver's transmit gate and drop counters","state":"To do"}
+{"doc":"devices/xframe/README.md#interrupts","grade":"named-only","row":272081,"section":"Interrupts","state":"To do"}
+{"doc":"devices/xframe/README.md#receive-path","grade":"named-only","row":272084,"section":"Receive path","state":"To do"}
+{"doc":"devices/xframe/README.md#the-irix-drivers-transmit-gate-and-drop-counters","grade":"named-only","row":272089,"section":"The IRIX driver's transmit gate and drop counters","state":"To do"}
+{"doc":"devices/xframe/README.md#receive-path","grade":"named-only","row":272091,"section":"Receive path","state":"To do"}
+{"doc":"devices/xframe/README.md#receive-path","grade":"named-only","row":272100,"section":"Receive path","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#scope-questions","grade":"named-only","row":272163,"section":"Scope questions","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#scope-questions","grade":"named-only","row":272168,"section":"Scope questions","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":272172,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}

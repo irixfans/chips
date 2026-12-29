@@ -1,7 +1,7 @@
 <!-- generated from devices/xframe/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 3133a0def3ec7704245a4559d34f6946a86cabf6cf1688d64a7128d93ebd9834 -->
+<!-- input sha256 4cc930188b138edfa70950ae2da7736ed4339884c44cb8c6e01c1fb3186e83b1 -->
 
 # Neterion Xframe 10-Gigabit Ethernet controller (SGI 10-Gigabit Ethernet card), the offsets, bits and layouts the held sources establish
 
@@ -68,7 +68,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `TXD_CTRL1_OWN_BIT` | 0x100000000000000 | inferred | Linux s2io driver (TXD_LIST_OWN_XENA, bit 7 of the header numbering, v6.12); a captured control word written by the IRIX xg driver | Ownership bit of transmit control word 1, bit 56 (the public header numbers bits from the most significant end, so its bit n is 1 << (63 - n)). The driver sets it to hand the descriptor to the card; the Linux driver sets it once on the first descriptor of a gather list, not on each one. |
 | `TXD_WORDS` | 0x4 | inferred | Linux s2io driver (transmit descriptor layout) | 64-bit words in a transmit descriptor: control word 1 (which holds the ownership bit), control word 2, the buffer address, and the host control word. |
 | `TXPIC_INT_MASK_OFFSET` | 0x818 | inferred | Linux s2io driver; IRIX xg driver object (disassembly) | Offset of the TXPIC leaf mask. The IRIX driver clears it at bring-up to unmask the scheduled-interrupt source. |
-| `TXPIC_INT_REG_OFFSET` | 0x810 | inferred | Linux s2io driver; OpenBSD xge driver; IRIX xg driver object (disassembly) | Offset of the TXPIC leaf status. The scheduled-interrupt source is reported here. The public drivers read it to acknowledge the source, and the IRIX driver writes it instead. The device's own acknowledgement rule is open; see the prose page. |
+| `TXPIC_INT_REG_OFFSET` | 0x810 | inferred | Linux s2io driver; OpenBSD xge driver; IRIX xg driver object (disassembly) | Offset of the TXPIC leaf status. The scheduled-interrupt source is reported here. The IRIX driver acknowledges it by writing; the public drivers do not read it. What a read does is unknown. |
 | `TXPIC_INT_SCHEDULED` | 0x200000 | inferred | IRIX xg driver object (interrupt and alarm routines, disassembly) | Bit 21 of the low word of the TXPIC leaf status, the best reading of the scheduled-timer source: the IRIX driver acknowledges it by writing this value to the leaf status, so write-one-to-clear is the software expectation. No public header names the bit. Whether a read also clears it is unknown. |
 | `TX_TRAFFIC_INT_OFFSET` | 0x8e0 | established | IRIX xg driver object (interrupt routine, disassembly) | Transmit traffic interrupt status. The IRIX driver acknowledges by writing ones back. |
 | `WATCHDOG_CHECK_SECONDS` | 0x1 | inferred | IRIX xg driver object (disassembly) | Interval at which the IRIX driver's watchdog checks the idle count. |

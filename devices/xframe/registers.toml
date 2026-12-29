@@ -36,7 +36,7 @@ doc = "TXPIC roll-up bit in the PIC interrupt status and mask words, bit 63 (s2B
 value = 0x810
 grade = "inferred"
 from = "Linux s2io driver; OpenBSD xge driver; IRIX xg driver object (disassembly)"
-doc = "Offset of the TXPIC leaf status. The scheduled-interrupt source is reported here. The public drivers read it to acknowledge the source, and the IRIX driver writes it instead. The device's own acknowledgement rule is open; see the prose page."
+doc = "Offset of the TXPIC leaf status. The scheduled-interrupt source is reported here. The IRIX driver acknowledges it by writing; the public drivers do not read it. What a read does is unknown."
 
 [constants.TXPIC_INT_MASK_OFFSET]
 value = 0x818
