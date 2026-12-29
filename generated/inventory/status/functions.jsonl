@@ -2915,6 +2915,7 @@
 {"doc":"software/firmware/ip32/prom-memory.md#not-read","grade":"named-only","row":7902,"section":"Not read","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":7936,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":7945,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"devices/uv4/README.md#board-wiring","grade":"named-only","row":7958,"section":"Board wiring","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":7989,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":7996,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":8013,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -4929,6 +4930,7 @@
 {"doc":"software/firmware/ip32/prom-memory.md#not-read","grade":"named-only","row":20069,"section":"Not read","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":20103,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":20112,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"devices/uv4/README.md#board-wiring","grade":"named-only","row":20125,"section":"Board wiring","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":20156,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"platforms/ip20/graphics-dma.md#what-the-driver-sets-up-established-driver-object-and-irix-source","grade":"named-only","row":20162,"section":"What the driver sets up (established, driver object and IRIX source)","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":20165,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
@@ -6777,6 +6779,7 @@
 {"doc":"software/firmware/ip32/prom-memory.md#not-read","grade":"named-only","row":31161,"section":"Not read","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":31195,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":31204,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"devices/uv4/README.md#board-wiring","grade":"named-only","row":31217,"section":"Board wiring","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":31247,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":31259,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":31263,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
@@ -8582,6 +8585,7 @@
 {"doc":"software/firmware/ip32/prom-memory.md#not-read","grade":"named-only","row":42102,"section":"Not read","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":42136,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":42145,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"devices/uv4/README.md#board-wiring","grade":"named-only","row":42158,"section":"Board wiring","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":42189,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"platforms/ip20/graphics-dma.md#what-the-driver-sets-up-established-driver-object-and-irix-source","grade":"named-only","row":42195,"section":"What the driver sets up (established, driver object and IRIX source)","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":42198,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
@@ -10427,6 +10431,7 @@
 {"doc":"software/firmware/ip32/prom-memory.md#not-read","grade":"named-only","row":53209,"section":"Not read","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":53243,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":53252,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"devices/uv4/README.md#board-wiring","grade":"named-only","row":53265,"section":"Board wiring","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":53295,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":53304,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":53318,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -12320,6 +12325,7 @@
 {"doc":"software/firmware/ip32/prom-memory.md#not-read","grade":"named-only","row":64687,"section":"Not read","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":64721,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":64730,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"devices/uv4/README.md#board-wiring","grade":"named-only","row":64743,"section":"Board wiring","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":64774,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"platforms/ip20/graphics-dma.md#what-the-driver-sets-up-established-driver-object-and-irix-source","grade":"named-only","row":64780,"section":"What the driver sets up (established, driver object and IRIX source)","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":64783,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
@@ -14141,6 +14147,7 @@
 {"doc":"software/firmware/ip32/prom-memory.md#not-read","grade":"named-only","row":75412,"section":"Not read","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":75446,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":75455,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"devices/uv4/README.md#board-wiring","grade":"named-only","row":75468,"section":"Board wiring","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":75499,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":75511,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":75515,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
@@ -16034,6 +16041,7 @@
 {"doc":"software/firmware/ip32/prom-memory.md#not-read","grade":"named-only","row":86140,"section":"Not read","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":86174,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":86183,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"devices/uv4/README.md#board-wiring","grade":"named-only","row":86196,"section":"Board wiring","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":86227,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":86239,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":86243,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
@@ -18330,6 +18338,7 @@
 {"doc":"software/firmware/ip32/prom-memory.md#not-read","grade":"named-only","row":97637,"section":"Not read","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":97671,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":97680,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"devices/uv4/README.md#board-wiring","grade":"named-only","row":97693,"section":"Board wiring","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":97723,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":97735,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":97739,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
@@ -21943,6 +21952,7 @@
 {"doc":"software/firmware/ip32/prom-memory.md#not-read","grade":"named-only","row":111020,"section":"Not read","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":111054,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":111063,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"devices/uv4/README.md#board-wiring","grade":"named-only","row":111076,"section":"Board wiring","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":111107,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":111114,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":111131,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -24960,6 +24970,7 @@
 {"doc":"software/firmware/ip32/prom-memory.md#not-read","grade":"named-only","row":123820,"section":"Not read","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":123854,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":123863,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"devices/uv4/README.md#board-wiring","grade":"named-only","row":123876,"section":"Board wiring","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":123907,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":123930,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":123951,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
@@ -28643,6 +28654,7 @@
 {"doc":"software/firmware/ip32/prom-memory.md#not-read","grade":"named-only","row":137750,"section":"Not read","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":137784,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":137793,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"devices/uv4/README.md#board-wiring","grade":"named-only","row":137806,"section":"Board wiring","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":137837,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":137844,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":137861,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -32069,6 +32081,7 @@
 {"doc":"software/firmware/ip32/prom-memory.md#not-read","grade":"named-only","row":151491,"section":"Not read","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":151525,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":151534,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"devices/uv4/README.md#board-wiring","grade":"named-only","row":151547,"section":"Board wiring","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":151578,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":151590,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":151594,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
@@ -35886,6 +35899,7 @@
 {"doc":"software/firmware/ip32/prom-memory.md#not-read","grade":"named-only","row":166789,"section":"Not read","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":166823,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":166832,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"devices/uv4/README.md#board-wiring","grade":"named-only","row":166845,"section":"Board wiring","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":166876,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":166888,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":166892,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
@@ -39424,6 +39438,7 @@
 {"doc":"software/firmware/ip32/prom-memory.md#not-read","grade":"named-only","row":181389,"section":"Not read","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":181423,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":181432,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"devices/uv4/README.md#board-wiring","grade":"named-only","row":181445,"section":"Board wiring","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":181476,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":181488,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":181492,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
@@ -43633,6 +43648,7 @@
 {"doc":"platforms/ip27/restart-halt-and-power-off.md#from-the-system-call-to-the-restart-routine","grade":"named-only","row":199686,"section":"From the system call to the restart routine","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-os.a-uuid.o.md#readings-ip27usrcpusysgenip27bootosauuido","grade":"understood","row":199691,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(uuid.o)`","state":"Done"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":199705,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"devices/uv4/README.md#board-wiring","grade":"named-only","row":199718,"section":"Board wiring","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":199749,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-os.a-vmdump.o.md#readings-ip27usrcpusysgenip27bootosavmdumpo","grade":"named-only","row":199755,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(vmdump.o)`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":199756,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -46820,6 +46836,7 @@
 {"doc":"software/firmware/ip32/prom-memory.md#not-read","grade":"named-only","row":212975,"section":"Not read","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":213009,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":213018,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"devices/uv4/README.md#board-wiring","grade":"named-only","row":213031,"section":"Board wiring","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":213062,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":213085,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":213106,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
@@ -50214,6 +50231,7 @@
 {"doc":"platforms/ip27/restart-halt-and-power-off.md#from-the-system-call-to-the-restart-routine","grade":"named-only","row":229885,"section":"From the system call to the restart routine","state":"To do"}
 {"doc":"","grade":"named-only","row":229890,"section":"","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":229904,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"devices/uv4/README.md#board-wiring","grade":"named-only","row":229917,"section":"Board wiring","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":229948,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-os.a-vmdump.o.md#readings-ip27usrcpusysgenip27bootosavmdumpo","grade":"named-only","row":229954,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(vmdump.o)`","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"named-only","row":229956,"section":"IP35 build","state":"To do"}
@@ -53874,6 +53892,7 @@
 {"doc":"platforms/ip27/restart-halt-and-power-off.md#from-the-system-call-to-the-restart-routine","grade":"named-only","row":246441,"section":"From the system call to the restart routine","state":"To do"}
 {"doc":"","grade":"named-only","row":246445,"section":"","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":246459,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"devices/uv4/README.md#board-wiring","grade":"named-only","row":246472,"section":"Board wiring","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":246502,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-os.a-vmdump.o.md#readings-ip27usrcpusysgenip27bootosavmdumpo","grade":"named-only","row":246508,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(vmdump.o)`","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"named-only","row":246510,"section":"IP35 build","state":"To do"}
@@ -57308,6 +57327,7 @@
 {"doc":"software/firmware/ip32/prom-memory.md#not-read","grade":"named-only","row":260358,"section":"Not read","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":260392,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":260401,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"devices/uv4/README.md#board-wiring","grade":"named-only","row":260414,"section":"Board wiring","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":260445,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":260457,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":260461,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
@@ -61448,6 +61468,7 @@
 {"doc":"platforms/ip27/restart-halt-and-power-off.md#from-the-system-call-to-the-restart-routine","grade":"named-only","row":279595,"section":"From the system call to the restart routine","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-os.a-uuid.o.md#readings-ip27usrcpusysgenip27bootosauuido","grade":"understood","row":279600,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(uuid.o)`","state":"Done"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":279614,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"devices/uv4/README.md#board-wiring","grade":"named-only","row":279627,"section":"Board wiring","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":279658,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-os.a-vmdump.o.md#readings-ip27usrcpusysgenip27bootosavmdumpo","grade":"named-only","row":279664,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(vmdump.o)`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":279665,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
