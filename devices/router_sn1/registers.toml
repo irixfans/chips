@@ -12,6 +12,45 @@ META_ENTRIES = { value = 16, grade = "established", doc = "Entries in the meta r
 RTABLE_FIELD_BITS = { value = 3, grade = "established", doc = "Width of one routing-table field, from RTABLE_MASK (0x7). The PROM writes whole 4-bit values (0xf marks an unset entry), which a 3-bit field cannot hold. A local entry reads back bits 11:0 and a global entry bits 3:0 by SGI's router diagnostic (inferred for the silicon)." }
 RTABLE_FIELD_STRIDE_BITS = { value = 4, grade = "established", doc = "Bit distance between successive routing-table fields, from RTABLE_SHFT (4 times L minus 1)." }
 
+[registers.port_parms]
+offset = 0x0
+access = "rw"
+width = 64
+grade = "established"
+from = "SGI router dump utility field decode; offsets from the Linux v2.5.0 SN router header"
+reset = "unknown"
+doc = "Port parameters (RR_PORT_PARMS). Field positions as SGI's router dump utility decodes them; the diagnostic requires 0x0f001bf0 after a local reset."
+
+[registers.port_parms.fields]
+mip_reset_enable = { bits = [29, 29], grade = "established", from = "SGI router dump utility field decode" }
+barrier_enable = { bits = [28, 28], grade = "established", from = "SGI router dump utility field decode" }
+deadlock_timeout = { bits = [27, 24], grade = "established", from = "SGI router dump utility field decode" }
+port_mate = { bits = [23, 21], grade = "established", from = "SGI router dump utility field decode" }
+hist_enable = { bits = [20, 20], grade = "established", from = "SGI router dump utility field decode" }
+hist_select = { bits = [19, 18], grade = "established", from = "SGI router dump utility field decode" }
+damq_vc_select = { bits = [17, 16], grade = "established", from = "SGI router dump utility field decode" }
+null_timeout = { bits = [15, 10], grade = "established", from = "SGI router dump utility field decode" }
+max_burst = { bits = [9, 0], grade = "established", from = "SGI router dump utility field decode" }
+
+[registers.channel_test]
+offset = 0x10
+access = "rw"
+width = 64
+grade = "established"
+from = "SGI router dump utility field decode; offsets from the Linux v2.5.0 SN router header"
+reset = "unknown"
+doc = "Port LLP channel test (RR_CHANNEL_TEST). Field positions as SGI's router dump utility decodes them; SGI's router diagnostic reads back bit 54 and bits 27:0. Write effects are unknown."
+
+[registers.channel_test.fields]
+err_capture = { bits = [54, 54], grade = "established", from = "SGI router dump utility field decode" }
+clear = { bits = [53, 53], grade = "established", from = "SGI router dump utility field decode" }
+flit = { bits = [52, 50], grade = "established", from = "SGI router dump utility field decode" }
+cb_err = { bits = [49, 49], grade = "established", from = "SGI router dump utility field decode" }
+valid = { bits = [48, 48], grade = "established", from = "SGI router dump utility field decode" }
+data = { bits = [47, 28], grade = "established", from = "SGI router dump utility field decode" }
+mask = { bits = [27, 20], grade = "established", from = "SGI router dump utility field decode" }
+seed = { bits = [19, 0], grade = "established", from = "SGI router dump utility field decode" }
+
 [registers.reset_mask]
 offset = 0x18
 access = "rw"

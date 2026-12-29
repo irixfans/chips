@@ -1,7 +1,7 @@
 <!-- generated from devices/router_sn1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 9abfb3ce0ffb5b6b7984883edf9d198daa538893b0271212ca917b7bf5d24c79 -->
+<!-- input sha256 8fff081a5929348a3241d9f5d52dfbe7b6e26d4eef01273a6b75c10ffe717bc4 -->
 
 # SN1 network router: port block, local routing table and remote reset mask (public header positions)
 
@@ -16,8 +16,41 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
+| `port_parms` | 0x0 | rw | 64 |  |  | unknown | established | SGI router dump utility field decode; offsets from the Linux v2.5.0 SN router header |
+| `channel_test` | 0x10 | rw | 64 |  |  | unknown | established | SGI router dump utility field decode; offsets from the Linux v2.5.0 SN router header |
 | `reset_mask` | 0x18 | rw | 64 |  |  | unknown | established | Linux v2.5.0 ia64 SN router header (RR_LOCAL_TABLE0, RR_LOCAL_TABLE, RR_RESET_MASK, RRM_RESETOK, RTABLE_SHFT, RTABLE_MASK, MAX_ROUTER_PORTS, RR_LOCAL_ENTRIES, RR_META_ENTRIES) |
 | `local_table` | 0x200 | rw | 64 | 128 |  | unknown | established | Linux v2.5.0 ia64 SN router header (RR_LOCAL_TABLE0, RR_LOCAL_TABLE, RR_RESET_MASK, RRM_RESETOK, RTABLE_SHFT, RTABLE_MASK, MAX_ROUTER_PORTS, RR_LOCAL_ENTRIES, RR_META_ENTRIES) |
+
+### Register `port_parms`
+
+Port parameters (RR_PORT_PARMS). Field positions as SGI's router dump utility decodes them; the diagnostic requires 0x0f001bf0 after a local reset.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 29 | `mip_reset_enable` | established |  | SGI router dump utility field decode |  |
+| 28 | `barrier_enable` | established |  | SGI router dump utility field decode |  |
+| 27:24 | `deadlock_timeout` | established |  | SGI router dump utility field decode |  |
+| 23:21 | `port_mate` | established |  | SGI router dump utility field decode |  |
+| 20 | `hist_enable` | established |  | SGI router dump utility field decode |  |
+| 19:18 | `hist_select` | established |  | SGI router dump utility field decode |  |
+| 17:16 | `damq_vc_select` | established |  | SGI router dump utility field decode |  |
+| 15:10 | `null_timeout` | established |  | SGI router dump utility field decode |  |
+| 9:0 | `max_burst` | established |  | SGI router dump utility field decode |  |
+
+### Register `channel_test`
+
+Port LLP channel test (RR_CHANNEL_TEST). Field positions as SGI's router dump utility decodes them; SGI's router diagnostic reads back bit 54 and bits 27:0. Write effects are unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 54 | `err_capture` | established |  | SGI router dump utility field decode |  |
+| 53 | `clear` | established |  | SGI router dump utility field decode |  |
+| 52:50 | `flit` | established |  | SGI router dump utility field decode |  |
+| 49 | `cb_err` | established |  | SGI router dump utility field decode |  |
+| 48 | `valid` | established |  | SGI router dump utility field decode |  |
+| 47:28 | `data` | established |  | SGI router dump utility field decode |  |
+| 27:20 | `mask` | established |  | SGI router dump utility field decode |  |
+| 19:0 | `seed` | established |  | SGI router dump utility field decode |  |
 
 ### Register `reset_mask`
 

@@ -1,11 +1,173 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "9abfb3ce0ffb5b6b7984883edf9d198daa538893b0271212ca917b7bf5d24c79",
+ "input_sha256": "8fff081a5929348a3241d9f5d52dfbe7b6e26d4eef01273a6b75c10ffe717bc4",
  "schema": "defs-flat/1",
  "source": "devices/router_sn1/registers.toml",
  "profile": "public",
  "rows": [
+  {
+   "unit": "router_sn1",
+   "kind": "register",
+   "name": "port_parms",
+   "offset": 0,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "router_sn1",
+   "kind": "field",
+   "name": "port_parms.mip_reset_enable",
+   "hi": 29,
+   "lo": 29,
+   "grade": "established"
+  },
+  {
+   "unit": "router_sn1",
+   "kind": "field",
+   "name": "port_parms.barrier_enable",
+   "hi": 28,
+   "lo": 28,
+   "grade": "established"
+  },
+  {
+   "unit": "router_sn1",
+   "kind": "field",
+   "name": "port_parms.deadlock_timeout",
+   "hi": 27,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "router_sn1",
+   "kind": "field",
+   "name": "port_parms.port_mate",
+   "hi": 23,
+   "lo": 21,
+   "grade": "established"
+  },
+  {
+   "unit": "router_sn1",
+   "kind": "field",
+   "name": "port_parms.hist_enable",
+   "hi": 20,
+   "lo": 20,
+   "grade": "established"
+  },
+  {
+   "unit": "router_sn1",
+   "kind": "field",
+   "name": "port_parms.hist_select",
+   "hi": 19,
+   "lo": 18,
+   "grade": "established"
+  },
+  {
+   "unit": "router_sn1",
+   "kind": "field",
+   "name": "port_parms.damq_vc_select",
+   "hi": 17,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "router_sn1",
+   "kind": "field",
+   "name": "port_parms.null_timeout",
+   "hi": 15,
+   "lo": 10,
+   "grade": "established"
+  },
+  {
+   "unit": "router_sn1",
+   "kind": "field",
+   "name": "port_parms.max_burst",
+   "hi": 9,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "router_sn1",
+   "kind": "register",
+   "name": "channel_test",
+   "offset": 16,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "router_sn1",
+   "kind": "field",
+   "name": "channel_test.err_capture",
+   "hi": 54,
+   "lo": 54,
+   "grade": "established"
+  },
+  {
+   "unit": "router_sn1",
+   "kind": "field",
+   "name": "channel_test.clear",
+   "hi": 53,
+   "lo": 53,
+   "grade": "established"
+  },
+  {
+   "unit": "router_sn1",
+   "kind": "field",
+   "name": "channel_test.flit",
+   "hi": 52,
+   "lo": 50,
+   "grade": "established"
+  },
+  {
+   "unit": "router_sn1",
+   "kind": "field",
+   "name": "channel_test.cb_err",
+   "hi": 49,
+   "lo": 49,
+   "grade": "established"
+  },
+  {
+   "unit": "router_sn1",
+   "kind": "field",
+   "name": "channel_test.valid",
+   "hi": 48,
+   "lo": 48,
+   "grade": "established"
+  },
+  {
+   "unit": "router_sn1",
+   "kind": "field",
+   "name": "channel_test.data",
+   "hi": 47,
+   "lo": 28,
+   "grade": "established"
+  },
+  {
+   "unit": "router_sn1",
+   "kind": "field",
+   "name": "channel_test.mask",
+   "hi": 27,
+   "lo": 20,
+   "grade": "established"
+  },
+  {
+   "unit": "router_sn1",
+   "kind": "field",
+   "name": "channel_test.seed",
+   "hi": 19,
+   "lo": 0,
+   "grade": "established"
+  },
   {
    "unit": "router_sn1",
    "kind": "register",
