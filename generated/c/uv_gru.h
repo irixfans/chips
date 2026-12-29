@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 70fa64b4a99a55e0d004c55f633bc2ffcff253222d4477a1871e341c026ed0c2 */
+/* input sha256 b9a9ee3159228bd35272b12ac317f556689360a4d38d71740bf8d6f17967952e */
 /* UV global reference unit (GRU): chiplet memory map, handles and instruction
  * word */
 #ifndef UV_GRU_GEN_H

@@ -1,6 +1,7 @@
 # UV global reference unit (GRU)
 
-Also known as / searched as: UV GRU, global reference unit, `sgi-gru` driver, `gru_instructions.h`, GRU control block, GRU TLB, GRU chiplet, `gru_ordered_store_ulong`.
+Also known as / searched as: UV GRU, global reference unit, `sgi-gru` driver, `gru_instructions.h`, GRU control block, GRU TLB, GRU chiplet, `gru_ordered_store_ulong`, `gru_vload`, `gru_bcopy`, `gru_mesq`, `gru_gamer`, control block extended
+handle (CBE), TLB fault handle (TFH), context configuration handle (CCH), SGI UV GRU Development Kit (007-5668).
 
 The GRU is a per-hub engine that lets a user program issue loads, stores, block copies, message-queue operations and
 atomic memory operations on global addresses, with its own TLB that the kernel fills on a miss. Each hub carries two
@@ -8,7 +9,8 @@ GRU chiplets. Constants, handle words and the instruction word are in [registers
 reference is [registers.md](registers.md). Grades: **established** where SGI's Linux driver states a number or
 a macro, **inferred** where a field position follows from the declared bitfield order (those words say so).
 Source: the Linux v5.3 tree's `drivers/misc/sgi-gru` driver and `uv_hub.h` (GPL, SGI-written; only v5.3 was read, and every
-`linux-5.3` citation on this page is that tree). No hardware specification is held.
+`linux-5.3` citation on this page is that tree). SGI's *UV GRU Development Kit Programmer Guide*, 007-5668-005 (cited
+as "the programmer guide" with its printed page) describes the user library. No hardware specification is held.
 
 ## What the driver supports
 
@@ -51,6 +53,80 @@ blade processor number modulo 16. The kernel reads each word and clears it with 
 hardware sets bits asynchronously (established, `grufault.c`, `grumain.c`, `gruhandles.h`). The map is not
 indexed by context; the context configuration handle's interrupt select field picks which of the 16 TLB interrupt registers, and so which cpu, is signalled. The driver sets up a TLB interrupt only for the first hyperthread of each core and only for core numbers below 16 (8 per socket, two sockets).
 
+**A context's view of the chiplet.** The control block allocation map has one bit per pair of blocks. Block *n* of a
+user segment is chiplet block 2*u* + (*n* mod 2), where *u* is the position of the (*n*/2)th set bit of the map,
+counting from 0. The TLB fault handle, the extended handle and the fault map bits are indexed by that chiplet number,
+not by *n*. The data segment units the context owns likewise appear packed together from 0x20000 (established for the
+block numbers, `grutables.h`, `grufault.c`, `grumain.c`; **inferred** for the packing of data units, from the driver
+saving and restoring one contiguous run). A user segment is only backed once the context is allocated (established,
+`gruhandles.c`).
+
+## Control block
+
+A control block is eight 64-bit words in the user segment. Field meanings are **established** (`gru_instructions.h`;
+programmer guide pp. 29-35).
+
+| Dword | Contents |
+|---|---|
+| 0 | the instruction word ([registers.md](registers.md#words)) |
+| 1 | `tri1`, a data segment byte offset of an index list, or the block copy buffer size in 64-byte lines |
+| 2 | first address |
+| 3 | element count |
+| 4 | stride in elements, or operand 1 |
+| 5 | second address, fill value, or operand 2 |
+| 6 | reserved |
+| 7 | atomic result |
+
+`tri0` (dword 0) and `tri1` are byte offsets from the start of the context's data segment. The element type is the
+log2 of the element size (programmer guide p. 10).
+
+| Instruction | Operands besides the first address (dword 2) |
+|---|---|
+| vector load, vector store | `tri0` data; count; stride |
+| indirect vector load, store | `tri0` data; `tri1` index list; count |
+| vector set | count; stride; value (dword 5) |
+| indirect vector set | `tri1` index list; count; value (dword 5) |
+| vector flush | count; stride |
+| block copy | second address is the destination; count; `tri0` and dword 1 give the data segment buffer |
+| block store | second address is the destination; count; `tri0` |
+| message queue | first address is the queue; `tri0` message; count of lines (1 or 2); element type 6 |
+| atomic, implicit operand | none |
+| atomic, explicit operand | operand 1 (dword 4), operand 2 (dword 5) |
+| masked compare exchange | count 4, element type 3; the operands are in the data segment (programmer guide p. 29) |
+
+For compare-and-swap, operand 2 is compared with memory and operand 1 is written on a match. The plain atomics return
+the old memory value in dword 7: the kernel tests it after fetch-and-clear and after compare-and-swap (established,
+`grukservices.c`). Where a registered atomic leaves its result, the layout of the masked compare exchange operands and
+the unit of an index list entry are **unknown**; the `gru(7)` man pages (not held) or a hub reference would settle them.
+
+Strided and indirect loads pack their elements into the data segment (programmer guide p. 3, established). Software
+reaches handles, control blocks and the data segment through cached mappings, writes handle fields with 16, 32 and
+64-bit stores, and flushes the cache line to push a command (established, `grufile.c`, `gruhandles.c`, `gruhandles.h`).
+
+In mapped mode an address is a virtual address that the GRU TLB translates to a UV global physical address. In unmapped
+mode, which only a context with unmapped mode enabled may use, it is a global physical address whose top two bits
+select the same spaces as the access attribute (established, `gru_instructions.h`, `grukservices.c`). The library runs
+user instructions mapped and the kernel runs its own unmapped. On success the status returns to idle.
+
+**Extended handle (CBE).** The unit keeps the running state of chiplet block *n* in extended handle *n*. Its dwords,
+from the driver's struct (established, `gruhandles.h`):
+
+| Dword | Contents |
+|---|---|
+| 0 | copy of the instruction word fields, `tri0` included |
+| 1 | `tri1` as issued (bits 21:0) and as advanced (bits 53:32) |
+| 2 | first address as advanced; reported as exception detail 0 |
+| 3 | element count as issued |
+| 4 | copy of dword 4; for a running block copy the driver reads it as a count of source cache lines |
+| 5 | second address as advanced; its low 32 bits are exception detail 1 |
+| 6 | element count as advanced (the driver's current count for block copy) |
+| 7 | [`CBE_DW7`](registers.md#words): `tri0` as advanced, exception causes, block state |
+
+The extended handle is not kept coherent: software flushes its cache line before reading it (established,
+`grukservices.c`, `grufault.c`). A context is saved as 64 bytes of each control block, 64 bytes of each extended handle
+and the data segment units, and restored the same way before the start opcode; a new context has all three zeroed
+(established, `grumain.c`). So software writes the extended handles too.
+
 ## How software uses it
 
 1. **Configure a context** through its context configuration handle: write the control block allocation map, the data
@@ -64,25 +140,55 @@ indexed by context; the context configuration handle's interrupt select field pi
    The order is: allocate, restore control blocks and data segment (or zero them for a new context), start; to
    unload, interrupt-and-wait, save, deallocate; to change a running context, interrupt, edit, start (established,
    `grumain.c`).
+   The handle's state goes mapped on allocate, active on start and interrupted on interrupt, and inactive on
+   deallocate (**inferred** from the state names and the driver's test for active).
    Control blocks allocate two at a time and data segment space in 1 KiB units (established).
-   For a user context the driver loads eight consecutive address space ids, and when it flushes an address it uses
-   the base id plus virtual address bits 62:61, so the unit presumably picks the id the same way (inferred,
-   `grutables.h`, `grutlbpurge.c`). Unknown: what selects the other four ids; a hub reference would settle it.
+   For a user context the driver loads eight consecutive address space ids, and when it flushes an address it uses the
+   base id plus virtual address bits 62:61, so the unit presumably picks the id the same way (inferred, `grutables.h`,
+   `grutlbpurge.c`). Unknown: what selects the other four ids; a hub reference would settle it. Address space id 0 marks
+   an unloaded context, and the driver hands out ids in steps of eight from 8 (established, `grufault.c`,
+   `grutables.h`).
 2. **Issue an instruction** by filling control block dwords 1 to 7 (addresses, element count, stride, operands), then a
    single ordered 64-bit store of dword 0 containing the start bit, status field set to active, opcode, extended
    opcode, element type, access attributes and the data-segment index, and a cache line flush of the block. The block's
    status field then moves from active to idle, exception or "call OS" (established).
-3. **Handle a TLB miss.** The block ends in "call OS". The kernel reads the matching TLB fault handle (missing address
-   and address space id, cause), builds a TLB entry (page frame shifted right 12, size code, global address attribute,
-   dirty bit, fill address space) and issues write-and-restart; or issues exception to fail the block. Faults reach
-   the kernel either by an interrupt from the context's TLB interrupt register or by polling the fault map; the
-   interrupt registers are `gr0_tlb_int0_config`, `gr0_tlb_int1_config`, `gr1_tlb_int0_config`, `gr1_tlb_int1_config`
-   in the UV1 to UV4 register maps. The register for core *n* is the chiplet's `int0` register plus *n* times the distance between its
-   `int0` and `int1` registers (0x40), so the 16 registers of a chiplet sit at that stride from `int0`; the maps list only the first
-   two of each chiplet (established, `grufile.c`; that the stride holds for all 16 is **inferred** from the driver). Chiplet 1's block is not at a fixed offset from chiplet 0's across generations: its `int0` register is 0x400 above chiplet 0's in UV1 and 0x600 above it in UV4 (established, the offsets in the [uv1](../uv1/registers.toml) and [uv4](../uv4/registers.toml) register files).
+3. **Handle a TLB miss.** A context reports misses in one of two ways. With the fault map bit enable clear, the block
+   ends in "call OS" and the user's wait routine calls the kernel. With it set, the unit sets the block's bit in a fault
+   map and, if TLB interrupts are enabled, interrupts; the block's status does not show the miss. The opcode "user
+   polling mode" hands a fault-map miss back to the user as "call OS" (established, `grufault.c`, `grumain.c`; the
+   status during a fault-map miss is **inferred**). The user library asks for interrupts by default (programmer guide p.
+   19). Either way the kernel reads TLB fault handle *n* for chiplet block *n* (context, missing address and address
+   space id, cause, where cause bit 1 means a write to a clean page), builds a TLB entry (page frame shifted right 12,
+   size code, global address attribute, dirty bit, fill address space) and issues write-and-restart, or exception to
+   fail the block. Write-only installs a further entry without restarting; the driver uses it to preload pages ahead of
+   a block copy. Before filling a page size the context has not used, the driver adds it to the context's page size mask
+   with interrupt, edit, start (established, `grufault.c`, `grumain.c`). The driver's comments state two hardware
+   guarantees: a set fault map bit locks the context against unloading until a fault handle opcode is issued, and a fill
+   is ignored if a TLB invalidate arrived after the miss was read (established, `grufault.c`). The interrupt registers
+   are `gr0_tlb_int0_config`, `gr0_tlb_int1_config`, `gr1_tlb_int0_config`, `gr1_tlb_int1_config` in the UV1 to UV4
+   register maps; each holds an APIC routing entry (vector, delivery mode, mask at bit 16, APIC id in bits 63:32). The
+   register for core *n* is the chiplet's `int0` register plus *n* times the distance between its `int0` and `int1`
+   registers (0x40), so the 16 registers of a chiplet sit at that stride from `int0`; the maps list only the first two
+   of each chiplet (established, `grufile.c`; that the stride holds for all 16 is **inferred** from the driver). Chiplet
+   1's block is not at a fixed offset from chiplet 0's across generations: its `int0` register is 0x400 above chiplet
+   0's in UV1 and 0x600 above it in UV4 (established, the offsets in the [uv1](../uv1/registers.toml) and
+   [uv4](../uv4/registers.toml) register files).
 4. **Flush the GRU TLB** when a mapping changes by writing the TLB global handle (address, mask, address space id,
    page size, page count minus one, context bitmap) with the invalidate opcode and polling its status (established,
-   `grutlbpurge.c`).
+   `grutlbpurge.c`). To flush everything the driver sets the global bit, address space id 0, 1024 pages and all 16
+   context bits.
+
+A block issued with the completion interrupt bit, in a context with completion interrupts and done bits enabled,
+sets its done bit and interrupts through the context's selected TLB interrupt register (**inferred**: the kernel
+context enables both, selects register 0, and one handler reads both maps; `grumain.c`, `grukservices.c`).
+
+**Bring-up.** The driver writes no GRU enable or configuration register. It reads the window base, sets up the TLB
+interrupt registers, and allocates the kernel's own context like any other (established, `grufile.c`).
+
+**Scheduling.** The execution unit time-slices the active instructions. By default it sends four NUMAlink get or put
+messages for one before moving to the next; the context's request slice selects 4, 8, 16 or all of them for values 0 to
+3 (programmer guide p. 19, established; that the library's setting reaches the context configuration handle field is
+**inferred**).
 
 ## Instruction set
 
@@ -90,8 +196,10 @@ Opcodes 0 to 15: no-op, block copy, vector load, indirect vector load, vector st
 indirect vector set, message queue, masked compare exchange, atomics with implicit operands (plain and registered),
 atomics with explicit operands (plain and registered), block store, vector flush. Extended opcodes select the atomic
 operation (fetch, clear, increment, decrement, queue check, and for the registered form decrement-update-on-zero; swap, or, and,
-xor, add, compare-swap, equality and inequality poll; masked compare exchange). Explicit-operand value 0x0c is named compare-add
-but commented as a queue check, and no driver file read issues it, so its meaning is **unknown**; a hub reference would settle it. Element types are byte, 2, 4, 8 bytes and a 64-byte line
+xor, add, compare-swap, equality and inequality poll; masked compare exchange). Explicit-operand value 0x0c is named compare-add,
+but the driver comment and the programmer guide (p. 29) both call it a queue check of operand 1 times 64 bytes. No
+software read issues it, so what it returns is **unknown**, as is what the queue checks 0x0d and 0x0e return; a hub
+reference would settle it. Element types are byte, 2, 4, 8 bytes and a 64-byte line
 (types 4, 5 and 7 are not defined in the driver). All values are in the constants of the register map.
 
 Exception causes in the extended control block are bit masks (listed in the CBE word). The driver retries an exception
@@ -108,7 +216,10 @@ Everything here is established from the kernel services in `grukservices.c` and 
   header included), sets *n* = *b* - 2, and starts it with head 2 and limit *n*/2 + 1, so a send uses the first half of the queue. When a send reports the
   limit reached, software moves the head word to the other half (head *n*/2 + 1, limit *n*, or back) with a compare and
   swap on this word, guarded by two software flags. The driver reads the old head and limit back from the control block's
-  atomic result value, so the unit returns the head word it fetched (inferred from the driver's use).
+  atomic result value, so the unit returns the head word it fetched (inferred from the driver's use). The programmer
+  guide's sample trace (p. 22) shows a refused send with head and limit both 15, so the limit is reported once the head
+  reaches it. A two-line send with one line left is refused the same way, and a refused send leaves the head where it was
+  (**inferred** from how the kernel fills the last line with a no-op and then swaps the head).
 - **Send.** The control block carries the queue address in its first address field and the line count (1 or 2) in its
   element count; the source is the data segment. The unit advances the head by the line count and stores the lines at
   the old head (inferred from how the driver recovers: it rewrites the lines at the old head by hand after a failed
@@ -120,27 +231,49 @@ Everything here is established from the kernel services in `grukservices.c` and 
 - **Message layout (software, not hardware).** Byte 0 of each message is a present flag (0 empty, 1 full, 2 no-op), byte 1
   the flag for the second line of a two-line message, byte 2 the line count. The sender sets the flags and the receiver
   clears them. Software sends at most two lines. The head word is the only field the hardware is known to read or write.
-- **Not settled.** Where the unit gets the receive interrupt's destination (the driver keeps the target pnode, vector and apic id in a
-  software descriptor only and writes none of them into the queue header), whether the unit raises that interrupt for every message or only some, the order of the head
-  update and the line stores, and what a failed put leaves behind. The driver comment says one line of a two-line message
-  may already be written, and the driver clears both present flags before retrying.
+- **Receive interrupt.** The send instruction carries no destination. The queue's owner asks firmware (a BIOS call on
+  x86, SAL on ia64) for a *watchlist* over the queue's global address, sized as a power of two. It gets back the offset
+  of an interrupt register on its blade and writes an APIC routing entry there; a queue operation on that memory then
+  interrupts (established, `drivers/misc/sgi-xp/xpc_uv.c` and `arch/x86/platform/uv/bios_uv.c` at v5.3). The kernel's
+  queue descriptor also records a node, vector and APIC id, and only tests the vector for non-zero.
+- **Not settled.** Which hub registers implement a watchlist, whether every message raises the interrupt, the order of
+  the head update and the line stores, and what a failed put leaves behind. The driver comment says one line of a
+  two-line message may already be written, and the driver clears both present flags before retrying. A hub reference
+  would settle these.
+
+## Errata and workarounds
+
+The programmer guide's library carries workarounds for the first GRU revision, "GRU 1.0" (established, pp. 32-34):
+
+- A block copy's data segment buffer (`tri0` plus 64 bytes per line) must end below 8 KiB, and be at most 128 lines.
+- Atomic instructions, implicit or explicit, set the element count to 1.
+- The message queue send is replaced by an out-of-line routine.
+
+The same guide's driver option list (p. 23) names further workarounds for a 4 KiB data segment allocation unit,
+implicit abort, the TLB and the message queue; none is in the v5.3 driver, and the faults behind all of these are
+**unknown** (an SGI hub errata sheet would settle them). The v5.3 driver itself retries the exception causes listed
+under [instruction set](#instruction-set), resends a refused put by hand, and flushes extended handles around use.
 
 ## Unknown
 
-Everything about how the engine behaves beyond what the driver does: TLB size and replacement, ordering rules between
-blocks, the message queue points listed under "Not settled" above, and reset state of every
-handle. A UV hub reference would settle them; so would a trace of a UV system (needs the owner's approval). See
-[questions/uv-open.md](../../questions/uv-open.md).
+A UV hub reference would settle all of these; a trace of a UV system (needs the owner's approval) would settle most.
+
+- TLB size, associativity and replacement.
+- Ordering between blocks, and the message queue points under "Not settled" above.
+- Reset state of every handle and register.
+- What a registered atomic, a queue check and the masked compare exchange read and write in the data segment.
+
+See [questions/uv-open.md](../../questions/uv-open.md).
 
 ## Behaviour checklist
 
 | Section | Answer |
 |---|---|
 | register map | [Handle, instruction and constant words](registers.md#words); the interrupt configuration registers `gr0_tlb_int*_config` and `gr1_tlb_int*_config` are in the hub maps [uv1](../uv1/registers.md#registers) to [uv4](../uv4/registers.md#registers) |
-| reset values | Unknown: reset state of every handle and register (listed in [Unknown](#unknown)); would be settled by a UV hub reference (none held; administration guides 007-5629-005 and 007-5636-006 searched 2026-12-13) or a trace of a UV system |
-| bring-up sequence | [How software uses it](#how-software-uses-it) step 1 (configure and allocate a context) and [what the driver supports](#what-the-driver-supports) |
-| interrupts | [How software uses it](#how-software-uses-it) step 3 (TLB fault interrupt registers, or polling the fault map) |
-| DMA and descriptor formats | [Layout of one chiplet](#layout-of-one-chiplet-128-mib) (handles and control blocks) and [instruction set](#instruction-set) |
+| reset values | Unknown: reset state of every handle and register (listed in [Unknown](#unknown)); would be settled by a UV hub reference (none held; administration guides 007-5629-005 and 007-5636-006 and the programmer guide searched) or a trace of a UV system |
+| bring-up sequence | [How software uses it](#how-software-uses-it): no global enable; step 1 configures and allocates a context |
+| interrupts | [How software uses it](#how-software-uses-it) step 3 and the completion interrupt after step 4; the [message queue](#message-queue) receive interrupt |
+| DMA and descriptor formats | [Layout of one chiplet](#layout-of-one-chiplet-128-mib), [control block](#control-block) and [instruction set](#instruction-set) |
 | byte order | [How software uses it](#how-software-uses-it): control blocks are 64-bit words written by a little-endian x86-64 CPU; hub-side interpretation of sub-word operands is Unknown, would be settled by a UV hub reference (not held) |
 | error behaviour | [Instruction set](#instruction-set): exception causes and the retry group; the block status moves to exception or call-OS |
 | timing and ordering | [How software uses it](#how-software-uses-it) step 2 (one ordered 64-bit store, memory barrier, cache line flush of the block) and step 1 (poll the handle status) |
@@ -148,11 +281,32 @@ handle. A UV hub reference would settle them; so would a trace of a UV system (n
 | software expectations | [How software uses it](#how-software-uses-it) and [instruction set](#instruction-set) |
 | pixel formats and arithmetic | Not applicable: the GRU does loads, stores, block copies and atomics on memory and interprets no pixels |
 | algorithms | [Instruction set](#instruction-set): the atomic operations and their extended opcodes, and the TLB entry construction in [how software uses it](#how-software-uses-it) step 3 |
-| errata and driver workarounds | Unknown: the driver names no erratum or hardware workaround (a search of the sgi-gru files for workaround, erratum and bug words finds only kernel assertions); would be settled by a hub errata sheet (none held) |
+| errata and driver workarounds | [Errata and workarounds](#errata-and-workarounds); the underlying faults are Unknown, would be settled by a hub errata sheet (none held) |
 | board wiring | Not applicable: the GRU is inside the hub; its interrupts are hub APIC messages set by the `gr*_tlb_int*_config` registers, with no board-level pin |
 
 Checklist: complete
 
 ## Cold read
 
-Last read at 2968f71f4f19 on 2026-12-24: 9 gaps fixed, 14 hardware-only, 0 model approximations listed below.
+Last read at 0f4468e82995 on 2026-12-28, against this page, its register file and QEMU `sgi-origami` `b77f03453484`,
+which has no GRU or UV hub model: 9 gaps fixed (control block layout, extended handle layout, block numbering, the two
+miss modes, completion and message queue interrupts, request slices, first-revision workarounds, cached access and
+element packing), 8 hardware-only, 0 model approximations. Three software facts have no held source.
+
+Hardware-only:
+
+- Reset state of every handle and register.
+- What the hub decodes beyond the window the driver checks, and in the unmapped part of a segment slot.
+- TLB size, associativity and replacement, and what selects the second four address space ids.
+- Ordering between blocks, the order of the head update and line stores, what a failed put leaves, and whether every
+  message interrupts.
+- Which hub registers implement a watchlist.
+- What the queue check atomics return.
+- Operand bits above the data segment, the `delresp` bit's effect, and the hub's handling of sub-word operands.
+- The faults behind the workarounds, and what UV3 and later do differently.
+
+No held source (the SGI `gru(7)` man pages would settle them):
+
+- Where a registered atomic leaves its result.
+- The data segment layout of the masked compare exchange operands.
+- The unit of an index list entry.

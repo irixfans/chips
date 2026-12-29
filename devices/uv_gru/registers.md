@@ -1,7 +1,7 @@
 <!-- generated from devices/uv_gru/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 70fa64b4a99a55e0d004c55f633bc2ffcff253222d4477a1871e341c026ed0c2 -->
+<!-- input sha256 b9a9ee3159228bd35272b12ac317f556689360a4d38d71740bf8d6f17967952e -->
 
 # UV global reference unit (GRU): chiplet memory map, handles and instruction word
 
@@ -70,7 +70,7 @@ Context configuration handle, dword 0: allocates control blocks and data segment
 | 11 | `tfm_fault_bit_enable` | inferred |  | Linux v5.3 SGI GRU driver (GPL): handle, instruction and architecture headers | Set TLB fault map fault bits: on for both the poll and the interrupt fault modes. |
 | 10 | `tlb_int_enable` | inferred |  | Linux v5.3 SGI GRU driver (GPL): handle, instruction and architecture headers | Set when the user asks for TLB faults by interrupt. |
 | 9 | `cb_int_enable` | inferred |  | Linux v5.3 SGI GRU driver (GPL): handle, instruction and architecture headers | Set only for the kernel context; taken to enable the completion interrupt of its control blocks. |
-| 8:7 | `req_slice` | inferred |  | Linux v5.3 SGI GRU driver (GPL): handle, instruction and architecture headers | The chosen request slice, 0 to 3. What a slice is in the hardware is unknown; a hub reference would settle it. |
+| 8:7 | `req_slice` | inferred |  | Linux v5.3 SGI GRU driver (GPL): handle, instruction and architecture headers | How many NUMAlink get or put messages the execution unit sends for one instruction before switching to the next: 0 is 4, 1 is 8, 2 is 16, 3 does not slice; 4 when no slice is chosen (SGI 007-5668-005 p. 19). |
 | 6 | `req_slice_set_enable` | inferred |  | Linux v5.3 SGI GRU driver (GPL): handle, instruction and architecture headers | Set when a user has chosen a request slice for the context. |
 | 5 | `unmap_enable` | inferred |  | Linux v5.3 SGI GRU driver (GPL): handle, instruction and architecture headers | Set by the driver only for the kernel context, whose instructions use unmapped mode; taken to permit that mode. |
 | 4:2 | `opc` | inferred |  | Linux v5.3 SGI GRU driver (GPL): handle, instruction and architecture headers | CCHOP opcode. |
@@ -177,7 +177,7 @@ TLB global handle, dword 3: address mask and the count of pages to purge.
 | `EOP_ERR_XOR` | 0x3 | established | Linux v5.3 SGI GRU driver (GPL): handle, instruction and architecture headers | GAMERR extended opcode: logical XOR with memory. |
 | `EOP_ER_ADD` | 0x4 | established | Linux v5.3 SGI GRU driver (GPL): handle, instruction and architecture headers | GAMER extended opcode: add the value to memory. |
 | `EOP_ER_AND` | 0x2 | established | Linux v5.3 SGI GRU driver (GPL): handle, instruction and architecture headers | GAMER extended opcode: logical AND with memory. |
-| `EOP_ER_CADD` | 0xc | established | Linux v5.3 SGI GRU driver (GPL): handle, instruction and architecture headers | GAMER extended opcode: the name reads compare-add but the driver comment says queue check of operand 1 times 64 bytes; the two disagree and no driver file read issues it; unknown, a hub reference would settle it. |
+| `EOP_ER_CADD` | 0xc | established | Linux v5.3 SGI GRU driver (GPL): handle, instruction and architecture headers | GAMER extended opcode: queue check of operand 1 times 64 bytes (driver comment and SGI 007-5668-005 p. 29), though the name reads compare-add. No software read issues it and what it returns is unknown; a hub reference would settle it. |
 | `EOP_ER_CSWAP` | 0x8 | established | Linux v5.3 SGI GRU driver (GPL): handle, instruction and architecture headers | GAMER extended opcode: compare with operand 2, write operand 1 on a match. |
 | `EOP_ER_OR` | 0x1 | established | Linux v5.3 SGI GRU driver (GPL): handle, instruction and architecture headers | GAMER extended opcode: logical OR with memory. |
 | `EOP_ER_SWAP` | 0x0 | established | Linux v5.3 SGI GRU driver (GPL): handle, instruction and architecture headers | GAMER extended opcode: exchange the argument and memory. |
@@ -193,7 +193,7 @@ TLB global handle, dword 3: address mask and the count of pages to purge.
 | `EOP_IR_INC` | 0x5 | established | Linux v5.3 SGI GRU driver (GPL): handle, instruction and architecture headers | GAMIR extended opcode: fetch and increment. |
 | `EOP_IR_QCHK1` | 0xd | established | Linux v5.3 SGI GRU driver (GPL): handle, instruction and architecture headers | GAMIR extended opcode: queue check, 64-byte message. |
 | `EOP_IR_QCHK2` | 0xe | established | Linux v5.3 SGI GRU driver (GPL): handle, instruction and architecture headers | GAMIR extended opcode: queue check, 128-byte message. |
-| `EOP_XR_CSWAP` | 0xb | established | Linux v5.3 SGI GRU driver (GPL): handle, instruction and architecture headers | GAMXR extended opcode: masked compare exchange. |
+| `EOP_XR_CSWAP` | 0xb | established | Linux v5.3 SGI GRU driver (GPL): handle, instruction and architecture headers | GAMXR extended opcode: masked compare exchange; its operands are in the data segment (SGI 007-5668-005 p. 29). |
 | `GAA_MMIO` | 0x1 | established | Linux v5.3 SGI GRU driver (GPL): handle, instruction and architecture headers | TLB entry global address attribute: MMIO. |
 | `GAA_NCRAM` | 0x2 | established | Linux v5.3 SGI GRU driver (GPL): handle, instruction and architecture headers | TLB entry global address attribute: noncoherent RAM. |
 | `GAA_RAM` | 0x0 | established | Linux v5.3 SGI GRU driver (GPL): handle, instruction and architecture headers | TLB entry global address attribute: RAM. |

@@ -2,7 +2,7 @@
 <!-- generated from devices/uv_gru/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 70fa64b4a99a55e0d004c55f633bc2ffcff253222d4477a1871e341c026ed0c2 -->
+<!-- input sha256 b9a9ee3159228bd35272b12ac317f556689360a4d38d71740bf8d6f17967952e -->
 <genxml unit="uv_gru" prefix="UV_GRU" title="UV global reference unit (GRU): chiplet memory map, handles and instruction word">
   <doc>The GRU is reached through memory-mapped handles, not a flat register file. Constants are the driver's layout numbers. Words are the handle and control-block dwords; positions come from the driver's bitfield structs read least-significant first within each 64-bit dword, which the driver's own comments and shift macros confirm for the control-block word and are otherwise inferred from the declared field order and widths under the x86-64 and ia64 ABIs. Role text paraphrases the driver and is inferred.</doc>
   <struct name="CBE_DW7" size="8" grade="inferred">
