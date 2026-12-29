@@ -1,7 +1,7 @@
 # Origin 2000 network router (CrayLink)
 
-Also called: the Origin 2000 CrayLink router, `ROUTER-IR1`, the Origin 2000 and Onyx2 module router, router board
-`030-0841`.
+Also called: the Origin 2000 CrayLink router, Spider, the SN0 or IP27 router, `ROUTER-IR1`, the Origin 2000 and
+Onyx2 module router, the R1 and R2 routers, router board `030-0841`. The Origin 3000 router is a different chip.
 
 The router chip is a six-port CrayLink switch (the part SGI's paper calls Spider) that joins the Hubs of an Origin 2000 or
 Onyx2 module and, through cables, other modules. Its register offsets and widths are
@@ -9,7 +9,7 @@ in [devices/router_origin2000/registers.md](registers.md), generated from
 [devices/router_origin2000/registers.toml](registers.toml). Field layouts and reset
 values are not in any public source. The reset values the IRIX PROM's register table gives (a firmware table, established, not a hardware read) are in [register-map.md](register-map.md); `registers.md` lists none because its census has no reset source. The three names in `registers.toml`'s alias list (port histogram, port parameters, port reset mask) are per-port registers at `+0x10`, `+0x0` and `+0x18` of each port block; the census table keys them by the same offsets as the global registers, so it carries no separate per-port rows, and the one-wire master is the `0x38` row. The layouts the IRIX software uses are in
 [register-map.md](register-map.md), which also has the routing-table encoding, the fences, the PROM's access
-sequence and the board record. The link layer is
+sequence and the one-wire register that reads the board record. The link layer is
 in [the crosstalk link page](../crosstalk/README.md), which covers the 128-bit micropacket and its
 LLP rows for the router network.
 
@@ -32,20 +32,36 @@ chips vocabulary: established, inferred, unknown. **Established** are as in [AGE
 | Each port keeps linked lists, one per output port per virtual channel, so a blocked head does not hold up traffic for other outputs. | established | Galles 1997 |
 | Ordinary age runs 0 to 239. Ages 240 to 255 are sixteen high-priority levels. Age advances at a programmable rate and the arbiter favours the oldest traffic. | established | Galles 1997 |
 | A tail-timeout timer fabricates a tail and flags an error when a channel stalls mid-message. A deadlock timer resets a port that stays full with no progress. | established | Galles 1997 |
-| Routing is adaptive: messages for one destination may take different paths. | unknown | 007-3439-002, printed p. 80 (PDF p. 94) |
-| Routing is static: software programs tables that fix one path per pair of endpoints, and may reprogram them. | unknown | Galles 1997, printed p. 36 (PDF p. 3) |
-| The paper says the direction names the exit port. How a table entry encodes that direction is not settled by any public source. The IRIX PROM and kernel write a turn count relative to the entry port (exit port minus entry port, modulo 6), which resolves to the exit port the paper names ([register-map.md](register-map.md#routing-table-entry-encoding-and-lookup)). | unknown for the chip; established for what firmware writes | Galles 1997; IRIX PROM and kernel |
+| Routes are fixed by the tables that software programs, and software may reprogram them. An entry holds one direction per exit port, so the tables offer no alternative path. | inferred | Galles 1997, printed p. 36 (PDF p. 3); 007-3439-002, printed p. 83 (PDF p. 97), "Routing Table"; the entry format in [register-map.md](register-map.md#routing-tables-block-7) |
+| A header whose congestion-control low bit is set may adapt between two virtual channels, taking the least-used one at each port, so such messages can arrive out of order. | established | Galles 1997, printed p. 36 |
+| A table entry is looked up one hop ahead, and an exit can depend on the port a message came in on as well as on its destination. | established | Galles 1997, printed pp. 36, 38 and 39 |
+| The paper says the direction names the exit port. The IRIX PROM and kernel write a turn count relative to the entry port (exit port minus entry port, modulo 6), which resolves to the exit port the paper names ([register-map.md](register-map.md#routing-table-entry-encoding-and-lookup)). That the chip applies it this way is read from what firmware writes. | inferred for the chip; established for what firmware writes | Galles 1997; IRIX PROM and kernel |
+| A vector-routed message names each exit port in turn, and the response follows the reverse path. | established | IP27 PROM manual section 6.1, p. 6-2 |
 
-The two routing rows conflict. The paper's header prose adds that the low bit of the congestion-control field lets a
-message adapt between two virtual channels, choosing the least-used one at each port, and that this can deliver messages
-out of order (Galles 1997, printed p. 36). That is adaptivity among channels on a table-fixed path; inferred, not stated by
-any source, to be what the manual's "different paths" refers to. Settling the conflict needs a Router register document,
-or a console observation of two messages to one destination taking different paths.
+007-3439-002 also lists "adaptive routing", different paths for messages to one destination (printed p. 80, PDF p. 94).
+Its own routing-table section and the designer's paper both say the tables are static. The bullet fits the
+virtual-channel adaptation above or software reloading the tables; which was meant is not stated.
 
-The 23-bit routing and control field above is not in doubt. Separately, the paper's header figure (Figure 4) labels a
-42-bit data field beside those fields, while the prose says all remaining header bits function as data. How many data
-bits a header micropacket carries is unknown: no held source reconciles the figure with the prose. A message-layer
-description of the header micropacket (a Router register document or the Hub network-interface message format) would settle it.
+The paper's header figure (Figure 4) labels a 42-bit data field beside the 23 routing and control bits, and the prose
+says all the header's other bits are data. The prose is taken: 105 data bits of the 128 (inferred by subtraction; the
+figure's first row adds to 65, so its 42 is not a count of one 64-bit half). No software here reads or writes them.
+
+## Links, errors and administration
+
+| Fact | Grade | Source |
+|---|---|---|
+| At reset the two ends of a link negotiate, on a narrow width, the widest port width they share. A damaged 20-bit link can run on its lower 10 bits at half rate. | established | Galles 1997, printed p. 35 |
+| A port that retries one packet several times without success is shut down and takes no more data until software has read the error state and reset the link. | established | Galles 1997, printed p. 38 |
+| The administration block holds the aging and cut-through controls, table access, error and performance state, port protection and shutdown, and scratch registers with a value exchange. | established | Galles 1997, printed p. 38 |
+| The exchange stores the new value only if the register holds zero, and returns the old value either way. | established | IRIX 6.5.7 PROM vector library |
+| Two extra wires per port distribute a clock through the network; a control register picks the source port. This is the global clock select field of the global parameters. | established for the clock network, inferred for the field | Galles 1997, printed p. 38; [register-map.md](register-map.md#chip-wide-registers-block-0) |
+| The Router has no interrupt to a processor: its register table has no interrupt enable, mask or pending field, and IRIX finds its errors by polling every 2 seconds. A Hub's network-interface error interrupt covers only the Hub's end of a link. | inferred | IRIX 6.5.7 router register table and kernel |
+
+Driver workarounds, all from IRIX 6.5.7: routers can drop vector requests or responses under heavy vector traffic, so
+software retries; the kernel turns crossbar bypass off while it polls a router, to avoid a router bug that link errors
+make worse, leaves it off when it sees excessive errors, when a MetaRouter is present or when a tunable says so; and a
+non-debug kernel lets `linkstat` select only the utilisation histogram. The PROM's power-fail link-width workaround is
+in [Router parameters](../router/behaviour.md#parameters).
 
 ## Sources
 
@@ -71,15 +87,19 @@ The thesis defines a bypass as a received micropacket that finds its queue empty
 its crossbar output uncontended. These definitions are established by the thesis.
 
 The thesis does not say which event samples message age or DAMQ occupancy, and no other held source does: the IRIX
-kernel header only marks selectors 0 and 2 as experimental and the kernel uses selector 1. Those two selectors have
-defined buckets but no known sampling event, so their progression is unknown. A Router register document, or a read of
-a live router's histogram under each selector with a known traffic pattern, would settle it.
+kernel header marks selectors 0 and 2 as experimental, the kernel selects 1, and only a debug kernel accepts the others.
+Those two selectors have defined buckets but an unknown sampling event. A Router register document, or a read of a live
+router's histogram under each selector with known traffic, would settle it.
+
+The thesis says that when any bucket overflows all four are divided by two. Software only ever writes zero to the
+register, and uses the buckets as ratios against bucket 3, so it depends on neither the rounding nor the effect of a
+nonzero write; both are unknown.
 
 ## Boards
 
 | Fact | Grade | Source |
 |---|---|---|
-| Part `030-0841-002` is a Router board ("PCA Origin 2000 Router 8P" in the catalogue); IP27 is the machine it is used with by inference from the catalogue's "for use with IP31" note on the next part. The chip has six ports (Galles 1997; the register map has six port blocks), so "8P" is not a port count. What it abbreviates is unknown: the catalogue does not define it, and a later hardware guide only calls the IP31-capable `030-0841-003` board an "8P12 router" (HMQ-380-C, "IP31 Compatibility with IP27 Boards"). A catalogue legend or board data sheet would settle it. | established for the part and name, unknown for "8P" | SGI parts catalogue HMM-408-B, p. 29; Origin 2000 hardware guide HMQ-380-C |
+| Part `030-0841-002` is a Router board ("PCA Origin 2000 Router 8P" in the catalogue); IP27 is the machine it is used with by inference from the catalogue's "for use with IP31" note on the next part. The chip has six ports (Galles 1997; the register map has six port blocks), so "8P" is not a port count. The "8P" marks it as the router of the eight-processor module: the same catalogue page lists the MetaRouter board as "Router 128P", the module midplane is "8P12", and a later guide calls `030-0841-003` an "8P12 router" (HMQ-380-C, "IP31 Compatibility with IP27 Boards"). | established for the part and name, inferred for "8P" | SGI parts catalogue HMM-408-B, p. 29 and its midplane entry 013-1547-003; Origin 2000 hardware guide HMQ-380-C |
 | Part `030-0841-003` is the later Router board specified for IP31 machines. | established | SGI parts catalogue HMM-408-B, p. 29 |
 | The board's one-wire record name is `ROUTER-IR1`. `hinv -m` prints the hyphen on `030-0841-002`. One capture shows revision G. | established | one `hinv -m` capture of an IP31 Origin 2000 with two `030-0841-002` Routers, comp.sys.sgi.hardware, 4 December 2001 |
 | On `030-0841-003` the record reads `ROUTER_IR1`, revisions B, C or D, group `0xff`, capability `0xffffffff`, variety `0xff`. | established | three public rack captures: Origin 2400 (posted 2007-11-08 and 2016-11-20) and Onyx2 (posted 2007-12-03) |
@@ -87,16 +107,48 @@ a live router's histogram under each selector with a known traffic pattern, woul
 The board's one-wire part holds the fixed-offset board record. IRIX lists it at
 `/hw/module/M/slot/rN/router`.
 
+## Module wiring
+
+A module has two router slots, R1 and R2, and four node slots, N1 to N4. Ports 1 to 6 carry the labels A to F. Ports
+4 to 6 run inside the midplane, ports 1 to 3 are the external cable connectors (established, IP27 PROM manual section
+6.2 and p. 6-1). With two routers (established, Table 6-1, p. 6-3, whose routes fix the ports):
+
+| Router | Port 4 | Port 5 | Port 6 |
+|---|---|---|---|
+| R1 | N2 | N1 | R2 |
+| R2 | N4 | N3 | R1 |
+
+Nothing is on either router's ports 1 to 3 in a single module. With one router and a Star Router, which has no router
+chip, R1 reaches N1 on port 5, N2 on port 4 and N3 on port 6, and N4 by a cable from port 3 to the Star Router
+(established, Table 6-2, p. 6-4). Cabling between modules is the installer's choice and software discovers it.
+
+The four chip-input pins in status bits 11:8 give the slot: 15 for R1 and 14 for R2
+(inferred, [register-map.md](register-map.md#chip-wide-registers-block-0)).
+
 ## What is unknown
 
-- Whether routing is adaptive or static (see above).
-- How many data bits a header micropacket carries (the paper's figure labels 42, its prose says all bits beyond the 23
-  routing bits; see above). The 23-bit routing and control field itself is established.
-- Which event samples message age and DAMQ occupancy for the histogram selectors 0 and 2.
-- Which external Router ports a specific four-node module uses. Internal ports and the
-  Hub and BaseIO widgets are fixed. External cables and optional I/O need a published
-  installation procedure, public schematics, or a firmware inventory from a known
-  enclosure and board revision.
+None of these is used by the PROM or IRIX paths read, unless the line says so. A Router register specification would
+settle any of them; the other route named is a capture on a real module.
+
+- What the chip holds in its routing tables after reset (the PROM writes every entry), and what clearing the
+  meta-identifier-valid bit does (the PROM only sets it). A read of both after reset, and a routed access with the bit
+  clear.
+- The reply-source field of a Router's vector reply. No successful completion reads it. A captured vector status.
+- The answer to a vector access at an unmapped register address, and which inputs latch the bad-direction bit (the
+  kernel prints it as a bad vector). Captured vector status and Router status after each.
+- How long a link reset and self-test take to report ready. Software waits 100 microseconds and budgets 1250 for a
+  link reset, and polls the self-test ready bit without limit. Timing on a real router.
+- Whether an unconnected port reads reset-failed set after a link reset (inferred that it does; the kernel masks its
+  checks to ports that were up). A status read with an empty connector.
+- Whether reset permits and per-port masks apply to a software link reset, which way round a per-port mask reads (the
+  firmware writes are symmetric; [fences](register-map.md#reset-fences-protection-configuration-and-the-per-port-reset-masks)),
+  and whether a link reset or a neighbour's self-test disturbs the error counters. A partition reset observed from both
+  sides.
+- What samples the age and DAMQ histograms, how halving rounds, what a nonzero histogram write does, and whether the
+  utilisation timebase runs on a down link. Histogram reads under known traffic.
+- The self-test's expected signature. The PROM prints it and compares nothing. A run on a good router.
+- The one-wire master with unequal divider phases (software always writes equal ones), and which add-only memory part
+  is fitted (software takes the family from the part). The family code read from a board.
 
 ## Behaviour checklist
 
@@ -108,41 +160,31 @@ This page holds board facts and the public message-layer facts. Register behavio
 | register map | [registers.md](registers.md#registers) and [register-map.md](register-map.md#register-map) |
 | reset values | [Router reset state](../router/behaviour.md#reset-state) |
 | bring-up sequence | [Router bring-up](../router/behaviour.md#bring-up-as-the-prom-performs-it) |
-| interrupts | Unknown: whether the router has an interrupt or error pin toward a Hub; no held software reads one and polling is all that is seen ([Link state](../router/behaviour.md#link-state)); would be settled by an SGI router specification or a capture of a router port error with no poll in flight |
+| interrupts | None toward a processor (inferred, [Links, errors and administration](#links-errors-and-administration)); errors are polled |
 | DMA and descriptor formats | Not applicable: messages are one header micropacket and zero or more data micropackets ([Ports, routing and messages](#ports-routing-and-messages)); there are no descriptors or DMA engine |
 | byte order | [Router revision, byte order and wiring](../router/behaviour.md#revision-byte-order-and-wiring) |
-| error behaviour | [Router errors and counters](../router/behaviour.md#errors-and-counters) and the tail-timeout and deadlock timers in [Ports, routing and messages](#ports-routing-and-messages) |
+| error behaviour | [Links, errors and administration](#links-errors-and-administration), [Router errors and counters](../router/behaviour.md#errors-and-counters) and the tail-timeout and deadlock timers in [Ports, routing and messages](#ports-routing-and-messages) |
 | timing and ordering | [Ports, routing and messages](#ports-routing-and-messages) (ages, virtual channels, credits) and [Histogram selectors](#histogram-selectors) |
 | revision differences | [Boards](#boards) (the 002 and 003 board records) and [the production chip revision](register-map.md#register-map) |
 | software expectations | [Programming sequence as the PROM performs it](register-map.md#programming-sequence-as-the-prom-performs-it) and [Router bring-up](../router/behaviour.md#bring-up-as-the-prom-performs-it) |
 | pixel formats and arithmetic | Not applicable: the router carries packets, never pixel data |
 | algorithms | [Histogram selectors](#histogram-selectors) and [Routing-table entries and lookup](../router/behaviour.md#routing-table-entries-and-lookup) |
-| errata and driver workarounds | [Router parameters](../router/behaviour.md#parameters) (the PROM's power-fail workaround) |
-| board wiring | [Boards](#boards) |
+| errata and driver workarounds | [Links, errors and administration](#links-errors-and-administration) and [Router parameters](../router/behaviour.md#parameters) |
+| board wiring | [Module wiring](#module-wiring) and [Boards](#boards) |
 
 Checklist: complete
 
 ## Cold read
 
-Last read at 2968f71f4f19 on 2026-12-24: 2 gaps fixed, 3 hardware-only, 20 model approximations listed below.
+Last read at f8f2591004f0 on 2026-12-28, against this page, the pages it links and QEMU `sgi-origami` 0530deaf1b40
+(`hw/misc/sgi-router.c` and the Router manual page). Closed in this pass: static against adaptive routing, the
+header's data bits, the exchange condition, the interrupt question, the module's port wiring, what "8P" means and the
+IRIX workarounds. Nothing an implementer needs is left to read out of software.
 
-- Routing is static: the model forwards only by guest-written tables; adaptive routing is not modelled (page: unknown).
-- Revision field reads 1 in the status register; production Routers report 2 (page: established).
-- Force-local and meta-identifier-valid both clear: the model refuses every lookup (page: meta-valid effect unknown).
-- Unwritten routing-table entries read as zero and refuse lookups; the chip's reset contents are unknown (page: undefined).
-- Reply-source field is always zero; the chip's value is unknown (page: unknown).
-- Exchange is modelled as conditional on scratch 1 holding zero; the page leaves conditional or unconditional open.
-- A link reset completes at once with no timing; the real duration is unknown (page: unknown).
-- An unconnected port after a link reset reads reset-failed set; the page leaves which reading holds open.
-- A forced eight-bit bit takes effect only at the next link reset (page: timing unknown).
-- Reset permits and port reset masks are stored but never consulted (page: whether fences apply to link resets is unknown).
-- Retry and sequence counters never move, so the retry-limit shutdown never happens; a link reset changes no counter (page: unknown).
-- Histogram bucket 3 keeps ticking while a link is down (page: unknown).
-- Histogram buckets 0 to 2 never count, and selectors 0 and 2 are refused (page: sampling event unknown).
-- Histogram halving on overflow is all four buckets at once; zero clears all, a nonzero write clears its set bits (page: rounding, order and write rules unknown).
-- The bad-direction bit is never latched; vector nybbles 0 or above 6 and directions 6 to 15 are refused with no answer (page: triggers unknown).
-- A vector to an unmapped address gets no answer (page: response unknown).
-- No interrupt line to the Hub; error state is seen only by polling (page: interrupt pin unknown).
-- One-wire accepts only equal divider phases at 44, 47 or 49 and four standard slots; the family byte is 0x0b (page: unequal phases unverified, family byte not stated).
-- BIST ready reads 1 as soon as reset ends; the delay is unknown (page: unknown).
-- Ages, virtual channels, credits and DAMQ are not modelled; a message is forwarded at once (page: the timing facts are established but unmodelled).
+Where the model differs from what is known here, the page is the reference: the status register's revision field reads 1
+in the model and 2 on production Routers, and the model has no virtual channels, age, credits or queues. Where the model
+had to choose without an answer (a clear meta-identifier-valid bit, unwritten tables, the reply-source field, link reset
+and self-test timing, unconnected ports, fences on a link reset, error counters, histogram corners, refused vectors and
+the one-wire master's unused settings), no shipped software read here depends on the choice.
+
+Hardware-only gaps are the list in [What is unknown](#what-is-unknown).
