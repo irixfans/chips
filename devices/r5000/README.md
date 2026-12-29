@@ -2,9 +2,9 @@
 
 This page covers the MIPS R5000 processor line as the NEC VR5000 and VR5000A user's manual and the MIPS overview describe it: the identity words, the reset entries, the Config, Status, PageMask, LLAddr and FCR31 fields, the caches and their CACHE operations, and what is unknown. The constants are in [devices/r5000_identity/registers.toml](../r5000_identity/registers.toml) and [devices/r5000_cp0/registers.toml](../r5000_cp0/registers.toml), generated to [devices/r5000_identity/registers.md](../r5000_identity/registers.md) and [devices/r5000_cp0/registers.md](../r5000_cp0/registers.md).
 
-Also searched as: R5000, VR5000, VR5000A, uPD30500, uPD30500A, IDT79R5000, NEC VR5000, PRId implementation `0x23`, PRId `0x00002321`, FCR0 `0x00002310`, O2 R5000 180 MHz, SS and SC Config bits, boot-mode stream, ModeIn, VccOk.
+Also searched as: R5000, VR5000, VR5000A, uPD30500, uPD30500A, IDT79R5000, NEC VR5000, PRId implementation `0x23`, PRId `0x00002321`, FCR0 `0x00002310`, O2 R5000 180 MHz, SS and SC Config bits, boot-mode stream, ModeIn, VccOk, O2 R5K, CACHE operation codes, TagLo, exception vectors, XTLB refill, fused or unfused MADD.
 
-This is the processor's interface, not an SGI board's. Nothing here was read from silicon or from a running machine. The observed identity words come from one public `hinv` capture of an O2 and are graded inferred.
+This is the processor's interface; the few O2 board and software facts here link to the pages that own them. Nothing here was read from silicon or from a running machine. The observed identity words come from one public `hinv` capture of an O2 and are graded inferred.
 
 ## Sources and grades
 
@@ -61,7 +61,7 @@ The other TLB-related registers (manual printed pp. 119-125 and 140-141), establ
 | XContext (20) | not used | PTEBase 63:33, R 32:31 (virtual address bits 63:62), BadVPN2 30:4 (virtual address bits 39:13), bits 3:0 zero |
 | EntryHi (10) | VPN2 31:13, bits 12:8 zero, ASID 7:0 | R 63:62, fill 61:40, VPN2 39:13, bits 12:8 zero, ASID 7:0 |
 
-- Random also reloads to 47 when Wired is written (manual p. 125).
+- Random counts down by one as each instruction executes, between Wired and 47. It reloads to 47 when Wired is written (manual p. 125). Established.
 - Context BadVPN2 holds bits 31:13 of the failing address, loaded by hardware on a TLB refill, invalid or modified exception. PTEBase is software's.
 - BadVAddr is loaded by TLB refill, TLB invalid, TLB modified and address error exceptions, not by a bus error.
 - EntryLo C field (Table 6-6, printed p. 123): 0 cacheable non-coherent write-through, no write allocate; 1 the same with write allocate; 2 uncached; 3 cacheable non-coherent; 4 to 7 reserved.
@@ -75,6 +75,19 @@ The other TLB-related registers (manual printed pp. 119-125 and 140-141), establ
 - A soft reset or NMI changes Status by ORing in ERL, BEV and SR, which is `0x00500004`. No other Status bit changes. Bit 19 is reserved in the manual, which gives it no NMI meaning. Established.
 - A warm entry keeps Config, the general registers, HI and LO, the floating-point registers and FCR31, EPC and Cause, LLAddr, and the TLB. Established as the manual's register retention rule.
 - The reset values of Config K0 (bits 2:0) and SE (bit 12) are undefined in the manual. So are Status bits that no reset entry sets. Established as undefined. Software must write them before relying on them. The PageMask value after reset is not stated either. An emulator has to pick values for all of these, and a pick is inferred, not a hardware reset value. The manual's own reset pseudo-code (Figure 7-13, printed p. 155) lists a Config word whose fields do not fit 32 bits and do not match the Config figure, so it is not used here.
+
+## Exception vectors
+
+Reset, soft reset and NMI always go to `0xffffffffbfc00000`. Every other exception adds an offset to a base picked by Status BEV (manual Tables 7-10 and 7-11, printed pp. 157-158). Established.
+
+| Exception | Offset |
+|---|---|
+| TLB refill, EXL = 0 | `0x000` |
+| XTLB refill (64-bit address space), EXL = 0 | `0x080` |
+| Cache Error | `0x100` |
+| All others | `0x180` |
+
+The base is `0xffffffff80000000` with BEV clear and `0xffffffffbfc00200` with BEV set. Cache Error with BEV clear uses `0xffffffffa0000000` instead, so it runs uncached. The refill vector is picked by the address space of the missing address and that space's extended-addressing bit (UX, SX or KX), not by the current mode.
 
 ## Config
 
@@ -114,6 +127,8 @@ The manual's Config fields, with bits and meaning. Each field is in [devices/r50
 - The manual does not say what XX clear does to the integer MIPS IV instructions (MOVN, MOVZ, MOVF, MOVT). The NEC instruction manual lists Reserved Instruction among their exceptions (MOVN, printed p. 135), which is the plain reading of a refusal (inferred). A user-mode MOVN with XX clear, run on a part, would settle it.
 - IM1 and IM0 are the software interrupts. IM7 to IM2 are the six external inputs. Established.
 
+IRIX and Linux run user processes with XX set on this part, so none of the XX-clear behaviour above reaches them. On IP32 the IRIX kernel puts XX into the value its exec set-up ORs into every new process's Status (6.5.30 IP32 `machdep.o`: the CPU probe stores `0x80000000` at `+0xec`, exec's register set-up ORs it in at `+0x530` to `+0x53c`; the public 6.5.7 source does the same). Linux sets XX on every CPU with the MIPS IV level (`arch/mips/kernel/traps.c`, commit `db2ddb871435`). Established.
+
 ## WAIT
 
 WAIT enters standby mode (COP0 instruction, function `0x20`; manual printed p. 84, chapter 18 pp. 303-304). Established. It takes a Coprocessor Unusable exception when CP0 is not usable. If the SysAD bus is idle when WAIT finishes its last pipeline stage, the pipeline clock stops; otherwise WAIT is a no-op. Any of `Int*[5:0]`, `NMI*`, `Reset*`, `ExtRqst*`, `ColdReset*` or the internal timer interrupt ends standby, and the manual attaches no condition on Status IE or IM to that wake-up, so a masked interrupt still wakes the processor. Established as the manual's text; the masked case is the plain reading (inferred). Standby is not a state software can read.
@@ -134,17 +149,25 @@ ErrorEPC is the restart address. For an interrupted instruction in a delay slot 
 
 - Count and Compare are 32-bit. Count advances independently of instruction retirement. The reset selection permits either the full or the half maximum issue rate. Half is the stated default. Established (manual reset selection).
 - When Count equals Compare, Cause IP7 is set. Writing Compare clears the timer interrupt. Established.
-- The reset selection does not say which rate an O2 uses. Unknown for the O2.
+- The 200 MHz O2 module counts at half rate: a public Linux boot report on one measures a 100.250 MHz timer at a nominal 200 MHz, and the O2 PROM and IRIX print twice the measured Count rate as the CPU speed ([the O2 module page](../../platforms/ip32/r5000-module.md#proposed-tuple-and-unresolved-inputs)). Inferred. Other O2 R5000 modules are not shown to differ.
 
 ## LLAddr
 
-LLAddr is a 32-bit read/write diagnostic register. It holds physical address bits 35:4 of the most recent LL read, so the field is that address shifted right four bits. Established (manual page 132, Figure 6-17). It is not a cache-line or reservation granule selection. The manual's own restriction list says a load-linked that hits the data TLB leaves the virtual address there instead (Appendix F, printed p. 321, established), so the physical reading holds only for loads that miss the data TLB. See [Revision differences and errata](#revision-differences-and-errata).
+LLAddr is a 32-bit read/write diagnostic register. It holds physical address bits 35:4 of the most recent LL read, so the field is that address shifted right four bits. Established (manual page 132, Figure 6-17). It is not a cache-line or reservation granule selection. The manual's own restriction list says a load-linked that hits the data TLB leaves the virtual address there instead (Appendix F, printed p. 321, established), so the physical reading holds only for loads that miss the data TLB. See [Revision differences and errata](#revision-differences-and-errata). The IRIX IP32 kernel does not read LLAddr: the public 6.5.7 source has an accessor with no C caller, and its exception code reads the register only on other boards. Established.
 
 ## FCR31 and the FPU
 
 - FCR31 fields: CC7 to CC1 at 31:25, FS 24, CC0 23, reserved 22:18, Cause 17:12, Enables 11:7, Flags 6:2, RM 1:0. Established (manual pages 188–189, Figures 8-4 and 8-5). The implemented fields together are `0xff83ffff`; bits 22:18 are reserved.
 - The FPU has single and double IEEE operations, FR-dependent register views, rounding control, condition codes, flags, enables and causes. Established (manual chapters 8 and 9).
-- FS: with FS set and the underflow and invalid-operation enables clear, a denormalised result is flushed instead of raising Unimplemented Operation; the flushed value is zero or the minimum normalised value, chosen by rounding mode (manual Table 8-4). A MADD, MSUB, NMADD or NMSUB whose intermediate multiply result is denormalised raises Unimplemented Operation whatever FS says. The flushed values and the multiply-add rule are established (manual Table 8-4 and the FS subsection, printed p. 190). That the underflow and invalid-operation enables are the ones that govern the flush is inferred from Table 8-3, see [the Unknown list](#unknown-and-what-would-settle-it).
+- Arithmetic results are the exact result rounded once by FCR31 RM (MIPS IV rev 3.2, section B.6.2). MADD, MSUB, NMADD and NMSUB are not fused: the product is rounded before the addition (manual printed pp. 64 and 69). RECIP and RSQRT meet full IEEE accuracy on this part, tighter than the architecture's one and two ulp (printed p. 70). Established. IRIX's emulation of the multiply-adds rounds twice to match (public 6.5.7 source).
+- Instruction semantics beyond the exceptions on this page are those of MIPS IV rev 3.2; the manual's addition list is under [Status](#status).
+- FS: with FS set and the underflow and invalid-operation enables clear, a denormalised result is flushed instead of raising Unimplemented Operation; the flushed value is chosen by rounding mode (manual Table 8-4, below). A MADD, MSUB, NMADD or NMSUB whose intermediate multiply result is denormalised raises Unimplemented Operation whatever FS says. The flushed values and the multiply-add rule are established (manual Table 8-4 and the FS subsection, printed p. 190). That the underflow and invalid-operation enables are the ones that govern the flush is inferred from Table 8-3, see [the Unknown list](#unknown-and-what-would-settle-it).
+
+| Denormal result | RN | RZ | RP | RM |
+|---|---|---|---|---|
+| positive | +0 | +0 | +2^Emin | +0 |
+| negative | -0 | -0 | -0 | -2^Emin |
+
 - An Unimplemented Operation sets Cause bit E in FCR31 and uses the common vector with the FPE exception code; the manual tells the kernel to emulate the instruction. Established (manual sections 7.3.17 and 9.4.6).
 - Conditions the manual lists for Unimplemented Operation, established as its list (manual section 9.4.6, printed pp. 211-212; the trap cannot be disabled and the operands are left unchanged):
   - a denormalised or quiet NaN operand of a computational or convert instruction (compares and moves do not trap);
@@ -166,10 +189,26 @@ LLAddr is a 32-bit read/write diagnostic register. It holds physical address bit
 - The secondary cache is direct-mapped, with 32-byte lines and the sizes in the Config table above. Established (manual).
 - The NEC manual describes only a write-through secondary cache: chapter 13 calls it "a unified, write-through secondary cache" (printed p. 231), and a secondary write is a block write to both the cache and the external agent (section 16.1.2, printed p. 285). Established for the VR5000. The MIPS overview ("Secondary Cache Support", page 7) says the secondary interface supports both write-through and write-back transfer protocols. That describes the MIPS part, so a write-back secondary is not established for the VR5000.
 - The CACHE table includes primary index invalidate and writeback-invalidate, index load and store of the tag, create-dirty-exclusive, hit invalidate and writeback, instruction fill, secondary flash invalidate, secondary tag operations, and a 128-line page invalidate. Established (manual CACHE table, printed pp. 72-74).
+- The CACHE instruction's `op` field (bits 20:16) is the operation code times four plus the cache number: 0 primary instruction, 1 primary data, 3 secondary; 2 is reserved (manual printed pp. 73-74). Established.
+
+| Operation code | Primary instruction | Primary data | Secondary |
+|---|---|---|---|
+| 0 | `0x00` Index Invalidate | `0x01` Index Writeback Invalidate | `0x03` Flash Invalidate, the whole cache at once on tag RAMs that support it |
+| 1 | `0x04` Index Load Tag | `0x05` Index Load Tag | `0x07` Index Load Tag |
+| 2 | `0x08` Index Store Tag | `0x09` Index Store Tag | `0x0b` Index Store Tag |
+| 3 | | `0x0d` Create Dirty Exclusive | |
+| 4 | `0x10` Hit Invalidate | `0x11` Hit Invalidate | |
+| 5 | `0x14` Fill | `0x15` Hit Writeback Invalidate | `0x17` Page Invalidate |
+| 6 | `0x18` Hit Writeback | `0x19` Hit Writeback | |
+
+The table has no other combinations. IRIX's R5000 flush routines contain `0x13` and `0x1b`, which are not in it, so a model has to accept them without a fault ([what IRIX issues](../../platforms/ip32/r5000-module.md#what-the-stock-prom-and-irix-kernel-do-on-an-r5000)).
+
+- TagLo (CP0 28) for a primary cache: PTagLo (physical address bits 35:12) in bits 31:8, PState in bits 7:6 (0 Invalid, 3 Valid, 1 and 2 reserved), P (even tag parity) in bit 0, bits 5:1 undefined. For the secondary: STagLo (physical address bits 35:19) in bits 31:15, SState in bits 12:10, the rest zero. TagHi (CP0 29) is undefined. Index Store Tag ignores P and computes parity itself (manual printed pp. 132-133, Figures 6-18 and 6-19). Established. The O2 PROM stores `0xc0`, a Valid line, when it uses the data cache as RAM.
+- The manual does not say which way of a primary set a refill replaces. Unknown.
 - The 128-line page invalidate covers 4 KiB, 128 lines of 32 bytes, and needs alignment. Established.
 - Secondary Index Store Tag takes its tag from the effective address. The primary tag operations do not. Established (manual CACHE table).
 - Unsupported combinations, uncached operands and absent-secondary operations are undefined in the manual. Unknown in every case.
-- Unknown: whether the secondary index uses physical or virtual address bits. The CACHE instruction text (printed pp. 72-73) builds a secondary block index from physical address bits, and CacheErr SIDX is a physical address. Section 12.3 (printed p. 230) calls the cache indexed with a virtual address. Each secondary tag stores `VIdx`, bits 14:12 of the virtual address of the associated primary line, which favours a physical secondary index (inferred, not stated). The pin table says only that `ScLine[15:0]` carries the line index (Table 2-3, printed p. 47). The public Linux cache driver treats it as physically indexed (the comment in `r5k_dma_cache_inv_sc`, `arch/mips/mm/sc-r5k.c`, Linux commit `db2ddb871435`), established as the driver's statement. A test with two virtual aliases of one physical line, differing above the page offset, would settle it.
+- Unknown: whether the secondary index uses physical or virtual address bits. The CACHE instruction text (printed pp. 72-73) builds a secondary block index from physical address bits, and CacheErr SIDX is a physical address. Section 12.3 (printed p. 230) calls the cache indexed with a virtual address. Each secondary tag stores `VIdx`, bits 14:12 of the virtual address of the associated primary line, which favours a physical secondary index (inferred, not stated). The pin table says only that `ScLine[15:0]` carries the line index (Table 2-3, printed p. 47). The public Linux cache driver treats it as physically indexed (the comment in `r5k_dma_cache_inv_sc`, `arch/mips/mm/sc-r5k.c`, Linux commit `db2ddb871435`), established as the driver's statement. A test with two virtual aliases of one physical line, differing above the page offset, would settle it. An operation through an unmapped kernel address picks the same line under either scheme, because the address bits are the physical ones (inferred).
 
 ## Boot-mode stream
 
@@ -207,7 +246,7 @@ Established (NEC manual, printed pp. 214-218).
 - Warm reset is `Reset*` alone, synchronous with SysClock and held at least 64 cycles. It does not read the stream and starts a Soft Reset exception.
 - A power-on, cold or warm reset resets every internal state machine. A warm reset keeps register state, but the cache state is only as good as whether a cache-miss sequence was interrupted.
 
-How an O2 module drives these pins is on [the O2 reset-path pages](../../platforms/ip32/cpu-module-connector.md#short-answers).
+No software reads the stream itself. How an O2 module drives these pins is on [the O2 reset-path pages](../../platforms/ip32/cpu-module-connector.md#short-answers).
 
 ## Byte order
 
@@ -227,6 +266,10 @@ Established (NEC manual, chapter 17, printed pp. 298-302).
 
 Which board signal feeds each `Int*` pin on the O2 is on [the O2 CPU module pages](../../platforms/ip32/cpu-modules.md).
 
+## Board wiring
+
+On the O2 every CRIME interrupt reaches software on Cause IP2 alone, which is `Int*[0]`; IP7 is the processor's own timer, and IRIX only reports and counts IP1 and IP3 to IP6 ([CRIME interrupts](../crime/README.md), established for the software; that shipped boards drive only `Int*[0]` is inferred). The mode stream comes from a serial PROM on the module, wired to `ModeIn` and `ModeClock` (inferred). What drives `VccOk` and the `BigEndian` pin is unknown ([the connector page](../../platforms/ip32/cpu-module-connector.md)). The board runs the processor big-endian.
+
 ## Error behaviour
 
 Established for the VR5000 (NEC manual, printed pp. 151-154, 167-168).
@@ -235,6 +278,7 @@ Established for the VR5000 (NEC manual, printed pp. 151-154, 167-168).
 - **ECC** (CP0 register 26) holds eight parity bits loaded by Index Load Tag. They are written into the primary data cache on stores when Status CE is set, and substituted for computed instruction parity by the CACHE Fill operation. For data, ECC[0] to ECC[7] are the even parity of the bytes of the doubleword from least to most significant. For instructions, ECC[0] and ECC[1] are the parity of the low and high word.
 - **Cache Error exception**: raised by a parity error in either primary cache or by a secondary cache error; maskable by Status DE. The processor sets ERL, saves the restart address in ErrorEPC and vectors to `0xffffffffa0000100` when BEV is 0 or `0xffffffffbfc00300` when BEV is 1. The manual's servicing advice: log every error, invalidate the block with CACHE, overwrite the data through a miss and return with ERET; other errors are likely fatal.
 - **Bus Error exception**: raised by board circuitry for a cache-miss refill, uncached reference or unbuffered write, synchronously; a bus error on a buffered write must be reported through the interrupt mechanism instead. The common vector is used, with ExcCode IBE or DBE. The bad physical address is not saved in BadVAddr. A read response whose data identifier flags the data as erroneous causes the bus error.
+- **Secondary parity.** The secondary data RAM stores eight parity bits per doubleword, and the processor checks them on a secondary read hit, as the data arrives on SysAD (printed p. 264). Established. CacheErr has no secondary level (EC code 1 is reserved) although its own introduction says the register reports secondary errors, so a secondary data error is likely reported with EE set (inferred). The manual's tag format carries no tag parity.
 - **Parity only.** The processor checks parity on data passing between the system interface and the primary caches and has no corrector; an error raises the Cache Error exception and software handles it. It does not check data of external writes, and a data-identifier bit (`SysCmd[4]`) can suppress the check of read-response data. The command-bus parity bit `SysCmdP` is not functional on this part. Established (printed pp. 278-280).
 - **Floating-point exception** uses the common vector with the FPE code; the Control/Status register says why. An Unimplemented Operation (E) is expected to be emulated by the kernel.
 
@@ -266,6 +310,8 @@ Parity-mode detail (EM bit 14 requiring one on this part) is under [Config](#con
 
 - **IRIX kernel (6.5.7 source, read for this page; established).** The kernel treats implementation `0x23` as the R5000 line, and sizes the secondary cache from Config as 512 KiB shifted left by SS when SC is clear, no secondary cache when SC is set. It carries two R5000 workarounds. One emulates the long-integer to floating-point conversions in software through the reserved-instruction trap, and runs only when PRId shows implementation `0x23` and major revision 1, so it matches the IDT item 11 revision split. The other is a user TLB-refill handler that executes a TLB probe before writing the entry and falls back to the general exception path when the probe finds a match, so a handler that would otherwise write a duplicate entry does not. The kernel's generic start-up enables that handler for `0x23` unconditionally. The probe matches the mechanism of the IDT item 4 workaround (probe in the refill handler, treat a hit as an invalid exception); the source builds that handler under a flag named for a BadVAddr work-around and never names the IDT erratum, and the IDT sheet does not mention BadVAddr, so that it is the item 4 fix remains an inference.
 - **O2 PROM:** see [the PROM's use of Config](../../software/firmware/ip32/prom-r5000.md#where-the-prom-writes-config). It forces K0 to 3, clears SE before cache work, and treats Count as half the pipeline clock.
+- **What no shipped software depends on.** The reset values of K0 and SE: the O2 PROM rewrites K0 and clears SE before it uses a cache. Config EC and EP: the O2 PROM and IRIX never read them. Config bit 3: the PROM's R5000 route never writes it. WatchLo and WatchHi: the PROM writes zero to each once and never reads them on an R5000. Established for PROM 4.8 and 4.18 and IRIX 6.5.30 ([the PROM page](../../software/firmware/ip32/prom-r5000.md), [the O2 module page](../../platforms/ip32/r5000-module.md#what-the-stock-prom-and-irix-kernel-do-on-an-r5000)).
+- **Secondary size on the 200 MHz O2 module.** 1 MiB, so SS reads 1; public inventories and a Linux boot report show it ([the O2 module page](../../platforms/ip32/r5000-module.md#product-and-specimen-evidence)). Established for the size; the field value is inferred from the Config table.
 - **Public drivers (established):** Linux and OpenBSD read the Config fields at the positions in the table above, size the primary caches as 4 KiB shifted left by IC and DC, and the secondary as 512 KiB shifted left by SS (`arch/mips/mm/c-r4k.c`, `sc-r5k.c`; `cache_r5k.c`).
 
 ## Behaviour checklist
@@ -285,40 +331,42 @@ Parity-mode detail (EM bit 14 requiring one on this part) is under [Config](#con
 | pixel formats and arithmetic | [FCR31 and the FPU](#fcr31-and-the-fpu): rounding mode, flush-to-zero and which operations raise Unimplemented Operation. There are no pixel formats |
 | algorithms | [Joint TLB](#joint-tlb) (Random replacement, Wired entries) and [Error behaviour](#error-behaviour) (byte parity on the primary caches) |
 | errata and driver workarounds | [Revision differences and errata](#revision-differences-and-errata) |
-| board wiring | Unknown: which O2 module nets feed ModeIn, BigEndian, VccOk and Int*[5:0]; would be settled by an R5000 module schematic or a CRIME 1.1 specification (see [the connector page](../../platforms/ip32/cpu-module-connector.md)) |
+| board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete
 
 ## Unknown, and what would settle it
 
 - **Which NEC part an SGI assembly carries.** A legible part marking or a primary fitment record. The manual covers the µPD30500 and µPD30500A only.
-- **Silicon errata for the observed revision.** The NEC manual's Appendix F restrictions are on this page. The separate silicon errata the manual's history refers to were not located, and the IDT errata cover another vendor's part. Settled by that errata publication with a revision map to PRId.
-- **Secondary index addressing.** The manual's own pages disagree and the Linux driver assumes physical. Settled by a test with two virtual aliases of one physical line, or by a documented capture of an index operation on a known address.
-- **Config bit 3 and the K0 field.** Settled by the manual's own correction or a reviewed diagram.
-- **What the part does when the stream sets SS to 3.** The Config table gives "None"; the stream table reserves the code. Settled by a part whose stream asks for it. The O2 PROM treats SS codes above 2 as no secondary cache, inferred from software from [the PROM page](../../software/firmware/ip32/prom-r5000.md#where-the-prom-reads-config-on-the-r5000-route).
-- **What XX clear does to the integer MIPS IV instructions, and the order of refusal against translation on the NEC part.** The floating-point case is answered under Status. Settled by a user-mode test on a part.
-- **Rounding of FP results that do not trap, and which enable the FS flush honours.** The trapping cases are listed under FCR31 and the FPU. Settled by the manual's per-instruction pages and a flushed-denormal test on a part.
-- **Per-instruction MIPS IV conformance beyond the exception rules above.** Settled by the manual's per-instruction pages read one by one, or by running a MIPS IV instruction test on a part.
-- **Reset values of K0, SE and the Status bits that no reset entry sets.** Undefined in the manual. Settled only by a raw read after cold reset, before firmware runs, on a part with a known marking.
-- **Cache diagnostic operations and secondary-cache error behaviour.** CacheErr, ECC and the Cache Error exception are under [Error behaviour](#error-behaviour). The behaviour of the diagnostic CACHE operations on a real part, and what the secondary cache does on a parity error, are not covered. Settled by a diagnostic capture on a part, or by the secondary-cache chapters of the manual read in full.
-- **Which Count rate an O2 uses.** The rate is stream bit 18 and is not in Config. The O2 PROM and IRIX assume half rate (established, see [Software expectations](#software-expectations)). Settled by a measured Count against a known clock, or the module's stream.
-- **Which secondary-cache stream bits the manual means.** Table 10-1 and section 16.7 disagree, see [Boot-mode stream](#boot-mode-stream).
-- **The O2 module's EC and EP straps.** The manual defines both fields; no held source gives this module's values. The module's boot-mode stream would settle them, and none was captured.
-- **The O2 board's pin wiring** (`ModeIn`, `BigEndian`, `VccOk`, the `Int*` sources). Settled by an R5000 module schematic or a CRIME 1.1 specification; neither is held.
+- **Silicon errata for the observed revision.** The NEC manual's Appendix F restrictions are on this page. The separate errata publication its history refers to is not held (searched the Library), and the IDT errata cover another vendor's part. Settled by that publication with a revision map to PRId.
+- **Secondary index addressing.** The manual's own pages disagree and the Linux driver assumes physical. Settled by a test with two virtual aliases of one physical line.
+- **Config bit 3.** The manual says both read-only and software controlled. Settled by a write and read on a part. No shipped software depends on it.
+- **What the part does when the stream sets SS to 3.** The Config table gives "None"; the stream table reserves the code. Settled by a part whose stream asks for it. The O2 PROM treats SS above 2 as no secondary cache.
+- **What XX clear does to the integer MIPS IV instructions, and the order of refusal against translation on the NEC part.** Settled by a user-mode test on a part. IRIX and Linux never clear XX.
+- **Which enable the FS flush honours besides underflow.** Table 8-3 says invalid operation, section 9.4.5 says inexact. Settled by a flushed-denormal test with each enable set.
+- **Reset values of K0, SE, PageMask and the Status bits that no reset entry sets.** Undefined in the manual. Settled only by a raw read after cold reset, before firmware runs, on a part with a known marking.
+- **Which way a primary refill replaces.** Not in the manual. Settled by a test on a part that fills a set and reads both tags back.
+- **Diagnostic CACHE operations and secondary errors on silicon.** Including whether a secondary parity error sets EE. Settled by a diagnostic capture on a part.
+- **The O2 module's EC and EP.** The manual defines both fields; no held source gives this module's values, and no shipped software reads them. A captured mode stream or raw Config read would settle them.
+- **Which secondary-cache stream bits are right.** Table 10-1 and section 16.7 disagree, see [Boot-mode stream](#boot-mode-stream). A Config read against a known stream, or a manual correction, would settle it.
+- **What drives the O2 module's `VccOk` and `BigEndian` pins.** A module schematic or a CRIME 1.1 specification; neither is held.
 
 ## Cold read
 
-Last read at c00fd4a6e64b on 2026-12-24: 7 gaps fixed, 10 hardware-only, 12 model approximations listed below.
+Last read at 2850c3f4bd0d on 2026-12-28, against the QEMU R5000 model at `sgi-origami` 0530deaf1b40: 9 gaps fixed, 13 hardware-only or unheld-document, 11 model approximations listed below.
 
-- K0 reset value set to 2 (uncached) by the QEMU R5000 definition; the page says undefined. Partial: K0 reset value, settled only by a raw read after cold reset on a part.
-- SE reset value 0 in the QEMU model; the page says undefined. Partial: SE reset value, same route.
-- Config bit 3 is read-only zero in the model; the page says unknown whether it is writable. Partial: whether Config bit 3 is software writable, settled by a write-then-read on a part.
-- The model keeps a Config1 register as metadata (FP, WR and MMU fields); the page infers the part has none from the manual's CP0 figure.
-- WatchLo and WatchHi keep writes with no watch exception; the page says whether the part implements them is unknown. Partial: whether the part implements WatchLo and WatchHi.
-- Count runs at half PClock on the O2 model; the page says the O2's rate is unknown. Partial: the O2 module's Count rate, settled by a measured Count against a known clock.
-- EC 0 and EP 0 are the O2 module's straps in the model, chosen with no source; the page says the module values are unknown. Partial: the O2 module's EC and EP, settled by its boot-mode stream.
-- SS fixed at code 1 (1 MiB) with the secondary cache present, with no stream read; the page gives no O2 secondary size. Partial: the O2 module's secondary-size stream bits.
-- LLAddr holds the physical address after an LL that hits the data TLB; the Appendix F restriction, which the page grades established, says the virtual address.
-- MIPS IV floating-point operations with XX clear in user mode raise Reserved Instruction, not Unimplemented Operation with the FPE code; this contradicts the Status section.
-- Other MIPS IV instructions with XX clear in user mode raise Reserved Instruction; the page leaves the integer MOVN, MOVZ, MOVF and MOVT case unknown. Partial: integer MOVN and MOVZ with XX clear on a part.
-- The boot-mode stream is not read: EC and EP are caller properties, BE follows the machine's byte order, SS, SC and the Count rate are fixed in the CPU definition, and the secondary cache is a boundary with no tags or index operations. Partial: secondary index addressing and secondary CACHE operations, settled by a test with virtual aliases on a part.
+Gaps fixed: the exception vectors, the CACHE operation codes and TagLo layout, the Random count rate, the FP rounding and fused-or-not question, the flush values, secondary parity, the O2 Count rate, the O2 secondary size and the O2 interrupt wiring.
+
+The gaps left are the list above: each needs a part or board, apart from the silicon errata publication, which is not held. The model approximations, none of which needs more evidence to fix or keep:
+
+- Config resets with K0 = 2 and SE = 0, and bit 3 is read-only zero. No shipped software depends on these.
+- A Config1 register exists as metadata; the part has none (inferred).
+- WatchLo and WatchHi keep writes and raise no watch exception.
+- EC 0 and EP 0 are fitted on the O2 with no source; no shipped software reads them.
+- LLAddr holds the physical address even after an LL that hits the data TLB, where the manual says virtual.
+- With XX clear in user mode, MIPS IV floating-point operations raise Reserved Instruction, not Unimplemented Operation. The integer ones do too, which is the inferred reading.
+- The FPU never raises Unimplemented Operation: denormals, quiet NaNs, multiply-add intermediates and out-of-range conversions are completed or signalled another way.
+- FS flushes to a signed zero in every rounding mode, where RP and RM give the minimum normal for one sign.
+- No exception is raised for parity or secondary errors, and CacheErr is never loaded.
+- There are no cache tag or data arrays and no secondary cache: the secondary is a size in Config, and secondary index addressing is not modelled.
+- The boot-mode stream is not read. BE follows the machine, and SS, SC and the Count rate are fixed in the CPU definition and match the 200 MHz O2 module.
