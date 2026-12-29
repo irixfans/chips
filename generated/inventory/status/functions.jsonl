@@ -62710,6 +62710,7 @@
 {"doc":"devices/r3000/README.md#software-expectations","grade":"named-only","row":292381,"section":"Software expectations","state":"To do"}
 {"doc":"devices/bedrock_xb/README.md#clearing","grade":"named-only","row":294889,"section":"Clearing","state":"To do"}
 {"doc":"devices/l1/text-commands.md#the-service-established","grade":"named-only","row":295493,"section":"The service (established)","state":"To do"}
+{"doc":"devices/xthd/README.md#4-hardware-contract","grade":"named-only","row":295967,"section":"4. Hardware contract","state":"To do"}
 {"doc":"devices/bridge/README.md#unclaimed-cycles-the-master-time-out-and-window-behaviour","grade":"named-only","row":296039,"section":"Unclaimed cycles, the master time-out and window behaviour","state":"To do"}
 {"doc":"software/firmware/ip32/prom-r5000.md#what-else-the-reset-path-does-on-an-r5000-418-48-is-the-same-except-for-the-cpu-test","grade":"named-only","row":297822,"section":"What else the reset path does on an R5000 (4.18; 4.8 is the same except for the CPU test)","state":"To do"}
 {"doc":"software/firmware/ip32/prom-sloader.md#serial-recovery-loader-established","grade":"understood","row":297829,"section":"Serial recovery loader (established)","state":"Done"}
