@@ -6,7 +6,7 @@ sees it. The display-bus coupling, the serial command packets and the firmware r
 page on the TVO option; this unit is the part a person modelling the board needs first: what it is, where it sits, what drives it,
 and what is not known. No hardware was used.
 
-Also known as: TVO, TVO (HD-GVO), HD GVO, TVO/HDGVO (`setmon`), the DG5-2 option board of part 030-1511.
+Also known as: TVO, TVO (HD-GVO), HD GVO, HD-GVO, TVO/HDGVO (`setmon`), the `tvo` and `hdgvo` channels (`ircombine`), the DG5-2 option board of part 030-1511.
 
 ## Names
 
@@ -48,7 +48,7 @@ No reset value of any TVO register is known; a read after firmware initialisatio
 | C | published captures: an Onyx 350 IR4 system (`gfxinfo -vv`, 2021) and an Onyx 3000 two-pipe IR3 system (`hinv -vm`, 2008), described generically in the platform pages | identity word, part number, slot |
 | S | Discreet application notes on the hardware map and Inferno's video set-up | Discreet's use (carried; inferred here) |
 
-The Library was searched for the TVO's board documentation; the guides above are the only published text found. No IRIX source was read.
+The Library was searched for the TVO's board documentation; the guides above are the only published text found. The public IRIX source tree (6.5.5 and 6.5.7) has no TVO or HD GVO text.
 
 ## 1. What the TVO is
 
@@ -61,7 +61,7 @@ The Library was searched for the TVO's board documentation; the guides above are
 | One-wire record | name TVO, part 030-1511-004 rev C (one capture); a diagnostic checks name "TVO" and part "030-1511" | established |
 | `hinv` | no line; `gfxinfo` prints "TVO option detected" | established (FW) |
 | Constraints | two-channel DG5-2 only (not the eight-channel DG5-8); not first-generation Onyx | established (FW) |
-| Logic and clock | no logic download exists in any shipped software for it. The IR diagnostic program `irsaudit` carries the text "Programming the TVO PLL for voc %d" beside "Initializing VOC_VOF and VOC_PFD for DGOPT VOCs". The option-board clock routine next to those strings (`dgopt_clock_setup`, image address `0x1003680c`) resets each option video-output chip, sets pixel mux 2 when a pipe flag is set, waits for the chip's PLL interface to be ready, writes 6 to word `(voc << 8) + 625` and 0x448 to word `(voc << 8) + 627`, waits again, then writes 8 to word `(voc << 8) + 624`. The routine is tied to the TVO text by position in the string pool only, and the word numbers are not mapped to the register file in [registers.md](registers.md) | established (absence of a download); inferred (the diagnostic's writes are the TVO's clock set-up); unknown (what those words program, and the board's own configuration) |
+| Logic and clock | no logic download exists in any shipped software for it, so how the board configures itself is not driven by the host. The clocks of its three video-output chips are programmed like any channel's: see [data formats and clocks](#4-data-formats-clocks-and-what-a-model-presents) | established (absence of a download); unknown (the board's own configuration: a netlist or its configuration device would settle it) |
 
 ## 2. Interfaces
 
@@ -93,36 +93,82 @@ The byte rules for the packets these requests send are in the guest-software pag
 [phase](guest-software.md#requests-11-and-13-phase-packet) and
 [blank](guest-software.md#requests-31-and-60-blank-packet).
 
+## 4. Data formats, clocks and what a model presents
+
+**Data format codes** (display request 88, [the request](guest-software.md#request-88-data-format)). `ircombine`'s HD GVO
+channel form has one button per code, each storing it in the channel record's `DataFormat` field (offset +312, the value
+request 88 carries). **Established** (`ircombine` 6.5.30m, handlers of `HdgvoForm`); reading the button names as colour
+standard and bit depth is **inferred**.
+
+| Code | Button handler | Meaning | Byte sent after command 0x99 |
+|---|---|---|---|
+| 3 | `doRgba4444Button` (0x1005a0e0) | RGBA 4:4:4:4 | 7 |
+| 4 | `doRec709_10` (0x1005a000) | Rec. 709, 10 bit | 3 |
+| 5 | `doRec709_8` (0x1005a070) | Rec. 709, 8 bit | 4 |
+| 6 | `doCcir601Button_10` (0x10059c30) | CCIR 601, 10 bit | 1 |
+| 7 | `doCcir601Button_8` (0x10059ca0) | CCIR 601, 8 bit | 2 |
+| 8 | `doRec240Button_10` (0x10059f20) | SMPTE 240M, 10 bit | 5 |
+| 9 | `doRec240Button_8` (0x10059f90) | SMPTE 240M, 8 bit | 6 |
+
+The pixel mux values follow the format's pixel-clock divisor, which the firmware logs as illegal unless it is 1, 2 or 4
+([VOC error behaviour](https://github.com/jamesbraid/kona/blob/main/devices/voc/README.md#error-behaviour)), so 0x20, 0x0c
+and 0x1f are read as those three ratios (**inferred**). What the bits drive on the board is **unknown**.
+
+**Clocks.** The three chips are ordinary video-output chips. A format load (display request 22) calls
+`dgLoadVocClockParams` (0x0c004894) twice with no test of the channel id (calls at 0x0c00ab78 and 0x0c00ab8c), so ids
+0x5e to 0x60 get their PLL words in registers 0x71 (slot) and 0x73 (data) like the base channels, and the firmware waits on
+register 0x70 bit 0, at most 99 polls ([VOC timing](https://github.com/jamesbraid/kona/blob/main/devices/voc/README.md#timing-and-ordering)).
+**Established.** The pipe diagnostic `irsaudit` also sets a PLL word of its own: its option-video test (`run_optvideo`,
+0x100976e8) prints "Programming the TVO PLL for voc %d", waits for ready, writes 6 to register 0x71, 0x448 to register
+0x73, waits again and writes 8 (execute internal write) to register 0x70; on its TVO setup path the chip is 0x60, with
+option mode word 0x800 and pixel mux 4. **Established** as what the diagnostic does; what PLL word 6 controls is
+**unknown** (the clock part's data sheet would settle it).
+
+**What a model presents.** All established from the firmware unless marked.
+
+- Identity word option type 3 on a two-channel DG5-2 ([identity records](placement.md#4-identity-records)); the
+  configuration words the firmware builds from it are in the InfiniteReality repository's
+  [list of what a model must supply](https://github.com/jamesbraid/kona/blob/main/devices/dg/tvo-option.md#7-what-a-model-must-supply).
+- The three chips at display-bus words 0x6000, 0x6100 and 0x6200. Presence is probed by writing id + 0x3e8 to register
+  0x31 and reading it back (`dgIsVocPresent`, 0x0c010f6c), so that register stores 32 bits; register 0x70 reads bit 0 set.
+- `option_mode` and `pixel_mux` as stored words.
+- The serial controller: the data word reads back 0x50 in the [reset](guest-software.md#request-17-option-start-up), and
+  the status reads bit 7 clear (bit 3 clear for acknowledged). No sender of the configuration packets tests the
+  acknowledge, so an absent box changes only the timing.
+- No answer is needed for the [host command reply](guest-software.md#requests-91-and-92-host-command-and-reply): no shipped
+  binary sends request 92
+  ([scan](https://github.com/jamesbraid/kona/blob/main/devices/dg/tvo-option.md#5-the-serial-channel)). Nothing need answer at
+  0x4d either: the [monitor-data read](guest-software.md#request-80-monitor-data-read) hands the X server an empty name
+  whatever it receives.
+
 ## Behaviour checklist
 
 | Section | Answer |
 |---|---|
 | register map | [registers.md](registers.md#registers) and [the firmware's accesses by address](#3-the-firmwares-accesses-by-address) |
-| reset values | Unknown: no reset value of any TVO word is known, see [grades](#grades); would be settled by the firmware's own reset code read bit by bit or a capture of the display bus after power-on |
+| reset values | Established as software needs: nothing shipped depends on a power-on value. The mode word is only written, the serial controller is written before it is read, and the pixel mux is read, has bits 6-0 replaced and is written back with the rest untested ([accesses](#3-the-firmwares-accesses-by-address)); the chips' start-up writes are the [common ones](https://github.com/jamesbraid/kona/blob/main/devices/voc/README.md#start-up-values). Unknown: the power-on contents themselves; a netlist or a display-bus capture straight after power-on would settle them |
 | bring-up sequence | [the chain](guest-software.md#1-the-chain) and [install and selection](guest-software.md#2-install-and-selection-what-a-guest-needs) |
 | interrupts | [interfaces](#2-interfaces): none of its own; the video-output chips raise the pipe's interrupts |
 | DMA and descriptor formats | Not applicable: inferred, not measured. No shipped software sets up a host DMA for the board and it reads the display generator's frame buffer through the video-output chips, so the host moves no data to it (graded inferred in [interfaces](#2-interfaces)); a hardware description of the board would confirm it |
 | byte order | [the firmware's accesses](#3-the-firmwares-accesses-by-address): display-bus words are 32-bit, one word per address; the serial packets are byte-wide |
-| error behaviour | Unknown: the byte send reads the no-acknowledge bit and returns 0 on it, the reset returns -1 on a failed readback, and option start-up discards that result (`0x0c00926c`). The configuration routine and its format-information sender test no send's return value (`0x0c00caa4`, `0x0c00cea4`), and no shipped caller of the reply request for the TVO was found (open question 7), so how the box reports an error is not known; would be settled by the box firmware or a caller of the reply request |
+| error behaviour | Established: the byte send returns 0 on no acknowledge, the reset returns -1 on a failed readback and option start-up discards it (`0x0c00926c`); the configuration senders test no send (`0x0c00caa4`, `0x0c00cea4`); no shipped binary reads a reply, so no box error reaches software. Unknown: how the box itself reports one; its operating firmware or a bus capture would settle it |
 | timing and ordering | [the firmware's accesses](#3-the-firmwares-accesses-by-address) and [the chain](guest-software.md#1-the-chain) |
 | revision differences | [what the TVO is](#1-what-the-tvo-is) (part 030-1511 rev C in one capture) and [identity records](placement.md#4-identity-records) |
 | software expectations | [guest software](guest-software.md#3-how-discreet-selects-it) |
-| pixel formats and arithmetic | Unknown: what data format codes 3 to 9 select, and what the pixel mux values 0x20, 0x0c and 0x1f select on the board ([pixel mux](registers.md#register-pixel_mux)); would be settled by the X module's data-format caller and format table (open question 5) |
-| algorithms | Unknown: what the breakout box does with each command byte and how the board configures its clock are not read; would be settled by the box firmware or a netlist of part 030-1511, see [open questions](questions.md) |
-| errata and driver workarounds | [open questions](questions.md) (none recorded: the shipped software shows no workaround) |
+| pixel formats and arithmetic | [Data format codes](#4-data-formats-clocks-and-what-a-model-presents): RGBA 4:4:4:4 and 8 or 10 bit Rec. 601, 709 and 240M. Unknown: the matrix, range and rounding the box applies, and what the pixel mux bits drive; the box's firmware or a measurement of the output, and a netlist of part 030-1511, would settle them |
+| algorithms | [Clock programming](#4-data-formats-clocks-and-what-a-model-presents). Unknown: what the breakout box does with each command byte and how the board configures itself; the box's firmware or a netlist of part 030-1511 would settle it ([open questions](questions.md)) |
+| errata and driver workarounds | None carried for the board. Software quirks: the [625-line file name mismatch](guest-software.md#2-install-and-selection-what-a-guest-needs), the [different phase thresholds and the gate that stays set](guest-software.md#requests-11-and-13-phase-packet), [stack contents in the command reply](guest-software.md#requests-91-and-92-host-command-and-reply) and the [always-empty monitor name](guest-software.md#request-80-monitor-data-read) |
 | board wiring | [position](placement.md#1-on-the-pipe) and [cabling](placement.md#3-cabling) are known. Unknown: pin assignments. That the serial channel uses the TMDS cables' DDC wires is inferred, not shown; both would be settled by the cable pinout or the board schematic (open questions 8 and 9) |
 
 Checklist: complete
 
 ## Cold read
 
-Last read at 2968f71f4f19 on 2026-12-24: 13 gaps fixed, 2 hardware-only, 5 model approximations listed below.
+Last read at 0f4468e82995 on 2026-12-28 against this page and QEMU sgi-origami b77f03453484, which has no TVO model (the manual
+page says the option is not modelled). A model can be built and reviewed from the [list of what it presents](#4-data-formats-clocks-and-what-a-model-presents).
+What is left needs the hardware, the box's operating firmware or a netlist, none of which shipped software depends on:
 
-No TVO model exists at sgi-origami d21ddde88792 (the manual page says the option is not modelled), so these are the values a model would have to pick.
-
-- Every TVO display-bus word resets to 0 in the model; no reset value is known.
-- The box acknowledges every serial byte; the page does not know how the box answers.
-- Monitor-data reads at 7-bit address 0x4d get no answer, so the header check fails.
-- Writes to the clock words (voc << 8) + 624, 625 and 627 are stored and ignored.
-- Reply reads (request 92) return no reply.
-
+- what the breakout box does with each command byte and the flag byte, what it replies, and what answers at 0x4d;
+- the box's colour matrices, range and rounding for each data format, and what the pixel mux bits drive;
+- how the board configures itself with no download, what PLL word 6 controls, and the part of the serial controller;
+- power-on register contents, the cable and connector pinout, and whether the serial bus rides in the TMDS cables.

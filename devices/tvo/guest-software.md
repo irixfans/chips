@@ -226,7 +226,7 @@ request for every channel: it stores the code at record +0xb0 and sets bit 20 of
 For channels 0x5e to 0x60 it also sets bits 12-11 of the option mode word to 1 and sends `03 01 99 x` after 0xee, x being
 7, 3, 4, 1, 2, 5 or 6 for codes 3 to 9. Another code sends `03 01 99` with no data byte, then stop (0x0c00c3ac to
 0x0c00c978); the length byte is still 3. Record +0x180 does not gate it.
-**Established.** What the codes mean is **unknown**.
+**Established.** The codes' [meanings](README.md#4-data-formats-clocks-and-what-a-model-presents) are on the TVO page.
 
 ### Requests 91 and 92: host command and reply
 
