@@ -579,7 +579,7 @@
 {"doc":"","grade":"named-only","row":1714,"section":"","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":1715,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":1716,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"software/kernel/ip35/processor-inventory.md#irix-6530-ip35-when-hinv-groups-the-processors","grade":"named-only","row":1718,"section":"IRIX 6.5.30 IP35: when `hinv` groups the processors","state":"To do"}
+{"doc":"devices/r16000/README.md#interrupts-timer-errors-and-byte-order-inferred","grade":"named-only","row":1718,"section":"Interrupts, timer, errors and byte order (inferred)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":1719,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":1722,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"platforms/sn2/brick-identity.md#the-module-id","grade":"located","row":1731,"section":"The module id","state":"Partial"}
@@ -19407,7 +19407,7 @@
 {"doc":"","grade":"named-only","row":104536,"section":"","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":104537,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":104538,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"software/kernel/ip35/processor-inventory.md#irix-6530-ip35-when-hinv-groups-the-processors","grade":"named-only","row":104540,"section":"IRIX 6.5.30 IP35: when `hinv` groups the processors","state":"To do"}
+{"doc":"devices/r16000/README.md#interrupts-timer-errors-and-byte-order-inferred","grade":"named-only","row":104540,"section":"Interrupts, timer, errors and byte order (inferred)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":104541,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":104544,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"platforms/sn2/brick-identity.md#the-module-id","grade":"located","row":104553,"section":"The module id","state":"Partial"}
@@ -25847,7 +25847,7 @@
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":130395,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":130396,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":130397,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"software/kernel/ip35/processor-inventory.md#irix-6530-ip35-when-hinv-groups-the-processors","grade":"named-only","row":130399,"section":"IRIX 6.5.30 IP35: when `hinv` groups the processors","state":"To do"}
+{"doc":"devices/r16000/README.md#interrupts-timer-errors-and-byte-order-inferred","grade":"named-only","row":130399,"section":"Interrupts, timer, errors and byte order (inferred)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":130400,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":130403,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"platforms/sn2/brick-identity.md#the-module-id","grade":"located","row":130412,"section":"The module id","state":"Partial"}
@@ -29558,7 +29558,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":144919,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":144920,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":144921,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"software/kernel/ip35/processor-inventory.md#irix-6530-ip35-when-hinv-groups-the-processors","grade":"named-only","row":144923,"section":"IRIX 6.5.30 IP35: when `hinv` groups the processors","state":"To do"}
+{"doc":"devices/r16000/README.md#interrupts-timer-errors-and-byte-order-inferred","grade":"named-only","row":144923,"section":"Interrupts, timer, errors and byte order (inferred)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":144924,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":144927,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"platforms/sn2/brick-identity.md#the-module-id","grade":"located","row":144936,"section":"The module id","state":"Partial"}
@@ -33085,7 +33085,7 @@
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":158882,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":158883,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":158884,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"software/kernel/ip35/processor-inventory.md#irix-6530-ip35-when-hinv-groups-the-processors","grade":"named-only","row":158886,"section":"IRIX 6.5.30 IP35: when `hinv` groups the processors","state":"To do"}
+{"doc":"devices/r16000/README.md#interrupts-timer-errors-and-byte-order-inferred","grade":"named-only","row":158886,"section":"Interrupts, timer, errors and byte order (inferred)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":158887,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":158890,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"platforms/sn2/brick-identity.md#the-module-id","grade":"located","row":158899,"section":"The module id","state":"Partial"}
@@ -36845,7 +36845,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":174775,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":174776,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":174777,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"software/kernel/ip35/processor-inventory.md#irix-6530-ip35-when-hinv-groups-the-processors","grade":"named-only","row":174779,"section":"IRIX 6.5.30 IP35: when `hinv` groups the processors","state":"To do"}
+{"doc":"devices/r16000/README.md#interrupts-timer-errors-and-byte-order-inferred","grade":"named-only","row":174779,"section":"Interrupts, timer, errors and byte order (inferred)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":174780,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":174783,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"platforms/sn2/brick-identity.md#the-module-id","grade":"located","row":174792,"section":"The module id","state":"Partial"}
@@ -42268,7 +42268,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":193210,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":193211,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":193212,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"software/kernel/ip35/processor-inventory.md#irix-6530-ip35-when-hinv-groups-the-processors","grade":"named-only","row":193214,"section":"IRIX 6.5.30 IP35: when `hinv` groups the processors","state":"To do"}
+{"doc":"devices/r16000/README.md#interrupts-timer-errors-and-byte-order-inferred","grade":"named-only","row":193214,"section":"Interrupts, timer, errors and byte order (inferred)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":193215,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":193218,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"platforms/sn2/brick-identity.md#the-module-id","grade":"located","row":193227,"section":"The module id","state":"Partial"}
@@ -54414,7 +54414,7 @@
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":252518,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":252519,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":252520,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"software/kernel/ip35/processor-inventory.md#irix-6530-ip35-when-hinv-groups-the-processors","grade":"named-only","row":252522,"section":"IRIX 6.5.30 IP35: when `hinv` groups the processors","state":"To do"}
+{"doc":"devices/r16000/README.md#interrupts-timer-errors-and-byte-order-inferred","grade":"named-only","row":252522,"section":"Interrupts, timer, errors and byte order (inferred)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":252523,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":252526,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"platforms/sn2/brick-identity.md#the-module-id","grade":"located","row":252535,"section":"The module id","state":"Partial"}
@@ -59972,7 +59972,7 @@
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":273216,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":273217,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":273218,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"software/kernel/ip35/processor-inventory.md#irix-6530-ip35-when-hinv-groups-the-processors","grade":"named-only","row":273220,"section":"IRIX 6.5.30 IP35: when `hinv` groups the processors","state":"To do"}
+{"doc":"devices/r16000/README.md#interrupts-timer-errors-and-byte-order-inferred","grade":"named-only","row":273220,"section":"Interrupts, timer, errors and byte order (inferred)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":273221,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":273224,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"platforms/sn2/brick-identity.md#the-module-id","grade":"located","row":273233,"section":"The module id","state":"Partial"}
