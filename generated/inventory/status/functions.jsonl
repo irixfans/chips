@@ -976,6 +976,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":2328,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":2329,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":2330,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#counter-width-and-overflow","grade":"named-only","row":2331,"section":"Counter width and overflow","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":2335,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":2336,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip27/onyx2-deskside-and-rack.md#how-firmware-and-irix-choose-the-widget-map","grade":"named-only","row":2338,"section":"How firmware and IRIX choose the widget map","state":"To do"}
@@ -1200,7 +1201,12 @@
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"named-only","row":2797,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"To do"}
 {"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":2801,"section":"What a model may do","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":2804,"section":"Graded register table","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#interrupts","grade":"named-only","row":2813,"section":"Interrupts","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#events","grade":"named-only","row":2816,"section":"Events","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#control-fields","grade":"named-only","row":2818,"section":"Control fields","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#software-expectations-irix-on-the-ip35-board","grade":"named-only","row":2819,"section":"Software expectations: IRIX on the IP35 board","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":2822,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#software-expectations-irix-on-the-ip35-board","grade":"named-only","row":2824,"section":"Software expectations: IRIX on the IP35 board","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":2825,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/runtime-address-decode-changes.md#9-directory-mode-and-ecc-mode","grade":"named-only","row":2829,"section":"9. Directory mode and ECC mode","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":2830,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
@@ -11473,12 +11479,17 @@
 {"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":60578,"section":"Small wrappers and one-register routines","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":60583,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":60603,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#interrupts","grade":"named-only","row":60621,"section":"Interrupts","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#events","grade":"named-only","row":60624,"section":"Events","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#control-fields","grade":"named-only","row":60626,"section":"Control fields","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#software-expectations-irix-on-the-ip35-board","grade":"named-only","row":60627,"section":"Software expectations: IRIX on the IP35 board","state":"To do"}
 {"doc":"devices/r10000_diagnostic/README.md#r14000-and-r16000","grade":"named-only","row":60629,"section":"R14000 and R16000","state":"To do"}
 {"doc":"devices/r10000_diagnostic/README.md#r14000-and-r16000","grade":"named-only","row":60630,"section":"R14000 and R16000","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":60631,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":60632,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":60633,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":60634,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#counter-width-and-overflow","grade":"named-only","row":60635,"section":"Counter width and overflow","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":60639,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":60640,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/dm3/guest-software.md#3-nodes-the-unit-number-and-the-hardware-graph","grade":"named-only","row":60643,"section":"3. Nodes, the unit number and the hardware graph","state":"To do"}
@@ -15114,6 +15125,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":82297,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":82298,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":82299,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#counter-width-and-overflow","grade":"named-only","row":82300,"section":"Counter width and overflow","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":82304,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":82305,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip12/README.md#interrupts","grade":"named-only","row":82306,"section":"Interrupts","state":"To do"}
@@ -15159,6 +15171,10 @@
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":82492,"section":"Graded register table","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":82496,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":82516,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#interrupts","grade":"named-only","row":82534,"section":"Interrupts","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#events","grade":"named-only","row":82537,"section":"Events","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#control-fields","grade":"named-only","row":82539,"section":"Control fields","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#software-expectations-irix-on-the-ip35-board","grade":"named-only","row":82540,"section":"Software expectations: IRIX on the IP35 board","state":"To do"}
 {"doc":"devices/pic1/reset-values.md#reset-values-register-by-register","grade":"named-only","row":82544,"section":"Reset values register by register","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":82545,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/dm3/guest-software.md#3-nodes-the-unit-number-and-the-hardware-graph","grade":"named-only","row":82546,"section":"3. Nodes, the unit number and the hardware graph","state":"To do"}
@@ -17091,12 +17107,17 @@
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":93587,"section":"Graded register table","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":93591,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":93611,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#interrupts","grade":"named-only","row":93629,"section":"Interrupts","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#events","grade":"named-only","row":93632,"section":"Events","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#control-fields","grade":"named-only","row":93634,"section":"Control fields","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#software-expectations-irix-on-the-ip35-board","grade":"named-only","row":93635,"section":"Software expectations: IRIX on the IP35 board","state":"To do"}
 {"doc":"devices/r10000_diagnostic/README.md#r14000-and-r16000","grade":"named-only","row":93637,"section":"R14000 and R16000","state":"To do"}
 {"doc":"devices/r10000_diagnostic/README.md#r14000-and-r16000","grade":"named-only","row":93638,"section":"R14000 and R16000","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":93639,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":93640,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":93641,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":93642,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#counter-width-and-overflow","grade":"named-only","row":93643,"section":"Counter width and overflow","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":93647,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":93648,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/dm3/guest-software.md#3-nodes-the-unit-number-and-the-hardware-graph","grade":"named-only","row":93653,"section":"3. Nodes, the unit number and the hardware graph","state":"To do"}
@@ -19782,6 +19803,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":105150,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":105151,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":105152,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#counter-width-and-overflow","grade":"named-only","row":105153,"section":"Counter width and overflow","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":105157,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":105158,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip27/onyx2-deskside-and-rack.md#how-firmware-and-irix-choose-the-widget-map","grade":"named-only","row":105160,"section":"How firmware and IRIX choose the widget map","state":"To do"}
@@ -20006,7 +20028,12 @@
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"named-only","row":105619,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"To do"}
 {"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":105623,"section":"What a model may do","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":105626,"section":"Graded register table","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#interrupts","grade":"named-only","row":105635,"section":"Interrupts","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#events","grade":"named-only","row":105638,"section":"Events","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#control-fields","grade":"named-only","row":105640,"section":"Control fields","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#software-expectations-irix-on-the-ip35-board","grade":"named-only","row":105641,"section":"Software expectations: IRIX on the IP35 board","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":105644,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#software-expectations-irix-on-the-ip35-board","grade":"named-only","row":105646,"section":"Software expectations: IRIX on the IP35 board","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":105647,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/runtime-address-decode-changes.md#9-directory-mode-and-ecc-mode","grade":"named-only","row":105651,"section":"9. Directory mode and ECC mode","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":105652,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
@@ -23011,6 +23038,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":118403,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":118404,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":118405,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#counter-width-and-overflow","grade":"named-only","row":118406,"section":"Counter width and overflow","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":118410,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":118411,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip12/README.md#interrupts","grade":"named-only","row":118412,"section":"Interrupts","state":"To do"}
@@ -23116,6 +23144,10 @@
 {"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":118729,"section":"Small wrappers and one-register routines","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":118734,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":118754,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#interrupts","grade":"named-only","row":118772,"section":"Interrupts","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#events","grade":"named-only","row":118775,"section":"Events","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#control-fields","grade":"named-only","row":118777,"section":"Control fields","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#software-expectations-irix-on-the-ip35-board","grade":"named-only","row":118778,"section":"Software expectations: IRIX on the IP35 board","state":"To do"}
 {"doc":"devices/dm3/guest-software.md#3-nodes-the-unit-number-and-the-hardware-graph","grade":"named-only","row":118782,"section":"3. Nodes, the unit number and the hardware graph","state":"To do"}
 {"doc":"platforms/ip20/vme.md#what-decides-it-established","grade":"named-only","row":118784,"section":"What decides it (established)","state":"To do"}
 {"doc":"platforms/ip22/eisa-slots.md#eisaprobe-eisao-0x6f0-to-0x890-the-only-per-slot-read","grade":"named-only","row":118785,"section":"`eisaprobe` (`eisa.o` `0x6f0` to `0x890`): the only per-slot read","state":"To do"}
@@ -26195,6 +26227,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":130990,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":130991,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":130992,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#counter-width-and-overflow","grade":"named-only","row":130993,"section":"Counter width and overflow","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":130997,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":130998,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip12/README.md#interrupts","grade":"named-only","row":131000,"section":"Interrupts","state":"To do"}
@@ -26396,7 +26429,12 @@
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":131412,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":131413,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":131416,"section":"Graded register table","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#interrupts","grade":"named-only","row":131425,"section":"Interrupts","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#events","grade":"named-only","row":131428,"section":"Events","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#control-fields","grade":"named-only","row":131430,"section":"Control fields","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#software-expectations-irix-on-the-ip35-board","grade":"named-only","row":131431,"section":"Software expectations: IRIX on the IP35 board","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":131434,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#software-expectations-irix-on-the-ip35-board","grade":"named-only","row":131436,"section":"Software expectations: IRIX on the IP35 board","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":131437,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/runtime-address-decode-changes.md#9-directory-mode-and-ecc-mode","grade":"named-only","row":131441,"section":"9. Directory mode and ECC mode","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":131442,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
@@ -29913,6 +29951,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":145533,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":145534,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":145535,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#counter-width-and-overflow","grade":"named-only","row":145536,"section":"Counter width and overflow","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":145540,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":145541,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip27/onyx2-deskside-and-rack.md#how-firmware-and-irix-choose-the-widget-map","grade":"named-only","row":145543,"section":"How firmware and IRIX choose the widget map","state":"To do"}
@@ -30142,7 +30181,12 @@
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"named-only","row":146008,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"To do"}
 {"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":146012,"section":"What a model may do","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":146015,"section":"Graded register table","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#interrupts","grade":"named-only","row":146024,"section":"Interrupts","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#events","grade":"named-only","row":146027,"section":"Events","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#control-fields","grade":"named-only","row":146029,"section":"Control fields","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#software-expectations-irix-on-the-ip35-board","grade":"named-only","row":146030,"section":"Software expectations: IRIX on the IP35 board","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":146033,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#software-expectations-irix-on-the-ip35-board","grade":"named-only","row":146035,"section":"Software expectations: IRIX on the IP35 board","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":146036,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/runtime-address-decode-changes.md#9-directory-mode-and-ecc-mode","grade":"named-only","row":146040,"section":"9. Directory mode and ECC mode","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":146041,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
@@ -33427,6 +33471,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":159492,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":159493,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":159494,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#counter-width-and-overflow","grade":"named-only","row":159495,"section":"Counter width and overflow","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":159499,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":159500,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip12/README.md#interrupts","grade":"named-only","row":159502,"section":"Interrupts","state":"To do"}
@@ -33637,7 +33682,12 @@
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":159927,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":159928,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":159931,"section":"Graded register table","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#interrupts","grade":"named-only","row":159940,"section":"Interrupts","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#events","grade":"named-only","row":159943,"section":"Events","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#control-fields","grade":"named-only","row":159945,"section":"Control fields","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#software-expectations-irix-on-the-ip35-board","grade":"named-only","row":159946,"section":"Software expectations: IRIX on the IP35 board","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":159949,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#software-expectations-irix-on-the-ip35-board","grade":"named-only","row":159951,"section":"Software expectations: IRIX on the IP35 board","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":159952,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/runtime-address-decode-changes.md#9-directory-mode-and-ecc-mode","grade":"named-only","row":159956,"section":"9. Directory mode and ECC mode","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":159957,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
@@ -37186,6 +37236,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":175389,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":175390,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":175391,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#counter-width-and-overflow","grade":"named-only","row":175392,"section":"Counter width and overflow","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":175396,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":175397,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip27/onyx2-deskside-and-rack.md#how-firmware-and-irix-choose-the-widget-map","grade":"named-only","row":175399,"section":"How firmware and IRIX choose the widget map","state":"To do"}
@@ -37415,7 +37466,12 @@
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"named-only","row":175864,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"To do"}
 {"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":175868,"section":"What a model may do","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":175871,"section":"Graded register table","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#interrupts","grade":"named-only","row":175880,"section":"Interrupts","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#events","grade":"named-only","row":175883,"section":"Events","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#control-fields","grade":"named-only","row":175885,"section":"Control fields","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#software-expectations-irix-on-the-ip35-board","grade":"named-only","row":175886,"section":"Software expectations: IRIX on the IP35 board","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":175889,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#software-expectations-irix-on-the-ip35-board","grade":"named-only","row":175891,"section":"Software expectations: IRIX on the IP35 board","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":175892,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/runtime-address-decode-changes.md#9-directory-mode-and-ecc-mode","grade":"named-only","row":175896,"section":"9. Directory mode and ECC mode","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":175897,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
@@ -42602,6 +42658,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":193824,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":193825,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":193826,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#counter-width-and-overflow","grade":"named-only","row":193827,"section":"Counter width and overflow","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":193831,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":193832,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":193834,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
@@ -42831,7 +42888,12 @@
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"named-only","row":194299,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"To do"}
 {"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":194303,"section":"What a model may do","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":194306,"section":"Graded register table","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#interrupts","grade":"named-only","row":194315,"section":"Interrupts","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#events","grade":"named-only","row":194318,"section":"Events","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#control-fields","grade":"named-only","row":194320,"section":"Control fields","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#software-expectations-irix-on-the-ip35-board","grade":"named-only","row":194321,"section":"Software expectations: IRIX on the IP35 board","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":194324,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#software-expectations-irix-on-the-ip35-board","grade":"named-only","row":194326,"section":"Software expectations: IRIX on the IP35 board","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":194327,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/runtime-address-decode-changes.md#9-directory-mode-and-ecc-mode","grade":"named-only","row":194331,"section":"9. Directory mode and ECC mode","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":194332,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
@@ -44788,6 +44850,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":207247,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":207248,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":207249,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#counter-width-and-overflow","grade":"named-only","row":207250,"section":"Counter width and overflow","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":207254,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":207255,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip12/README.md#interrupts","grade":"named-only","row":207256,"section":"Interrupts","state":"To do"}
@@ -44893,6 +44956,10 @@
 {"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":207573,"section":"Small wrappers and one-register routines","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":207578,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":207598,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#interrupts","grade":"named-only","row":207616,"section":"Interrupts","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#events","grade":"named-only","row":207619,"section":"Events","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#control-fields","grade":"named-only","row":207621,"section":"Control fields","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#software-expectations-irix-on-the-ip35-board","grade":"named-only","row":207622,"section":"Software expectations: IRIX on the IP35 board","state":"To do"}
 {"doc":"devices/dm3/guest-software.md#3-nodes-the-unit-number-and-the-hardware-graph","grade":"named-only","row":207626,"section":"3. Nodes, the unit number and the hardware graph","state":"To do"}
 {"doc":"platforms/ip20/vme.md#what-decides-it-established","grade":"named-only","row":207628,"section":"What decides it (established)","state":"To do"}
 {"doc":"platforms/ip22/eisa-slots.md#eisaprobe-eisao-0x6f0-to-0x890-the-only-per-slot-read","grade":"named-only","row":207629,"section":"`eisaprobe` (`eisa.o` `0x6f0` to `0x890`): the only per-slot read","state":"To do"}
@@ -49392,6 +49459,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":224918,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":224919,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":224920,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#counter-width-and-overflow","grade":"named-only","row":224921,"section":"Counter width and overflow","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":224925,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":224926,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip12/README.md#interrupts","grade":"named-only","row":224927,"section":"Interrupts","state":"To do"}
@@ -49497,6 +49565,10 @@
 {"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":225244,"section":"Small wrappers and one-register routines","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":225249,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":225269,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#interrupts","grade":"named-only","row":225287,"section":"Interrupts","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#events","grade":"named-only","row":225290,"section":"Events","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#control-fields","grade":"named-only","row":225292,"section":"Control fields","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#software-expectations-irix-on-the-ip35-board","grade":"named-only","row":225293,"section":"Software expectations: IRIX on the IP35 board","state":"To do"}
 {"doc":"devices/dm3/guest-software.md#3-nodes-the-unit-number-and-the-hardware-graph","grade":"named-only","row":225297,"section":"3. Nodes, the unit number and the hardware graph","state":"To do"}
 {"doc":"platforms/ip20/vme.md#what-decides-it-established","grade":"named-only","row":225299,"section":"What decides it (established)","state":"To do"}
 {"doc":"platforms/ip22/eisa-slots.md#eisaprobe-eisao-0x6f0-to-0x890-the-only-per-slot-read","grade":"named-only","row":225300,"section":"`eisaprobe` (`eisa.o` `0x6f0` to `0x890`): the only per-slot read","state":"To do"}
@@ -52988,12 +53060,17 @@
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":241414,"section":"Graded register table","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":241418,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":241438,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#interrupts","grade":"named-only","row":241456,"section":"Interrupts","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#events","grade":"named-only","row":241459,"section":"Events","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#control-fields","grade":"named-only","row":241461,"section":"Control fields","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#software-expectations-irix-on-the-ip35-board","grade":"named-only","row":241462,"section":"Software expectations: IRIX on the IP35 board","state":"To do"}
 {"doc":"devices/r10000_diagnostic/README.md#r14000-and-r16000","grade":"named-only","row":241464,"section":"R14000 and R16000","state":"To do"}
 {"doc":"devices/r10000_diagnostic/README.md#r14000-and-r16000","grade":"named-only","row":241465,"section":"R14000 and R16000","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":241466,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":241467,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":241468,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":241469,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#counter-width-and-overflow","grade":"named-only","row":241470,"section":"Counter width and overflow","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":241474,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":241475,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/dm3/guest-software.md#3-nodes-the-unit-number-and-the-hardware-graph","grade":"named-only","row":241480,"section":"3. Nodes, the unit number and the hardware graph","state":"To do"}
@@ -54718,6 +54795,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":253128,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":253129,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":253130,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#counter-width-and-overflow","grade":"named-only","row":253131,"section":"Counter width and overflow","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":253135,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":253136,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip12/README.md#interrupts","grade":"named-only","row":253138,"section":"Interrupts","state":"To do"}
@@ -54928,7 +55006,12 @@
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":253563,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":253564,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":253567,"section":"Graded register table","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#interrupts","grade":"named-only","row":253576,"section":"Interrupts","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#events","grade":"named-only","row":253579,"section":"Events","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#control-fields","grade":"named-only","row":253581,"section":"Control fields","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#software-expectations-irix-on-the-ip35-board","grade":"named-only","row":253582,"section":"Software expectations: IRIX on the IP35 board","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":253585,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#software-expectations-irix-on-the-ip35-board","grade":"named-only","row":253587,"section":"Software expectations: IRIX on the IP35 board","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":253588,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/runtime-address-decode-changes.md#9-directory-mode-and-ecc-mode","grade":"named-only","row":253592,"section":"9. Directory mode and ECC mode","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":253593,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
@@ -60269,6 +60352,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":273826,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":273827,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":273828,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#counter-width-and-overflow","grade":"named-only","row":273829,"section":"Counter width and overflow","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":273833,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":273834,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip12/README.md#interrupts","grade":"named-only","row":273836,"section":"Interrupts","state":"To do"}
@@ -60479,7 +60563,12 @@
 {"doc":"platforms/ip35/xio-graphics-dma.md#1-facts","grade":"located","row":274261,"section":"1. Facts","state":"Partial"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":274262,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":274265,"section":"Graded register table","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#interrupts","grade":"named-only","row":274274,"section":"Interrupts","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#events","grade":"named-only","row":274277,"section":"Events","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#control-fields","grade":"named-only","row":274279,"section":"Control fields","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#software-expectations-irix-on-the-ip35-board","grade":"named-only","row":274280,"section":"Software expectations: IRIX on the IP35 board","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":274283,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/r14000_perf_counters/README.md#software-expectations-irix-on-the-ip35-board","grade":"named-only","row":274285,"section":"Software expectations: IRIX on the IP35 board","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":274286,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/runtime-address-decode-changes.md#9-directory-mode-and-ecc-mode","grade":"named-only","row":274290,"section":"9. Directory mode and ECC mode","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":274291,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}

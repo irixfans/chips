@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "821d8816270fbd343fae1b7cbaa700d0477bc222cf5328d588e37a0324a1a5e9",
+ "input_sha256": "48eafc2b87318b5ee00d3ec1a1e0b6edd65feec5aa89f10db96bd7c713ad61b6",
  "schema": "defs-flat/1",
  "source": "devices/r14000_perf_counters/registers.toml",
  "profile": "public",
@@ -12,8 +12,8 @@
    "name": "CNT_BITS",
    "value": 32,
    "count": 1,
-   "grade": "inferred",
-   "from": "Linux MIPS performance-event driver (pinned tree)"
+   "grade": "established",
+   "from": "IRIX 6.5.30 IP35 kernel, r1nkperf register access routines (0xc000000000063514 to 0xc0000000000636ac)"
   },
   {
    "unit": "r14000_perf_counters",
@@ -21,8 +21,8 @@
    "name": "CNT_OVERFLOW_BIT",
    "value": 31,
    "count": 1,
-   "grade": "inferred",
-   "from": "Linux MIPS performance-event driver (pinned tree)"
+   "grade": "established",
+   "from": "IRIX 6.5.30 IP35 kernel, r12k_perf_overflow_intr (0xc000000000063484)"
   },
   {
    "unit": "r14000_perf_counters",
@@ -30,8 +30,8 @@
    "name": "CP0_REG",
    "value": 25,
    "count": 1,
-   "grade": "inferred",
-   "from": "Linux MIPS performance-event driver (pinned tree)"
+   "grade": "established",
+   "from": "IRIX 6.5.30 IP35 kernel, r1nkperf register access routines (0xc000000000063514 to 0xc0000000000636ac)"
   },
   {
    "unit": "r14000_perf_counters",
@@ -39,8 +39,8 @@
    "name": "CTL_EVENT_MASK",
    "value": 992,
    "count": 1,
-   "grade": "inferred",
-   "from": "NEC VR10000 Series user's manual, printed pp. 247 and 250"
+   "grade": "established",
+   "from": "IRIX 6.5.30 IP35 kernel, r1nk_perf_start_counters (0xc00000000007ab2c); NEC VR10000 Series user's manual"
   },
   {
    "unit": "r14000_perf_counters",
@@ -48,8 +48,8 @@
    "name": "CTL_EVENT_SHIFT",
    "value": 5,
    "count": 1,
-   "grade": "inferred",
-   "from": "NEC VR10000 Series user's manual, printed pp. 247 and 250"
+   "grade": "established",
+   "from": "IRIX 6.5.30 IP35 kernel, l2_sbe_start_perfcnt and r1nk_perf_start_counters"
   },
   {
    "unit": "r14000_perf_counters",
@@ -57,8 +57,8 @@
    "name": "CTL_EXL",
    "value": 1,
    "count": 1,
-   "grade": "inferred",
-   "from": "Linux MIPS performance-event driver and generic MIPS register header (pinned tree)"
+   "grade": "established",
+   "from": "IRIX 6.5.30 IP35 kernel, r1nk_perf_init_counters (0xc00000000007ad38); NEC VR10000 Series user's manual, Table 11-28"
   },
   {
    "unit": "r14000_perf_counters",
@@ -66,8 +66,8 @@
    "name": "CTL_IE",
    "value": 16,
    "count": 1,
-   "grade": "inferred",
-   "from": "Linux MIPS performance-event driver and generic MIPS register header (pinned tree)"
+   "grade": "established",
+   "from": "IRIX 6.5.30 IP35 kernel, r12k_perf_overflow_intr (0xc000000000063484)"
   },
   {
    "unit": "r14000_perf_counters",
@@ -75,8 +75,8 @@
    "name": "CTL_K",
    "value": 2,
    "count": 1,
-   "grade": "inferred",
-   "from": "Linux MIPS performance-event driver and generic MIPS register header (pinned tree)"
+   "grade": "established",
+   "from": "IRIX 6.5.30 IP35 kernel, l2_sbe_start_perfcnt (0xc00000000007b618)"
   },
   {
    "unit": "r14000_perf_counters",
@@ -93,8 +93,8 @@
    "name": "CTL_U",
    "value": 8,
    "count": 1,
-   "grade": "inferred",
-   "from": "Linux MIPS performance-event driver and generic MIPS register header (pinned tree)"
+   "grade": "established",
+   "from": "IRIX 6.5.30 IP35 kernel, l2_sbe_start_perfcnt (0xc00000000007b618)"
   },
   {
    "unit": "r14000_perf_counters",
@@ -192,8 +192,8 @@
    "name": "PAIR0_CNT_SEL",
    "value": 1,
    "count": 1,
-   "grade": "inferred",
-   "from": "Linux MIPS performance-event driver (pinned tree)"
+   "grade": "established",
+   "from": "IRIX 6.5.30 IP35 kernel, r1nkperf register access routines (0xc000000000063514 to 0xc0000000000636ac)"
   },
   {
    "unit": "r14000_perf_counters",
@@ -201,8 +201,8 @@
    "name": "PAIR0_CTL_SEL",
    "value": 0,
    "count": 1,
-   "grade": "inferred",
-   "from": "Linux MIPS performance-event driver (pinned tree)"
+   "grade": "established",
+   "from": "IRIX 6.5.30 IP35 kernel, r1nkperf register access routines (0xc000000000063514 to 0xc0000000000636ac)"
   },
   {
    "unit": "r14000_perf_counters",
@@ -210,8 +210,8 @@
    "name": "PAIR1_CNT_SEL",
    "value": 3,
    "count": 1,
-   "grade": "inferred",
-   "from": "Linux MIPS performance-event driver (pinned tree)"
+   "grade": "established",
+   "from": "IRIX 6.5.30 IP35 kernel, r1nkperf register access routines (0xc000000000063514 to 0xc0000000000636ac)"
   },
   {
    "unit": "r14000_perf_counters",
@@ -219,8 +219,8 @@
    "name": "PAIR1_CTL_SEL",
    "value": 2,
    "count": 1,
-   "grade": "inferred",
-   "from": "Linux MIPS performance-event driver (pinned tree)"
+   "grade": "established",
+   "from": "IRIX 6.5.30 IP35 kernel, r1nkperf register access routines (0xc000000000063514 to 0xc0000000000636ac)"
   },
   {
    "unit": "r14000_perf_counters",
@@ -228,8 +228,8 @@
    "name": "PAIR2_CNT_SEL",
    "value": 5,
    "count": 1,
-   "grade": "inferred",
-   "from": "Linux MIPS performance-event driver (pinned tree)"
+   "grade": "established",
+   "from": "IRIX 6.5.30 IP35 kernel, r1nkperf register access routines (0xc000000000063514 to 0xc0000000000636ac)"
   },
   {
    "unit": "r14000_perf_counters",
@@ -237,8 +237,8 @@
    "name": "PAIR2_CTL_SEL",
    "value": 4,
    "count": 1,
-   "grade": "inferred",
-   "from": "Linux MIPS performance-event driver (pinned tree)"
+   "grade": "established",
+   "from": "IRIX 6.5.30 IP35 kernel, r1nkperf register access routines (0xc000000000063514 to 0xc0000000000636ac)"
   },
   {
    "unit": "r14000_perf_counters",
@@ -246,8 +246,8 @@
    "name": "PAIR3_CNT_SEL",
    "value": 7,
    "count": 1,
-   "grade": "inferred",
-   "from": "Linux MIPS performance-event driver (pinned tree)"
+   "grade": "established",
+   "from": "IRIX 6.5.30 IP35 kernel, r1nkperf register access routines (0xc000000000063514 to 0xc0000000000636ac)"
   },
   {
    "unit": "r14000_perf_counters",
@@ -255,8 +255,8 @@
    "name": "PAIR3_CTL_SEL",
    "value": 6,
    "count": 1,
-   "grade": "inferred",
-   "from": "Linux MIPS performance-event driver (pinned tree)"
+   "grade": "established",
+   "from": "IRIX 6.5.30 IP35 kernel, r1nkperf register access routines (0xc000000000063514 to 0xc0000000000636ac)"
   },
   {
    "unit": "r14000_perf_counters",
@@ -264,8 +264,8 @@
    "name": "PAIRS",
    "value": 4,
    "count": 1,
-   "grade": "inferred",
-   "from": "Linux MIPS performance-event driver (pinned tree)"
+   "grade": "established",
+   "from": "IRIX 6.5.30 IP35 kernel, mlreset (0xc00000000004d950) and r12k_perf_overflow_intr (0xc000000000063484)"
   },
   {
    "unit": "r14000_perf_counters",
