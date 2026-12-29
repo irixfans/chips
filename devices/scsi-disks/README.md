@@ -3,10 +3,12 @@
 Question answered here: what write-cache setting (the write-cache-enable bit, WCE, in SCSI mode page `0x08`) did the
 SGI-branded OEM drives ship with, and what does IRIX do about it. How the shipped 6.5.30 kernel's disk driver uses cache
 commands is on [the IP35 kernel page](../../software/kernel/ip35/scsi-disk-write-cache.md); this page adds what IRIX source and fx
-show, and the shipped default.
+show, and the shipped default. For a disk model it also collects [what IRIX asks of a disk](#commands-and-status-handling)
+and where [QEMU's `scsi-hd` differs](#what-the-qemu-scsi-hd-model-does-differently).
 
 Also searched as: SGI disk drive, `SGI IBM DCHS04Y`, write cache enable, WCE, SCSI mode page 0x08, `fx` drive
-parameters, "drive buffered writes", SYNCHRONIZE CACHE, FUA.
+parameters, "drive buffered writes", SYNCHRONIZE CACHE, FUA, SCSI hard disk, system disk, `dksc`, MODE SELECT PF and
+SP bits, tagged command queueing (CTQ), control mode page `0x0a`.
 
 ## Short answer
 
@@ -65,6 +67,11 @@ IRIX source, the `fx` disk utility's SCSI parameter code:
   ships the drives", and the menu data deliberately gives no "create parameters" item so people do not end up with the
   manufacturer defaults by accident. So SGI set drive parameters at the factory, and a drive's default page is not guaranteed to
   equal the shipped state. No table of SGI values for any drive, and no per-vendor WCE default, exists in the source. Established for the code; the values are unknown from source.
+- **Asks the drive to save it.** For an ordinary hard disk both `fx` and the disk driver start with both the page-format
+  (PF) and save-pages (SP) bits set in byte 1 of MODE SELECT (`0x11`). If the select fails, `fx` clears SP, keeps PF
+  (`0x10`), tries once more and leaves SP clear after that. Established (IRIX source). SP asks the drive to keep the page
+  in non-volatile storage, and saved values survive power-off (SPC-3, T10/08-309r1, p. 170 and p. 174). So on a drive
+  that implements saved pages, a WCE change made with `fx` persists.
 - **Never sets WCE on its own during label or format.** No path in the code writes the caching page except that editor and the
   restore-defaults function above. Established, from the IRIX 6.5.7 source. The shipped 6.5.30 `fx` (`usr/bin/fx` and `stand/fx`) carries the same "Drive buffered writes %sabled" display string and the "Drive buffered writes" editor prompt, so the display and editor are present in the shipped build; its code paths were not decoded, so that the shipped build writes the page only from the editor and restore-defaults is the source reading carried over.
 
@@ -80,8 +87,9 @@ drives' own page defaults remain unknown. The QEMU `scsi-hd` reports WCE=1 while
 Unknown: the WCE default of the particular Octane, Origin 300 and Fuel OEM drive models, would be settled by an `fx` label, show,
 param listing from a stock disk of each, or the OEM drive manuals.
 
-Unknown: how a drive answers SYNCHRONIZE CACHE, FUA and DPO while WCE is 1. IRIX sends none, so IRIX does not settle it. Would be
-settled by the OEM drive manual or the SCSI block command standard, neither of which is held.
+Unknown: how a drive answers SYNCHRONIZE CACHE, FUA and DPO while WCE is 1. IRIX sends none, so IRIX does not settle it and no IRIX path
+depends on the answer. Would be settled by the OEM drive manual or the SCSI block command standard, neither of which is
+held.
 
 Unknown: the values each drive model holds in the caching page's other fields, including the prefetch lengths and segment count
 that `fx` prints. The field layout is in the OpenBSD mode-page database (`share/misc/scsi_modes`, inferred from software). The
@@ -111,34 +119,98 @@ Unknown: the power-on value of WCE on each OEM drive model. The shipped default 
 and the drive's own default page may differ from what SGI shipped (see what `fx` does with the bit). Would be
 settled by an `fx` parameters listing from a stock disk of each model, or the OEM drive manual.
 
-Unknown: whether a WCE that a guest MODE SELECT sets survives a power cycle or bus reset (the saved page or only the current one).
-Would be settled by the SCSI standard's mode page saving rules (not held here) or the OEM drive manual.
+A MODE SELECT with SP set saves the drive's saveable pages to non-volatile storage, and a logical unit reset returns
+each mode page to its saved value, or to the default where saving is not implemented. A drive that does not implement
+saved pages refuses SP=1 with ILLEGAL REQUEST, INVALID FIELD IN CDB. **Established** (SPC-3, T10/08-309r1, p. 170 and
+p. 174). So a WCE set with SP=0 lasts until a reset.
+
+Unknown: whether each OEM drive model implements saved pages and marks the caching page saveable (the PS bit, byte 0
+bit 7 of the page in MODE SENSE). Would be settled by a MODE SENSE reply from each model or the OEM drive manual.
 
 ## Bring-up sequence
 
-IRIX opens the drive, senses the control page and all pages, and never writes the caching page itself (established; see Short answer). A drive model needs no initialisation sequence beyond answering those senses.
+On open the IRIX disk driver ([commands and status handling](#commands-and-status-handling)):
+
+1. Takes a unit of peripheral type 0 (disk), WORM, CD-ROM or optical, and refuses any other.
+2. Sends TEST UNIT READY.
+3. On the first open, and on every open of a removable unit, sends MODE SENSE for all pages (`0x3f`). It takes the
+   write-protect bit and the block length, from the block descriptor or else from the format page, and assumes its
+   standard block size if neither gives one.
+4. Reads the volume header, block 0, with READ(10).
+5. Only if the volume header enables command queueing, senses the control page (`0x0a`) and reads its QERR bit. If the
+   sense fails, or the host adapter driver cannot handle that QERR setting, the disk runs without queueing.
+
+It never writes the caching page itself. **Established** (IRIX 6.5.7 source; the shipped 6.5.30 driver builds the same
+two MODE SENSE requests, [kernel page](../../software/kernel/ip35/scsi-disk-write-cache.md), and the conditions on them were not re-read
+there).
+
+## Commands and status handling
+
+The commands IRIX's driver builds on its own are listed on [the kernel page](../../software/kernel/ip35/scsi-disk-write-cache.md):
+TEST UNIT READY, REASSIGN BLOCKS, SEND DIAGNOSTIC, MODE SENSE(6), MODE SELECT(6), FORMAT UNIT, START STOP UNIT, READ
+and WRITE (10) and (16), READ CAPACITY and READ DEFECT DATA. A program can send anything else through the pass-through
+interface. CDB fields and the block length in the mode block descriptor (bytes 5 to 7) are big-endian.
+
+How the driver treats a reply. **Established** (IRIX 6.5.7 source):
+
+| Reply | What the driver does |
+|---|---|
+| UNIT ATTENTION | retries up to 15 times, without reporting an error |
+| NOT READY, additional sense `04/00` or `04/02` | sends START STOP UNIT with the start bit, with a 240 s timeout |
+| NOT READY, `04/01` (becoming ready) | waits and retries, as for BUSY |
+| MEDIUM ERROR, HARDWARE ERROR, ABORTED COMMAND, deferred error | retries 3 times (each failure counts 4 against the limit of 15) |
+| RECOVERED ERROR | treats the command as good |
+| BUSY status | keeps retrying for up to 4 minutes |
+
+An ordinary command has a 60 s timeout. Sense data must be in the `0x70` format and longer than two bytes, and the
+additional sense code is only read when at least 14 bytes come back.
+
+The standalone disk driver in the same source tree, the PROM's kind of code, takes the same four peripheral types,
+polls with TEST UNIT READY, sends START STOP UNIT to a unit that reports not ready (on the Origin families after every
+TEST UNIT READY), reads with READ(10) and retries at most 4 times. **Established** for the source. The Octane PROM
+(IP30 Rev 4.17, file offset `0x231c8`) and the O2 PROM (IP32 4.18, file offset `0x648c0`) hold that driver's command
+templates: INQUIRY with an allocation length of 1, READ, WRITE, READ CAPACITY, READ DEFECT DATA, REASSIGN BLOCKS,
+REQUEST SENSE, SEND DIAGNOSTIC, MODE SENSE, MODE SELECT, FORMAT UNIT and START STOP UNIT. **Established** for the
+templates. That the shipped PROMs handle replies as the source does is **inferred**; the Origin PROMs were not searched.
+CD-ROM behaviour of the shipped PROMs is on [the CD-ROM page](cdrom.md).
+
+## What the QEMU scsi-hd model does differently
+
+Read from `hw/scsi/scsi-disk.c` at `0530deaf1b40`, not run.
+
+| What a guest does | The model | What the sources say a drive does, and what it means |
+|---|---|---|
+| Senses the caching page | WCE follows the backend cache, on by default; every other field is zero, length `0x12` | Shipped WCE is inferred off; `write-cache=off` gives that. Of the IRIX code read, only `fx` displays the other fields, and their real values are unknown |
+| Senses current, default and saved values | Default returns the current WCE; saved is refused, SAVING PARAMETERS NOT SUPPORTED | Refusing saved values is allowed where saving is not implemented. `fx`'s restore-defaults cannot change WCE here |
+| MODE SELECT with PF and SP (`0x11`), the first thing `fx` sends | ILLEGAL REQUEST, INVALID FIELD IN CDB | Allowed where saving is not implemented. `fx` then succeeds with `0x10`, and the driver may log the refused command (inferred) |
+| Resets the bus or unit after changing WCE | The change stays until the process exits | SPC-3 has the page revert to its saved or default value |
+| Opens a disk whose label enables queueing (senses page `0x0a`) | No page `0x0a`: the sense is refused | IRIX then runs the disk without queueing (inferred from the driver source). That means less parallel I/O than the label asks for |
+| REASSIGN BLOCKS or READ DEFECT DATA (bad-block handling in `fx`) | Refused as an invalid opcode | A real drive's answers are not held; no boot or ordinary I/O path sends them |
+| FORMAT UNIT, SEND DIAGNOSTIC | Returns GOOD and does nothing to the data | A real format destroys the data; the model keeps it |
 
 ## Errata and driver workarounds
 
-None recorded. The two caveats on this page are that IRIX issues no flush (SYNCHRONIZE CACHE, FUA, DPO) and that
-`fx`'s restore-defaults sends the manufacturer's defaults, not SGI's (both established, above).
+`fx` has two workarounds by drive type: for a `TOSHIBA MK156FB` it sends MODE SELECT with SP and without PF, because
+that drive cannot take PF, and for floppies it sends neither bit. Established (IRIX source). No drive erratum for the
+write cache is recorded. The other two caveats on this page are that IRIX issues no flush (SYNCHRONIZE CACHE, FUA, DPO)
+and that `fx`'s restore-defaults sends the manufacturer's defaults, not SGI's (both established, above).
 
 ## Behaviour checklist
 
 | Section | Answer |
 |---|---|
-| register map | [Mode page fields](#mode-page-fields) |
+| register map | [Mode page fields](#mode-page-fields), [standard INQUIRY data](#standard-inquiry-data-layout) and [commands](#commands-and-status-handling) |
 | reset values | [Reset values](#reset-values) |
 | bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
 | interrupts | Not applicable: a SCSI drive signals completion on the bus, and the interrupt belongs to the host adapter |
 | DMA and descriptor formats | Not applicable: the drive has no host-memory DMA; the host adapter's DMA is on its own page |
-| byte order | Not applicable: the bits this page covers are single bits in one byte |
-| error behaviour | [What a drive does with writes](#what-a-drive-does-with-writes) |
-| timing and ordering | [What a drive does with writes](#what-a-drive-does-with-writes) |
+| byte order | [Big-endian multi-byte fields](#commands-and-status-handling) |
+| error behaviour | [Commands and status handling](#commands-and-status-handling) |
+| timing and ordering | [Timeouts and retries](#commands-and-status-handling) and [write flushing](#what-a-drive-does-with-writes) |
 | revision differences | Unknown: the WCE default of each OEM drive model and firmware revision. A Library search for the IBM DCHS04Y and Ultrastar, Seagate Cheetah and Barracuda, Quantum Atlas and Fujitsu drive manuals found none; would be settled by an `fx` parameters listing from a stock disk of each model, or an OEM drive manual. The one listing held is under [Short answer](#short-answer) |
 | software expectations | [Short answer](#short-answer) and [What `fx` does with the bit](#what-fx-does-with-the-bit) |
 | pixel formats and arithmetic | Not applicable: a disk drive carries no pixel data |
-| algorithms | Not applicable: the page covers one configuration bit, not a computation |
+| algorithms | Not applicable: a disk stores and returns blocks, with no computation a guest sees |
 | errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
 | board wiring | Not applicable: this page covers drive firmware behaviour, not a board; the SCSI bus wiring is on each host board's page |
 
@@ -146,8 +218,14 @@ Checklist: complete
 
 ## Cold read
 
-Last read at c00fd4a6e64b on 2026-12-24: 3 gaps fixed, 3 hardware-only, 3 model approximations listed below.
+Last read at 9d7631b7a on 2026-12-28, against the QEMU model at `0530deaf1b40`. The model's differences from this page
+are answered in [the table above](#what-the-qemu-scsi-hd-model-does-differently); they are model behaviour, not open
+questions. Gaps that only a drive, its manual or a capture from it can close:
 
-- QEMU `scsi-hd` by default starts with the write cache on (WCE=1 in its caching page reply), where the page infers the shipped default is off.
-- QEMU's caching page reply sets only WCE and returns length 0x12, so the other fields read as unset, where the page leaves their values unknown.
-- QEMU keeps a guest MODE SELECT's WCE in the block backend until the QEMU process exits: `scsi-hd`'s device reset does not restore the configured value (`hw/scsi/scsi-disk.c`, read, not run), and only a new process starts from it again. Whether a real drive keeps a changed WCE across a power cycle is unknown.
+- The WCE default of each OEM drive model, and its other caching-page values.
+- Whether each model implements saved mode pages.
+- How a drive with WCE=1 answers SYNCHRONIZE CACHE, FUA and DPO (the block command standard would also settle it).
+- Bytes 36 to 55 of each model's standard INQUIRY data.
+
+The shipped PROMs' handling of disk replies is inferred from the standalone driver source and their command templates
+([commands and status handling](#commands-and-status-handling)).
