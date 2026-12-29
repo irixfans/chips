@@ -35,10 +35,9 @@ symbol's own body is a bare return) performs, in order:
 
 So the probe is a loopback: arm an interrupt the part can raise by software, raise it, check that CRIME saw it. Every
 register offset and bit agrees with the published specification (a match between a driver reading and a published page:
-established as register facts by the specification pages; the probe sequence itself is established). That the interrupt enable stays at 4 afterwards is the code's behaviour: the routine does not clear it and no other routine read in this 6.5.30 kernel object touches the VICE window. The 6.5.7 source's copy-offload path and its probe variant change it (see the [README's interrupts entry](README.md#behaviour-summary)); whether 6.5.30 keeps them is not read. The loadable [VICE driver](#the-kernel-drivers-mapping-job-start-and-stop-established-irix-65-base) writes it too.
+established as register facts by the specification pages; the probe sequence itself is established). That the interrupt enable stays at 4 afterwards is the code's behaviour: the routine does not clear it and no other routine read in this 6.5.30 kernel object touches the VICE window. The 6.5.7 source's copy-offload path changes it; no 6.5.30 IP32 kernel object holds that path (see the [README's interrupts entry](README.md#behaviour-summary)). The loadable [VICE driver](#the-kernel-drivers-mapping-job-start-and-stop-established-irix-65-base) writes it too.
 The interrupt is routed to bit 31 of CRIME's interrupt status (step 3, CRIME specification table), so the routing at the CRIME input is established;
-which processor line that CRIME bit reaches is CRIME's question, not this page's. **Unknown:** whether the 6.5.30 build of the driver writes the same values; settled by reading its `vice.o`, which is not
-among the held 6.5.30 objects.
+which processor line that CRIME bit reaches is CRIME's question, not this page's. No 6.5.22 or 6.5.30 overlay read ships a newer `vice.o`, so later releases run the 6.5 base driver (inferred).
 
 ## Identification (specification, with software expectation for the library)
 
@@ -109,15 +108,14 @@ active-high reset), not the polarity its Table 32 gives.
 
 **Translation slots.** The driver treats the buffer as **128** slots: the update routine (`vice_updatetlb`, `0x2660`)
 writes `+0xf000` to `+0xf3f8` on every job, and stop zeroes the same range. The specification describes 64 entries.
-**Unknown:** whether slots 64 to 127 store anything or are dropped; settled by writing and reading them on an O2.
+The jobs' buffer addresses only fall in distinct entries with 128, so the shipped part has them (inferred).
 
 **Interrupt acknowledge.** The handler (`viceintr`, `0x2754`) reads `+0x160` and writes that value to `+0xe008`.
+
+**Ioctls.** The requests are `0x76780000` plus a number: 2 force an MSP interrupt, 3 put a job, 4 set translation entries, 6 and 7 lock and unlock, 11 to 15 the media-stream requests, 16 update the translation buffer, 17 to 21 the debugger, 22 allocate tiles, 23 map a media buffer, 30 sequence, 31 driver version, 32 map a user address and `0x2000` chip ID (established, IRIX source). They are the driver's host interface and add no chip behaviour.
 
 ## Still open
 
 | item | route | discriminating test |
 |---|---|---|
-| The driver's other ioctls, its interrupt handler beyond the acknowledge, and any silicon-bug work-around | read the rest of the 6.5 base `vice.o` | compare against the specification's bug list |
-| Whether the 6.5.30 driver behaves as the 6.5 base one | read a 6.5.30 `vice.o` | compare the job start and stop writes |
-| Whether translation slots 64 to 127 exist | none held | write and read them on an O2 |
 | Register fields beyond those in the specification | none; the specification is the only source | none needed until a supported guest uses them |
