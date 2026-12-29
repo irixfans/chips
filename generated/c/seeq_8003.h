@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 a6b4d07edafa510e35a457527cc216a8bea016104c5149f630850e1d318d6b43 */
+/* input sha256 04d4ef82247e8694f86dedc8ec4d5fb220096f9012774dda75c59efb8c21d106 */
 /* SEEQ 8003 and 80C03 Ethernet data link controller (Indy) */
 #ifndef SEEQ_8003_GEN_H
 #define SEEQ_8003_GEN_H
@@ -54,18 +54,18 @@
 
 /*
  * Inter-packet gap byte. HPC3 writes each transmit descriptor's gap here when
- * its write-control bit is set. The sources read it as the gap, but the chip's
- * own encoding of the byte is unknown. The shipped IRIX driver writes the two's
- * complement of a 4-bit count g in bits 7:4 with bits 3:0 clear (g = 0 gives
- * 0x00, g = 1 gives 0xf0, g = 15 gives 0x10), where g = (10 * ipg_delay + 8) /
- * 16 limited to 15 and ipg_delay is a tunable in microseconds with default 0
- * and maximum 24. Linux writes zero and NetBSD's header calls the register
- * reserved and writes zero.
+ * its write-control bit is set. Bits 7 to 4 hold the negated count of 1.6
+ * microsecond steps added to the 802.3 gap; what bits 3 to 0 do is unknown. The
+ * IRIX driver writes the two's complement of a 4-bit count g in bits 7:4 with
+ * bits 3:0 clear (g = 0 gives 0x00, g = 1 gives 0xf0, g = 15 gives 0x10), where
+ * g = (10 * ipg_delay + 8) / 16 limited to 15 and ipg_delay is a tunable in
+ * microseconds with default 0 and maximum 24. Linux writes zero and NetBSD's
+ * header calls the register reserved and writes zero.
  */
 /* inter_packet_gap: w8, space bank2, reset unknown; HPC3 Chip Specification,
- * revision 1.4, p. 14 (SEEQ extended register x02); IRIX driver use; Linux SEEQ
+ * revision 1.4, p. 14 (SEEQ extended register x02); IRIX source; Linux SEEQ
  * driver header; NetBSD SEEQ register header */
-#define SEEQ_8003_INTER_PACKET_GAP_OFFSET            0x2u /* inferred */
+#define SEEQ_8003_INTER_PACKET_GAP_OFFSET            0x2u /* established */
 
 /*
  * Counter, flag and filter control. Writing a zero and then a one to a counter

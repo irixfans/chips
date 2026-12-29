@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "a6b4d07edafa510e35a457527cc216a8bea016104c5149f630850e1d318d6b43",
+ "input_sha256": "04d4ef82247e8694f86dedc8ec4d5fb220096f9012774dda75c59efb8c21d106",
  "schema": "defs-flat/1",
  "source": "devices/seeq_8003/registers.toml",
  "profile": "public",
@@ -59,8 +59,8 @@
    "stride": 1,
    "space": "bank2",
    "reset": "unknown",
-   "grade": "inferred",
-   "from": "HPC3 Chip Specification, revision 1.4, p. 14 (SEEQ extended register x02); IRIX driver use; Linux SEEQ driver header; NetBSD SEEQ register header"
+   "grade": "established",
+   "from": "HPC3 Chip Specification, revision 1.4, p. 14 (SEEQ extended register x02); IRIX source; Linux SEEQ driver header; NetBSD SEEQ register header"
   },
   {
    "unit": "seeq_8003",

@@ -1,7 +1,7 @@
 // @generated from devices/seeq_8003/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 a6b4d07edafa510e35a457527cc216a8bea016104c5149f630850e1d318d6b43
+// input sha256 04d4ef82247e8694f86dedc8ec4d5fb220096f9012774dda75c59efb8c21d106
 // SEEQ 8003 and 80C03 Ethernet data link controller (Indy)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -95,7 +95,7 @@ pub mod multicast_hash_high {
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 1;
 }
-/// Inter-packet gap byte. HPC3 writes each transmit descriptor's gap here when its write-control bit is set. The sources read it as the gap, but the chip (inferred)
+/// Inter-packet gap byte. HPC3 writes each transmit descriptor's gap here when its write-control bit is set. Bits 7 to 4 hold the negated count of 1.6 mi (established)
 pub mod inter_packet_gap {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x2;

@@ -1,11 +1,11 @@
 <!-- generated from devices/seeq_8003/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 a6b4d07edafa510e35a457527cc216a8bea016104c5149f630850e1d318d6b43 -->
+<!-- input sha256 04d4ef82247e8694f86dedc8ec4d5fb220096f9012774dda75c59efb8c21d106 -->
 
 # SEEQ 8003 and 80C03 Ethernet data link controller (Indy)
 
-The SEEQ EDLC behind the Indy's HPC3: its eight byte-wide registers, the bank-selected writes and the collision counters of the 80C03 additions, and the receive and transmit command and status bytes. Offsets are byte offsets within the chip, selected by A2 to A0; behind HPC3, register n sits at 4n from the SEEQ window. Grades say how each item was derived: established means read in the SEEQ 8003 data sheet; inferred means the 80C03 additions, which rest on public drivers because the 80C03 data sheet is not held, or a driver's use of a register; unknown means the sources do not settle it. Nothing here was measured on a board. The receive and transmit DMA channels are in the HPC3 unit, and the prose is in devices/seeq_8003/README.md.
+The SEEQ EDLC behind the Indy's HPC3: its eight byte-wide registers, the bank-selected writes and the collision counters of the 80C03 additions, and the receive and transmit command and status bytes. Offsets are byte offsets within the chip, selected by A2 to A0; behind HPC3, register n sits at 4n from the SEEQ window. Grades say how each item was derived: established means read in the SEEQ 8003 data sheet or the public IRIX source; inferred means the 80C03 additions, which rest on public drivers because the 80C03 data sheet is not held, or a driver's use of a register; unknown means the sources do not settle it. Nothing here was measured on a board. The receive and transmit DMA channels are in the HPC3 unit, and the prose is in devices/seeq_8003/README.md.
 
 Unit `seeq_8003`, macro prefix `SEEQ_8003`.
 Default source: SEEQ 8003 EDLC Ethernet Data Link Controller data sheet, MD400024/B (November 1989).
@@ -29,7 +29,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `station_address` | 0x0 | w | 8 | 6 | bank0 | unknown | established | SEEQ 8003 EDLC data sheet, MD400024/B, p. 4-5 |
 | `multicast_hash_low` | 0x0 | w | 8 | 6 | bank1 | unknown | inferred | NetBSD SEEQ register header (80C03 bank layout); Linux SEEQ driver header; IRIX driver use |
 | `multicast_hash_high` | 0x0 | w | 8 | 2 | bank2 | unknown | inferred | NetBSD SEEQ register header (80C03 bank layout); Linux SEEQ driver header; IRIX driver use |
-| `inter_packet_gap` | 0x2 | w | 8 |  | bank2 | unknown | inferred | HPC3 Chip Specification, revision 1.4, p. 14 (SEEQ extended register x02); IRIX driver use; Linux SEEQ driver header; NetBSD SEEQ register header |
+| `inter_packet_gap` | 0x2 | w | 8 |  | bank2 | unknown | established | HPC3 Chip Specification, revision 1.4, p. 14 (SEEQ extended register x02); IRIX source; Linux SEEQ driver header; NetBSD SEEQ register header |
 | `control` | 0x3 | w | 8 |  | bank2 | unknown | inferred | NetBSD SEEQ register header and Linux SEEQ driver header, which agree on every bit |
 | `configuration` | 0x4 | w | 8 |  | bank2 | unknown | inferred | NetBSD SEEQ register header only |
 | `rx_command` | 0x6 | w | 8 |  | cmd | 0x0 (SEEQ 8003 EDLC data sheet, MD400024/B, pp. 4-6, 4-7) | established | SEEQ 8003 EDLC data sheet, MD400024/B, pp. 4-6, 4-7 |
@@ -63,7 +63,7 @@ Array of 2 registers, stride 1.
 
 ### Register `inter_packet_gap`
 
-Inter-packet gap byte. HPC3 writes each transmit descriptor's gap here when its write-control bit is set. The sources read it as the gap, but the chip's own encoding of the byte is unknown. The shipped IRIX driver writes the two's complement of a 4-bit count g in bits 7:4 with bits 3:0 clear (g = 0 gives 0x00, g = 1 gives 0xf0, g = 15 gives 0x10), where g = (10 * ipg_delay + 8) / 16 limited to 15 and ipg_delay is a tunable in microseconds with default 0 and maximum 24. Linux writes zero and NetBSD's header calls the register reserved and writes zero.
+Inter-packet gap byte. HPC3 writes each transmit descriptor's gap here when its write-control bit is set. Bits 7 to 4 hold the negated count of 1.6 microsecond steps added to the 802.3 gap; what bits 3 to 0 do is unknown. The IRIX driver writes the two's complement of a 4-bit count g in bits 7:4 with bits 3:0 clear (g = 0 gives 0x00, g = 1 gives 0xf0, g = 15 gives 0x10), where g = (10 * ipg_delay + 8) / 16 limited to 15 and ipg_delay is a tunable in microseconds with default 0 and maximum 24. Linux writes zero and NetBSD's header calls the register reserved and writes zero.
 
 ### Register `control`
 
@@ -72,7 +72,7 @@ Counter, flag and filter control. Writing a zero and then a one to a counter or 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 5 | `no_carrier_flag_enable` | inferred |  | NetBSD SEEQ register header and Linux SEEQ driver header, which agree on every bit | Enables and, on the 0 to 1 edge, clears the no-carrier flag. |
-| 4 | `receive_short_frames` | inferred |  | NetBSD SEEQ register header and Linux SEEQ driver header, which agree on every bit | Receives short frames. |
+| 4 | `receive_short_frames` | inferred |  | NetBSD SEEQ register header and Linux SEEQ driver header, which agree on every bit | Receives frames shorter than an Ethernet header (under 14 bytes in the IRIX header, under 13 in NetBSD's). |
 | 3 | `multicast_hash_enable` | inferred |  | NetBSD SEEQ register header and Linux SEEQ driver header, which agree on every bit | Enables the multicast hash filter. |
 | 2 | `sqe_flag_enable` | inferred |  | NetBSD SEEQ register header and Linux SEEQ driver header, which agree on every bit | Enables and, on the 0 to 1 edge, clears the SQE flag. |
 | 1 | `total_collision_count_enable` | inferred |  | NetBSD SEEQ register header and Linux SEEQ driver header, which agree on every bit | Enables and, on the 0 to 1 edge, clears the total collision counter. |
@@ -149,8 +149,8 @@ Collision-test and carrier flags.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 1 | `no_carrier_flag` | inferred |  | NetBSD SEEQ register header (80C03 read table); Linux SEEQ driver header | No-carrier flag. |
-| 0 | `sqe_flag` | inferred |  | NetBSD SEEQ register header (80C03 read table); Linux SEEQ driver header | SQE flag. |
+| 1 | `no_carrier_flag` | inferred |  | NetBSD SEEQ register header (80C03 read table); Linux SEEQ driver header | Set when a transmission saw no carrier. |
+| 0 | `sqe_flag` | inferred |  | NetBSD SEEQ register header (80C03 read table); Linux SEEQ driver header | Set when no SQE test signal was heard. |
 
 ### Register `rx_status`
 
@@ -158,7 +158,7 @@ Receive status for the frame of interest. Reading it clears the receive interrup
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7 | `old_new` | established |  | SEEQ 8003 EDLC data sheet, MD400024/B, p. 4-7 | Old/new: one when the status is new and may be read, zero while it is write-protected. |
+| 7 | `old_new` | established |  | SEEQ 8003 EDLC data sheet, MD400024/B, p. 4-7 | Old/new: one once read or after reset, zero while unread status for a frame of interest write-protects the register. |
 | 5 | `good_frame` | established |  | SEEQ 8003 EDLC data sheet, MD400024/B, p. 4-7 | Good frame. |
 | 4 | `end_of_frame` | established |  | SEEQ 8003 EDLC data sheet, MD400024/B, p. 4-7 | End of frame. Set for any frame type except overflow. |
 | 3 | `short_frame` | established |  | SEEQ 8003 EDLC data sheet, MD400024/B, p. 4-7 | Short frame. |
