@@ -203,7 +203,7 @@ width = 8
 reset = "unknown"
 grade = "inferred"
 from = "data sheet figure 17 (names the register and its bits); PROM 4.0.5D 0xbfc182a8 area (writes 0x40 on every port after setting write register 15 bit 0); IRIX serial driver du_init (writes 0x60 then reads it back)"
-doc = "Extended feature and FIFO control (85C30 only). The data sheet names the register and its bits but does not say how it is reached; the shipped drivers set bit 0 of write register 15 first and then write pointer 7, so that is the inferred switch. The PROM writes 0x40 (extended read enable); IRIX writes 0x60 (extended read enable and complete-CRC-reception) and then reads read register 14 expecting the same value, which it uses to tell a 85C30 from a plain Z8530 (see the page). A qtest can discriminate: after write register 15 gets 0x01 and write register 7 prime gets 0x60, a read of read register 14 returns 0x60."
+doc = "Extended feature and FIFO control (85C30 only). The data sheet names the register and its bits but does not say how it is reached; the shipped drivers set bit 0 of write register 15 first and then write pointer 7, so that is the inferred switch. The PROM writes 0x40 (extended read enable); IRIX writes 0x60 and reads read register 14; if it returns 0x60 the driver treats the part as having a 4-byte transmit FIFO (in the 85230 layout bit 5 is the transmit FIFO interrupt level, where the 85C30 product specification puts complete CRC reception; see the page). A qtest can discriminate: after write register 15 gets 0x01 and write register 7 prime gets 0x60, a read of read register 14 returns 0x60."
 
 [registers.wr7p.fields]
 auto_tx_flag = { bits = [0, 0], grade = "established" }
@@ -300,7 +300,7 @@ width = 8
 reset = "unknown"
 grade = "established"
 from = "data sheet figure 18; PROM 4.0.5D 0xbfc023e0 and 0xbfc183c0; IRIX serial driver mips_du_config, du_init"
-doc = "Miscellaneous control. The IRIX driver writes 0 while changing the time constant, then 1 (generator enabled, source bit clear); the PROM writes only 1, after the time constant (the 0 in its sequence is write register 13). The source bit is never set. Bit 1 clear selects the RTxC pin (or the crystal oscillator, per write register 11 bit 7) and set selects PCLK (SCC/ESCC User's Manual 1992, write register 14 text); which board net carries the 3.672 MHz is not known, and a model needs only the frequency."
+doc = "Miscellaneous control. The IRIX driver writes 0 while changing the time constant, then 1 (generator enabled, source bit clear); the PROM writes only 1, after the time constant (the 0 in its sequence is write register 13). The source bit is never set. Bit 1 clear selects the RTxC pin (or the crystal oscillator, per write register 11 bit 7) and set selects PCLK (SCC/ESCC User's Manual 1992, write register 14 text); the R3000 Indigo schematic puts the 3.672 MHz oscillator on RTxC (the other boards' nets are not held), and a model needs only the frequency."
 
 [registers.wr14.fields]
 brg_enable = { bits = [0, 0], grade = "established" }
@@ -392,7 +392,7 @@ reset = 0x00
 reset_from = "SCC/ESCC User's Manual 1992, Table 2-7 p. 2-15 (hardware reset column; Z85X30 family; board part unknown)"
 grade = "established"
 from = "data sheet figure 19; IRIX serial driver du_handle_intr (reads it through channel A's control port)"
-doc = "Interrupt pending bits, channel A only (always zero from channel B per the figure; IRIX reads it only through channel A's control port). The handler reads it first to see which channel and which cause interrupted. A qtest can discriminate: a received character with receive interrupts enabled sets the channel's receive pending bit; the reset-highest-IUS command and the data read clear it."
+doc = "Interrupt pending bits, channel A only (always zero from channel B per the figure; IRIX reads it only through channel A's control port). The handler reads it first to see which channel and which cause interrupted. A qtest can discriminate: a received character with receive interrupts enabled sets the channel's receive pending bit, and reading the data clears it."
 
 [registers.rr3.fields]
 b_ext_ip = { bits = [0, 0], grade = "established" }
@@ -466,7 +466,7 @@ ro = 0xff
 reset = "unknown"
 grade = "inferred"
 from = "IRIX serial driver du_init (writes write register 7 prime then reads this register and compares); the data sheet lists no read register 14"
-doc = "Read-back of write register 7 prime on an 85C30 with the extended-read feature enabled. The data sheet names the extended-read feature but not this register number; IRIX writes 0x60 to write register 7 prime and expects to read 0x60 here, and otherwise sets a flag that marks the chip as a plain Z8530. A qtest can discriminate: write register 15 gets 0x01, write register 7 prime gets 0x60, read register 14 returns 0x60. The 1992 SCC/ESCC User's Manual names RR14 as the read-back of write register 7 prime when extended read is on (stated for the ESCC; inferred for the board's part)."
+doc = "Read-back of write register 7 prime on an 85C30 with the extended-read feature enabled. The data sheet names the extended-read feature but not this register number; IRIX writes 0x60 to write register 7 prime and expects to read 0x60 here, and otherwise sends one byte per transmit interrupt. A qtest can discriminate: write register 15 gets 0x01, write register 7 prime gets 0x60, read register 14 returns 0x60. The 1992 SCC/ESCC User's Manual names RR14 as the read-back of write register 7 prime when extended read is on (stated for the ESCC; inferred for the board's part)."
 
 [registers.rr15]
 offset = 15

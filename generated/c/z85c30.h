@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 778f4ecd093a6bef47e88db16a17efc05777aee84eedb0dfb74db355431d37fe */
+/* input sha256 534ca7c43c1bd1f1fec7dbff1ef1b32c452dc1a98fa451a5227b12e3b5ca6e31 */
 /* Zilog Z85C30 serial communications controller (one dual-channel chip), as
  * wired on the Indigo */
 #ifndef Z85C30_GEN_H
@@ -87,8 +87,7 @@
  * figure; IRIX reads it only through channel A's control port). The handler
  * reads it first to see which channel and which cause interrupted. A qtest can
  * discriminate: a received character with receive interrupts enabled sets the
- * channel's receive pending bit; the reset-highest-IUS command and the data
- * read clear it.
+ * channel's receive pending bit, and reading the data clears it.
  */
 /* rr3: r8, space z85c30_rr, reset 0x0 */
 #define Z85C30_RR3_OFFSET                            0x3u /* established */
@@ -158,11 +157,11 @@
  * Read-back of write register 7 prime on an 85C30 with the extended-read
  * feature enabled. The data sheet names the extended-read feature but not this
  * register number; IRIX writes 0x60 to write register 7 prime and expects to
- * read 0x60 here, and otherwise sets a flag that marks the chip as a plain
- * Z8530. A qtest can discriminate: write register 15 gets 0x01, write register
- * 7 prime gets 0x60, read register 14 returns 0x60. The 1992 SCC/ESCC User's
- * Manual names RR14 as the read-back of write register 7 prime when extended
- * read is on (stated for the ESCC; inferred for the board's part).
+ * read 0x60 here, and otherwise sends one byte per transmit interrupt. A qtest
+ * can discriminate: write register 15 gets 0x01, write register 7 prime gets
+ * 0x60, read register 14 returns 0x60. The 1992 SCC/ESCC User's Manual names
+ * RR14 as the read-back of write register 7 prime when extended read is on
+ * (stated for the ESCC; inferred for the board's part).
  */
 /* rr14: r8, space z85c30_rr, reset unknown */
 #define Z85C30_RR14_OFFSET                           0xeu /* inferred */
@@ -475,8 +474,9 @@
  * 1, after the time constant (the 0 in its sequence is write register 13). The
  * source bit is never set. Bit 1 clear selects the RTxC pin (or the crystal
  * oscillator, per write register 11 bit 7) and set selects PCLK (SCC/ESCC
- * User's Manual 1992, write register 14 text); which board net carries the
- * 3.672 MHz is not known, and a model needs only the frequency.
+ * User's Manual 1992, write register 14 text); the R3000 Indigo schematic puts
+ * the 3.672 MHz oscillator on RTxC (the other boards' nets are not held), and a
+ * model needs only the frequency.
  */
 /* wr14: w8, space z85c30_wr, reset unknown */
 #define Z85C30_WR14_OFFSET                           0xeu /* established */
@@ -538,11 +538,12 @@
  * register and its bits but does not say how it is reached; the shipped drivers
  * set bit 0 of write register 15 first and then write pointer 7, so that is the
  * inferred switch. The PROM writes 0x40 (extended read enable); IRIX writes
- * 0x60 (extended read enable and complete-CRC-reception) and then reads read
- * register 14 expecting the same value, which it uses to tell a 85C30 from a
- * plain Z8530 (see the page). A qtest can discriminate: after write register 15
- * gets 0x01 and write register 7 prime gets 0x60, a read of read register 14
- * returns 0x60.
+ * 0x60 and reads read register 14; if it returns 0x60 the driver treats the
+ * part as having a 4-byte transmit FIFO (in the 85230 layout bit 5 is the
+ * transmit FIFO interrupt level, where the 85C30 product specification puts
+ * complete CRC reception; see the page). A qtest can discriminate: after write
+ * register 15 gets 0x01 and write register 7 prime gets 0x60, a read of read
+ * register 14 returns 0x60.
  */
 /* wr7p: w8, space z85c30_wr_prime, reset unknown */
 #define Z85C30_WR7P_OFFSET                           0x7u /* inferred */

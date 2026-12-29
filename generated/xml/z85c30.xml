@@ -2,7 +2,7 @@
 <!-- generated from devices/z85c30/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 778f4ecd093a6bef47e88db16a17efc05777aee84eedb0dfb74db355431d37fe -->
+<!-- input sha256 534ca7c43c1bd1f1fec7dbff1ef1b32c452dc1a98fa451a5227b12e3b5ca6e31 -->
 <genxml unit="z85c30" prefix="Z85C30" title="Zilog Z85C30 serial communications controller (one dual-channel chip), as wired on the Indigo">
   <doc>One Z85C30: two serial channels, A and B, behind four byte-wide bus ports. The CPU addresses a channel's control port and data port directly. Every other register is reached by writing its number into the low three bits of write register 0 through the control port, then reading or writing the control port once more; the pointer clears after that second access. The window space is bytes from the start of one chip's 16-byte block on the Indigo's peripheral controller (big-endian CPU view); the register spaces are the register numbers. Names and bit layouts are the Zilog product specification's. Grades: established means stated by the Zilog product specification or read in full from the Indigo PROM or IRIX serial driver; inferred means a reasoned reading; unknown means nothing held settles it. Reset values are from the SCC/ESCC User's Manual (1992) Table 2-7 for the Z85X30 family and only where every bit is defined; registers with undefined bits stay unknown (README, Reset values). Nothing was measured on a board. The prose is in devices/z85c30/README.md.</doc>
   <space name="z85c30_window" unit="byte"/>
@@ -33,7 +33,7 @@
     <doc>Interrupt vector, modified by status in channel B only. No shipped Indigo code reads it.</doc>
   </struct>
   <struct name="RR3" size="1" grade="established" register="yes" offset="0x3" access="r" space="z85c30_rr" reset="0x0">
-    <doc>Interrupt pending bits, channel A only (always zero from channel B per the figure; IRIX reads it only through channel A's control port). The handler reads it first to see which channel and which cause interrupted. A qtest can discriminate: a received character with receive interrupts enabled sets the channel's receive pending bit; the reset-highest-IUS command and the data read clear it.</doc>
+    <doc>Interrupt pending bits, channel A only (always zero from channel B per the figure; IRIX reads it only through channel A's control port). The handler reads it first to see which channel and which cause interrupted. A qtest can discriminate: a received character with receive interrupts enabled sets the channel's receive pending bit, and reading the data clears it.</doc>
     <field name="a_rx_ip" start="5" size="1" type="uint" grade="established"/>
     <field name="a_tx_ip" start="4" size="1" type="uint" grade="established"/>
     <field name="a_ext_ip" start="3" size="1" type="uint" grade="established"/>
@@ -57,7 +57,7 @@
     <doc>Baud rate generator time constant, high byte.</doc>
   </struct>
   <struct name="RR14" size="1" grade="inferred" register="yes" offset="0xe" access="r" space="z85c30_rr" reset="unknown">
-    <doc>Read-back of write register 7 prime on an 85C30 with the extended-read feature enabled. The data sheet names the extended-read feature but not this register number; IRIX writes 0x60 to write register 7 prime and expects to read 0x60 here, and otherwise sets a flag that marks the chip as a plain Z8530. A qtest can discriminate: write register 15 gets 0x01, write register 7 prime gets 0x60, read register 14 returns 0x60. The 1992 SCC/ESCC User's Manual names RR14 as the read-back of write register 7 prime when extended read is on (stated for the ESCC; inferred for the board's part).</doc>
+    <doc>Read-back of write register 7 prime on an 85C30 with the extended-read feature enabled. The data sheet names the extended-read feature but not this register number; IRIX writes 0x60 to write register 7 prime and expects to read 0x60 here, and otherwise sends one byte per transmit interrupt. A qtest can discriminate: write register 15 gets 0x01, write register 7 prime gets 0x60, read register 14 returns 0x60. The 1992 SCC/ESCC User's Manual names RR14 as the read-back of write register 7 prime when extended read is on (stated for the ESCC; inferred for the board's part).</doc>
   </struct>
   <struct name="RR15" size="1" grade="established" register="yes" offset="0xf" access="r" space="z85c30_rr" reset="unknown">
     <doc>External/status interrupt enables as written (zero count, DCD, sync/hunt, CTS, transmit underrun, break/abort). Bits 0 and 2 read zero (figure 20).</doc>
@@ -158,7 +158,7 @@
     <doc>Baud rate generator time constant, high byte. Zero for every rate at or above 300 baud.</doc>
   </struct>
   <struct name="WR14" size="1" grade="established" register="yes" offset="0xe" access="w" space="z85c30_wr" reset="unknown">
-    <doc>Miscellaneous control. The IRIX driver writes 0 while changing the time constant, then 1 (generator enabled, source bit clear); the PROM writes only 1, after the time constant (the 0 in its sequence is write register 13). The source bit is never set. Bit 1 clear selects the RTxC pin (or the crystal oscillator, per write register 11 bit 7) and set selects PCLK (SCC/ESCC User's Manual 1992, write register 14 text); which board net carries the 3.672 MHz is not known, and a model needs only the frequency.</doc>
+    <doc>Miscellaneous control. The IRIX driver writes 0 while changing the time constant, then 1 (generator enabled, source bit clear); the PROM writes only 1, after the time constant (the 0 in its sequence is write register 13). The source bit is never set. Bit 1 clear selects the RTxC pin (or the crystal oscillator, per write register 11 bit 7) and set selects PCLK (SCC/ESCC User's Manual 1992, write register 14 text); the R3000 Indigo schematic puts the 3.672 MHz oscillator on RTxC (the other boards' nets are not held), and a model needs only the frequency.</doc>
     <field name="dpll_command" start="5" size="3" type="uint" grade="established"/>
     <field name="local_loopback" start="4" size="1" type="uint" grade="established"/>
     <field name="auto_echo" start="3" size="1" type="uint" grade="established"/>
@@ -178,7 +178,7 @@
     <field name="wr7p_enable" start="0" size="1" type="uint" grade="inferred"/>
   </struct>
   <struct name="WR7P" size="1" grade="inferred" register="yes" offset="0x7" access="w" space="z85c30_wr_prime" reset="unknown">
-    <doc>Extended feature and FIFO control (85C30 only). The data sheet names the register and its bits but does not say how it is reached; the shipped drivers set bit 0 of write register 15 first and then write pointer 7, so that is the inferred switch. The PROM writes 0x40 (extended read enable); IRIX writes 0x60 (extended read enable and complete-CRC-reception) and then reads read register 14 expecting the same value, which it uses to tell a 85C30 from a plain Z8530 (see the page). A qtest can discriminate: after write register 15 gets 0x01 and write register 7 prime gets 0x60, a read of read register 14 returns 0x60.</doc>
+    <doc>Extended feature and FIFO control (85C30 only). The data sheet names the register and its bits but does not say how it is reached; the shipped drivers set bit 0 of write register 15 first and then write pointer 7, so that is the inferred switch. The PROM writes 0x40 (extended read enable); IRIX writes 0x60 and reads read register 14; if it returns 0x60 the driver treats the part as having a 4-byte transmit FIFO (in the 85230 layout bit 5 is the transmit FIFO interrupt level, where the 85C30 product specification puts complete CRC reception; see the page). A qtest can discriminate: after write register 15 gets 0x01 and write register 7 prime gets 0x60, a read of read register 14 returns 0x60.</doc>
     <field name="extended_read_enable" start="6" size="1" type="uint" grade="established"/>
     <field name="complete_crc_rx" start="5" size="1" type="uint" grade="established"/>
     <field name="dtr_req_fast" start="4" size="1" type="uint" grade="established"/>

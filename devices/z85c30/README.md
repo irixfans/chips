@@ -4,14 +4,15 @@ The Zilog Z85C30 is a two-channel serial controller (an SCC: two independent ful
 rate generator). The Indigo has HPC1 windows for three of them (the R3000 board's PROM touches the third; the R4000 board is inferred to fit two, see Board wiring); this page is the chip, [the IP20 serial page](../../platforms/ip20/serial.md)
 is how the Indigo wires and drives them. The register map, bit fields and grades are in [`registers.toml`](registers.toml); the generated
 reference is `registers.md`. Names askers use: Z85C30, Z8530, 85C30, ESCC, SCC, "duart" or `zduart` (the IRIX driver and diagnostic
-name), `zs` (the NetBSD name), the Indigo, Indy and Indigo2 serial controller, the console, keyboard and mouse UART.
+name), `zs` (the NetBSD name), Z85130 (the IRIX driver's header), Z85230 (Indigo2), the VTI 85CX30 inside Indy's IOC2, the Indigo, Indy and Indigo2 serial controller, the console, keyboard and mouse UART.
 
 Labels follow [AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown**. Nothing was measured on a board.
 
 ## Short answers (SCC on the Indigo, Indy and Indigo2)
 
-- **Baud-rate input on IP22 and IP24: RTxC, not PCLK (established for the shipped programs; which board net feeds RTxC is unknown).** 3.672 MHz, divided by 16 or 32 per the formula below; WR14 bit 1 (generator source from PCLK) is never set. See [the Indy and Indigo2 section](#indy-and-indigo2-ip22-and-ip24).
-- **Registers and byte lanes.** Indigo: HPC1 window `+0xd00`, `+0xd10`, `+0xd20` (channel B control byte `+3`, B data `+7`, A control `+0xb`, A data `+0xf` in each block; [HPC1 page](../hpc1/README.md#serial-windows-keyboard-and-mouse-clock)). Indy and Indigo2: one chip at physical `0x1fbd9830` with the same four byte offsets.
+- **Which part.** Indigo R3000 (IP12): two Z85C30PL (schematic). Indigo2: a Zilog Z85230. Indy: a VTI 85CX30 cell inside the IOC2, with 4-byte transmit and 8-byte receive FIFOs. See [Which part each board carries](#which-part-each-board-carries).
+- **Baud-rate input: RTxC, not PCLK.** 3.672 MHz, divided by 16 or 32 per the formula below; WR14 bit 1 (generator source from PCLK) is never set in shipped code. On IP12 the schematic draws a 3.672 MHz oscillator into RTxC (established); the IP20, IP22 and IP24 board nets are unknown. See [IP12 board wiring](#ip12-board-wiring).
+- **Registers and byte lanes.** Indigo: HPC1 window `+0xd00`, `+0xd10`, `+0xd20` (channel B control byte `+3`, B data `+7`, A control `+0xb`, A data `+0xf` in each block; [HPC1 page](../hpc1/README.md#serial-windows-keyboard-and-mouse-clock)). Indy and Indigo2: physical `0x1fbd9830` with the same four byte offsets.
 - **Interrupts.** Indigo: all serial blocks OR into INT2 local 0 bit 5 ([interrupt map](../../platforms/ip20/interrupts.md)). The keyboard is channel A and the mouse channel B of the first block ([keyboard and mouse](../../platforms/ip20/keyboard-mouse.md)).
 
 ## Sources
@@ -24,9 +25,12 @@ Labels follow [AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unk
   the bitsavers mirror at Stuttgart (`components/zilog/_dataBooks/`), SHA-256 `200c9309...6eb42` and `82401324...0b33a`; not held in the Library. Cited by
   section and printed page: the 1992 manual's reset-value table (Table 2-7, p. 2-15), register enhancements (2.3.5 and 2.3.6), test functions (2.6, p. 2-39),
   baud rate generator and WR14 text (Chapter 5, write register 14); the 1986 manual's reset figure (3-8, p. 3-9). Both describe the NMOS Z8530, the CMOS
-  Z85C30 and, in the 1992 manual, the ESCC family, so they are family descriptions; which part the Indigo boards carry is unknown (below).
+  Z85C30 and, in the 1992 manual, the ESCC family, so they are family descriptions; which part each board carries is [below](#which-part-each-board-carries).
 - **IRIX 6.5 Indigo serial driver object** (`zduart.o` in the IP20 serial archive) and the **Indigo PROM 4.0.5D** (070-8116-004; the
   4.0.5G image 070-8116-005 carries the same initialisation sequence at shifted addresses, checked for the sequences cited here).
+- **SGI, *IOC2 Chip* specification** (22 pages, held in the Library; the copy is marked confidential by SGI). Cited by printed page.
+- **HP-1 Schematic 032-8044-003 revision C** (the R3000 Indigo CPU board, 31 October 1991; public scan on bitsavers, `pdf/sgi/indigo/`). Cited by sheet.
+- **IRIX 6.5.7 serial driver source and headers** (public tree), read for this page and restated here.
 - **NetBSD sgimips `zs.c`** (public driver) for the channel layout and the clock constant.
 
 ## Access scheme (established)
@@ -47,12 +51,12 @@ data, channel A control, channel A data, so a big-endian CPU addresses a chip's 
 byte load or store (`lbu`/`sb` through the port pointers). The QEMU model, the Rust `z85c30` device described in `docs/system/mips/sgi/hardware/z85c30.rst` on the
 `sgi-origami` branch of the QEMU repository, decodes a 16-byte block as the four ports of the list above: it answers only byte lane 3 of each 4-byte
 slot (address bits 1:0 equal to 3), takes channel A from address bit 3 (B at the low addresses) and data against control from address bit 2. Anything else in the block reads zero and
-drops a write with a one-time log (inferred; what the board does for the other three lanes is unknown; would be settled by a bus read of those lanes on a board). Which address bits the board
-wires to the chip's A/B and D/C pins is read from the order of the ports, not from a schematic (inferred).
+drops a write with a one-time log (inferred; what the board does for the other three lanes is unknown; would be settled by a bus read of those lanes on a board). On IP12, address bit 3 drives A/B and bit 2 drives D/C (schematic sheet 17, **established**);
+on the other boards the same wiring is read from the order of the ports (inferred).
 
 ## Indy and Indigo2 (IP22 and IP24)
 
-The same SCC sits at physical `0x1fbd9830` on the IOC behind HPC3: channel B control at `+3`, B data `+7`, A control `+0xb`, A data `+0xf`, each a
+The Indy and Indigo2 serial channels sit at physical `0x1fbd9830` behind HPC3 (a Z85230 on Indigo2, a cell inside the IOC2 on Indy): channel B control at `+3`, B data `+7`, A control `+0xb`, A data `+0xf`, each a
 byte in the least significant lane (Linux `struct sgioc_uart_regs`, with `CHANNEL_B` 0 and `CHANNEL_A` 1; IRIX `zduart.o` `.data+0x90` and `+0x114` hold
 `0xbfbd9833`, `0xbfbd9837`, `0xbfbd983b`, `0xbfbd983f`; PROM 5.3 Rev E `0xbfc23b94`..`0xbfc23ba0`; established).
 
@@ -68,24 +72,58 @@ held data sheet text does not fix the polarity, but the 1992 user's manual does 
 RTxC pin (or the crystal oscillator, per WR11 bit 7), set selects PCLK, and hardware reset sets it clear. Established for the Z85X30 family. The public NetBSD `sys/dev/ic/z8530reg.h`
 names that bit "BRG clock taken from PCLK" when set and "from RTxC* pin or xtal osc" when clear (WR11 bit 7 chooses between a crystal and a TTL oscillator on RTxC), and
 Linux `drivers/net/hamradio/scc.c` sets the same bit with the comment "BRG source = PCLK". By those names the shipped code selects the **RTxC pin, with a TTL
-oscillator** (WR11 bit 7 clear) as the generator input, so the 3.672 MHz arrives on RTxC and not on PCLK. The IRIX serial driver's own header names the same WR14 mask "PCLK as baud rate generator source" and the driver never sets it, which agrees: that the shipped IRIX and PROM code select RTxC is **established** (the manual's polarity and the observed writes, which never set bit 1) (the same driver serves the Indigo, Indy and Indigo2; which board net feeds RTxC is a schematic matter, not held). The public driver names also agree,
+oscillator** (WR11 bit 7 clear) as the generator input, so the 3.672 MHz arrives on RTxC and not on PCLK. The IRIX serial driver's own header names the same WR14 mask "PCLK as baud rate generator source" and the driver never sets it, which agrees: that the shipped IRIX and PROM code select RTxC is **established** (the manual's polarity and the observed writes, which never set bit 1) (the same driver serves the Indigo, Indy and Indigo2; on IP12 the schematic confirms RTxC, and the IP22 and IP24 board nets are not held). The public driver names also agree,
 and NetBSD `sgimips/dev/zs.c` calls 3.672 MHz "PCLK" while programming the bit clear, so that label disagrees with the bit's own name. A model that takes the frequency
 is unaffected. Nothing was measured. Re-read: PROM 5.3 Rev E `0xbfc03f6c` to `0xbfc03f88` (WR14 `1`) and `0xbfc242b0` to `0xbfc242f0`
 (time constant from `0x3807c0` = 3672000).
 
-IRIX `du_init` also stores `0x30` ORed into its shadow of the IOC write register (`0x1fbd9878`) before touching the chip (`zduart.o` `0x92c`..`0x93c`); Linux
-names bits 5 and 4 there "UART mode, 1 = PC, 0 = Mac" for the two ports (`SGIOC_WRITE_U0AMODE`, `U1AMODE`; established for the store, the meaning is
-*established* from the Linux name). The interrupt line is mappable interrupt 0 bit 5 of INT3, on
+IRIX `du_init` also stores `0x30` ORed into its shadow of the IOC write register (`0x1fbd9878`) before touching the chip (`zduart.o` `0x92c`..`0x93c`). The IOC2
+specification (p. 18) names bits 5 and 4 there the PC (RS-232) or Mac (RS-422) mode of serial ports 1 and 2, cleared at reset, and Linux and the IRIX source agree (established). The interrupt line is mappable interrupt 0 bit 5 of INT3, on
 [the INT2 page](../int2/README.md#serial-controller-interrupt-on-the-indy-and-indigo2-ip22-ip24).
+
+## Which part each board carries
+
+| Board | Part | Grade |
+|---|---|---|
+| Indigo R3000 (IP12) | two Zilog Z85C30PL, U58 (keyboard and mouse) and U52 (serial ports); schematic sheet 17 | established |
+| Indigo R4000 (IP20) | not identified; the shared IRIX driver is written for a Z85130 and tolerates a Z8530 | unknown |
+| Indigo2 (IP22, "Full House") | Zilog 85C230 (Z85230), a separate chip (IOC2 specification pp. 3 and 22) | established |
+| Indy (IP24, "Guinness") | VTI 85CX30 cell inside the IOC2: Z85C30-compatible with the 85230's 4-byte transmit FIFO, 8-byte receive FIFO, WR7 prime, modified bus timing and RR0 latched during a read, without the 85230's extra SDLC and synchronous features (IOC2 specification pp. 3 and 22) | established |
+
+The IOC2 gives its serial cell a selectable clock: the byte at `0x1fbd9868`, bits 5:4, picks 10 MHz (0, the reset value), 6.67 MHz (1) or an external input (2 or 3) (p. 17), and a separate `CLK_SER` pin is there
+"only if a data loss problem exists" (p. 12). That this is the cell's PCLK is **inferred** (each UART has its own RTxC pin, p. 8). The channel is selected by bit 1 of the register word address (p. 14), which is byte address bit 3 as on the other boards.
+
+**What IRIX does with the difference (established, IRIX 6.5.7 source).** At start-up the driver writes WR15 `0x01` and WR7 prime `0x60` on every port and reads RR14. A part that returns `0x60` is treated as having a 4-byte transmit FIFO: each transmit
+interrupt writes up to four bytes to the data port with no status read between them (bit 5 of WR7 prime is the 85230's "interrupt when the transmit FIFO is empty"). A part that does not is given one byte per interrupt. So a model that answers the probe must take four back-to-back writes, or answer RR14 differently. A plain 85C30 also reads WR7 prime back at RR14 but has a one-byte buffer, so it would lose characters under this driver (inferred); IRIX 6.5 does not run on IP12, and whether any IP20 board pairs the two is unknown.
+
+## IP12 board wiring
+
+From the HP-1 schematic, sheets 17 to 19 and 21 (**established** for this board; that IP20 is wired alike is **inferred** where the shared software fits it).
+
+- **Clocks.** PCLK of both chips is a 10 MHz net (a 40 MHz oscillator divided by four), so the 3.5 PCLK access recovery time is 350 ns. RTxC of the keyboard and mouse chip (both channels) and RTxCB of the serial chip are a 3.672 MHz oscillator. RTxCA of the serial chip is the same oscillator or the GPi pin of its connector, chosen by bit 0 of the INT2 port byte (`SCC.CLK.SEL`; the IRIX IP20 header calls it the external clock of port 0).
+- **Interrupt acknowledge.** `/INTACK` and `IEI` are pulled high, so there is no acknowledge cycle and no interrupt-under-service bit is ever set by hardware. SYNC and WAIT/REQUEST go only to test points: no DMA request is wired.
+- **Keyboard channel (A, first chip).** `/DCD`, `/CTS` and `/TRxC` are pulled high (RR0 bits 3 and 5 read 0, inferred from the pins' polarity). RTS drives the LED control net.
+- **Mouse channel (B, first chip).** RxD is the mouse; `/CTS` is the Ethernet collision net and `/DCD` the Ethernet carrier-sense net. The IRIX IP20 driver reads DCD there for carrier and counts CTS external/status interrupts as collisions, and clears the interrupt enable once it has seen carrier (IRIX 6.5.7 source). TxD goes only to a test point.
+- **Serial connectors (second chip).** Channel A is the port named SER0 and channel B SER1. RxD comes through a differential receiver; CTS is the connector's HSKi input, DCD its GPi input and DTR drives HSKo. `/TRxC` of each channel is tied to that channel's `/CTS`, so the external-clock mode (WR11 `0x28`) takes its clock from HSKi. Bits 1 and 2 of the INT2 port byte (`SER0.SEL`, `SER1.SEL`) choose whether the TXD+ pin carries RTS (RS-423 style, what IRIX sets at start-up) or the other half of an RS-422 data pair.
+- **Unplugged connector.** GPi is pulled to the negative rail through 15 kohm, so `/DCD` is low and RR0 bit 3 reads 1 (inferred from the receiver's polarity). The level of an unconnected HSKi is unknown.
+
+**Modem signal polarity in IRIX (established, IRIX 6.5.7 header).** On IP20 all of RTS, DTR, CTS and DCD are taken as inverted: a clear WR5 RTS or DTR bit asserts the signal, and RR0 CTS or DCD clear means asserted. On IP22, IP26 and IP28 they are not inverted. A model that reads RR0 bit 3 as 0 therefore shows an IP20 carrier on every port and an IP22 modem port with no carrier.
+
+## Interrupt and status rules an implementer needs
+
+Zilog 1992 user's manual, cited by printed page; established for the Z85X30 family.
+
+- **Transmit.** The transmit IP is set when the buffer empties, not when WR1 bit 1 is first set; writing data or the Reset Tx Int Pending command clears it, and after the command none is raised until a further character has been loaded and has left (pp. 2-25, 5-3). The IRIX driver writes the first character itself for this reason.
+- **Receive modes.** In first-character mode (WR1 bits 4:3 = 01) the IP is set by the first character and cleared by reading it; no further receive interrupt comes until WR0 command 4 (enable interrupt on next receive character) or a special condition. All-characters mode (10) clears the IP as the character leaves the FIFO. In first-character and special-only modes a character with a special condition is held in the FIFO until the Error Reset command (pp. 2-22, 2-23, 5-3).
+- **External/status.** Each enabled source in WR15 has a latch on its RR0 bit, and all latches close together when any enabled source changes; RR0 then shows the frozen value until WR0 command 2 (reset external/status), which also re-raises the interrupt if a source changed meanwhile and stayed changed. Disabled sources read live. With WR1 bit 0 clear the latches work but no IP is set. Break raises an interrupt at both its start and its end even while another is pending (pp. 2-29, 5-3). At the end of a break one null character is left in the receive FIFO (p. 2-30).
+- **Vector.** With WR9 bit 0 set, the channel B read of RR2 carries the cause in V3:V1 (or V4:V6 with WR9 bit 4): 000 B transmit, 001 B external/status, 010 B receive, 011 B special receive, 100 A transmit, 101 A external/status, 110 A receive, 111 A special receive. A channel A read returns WR2 unchanged (p. 2-19). IRIX does not use it.
+- **Order.** Priority is A receive, A transmit, A external/status, then the same for B (p. 2-18). The IRIX handler reads RR3 through channel A, serves receive, then external/status, then transmit, and repeats until RR3 reads 0; it never issues Reset Highest IUS.
 
 ## WR14: local loopback and auto echo (Indy, Indigo2 and Indigo)
 
-Ratings here use six levels (established, inferred, unknown); *established*,
-*inferred* and *unknown* mean what [AGENTS.md](../../AGENTS.md) says. Page numbers are printed pages of the Zilog specification. A Windows NT
-serial driver is reported to run a loopback test when it loads; that was not examined here.
+Page numbers in this section are printed pages of the Zilog specification.
 
-**Bit layout (Figure 18, page 37; established).** Write register 14 is reached by pointer 14 and is write-only here (the extended-read feature is
-named on page 2, but the held text does not say which read register returns it: unknown; would be settled by reading each read register on a chip with extended read on).
+**Bit layout (Figure 18, page 37; established).** Write register 14 is reached by pointer 14 and is write-only: the 1992 user's manual lists the registers extended read makes readable (WR3, WR4, WR5, WR7 prime and WR10, p. 2-14) and WR14 is not one (established for the family).
 
 | Bit | Function |
 |---|---|
@@ -180,19 +218,19 @@ in the order the PROM and IRIX exercise them:
 | WR9 `0xc0` (hardware reset) then `0x08` (master enable), or `0xc8` in one write | both channels return to reset state; no interrupt output until bit 3 is set (IRIX 6.5-base `du_init` writes `0xc8` once per chip pair and has a separate `0x08` store; PROM writes `0xc0` only) |
 | WR9 `0xc0`, WR4 `0x44`, WR3 `0xc0` then `0xc1`, WR5 `0x60` then `0x68`, WR11 `0x50`, WR12 `0x0a`, WR13 `0`, WR14 `1` | the Indigo PROM's console bring-up (`0xbfc023e0`, [IP20 serial page](../../platforms/ip20/serial.md#console-bring-up-in-the-prom-established); the 0 is write register 13's, the PROM never writes 0 to WR14); afterwards RR0 bit 2 (transmit buffer empty) reads 1 and the PROM's putchar loop proceeds |
 | WR12 time constant 10 | about 9562 baud with a 3.672 MHz generator source and x16 clock |
-| WR15 `0x01`, WR7 prime `0x60`, then RR14 | reads `0x60` (IRIX 85C30 detection; RR14 is the extended-read register per the 1992 user's manual, **inferred** for the boards) |
+| WR15 `0x01`, WR7 prime `0x60`, then RR14 | reads `0x60` (the IRIX transmit-FIFO probe; RR14 is the extended-read register per the 1992 user's manual) |
 | WR15 written, then RR15 | reads the WR15 value with bits 0 and 2 as zero: Figure 20 (page 40) shows those two bits as 0 and bits 1, 3, 4, 5, 6 and 7 as the zero count, DCD, sync/hunt, CTS, transmit underrun and break interrupt enables (established for the figure; the QEMU model masks a WR15 read-back with `0xfa`). The FIFO text on page 29 says bit 2 of RR15 reports the SDLC FIFO enable, which the figure does not show; the part is never put in SDLC mode here, so both readings give 0 (no held software reads RR15) |
 | WR15 `0x81` (`0x09` on the mouse channel), WR7 prime `0x40`, WR5 written, then a pointer-5 read | reads back the WR5 value (PROM lamp helper; the product specification does not name the read register, the 1992 user's manual names RR5: **inferred** for the boards) |
 | WR9 `0xc0` then WR5 `0x00` on the third chip's channel A (`0x1fb80d2b`) | the only direct accesses to that chip in the R3000-board PROM (Rev C `0xbfc02a00` to `0xbfc02a4c`); the PROM also stores a pointer to it in RAM at `0xbfc215d8`, and no reader of that pointer was traced; WR5 `0x02` (RTS only) after WR9 `0xc0` on the first chip's channel A (`0x1fb80d0b`), and, when bit 15 of the word at `0xbfbd0000` is set, an earlier WR5 `0x6a` there (pointer at `0xbfc00588`, value at `0xbfc00590`) |
 | pointer 8 then a byte, both to the control port | the byte is transmitted as a data-port write is (PROM early console, **established**: data sheet programming text, page 32) |
-| WR0 command `0x10` / `0x28` / `0x38` | reset external/status, reset transmit interrupt pending, reset highest IUS (IRIX interrupt handler) |
+| WR0 command `0x10` / `0x28` / `0x30` | reset external/status, reset transmit interrupt pending, error reset (the commands the IRIX 6.5.7 driver issues) |
 | RR3 | pending bits for the two channels; transmit-pending is set when the transmit buffer empties with WR1 bit 1 set |
 
 ## Reset values
 
 The product specification gives no per-register reset table (all 84 pages searched). The 1992 user's manual does, for the whole Z85X30 family (Table 2-7, p. 2-15); the 1986
 Z8530 manual's figure 3-8 (p. 3-9) agrees except for two cells (WR14 bit 4 on a hardware reset, and RR1 bit 0, which the 1992 table leaves undefined and the 1986 figure prints as 0). **Established** for the
-family; the Indigo boards' part number is unknown, so for the boards it is **inferred**. No shipped program reads a register before writing it, so no value was seen on a board. X is undefined.
+family; the IP12 boards carry a Z85C30, the other boards' parts differ or are unknown (above), so for a board it is **inferred**. No shipped program reads a register before writing it, so no value was seen on a board. X is undefined.
 
 | Register | Hardware reset (bits 7 to 0) | Channel reset |
 |---|---|---|
@@ -232,12 +270,9 @@ SDLC status FIFO and byte counter, write register 7 prime with its extended read
 programmable DTR/REQ timing, and defaults for RR0 bit 7 and RR10 bit 6. With the FIFO off the part reads as the NMOS Z8530 (RR4 to RR7 are images of RR0
 to RR3, page 29). The 1992 user's manual (2.3.6, Table 2-5 footnote) says that with WR7 prime bit 6 set, write registers 3, 4, 5, WR7 prime and 10 read back as RR9, RR4, RR5, RR14 and RR11 (stated for the ESCC; the product specification names the feature without naming registers). For the Indigo parts that is **inferred**, and it agrees with IRIX's read of RR14 and the PROM's read of RR5. What the Indigo, Indy and Indigo2 software expects of the part is in the next section.
 
-## What a plain NMOS Z8530 would change (inferred)
+## What a plain NMOS Z8530 would change
 
-IRIX probes for the CMOS part's extended features per port at start-up (WR15 bit 0 set, WR7 prime `0x60`, RR14 compare) and records the
-result in a driver flag; the flag is set when the read-back differs. The shipped Indigo parts are therefore not assumed to be 85C30 by IRIX,
-but the PROM enables extended read unconditionally. The three Indigo chip types are not identified by any held source; this page models the
-85C30 because that is what the PROM's use of extended read needs. **Unknown** which part number the boards carry; would be settled by the package marking on a board's chip (the IRIX probe's result would only separate an extended-read part from a plain Z8530).
+An NMOS part has no WR7 prime, so IRIX's probe fails and the driver sends one byte per transmit interrupt (established, IRIX 6.5.7 source, which notes that some such parts were fitted in place of the intended CMOS ones). The PROM enables extended read unconditionally, and its keyboard lamp helper would then read RR1's image instead of WR5 (inferred). Which part an IP20 board carries is unknown; a package marking would settle it.
 
 ## Byte order
 
@@ -247,7 +282,7 @@ no multi-byte register and no swap rule inside the part; the lane choice is the 
 ## Bring-up sequence
 
 The PROM's console bring-up and the IRIX driver's sequence are in the Indy and Indigo2 section and the table above; both are software expectations. The public
-IRIX 6.5.5 driver source stores force-hardware-reset together with master interrupt enable (WR9 `0xc8`) once per chip pair. The IRIX 6.5-base IP22 and IP20 `zduart.o` objects (the 6.5.22 object is not held in this checkout, so that it matches is inferred) contain both forms in their start-up routine `du_init`: a WR9 store of `0xc8` (pointer 9, then the value, with 1 to 2 microsecond delays) once per chip pair, and a separate pointer-9, `0x08` store gated by a flag and by the port index being 0 or 1. So the driver's own sequence is the one-write `0xc8` plus the gated `0x08`; an earlier description on this page of `0xc0` then `0x08` is superseded. Established (disassembly). Unknown: the flag that gates the `0x08` store; would be settled by following the flag's reference in the IRIX `du_init` disassembly to the code that sets it.
+IRIX 6.5.5 driver source stores force-hardware-reset together with master interrupt enable (WR9 `0xc8`) once per chip pair. The IRIX 6.5-base IP22 and IP20 `zduart.o` objects (the 6.5.22 object is not held in this checkout, so that it matches is inferred) contain both forms in their start-up routine `du_init`: a WR9 store of `0xc8` (pointer 9, then the value, with 1 to 2 microsecond delays) once per chip pair, and a separate pointer-9, `0x08` store gated by a flag and by the port index being 0 or 1. So the driver's own sequence is the one-write `0xc8` plus the gated `0x08`; Established (disassembly). The flag that gates the `0x08` store is the remote-debug mode: kernel debugging on with the `rdebug` option non-zero. The chip holding the debug port then gets only the master interrupt enable, so it is not reset (established, IRIX 6.5.7 source).
 
 ## Interrupts
 
@@ -259,16 +294,14 @@ IRIX 6.5.5 driver source stores force-hardware-reset together with master interr
   cycle both need a Reset Highest IUS command afterwards (page 20). Established.
 - Board side: INT2 local 0 bit 5 on the Indigo and mappable interrupt 0 bit 5 of INT3 on the Indy and Indigo2 (see Board wiring). The public IRIX 6.5.5
   source for the serial driver is interrupt driven and sets only interrupt-enable bits in WR1 (established).
-- Enabling WR1 bit 1 on a channel that is already idle raises no transmit interrupt: **inferred**. The product specification says IP is never set for a source
-  whose enable bit is clear (page 19), so an earlier emptying of the buffer leaves nothing latched. The IRIX 6.5.5 serial driver (source, own words) and Linux
-  `ip22zilog.c` (`ip22zilog_start_tx`) both write the first character themselves to start transmit interrupts. A bare-metal test on a real chip (set the bit on an idle
-  transmitter, read RR3) would settle it.
+- Enabling WR1 bit 1 on a channel that is already idle raises no transmit interrupt (1992 user's manual p. 2-25, stated for the 85230 and consistent with the product specification's page 19;
+  established for that part, inferred for the 85C30). IRIX and Linux `ip22zilog.c` both write the first character themselves to start transmit interrupts.
 
 ## DMA and descriptor formats
 
 The part has a block-transfer mode: WR1 bits 7:5 make the WAIT/REQUEST pin a request line for a DMA controller, and the DTR/REQUEST pin gives full-duplex
 requests (page 21). It has no descriptor format. The public IRIX 6.5.5 driver never sets the wait/request bits (established), so the serial ports there are
-interrupt driven. Unknown: whether the WAIT/REQUEST or DTR/REQUEST pins reach any HPC or IOC input on these boards; would be settled by a board schematic, none held.
+interrupt driven. On IP12 WAIT/REQUEST goes only to test points and DTR/REQUEST is the DTR output (schematic sheet 17, established). Unknown for IP20, IP22 and IP24: a board schematic would settle it; none is held.
 
 ## Error behaviour
 
@@ -282,11 +315,12 @@ interrupt driven. Unknown: whether the WAIT/REQUEST or DTR/REQUEST pins reach an
 
 ## Timing and ordering
 
+- PCLK is 10 MHz on IP12 (established) and by default on Indy (inferred, above), so 3.5 PCLK is 350 ns; the IRIX header states the same figure for the 85130.
 - Established: accesses to the part must be at least 3 PCLK apart, falling edge of WR or RD to the next such edge, whatever register or channel (page 40);
   the CMOS part's valid access recovery time is 3.5 PCLK (page 57); a hardware reset needs WR and RD held low for at least 75 ns at 16 MHz, 100 ns at 10 MHz and 145 ns at
   8.5 MHz (page 57).
 - The public IRIX header issues a 2 microsecond delay before each register access on IP20, IP22, IP26 and IP28 and flushes the bus first on the Indigo and
-  IP28 (established). Unknown: the PCLK frequency on each board, so whether that delay always exceeds 3.5 PCLK; would be settled by the schematic.
+  IP28 (established), which exceeds 3.5 PCLK at 10 MHz. Unknown: the PCLK frequency on IP20 and Indigo2; would be settled by their schematics.
 
 ## Software expectations
 
@@ -306,10 +340,10 @@ PROM polls RR0 bit 2 to transmit. All are software expectations. The public NetB
 - Indigo: HPC1 windows for three chips at `+0xd00`, `+0xd10` and `+0xd20` (the R3000 board's PROM reads and writes the third; shipped code on the R4000 board never does, so two chips is the inference there), all serial interrupts ORed to INT2 local 0 bit 5; Indy and Indigo2: one chip at
   `0x1fbd9830` on the IOC behind HPC3 with its interrupt on INT3 mappable 0 bit 5 ([IP20 serial page](../../platforms/ip20/serial.md), [INT2 page](../int2/README.md#serial-controller-interrupt-on-the-indy-and-indigo2-ip22-ip24)).
   The keyboard is channel A and the mouse channel B of the first Indigo chip.
-- Unknown: which board net feeds the RTxC pin and the PCLK pin; would be settled by the Indigo schematic (the polarity of WR14 bit 1 is settled, see the clock section). Unknown: whether the R4000 Indigo board fits the third controller; shipped code never reads it and both PROMs size four
+- IP12's pin connections are in [IP12 board wiring](#ip12-board-wiring). Unknown: the nets on IP20, IP22 and IP24; their schematics would settle it. Unknown: whether the R4000 Indigo board fits the third controller; shipped code never reads it and both PROMs size four
   ports from a routine that always returns 1, so it is inferred absent; would be settled by a hardware read or by the R3000 board's use of it.
 - The R3000 Indigo board has no third controller (**established**): schematic sheet 17 draws two Z85C30 chips and INT2's third serial input is tied high, so the PROM's writes to the third block reach nothing ([IP12 keyboard and mouse](../../platforms/ip12/keyboard-mouse.md#which-chip-which-channels), [IP12 audio](../../platforms/ip12/audio.md)). The third chip of the shared PROM and driver is the Personal IRIS's.
-- The IRIS Indigo Owner's Guide (007-9065-050, printed p. 83) says the serial connectors on the back are labelled 1 and 2 and warns against using the keyboard connector for serial devices; it gives no mapping from those labels to the chip's channels or to the software's port numbers. Unknown: which of ports 2 and 3 is the connector labelled 1; would be settled by a loopback test on a board or the Indigo schematic.
+- The IRIS Indigo Owner's Guide (007-9065-050, printed p. 83) says the serial connectors on the back are labelled 1 and 2 and warns against using the keyboard connector for serial devices; and says a console terminal goes on connector 1. The console is channel B of the second chip (the PROM and IRIX's default console port), so connector 1 is channel B (**inferred**).
 
 ## Algorithms
 
@@ -323,7 +357,7 @@ PROM polls RR0 bit 2 to transmit. All are software expectations. The public NetB
 | Section | Answer |
 |---|---|
 | register map | [Access scheme](#access-scheme-established) |
-| reset values | Established for the Z85X30 family by the 1992 user's manual (Table 2-7), inferred for the boards (part unknown); registers with undefined bits (WR1 and others) have only their defined bits. Nothing read on a board. See [Reset values](#reset-values) |
+| reset values | Established for the Z85X30 family by the 1992 user's manual (Table 2-7), inferred for the boards; registers with undefined bits (WR1 and others) have only their defined bits. Nothing read on a board. See [Reset values](#reset-values) |
 | bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
 | interrupts | [Interrupts](#interrupts) |
 | DMA and descriptor formats | [DMA and descriptor formats](#dma-and-descriptor-formats) |
@@ -335,18 +369,29 @@ PROM polls RR0 bit 2 to transmit. All are software expectations. The public NetB
 | pixel formats and arithmetic | Not applicable: a serial controller carries no pixels |
 | algorithms | [Algorithms](#algorithms) |
 | errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
-| board wiring | [Board wiring](#board-wiring) |
+| board wiring | [Board wiring](#board-wiring), [IP12 board wiring](#ip12-board-wiring) |
 
 Checklist: complete
 
 ## Cold read
 
-Last read at 2968f71f4f19 on 2026-12-24: 14 gaps fixed, 8 hardware-only, 7 model approximations listed below.
+Last read at b1fce91b234b on 2026-12-28, against this page and QEMU `sgi-origami` b77f03453484 (`rust/hw/char/z85c30` and the Z85C30 manual page).
 
-- WR7 prime resets to `0x20`, a value this page does not carry (ESCC layout).
-- Reset is zero for WR4 bit 2, WR11, WR14 bit 5, RR0 bit 6 and RR1, where the table has those bits set.
-- Local loopback does not put the transmitted byte on TxD, which this page's 1992 text says carries it.
-- External and status interrupts are never raised, though the PROM and IRIX enable them on the mouse channel.
-- Channel B's RR2 returns WR2 unmodified; this page says status modifies it.
-- An arriving character is dropped when the FIFO is full; this page says overrun is buffered with the character it hit.
-- The other three lanes of each slot read zero and drop writes; the board's behaviour there is unknown.
+Hardware-only gaps (a schematic, marking or board would settle them):
+
+- What the three other byte lanes of each slot return and accept.
+- Which part an IP20 board carries, and whether its third chip is fitted.
+- The RTxC, PCLK and modem nets on IP20, IP22 and IP24, and the level of an unconnected HSKi input.
+- Reset values of the undefined bits, the CMOS defaults of RR0 bit 7 and RR10 bit 6, and the possible misprint for WR14 bit 4.
+- Loopback's TxD level (the two Zilog texts disagree), and the auto echo points marked unknown above.
+- RR1 bit 0 with a character waiting and the transmitter off.
+- What the VTI cell's data-loss clock pin works around.
+
+Where the QEMU model differs from this page (it models only the Indigo; each item is answered above):
+
+- WR7 prime resets to `0x20` and some registers reset to zero against [Reset values](#reset-values).
+- It answers IRIX's probe as a FIFO part but holds one transmit byte; this loses nothing only because it sends at once.
+- RR0 bits 3 and 5 always read 0: on IP20 that reads as carrier and CTS asserted, which is why opens and Ethernet carrier work; on a board the unplugged DCD reads 1 and the mouse channel follows Ethernet.
+- No external/status interrupts, latches, break, Enable Int on Next Rx Character, first-character re-arming or RR2 status.
+- Local loopback does not drive TxD, and an arriving character is dropped on a full FIFO.
+- The manual page says no source identifies the part number and that the clock pin is unknown; the IP12 schematic answers both for IP12.
