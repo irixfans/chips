@@ -144,19 +144,19 @@ The sheet ratings are for the SAA7120H and SAA7121H; that the fitted chip is one
 | Section | Answer |
 |---|---|
 | register map | [Register fields](#register-fields) and [Registers SGI's driver exposes](#registers-sgis-driver-exposes) |
-| reset values | [Behaviour summary](#behaviour-summary); Unknown: power-on contents of the registers reset leaves alone; the sheet gives none and they are write-only, so only a real part's output could show them |
+| reset values | [Behaviour summary](#behaviour-summary); Unknown: power-on contents of the registers reset leaves alone; the sheet gives none and they are write-only, so they are settled by a real part's output alone |
 | bring-up sequence | [Behaviour summary](#behaviour-summary) and [presence and load](../../software/visws/analog-video-option.md#presence-and-load) |
 | interrupts | Not applicable: the pin list has no interrupt output |
 | DMA and descriptor formats | Not applicable: the chip is not a bus master |
 | byte order | [Bus interface](#bus-interface): one byte per register; subcarrier and caption bytes low first |
-| error behaviour | [Bus interface](#bus-interface) and [Behaviour summary](#behaviour-summary); Unknown: the response to a subaddress above `0x7f`; a bus trace of a real part would settle it |
+| error behaviour | [Bus interface](#bus-interface) and [Behaviour summary](#behaviour-summary); Unknown: the response to a subaddress above `0x7f`; settled by a bus trace of a real part |
 | timing and ordering | [Bus interface](#bus-interface) and [Behaviour summary](#behaviour-summary) |
 | revision differences | [Identification](#identification) (SAA7120H against SAA7121H, status version `001`) |
 | software expectations | [Register fields](#register-fields) and [what a model needs](#what-a-model-needs) |
 | pixel formats and arithmetic | [Video path](#video-path) and [Register fields](#register-fields) |
-| algorithms | [Video path](#video-path); Unknown: the filter coefficients; the sheet gives curves only and no software reads the analogue output |
-| errata and driver workarounds | Unknown: no erratum sheet held and the driver names no workaround; a Philips errata sheet would settle it |
-| board wiring | [Behaviour summary](#behaviour-summary); Unknown: pin-level wiring; a board schematic or continuity trace would settle it |
+| algorithms | [Video path](#video-path); Unknown: the filter coefficients; the sheet gives curves only and no software reads the analogue output; settled by a measurement of the output of a real part |
+| errata and driver workarounds | Unknown: no erratum sheet held and the driver names no workaround; settled by a Philips errata sheet |
+| board wiring | [Behaviour summary](#behaviour-summary); Unknown: pin-level wiring; settled by a board schematic or continuity trace |
 
 Checklist: complete
 

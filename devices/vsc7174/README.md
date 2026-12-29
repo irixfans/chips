@@ -247,7 +247,7 @@ shared with the serial ROM (inferred). Which port feeds which drive sled or DVD,
 | byte order | [DMA](#dma) and [port registers](#port-registers) |
 | error behaviour | [Errors and interrupts](#errors-and-interrupts-in-software) and [port registers](#port-registers) |
 | timing and ordering | [Timing and ordering](#timing-and-ordering) |
-| revision differences | Unknown: no VSC 7174 revision is read by any driver; an `lspci -vnn` capture of an IO10 or a Vitesse data sheet would settle it |
+| revision differences | Unknown: no VSC 7174 revision is read by any driver; settled by an `lspci -vnn` capture of an IO10 or a Vitesse data sheet |
 | software expectations | [Bring-up](#bring-up) and [errors and interrupts](#errors-and-interrupts-in-software) |
 | algorithms | [Link CRC](#link-crc) |
 | errata and driver workarounds | [Errata and workarounds](#errata-and-workarounds) |

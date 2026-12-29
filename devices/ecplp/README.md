@@ -340,7 +340,7 @@ it selects a mode (established, source and `plpattach`).
 | Section | Answer |
 |---|---|
 | register map | [Where the registers are](#where-the-registers-are) |
-| reset values | Unknown: power-on values of the parallel registers and the DMA address, count and control words on any SGI board; a read before the first write on a real board, with the repository owner's approval, would settle them. No IRIX path depends on them. See [Reset values](#reset-values) and [Bring-up sequence](#bring-up-sequence) |
+| reset values | Unknown: power-on values of the parallel registers and the DMA address, count and control words on any SGI board; settled by a read before the first write on a real board, with the repository owner's approval. No IRIX path depends on them. See [Reset values](#reset-values) and [Bring-up sequence](#bring-up-sequence) |
 | bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
 | interrupts | [Interrupts](#interrupts) |
 | DMA and descriptor formats | [DMA order and byte order](#dma-order-and-byte-order), [IOC3 parallel DMA registers](../ioc3/coverage.md#parallel-port-dma-registers-0x80-to-0x98-roles-established-by-two-agreeing-sources) and O2 context words in [MACE ISA `par_context_a`](../mace_isa/registers.md#register-par_context_a) |

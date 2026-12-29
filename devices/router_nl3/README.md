@@ -198,11 +198,11 @@ router, which reports the same part number).
 | byte order | [Revision, byte order and wiring](../router/behaviour.md#revision-byte-order-and-wiring) |
 | error behaviour | [Status, port errors and routing tables](#status-port-errors-and-routing-tables) for the bits and how they clear; [Errors and counters](../router/behaviour.md#errors-and-counters), read on the Origin 2000 router and inferred here |
 | timing and ordering | [Reset fences](../router/behaviour.md#reset-fences), read on the Origin 2000 router and inferred here |
-| revision differences | Inferred: none known. Only revision 1 appears (register 0's reset value, the Altix scan and the IRIX inventory), and both tables describe one layout |
+| revision differences | [A real router's identification code](#a-real-routers-identification-code): Inferred: none known. Only revision 1 appears (register 0's reset value, the Altix scan and the IRIX inventory), and both tables describe one layout |
 | software expectations | [the NL3 section](../../software/firmware/snprom/numalink-neighbours.md#numalink-3-router-part-0x3017-what-the-prom-accepts-and-does-to-one) |
 | pixel formats and arithmetic | Not applicable: the router carries packets, never pixel data |
 | algorithms | [Status, port errors and routing tables](#status-port-errors-and-routing-tables) for turn counts and slots; [Routing-table entries and lookup](../router/behaviour.md#routing-table-entries-and-lookup) for which table a destination uses, read on the Origin 2000 router and inferred here |
-| errata and driver workarounds | Inferred: none. No revision test or workaround for this part was found in the SHub 1 PROM's NL3 routines, the IP35 kernel's router accessors or the public header |
+| errata and driver workarounds | [What the tables give and what they do not](#what-the-tables-give-and-what-they-do-not): Inferred: none. No revision test or workaround for this part was found in the SHub 1 PROM's NL3 routines, the IP35 kernel's router accessors or the public header |
 | board wiring | [R-brick NUMAlink 3 ports](../../platforms/bricks/rbrick.md#numalink-3-ports) |
 
 Checklist: complete

@@ -1207,7 +1207,7 @@ its processor interface unit; it gives no accepted-address list, read response g
 | Section | Answer |
 |---|---|
 | register map | [Register inventory](#register-inventory) and [registers.md](registers.md) |
-| reset values | [Reset expectations](#reset-expectations): MEM_REF, the trigger source and the masks are stated by software. Unknown: the rest; the [reads on an Octane2](#reads-measured-on-an-octane2) are after firmware, and a dump at power-on would settle them |
+| reset values | [Reset expectations](#reset-expectations): MEM_REF, the trigger source and the masks are stated by software. Unknown: the rest; the [reads on an Octane2](#reads-measured-on-an-octane2) are after firmware, so they are settled by a dump at power-on |
 | bring-up sequence | [Access sequences](#access-sequences-established-unless-marked) and [Reset expectations](#reset-expectations) |
 | interrupts | [Interrupt vectors](#interrupt-vectors-established-names-from-the-monitor-table-at-0x48858) and [Cause bits](#cause-bits-established-names-from-the-kernel-and-monitor-tables) |
 | DMA and descriptor formats | [DMA from a widget](#dma-from-a-widget) and [Flow control](#flow-control) |

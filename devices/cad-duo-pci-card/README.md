@@ -132,7 +132,7 @@ Checklist: complete
   parts list for 030-1155.
 - Whether SGI listed the card for the Origin 300 or Origin 3000. The Origin 3000 Technical Configuration guide's
   supported PCI card table (007-4311-002, Table 4-7, p. 51) has no card of this kind. The Origin 300 user's guide
-  (007-4365-002, p. 45) points to SGI's online support list, which would settle it and is not held.
+  (007-4365-002, p. 45) points to SGI's online support list. SGI's online list would settle it and is not held.
 
 ## Cold read
 

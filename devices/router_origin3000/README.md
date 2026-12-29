@@ -154,17 +154,17 @@ reset gives the values under [Reset values](#reset-values) (inferred).
 | register map | [registers.md](registers.md#registers), [Port blocks](#port-blocks) and [What each register must do](#what-each-register-must-do) |
 | reset values | [Reset values](#reset-values) |
 | bring-up sequence | [Reads during discovery](../router_sn1/README.md#reads-during-discovery-established) and [writes during router setup](../router_sn1/README.md#writes-during-router-setup-established), both the IP35 PROM; [fences](../../platforms/bricks/rbrick.md#partition-fences-and-reset) |
-| interrupts | Inferred: none. The register description has no interrupt enable, pending or destination field, and the software that watches a router polls it |
+| interrupts | [What each register must do](#what-each-register-must-do): Inferred: none. The register description has no interrupt enable, pending or destination field, and the software that watches a router polls it |
 | DMA and descriptor formats | Not applicable: the router forwards packets and holds no descriptors or DMA engine |
 | byte order | Registers are whole 64-bit vector payloads; [Vector access](#vector-access) |
 | error behaviour | [Status word](#status-word), [What each register must do](#what-each-register-must-do) and [counter output](../router_sn1/README.md#link-counter-output) |
-| timing and ordering | Unknown: packet and register latency. Software only needs a reply within its vector poll, 25.6 ms per try ([vector I/O](../bedrock_lb/README.md#vector-read-and-write-as-the-prom-uses-them)); a timed vector read on a real router would settle it |
+| timing and ordering | Unknown: packet and register latency. Software only needs a reply within its vector poll, 25.6 ms per try ([vector I/O](../bedrock_lb/README.md#vector-read-and-write-as-the-prom-uses-them)); settled by a timed vector read on a real router |
 | revision differences | Inferred: only revision 1 appears (reset value of `0x0`, IRIX inventory). [Port block addressing](../router/README.md#port-block-addressing-established-per-build-the-two-builds-differ) differs from the Origin 2000 router |
 | software expectations | [What each register must do](#what-each-register-must-do) and [link-down messages](../router_sn1/README.md#messages-when-links-are-down-prom-6210-text-established-triggers-as-noted) |
 | pixel formats and arithmetic | Not applicable: the router carries packets, never pixel data |
 | algorithms | [Routing](#routing) |
-| errata and driver workarounds | Inferred: none. No revision test or workaround for this part appears in the router accessors, the PROM routines read or the public header |
-| board wiring | [R-brick NUMAlink 3 ports](../../platforms/bricks/rbrick.md#numalink-3-ports): rear connectors A to H are numbered 1 to 8, with C-bricks on 2 to 5. Unknown: whether those numbers are the chip's link numbers; a PROM boot or router probe naming the ports of a known cabling would settle it |
+| errata and driver workarounds | [What each register must do](#what-each-register-must-do): Inferred: none. No revision test or workaround for this part appears in the router accessors, the PROM routines read or the public header |
+| board wiring | [R-brick NUMAlink 3 ports](../../platforms/bricks/rbrick.md#numalink-3-ports): rear connectors A to H are numbered 1 to 8, with C-bricks on 2 to 5. Unknown: whether those numbers are the chip's link numbers; settled by a PROM boot or router probe naming the ports of a known cabling |
 
 Checklist: complete
 

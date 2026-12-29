@@ -379,7 +379,7 @@ taken to be the kHz crystal misprinted (**inferred**).
 | register map | [Register map](#register-map) |
 | reset values | [Reset values](#reset-values) |
 | bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
-| interrupts | [Interrupt routing](#interrupt-routing); Unknown: what the HPC1 does with the chip's interrupt line, and the R4000 board's wiring, under [Unknown](#unknown) |
+| interrupts | [Interrupt routing](#interrupt-routing); Unknown: what the HPC1 does with the chip's interrupt line, and the R4000 board's wiring; settled by an HPC1 specification and the board's schematic ([Unknown](#unknown)) |
 | DMA and descriptor formats | Not applicable: the chip is a byte-wide peripheral with no bus master or request pin (pin list, handbook page 2-74) |
 | byte order | [Window and byte lane](#window-and-byte-lane-established) |
 | error behaviour | [Error behaviour](#error-behaviour) |

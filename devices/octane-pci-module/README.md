@@ -167,7 +167,7 @@ worked with such a card. **Inferred**: the guide does not name the card.
 | interrupts | [Interrupt wiring](#interrupt-wiring) |
 | DMA and descriptor formats | Cards DMA through the Bridge; the module adds no descriptors. Translation: [the Bridge page](../bridge/README.md#how-irix-6523-picks-a-dma-translation) |
 | byte order | The Bridge's swap rules apply unchanged: [the Bridge byte-order page](../bridge/byte-order.md) |
-| error behaviour | The Bridge's: an empty device is [an unclaimed cycle](../bridge/README.md#unclaimed-cycles-the-master-time-out-and-window-behaviour), which software guards ([Slot device numbers](#slot-device-numbers)). With no module fitted or a dead link the PROM and IRIX list nothing at widget 13. Unknown: the value a real empty-device read returns; a guarded read at device 4 with the owner's approval would settle it |
+| error behaviour | The Bridge's: an empty device is [an unclaimed cycle](../bridge/README.md#unclaimed-cycles-the-master-time-out-and-window-behaviour), which software guards ([Slot device numbers](#slot-device-numbers)). With no module fitted or a dead link the PROM and IRIX list nothing at widget 13. Unknown: the value a real empty-device read returns; settled by a guarded read at device 4 with the owner's approval |
 | timing and ordering | [Limits software sees](#limits-software-sees-and-what-irix-and-the-prom-show) (33 MHz); the link-up timing is on [the XBow family page](../xbow/family.md#training-and-timing) |
 | revision differences | [Identity and revisions](#identity-and-revisions) |
 | software expectations | [Limits software sees](#limits-software-sees-and-what-irix-and-the-prom-show) |

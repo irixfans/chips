@@ -244,7 +244,7 @@ The host-protocol questions (L2 routing, console baud, no-argument requests) are
 | software expectations | [What a model of the link needs](host-link.md#what-a-model-of-the-link-needs) and [request codes sent to the brick controller](#request-codes-sent-to-the-brick-controller-ip35-l1_commando) |
 | pixel formats and arithmetic | Not applicable: a system-controller UART and message protocol with no pixel data |
 | algorithms | [Packet framing and the CRC-16](#packet-framing-established-brl1_send-0xf0c-and-crc16_calc-0xc4c-read-in-full) |
-| errata and driver workarounds | One software workaround: SGI Linux v2.5.0 `uart_putc` delays (`UART_DELAY(57)`) before each byte under its `BRINGUP` build symbol, commented as avoiding dropped characters (established); the fault behind it is not recorded. IRIX `uart_putc`, the PROM transmit routine and OpenBSD `l1.c` carry none. No erratum is named; the two L1 patch release notes held name none |
+| errata and driver workarounds | [Node-local UART](#node-local-uart-ip35-l1o): One software workaround: SGI Linux v2.5.0 `uart_putc` delays (`UART_DELAY(57)`) before each byte under its `BRINGUP` build symbol, commented as avoiding dropped characters (established); the fault behind it is not recorded. IRIX `uart_putc`, the PROM transmit routine and OpenBSD `l1.c` carry none. No erratum is named; the two L1 patch release notes held name none |
 | board wiring | [Console and L1-to-L2 connectors of the IP53 family](console-connectors.md) and [where the UART is](host-link.md#where-the-uart-is) |
 
 Checklist: complete
