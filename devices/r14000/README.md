@@ -124,7 +124,7 @@ Nothing in a held document describes R14000 floating-point arithmetic. The R1200
 
 ## Timing and ordering
 
-- A model of the R14000 should tick Count every other processor clock and assert IP7 when Count equals Compare. The rating is established for the rate and inferred for the R14000 itself. The R10000 manual's text says Count ticks every other PClk cycle while its figure caption says every processor cycle (R10000 manual p. 244), and the NEC manual repeats both (p. 218), so no manual settles the rate for any family member. IRIX on the Octane calibrates the processor clock by counting Count ticks against a timer and doubling the result, so its code expects half rate, and so does the IRIX source for the IP27 board (it doubles a Count rate measured against the Hub real-time clock and accepts the result only within 2 MHz of the configured CPU speed); Linux's O2 start-up doubles too. All three are software expectations for R10000-family parts, the R14000 included on the Octane. Which statement matches silicon is unknown; settled by reading Count against a known clock on a part.
+- Count advances every other processor clock, and Cause IP7 is set when Count equals Compare ([the CP0 page](../r10000_cp0/README.md#count-compare-and-causeip7)). Established for the R10000 from the manual's text (p. 244) and IRIX, which doubles the measured Count rate to get the CPU clock; the figure caption that says every cycle is read as a mistake. Inferred for the R14000.
 - Branch-likely instructions are always predicted taken, so their delay-slot instruction is always speculatively executed; uncached accesses are never speculative, but cached loads and stores and instruction fetches are, and a speculated store that misses refills the line dirty. Established for the R10000 (UM v1.1 errata, notes to pages 14 and 21 of that edition), inferred for the R14000. This is why non-coherent cached DMA needs care with the xkphys window.
 - Performance counters count two cycles after the event on the R12000 family (NEC UM4 p. 238); software needs a delay instruction between a control write and the first counter write. This is the rule a model of the R14000 should follow: inferred for the R14000, established for the R12000.
 
@@ -201,7 +201,7 @@ The model differs from the page here:
 Hardware-only gaps, each needing an R14000 manual or a part:
 
 - What Config stores on a write, and whether bit 24 is delayed speculative dirty and what bit 23 does inside the part.
-- The partial `LWR` upper word, the narrow store lanes, the Count rate and FCSR arithmetic on the R14000 itself.
+- The partial `LWR` upper word, the narrow store lanes and FCSR arithmetic on the R14000 itself.
 - Count, Compare and the performance controls and counters straight after reset.
 - Soft-reset preservation, reserved bits and their side effects, and R14000 differences in CacheErr and cache diagnostics.
 - PRId, FIR and Config reads from an Origin 300 or Fuel, the reset mode words those boards and the Origin 350 drive, and how the board drives them in a multiprocessor node.
