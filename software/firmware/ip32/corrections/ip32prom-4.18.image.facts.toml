@@ -8757,6 +8757,14 @@ why = "points to a string; field of the interface table entry at 0x81054310"
 
 [[data]]
 segment = "firmware"
+address = "0x81054394"
+size = "0x800"
+type = "unsigned int[512]"
+name = "rate_params_81054394"
+why = "64 records of eight words: a count, 88200, an integer, then five single-precision values"
+
+[[data]]
+segment = "firmware"
 address = "0x81054c48"
 size = "0x2"
 type = "char[2]"
