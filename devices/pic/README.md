@@ -376,6 +376,11 @@ relocations; `pcibr_force_interrupt` and `pcibr_intr_func` read in full).
   mask and unmask methods and no end-of-interrupt method, so nothing forces at the end of a dispatch; the other force is on
   retargeting (`pcibr_target_interrupt`). The scan runs on SHub 1 only, and `sn_check_intr` tests `irq_int_bit & status`
   where `irq_int_bit` is the pin number: it never forces pin 0, and forces pin 1 only if pin 0's status bit is also set.
+- **The 2.6.33-era SN2 kernel rearms a pin after every interrupt** (established from the kernel source, `v2.6.33-rc5:arch/ia64/sn/kernel/irq.c`,
+  `sn_end_irq`). It ends by calling `force_interrupt` when `sn_force_interrupt_flag` is set, and the flag starts at 1. The call goes
+  through the provider's `force_interrupt` (`arch/ia64/sn/pci/pcibr/pcibr_provider.c`), and `pcireg_force_intr_set` in `pcibr_reg.c` writes 1 to the
+  pin's force-with-pin register (`p_force_pin[n]`, `+0x1c0 + 8n`). Linux 3.14 has neither `sn_end_irq` nor the flag. A write there sends a packet only while the pin is active, which fits the inferred rule above: a PIC sends one
+  packet per rise, and a re-post is needed to get a level that stayed high through its handler to the host again.
 - **Early-revision enable toggle** (established: `pcibr_intr_func` `0x8674` to `0x8864`; the driver at `pcibr_intr.c`
   lines 943 to 966). For chip type 2 at PIC revision 1 only (the test is `(1 << rev) & 2`), the handler clears and
   sets the pin's enable bit under the chip lock on entry, a workaround for a runaway interrupt. A revision 3 PIC
