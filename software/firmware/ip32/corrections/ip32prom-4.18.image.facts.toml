@@ -16034,6 +16034,30 @@ why = "glyph bitmap of the first font set up by tx_init_tables; CrmTpDrawbitmap 
 
 [[data]]
 segment = "firmware"
+address = "0x8105cffc"
+size = "0x58"
+type = "unsigned short[44]"
+name = "font_bits_8105cffc"
+why = "glyph bitmap of the second font set up by tx_init_tables; font_draw_char steps it in halfwords and CrmTpDrawbitmap loads halfwords"
+
+[[data]]
+segment = "firmware"
+address = "0x8105d08c"
+size = "0xf60"
+type = "unsigned short[1968]"
+name = "font_bits_8105d08c"
+why = "glyph bitmap of the third font set up by tx_init_tables; font_draw_char steps it in halfwords and CrmTpDrawbitmap loads halfwords"
+
+[[data]]
+segment = "firmware"
+address = "0x8105e2e4"
+size = "0x724"
+type = "unsigned short[914]"
+name = "font_bits_8105e2e4"
+why = "glyph bitmap of the fourth font set up by tx_init_tables; font_draw_char steps it in halfwords and CrmTpDrawbitmap loads halfwords"
+
+[[data]]
+segment = "firmware"
 address = "0x8105f4d4"
 size = "0xa8"
 type = "unsigned short[84]"
