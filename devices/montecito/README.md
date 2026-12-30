@@ -14,7 +14,7 @@ Grades: **established**, **inferred**, **unknown**.
 - **RM**: Intel Dual-Core Update to the Itanium 2 Processor Reference Manual (308065-001).
 - **cpuinfo captures**: Linux `/proc/cpuinfo` and sysfs trees published in the hwloc test suite, `tests/hwloc/linux/`. They are Montvale (model 1) machines.
 - **Linux**: `arch/ia64` in [linux-sn2](../../references/code/linux-sn2).
-- **Specification update**: Intel Itanium Processor Specification Update, April 2014 (251141-063), which covers the 9000 and 9100 series. Its errata for those series were not read for this page.
+- **Specification update**: Intel Itanium Processor Specification Update, April 2014 (251141-063), which covers the 9000 and 9100 series. Of its errata for those series, only 165 and 192 were used here.
 - Nothing here is a measurement on hardware.
 
 ## CPUID
@@ -105,7 +105,49 @@ Eight entries in the SDM figure 11-14 layout. Entry 0 (light halt) = `0x30000000
 
 A static scan of the whole image finds 143 M-unit and 49 B-unit words that the architecture reserves (counts as in [the cross-vendor comparison](../../software/firmware/snprom/pal/cross-vendor.md)), `cpuid[3]` as the only CPUID register read (25 sites), 161 constant `msr[]` indices and 480 `msr[]` accesses whose index is computed. A static scan does not show which of them run on a given boot, so the boot-path list is **unknown**; a trace of PAL_A and PAL_B from reset would settle it.
 
-Indirect MSR reads follow one protocol (established): clear bit 48 of MSR 690, write the index to MSR 1167, `srlz.d`, read `msr[index]`, retry if MSR 690 bit 48 has become set, then set it.
+Indirect MSR reads follow one protocol: see [the next section](#msr-690-bit-48-and-msr-1167-the-indirect-read).
+
+### MSR 690 bit 48 and MSR 1167: the indirect read
+
+The sequence is: clear MSR 690 bit 48, write the register's index to MSR 1167, `srlz.d`, read `msr[index]`, retry if bit 48 reads 1, then set it (established; the boot wait in PAL_A 7.46 at `0xffad7a30`, in 1.08 at `0xffae2d40`).
+
+| Fact | Rating |
+|---|---|
+| Every constant-index write of MSR 690 that touches bit 48 is one of this pair, a clear before and a set after: 33 and 33 in PAL_A 7.46, 46 and 46 in PAL_A 1.08, 210 and 210 in PAL_B 9.68. The general read routine (PAL_A 7.46 `0xffae24a0`) does the same on bit 48 within the byte at bits 55:48 | established |
+| Bit 48 is software state: it reads 1 after the access when something else ran the whole sequence in between and may have left MSR 1167 pointing elsewhere. Plain read/write storage satisfies the code | inferred |
+| Whether hardware also sets bit 48, and whether MSR 690 and 1167 are per thread | unknown |
+| MSR 1167 read through itself (index 1167) has bit 15 tested (`0xffadfacc`, `0xffadfdbc`), so it does not simply return the last value written, which would have bit 15 clear | inferred |
+
+A nested handler's source or a trace with an interrupt inside the sequence would settle who sets bit 48.
+
+### MSR 1166 bit 0: a hardware semaphore
+
+| Fact | Rating |
+|---|---|
+| Every constant-index read of MSR 1166 in PAL_A 7.46 (6), PAL_A 1.08 (6), PAL_B 9.68 (45) and PAL_B 1.14 (48) tests bit 0 only and spins until it is 1. Every constant-index write (6, 6, 47, 49) stores `r0` | established |
+| The pattern is wait, read-modify-write of configuration registers (among them 514, 1171, 1176, 1180, 1182), write 0. PAL_A's first wait clears fields of MSR 1180 and then writes 0 (`0xffad7a30` to `0xffad7b20`) | established |
+| Bit 0 reads 1 when the reader has been given the semaphore, and writing 0 releases it. PAL never writes 1, and PAL_A makes no write of it before its first wait | inferred |
+| It is the "thread semaphore" of specification update 251141-063 erratum 192 (p. 83), which PAL releases before entering low power, so it is shared by the two threads of a core | inferred |
+| Whether the read itself takes the semaphore or the processor grants it some other way, its value at reset, and its scope | unknown |
+
+A model with one thread can return 1 always. With two, returning 1 to one holder until that thread writes 0 is consistent with the code; nothing shows what real hardware returns to the other thread. A 9000-series PAL document, or reads of MSR 1166 from both threads of a part, would settle it.
+
+### MSRs 520 to 522 and the word `0x108000000`
+
+The M-unit word is the one PAL_B uses to halt, and PAL also executes it after array commands (PAL_A 7.46 has 41, 1.08 has 45). Itanium 2 does the same with `msr[1546]` ([PAL instructions](../../software/firmware/snprom/pal-instructions.md#61-the-m-word-0x108000000-and-the-cache-array-command)).
+
+| Fact | Rating |
+|---|---|
+| Code writes an operand to `msr[520]` (and `msr[521]` or the registers from `msr[576]` for data), a command with bit 63 set to `msr[522]`, `srlz.d`, then the word | established |
+| Command bits 63:56 take `0x82`, `0x83` and `0x84`. After a `0x82` command the code reads `msr[521]` and splits it into fields (`0xffade2c0` to `0xffade310`); before the matching `0x83` command it builds `msr[521]` from the same fields (`0xffade33c` to `0xffade370`) | established |
+| `0x82` reads an array entry, `0x83` writes one, and `msr[520]` selects it | inferred |
+| At `0xffae0e20` the code clears `msr[514]` bits 31:29, sets bit 8, writes `msr[521]` = 0, `msr[520]` = `0x1ffffffff` and command `0x8406001030700000`, executes the word (`0xffae0ef6`) and clears bit 8 | established |
+| That command writes zero to every entry of the array that `0x8206001030700000` and `0x8306001030700000` read and write. Which array it is | inferred; the array is unknown |
+| The word performs or waits for the armed command. It does not raise Illegal Operation on family `0x20`, although the architecture reserves it | inferred |
+| It is the model-specific instruction that erratum 192 calls `halt.mf`, which a "Disable Model Specific Instruction" bit can turn into a General Exception | inferred |
+| Where that disable bit is. The halt path sets MSR 690 bit 45 around the word, but the array commands run it without doing so | unknown |
+
+A model that does not model the arrays can treat the word after a command with bit 63 set as complete at once. It should return 0 from the data registers after a `0x82` command as a stated approximation. The halt form (`msr[522]` = bit 62, MSR 690 bit 45) is a wait for interrupt ([the halt path](#the-halt-path)).
 
 ### The halt path
 
@@ -147,7 +189,7 @@ The cpuinfo captures show both shapes. `256ia64-64n2s2c` (family 32, model 1, re
 
 | Section | Answer |
 |---|---|
-| register map | [CPUID](#cpuid), [MSRs in PAL_B](#model-specific-instructions-and-registers-in-pal_b-968) |
+| register map | [CPUID](#cpuid), [MSRs in PAL_B](#model-specific-instructions-and-registers-in-pal_b-968), [MSR 690 and 1167](#msr-690-bit-48-and-msr-1167-the-indirect-read), [MSR 1166](#msr-1166-bit-0-a-hardware-semaphore), [MSRs 520 to 522](#msrs-520-to-522-and-the-word-0x108000000) |
 | reset values | Unknown for the MSRs: see [unknown](#unknown-and-what-would-settle-it) |
 | bring-up sequence | [PAL procedures at boot](#which-pal-procedures-are-called-at-boot), [cores and threads](#cores-and-threads) |
 | interrupts | Thread addressing under [cores and threads](#cores-and-threads); the rest is architectural (SDM vol 2) |
@@ -159,7 +201,7 @@ The cpuinfo captures show both shapes. `256ia64-64n2s2c` (family 32, model 1, re
 | software expectations | [PAL procedures at boot](#which-pal-procedures-are-called-at-boot), [returns](#what-this-pal-returns) |
 | pixel formats and arithmetic | Not applicable: a general-purpose processor |
 | algorithms | Not applicable: no device-specific hash, filter or checksum |
-| errata and driver workarounds | Unknown: the 9000 and 9100 errata in 251141-063 were not read |
+| errata and driver workarounds | Errata 165 and 192 of 251141-063 bear on PAL authentication and the semaphore; the other 9000 and 9100 errata were not read |
 | board wiring | Which chips sit beside the CPU is a platform matter, see [SHub](../shub/README.md) |
 
 Checklist: complete

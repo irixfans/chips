@@ -116,7 +116,7 @@ Question. A model that checks the Madison DSA tail at the generic PAL_A's `br.ia
 
 So no rule found here verifies all four PAL_A images. The processor does authenticate PAL: Intel specification update 251141-063, erratum 165 (p. 79), covers Itanium 9000 parts under PAL 7.46 while they are "authenticating PAL" (established). That it does so with a key held on the chip is inferred. An Intel description of the service, or the result of the call on a 9000-series part with an altered image, would settle the scheme. A model that returns `r1` = 0 for these images is a modelling choice, not a hardware fact.
 
-**The other `br.ia` (established).** Each family `0x20` PAL_A has one `br.ia` of its own (7.46 at image `+0x7a0`, 1.08 at `+0x800`), with `r2` = `r3` = `r5` = 0. It hands over no image, so neither passes PAL_B to the service this way. How they authenticate PAL_B is unknown; reading their PAL_B search would settle it.
+**The other `br.ia` (established).** Each family `0x20` PAL_A has one `br.ia` of its own (7.46 at image `+0x7a0`, 1.08 at `+0x800`), with `r2` = `r3` = `r5` = 0. It hands over no image, so neither passes PAL_B to the service this way. How they choose, check and enter PAL_B is [below](#how-pal_a-746-and-108-enter-pal_b).
 
 **Reset vector: `0xFFFFFFB0`, inferred.**
 - The SHub 2 PROM has one generic PAL_A and one set of top-of-flash vectors for both families, and `0xFFFFFFB0` is the reset stub ([boot sequence](boot-sequence.md)). Established.
@@ -125,6 +125,38 @@ So no rule found here verifies all four PAL_A images. The processor does authent
 
 A trace of the first fetch on a 9000-series part, or an Intel PAL document that numbers the vectors, would settle it.
 
+## How PAL_A 7.46 and 1.08 enter PAL_B
+
+Addresses are PAL_A 7.46's unless marked.
+
+| Step | Fact | Rating |
+|---|---|---|
+| Choose | The loader (`0xffada800`) walks the FIT for type 1 entries and matches the image's family and model (header dword at `+0x10114`) against `cpuid[3]` | established |
+| Check | A FIT checksum is verified when the entry's C_V bit is set. If it passes, or directly when C_V is clear (as for both family `0x20` PAL_B entries), it calls `0xffad9240` with the FIT entry | established |
+| Accept | A non-zero result stores the image address in `msr[621]` (`0xffadaa30`) | established |
+| Enter | When the loader returns 1, `cr.iva` = `msr[621]` with bit 63, and `br` goes to `cr.iva` + `0x10060` (`0xffad7bcc` to `0xffad7c0c`). That offset is a branch in PAL_B: `0xff948060` in 9.68, `0xffa10060` in 1.14 | established |
+
+### The call through `0x48000000`
+
+`0xffad9240` initialises an array, then, from `0xffad94d0`, does the following. PAL_A 1.08 has the same steps (routine `0xffae4650`, `cr.iip` load at `0xffae48f6`, word at `0xffae4acc`, `msr[621]` at `0xffae5e30`, jump at `0xffae2f7c`).
+
+1. sets `cr.ipsr` to `psr.mc` alone (physical mode), `cr.iip` = `0xff000000` and `cr.ifs` to a valid empty frame;
+2. clears `msr[259]` and `msr[263]`, sets `msr[759]` to `msr[758]` bits 4:0 with bit 1 set, sets `msr[640]` bit 0, and runs a `0x820a000010000000` array command;
+3. if `msr[622]` bit 22 is clear, sets `r8` = 0 and skips the call;
+4. else sets `r2` = the PAL_B address with bit 63, `r3` = its FIT size, `r5` = 2, `b0` = the bundle after the word, `srlz.i`, and executes the B-unit word `0x048000000` at `0xffad96bc`;
+5. computes `r8 ^= 1`, clears `msr[759]` bit 1 and returns.
+
+All of that is established as code.
+
+| Fact | Rating |
+|---|---|
+| The word returns from interruption like `rfi`, taking PSR, IP and frame from `cr.ipsr`, `cr.iip` and `cr.ifs`, so control goes to `0xff000000`. Its other uses in PAL_A 7.46 (`0xffadbb4c`, `0xffadbbfc`) set those three registers first, and [PAL_B 5.73's](pal-instructions.md#62-the-b-unit-word-0x48000000) do the same | inferred |
+| `0xff000000` holds an authentication service inside the processor, which returns through `b0` with `r8` = 0 to accept. The convention matches the generic PAL_A's `br.ia` with `r5` = 1; the skipped call also ends as accept | inferred |
+| It is not the platform's flash: `0xff000000` is the start of the SHub 2 flash window, where the [variable log](prom-log-shub2.md#where) is, below the PROM image | established for the flash layout; that nothing there runs is inferred |
+| What supplies the code at `0xff000000`, what `msr[759]` bit 1 and `msr[640]` bit 0 do, how the word differs from `rfi`, and what the service checks | unknown |
+
+A model can treat the word, when `cr.iip` = `0xff000000` and `r5` = 2, as the service: leave PSR alone, set `r8` = 0 and continue at `b0`. That rests on the code alone, and accepts any image. A nop at `0xffad96bc` also falls through to the same bundle, with `r8` holding an address that reads as accept, but leaves `cr.iip` = `0xff000000` for a later return that does not set it. A trace of the first fetch after the word on a 9000-series part would settle the target.
+
 ## Unknown
 
 | Item | Route that would settle it |
@@ -132,5 +164,5 @@ A trace of the first fetch on a 9000-series part, or an Intel PAL document that 
 | Name and contract of PAL index 522 | processor-specific PAL documentation for Itanium 2 or 9000; none found in the Library |
 | Why the shim passes model 0 and not model 1 | no shipped text says; an earlier or later snprom build could show the history |
 | What the SHub 1 generic PAL_A does on a family `0x20` FIT miss | read the miss path of the generic PAL_A |
-| How PAL_A 7.46 and 1.08 choose PAL_B | read those two images |
+| What runs at `0xff000000` when PAL_A 7.46 or 1.08 checks PAL_B | a fetch trace on a 9000-series part, or an Intel PAL document |
 | Record consumers in SHub 1 SAL_B | read the callers of the search at `0xffaeb680` |
