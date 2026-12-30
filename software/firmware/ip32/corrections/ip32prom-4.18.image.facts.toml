@@ -16549,3 +16549,27 @@ type = "struct gbe_tile_entry"
 access = "device-read"
 grade = "established"
 why = "initFramebuffer (0x8100cb38) stores one halfword per tile of the screen, in raster order, at 0xa0d60000 and gives GBE the list address 0x00d60000. The GBE specification (pages 13 to 16) defines the entries as the upper 16 bits of each tile's address, and GBE reads memory big-endian. What a little-endian CPU must store is unknown."
+
+[[type]]
+type = "struct adp_request"
+access = "host"
+grade = "inferred"
+why = "allocsubchannel_810194e4 (0x810194e4) mallocs 0x58 bytes; init_scb and fill_scb write the command block and Ph_Negotiate the bytes at 0x48. Member names are ours."
+
+[[type]]
+type = "struct adp_hsp"
+access = "host"
+grade = "inferred"
+why = "init_cfp_struct mallocs 0xe8 bytes (0x8101a3bc); Ph_init_hsp_struct stores the routines at 0xc4 to 0xe4 (0x81024cf4 to 0x81024d14) and Ph_set_scratchmem the slot table. Member names are ours."
+
+[[type]]
+type = "struct adp_adapter"
+access = "host"
+grade = "inferred"
+why = "init_adapter mallocs 0x6c bytes (0x8101a1d8); init_cfp_struct fills them. Member names are ours."
+
+[[type]]
+type = "struct adp_unit"
+access = "host"
+grade = "inferred"
+why = "adp78attach mallocs 0x638 bytes; scsi_inq fills the buffer table at 0x428 (0x81019994 to 0x810199ac). Member names are ours."
