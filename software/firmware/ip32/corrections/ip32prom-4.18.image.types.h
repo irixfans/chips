@@ -89,6 +89,20 @@ struct gbe_tile_entry {
     USHORT tile;
 };
 
+/* A flash segment's header, read in place from the flash part. The sixteen words sum to zero. */
+struct shdr_header {
+    ULONG reserved[2];
+    ULONG magic;
+    ULONG length;
+    UCHAR name_length;
+    UCHAR version_length;
+    UCHAR segment_type;
+    UCHAR pad13;
+    UCHAR name[32];
+    UCHAR version[8];
+    ULONG checksum;
+};
+
 /* The AIC-7880 driver's records. Members named for an offset (byte17) have no known meaning. */
 
 /* The 0x58-byte request record allocsubchannel_810194e4 makes for one target and LUN. */

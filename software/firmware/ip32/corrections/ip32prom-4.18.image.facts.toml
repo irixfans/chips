@@ -170,6 +170,7 @@ why = "calls the routine at 0xbfc00100 with code 6 and a zero argument"
 segment = "sloader"
 address = "0xbfc016d0"
 name = "find_shdr_by_name"
+prototype = "struct shdr_header * find_shdr_by_name(void * a0, char * a1, struct shdr_header * a2)"
 confidence = 70
 why = "walks SHDR blocks, matching the name string at offset 20"
 
@@ -177,6 +178,7 @@ why = "walks SHDR blocks, matching the name string at offset 20"
 segment = "sloader"
 address = "0xbfc01750"
 name = "find_verified_shdr"
+prototype = "struct shdr_header * find_verified_shdr(void * a0, char * a1, struct shdr_header * a2)"
 confidence = 70
 why = "finds a named SHDR block whose payload checksum verifies"
 
@@ -184,6 +186,7 @@ why = "finds a named SHDR block whose payload checksum verifies"
 segment = "sloader"
 address = "0xbfc017b8"
 name = "next_shdr_block"
+prototype = "struct shdr_header * next_shdr_block(void * a0, struct shdr_header * a1)"
 confidence = 70
 why = "steps to the next block that passes the SHDR check"
 
@@ -191,6 +194,7 @@ why = "steps to the next block that passes the SHDR check"
 segment = "sloader"
 address = "0xbfc01874"
 name = "verify_record_sum"
+prototype = "int verify_record_sum(struct shdr_header * a0)"
 confidence = 70
 why = "sums the words after the 64-byte header; true when the sum is zero"
 
@@ -198,6 +202,7 @@ why = "sums the words after the 64-byte header; true when the sum is zero"
 segment = "sloader"
 address = "0xbfc018f4"
 name = "check_shdr_block"
+prototype = "int check_shdr_block(void * a0, struct shdr_header * a1)"
 confidence = 70
 why = "checks alignment and the SHDR magic at offset 8, then the header sum"
 
@@ -4901,31 +4906,31 @@ basis = "source"
 [[routine]]
 segment = "firmware"
 address = "0x810253f0"
-prototype = "void * findFlashSegmentHdr(void * a0, char * a1, void * a2)"
+prototype = "struct shdr_header * findFlashSegmentHdr(void * a0, char * a1, struct shdr_header * a2)"
 basis = "source"
 
 [[routine]]
 segment = "firmware"
 address = "0x81025470"
-prototype = "void * findFlashSegment(void * a0, char * a1, void * a2)"
+prototype = "struct shdr_header * findFlashSegment(void * a0, char * a1, struct shdr_header * a2)"
 basis = "source"
 
 [[routine]]
 segment = "firmware"
 address = "0x810254d8"
-prototype = "void * nextSegment(void * a0, void * a1)"
+prototype = "struct shdr_header * nextSegment(void * a0, struct shdr_header * a1)"
 basis = "source"
 
 [[routine]]
 segment = "firmware"
 address = "0x81025594"
-prototype = "int validBody(void * a0)"
+prototype = "int validBody(struct shdr_header * a0)"
 basis = "source"
 
 [[routine]]
 segment = "firmware"
 address = "0x81025614"
-prototype = "int validHdr(void * a0, void * a1)"
+prototype = "int validHdr(void * a0, struct shdr_header * a1)"
 basis = "source"
 
 [[routine]]
@@ -6298,7 +6303,7 @@ basis = "source"
 [[routine]]
 segment = "firmware"
 address = "0x810396f0"
-prototype = "int rewriteFlashSegment(void * a0, void * a1, long * a2)"
+prototype = "int rewriteFlashSegment(void * a0, struct shdr_header * a1, long * a2)"
 basis = "source"
 
 [[routine]]
@@ -16582,3 +16587,9 @@ type = "struct adp_unit"
 access = "host"
 grade = "inferred"
 why = "adp78attach mallocs 0x638 bytes; scsi_inq fills the buffer table at 0x428 (0x81019994 to 0x810199ac). Member names are ours."
+
+[[type]]
+type = "struct shdr_header"
+access = "flash"
+grade = "established"
+why = "The 0x40-byte header of a flash segment, read from the part in big-endian order. validHdr (0x81025614) and check_shdr_block (0xbfc018f4) load the magic SHDR at 8 and the length at 0xc as words and require the sixteen words from 0 to sum to zero. findFlashSegmentHdr (0x810253f0) and find_shdr_by_name (0xbfc016d0) load the name length byte at 0x10 and compare the name at 0x14. writeFlashSegment (0x810394d0) builds one: magic at 8, rounded length at 0xc, name and version lengths at 0x10 and 0x11, name at 0x14, version at 0x34, the balancing word at 0x3c. No routine was seen to read byte 0x12: its meaning as a segment type is inferred from the images' values and IRIX's header. Byte 0x13 is unknown. The first eight bytes are instructions in the reset segment."
