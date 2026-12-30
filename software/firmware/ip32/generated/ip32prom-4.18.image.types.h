@@ -41,4 +41,52 @@ struct _FILEINFORMATION;
 typedef struct _FILEINFORMATION FILEINFORMATION;
 struct _SYSTEMID;
 typedef struct _SYSTEMID SYSTEMID;
+
+/* DMA structures, at the offsets of the big-endian PROM's memory. Through the 0x40000000 bus window the chip's
+ * byte k is memory byte k ^ 3; what the window does under a little-endian CPU is unknown. */
+
+/* AIC-7880 command block, the 32 bytes at 0xc into the driver's request record. The chip fetches the first 28. */
+struct aic7880_scb {
+    UCHAR sg_count;
+    UCHAR cdb_length;
+    UCHAR control;
+    UCHAR target_lun;
+    ULONG sg_address;
+    ULONG cdb_address;
+    UCHAR offshoot;
+    UCHAR next;
+    UCHAR chain_flags;
+    UCHAR target_status;
+    ULONG residual_count;
+    ULONG reserved;
+    ULONG data_address;
+    UCHAR host_status;
+    UCHAR transfer_length[3];
+};
+
+/* One scatter/gather element. Bit 31 of length marks the last one, bits 23:0 count bytes. */
+struct aic7880_sg {
+    ULONG address;
+    ULONG length;
+};
+
+/* The command block pointer array, indexed by command block number. */
+struct aic7880_scb_pointers {
+    ULONG scb_address[16];
+};
+
+/* The completion queue: 64 four-byte slots, 256-byte aligned, one byte written per completion. 0xff is empty. */
+struct aic7880_completion_queue {
+    UCHAR scb_number[256];
+};
+
+/* SCSI command bytes, reached through the bus window at 0, which keeps byte order. */
+struct aic7880_cdb {
+    UCHAR bytes[12];
+};
+
+/* One entry of a GBE tile list: bits 31:16 of the physical address of a 64 KiB tile. */
+struct gbe_tile_entry {
+    USHORT tile;
+};
 typedef unsigned int undefined4;

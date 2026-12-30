@@ -16505,3 +16505,39 @@ size = "0x2"
 type = "unsigned short"
 name = "glyph_step_8105ffba"
 why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[type]]
+type = "struct aic7880_scb"
+access = "device-read"
+grade = "established"
+why = "Written by init_scb (0x8101a674), fill_scb (0x8101a6d4), Ph_OptimaRequestSense (0x8101db64) and Ph_OptimaCmdComplete (0x8101da4c, status bytes); its bus address with 0x40000000 set goes into the pointer array in Ph_OptimaEnque (0x8101d700). The sequencer at 0x810596c0 loads 28 bytes of it (instructions 197 to 19a) and never writes them back. It reads CDB length at chip byte 2 and the CDB address at chip bytes 8 to 11 (instructions 085 to 087), matching the memory offsets with each word reversed."
+
+[[type]]
+type = "struct aic7880_sg"
+access = "device-read"
+grade = "established"
+why = "adp_dma_map (0x8101a8cc) and fill_sglist (0x8101a7ec) write the address and length words and set bit 31 of the last length; the data address carries no window bit. The sequencer reads eight bytes per element, address then a 24-bit count then the last-element bit (instructions 14f to 15e). The request record holds one more element at 0x2c for request sense, zeroed by fill_scb and pointed at by init_scb."
+
+[[type]]
+type = "struct aic7880_scb_pointers"
+access = "device-read"
+grade = "established"
+why = "Ph_init_hsp_struct (0x81024c90) allocates 0x40 bytes and Ph_set_scratchmem (0x8101dd30) gives the chip the bus address with 0x40000000 set. Ph_OptimaEnque stores one command block address through the uncached alias; the sequencer reads the word at four times the block number (instructions 179 to 184). The queue in is the chip's QINFIFO register, not memory: the driver gives the chip a dummy pointer for one."
+
+[[type]]
+type = "struct aic7880_completion_queue"
+access = "device-write"
+grade = "established"
+why = "Ph_init_hsp_struct fills it with 0xff and Ph_OptimaEnque refills it before each command; Ph_set_scratchmem gives the chip its bus address with 0x40000000 set. The sequencer writes one byte at a time, the block number and an 0xff marker, moving down by four (instructions 0d9 to 0e0 and 18e to 196). PH_IntHandler (0x810245d0) reads it bytewise and passes the first byte that is not 0xff to Ph_OptimaCmdComplete; no separate status word is written to memory. Which byte of a slot the CPU sees it in is inferred."
+
+[[type]]
+type = "struct aic7880_cdb"
+access = "device-read"
+grade = "established"
+why = "At 0x3c in the request record. fill_scb copies the command bytes there and Ph_OptimaRequestSense rewrites them; init_scb stores its physical address without the window bit. The sequencer sends CDB length bytes from the CDB address to the target (instructions 085 to 088)."
+
+[[type]]
+type = "struct gbe_tile_entry"
+access = "device-read"
+grade = "established"
+why = "initFramebuffer (0x8100cb38) stores one halfword per tile of the screen, in raster order, at 0xa0d60000 and gives GBE the list address 0x00d60000. The GBE specification (pages 13 to 16) defines the entries as the upper 16 bits of each tile's address, and GBE reads memory big-endian. What a little-endian CPU must store is unknown."
