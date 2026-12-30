@@ -40561,27 +40561,27 @@
     },
     {
       "address_unknown": 0,
-      "done": 10,
+      "done": 11,
       "grades": {
-        "located": 2,
+        "located": 1,
         "named-only": 0,
         "no-software-dependency": 0,
-        "understood": 10,
+        "understood": 11,
         "undocumented": 0
       },
       "multi_unit": 0,
       "out_of_scope": 0,
-      "partial": 2,
-      "pct_done": "83.3",
+      "partial": 1,
+      "pct_done": "91.7",
       "pct_mentioned": "100.0",
       "pct_partial_or_done": "100.0",
-      "reused": 1,
+      "reused": 0,
       "rows": 12,
       "shared_address": 0,
       "table": "functions in IP32/usr/cpu/sysgen/IP32boot/mace.o",
       "templated": 1,
       "to_do": 0,
-      "understood_distinct": 10,
+      "understood_distinct": 11,
       "understood_with_open": 0
     },
     {
@@ -67940,9 +67940,7 @@
       "files": 1041,
       "sha256": "bb3ee6e8f8aac5f8fed59b297a2797d5eb78371e2e7b0016cd71e7ac348e7db4"
     },
-    "siblings": {
-      "crime": "4fe25d86435eef62fbd1092e5b899dd14928dd07"
-    }
+    "siblings": {}
   },
   "schema": 1,
   "tables": [
@@ -67974,51 +67972,51 @@
       "audited_real_pct": "85.0",
       "audited_sample": 20,
       "copies": 30528,
-      "copies_done": 1785,
-      "done": 1269,
+      "copies_done": 1786,
+      "done": 1270,
       "grades": {
-        "located": 2581,
+        "located": 2580,
         "named-only": 7801,
         "no-software-dependency": 0,
-        "understood": 1269,
+        "understood": 1270,
         "undocumented": 16325
       },
       "multi_unit": 3,
       "out_of_scope": 273635,
-      "partial": 2581,
+      "partial": 2580,
       "pct_done": "4.5",
-      "pct_done_copies": "5.8",
+      "pct_done_copies": "5.9",
       "pct_mentioned": "41.6",
       "pct_partial_or_done": "13.8",
-      "reused": 1,
+      "reused": 0,
       "rows": 27976,
       "shared_address": 34,
       "table": "functions",
       "templated": 3911,
       "to_do": 24126,
-      "understood_distinct": 1255,
+      "understood_distinct": 1256,
       "understood_with_open": 213
     },
     {
-      "done": 982,
+      "done": 983,
       "grades": {
-        "located": 1548,
+        "located": 1547,
         "named-only": 217,
         "no-software-dependency": 0,
-        "understood": 982,
+        "understood": 983,
         "undocumented": 15931
       },
       "out_of_scope": 23802,
-      "partial": 1548,
+      "partial": 1547,
       "pct_done": "5.3",
       "pct_mentioned": "14.7",
       "pct_partial_or_done": "13.5",
-      "reused": 1,
+      "reused": 0,
       "rows": 18678,
       "table": "functions (distinct names)",
       "templated": 1498,
       "to_do": 16148,
-      "understood_distinct": 973,
+      "understood_distinct": 974,
       "understood_with_open": 181
     },
     {
