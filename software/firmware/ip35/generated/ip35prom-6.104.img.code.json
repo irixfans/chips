@@ -45,6 +45,7 @@
 {"address":{"address":"0xc00000001fc02e1c","segment":"ip35prom"},"confidence":0,"grade":"unknown","kind":"function","method":"address","name":"fn_c00000001fc02e1c","name_kind":"placeholder","size":"0x14"},
 {"address":{"address":"0xc00000001fc02e2c","segment":"ip35prom"},"confidence":0,"grade":"unknown","kind":"function","method":"address","name":"fn_c00000001fc02e2c","name_kind":"placeholder","size":"0x4"},
 {"address":{"address":"0xc00000001fc02e30","segment":"ip35prom"},"confidence":0,"grade":"unknown","kind":"function","method":"address","name":"fn_c00000001fc02e30","name_kind":"placeholder","size":"0x24"},
+{"address":{"address":"0xc00000001fc02e50","segment":"ip35prom"},"confidence":0,"grade":"unknown","kind":"function","method":"address","name":"fn_c00000001fc02e50","name_kind":"placeholder","size":"0x4"},
 {"address":{"address":"0xc00000001fc02e54","segment":"ip35prom"},"confidence":0,"grade":"unknown","kind":"function","method":"address","name":"fn_c00000001fc02e54","name_kind":"placeholder","size":"0x20"},
 {"address":{"address":"0xc00000001fc02e74","segment":"ip35prom"},"confidence":0,"grade":"unknown","kind":"function","method":"address","name":"fn_c00000001fc02e74","name_kind":"placeholder","size":"0x40"},
 {"address":{"address":"0xc00000001fc02eb4","segment":"ip35prom"},"confidence":0,"grade":"unknown","kind":"function","method":"address","name":"fn_c00000001fc02eb4","name_kind":"placeholder","size":"0x1cc"},

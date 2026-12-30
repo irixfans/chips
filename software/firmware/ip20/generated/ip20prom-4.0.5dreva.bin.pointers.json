@@ -2086,6 +2086,7 @@
 {"address":"0xbfc5426c","in_code":false,"segment":"image","sure":true,"target":"0xbfc417a0","target_kind":"routine","target_row":"0xbfc417a0","why":"entry 3 of 5 routine pointers 4 bytes apart from 0xbfc54264","width":4},
 {"address":"0xbfc54270","in_code":false,"segment":"image","sure":true,"target":"0xbfc2e500","target_kind":"routine","target_row":"0xbfc2e500","why":"entry 4 of 5 routine pointers 4 bytes apart from 0xbfc54264","width":4},
 {"address":"0xbfc54274","in_code":false,"segment":"image","sure":true,"target":"0xbfc2e5dc","target_kind":"routine","target_row":"0xbfc2e5dc","why":"entry 5 of 5 routine pointers 4 bytes apart from 0xbfc54264","width":4},
+{"address":"0xbfc56278","in_code":false,"segment":"image","sure":false,"target":"0x9fc0f070","target_kind":"label","target_row":"0xbfc0ed5c","why":"value is inside a routine; no table around it and no code loads it","width":4},
 {"address":"0xbfc58a80","in_code":false,"segment":"image","sure":true,"target":"0xbfc58a8c","target_kind":"data","target_row":"0xbfc58a8c","why":"entry 1 of 3 data pointers 4 bytes apart from 0xbfc58a80","width":4},
 {"address":"0xbfc58a84","in_code":false,"segment":"image","sure":true,"target":"0xbfc58a94","target_kind":"data","target_row":"0xbfc58a94","why":"entry 2 of 3 data pointers 4 bytes apart from 0xbfc58a80","width":4},
 {"address":"0xbfc58a88","in_code":false,"segment":"image","sure":true,"target":"0xbfc58aa0","target_kind":"data","target_row":"0xbfc58aa0","why":"entry 3 of 3 data pointers 4 bytes apart from 0xbfc58a80","width":4},

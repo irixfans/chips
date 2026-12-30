@@ -32,5 +32,7 @@
 {"address":"0xbfc4f6b8","in_code":false,"segment":"image","sure":true,"target":"0x980000001fc396e8","target_kind":"label","target_row":"0xbfc3967c","why":"entry 31 of 33 of the switch table at 0xbfc4f640 that code at 0xbfc396c0 indexes and jumps through","width":4},
 {"address":"0xbfc4f6bc","in_code":false,"segment":"image","sure":true,"target":"0x980000001fc396c8","target_kind":"label","target_row":"0xbfc3967c","why":"entry 32 of 33 of the switch table at 0xbfc4f640 that code at 0xbfc396c0 indexes and jumps through","width":4},
 {"address":"0xbfc4f6c0","in_code":false,"segment":"image","sure":true,"target":"0x980000001fc39890","target_kind":"label","target_row":"0xbfc3967c","why":"entry 33 of 33 of the switch table at 0xbfc4f640 that code at 0xbfc396c0 indexes and jumps through","width":4},
-{"address":"0xbfc5b4dc","in_code":false,"segment":"image","sure":false,"target":"0xbfc00000","target_kind":"routine","target_row":"0xbfc00000","why":"value is a routine start; no table around it and no code loads it","width":4}
+{"address":"0xbfc5b4dc","in_code":false,"segment":"image","sure":false,"target":"0xbfc00000","target_kind":"routine","target_row":"0xbfc00000","why":"value is a routine start; no table around it and no code loads it","width":4},
+{"address":"0xbfc5c344","in_code":false,"segment":"image","sure":false,"target":"0x9fc48f84","target_kind":"label","target_row":"0xbfc48f7c","why":"value is inside a routine; no table around it and no code loads it","width":4},
+{"address":"0xbfc60a10","in_code":false,"segment":"image","sure":false,"target":"0x9fc0f070","target_kind":"label","target_row":"0xbfc0efa8","why":"value is inside a routine; no table around it and no code loads it","width":4}
 ]

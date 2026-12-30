@@ -1144,7 +1144,8 @@
 {"address":{"address":"0x81843ae0","segment":"ip19"},"confidence":0,"grade":"unknown","kind":"function","method":"address","name":"fn_81843ae0","name_kind":"placeholder","size":"0x118"},
 {"address":{"address":"0x81843bf8","segment":"ip19"},"confidence":0,"grade":"unknown","kind":"function","method":"address","name":"fn_81843bf8","name_kind":"placeholder","size":"0x158"},
 {"address":{"address":"0x81843d50","segment":"ip19"},"confidence":0,"grade":"unknown","kind":"function","method":"address","name":"fn_81843d50","name_kind":"placeholder","size":"0xb4"},
-{"address":{"address":"0x81843e10","segment":"ip19"},"confidence":0,"grade":"unknown","kind":"function","method":"address","name":"fn_81843e10","name_kind":"placeholder","size":"0x18"},
+{"address":{"address":"0x81843e10","segment":"ip19"},"confidence":0,"grade":"unknown","kind":"function","method":"address","name":"fn_81843e10","name_kind":"placeholder","size":"0x8"},
+{"address":{"address":"0x81843e18","segment":"ip19"},"confidence":0,"grade":"unknown","kind":"function","method":"address","name":"fn_81843e18","name_kind":"placeholder","size":"0x10"},
 {"address":{"address":"0x81843e28","segment":"ip19"},"confidence":0,"grade":"unknown","kind":"function","method":"address","name":"fn_81843e28","name_kind":"placeholder","size":"0x1a628"}
 ],
 "image":{"file":"io4prom-1.15reva.bin","sha256":"e07b482e3324b6f4b2f8effbe14f88806629a42f93a4f55aa99de19b6b0d13a2"},
