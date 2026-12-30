@@ -501,7 +501,7 @@
 {"address":"0xbfc61564","in_code":false,"segment":"image","sure":false,"target":"0x9fc51bb8","target_kind":"data","target_row":"0xbfc51bb8","why":"value is inside a data row; no table around it and no code loads it","width":4},
 {"address":"0xbfc6156c","in_code":false,"segment":"image","sure":false,"target":"0x9fc51bc0","target_kind":"data","target_row":"0xbfc51bc0","why":"value is inside a data row; no table around it and no code loads it","width":4},
 {"address":"0xbfc6158c","in_code":false,"segment":"image","sure":false,"target":"0x9fc51bc5","target_kind":"data","target_row":"0xbfc51bc5","why":"value is inside a data row; no table around it and no code loads it","width":4},
-{"address":"0xbfc61594","in_code":false,"segment":"image","sure":false,"target":"0x9fc51bcc","target_kind":"data","target_row":"0xbfc51bcc","why":"value is inside a data row; no table around it and no code loads it","width":4},
+{"address":"0xbfc61594","in_code":false,"segment":"image","sure":true,"target":"0x9fc51bcc","target_kind":"data","target_row":"0xbfc51bcc","why":"a pointer field of a table printf decodes","width":4},
 {"address":"0xbfc615dc","in_code":false,"segment":"image","sure":true,"target":"0x9fc51bd1","target_kind":"data","target_row":"0xbfc51bd1","why":"entry 1 of 3 data pointers 40 bytes apart from 0xbfc615dc","width":4},
 {"address":"0xbfc61604","in_code":false,"segment":"image","sure":true,"target":"0x9fc51bd4","target_kind":"data","target_row":"0xbfc51bd4","why":"entry 2 of 3 data pointers 40 bytes apart from 0xbfc615dc","width":4},
 {"address":"0xbfc6162c","in_code":false,"segment":"image","sure":true,"target":"0x9fc51bd7","target_kind":"data","target_row":"0xbfc51bd7","why":"entry 3 of 3 data pointers 40 bytes apart from 0xbfc615dc","width":4},
