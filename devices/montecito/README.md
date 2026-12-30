@@ -1,0 +1,164 @@
+# Montecito and Montvale (Itanium 2 9000 and 9100): what a CPU model has to report
+
+Also known as / searched as: Montecito, Montvale, Dual-Core Itanium 2, Itanium 2 9000, Itanium 2 9100, processor family 0x20, IA-64 CPU of the Altix 4700, Altix 450 and Prism.
+
+Family 0x20 model 0 is Montecito (Itanium 9000 series); model 1 is the 9100 series, codenamed Montvale. The Madison and McKinley facts are in [itanium2/](../itanium2/README.md); the PROM's CPU tables are in [the SHub 2 CPU lookup](../shub/shub2-cpu-lookup.md). What both PROM images do differently for family 0x20 is in [the family 0x20 page](../../software/firmware/snprom/itanium-family-0x20.md).
+
+## Sources and grades
+
+Grades: **established**, **inferred**, **unknown**.
+
+- **PAL** means the Montecito PAL in the SHub 2 PROM `shub2snprom.bin` (snprom 10.54, sha256 `3ea833181fda8968a5297043f2260d2fc255983ecca1d418292ee008b5e2c793`, mapped at `0xff400000`): PAL_B 9.68 at `0xff938000` and PAL_A 7.46 at `0xffad7540`. Addresses below are mapped addresses in that image. Values are read from the code, so they are established for this image. Anything computed from a model-specific register (MSR) depends on the part. `shub1snprom.bin` holds no family 0x20 PAL.
+- **SDM**: Intel Itanium Architecture Software Developer's Manual 2.3, volume 1 (245317) and volume 2 (245318).
+- **RM**: Intel Dual-Core Update to the Itanium 2 Processor Reference Manual (308065-001).
+- **cpuinfo captures**: Linux `/proc/cpuinfo` and sysfs trees published in the hwloc test suite, `tests/hwloc/linux/`. They are Montvale (model 1) machines.
+- **Linux**: `arch/ia64` in [linux-sn2](../../references/code/linux-sn2).
+- **Specification update**: Intel Itanium Processor Specification Update, April 2014 (251141-063), which covers the 9000 and 9100 series. Its errata for those series were not read for this page.
+- Nothing here is a measurement on hardware.
+
+## CPUID
+
+| Register | Value | Grade and source |
+|---|---|---|
+| `cpuid[0]` | `0x49656e69756e6547` (`GenuineIntel`, bytes 0 to 7) | layout established (SDM vol 1 figure 3-10); the string is inferred from the cpuinfo captures' vendor line |
+| `cpuid[1]` | `0x000000006c65746e` (bytes 8 to 15) | as above |
+| `cpuid[2]` | 0, reads as zero | established, SDM vol 1 (ignored register) |
+| `cpuid[3]` | `0x20000rr04` Montecito, `0x20010rr04` Montvale, `rr` = stepping | established, below |
+| `cpuid[4]` | `0x5`: long branch (bit 0) and 16-byte atomics (bit 2); spontaneous deferral (bit 1), bit 32 (`clz`) and bit 33 clear | established for Montvale from cpuinfo ("branchlong, 16-byte atomic ops"); inferred for Montecito |
+
+`cpuid[3]` fields (SDM vol 1 table 3-7): bits 7:0 highest register index (4), 15:8 revision, 23:16 model, 31:24 family (`0x20`), 39:32 architecture revision (0), 63:40 reserved. RM table 2-1 names family `0x20` model 0 as Montecito.
+
+The specification update's identification table (section 4.3, `cpuid[3]` bits 39:0) lists, all established:
+
+| `cpuid[3]` | Stepping | Parts |
+|---|---|---|
+| `0x20000504` | C1 | 9000 series, 1.4 to 1.6 GHz, 6 to 24 MB L3 |
+| `0x20000704` | C2 | 9000 series, same range |
+| `0x20010104` | A1 | 9100 series, 1.42 to 1.66 GHz, 8 to 24 MB L3 |
+
+The split of its rows into series follows the document's product list and its PAL revision table (9000: 7.46 to 9.20 on C1 and C2; 9100: 1.08 on A1); the identification table itself names only the two together as family `0x20`. The codename Montvale is not in that document: inferred. A 1.66 GHz, 9 MB per core capture therefore matches the 18 MB 9100 part.
+
+The PROM's CPU tables (SAL_B, `0xff6018a8` and `0xff6762a8`, 0x60-byte records keyed on the exact `cpuid[3]`) name these steppings. Established.
+
+| `cpuid[3]` | Stepping name in the table | PAL_A / PAL_B the FIT offers |
+|---|---|---|
+| `0x20000104` | A1 | 7.46 / 9.68 |
+| `0x20000204`, `0x20000304` | B0, B1 | 7.46 / 9.68 |
+| `0x20000404`, `0x20000504`, `0x20000704` | C0, C1, C2 | 7.46 / 9.68 |
+| `0x20010004`, `0x20010104` | A0, A1 (model 1) | 1.08 / 1.14 |
+
+The revision number is not the letter and digit: C2 is revision 7. A model presenting a stock Montecito should use a shipped value in the table, `0x20000704` (C2) being the usual one; an unlisted value is not recognised by the PROM.
+
+## Which PAL procedures are called at boot
+
+- **PROM** (see [SMP and timers](../../software/firmware/snprom/smp-and-timers.md) and [the PAL and SAL pages](../../software/firmware/snprom/README.md)): cache flush and info (1, 2), bus features (9, 10), frequency base and ratios (13, 14), feature get and set (17, 18, feature sets 0 to 18), version (20), halt and light halt (28, 29), PMI entry and relocation (30, 256, not on family 0x20), memory self-test (37, 258), logical-to-physical (42), and procedure 528. Grade: as on those pages.
+- **Linux**: `smpboot.c` calls LOGICAL_TO_PHYSICAL (42). `setup.c` calls RSE_INFO, CACHE_SUMMARY, CACHE_INFO, VM_SUMMARY, BRAND_INFO and PROC_GET/SET_FEATURES. `tlb.c` calls VM_PAGE_SIZE, PTCE_INFO, VM_SUMMARY. `time.c` calls FREQ_RATIOS and takes the base frequency from SAL. `process.c` calls HALT_INFO, HALT and HALT_LIGHT. `sal.c` calls CACHE_FLUSH, `perf_event.c` PERF_MON_INFO, `uncached.c` PREFETCH_VISIBILITY and MC_DRAIN, `topology.c` the cache calls and CACHE_SHARED_INFO. `palinfo` can call the rest. Established for that tree.
+- **PAL_MC_***: only MC_DRAIN (from the uncached allocator) and the error-injection module have callers in that tree's C code; no PROM call to procedures 21 to 27 is recorded. Inferred: not on the normal boot path.
+
+## What this PAL returns
+
+Status is 0 unless stated. `r9` to `r11` are the return registers.
+
+| Procedure | Value | Grade | Where in the PAL |
+|---|---|---|---|
+| CACHE_SUMMARY (4) | 3 levels, 5 unique caches | established | `0xff961330` |
+| CACHE_INFO (2) | table below | established | `0xff969550`, table `0xff9694a0` |
+| VM_SUMMARY (8) | `r9` = `0x02041f1f020f1865` (walker, 50 physical bits, 24 key bits, max PKR 15, hash tag id 2, max DTR and ITR 31, 4 unique TCs, 2 levels), `r10` = `0x183c` (highest implemented virtual address bit 60, 24 region-id bits) | established | `0xff966840` |
+| VM_PAGE_SIZE (34) | insertable and purge both `0x155557000` (4K 8K 16K 64K 256K 1M 4M 16M 64M 256M 1G 4G) | established | `0xff9667e0` |
+| VM_INFO (7) | level 0 instruction and data TC: `0x202001`; level 1: `0x400808001`; page mask `0x155557000` | established | table `0xff96a6e0` |
+| FREQ_BASE (13) | -1, not implemented; Linux uses `SAL_FREQ_BASE` | established | `0xff964100` |
+| FREQ_RATIOS (14) | bus ratio 1/1; processor and ITC ratios computed from MSRs 1164, 1165, 1171, 1176 | established; the ratios are unknown | `0xff964120` |
+| PERF_MON_INFO (15) | `r9` = `0x8122f0c` (12 generic pairs, width 47, cycle event `0x12`, retired event `0x08`); buffer words: PMC mask `0x7ff0000fff1`, PMD mask `0xffff00df0000fff1`, cycle mask `0xfff0`, retired mask `0xfff0`, rest 0 | established | `0xff965350` |
+| MEM_ATTRIB (5) | `0xf1` | established | `0xff965220` |
+| PTCE_INFO (6) | base 0, counts `0x100000001`, strides 0 | established | `0xff965b40` |
+| RSE_INFO (19) | 96 stacked registers, hints 0 | established | `0xff965bd0` |
+| REGISTER_INFO (39) | set 0: `0x11117f2f00ff`, `0x7`; set 1: `0xeeee80d0ff00`, `0xfffffffffff8`; set 2: `0x3fb0307`, `0x307ff`; set 3: `0xfffffffffc04fcf8`, `0xfffffffffffcf802` | established | `0xff965a40` |
+| DEBUG_INFO (11) | 4 instruction and 4 data breakpoint pairs; 2 and 2 when MSR 682 bit 0 is set (taken to be multithreading) | established; the bit's meaning inferred | `0xff980da0` |
+| PROC_GET_FEATURES (17) | set 0: available `0x3170074000000000`, controllable `0x3170000000000000`, status from MSRs 534, 616, 640, 755, 1180; sets 1 to 15: status 1; set 16: available and controllable `0xe7`; set 17: `1`, `1`; set 18: available `0xf3efb`, controllable `0x3efb`; above 18: -8 | established | `0xff965610`, values `0xff96adb8` |
+| BUS_GET_FEATURES (9) | available `0xbdf0000020000000`, controllable `0xbdb0000020000000`, status computed | established | `0xff960ee0` |
+| HALT_INFO (257) | states 0, 2 and 3 implemented and coherent; see below | established | `0xff964470` |
+| VERSION (20) | minimum (read in the code): PAL_A 7.00, vendor byte `0xff`, PAL_B = revision shifted left 8; current: read from the PAL image headers the FIT lists for this family, model and revision | inferred | `0xff972dd0`, `0xff972e40` |
+| COPY_INFO (30) | size `0x300000`, alignment `0x100000`; the PROM does not copy PAL on family 0x20 | inferred | `0xff963c30` |
+| LOGICAL_TO_PHYSICAL (42) | the SDM layout; values come from fuse and thread-state MSRs (763, 1167, 1176, 1180, 1182); see Cores and threads | unknown | `0xff968db0`, `0xff969700` |
+| FIXED_ADDR (12) | the thread's `id`/`eid` pair, from MSRs 763, 1176, 1182 | unknown values | `0xff963de0` |
+
+RM table 3-34 gives different performance-monitor figures (width 48, 4 pairs, masks `0x3FFF` and `0x3FFFF`, cycle and retired mask `0xF0`). The PAL's values are what software on this firmware sees.
+
+### Caches (CACHE_INFO)
+
+| Cache | config 1 | config 2 | Size, ways, line | Load / store latency | Write |
+|---|---|---|---|---|---|
+| L1I | `0x10001ff07060406` | `0x310c0c00004000` | 16K, 4, 64 bytes (stride 128) | 1 / none | |
+| L1D | `0x0100010007060400` | `0x310c0c00004000` | 16K, 4, 64 bytes | 1 / 0 | write-through |
+| L2I | `0x0b0007ff07070806` | `0x31110c00100000` | 1M, 8, 128 bytes | 7 / none | |
+| L2D | `0x0b09050707070802` | `0x310f0c00040000` | 256K, 8, 128 bytes | 5 / 7 | write-back |
+| L3 (per core) | `0x03010e0707070c03` | `0x31140c00c00000` | 12M, 12, 128 bytes, unified | 14 / 7 | write-back |
+
+Established (table), matching the latencies in RM table 2-9. The PAL patches the L3 entry: ways = 12 minus the number of ways disabled in MSR 514 (bits 32 to 43 or 48 to 59), one MB per way. A 9 MB per core part therefore reports 9M and 9 ways, which is what the cpuinfo captures' sysfs shows.
+
+### Halt states (HALT_INFO)
+
+Eight entries in the SDM figure 11-14 layout. Entry 0 (light halt) = `0x3000000011f82260` (exit 8800 cycles, entry 4600). Entry 1 (halt) = 0, not implemented. Entries 2 and 3 = `0x3000000014502328` (exit 9000, entry 5200). Entries 4 to 7 = 0. The power field (bits 59:32, milliwatts) is then set to 75000 if MSR 1164 bits 19:12 are 100 or more (0 counts as 100), else 58000. The call spins with code `0x7100000300010018` if MSR 1164 bit 35 is set, so a model returns 0 there. FREQ_RATIOS spins the same way (code `0x7100000500010018`).
+
+## Model-specific instructions and registers in PAL_B 9.68
+
+A static scan of the whole image finds 143 M-unit and 49 B-unit words that the architecture reserves (counts as in [the cross-vendor comparison](../../software/firmware/snprom/pal/cross-vendor.md)), `cpuid[3]` as the only CPUID register read (25 sites), 161 constant `msr[]` indices and 480 `msr[]` accesses whose index is computed. A static scan does not show which of them run on a given boot, so the boot-path list is **unknown**; a trace of PAL_A and PAL_B from reset would settle it.
+
+Indirect MSR reads follow one protocol (established): clear bit 48 of MSR 690, write the index to MSR 1167, `srlz.d`, read `msr[index]`, retry if MSR 690 bit 48 has become set, then set it.
+
+### The halt path
+
+PAL_HALT (`0xff964230`) takes state 2 or 3. PAL_HALT_LIGHT (`0xff964740`) returns 0 without halting when MSR 673 bits 60 and 61 are both set, else halts as state 3. Both reach the body at `0xff981660`. Established as code; the meanings of the bits are inferred.
+
+- It writes `msr[529]` bits 43:42 (the role Madison's `msr[1553]` bits 43:42 play, see [PAL instructions](../../software/firmware/snprom/pal-instructions.md)).
+- It arms with `msr[522]` = bit 62, sets `msr[690]` bit 45, then executes the M-unit word `0x108000000` at `0xff982166`: the same encoding as Madison's halt word. It clears `msr[690]` bit 45 afterwards.
+- It uses the B-unit word `0x048000000` twice (`0xff9817bc`, `0xff9818fc`).
+- MSRs on the path: 258, 259, 432, 522, 529, 537, 612, 616, 640, 682, 683, 684, 688, 690, 759, 763, 765, 1163, 1166, 1167, 1171, 1180. It waits on `msr[1166]` bit 0, meets the sibling thread through `msr[432]` and `msr[763]` bit 0 (spin codes such as `0x7100000e00010019`), and re-sends pending interrupts to itself from `msr[688]` bits 42 to 45 and `msr[683]` bit 4.
+
+Linux's light halt therefore ends in an instruction a model must implement as a wait for interrupt. The stock PROM's own PAL entry shim answers halt calls with success, without halting, on every CPU except `cpuid[3]` bits 39:16 = `0x002000`, so Montvale does not reach this path there ([PAL instructions](../../software/firmware/snprom/pal-instructions.md)).
+
+## Cores and threads
+
+| Fact | Grade and source |
+|---|---|
+| A Montecito socket has up to 2 cores, each with 2 hardware threads; each core has its own L1, L2I, L2D and L3 | established, RM and datasheet 314054-002 |
+| LOGICAL_TO_PHYSICAL returns logical count (bits 15:0), threads per core (23:16), cores per socket (39:32), physical package id (55:48); the second word thread id (15:0) and core id (47:32); the third the thread's `id`/`eid` | established, SDM vol 2 |
+| With threading on, a 2-core part reports 4 logical, 2 threads, 2 cores; off, 2, 1, 2 | inferred from the layout |
+| The PAL takes the enabled logical processors from `msr[1180]` bits 14:4 and returns -1 when bit 13 is clear; two logical processors share a cache when bit 23 is set | established as code (`0xff969700`, `0xff968e40`, `0xff96cd40`), bit meanings inferred |
+| The PROM's per-thread interrupt address: SAL_A writes `cr.lid` = slice << 23 (`0xff674b80`); the slice comes from two bits of the processor id, swapped (`0xff6747e0`, SHub register `0x220110010` choosing bits 2:1 or 3:2) | established as code |
+| How sibling threads end up with distinct `id`/`eid` values | unknown; follow `msr[1176]` and `msr[763]` through PAL_A, or trace a boot |
+| SAL reports one MADT local-SAPIC entry per CPU table entry, `id` = pid >> 8, `eid` = pid & 0xff; Linux brings up what is listed | established, [the OS hand-off tables](../../software/firmware/snprom/os-handoff-tables.md) |
+| The PROM counts slices with LOGICAL_TO_PHYSICAL and parks extra threads in light halt until woken by interrupt vector 0 | established, [SMP and timers](../../software/firmware/snprom/smp-and-timers.md) |
+| Linux groups CPUs from LOGICAL_TO_PHYSICAL and `SAL_PHYSICAL_ID_INFO`; threads are ordinary CPUs, and `CONFIG_SCHED_SMT` only informs the scheduler | established, `smpboot.c` |
+
+The cpuinfo captures show both shapes. `256ia64-64n2s2c` (family 32, model 1, revision 1, 1669 MHz, ITC 416.875 MHz) and `128ia64-17n4s2c` ("Dual-Core Intel Itanium Processor 9140N", ITC 400 MHz) report 2 siblings per socket, core ids 0 and 1 and thread id 0: two cores, no second thread, whether by part or by firmware setting is unknown. `8ia64-2s2c2t` reports 4 siblings with 2 threads per core. That these captures come from SGI machines is not established.
+
+## Unknown, and what would settle it
+
+- `cpuid[3]` revision and `cpuid[4]` on a shipped Montecito Altix: its `/proc/cpuinfo`.
+- Processor, bus and ITC ratios: the MSR 1164, 1165, 1171 and 1176 layouts from the PAL_A and PAL_B code, or cpuinfo from the part being modelled.
+- Which reserved words and MSRs run on the boot path: an instruction trace of this PAL from reset.
+- Reset values of the thread and fuse MSRs (763, 1176, 1180, 1182) and so LOGICAL_TO_PHYSICAL's values: read their consumers in PAL_A.
+- The values `SAL_PHYSICAL_ID_INFO` returns: read its SHub 2 handler; the SHub 1 reading found `r9` not written.
+- The vendor strings, and the current-version word of PAL_VERSION: palinfo output from such a machine.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [CPUID](#cpuid), [MSRs in PAL_B](#model-specific-instructions-and-registers-in-pal_b-968) |
+| reset values | Unknown for the MSRs: see [unknown](#unknown-and-what-would-settle-it) |
+| bring-up sequence | [PAL procedures at boot](#which-pal-procedures-are-called-at-boot), [cores and threads](#cores-and-threads) |
+| interrupts | Thread addressing under [cores and threads](#cores-and-threads); the rest is architectural (SDM vol 2) |
+| DMA and descriptor formats | Not applicable: the processor has no DMA engine and defines no descriptor format (RM 308065-001 describes none) |
+| byte order | Architectural, SDM volume 1; nothing model-specific found |
+| error behaviour | PAL spin codes under [halt states](#halt-states-halt_info); machine-check behaviour not read |
+| timing and ordering | [Cache latencies](#caches-cache_info), [halt latencies](#halt-states-halt_info) |
+| revision differences | [CPUID](#cpuid) |
+| software expectations | [PAL procedures at boot](#which-pal-procedures-are-called-at-boot), [returns](#what-this-pal-returns) |
+| pixel formats and arithmetic | Not applicable: a general-purpose processor |
+| algorithms | Not applicable: no device-specific hash, filter or checksum |
+| errata and driver workarounds | Unknown: the 9000 and 9100 errata in 251141-063 were not read |
+| board wiring | Which chips sit beside the CPU is a platform matter, see [SHub](../shub/README.md) |
+
+Checklist: complete

@@ -90,6 +90,7 @@
 | [mbcs/](mbcs/README.md) | MBCS (RASC Core Services) | Also known as / searched as: MBCS, MOATB Core Services, RASC Core Services, SGI FPGA Core Services, RASC FPGA... |
 | [mc/](mc/README.md) | MC memory controller (Indigo R4000, Indy, Indigo2) | Mode: spec-backed. |
 | [menet/](menet/README.md) | MENET: the four-port Fast Ethernet and asynchronous serial XIO board | The MENET (part 030-0873) is an XIO board for the Origin 2000 and Onyx2. |
+| [montecito/](montecito/README.md) | Montecito and Montvale (Itanium 2 9000 and 9100): what a CPU model has to report | Also known as / searched as: Montecito, Montvale, Dual-Core Itanium 2, Itanium 2 9000, Itanium 2 9100, processor... |
 | [mscsi/](mscsi/README.md) | MSCSI: the four-channel SCSI XIO board | The MSCSI is an XIO board for the Origin 2000 and Onyx2, and for the GIGAchannel of the Origin 200. |
 | [ns-pc87307/](ns-pc87307/README.md) | National Semiconductor PC87307 Super I/O (marked NS87307, also PC97307, SIOC1, SIOC2, PMC2) as wired in the Visual Workstation 320 and 540 | Also called the Super I/O, SuperI/O, the "307" (the PROM's label for its 64-byte clock RAM), the NS87307 or the... |
 | [octane-digital-video/](octane-digital-video/README.md) | Scoping datasheet: OCTANE Digital Video option (Galileo 1.5 board on the XIO module; IRIX driver `srv`, VL module `mgv`) | Also known as: Octane Digital Video, Galileo, Galileo 1.5, VGI1, VideoOctane and `OctaneVideo` (the Discreet video... |
