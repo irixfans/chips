@@ -2,7 +2,7 @@
 <!-- generated from devices/pic/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 b988dbb97e7e18378610580da77bd4d3677f5d603d1241b91314e3c8312223de -->
+<!-- input sha256 8c3b2d7dd0da600c2bad86e4c72cc4922afca299621d956c41b3a1bd35140c67 -->
 <genxml unit="pic_extra" prefix="PIC" title="PIC bits outside the census">
   <struct name="WID_STAT" size="8" grade="established" register="yes" offset="0x8" access="r" reset="unknown">
     <doc>Widget status, the second word of the standard widget configuration block (`p_wid_stat`). Offset, width and name are the header definition. The SHub 1 PROM reads it once per bus while attaching the PIC and keeps bit 33, the bus mode (1 = PCI-X, from the accessor name `mode_get`; inferred); no other bit is used. The 2.4-era header's register list marks it read-only and no code read writes it. Layout: word `STATUS_REG`, where bit 33 is `pci_x_active`.</doc>
@@ -396,7 +396,7 @@
     <field name="pci_grp_clr" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="INT_STATUS_REG" size="8" grade="established">
-    <doc>Interrupt status: read only. Bits 7:0 are the live level of the eight interrupt pins. The remaining bits latch error conditions when the matching enable bit is set. Bits 45:42 are named in bridge.h but are reserved in the register structure. Bits 31, 16 and 8 have no PIC field (IRIX skips their error text on a PIC); bits 63:46 are reserved.</doc>
+    <doc>Interrupt status: read only. Bits 7:0 are the live level of the eight interrupt pins. The remaining bits latch error conditions when the matching enable bit is set. Bits 45:42 are named in bridge.h but are reserved in the register structure. Bits 31, 16 and 8 have no PIC field (IRIX skips their error text on a PIC); bits 63:46 are reserved. Pin bit n is input n (no offset). A host clear does not affect pin bits (Bridge ASIC specification rev 4.0, section 11.2; inferred for the PIC).</doc>
     <field name="pcix_split_msg_pe" start="45" size="1" type="uint" grade="established"/>
     <field name="pcix_split_emsg" start="44" size="1" type="uint" grade="established"/>
     <field name="pcix_split_to" start="43" size="1" type="uint" grade="established"/>

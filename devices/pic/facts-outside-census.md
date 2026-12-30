@@ -612,14 +612,14 @@ Question: for a DMA request from a PIC, which source widget id does the node con
 
 ## Force registers
 
-Established, from the public PIC header:
+Established, from the public PIC header, whose text matches the XBridge ASIC specification rev 0.5, sections 6.7.10 and 6.7.11:
 
 - Force-always at `0x180` plus 8n sends a set packet for the input, as if it had transitioned, even when the input is already active.
 - Force-with-pin at `0x1c0` plus 8n sends a set packet only while the input is active, and is ignored otherwise.
 
 The public SN2 driver writes force-with-pin at the end of an interrupt dispatch, once no threaded handler is still running ([interrupt packets](README.md#interrupt-packets-edge-only-delivery-recovery-by-software)). The shipped IRIX 6.5.30 IP35 dispatch routine also writes force-with-pin for PIC at its tail. The flush use is in [bridge-family.md](../bridge/family.md).
 
-The chip does not re-send a packet on its own while an input stays active. A second interrupt that arrives before the first is cleared can leave the status bit set with no packet. The SN2 driver's comment calls that a deadlock. Software recovers with a force write.
+That the chip does not re-send a packet on its own while an input stays active is inferred ([interrupt packets](README.md#interrupt-packets-edge-only-delivery-recovery-by-software)). A second interrupt that arrives before the first is cleared can leave the status bit set with no packet. The SN2 driver's comment calls that a deadlock. Software recovers with a force write.
 
 Unknown: whether a refused or NACKed packet returns a response, and whether any chip timer re-sends a packet. Test: force-always with the input low and then high, force-with-pin with the input high and then low, each read against the packet count.
 

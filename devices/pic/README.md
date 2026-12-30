@@ -343,6 +343,12 @@ relocations; `pcibr_force_interrupt` and `pcibr_intr_func` read in full).
   its own while the pin stays active: that rests on a code comment by the SN2 driver authors, not on a measurement, and for PIC revision 3
   specifically it is a further step.
 - **Force latency: unknown.** No source gives a delay between a force write and the packet leaving the chip, or says there is none. A bus capture with timestamps, or a PIC specification, would settle it.
+- **Level-sensitive input, one packet per change** (established for the Bridge and XBridge specifications, inferred for the
+  PIC, which has none held). Bridge ASIC specification rev 4.0, section 11.2, printed p. 119, and XBridge rev 0.5, section 10.2,
+  printed p. 217: the status bit follows the inverted pin, a set packet goes to the host when the pin is asserted and (only with the
+  pin's `INT_MODE` bit) a clear packet when it is released, and no host clear is needed or obeyed for pin status. Neither text
+  describes a repeat for a pin that stays asserted. So on a PIC a write to `+0x110` is not expected to clear a pin bit or send a
+  new packet: the register has error-bit clears, group strobes and the multiple-error clear, and no pin clear.
 - **Software re-posts through the force registers** (established for the semantics the header describes, `pic.h`
   lines 1603 to 1622): a write to force-always (`+0x180 + 8n`) sends a set packet as if the pin had transitioned,
   and sends one more if the pin is already active; a write to force-with-pin (`+0x1c0 + 8n`) does the same only
@@ -365,6 +371,11 @@ relocations; `pcibr_force_interrupt` and `pcibr_intr_func` read in full).
   ticks it compares each registered pin's status with the previous scan. A pin high in both, with the interrupt
   neither pending in the CPU nor in service, gets a force. The tick rate of that tree was not read. It runs on
   Itanium with a different host chip, so it is not evidence about a Bedrock.
+- **Linux 3.14 has that scan as its only recovery for a line interrupt** (established, `v3.14:arch/ia64/sn/kernel/irq.c`,
+  `sn2/timer_interrupt.c`; a distribution kernel's own patches were not read). The line runs under `handle_level_irq` with empty
+  mask and unmask methods and no end-of-interrupt method, so nothing forces at the end of a dispatch; the other force is on
+  retargeting (`pcibr_target_interrupt`). The scan runs on SHub 1 only, and `sn_check_intr` tests `irq_int_bit & status`
+  where `irq_int_bit` is the pin number: it never forces pin 0, and forces pin 1 only if pin 0's status bit is also set.
 - **Early-revision enable toggle** (established: `pcibr_intr_func` `0x8674` to `0x8864`; the driver at `pcibr_intr.c`
   lines 943 to 966). For chip type 2 at PIC revision 1 only (the test is `(1 << rev) & 2`), the handler clears and
   sets the pin's enable bit under the chip lock on entry, a workaround for a runaway interrupt. A revision 3 PIC
@@ -414,6 +425,14 @@ forced packet. **Inferred:** force-always sends whether or not the input is enab
 chip that gated the force would hang these kernels). Force-with-pin on a disabled input has no such user and stays unknown.
 **The data word in memory:** both kernels read a 64-bit word and compare it with `0x10f`, so as the Itanium reads it the low
 byte is `0x0f` at the lowest address. That both kernels expect this is established; that the chip writes it so is inferred.
+
+**Numbering (established as software).** Status bit `n`, enable bit `n`, `+0x130 + 8n`, `+0x180 + 8n` and `+0x1c0 + 8n` are
+all input `n`, the line number counted from 0; there is no base offset. The `+2` above is the choice of a second input for the
+flush. The 2.4 header puts each force register's 32-bit word at `+4` in its doubleword (`bridge.h` `b_force_always`, linux-2.4.37
+pin `e0dbf803698f`), and Linux 3.14 `sn_dma_flush` makes a 32-bit store of 1 to the address the PROM supplies. So stores to
+`+0x19c` and `+0x1a4` are flush forces of inputs 3 and 4, serving cards on inputs 1 and 2, not re-posts of those cards'
+interrupts (reading of the offsets: inferred).
+
 Test against a model that gates on enable: with `p_int_enable` bit `m` clear, write 1 to force-always `m` and read the flush
 word; a gating model leaves it 0.
 

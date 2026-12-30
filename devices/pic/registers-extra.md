@@ -1,7 +1,7 @@
 <!-- generated from devices/pic/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 b988dbb97e7e18378610580da77bd4d3677f5d603d1241b91314e3c8312223de -->
+<!-- input sha256 8c3b2d7dd0da600c2bad86e4c72cc4922afca299621d956c41b3a1bd35140c67 -->
 
 # PIC bits outside the census
 
@@ -675,7 +675,7 @@ Interrupt reset: write only. A one at an error bit clears that bit and rearms th
 
 ### Word `INT_STATUS_REG`
 
-Interrupt status: read only. Bits 7:0 are the live level of the eight interrupt pins. The remaining bits latch error conditions when the matching enable bit is set. Bits 45:42 are named in bridge.h but are reserved in the register structure. Bits 31, 16 and 8 have no PIC field (IRIX skips their error text on a PIC); bits 63:46 are reserved.
+Interrupt status: read only. Bits 7:0 are the live level of the eight interrupt pins. The remaining bits latch error conditions when the matching enable bit is set. Bits 45:42 are named in bridge.h but are reserved in the register structure. Bits 31, 16 and 8 have no PIC field (IRIX skips their error text on a PIC); bits 63:46 are reserved. Pin bit n is input n (no offset). A host clear does not affect pin bits (Bridge ASIC specification rev 4.0, section 11.2; inferred for the PIC).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

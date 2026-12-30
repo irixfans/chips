@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 b988dbb97e7e18378610580da77bd4d3677f5d603d1241b91314e3c8312223de */
+/* input sha256 8c3b2d7dd0da600c2bad86e4c72cc4922afca299621d956c41b3a1bd35140c67 */
 /* PIC bits outside the census */
 #ifndef PIC_GEN_H
 #define PIC_GEN_H
@@ -1202,7 +1202,9 @@
  * interrupt pins. The remaining bits latch error conditions when the matching
  * enable bit is set. Bits 45:42 are named in bridge.h but are reserved in the
  * register structure. Bits 31, 16 and 8 have no PIC field (IRIX skips their
- * error text on a PIC); bits 63:46 are reserved.
+ * error text on a PIC); bits 63:46 are reserved. Pin bit n is input n (no
+ * offset). A host clear does not affect pin bits (Bridge ASIC specification rev
+ * 4.0, section 11.2; inferred for the PIC).
  */
 /* word INT_STATUS_REG: 64 bits */
 #define PIC_INT_STATUS_REG_WIDTH                     64 /* established */

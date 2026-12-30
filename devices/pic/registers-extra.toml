@@ -546,7 +546,7 @@ rd_buff_struct = { bits = [3, 0], grade = "established" }
 width = 64
 grade = "established"
 from = "SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_int_status_u)"
-doc = "Interrupt status: read only. Bits 7:0 are the live level of the eight interrupt pins. The remaining bits latch error conditions when the matching enable bit is set. Bits 45:42 are named in bridge.h but are reserved in the register structure. Bits 31, 16 and 8 have no PIC field (IRIX skips their error text on a PIC); bits 63:46 are reserved."
+doc = "Interrupt status: read only. Bits 7:0 are the live level of the eight interrupt pins. The remaining bits latch error conditions when the matching enable bit is set. Bits 45:42 are named in bridge.h but are reserved in the register structure. Bits 31, 16 and 8 have no PIC field (IRIX skips their error text on a PIC); bits 63:46 are reserved. Pin bit n is input n (no offset). A host clear does not affect pin bits (Bridge ASIC specification rev 4.0, section 11.2; inferred for the PIC)."
 [words.INT_STATUS_REG.fields]
 pcix_split_msg_pe = { bits = [45, 45], grade = "established", from = "SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/bridge.h (PIC_CTRL_ / PIC_ISR_ masks)", doc = "PCI-X split message parity error." }
 pcix_split_emsg = { bits = [44, 44], grade = "established", from = "SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/bridge.h (PIC_CTRL_ / PIC_ISR_ masks)", doc = "PCI-X split error message received." }
