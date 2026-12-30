@@ -1,13 +1,13 @@
 """generated from devices/heart/registers-extra.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 189e7fa9ecefa172f0e241d791ba09c972fbdd69db03706a5ac043de76587a1e
+input sha256 b088b84eb6c08ced5866997aaf51898f426246d12f48feebab8869c0e472cc03
 HEART registers outside the census"""
 
 UNIT = 'heart_extra'
 REGISTERS = {'sdram_mode': {'offset': 8, 'access': 'w', 'width': 64, 'count': 1, 'stride': 8, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'mem_ref': {'offset': 16, 'access': 'w', 'width': 64, 'count': 1, 'stride': 8, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'mlan_ctl': {'offset': 184, 'access': 'rw', 'width': 64, 'count': 1, 'stride': 8, 'space': None, 'reset': 'unknown', 'grade': 'inferred'}}
-WORDS = {}
-FIELDS = {'sdram_mode': {}, 'mem_ref': {}, 'mlan_ctl': {}}
+WORDS = {'BANK_CFG': {'width': 32, 'grade': 'established'}}
+FIELDS = {'sdram_mode': {'phys_bank': (18, 16), 'cas_latency': (6, 4), 'wrap_type': (3, 3), 'burst_length': (2, 0)}, 'mem_ref': {'lines': (19, 16), 'period': (15, 0)}, 'mlan_ctl': {}, 'BANK_CFG': {'valid': (31, 31), 'density': (24, 22), 'size': (21, 16), 'base': (8, 0)}}
 ENUMS = {}
 FIELD_ENUM = {}
 CONSTANTS = {'MEMCFG_ADDR_MASK': {'value': 511, 'count': 1, 'stride': 1}, 'MEMCFG_SIZE_MASK': {'value': 4128768, 'count': 1, 'stride': 1}, 'MEMCFG_SIZE_SHIFT': {'value': 16, 'count': 1, 'stride': 1}, 'MEMCFG_UNIT_SHIFT': {'value': 25, 'count': 1, 'stride': 1}, 'MEMCFG_VALID': {'value': 2147483648, 'count': 1, 'stride': 1}, 'MLAN_DATA_SHIFT': {'value': 2, 'count': 1, 'stride': 1}, 'MLAN_DONE': {'value': 2, 'count': 1, 'stride': 1}, 'MLAN_PULSE_SHIFT': {'value': 10, 'count': 1, 'stride': 1}, 'MLAN_SAMPLE': {'value': 1, 'count': 1, 'stride': 1}, 'WIDGET_ERR_LOWER': {'value': 120, 'count': 1, 'stride': 1}, 'WIDGET_ERR_TYPE': {'value': 96, 'count': 1, 'stride': 1}, 'WIDGET_ERR_UPPER': {'value': 112, 'count': 1, 'stride': 1}, 'WIDGET_RD_TIMEOUT_LATCH': {'value': 144, 'count': 1, 'stride': 1}, 'WIDGET_REQ_TIMEOUT': {'value': 40, 'count': 1, 'stride': 1}}

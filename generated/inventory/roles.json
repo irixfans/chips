@@ -7101,6 +7101,7 @@
 "serial":["the l s own uart channels"],
 "set":["id the size and the # byte line are the values as printed"],
 "set_autopoweron":["id writes registers # # # alarm seconds minutes hours by position and id", "programs the wake up alarm if one was requested"],
+"set_bank_addrs":["id id goes through size fields from # units down # # # units of # mib and within one size through banks # to #"],
 "set_baud_ti":["id id takes the divisor as clock plus # times the baud rate divided by # times the baud rate truncated to # bits and refuses it returns # writes nothing when the resulting rate clock divided by # and by the divisor differs from the request by more than # percent of that resulting rate"],
 "set_leds":["# bit read of id or id and not id # bit store", "id id id the body of the id system call at id stores its argument then branches on the board class bits # # of the word at id id to id"],
 "set_timer_intr":["id id id # bytes arms the real time compare of the processor numbered in its first argument for the absolute counter value in its second", "inferred role from name arms the next timer interrupt for the processor index in id it reads that processor s record through id at id and then the record s pointer at # fields at offsets # and #", "inferred role from name it arms the timer interrupt for a cpu or node"],

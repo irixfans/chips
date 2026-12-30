@@ -2,19 +2,32 @@
 <!-- generated from devices/heart/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 189e7fa9ecefa172f0e241d791ba09c972fbdd69db03706a5ac043de76587a1e -->
+<!-- input sha256 b088b84eb6c08ced5866997aaf51898f426246d12f48feebab8869c0e472cc03 -->
 <genxml unit="heart_extra" prefix="HEART" title="HEART registers outside the census">
   <struct name="SDRAM_MODE" size="8" grade="established" register="yes" offset="0x8" access="w" reset="unknown">
+    <field name="phys_bank" start="16" size="3" type="uint" grade="established"/>
+    <field name="cas_latency" start="4" size="3" type="uint" grade="inferred"/>
+    <field name="wrap_type" start="3" size="1" type="uint" grade="inferred"/>
+    <field name="burst_length" start="0" size="3" type="uint" grade="inferred"/>
   </struct>
   <struct name="MEM_REF" size="8" grade="established" register="yes" offset="0x10" access="w" reset="unknown">
+    <field name="lines" start="16" size="4" type="uint" grade="established"/>
+    <field name="period" start="0" size="16" type="uint" grade="established"/>
   </struct>
   <struct name="MLAN_CTL" size="8" grade="inferred" from="OpenBSD SGI Crossbow HEART driver at 7011342f6a72: one 64-bit uncached access per pulse, no other user" register="yes" offset="0xb8" access="rw" reset="unknown">
   </struct>
-  <constant name="MEMCFG_ADDR_MASK" value="0x1ff" grade="inferred"/>
-  <constant name="MEMCFG_SIZE_MASK" value="0x3f0000" grade="inferred"/>
-  <constant name="MEMCFG_SIZE_SHIFT" value="0x10" grade="inferred"/>
-  <constant name="MEMCFG_UNIT_SHIFT" value="0x19" grade="inferred"/>
-  <constant name="MEMCFG_VALID" value="0x80000000" grade="inferred"/>
+  <struct name="BANK_CFG" size="4" grade="established">
+    <doc>One bank configuration word, 32 bits, one for each bank.</doc>
+    <field name="valid" start="31" size="1" type="uint" grade="established"/>
+    <field name="density" start="22" size="3" type="uint" grade="established"/>
+    <field name="size" start="16" size="6" type="uint" grade="established"/>
+    <field name="base" start="0" size="9" type="uint" grade="established"/>
+  </struct>
+  <constant name="MEMCFG_ADDR_MASK" value="0x1ff" grade="established"/>
+  <constant name="MEMCFG_SIZE_MASK" value="0x3f0000" grade="established"/>
+  <constant name="MEMCFG_SIZE_SHIFT" value="0x10" grade="established"/>
+  <constant name="MEMCFG_UNIT_SHIFT" value="0x19" grade="established"/>
+  <constant name="MEMCFG_VALID" value="0x80000000" grade="established"/>
   <constant name="MLAN_DATA_SHIFT" value="0x2" grade="inferred"/>
   <constant name="MLAN_DONE" value="0x2" grade="inferred"/>
   <constant name="MLAN_PULSE_SHIFT" value="0xa" grade="inferred"/>

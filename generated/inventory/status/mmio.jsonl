@@ -43,7 +43,7 @@
 {"doc":"devices/gbe/README.md#early-stop-routine-early_gbe_stop-ip32-kernelo","grade":"understood","row":42,"section":"Early stop routine (`early_gbe_stop`, IP32 `kernel.o`)","state":"Done"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"understood","row":43,"section":"Register inventory","state":"Done"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"located","row":44,"section":"Register inventory","state":"Partial"}
-{"doc":"devices/heart/README.md#register-inventory","grade":"located","row":45,"section":"Register inventory","state":"Partial"}
+{"doc":"devices/heart/README.md#register-inventory","grade":"understood","row":45,"section":"Register inventory","state":"Done"}
 {"doc":"generated/inventory/access.jsonl","grade":"located","row":46,"section":"r8, 2 sites","state":"Partial"}
 {"doc":"generated/inventory/access.jsonl","grade":"located","row":47,"section":"r8, 1 sites","state":"Partial"}
 {"doc":"generated/inventory/access.jsonl","grade":"located","row":48,"section":"r8, 1 sites","state":"Partial"}

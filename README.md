@@ -159,7 +159,7 @@ Done is a role written, graded and cited; Partial is located but not yet explain
 |---|---:|---:|---:|---:|---:|---:|
 | binaries | 3383 | 2750 | 5 | 628 | 18.6 | - |
 | functions | 27976 | 24126 | 2580 | 1270 | 4.5 | 30528 (1786) |
-| mmio | 842 | 0 | 735 | 107 | 12.7 | - |
+| mmio | 842 | 0 | 734 | 108 | 12.8 | - |
 | tokens | 0 | 0 | 0 | 0 | 0.0 | - |
 | ioctls | 6 | 0 | 0 | 6 | 100.0 | - |
 | ucode | 0 | 0 | 0 | 0 | 0.0 | - |

@@ -88,6 +88,7 @@
 |---|---|---|
 | [dual-processor.md](ip30/dual-processor.md) | IP30 dual-processor Octane: start-up, HEART and module facts | How a two-processor Octane (IP30 with two R10000 or R12000 parts) starts its second processor, what the HEART... |
 | [flash.md](ip30/flash.md) | IP30 boot flash | The IP30 boot PROM sits in flash that the Bridge chip drives. |
+| [memory-setup.md](ip30/memory-setup.md) | Octane (IP30) PROM: how it sets up and sizes memory | Labels follow AGENTS.md: established, inferred, unknown. |
 | [reset-byte-order.md](ip30/reset-byte-order.md) | Octane: what sets the CPU's byte order at reset, and whether firmware can change it | Question answered: where the R10000, R12000 and R14000 in the Octane (IP30) get their byte order and mode bits at... |
 | [restart-halt-and-power-off.md](ip30/restart-halt-and-power-off.md) | Octane and Octane2 (IP30): how IRIX restarts, halts and powers off | Questions answered: what IRIX's `mdboot`, `prom_reboot` and `prom_reinit` do on the Octane family for restart, halt... |
 | [system-board.md](ip30/system-board.md) | Octane (IP30) system board: bus topology, onboard PCI map, interrupt routes, console path and processor address map | Labels follow AGENTS.md: established, inferred, unknown; "established" marks what a program relies on. |

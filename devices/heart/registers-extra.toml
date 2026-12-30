@@ -12,12 +12,37 @@ offset = 0x8
 access = "w"
 width = 64
 grade = "established"
+cite = "IP30 PROM 4.17 image, stores at 0xbfc0099c and 0xbfc30754; platforms/ip30/memory-setup.md"
+
+[registers.sdram_mode.fields]
+phys_bank = { bits = [18, 16], grade = "established", doc = "physical bank the mode word is sent to" }
+cas_latency = { bits = [6, 4], grade = "inferred", doc = "SDRAM mode register latency field; the PROM writes 2" }
+wrap_type = { bits = [3, 3], grade = "inferred", doc = "0, sequential" }
+burst_length = { bits = [2, 0], grade = "inferred", doc = "the PROM writes code 1, a burst of 2" }
 
 [registers.mem_ref]
 offset = 0x10
 access = "w"
 width = 64
 grade = "established"
+cite = "IP30 PROM 4.17 image, stores at 0xbfc009d8 and 0xbfc30790; platforms/ip30/memory-setup.md"
+
+[registers.mem_ref.fields]
+lines = { bits = [19, 16], grade = "established", doc = "lines refreshed per burst; the PROM writes 8" }
+period = { bits = [15, 0], grade = "established", doc = "refresh period in memory clocks; the PROM writes 0x4000" }
+
+[words.BANK_CFG]
+width = 32
+grade = "established"
+from = "IRIX source; IP30 PROM 4.17 memory sizing"
+cite = "IP30 PROM 4.17 image, table at 0xbfc1bf78, sizing from 0xbfc01350; platforms/ip30/memory-setup.md"
+doc = "One bank configuration word, 32 bits, one for each bank."
+
+[words.BANK_CFG.fields]
+valid = { bits = [31, 31], grade = "established" }
+density = { bits = [24, 22], grade = "established", doc = "bit 22 64 Mbit parts, bit 24 second chip select; the other codes are inferred" }
+size = { bits = [21, 16], grade = "established", doc = "bank size in 32 MiB units, minus one" }
+base = { bits = [8, 0], grade = "established", doc = "bank base in 32 MiB units above the RAM base" }
 
 [constants]
 WIDGET_ERR_LOWER = { value = 0x78, grade = "established", doc = "failed PIO latch, lower: address 31:0" }
@@ -26,11 +51,11 @@ WIDGET_ERR_UPPER = { value = 0x70, grade = "established", doc = "failed PIO latc
 WIDGET_RD_TIMEOUT_LATCH = { value = 0x90, grade = "established", doc = "PIO read-timeout latch: bits 19:18 processor, 15:12 widget port, 11:0 address bits 23:12" }
 WIDGET_REQ_TIMEOUT = { value = 0x28, grade = "established", doc = "value 0x28 (40) read from one Octane2 by its owner, the 32-bit value in the low half of the slot; kernel stores of 40000 and 128 reach it through a pointer and the destination is [I]; tick unit [U]: settle by a timed uncached read of an unclaimed widget address at two programmed values (hardware)" }
 
-MEMCFG_VALID = { value = 0x80000000, grade = "inferred", doc = "bit 31 of a bank configuration word; OpenBSD HEART_MEMORY_VALID" }
-MEMCFG_SIZE_MASK = { value = 0x3f0000, grade = "inferred", doc = "bits 21:16 of a bank configuration word, the size field; OpenBSD HEART_MEMORY_SIZE_MASK" }
-MEMCFG_SIZE_SHIFT = { value = 16, grade = "inferred", doc = "shift of the size field; OpenBSD HEART_MEMORY_SIZE_SHIFT" }
-MEMCFG_ADDR_MASK = { value = 0x1ff, grade = "inferred", doc = "bits 8:0 of a bank configuration word, the base field; OpenBSD HEART_MEMORY_ADDR_MASK" }
-MEMCFG_UNIT_SHIFT = { value = 25, grade = "inferred", doc = "a field step is 2^25 bytes, 32 MiB; OpenBSD HEART_MEMORY_UNIT_SHIFT" }
+MEMCFG_VALID = { value = 0x80000000, grade = "established", doc = "bit 31 of a bank configuration word; OpenBSD HEART_MEMORY_VALID" }
+MEMCFG_SIZE_MASK = { value = 0x3f0000, grade = "established", doc = "bits 21:16 of a bank configuration word, the size field; OpenBSD HEART_MEMORY_SIZE_MASK" }
+MEMCFG_SIZE_SHIFT = { value = 16, grade = "established", doc = "shift of the size field; OpenBSD HEART_MEMORY_SIZE_SHIFT" }
+MEMCFG_ADDR_MASK = { value = 0x1ff, grade = "established", doc = "bits 8:0 of a bank configuration word, the base field; OpenBSD HEART_MEMORY_ADDR_MASK" }
+MEMCFG_UNIT_SHIFT = { value = 25, grade = "established", doc = "a field step is 2^25 bytes, 32 MiB; OpenBSD HEART_MEMORY_UNIT_SHIFT" }
 MLAN_PULSE_SHIFT = { value = 10, grade = "inferred", doc = "pulse count of a MicroLAN command, shifted to bit 10; OpenBSD SGI HEART one-wire pulse routine" }
 MLAN_DATA_SHIFT = { value = 2, grade = "inferred", doc = "data count of a MicroLAN command, shifted to bit 2; OpenBSD SGI HEART one-wire pulse routine" }
 MLAN_DONE = { value = 0x2, grade = "inferred", doc = "completion bit the driver polls after a command; OpenBSD SGI HEART one-wire pulse routine" }

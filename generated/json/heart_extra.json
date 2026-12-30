@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "189e7fa9ecefa172f0e241d791ba09c972fbdd69db03706a5ac043de76587a1e",
+ "input_sha256": "b088b84eb6c08ced5866997aaf51898f426246d12f48feebab8869c0e472cc03",
  "schema": "defs-flat/1",
  "source": "devices/heart/registers-extra.toml",
  "profile": "public",
@@ -21,6 +21,38 @@
   },
   {
    "unit": "heart_extra",
+   "kind": "field",
+   "name": "sdram_mode.phys_bank",
+   "hi": 18,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "heart_extra",
+   "kind": "field",
+   "name": "sdram_mode.cas_latency",
+   "hi": 6,
+   "lo": 4,
+   "grade": "inferred"
+  },
+  {
+   "unit": "heart_extra",
+   "kind": "field",
+   "name": "sdram_mode.wrap_type",
+   "hi": 3,
+   "lo": 3,
+   "grade": "inferred"
+  },
+  {
+   "unit": "heart_extra",
+   "kind": "field",
+   "name": "sdram_mode.burst_length",
+   "hi": 2,
+   "lo": 0,
+   "grade": "inferred"
+  },
+  {
+   "unit": "heart_extra",
    "kind": "register",
    "name": "mem_ref",
    "offset": 16,
@@ -30,6 +62,22 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "heart_extra",
+   "kind": "field",
+   "name": "mem_ref.lines",
+   "hi": 19,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "heart_extra",
+   "kind": "field",
+   "name": "mem_ref.period",
+   "hi": 15,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -48,11 +96,50 @@
   },
   {
    "unit": "heart_extra",
+   "kind": "word",
+   "name": "BANK_CFG",
+   "width": 32,
+   "grade": "established"
+  },
+  {
+   "unit": "heart_extra",
+   "kind": "field",
+   "name": "BANK_CFG.valid",
+   "hi": 31,
+   "lo": 31,
+   "grade": "established"
+  },
+  {
+   "unit": "heart_extra",
+   "kind": "field",
+   "name": "BANK_CFG.density",
+   "hi": 24,
+   "lo": 22,
+   "grade": "established"
+  },
+  {
+   "unit": "heart_extra",
+   "kind": "field",
+   "name": "BANK_CFG.size",
+   "hi": 21,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "heart_extra",
+   "kind": "field",
+   "name": "BANK_CFG.base",
+   "hi": 8,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "heart_extra",
    "kind": "constant",
    "name": "MEMCFG_ADDR_MASK",
    "value": 511,
    "count": 1,
-   "grade": "inferred"
+   "grade": "established"
   },
   {
    "unit": "heart_extra",
@@ -60,7 +147,7 @@
    "name": "MEMCFG_SIZE_MASK",
    "value": 4128768,
    "count": 1,
-   "grade": "inferred"
+   "grade": "established"
   },
   {
    "unit": "heart_extra",
@@ -68,7 +155,7 @@
    "name": "MEMCFG_SIZE_SHIFT",
    "value": 16,
    "count": 1,
-   "grade": "inferred"
+   "grade": "established"
   },
   {
    "unit": "heart_extra",
@@ -76,7 +163,7 @@
    "name": "MEMCFG_UNIT_SHIFT",
    "value": 25,
    "count": 1,
-   "grade": "inferred"
+   "grade": "established"
   },
   {
    "unit": "heart_extra",
@@ -84,7 +171,7 @@
    "name": "MEMCFG_VALID",
    "value": 2147483648,
    "count": 1,
-   "grade": "inferred"
+   "grade": "established"
   },
   {
    "unit": "heart_extra",

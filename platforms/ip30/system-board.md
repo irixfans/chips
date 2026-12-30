@@ -32,7 +32,7 @@ The IP30 IOC3 includes its parallel function: the Octane Workstation Owner's Gui
 | `0x1fc00000` | the board PROM aperture, in widget 15's small window | derived from OpenBSD `ip30.h` and `ip30_machdep.c` (**inferred**) |
 | `0x20000000` | first SDRAM address; below it only a 16 KiB alias of the first RAM ([HEART page](../../devices/heart/README.md#where-ram-sits-and-what-a-32-bit-address-space-reaches)) | OpenBSD `ip30.h` |
 
-All **established**. The physical mapping of the operator-supplied `IP30prom.bin` into the two flash apertures and the erased-byte value beyond its contents are **unknown**.
+All **established**. How the PROM sizes the DIMMs and sets the memory registers is on [memory-setup](memory-setup.md). The physical mapping of the operator-supplied `IP30prom.bin` into the two flash apertures and the erased-byte value beyond its contents are **unknown**.
 
 ## Presence of widgets with no graphics board
 
