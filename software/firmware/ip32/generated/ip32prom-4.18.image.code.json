@@ -6300,6 +6300,7 @@
 {"address":{"address":"0x810f3150","segment":"firmware"},"name":"var_810f3150","name_kind":"placeholder","size":"0x4","type":"unsigned int"},
 {"address":{"address":"0x810f3154","segment":"firmware"},"name":"var_810f3154","name_kind":"placeholder","size":"0x4","type":"unsigned int","writable":true},
 {"address":{"address":"0x810f3160","segment":"firmware"},"name":"var_810f3160","name_kind":"placeholder","size":"0x1","type":"unsigned char","writable":true},
+{"address":{"address":"0xa0d60000","segment":"firmware"},"name":"gbe_tile_list_a0d60000","name_kind":"own","size":"0x40","type":"struct gbe_tile_entry[32]","why":"the frame tile list in RAM; initFramebuffer stores one entry per tile, and the largest timing table mode, 1600 by 1024, needs 4 by 8"},
 {"address":{"address":"0xbfc08aac","segment":"post1"},"name":"data_bfc08aac","name_kind":"placeholder","padding":true,"size":"0x10","type":"char[16]","writable":false},
 {"address":{"address":"0xbfc08acc","segment":"post1"},"name":"data_bfc08acc","name_kind":"placeholder","padding":true,"size":"0x2c","type":"char[44]","writable":false},
 {"address":{"address":"0xbfc08afc","segment":"post1"},"name":"data_bfc08afc","name_kind":"placeholder","padding":true,"size":"0x10","type":"char[16]","writable":false},

@@ -16552,6 +16552,14 @@ type = "struct adp_unit *[10]"
 name = "adp_units"
 why = "adp78attach stores the structure it mallocs here by slot; allocsubchannel and doscsi index it with the adapter number, which allocsubchannel limits to 10."
 
+[[data]]
+segment = "firmware"
+address = "0xa0d60000"
+size = "0x40"
+type = "struct gbe_tile_entry[32]"
+name = "gbe_tile_list_a0d60000"
+why = "the frame tile list in RAM; initFramebuffer stores one entry per tile, and the largest timing table mode, 1600 by 1024, needs 4 by 8"
+
 [[type]]
 type = "struct aic7880_scb"
 access = "device-read"
