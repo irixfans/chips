@@ -107,13 +107,32 @@ struct adp_request {
     void *scsi_request;
 };
 
-/* The command block state Ph_init_hsp_struct fills; the pointer array and completion queue are malloc'd. */
+/* The 0xe8-byte command block state init_cfp_struct mallocs and Ph_init_hsp_struct fills. */
 struct adp_hsp {
     struct aic7880_scb_pointers *scb_pointers;
     struct aic7880_completion_queue *completion_queue;
     void *queue_buffer;
-    UCHAR padc[16];
+    ULONG word0c;
+    ULONG word10;
+    UCHAR pad14[2];
+    UCHAR byte16;
+    UCHAR byte17;
+    UCHAR byte18;
+    UCHAR byte19;
+    UCHAR done_count;
+    UCHAR byte1b;
     struct adp_request *requests[16];
+    UCHAR slot_numbers[16];
+    UCHAR done_slots[88];
+    void *op_c4;
+    void *op_c8;
+    void *op_cc;
+    void *op_abort_active;
+    void *op_set_target_regs;
+    void *op_set_slot_regs;
+    void *op_request_sense;
+    void *op_enqueue;
+    void *op_init_slot;
 };
 
 /* The 0x6c-byte structure init_adapter makes per controller. */
