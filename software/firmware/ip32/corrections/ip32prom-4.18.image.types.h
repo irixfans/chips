@@ -89,7 +89,7 @@ struct gbe_tile_entry {
     USHORT tile;
 };
 
-/* The AIC-7880 driver's records, laid out as far as the routines that use them show. */
+/* The AIC-7880 driver's records. Members named for an offset (byte17) have no known meaning. */
 
 /* The 0x58-byte request record allocsubchannel makes for one target and LUN. */
 struct adp_request {
@@ -102,7 +102,8 @@ struct adp_request {
     ULONG sense_sg_address;
     ULONG sense_data_address;
     struct aic7880_cdb cdb;
-    UCHAR pad48[12];
+    UCHAR negotiation[5];
+    UCHAR pad4d[7];
     void *scsi_request;
 };
 
@@ -136,21 +137,50 @@ struct adp_hsp {
 
 /* The 0x6c-byte structure init_adapter makes per controller. */
 struct adp_adapter {
-    UCHAR pad0[4];
+    USHORT device_id;
+    UCHAR byte02;
+    UCHAR pci_slot;
     ULONG register_base;
-    UCHAR pad8[48];
+    UCHAR pad08[8];
+    UCHAR flags[4];
+    USHORT half14;
+    UCHAR pad16;
+    UCHAR byte17;
+    UCHAR pad18;
+    UCHAR byte19;
+    UCHAR pad1a[8];
+    UCHAR byte22;
+    UCHAR byte23;
+    UCHAR target_flags[16];
+    UCHAR bytes34[2];
+    USHORT half36;
     struct adp_hsp *hsp;
-    UCHAR pad3c[48];
+    ULONG hsp_physical;
+    UCHAR pad40[2];
+    USHORT half42;
+    USHORT half44;
+    USHORT target_count;
+    UCHAR pad48[36];
 };
 
 /* The 0x638-byte structure adp78attach makes per controller: init_adapter gives it the 4 KiB scatter/gather list. */
 struct adp_unit {
-    UCHAR pad0[12];
+    UCHAR slot;
+    UCHAR scsi_id;
+    UCHAR byte02;
+    UCHAR byte03;
+    UCHAR pci_slot;
+    UCHAR pad05[3];
+    ULONG flags;
     struct aic7880_sg *sg_list;
     void *messages;
     struct adp_adapter *adapter;
-    UCHAR pad18[16];
+    ULONG register_base;
+    ULONG pci_handle;
+    ULONG timeout;
+    void *current_command;
     void *scsi_requests[128];
     struct adp_request *requests[128];
-    UCHAR pad428[528];
+    void *inquiry_buffers[128];
+    UCHAR pad628[16];
 };
