@@ -92,7 +92,7 @@ struct gbe_tile_entry {
 
 /* The AIC-7880 driver's records. Members named for an offset (byte17) have no known meaning. */
 
-/* The 0x58-byte request record allocsubchannel makes for one target and LUN. */
+/* The 0x58-byte request record allocsubchannel_810194e4 makes for one target and LUN. */
 struct adp_request {
     UCHAR tag;
     UCHAR pad1[3];
