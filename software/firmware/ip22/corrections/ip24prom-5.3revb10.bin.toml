@@ -1,0 +1,545 @@
+sha256 = "333a0b2e39bb828a28a758b6f633ae7290030129dc747297a1be68dc317b86ae"
+
+[[data]]
+segment = "image"
+address = "0xbfc558f0"
+size = "0xc"
+type = "unsigned int[3]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Class, Type and Flags"
+
+[[data]]
+segment = "image"
+address = "0xbfc558fc"
+size = "0x4"
+type = "unsigned short[2]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Version and Revision, compared with lhu"
+
+[[data]]
+segment = "image"
+address = "0xbfc55900"
+size = "0x10"
+type = "unsigned int[4]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Key, AffinityMask and the two lengths"
+
+[[data]]
+segment = "image"
+address = "0xbfc55910"
+size = "0x4"
+type = "void *"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Identifier, copied as a string"
+
+[[data]]
+segment = "image"
+address = "0xbfc6e2f8"
+size = "0xc"
+type = "unsigned int[3]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Class, Type and Flags"
+
+[[data]]
+segment = "image"
+address = "0xbfc6e304"
+size = "0x4"
+type = "unsigned short[2]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Version and Revision, compared with lhu"
+
+[[data]]
+segment = "image"
+address = "0xbfc6e308"
+size = "0x10"
+type = "unsigned int[4]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Key, AffinityMask and the two lengths"
+
+[[data]]
+segment = "image"
+address = "0xbfc6e318"
+size = "0x4"
+type = "void *"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Identifier, copied as a string"
+
+[[data]]
+segment = "image"
+address = "0xbfc6e31c"
+size = "0xc"
+type = "unsigned int[3]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Class, Type and Flags"
+
+[[data]]
+segment = "image"
+address = "0xbfc6e328"
+size = "0x4"
+type = "unsigned short[2]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Version and Revision, compared with lhu"
+
+[[data]]
+segment = "image"
+address = "0xbfc6e32c"
+size = "0x10"
+type = "unsigned int[4]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Key, AffinityMask and the two lengths"
+
+[[data]]
+segment = "image"
+address = "0xbfc6e33c"
+size = "0x4"
+type = "void *"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Identifier, copied as a string"
+
+[[data]]
+segment = "image"
+address = "0xbfc6e340"
+size = "0xc"
+type = "unsigned int[3]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Class, Type and Flags"
+
+[[data]]
+segment = "image"
+address = "0xbfc6e34c"
+size = "0x4"
+type = "unsigned short[2]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Version and Revision, compared with lhu"
+
+[[data]]
+segment = "image"
+address = "0xbfc6e350"
+size = "0x10"
+type = "unsigned int[4]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Key, AffinityMask and the two lengths"
+
+[[data]]
+segment = "image"
+address = "0xbfc6e360"
+size = "0x4"
+type = "void *"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Identifier, copied as a string"
+
+[[data]]
+segment = "image"
+address = "0xbfc6e364"
+size = "0xc"
+type = "unsigned int[3]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Class, Type and Flags"
+
+[[data]]
+segment = "image"
+address = "0xbfc6e370"
+size = "0x4"
+type = "unsigned short[2]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Version and Revision, compared with lhu"
+
+[[data]]
+segment = "image"
+address = "0xbfc6e374"
+size = "0x10"
+type = "unsigned int[4]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Key, AffinityMask and the two lengths"
+
+[[data]]
+segment = "image"
+address = "0xbfc6e384"
+size = "0x4"
+type = "void *"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Identifier, copied as a string"
+
+[[data]]
+segment = "image"
+address = "0xbfc6e388"
+size = "0xc"
+type = "unsigned int[3]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Class, Type and Flags"
+
+[[data]]
+segment = "image"
+address = "0xbfc6e394"
+size = "0x4"
+type = "unsigned short[2]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Version and Revision, compared with lhu"
+
+[[data]]
+segment = "image"
+address = "0xbfc6e398"
+size = "0x10"
+type = "unsigned int[4]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Key, AffinityMask and the two lengths"
+
+[[data]]
+segment = "image"
+address = "0xbfc6e3a8"
+size = "0x4"
+type = "void *"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Identifier, copied as a string"
+
+[[data]]
+segment = "image"
+address = "0xbfc77b24"
+size = "0xc"
+type = "unsigned int[3]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Class, Type and Flags"
+
+[[data]]
+segment = "image"
+address = "0xbfc77b30"
+size = "0x4"
+type = "unsigned short[2]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Version and Revision, compared with lhu"
+
+[[data]]
+segment = "image"
+address = "0xbfc77b34"
+size = "0x10"
+type = "unsigned int[4]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Key, AffinityMask and the two lengths"
+
+[[data]]
+segment = "image"
+address = "0xbfc77b44"
+size = "0x4"
+type = "void *"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Identifier, copied as a string"
+
+[[data]]
+segment = "image"
+address = "0xbfc77b54"
+size = "0xc"
+type = "unsigned int[3]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Class, Type and Flags"
+
+[[data]]
+segment = "image"
+address = "0xbfc77b60"
+size = "0x4"
+type = "unsigned short[2]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Version and Revision, compared with lhu"
+
+[[data]]
+segment = "image"
+address = "0xbfc77b64"
+size = "0x10"
+type = "unsigned int[4]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Key, AffinityMask and the two lengths"
+
+[[data]]
+segment = "image"
+address = "0xbfc77b74"
+size = "0x4"
+type = "void *"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Identifier, copied as a string"
+
+[[data]]
+segment = "image"
+address = "0xbfc77b78"
+size = "0xc"
+type = "unsigned int[3]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Class, Type and Flags"
+
+[[data]]
+segment = "image"
+address = "0xbfc77b84"
+size = "0x4"
+type = "unsigned short[2]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Version and Revision, compared with lhu"
+
+[[data]]
+segment = "image"
+address = "0xbfc77b88"
+size = "0x10"
+type = "unsigned int[4]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Key, AffinityMask and the two lengths"
+
+[[data]]
+segment = "image"
+address = "0xbfc77b98"
+size = "0x4"
+type = "void *"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Identifier, copied as a string"
+
+[[data]]
+segment = "image"
+address = "0xbfc77d78"
+size = "0xc"
+type = "unsigned int[3]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Class, Type and Flags"
+
+[[data]]
+segment = "image"
+address = "0xbfc77d84"
+size = "0x4"
+type = "unsigned short[2]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Version and Revision, compared with lhu"
+
+[[data]]
+segment = "image"
+address = "0xbfc77d88"
+size = "0x10"
+type = "unsigned int[4]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Key, AffinityMask and the two lengths"
+
+[[data]]
+segment = "image"
+address = "0xbfc77d98"
+size = "0x4"
+type = "void *"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Identifier, copied as a string"
+
+[[data]]
+segment = "image"
+address = "0xbfc77dd0"
+size = "0xc"
+type = "unsigned int[3]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Class, Type and Flags"
+
+[[data]]
+segment = "image"
+address = "0xbfc77ddc"
+size = "0x4"
+type = "unsigned short[2]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Version and Revision, compared with lhu"
+
+[[data]]
+segment = "image"
+address = "0xbfc77de0"
+size = "0x10"
+type = "unsigned int[4]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Key, AffinityMask and the two lengths"
+
+[[data]]
+segment = "image"
+address = "0xbfc77df0"
+size = "0x4"
+type = "void *"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Identifier, copied as a string"
+
+[[data]]
+segment = "image"
+address = "0xbfc77df4"
+size = "0xc"
+type = "unsigned int[3]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Class, Type and Flags"
+
+[[data]]
+segment = "image"
+address = "0xbfc77e00"
+size = "0x4"
+type = "unsigned short[2]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Version and Revision, compared with lhu"
+
+[[data]]
+segment = "image"
+address = "0xbfc77e04"
+size = "0x10"
+type = "unsigned int[4]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Key, AffinityMask and the two lengths"
+
+[[data]]
+segment = "image"
+address = "0xbfc77e14"
+size = "0x4"
+type = "void *"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Identifier, copied as a string"
+
+[[data]]
+segment = "image"
+address = "0xbfc77e20"
+size = "0xc"
+type = "unsigned int[3]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Class, Type and Flags"
+
+[[data]]
+segment = "image"
+address = "0xbfc77e2c"
+size = "0x4"
+type = "unsigned short[2]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Version and Revision, compared with lhu"
+
+[[data]]
+segment = "image"
+address = "0xbfc77e30"
+size = "0x10"
+type = "unsigned int[4]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Key, AffinityMask and the two lengths"
+
+[[data]]
+segment = "image"
+address = "0xbfc77e40"
+size = "0x4"
+type = "void *"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Identifier, copied as a string"
+
+[[data]]
+segment = "image"
+address = "0xbfc77e44"
+size = "0xc"
+type = "unsigned int[3]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Class, Type and Flags"
+
+[[data]]
+segment = "image"
+address = "0xbfc77e50"
+size = "0x4"
+type = "unsigned short[2]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Version and Revision, compared with lhu"
+
+[[data]]
+segment = "image"
+address = "0xbfc77e54"
+size = "0x10"
+type = "unsigned int[4]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Key, AffinityMask and the two lengths"
+
+[[data]]
+segment = "image"
+address = "0xbfc77e64"
+size = "0x4"
+type = "void *"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Identifier, copied as a string"
+
+[[data]]
+segment = "image"
+address = "0xbfc77e68"
+size = "0xc"
+type = "unsigned int[3]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Class, Type and Flags"
+
+[[data]]
+segment = "image"
+address = "0xbfc77e74"
+size = "0x4"
+type = "unsigned short[2]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Version and Revision, compared with lhu"
+
+[[data]]
+segment = "image"
+address = "0xbfc77e78"
+size = "0x10"
+type = "unsigned int[4]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Key, AffinityMask and the two lengths"
+
+[[data]]
+segment = "image"
+address = "0xbfc77e88"
+size = "0x4"
+type = "void *"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Identifier, copied as a string"
+
+[[data]]
+segment = "image"
+address = "0xbfc77e8c"
+size = "0xc"
+type = "unsigned int[3]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Class, Type and Flags"
+
+[[data]]
+segment = "image"
+address = "0xbfc77e98"
+size = "0x4"
+type = "unsigned short[2]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Version and Revision, compared with lhu"
+
+[[data]]
+segment = "image"
+address = "0xbfc77e9c"
+size = "0x10"
+type = "unsigned int[4]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Key, AffinityMask and the two lengths"
+
+[[data]]
+segment = "image"
+address = "0xbfc77eac"
+size = "0x4"
+type = "void *"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Identifier, copied as a string"
+
+[[data]]
+segment = "image"
+address = "0xbfc78040"
+size = "0xc"
+type = "unsigned int[3]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Class, Type and Flags"
+
+[[data]]
+segment = "image"
+address = "0xbfc7804c"
+size = "0x4"
+type = "unsigned short[2]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Version and Revision, compared with lhu"
+
+[[data]]
+segment = "image"
+address = "0xbfc78050"
+size = "0x10"
+type = "unsigned int[4]"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Key, AffinityMask and the two lengths"
+
+[[data]]
+segment = "image"
+address = "0xbfc78060"
+size = "0x4"
+type = "void *"
+grade = "inferred"
+why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Identifier, copied as a string"
