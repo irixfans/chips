@@ -2,6 +2,14 @@ sha256 = "333a0b2e39bb828a28a758b6f633ae7290030129dc747297a1be68dc317b86ae"
 
 [[data]]
 segment = "image"
+address = "0xbfc51394"
+size = "0x1c"
+type = "unsigned char[28]"
+grade = "inferred"
+why = "tape mode-select bytes the drive records point into, each copied by its record count"
+
+[[data]]
+segment = "image"
 address = "0xbfc558f0"
 size = "0xc"
 type = "unsigned int[3]"
@@ -31,6 +39,14 @@ size = "0x4"
 type = "void *"
 grade = "inferred"
 why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Identifier, copied as a string"
+
+[[data]]
+segment = "image"
+address = "0xbfc6dca5"
+size = "0x3"
+type = "unsigned char[3]"
+grade = "inferred"
+why = "rest of the 6-byte SCSI SEND DIAGNOSTIC command at 0xbfc6dca4, stored with length 6"
 
 [[data]]
 segment = "image"
@@ -191,6 +207,38 @@ size = "0x4"
 type = "void *"
 grade = "inferred"
 why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Identifier, copied as a string"
+
+[[data]]
+segment = "image"
+address = "0xbfc72716"
+size = "0x2"
+type = "unsigned short"
+grade = "inferred"
+why = "second halfword of a saved-state header whose first is the magic 0xbfc16a90 reads with lhu"
+
+[[data]]
+segment = "image"
+address = "0xbfc735da"
+size = "0x2"
+type = "unsigned short"
+grade = "inferred"
+why = "second halfword of a saved-state header whose first is the magic 0xbfc16a90 reads with lhu"
+
+[[data]]
+segment = "image"
+address = "0xbfc735e4"
+size = "0x4"
+type = "unsigned int"
+grade = "inferred"
+why = "word field of a saved-state header; the same field of its twin at 0xbfc72714 is a word"
+
+[[data]]
+segment = "image"
+address = "0xbfc735f0"
+size = "0x4"
+type = "unsigned int"
+grade = "inferred"
+why = "word field of a saved-state header; the same field of its twin at 0xbfc72714 is a word"
 
 [[data]]
 segment = "image"
@@ -543,3 +591,315 @@ size = "0x4"
 type = "void *"
 grade = "inferred"
 why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Identifier, copied as a string"
+
+[[data]]
+segment = "image"
+address = "0xbfc796fc"
+size = "0x58"
+type = "unsigned short[44]"
+grade = "inferred"
+why = "bitmap named by the descriptor 0xbfc2f79c builds, beside the halfword bitmap at 0xbfc78070"
+
+[[data]]
+segment = "image"
+address = "0xbfc79754"
+size = "0x38"
+type = "unsigned short[28]"
+grade = "inferred"
+why = "bitmap named by the descriptor 0xbfc2f79c builds, beside the halfword bitmap at 0xbfc78070"
+
+[[data]]
+segment = "image"
+address = "0xbfc7bf44"
+size = "0x20"
+type = "unsigned int[8]"
+grade = "inferred"
+why = "the word table that starts at 0xbfc7bf40, indexed by code that loads it with lw"
+
+[[data]]
+segment = "image"
+address = "0xbfc7bf8c"
+size = "0x4"
+type = "unsigned char[4]"
+grade = "inferred"
+why = "tape drive record: type and name lengths, read with lbu by 0xbfc251a0"
+
+[[data]]
+segment = "image"
+address = "0xbfc7bfa8"
+size = "0x4"
+type = "unsigned char[4]"
+grade = "inferred"
+why = "tape drive record: mode-select byte count, read with lbu at 0xbfc268bc, and padding"
+
+[[data]]
+segment = "image"
+address = "0xbfc7bfac"
+size = "0x4"
+type = "void *"
+grade = "inferred"
+why = "tape drive record: mode-select bytes, the source of the block copy at 0xbfc268d4"
+
+[[data]]
+segment = "image"
+address = "0xbfc7bfb0"
+size = "0x20"
+type = "unsigned int[8]"
+grade = "inferred"
+why = "tape drive record: timeouts and sizes, words the driver multiplies after the record is copied"
+
+[[data]]
+segment = "image"
+address = "0xbfc7bfd0"
+size = "0x4"
+type = "unsigned char[4]"
+grade = "inferred"
+why = "tape drive record: type and name lengths, read with lbu by 0xbfc251a0"
+
+[[data]]
+segment = "image"
+address = "0xbfc7bfec"
+size = "0x4"
+type = "unsigned char[4]"
+grade = "inferred"
+why = "tape drive record: mode-select byte count, read with lbu at 0xbfc268bc, and padding"
+
+[[data]]
+segment = "image"
+address = "0xbfc7bff0"
+size = "0x4"
+type = "void *"
+grade = "inferred"
+why = "tape drive record: mode-select bytes, the source of the block copy at 0xbfc268d4"
+
+[[data]]
+segment = "image"
+address = "0xbfc7bff4"
+size = "0x20"
+type = "unsigned int[8]"
+grade = "inferred"
+why = "tape drive record: timeouts and sizes, words the driver multiplies after the record is copied"
+
+[[data]]
+segment = "image"
+address = "0xbfc7c014"
+size = "0x4"
+type = "unsigned char[4]"
+grade = "inferred"
+why = "tape drive record: type and name lengths, read with lbu by 0xbfc251a0"
+
+[[data]]
+segment = "image"
+address = "0xbfc7c030"
+size = "0x4"
+type = "unsigned char[4]"
+grade = "inferred"
+why = "tape drive record: mode-select byte count, read with lbu at 0xbfc268bc, and padding"
+
+[[data]]
+segment = "image"
+address = "0xbfc7c034"
+size = "0x4"
+type = "void *"
+grade = "inferred"
+why = "tape drive record: mode-select bytes, the source of the block copy at 0xbfc268d4"
+
+[[data]]
+segment = "image"
+address = "0xbfc7c038"
+size = "0x20"
+type = "unsigned int[8]"
+grade = "inferred"
+why = "tape drive record: timeouts and sizes, words the driver multiplies after the record is copied"
+
+[[data]]
+segment = "image"
+address = "0xbfc7c058"
+size = "0x4"
+type = "unsigned char[4]"
+grade = "inferred"
+why = "tape drive record: type and name lengths, read with lbu by 0xbfc251a0"
+
+[[data]]
+segment = "image"
+address = "0xbfc7c074"
+size = "0x4"
+type = "unsigned char[4]"
+grade = "inferred"
+why = "tape drive record: mode-select byte count, read with lbu at 0xbfc268bc, and padding"
+
+[[data]]
+segment = "image"
+address = "0xbfc7c078"
+size = "0x4"
+type = "void *"
+grade = "inferred"
+why = "tape drive record: mode-select bytes, the source of the block copy at 0xbfc268d4"
+
+[[data]]
+segment = "image"
+address = "0xbfc7c07c"
+size = "0x20"
+type = "unsigned int[8]"
+grade = "inferred"
+why = "tape drive record: timeouts and sizes, words the driver multiplies after the record is copied"
+
+[[data]]
+segment = "image"
+address = "0xbfc7c09c"
+size = "0x4"
+type = "unsigned char[4]"
+grade = "inferred"
+why = "tape drive record: type and name lengths, read with lbu by 0xbfc251a0"
+
+[[data]]
+segment = "image"
+address = "0xbfc7c0b8"
+size = "0x4"
+type = "unsigned char[4]"
+grade = "inferred"
+why = "tape drive record: mode-select byte count, read with lbu at 0xbfc268bc, and padding"
+
+[[data]]
+segment = "image"
+address = "0xbfc7c0bc"
+size = "0x4"
+type = "void *"
+grade = "inferred"
+why = "tape drive record: mode-select bytes, the source of the block copy at 0xbfc268d4"
+
+[[data]]
+segment = "image"
+address = "0xbfc7c0c0"
+size = "0x20"
+type = "unsigned int[8]"
+grade = "inferred"
+why = "tape drive record: timeouts and sizes, words the driver multiplies after the record is copied"
+
+[[data]]
+segment = "image"
+address = "0xbfc7c0e0"
+size = "0x4"
+type = "unsigned char[4]"
+grade = "inferred"
+why = "tape drive record: type and name lengths, read with lbu by 0xbfc251a0"
+
+[[data]]
+segment = "image"
+address = "0xbfc7c0fc"
+size = "0x4"
+type = "unsigned char[4]"
+grade = "inferred"
+why = "tape drive record: mode-select byte count, read with lbu at 0xbfc268bc, and padding"
+
+[[data]]
+segment = "image"
+address = "0xbfc7c100"
+size = "0x4"
+type = "void *"
+grade = "inferred"
+why = "tape drive record: mode-select bytes, the source of the block copy at 0xbfc268d4"
+
+[[data]]
+segment = "image"
+address = "0xbfc7c104"
+size = "0x20"
+type = "unsigned int[8]"
+grade = "inferred"
+why = "tape drive record: timeouts and sizes, words the driver multiplies after the record is copied"
+
+[[data]]
+segment = "image"
+address = "0xbfc7c124"
+size = "0x4"
+type = "unsigned char[4]"
+grade = "inferred"
+why = "tape drive record: type and name lengths, read with lbu by 0xbfc251a0"
+
+[[data]]
+segment = "image"
+address = "0xbfc7c140"
+size = "0x4"
+type = "unsigned char[4]"
+grade = "inferred"
+why = "tape drive record: mode-select byte count, read with lbu at 0xbfc268bc, and padding"
+
+[[data]]
+segment = "image"
+address = "0xbfc7c144"
+size = "0x4"
+type = "void *"
+grade = "inferred"
+why = "tape drive record: mode-select bytes, the source of the block copy at 0xbfc268d4"
+
+[[data]]
+segment = "image"
+address = "0xbfc7c148"
+size = "0x20"
+type = "unsigned int[8]"
+grade = "inferred"
+why = "tape drive record: timeouts and sizes, words the driver multiplies after the record is copied"
+
+[[data]]
+segment = "image"
+address = "0xbfc7c168"
+size = "0x4"
+type = "unsigned char[4]"
+grade = "inferred"
+why = "tape drive record: type and name lengths, read with lbu by 0xbfc251a0"
+
+[[data]]
+segment = "image"
+address = "0xbfc7c184"
+size = "0x4"
+type = "unsigned char[4]"
+grade = "inferred"
+why = "tape drive record: mode-select byte count, read with lbu at 0xbfc268bc, and padding"
+
+[[data]]
+segment = "image"
+address = "0xbfc7c188"
+size = "0x4"
+type = "void *"
+grade = "inferred"
+why = "tape drive record: mode-select bytes, the source of the block copy at 0xbfc268d4"
+
+[[data]]
+segment = "image"
+address = "0xbfc7c18c"
+size = "0x20"
+type = "unsigned int[8]"
+grade = "inferred"
+why = "tape drive record: timeouts and sizes, words the driver multiplies after the record is copied"
+
+[[data]]
+segment = "image"
+address = "0xbfc7f100"
+size = "0x24"
+type = "unsigned short[18]"
+grade = "inferred"
+why = "1-bit bitmaps drawn by 0xbfc45ff4, which passes a row as (width + 15) / 16 halfwords"
+
+[[data]]
+segment = "image"
+address = "0xbfc7f170"
+size = "0x264"
+type = "unsigned short[306]"
+grade = "inferred"
+why = "1-bit bitmaps drawn by 0xbfc45ff4, which passes a row as (width + 15) / 16 halfwords"
+
+[[data]]
+segment = "image"
+address = "0xbfc7f3d6"
+size = "0xa"
+type = "unsigned short[5]"
+grade = "inferred"
+why = "1-bit bitmaps drawn by 0xbfc45ff4, which passes a row as (width + 15) / 16 halfwords"
+
+[[data]]
+segment = "image"
+address = "0xbfc7f3e0"
+size = "0xc"
+type = "unsigned short[6]"
+grade = "inferred"
+why = "1-bit bitmaps drawn by 0xbfc45ff4, which passes a row as (width + 15) / 16 halfwords"
