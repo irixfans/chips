@@ -9,6 +9,7 @@ Family 0x20 model 0 is Montecito (Itanium 9000 series); model 1 is the 9100 seri
 Grades: **established**, **inferred**, **unknown**.
 
 - **PAL** means the Montecito PAL in the SHub 2 PROM `shub2snprom.bin` (snprom 10.54, sha256 `3ea833181fda8968a5297043f2260d2fc255983ecca1d418292ee008b5e2c793`, mapped at `0xff400000`): PAL_B 9.68 at `0xff938000` and PAL_A 7.46 at `0xffad7540`. Addresses below are mapped addresses in that image. Values are read from the code, so they are established for this image. Anything computed from a model-specific register (MSR) depends on the part. `shub1snprom.bin` holds no family 0x20 PAL.
+- What the reset-time `br.ia` check of PAL_A 7.46 and 1.08 is, and where a Montecito starts executing, is with the PROM's [family `0x20` images](../../software/firmware/snprom/itanium-family-0x20.md#pal_a-authentication-and-the-reset-vector).
 - **SDM**: Intel Itanium Architecture Software Developer's Manual 2.3, volume 1 (245317) and volume 2 (245318).
 - **RM**: Intel Dual-Core Update to the Itanium 2 Processor Reference Manual (308065-001).
 - **cpuinfo captures**: Linux `/proc/cpuinfo` and sysfs trees published in the hwloc test suite, `tests/hwloc/linux/`. They are Montvale (model 1) machines.

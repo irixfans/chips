@@ -5,6 +5,9 @@ What an Itanium 2 (Madison) processor and its PAL code check before they accept 
 7.79, 5.73 and 2.25). The register setup at the `br.ia` that asks the processor to authenticate is in
 [boot-sequence.md](boot-sequence.md) and [pal-msrs.md](pal-msrs.md); this page answers what the check is.
 
+This page is about Madison. The family `0x20` images in `shub2snprom.bin` have a different tail
+([their authentication](itanium-family-0x20.md#pal_a-authentication-and-the-reset-vector)).
+
 **Short answer.** Every processor-specific PAL_A and PAL_B image in the PROM ends in a 48-byte DSA signature, and the
 generic PAL_A carries the matching 1024-bit public key and a software verifier for it. Those signatures verify
 (established, below). What the processor's own `br.ia` service checks is not visible in any code or document held, so

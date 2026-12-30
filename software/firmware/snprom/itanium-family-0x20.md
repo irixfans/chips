@@ -94,6 +94,37 @@ Method: every `mov rN=cpuid[3]` in SAL_A, SAL_B, the SAL runtime, the EFI image,
 
 **Cores and threads.** No `cpuid[3]` test decides them. SAL_B asks PAL_LOGICAL_TO_PHYSICAL (42) and treats a status of -1 as one core with one thread ([smp-and-timers.md](smp-and-timers.md#slave-threads-wake-and-park-established) for SHub 1, [the SHub 2 page](../../../devices/shub/shub2-cpu-lookup.md#3-madison-9m-against-montecito) for SHub 2). The shim passes 42 to PAL_B on every processor, so Linux gets the counts from PAL. It also calls SAL PHYSICAL_ID_INFO, whose SHub 1 handler does not write `r9` ([runtime services](sal/runtime-services.md), **unknown** what it leaves there).
 
+## PAL_A authentication and the reset vector
+
+Question. A model that checks the Madison DSA tail at the generic PAL_A's `br.ia` (`r5` = 1) rejects PAL_A 7.46 and 1.08, so the SHub 2 PROM stops before any console output. What does the call check on family `0x20`, and is the reset vector Madison's?
+
+**The call (established, read in the code).** The generic PAL_A does not branch on family here. It passes `r2` = image address with bit 63, `r3` = size in 16-byte units, `r5` = 1 and `b0` = `0xffff8730` (`0xffff86e0` to `0xffff872c`). On return `r1` = 0 accepts and any other value goes on to the next FIT entry (`0xffff8732`). An accepted image is entered at image offset `0x300`. All four family `0x20` and Madison PAL_A FIT entries have bit 24 of the second word clear, so none takes the software verifier, and all four pass the FIT checksum.
+
+**The tail.** Offsets are from the image start; N is the image length.
+
+| Fact | Rating |
+|---|---|
+| PAL_A 7.46 (file `0x6d7540`, N = `0xb310`) and 1.08 (`0x6e2850`, N = `0xc060`) start with 16 zero bytes and end in 256 high-entropy bytes (file `0x6e2750` and `0x6ee7b0`), after a bundle that is the same in both | established |
+| Those 256 bytes are a 2048-bit signature | inferred (size and position only) |
+| PAL_B 9.68 and 1.14 end in 512 high-entropy bytes. The first 256 of 9.68's have small factors in either byte order, so they are not an RSA modulus | established |
+| Scheme, hashed byte range and key | unknown |
+
+**What was tried (established as negative results).**
+- The [Madison rule](pal-authentication.md) does not verify either image.
+- No RSA key for the tails was found in `shub2snprom.bin`. Every 4-byte-aligned 256-byte value, in both byte orders, that is odd, at least 2001 bits long, has no factor below 2000 and at least 130 distinct byte values (72,327 candidates) was tried as a modulus, with exponents 3 and 65537, against the last 256 bytes of all four family `0x20` PAL images in both byte orders. No result had the long run of `0x00` or `0xff` bytes that PKCS #1 v1.5 padding or a zero-padded digest would leave. The same search finds a test key planted in a copy of the image. Compressed components were not expanded.
+- MD5, SHA-1 and SHA-2 digests of each family `0x20` PAL image, from offsets 0, 16, `0x20`, `0x30` and `0x300` to each 16-byte boundary in its last `0x400` bytes, occur nowhere in the PROM in either byte order (first 12 bytes compared).
+
+So no rule found here verifies all four PAL_A images. The processor does authenticate PAL: Intel specification update 251141-063, erratum 165 (p. 79), covers Itanium 9000 parts under PAL 7.46 while they are "authenticating PAL" (established). That it does so with a key held on the chip is inferred. An Intel description of the service, or the result of the call on a 9000-series part with an altered image, would settle the scheme. A model that returns `r1` = 0 for these images is a modelling choice, not a hardware fact.
+
+**The other `br.ia` (established).** Each family `0x20` PAL_A has one `br.ia` of its own (7.46 at image `+0x7a0`, 1.08 at `+0x800`), with `r2` = `r3` = `r5` = 0. It hands over no image, so neither passes PAL_B to the service this way. How they authenticate PAL_B is unknown; reading their PAL_B search would settle it.
+
+**Reset vector: `0xFFFFFFB0`, inferred.**
+- The SHub 2 PROM has one generic PAL_A and one set of top-of-flash vectors for both families, and `0xFFFFFFB0` is the reset stub ([boot sequence](boot-sequence.md)). Established.
+- Linux's KVM for IA-64, which needs hardware virtualisation that Madison lacks, starts a virtual boot processor at `0x80000000ffffffb0` (`PALE_RESET_ENTRY`, `arch/ia64/kvm/kvm-ia64.c`, Linux 3.2). That is what the software assumes of a virtual processor, not a measured address.
+- The Itanium 9000 and 9100 datasheet 314054-002 (A.1.51, p. 102) says execution begins at the reset vector and gives no address.
+
+A trace of the first fetch on a 9000-series part, or an Intel PAL document that numbers the vectors, would settle it.
+
 ## Unknown
 
 | Item | Route that would settle it |
