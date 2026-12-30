@@ -89,4 +89,51 @@ struct aic7880_cdb {
 struct gbe_tile_entry {
     USHORT tile;
 };
+
+/* The AIC-7880 driver's records, laid out as far as the routines that use them show. */
+
+/* The 0x58-byte request record allocsubchannel makes for one target and LUN. */
+struct adp_request {
+    UCHAR tag;
+    UCHAR pad1[3];
+    struct adp_adapter *adapter;
+    UCHAR state[4];
+    struct aic7880_scb scb;
+    struct aic7880_sg sense_sg;
+    ULONG sense_sg_address;
+    ULONG sense_data_address;
+    struct aic7880_cdb cdb;
+    UCHAR pad48[12];
+    void *scsi_request;
+};
+
+/* The command block state Ph_init_hsp_struct fills; the pointer array and completion queue are malloc'd. */
+struct adp_hsp {
+    struct aic7880_scb_pointers *scb_pointers;
+    struct aic7880_completion_queue *completion_queue;
+    void *queue_buffer;
+    UCHAR padc[16];
+    struct adp_request *requests[16];
+};
+
+/* The 0x6c-byte structure init_adapter makes per controller. */
+struct adp_adapter {
+    UCHAR pad0[4];
+    ULONG register_base;
+    UCHAR pad8[48];
+    struct adp_hsp *hsp;
+    UCHAR pad3c[48];
+};
+
+/* The 0x638-byte structure adp78attach makes per controller: init_adapter gives it the 4 KiB scatter/gather list. */
+struct adp_unit {
+    UCHAR pad0[12];
+    struct aic7880_sg *sg_list;
+    void *messages;
+    struct adp_adapter *adapter;
+    UCHAR pad18[16];
+    void *scsi_requests[128];
+    struct adp_request *requests[128];
+    UCHAR pad428[528];
+};
 typedef unsigned int undefined4;

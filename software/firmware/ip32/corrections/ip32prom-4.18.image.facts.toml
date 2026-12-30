@@ -3882,7 +3882,7 @@ basis = "source"
 [[routine]]
 segment = "firmware"
 address = "0x8101d700"
-prototype = "void Ph_OptimaEnque(unsigned char a0, void * a1)"
+prototype = "void Ph_OptimaEnque(unsigned char a0, struct adp_request * a1)"
 basis = "source"
 
 [[routine]]
@@ -3908,7 +3908,7 @@ basis = "source"
 [[routine]]
 segment = "firmware"
 address = "0x8101db64"
-prototype = "void Ph_OptimaRequestSense(void * a0, unsigned char a1)"
+prototype = "void Ph_OptimaRequestSense(struct adp_request * a0, unsigned char a1)"
 basis = "source"
 
 [[routine]]
@@ -16505,6 +16505,14 @@ size = "0x2"
 type = "unsigned short"
 name = "glyph_step_8105ffba"
 why = "8-byte glyph record; draw_bg_rects copies it and reads a halfword, four bytes, a halfword"
+
+[[data]]
+segment = "firmware"
+address = "0x81061d30"
+size = "0x28"
+type = "struct adp_unit *[10]"
+name = "adp_units"
+why = "adp78attach stores the structure it mallocs here by slot; allocsubchannel and doscsi index it with the adapter number, which allocsubchannel limits to 10."
 
 [[type]]
 type = "struct aic7880_scb"
