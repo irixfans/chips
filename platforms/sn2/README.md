@@ -92,6 +92,33 @@ kernel reaches them through the PROM, not through registers. The host side is wr
 The UART, framing and message layout are in [devices/l1/host-link.md](../../devices/l1/host-link.md); the L2 and L3 are
 in [devices/l2/](../../devices/l2/README.md) and [devices/l3/](../../devices/l3/README.md).
 
+## Processor per machine
+
+One row per machine, from the held manuals and captures. Ratings are established, inferred or unknown. The Itanium 2
+generations and their CPUID values are on [devices/itanium2/](../../devices/itanium2/README.md).
+
+| Machine | Processor named | Family/model | Clock | Cache | Rating | Source |
+|---|---|---|---|---|---|---|
+| Altix 330 | Itanium 2, generation not named | unknown | unknown | unknown | unknown | 007-4790-001 ([altix-330.md](altix-330.md)) |
+| Altix 350 | Itanium 2 Madison, B1 in captures | family 0x1f, model 1 | 1.0 to 1.5 GHz; 1.4 and 1.5 GHz in captures | see note 1 | established | 007-4660-001 p.101; 007-4660-002 p.109; captures in [devices/itanium2/](../../devices/itanium2/README.md) |
+| Altix 3300 | Itanium 2, generation not named | unknown | unknown | unknown | unknown | 007-4579-001 ([altix-3000.md](altix-3000.md)) |
+| Altix 3700 | Itanium 2, generation not named | unknown | unknown | unknown | unknown | 007-4579-001 ([altix-3000.md](altix-3000.md)) |
+| Altix 3700 Bx2 | Itanium 2; one clock per brick | unknown | unknown | unknown | unknown | 007-4377-002 p.74 ([altix-3700-bx2.md](altix-3700-bx2.md)) |
+| Altix 450 | Itanium 2 sockets, no model named | unknown | unknown | unknown | unknown | 007-4823-001 ([altix-450.md](altix-450.md)) |
+| Altix 4700 | Itanium 2 class, no model named | family 0x20, model 1 in one held capture | 1669 MHz (capture); 1.6 or 1.66 GHz (slide) | 6 or 9 MB (slide) | inferred | 007-4823-001 to -003; slide deck in `docs/library/cache/sn1sn2/` pp.25 to 26; [altix-4700.md](altix-4700.md) |
+| Prism Power and Team | Intel 64-bit; Itanium 2 by inference | unknown | 1500 MHz (one held capture) | unknown | inferred | 007-4701-003 pp.28 to 35; [prism.md](prism.md) |
+| Prism Deskside | one or two 64-bit Intel processors | unknown | unknown | unknown | inferred | 007-4772-001 pp.17, 20, 32; [prism-deskside.md](prism-deskside.md) |
+| Prism Extreme | Itanium 2 (CR-brick holds eight) | unknown | unknown | unknown | established | 007-4774-001 p.57; [prism-extreme.md](prism-extreme.md) |
+
+1. Altix 350 cache: 007-4660-001 Table 3-1 (p.101) gives 1.5 GHz with 6 MB, 1.4 GHz with 1.5 MB, 1.3 GHz with 3 MB and
+   1.0 GHz with 1.5 MB. 007-4660-002 Table 3-1 (p.109) gives 1.5 GHz with 4 MB, 1.6 GHz with 6 MB and 1.6 GHz with 9 MB.
+   The two revisions disagree.
+2. Altix 4700: the held capture's family 0x20 model 1 is the hwloc test data `256ia64-64n2s2c`. No Intel document read
+   maps that model to a part. The 9000 and 9100 series use family 0x20 (a web search snippet of the Intel specification
+   update, not opened here). Montvale's CPUID 0020010104h comes from one secondary source and is not used as a rating.
+3. Not in the Library: Intel datasheets for Fanwood and Montvale, and the Intel specification update
+   (251141-063) was not opened in this session. No SGI page names Fanwood.
+
 ## What a Linux guest sees
 
 Established from Linux v5.3: the console is a PROM-mediated serial port, `ttySG0`, driven by SAL console calls and
