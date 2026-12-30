@@ -53540,7 +53540,7 @@
 {"doc":"devices/mace/readings/IP32-mace.o.md#readings-ip32usrcpusysgenip32bootmaceo","grade":"located","row":242790,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mace.o`","state":"Partial"}
 {"doc":"devices/ecplp/README.md#register-accesses-at-an-interrupt","grade":"understood","row":242791,"section":"Register accesses at an interrupt","state":"Done"}
 {"doc":"devices/mace/README.md#routines-in-the-ip32-build","grade":"understood","row":242792,"section":"Routines in the IP32 build","state":"Done"}
-{"doc":"devices/mace/README.md#routines-in-the-ip32-build","grade":"understood","row":242793,"section":"Routines in the IP32 build","state":"Done"}
+{"doc":"devices/mace/README.md#routines-in-the-ip32-build","grade":"located","row":242793,"section":"Routines in the IP32 build","state":"Partial"}
 {"doc":"platforms/ip22/beeper.md#the-indy-no-speaker-a-hal2-tune-in-one-prom","grade":"named-only","row":242800,"section":"The Indy: no speaker, a HAL2 tune in one PROM","state":"To do"}
 {"doc":"","grade":"named-only","row":242822,"section":"","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":242823,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
