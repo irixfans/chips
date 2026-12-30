@@ -3742,7 +3742,7 @@ why = "stores one argument, no calls, no return value"
 [[routine]]
 segment = "firmware"
 address = "0x8101ba4c"
-prototype = "void Ph_SendMsgo(void * a0, void * a1)"
+prototype = "void Ph_SendMsgo(struct adp_request * a0, void * a1)"
 basis = "source"
 
 [[routine]]
@@ -4809,6 +4809,7 @@ basis = "source"
 segment = "firmware"
 address = "0x81024b84"
 name = "ph_complete_scb"
+prototype = "void ph_complete_scb(undefined4 a0, struct adp_request *a1)"
 confidence = 70
 why = "copies state byte to status, then calls PH_ScbCompleted"
 
