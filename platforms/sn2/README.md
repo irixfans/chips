@@ -105,7 +105,7 @@ generations and their CPUID values are on [devices/itanium2/](../../devices/itan
 | Altix 3700 | Itanium 2, generation not named | unknown | unknown | unknown | unknown | 007-4579-001 ([altix-3000.md](altix-3000.md)) |
 | Altix 3700 Bx2 | Itanium 2; one clock per brick | unknown | unknown | unknown | unknown | 007-4377-002 p.74 ([altix-3700-bx2.md](altix-3700-bx2.md)) |
 | Altix 450 | Itanium 2 sockets, no model named | unknown | unknown | unknown | unknown | 007-4823-001 ([altix-450.md](altix-450.md)) |
-| Altix 4700 | Itanium 2 class, no model named | family 0x20, model 1 in one held capture | 1669 MHz (capture); 1.6 or 1.66 GHz (slide) | 6 or 9 MB (slide) | inferred | 007-4823-001 to -003; slide deck in `docs/library/cache/sn1sn2/` pp.25 to 26; [altix-4700.md](altix-4700.md) |
+| Altix 4700 | Itanium 2 class, no model named | family 0x20, model 1 (9100 series) in one held capture | 1669 MHz (capture); 1.6 or 1.66 GHz (slide) | 6 or 9 MB (slide) | inferred | 007-4823-001 to -003; slide deck in `docs/library/cache/sn1sn2/` pp.25 to 26; [altix-4700.md](altix-4700.md) |
 | Prism Power and Team | Intel 64-bit; Itanium 2 by inference | unknown | 1500 MHz (one held capture) | unknown | inferred | 007-4701-003 pp.28 to 35; [prism.md](prism.md) |
 | Prism Deskside | one or two 64-bit Intel processors | unknown | unknown | unknown | inferred | 007-4772-001 pp.17, 20, 32; [prism-deskside.md](prism-deskside.md) |
 | Prism Extreme | Itanium 2 (CR-brick holds eight) | unknown | unknown | unknown | established | 007-4774-001 p.57; [prism-extreme.md](prism-extreme.md) |
@@ -113,11 +113,13 @@ generations and their CPUID values are on [devices/itanium2/](../../devices/itan
 1. Altix 350 cache: 007-4660-001 Table 3-1 (p.101) gives 1.5 GHz with 6 MB, 1.4 GHz with 1.5 MB, 1.3 GHz with 3 MB and
    1.0 GHz with 1.5 MB. 007-4660-002 Table 3-1 (p.109) gives 1.5 GHz with 4 MB, 1.6 GHz with 6 MB and 1.6 GHz with 9 MB.
    The two revisions disagree.
-2. Altix 4700: the held capture's family 0x20 model 1 is the hwloc test data `256ia64-64n2s2c`. No Intel document read
-   maps that model to a part. The 9000 and 9100 series use family 0x20 (a web search snippet of the Intel specification
-   update, not opened here). Montvale's CPUID 0020010104h comes from one secondary source and is not used as a rating.
-3. Not in the Library: Intel datasheets for Fanwood and Montvale, and the Intel specification update
-   (251141-063) was not opened in this session. No SGI page names Fanwood.
+2. Altix 4700: the held capture is the hwloc test data `256ia64-64n2s2c`. Intel's specification update 251141-063
+   (note 1 and the table of section 4.3) gives family 0x20 to both the 9000 and 9100 series: `cpuid[3]` `0020000504h` and
+   `0020000704h` are the 9000 series (model 0), `0020010104h` the 9100 series (model 1, codenamed Montvale; the name
+   is not in that document). The capture's 1669 MHz and 9 MB of L3 per core match the 18 MB, 1.66 GHz 9100 part
+   (inferred). See [devices/montecito/](../../devices/montecito/README.md). Which series a given 4700 shipped with
+   beyond this capture is unknown.
+3. No SGI page names Fanwood, and no Intel datasheet for it is held.
 
 ## What a Linux guest sees
 
