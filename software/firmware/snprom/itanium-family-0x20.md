@@ -155,7 +155,36 @@ All of that is established as code.
 | It is not the platform's flash: `0xff000000` is the start of the SHub 2 flash window, where the [variable log](prom-log-shub2.md#where) is, below the PROM image | established for the flash layout; that nothing there runs is inferred |
 | What supplies the code at `0xff000000`, what `msr[759]` bit 1 and `msr[640]` bit 0 do, how the word differs from `rfi`, and what the service checks | unknown |
 
-A model can treat the word, when `cr.iip` = `0xff000000` and `r5` = 2, as the service: leave PSR alone, set `r8` = 0 and continue at `b0`. That rests on the code alone, and accepts any image. A nop at `0xffad96bc` also falls through to the same bundle, with `r8` holding an address that reads as accept, but leaves `cr.iip` = `0xff000000` for a later return that does not set it. A trace of the first fetch after the word on a 9000-series part would settle the target.
+A model can treat the word, when `cr.iip` = `0xff000000` and `r5` = 2, as the service: leave PSR alone, set `r8` = 0 and continue at `b0`. That rests on the code alone, and accepts any image. A trace of the first fetch after the word on a 9000-series part would settle the target.
+
+A nop at `0xffad96bc` also falls through to the same bundle, with `r8` holding an address that reads as accept. The word itself is what consumes `cr.iip`: run as Madison's return, it goes to `0xff000000` (seen on a model).
+
+### The call with `r5` = 6
+
+PAL_B makes the same kind of call with `r5` = 6 (1.14 `0xffa86f20`, 9.68 `0xff9bd700`). `cr.iip` = `0xff000000` is not left over: the same routine writes it earlier (1.14 `0xffa86890`, 9.68 `0xff9bd062`), with `cr.ipsr` = `psr.mc`, and sets `cr.ifs` = 0 just before the word.
+
+| Register | `r5` = 1 (generic PAL_A `br.ia`) | `r5` = 2 (PAL_A, above) | `r5` = 6 (PAL_B) |
+|---|---|---|---|
+| `r2`, bit 63 set | PAL_A image | PAL_B image | an image inside PAL_B |
+| `r3` | size in 16-byte units | size in 16-byte units | size in bytes, `0x80c0` |
+| `r6` | | | end of the image + `0xf8` |
+| `r4` | | | a buffer address |
+| Accept | `r1` = 0 | `r8` = 0 | `r8` = 0 |
+
+| Fact | Rating |
+|---|---|
+| The image is chosen by the `cpuid[3]` revision: 1.14 uses offset `0xb8d00` for revisions 0 and 1; 9.68 uses `0xba300` for 2 and 3 and `0xb2140` for 4, 5 and 7. Other revisions make no call. These are the steppings in the tables above, bar Montecito A1 | established |
+| 256 high-entropy bytes follow each image, and `r6` points at their last quadword | established |
+| They are its signature, and the image is a per-stepping patch the processor checks and loads | inferred |
+| What it patches | unknown |
+| The routine presets `r8` = 1 (1.14 `0xffa86720`). After the call it restores state and, unless `r8` is 0, spins for ever with code `0x7100003000010012`, 9.68 `0x7100003f00010012` (the test is at `0xffa872a0`, 9.68 `0xff9bda82`) | established |
+| `r4` is `0xca2000`, after PAL writes `0xdeadbeef` into four 128-byte lines there with array command `0x830a000010000000`, or, when `msr[690]` bit 43 is set, an address at `msr[612]` << 9 + 2816 | established |
+| `0x830a000010000000` writes the L2D (256 sets, 8 ways), so `r4` is a work buffer held in cache before there is memory | inferred |
+| PAL_B executes `bsw.1` straight after the word, as it would if the word had loaded PSR (bank 0) from `cr.ipsr` | established for the instruction, the reason inferred |
+
+PAL_B 9.68 also has a call with `r5` = 4 through the same routine (`0xff9b7150`): one of three 688-byte images, chosen by `msr[1176]` bits 31:28. Whether it runs on a boot is unknown.
+
+A model can handle `r5` = 6 (and 4) like `r5` = 2: set `r8` = 0 and continue at `b0`. It loads nothing and accepts anything, an approximation resting on this code alone. Leaving `r8` alone reaches the spin.
 
 ## Unknown
 
@@ -165,4 +194,5 @@ A model can treat the word, when `cr.iip` = `0xff000000` and `r5` = 2, as the se
 | Why the shim passes model 0 and not model 1 | no shipped text says; an earlier or later snprom build could show the history |
 | What the SHub 1 generic PAL_A does on a family `0x20` FIT miss | read the miss path of the generic PAL_A |
 | What runs at `0xff000000` when PAL_A 7.46 or 1.08 checks PAL_B | a fetch trace on a 9000-series part, or an Intel PAL document |
+| What the `r5` = 6 image patches, and what the `r5` = 4 one is | an Intel PAL document, or the service's own behaviour on a part |
 | Record consumers in SHub 1 SAL_B | read the callers of the search at `0xffaeb680` |

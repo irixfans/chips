@@ -149,6 +149,61 @@ The M-unit word is the one PAL_B uses to halt, and PAL also executes it after ar
 
 A model that does not model the arrays can treat the word after a command with bit 63 set as complete at once. It should return 0 from the data registers after a `0x82` command as a stated approximation. The halt form (`msr[522]` = bit 62, MSR 690 bit 45) is a wait for interrupt ([the halt path](#the-halt-path)).
 
+### The L3 lines PAL_B installs before memory
+
+PAL_B writes a few lines into an on-chip array with the commands above and then loads from physical addresses that no memory backs. Addresses here are PAL_B 1.14's, at `0xffa00000`, unless marked 9.68.
+
+| Field | Fact | Rating |
+|---|---|---|
+| `msr[520]` | bits 12:0 the line index, bits 16:13 the way | established (`0xffa1af50`, `0xffa1a670`) |
+| Data, command `0x8304002000800000` with 96 in bits 47:40 | 16 quadwords, one 128-byte line, in `msr[576..579]`, `[584..587]`, `[592..595]` and `[600..603]`. PAL_B writes zeros here | established |
+| Tag, command `0x8306001030700000`, in `msr[521]` | bits 2:0 state (2 to install, 0 to remove), bits 9:3 seven parity bits over the tag and state, bits 21:10 another field (0 here), bits 53:24 the tag | established |
+| The array | L3: 13 index bits are 8192 sets of 128 bytes, 1 MB a way, and the way used is the last of the 12 less those `msr[514]` disables | inferred |
+| The tag | physical address bits 49:20, so `0xf000` is `0xf00000000` | inferred |
+| State 2 | which coherence state it is | unknown |
+
+The parity calculation gives `0xf000000082` for tag `0xf000` in state 2.
+
+The routines below run when `msr[622]` bit 6 is clear (`0xffa83ca0`).
+
+1. `0xffa81610` (9.68 `0xff9b71c0`) installs sets 0 to 4 of the highest enabled way (11 on a 12 MB part) with tag `0xf000`, maps `0xf00000000` with a 256 KB data translation and loads nine quadwords, the highest at `0xf00000200`. The lines are not removed.
+2. 1.14 only: `0xffa81260` installs sets 0 to 7 with tag `0xf100`, loads eight quadwords 128 bytes apart from `0xf10000000` to `0xf10000380`, in physical mode, and removes the lines.
+
+The loaded values are not used (established). So the region touched is 640 bytes at `0xf00000000` and, on 1.14, 1 KB at `0xf10000000`, not a large cache-as-RAM window; no other `movl` in 1.14 names an address in either (established for constants; a computed address would not show). The other loop in the first routine (`0xffa818f0`) inserts 128 translations and touches no memory. The line and way sizes match the L3 entry under [caches](#caches-cache_info). Why PAL does this is unknown.
+
+A model that has no cache array needs reads of these lines to complete: RAM at those addresses that returns what the data commands wrote stands in for it. Only this code supports that.
+
+### MSR 1163: a free-running count
+
+| Fact | Rating |
+|---|---|
+| Read through `msr[1167]`; no constant-index write was found | established |
+| Settle delays: after setting and clearing `msr[1171]` bit 1, PAL spins until it has advanced 100000 (`0xffa86230`, 9.68 `0xff9bc5f0`), and 30000 at a later `msr[1171]` change (`0xffa86630`, 9.68 `0xff9bcd92`) | established |
+| The performance-index procedure (`0xffa381c0`) takes a type of 0 to 3, returns a fixed 100 before it has a start point, and records `msr[1163]` as that point (`0xffa38e10`). That it is PAL_GET_PSTATE (SDM vol 2, pp. 2:396 to 2:398) | inferred |
+| The halt path reads it before and after the halt word and adds the difference to a per-processor total (`0xffa4dc80`, `0xffa4e6f0`; 9.68 `0xff981d30`, `0xff982730`), so it advances while the thread is halted | established for the code, the last clause inferred |
+| Unit and rate. Nothing found converts it to time or compares it with `ar.itc`: no routine found reads both, and the time-weighted average only needs ratios | unknown |
+
+The Resource Utilization Counter (`ar.ruc`) stops while a thread is inactive (SDM vol 2, section 3.3.4.3), so this is a different counter (inferred). A text search of the datasheet (314054-002), the reference manual (308065-001) and the specification update (251141-063) for a free-running counter finds only the thermal sensor's mode. Reading `msr[1163]` and `ar.itc` together on a part would give the rate. A monotonic count at any rate that reaches 100000 quickly satisfies this code, though it is not the hardware's rate.
+
+### MSR 616 bit 31: the two threads meet
+
+PAL_B spins on bit 31 at `0xffa85570` (9.68 `0xff9bb870`). The code's setter is software, the PAL on the other thread (inferred), not a hardware event or the `0x48000000` service (routine `0xffa853d0`):
+
+| Step | `msr[763]` bit 0 = 0 | `msr[763]` bit 0 = 1 |
+|---|---|---|
+| Only if `msr[755]` bit 16 is set | waits for bit 31 to be 1 | sets bit 31, writes `msr[432]` = 0 |
+| Then | checks `msr[432]`, clears bit 31, writes `msr[432]` = 0 | waits for bit 31 to be 0 |
+
+| Fact | Rating |
+|---|---|
+| The table above | established |
+| `msr[763]` bit 0 numbers the two threads of a core, and `msr[616]` is shared between them | inferred |
+| PAL_B 1.14 has four more copies of the handshake (from `0xffa7b410`, `0xffa7be40`, `0xffa7dac0`, `0xffa7e4f0`) and PAL_A one (7.46 `0xffadb6b0`, with the set at `0xffadb7c0` and the clear at `0xffadb950`; 1.08 from `0xffae6ac0`). PAL_A's start-up clears the bit (7.46 `0xffad7990`, 1.08 `0xffae2ca0`). These are the constant-index writes of bit 31 found | established |
+| PAL_A sets `msr[755]` bit 16 early (the OR of `0x8000800010000`, 7.46 `0xffad7d30`, 1.08 `0xffae30a0`) and code on the way out clears it (7.46 `0xffae0110`, 1.14 `0xffa3a410`) | established |
+| What an Itanium with one thread per core does here | unknown |
+
+A model with one thread per core has nobody to set the bit. The code expects two threads. Reading `msr[755]` bit 16 as 0 skips the handshake, which is not what the hardware does; the other readers of that bit were not all read.
+
 ### The halt path
 
 PAL_HALT (`0xff964230`) takes state 2 or 3. PAL_HALT_LIGHT (`0xff964740`) returns 0 without halting when MSR 673 bits 60 and 61 are both set, else halts as state 3. Both reach the body at `0xff981660`. Established as code; the meanings of the bits are inferred.
@@ -181,6 +236,7 @@ The cpuinfo captures show both shapes. `256ia64-64n2s2c` (family 32, model 1, re
 - `cpuid[3]` revision and `cpuid[4]` on a shipped Montecito Altix: its `/proc/cpuinfo`.
 - Processor, bus and ITC ratios: the MSR 1164, 1165, 1171 and 1176 layouts from the PAL_A and PAL_B code, or cpuinfo from the part being modelled.
 - Which reserved words and MSRs run on the boot path: an instruction trace of this PAL from reset.
+- The unit and rate of `msr[1163]`: it and `ar.itc` read together on a part.
 - Reset values of the thread and fuse MSRs (763, 1176, 1180, 1182) and so LOGICAL_TO_PHYSICAL's values: read their consumers in PAL_A.
 - The values `SAL_PHYSICAL_ID_INFO` returns: read its SHub 2 handler; the SHub 1 reading found `r9` not written.
 - The vendor strings, and the current-version word of PAL_VERSION: palinfo output from such a machine.
@@ -189,7 +245,7 @@ The cpuinfo captures show both shapes. `256ia64-64n2s2c` (family 32, model 1, re
 
 | Section | Answer |
 |---|---|
-| register map | [CPUID](#cpuid), [MSRs in PAL_B](#model-specific-instructions-and-registers-in-pal_b-968), [MSR 690 and 1167](#msr-690-bit-48-and-msr-1167-the-indirect-read), [MSR 1166](#msr-1166-bit-0-a-hardware-semaphore), [MSRs 520 to 522](#msrs-520-to-522-and-the-word-0x108000000) |
+| register map | [CPUID](#cpuid), [MSRs in PAL_B](#model-specific-instructions-and-registers-in-pal_b-968), [MSR 690 and 1167](#msr-690-bit-48-and-msr-1167-the-indirect-read), [MSR 1166](#msr-1166-bit-0-a-hardware-semaphore), [MSRs 520 to 522](#msrs-520-to-522-and-the-word-0x108000000), [L3 lines](#the-l3-lines-pal_b-installs-before-memory), [MSR 1163](#msr-1163-a-free-running-count), [MSR 616](#msr-616-bit-31-the-two-threads-meet) |
 | reset values | Unknown for the MSRs: see [unknown](#unknown-and-what-would-settle-it) |
 | bring-up sequence | [PAL procedures at boot](#which-pal-procedures-are-called-at-boot), [cores and threads](#cores-and-threads) |
 | interrupts | Thread addressing under [cores and threads](#cores-and-threads); the rest is architectural (SDM vol 2) |
