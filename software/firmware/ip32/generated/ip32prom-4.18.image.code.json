@@ -124,7 +124,7 @@
 {"address":{"address":"0x810493b0","segment":"firmware"},"name":"str_810493b0","name_kind":"placeholder","size":"0x17","type":"char[23]","writable":false},
 {"address":{"address":"0x810493c7","segment":"firmware"},"name":"pad_810493c7","name_kind":"placeholder","padding":true,"size":"0x1","type":"char[1]"},
 {"accessed":true,"address":{"address":"0x810493c8","segment":"firmware"},"name":"data_810493c8","name_kind":"placeholder","size":"0x8","type":"unsigned int[2]","writable":false},
-{"accessed":true,"address":{"address":"0x810493d0","segment":"firmware"},"name":"data_810493d0","name_kind":"placeholder","size":"0x1","type":"unsigned char"},
+{"address":{"address":"0x810493d0","segment":"firmware"},"name":"str_810493d0","name_kind":"placeholder","size":"0x4","type":"char[4]","writable":false},
 {"address":{"address":"0x810493d4","segment":"firmware"},"name":"str_810493d4","name_kind":"placeholder","size":"0x6","type":"char[6]","writable":false},
 {"address":{"address":"0x810493da","segment":"firmware"},"name":"pad_810493da","name_kind":"placeholder","padding":true,"size":"0x2","type":"char[2]"},
 {"address":{"address":"0x810493dc","segment":"firmware"},"name":"str_810493dc","name_kind":"placeholder","size":"0x7","type":"char[7]","writable":false},
