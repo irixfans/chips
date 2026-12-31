@@ -25,3 +25,6 @@ Status: **unknown** for everything below. What is established is on [the IRU pag
   the IRU routers.
 - **Graphics blade.** The 4700 graphics board's chip, the bridge on its PCIe slot, and whether the PROM publishes a console
   entry for it. Route: a PROM string search in the held SHub 2 image, or any 4700 boot capture.
+- **Three stops inside discovery and routing on a model with 9000-series processors.** A stack slot and a stacked register
+  hold wrong values, and an unaligned access is not yet located ([what is read](../devices/shub/shub2-to-shell.md#4c-three-stops-after-found-n-objects-on-a-model)).
+  Route: the POD save area, a write watchpoint on the slot, and `cr.lid` and `SCRATCH6` on both processors.
