@@ -9623,3 +9623,48 @@ address = "0xc0000000130d80b8"
 name = ""
 basis = "binary"
 why = "takes a buffer, a count and pointers, not a format: the matched name prf is wrong"
+
+[[data]]
+segment = "ip35prom-elf"
+address = "0xc00000001313ab10"
+size = "0x6"
+type = "unsigned char[6]"
+name = "scsi_cdb_c00000001313ab10"
+why = "SCSI INQUIRY command: dkscopen passes it with length 6, dkscioctl copies 6 bytes"
+accessed = true
+
+[[data]]
+segment = "ip35prom-elf"
+address = "0xc00000001313ab18"
+size = "0xa"
+type = "unsigned char[10]"
+name = "scsi_cdb_c00000001313ab18"
+why = "SCSI READ(10) command, copied with length 10"
+accessed = true
+
+[[data]]
+segment = "ip35prom-elf"
+address = "0xc00000001313ab28"
+size = "0xa"
+type = "unsigned char[10]"
+name = "scsi_cdb_c00000001313ab28"
+why = "SCSI WRITE(10) command, chosen beside the READ(10) one and copied the same way"
+accessed = true
+
+[[data]]
+segment = "ip35prom-elf"
+address = "0xc00000001313ab38"
+size = "0xa"
+type = "unsigned char[10]"
+name = "scsi_cdb_c00000001313ab38"
+why = "SCSI READ CAPACITY command passed to dk_cmd"
+accessed = true
+
+[[data]]
+segment = "ip35prom-elf"
+address = "0xc00000001313ab48"
+size = "0xa"
+type = "unsigned char[10]"
+name = "scsi_cdb_c00000001313ab48"
+why = "SCSI READ DEFECT DATA command: dkscioctl copies 10 bytes"
+accessed = true

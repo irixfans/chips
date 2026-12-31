@@ -1,0 +1,25 @@
+sha256 = "be6b22c3b90adf6eebc18da11ce49e59292eeab35b694c6e8bd75ef485a40241"
+
+[[data]]
+segment = "image"
+address = "0xbfc6ccf4"
+size = "0xa"
+type = "unsigned char[10]"
+grade = "inferred"
+why = "SCSI READ(10) command, copied with length 10 by drvrinfo_install and dk_rw"
+
+[[data]]
+segment = "image"
+address = "0xbfc6cd00"
+size = "0xa"
+type = "unsigned char[10]"
+grade = "inferred"
+why = "SCSI WRITE(10) command, copied with length 10 by drvrinfo_install"
+
+[[data]]
+segment = "image"
+address = "0xbfc6cfdc"
+size = "0x6"
+type = "unsigned char[6]"
+grade = "inferred"
+why = "SCSI MODE SELECT(6) command that dk_setblksz sends"

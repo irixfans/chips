@@ -42,14 +42,6 @@ why = "ARC component template, as 0x9fc2c284 takes it (AddChild): Identifier, co
 
 [[data]]
 segment = "image"
-address = "0xbfc6dca5"
-size = "0x3"
-type = "unsigned char[3]"
-grade = "inferred"
-why = "rest of the 6-byte SCSI SEND DIAGNOSTIC command at 0xbfc6dca4, stored with length 6"
-
-[[data]]
-segment = "image"
 address = "0xbfc6e2f8"
 size = "0xc"
 type = "unsigned int[3]"
@@ -903,3 +895,59 @@ size = "0xc"
 type = "unsigned short[6]"
 grade = "inferred"
 why = "1-bit bitmaps drawn by 0xbfc45ff4, which passes a row as (width + 15) / 16 halfwords"
+
+[[data]]
+segment = "image"
+address = "0xbfc77f64"
+size = "0xa"
+type = "unsigned char[10]"
+grade = "inferred"
+why = "SCSI READ(10) command, copied with length 10 by drvrinfo_install and dk_rw"
+
+[[data]]
+segment = "image"
+address = "0xbfc77f70"
+size = "0xa"
+type = "unsigned char[10]"
+grade = "inferred"
+why = "SCSI WRITE(10) command, copied with length 10 by drvrinfo_install"
+
+[[data]]
+segment = "image"
+address = "0xbfc77fd8"
+size = "0x6"
+type = "unsigned char[6]"
+grade = "inferred"
+why = "SCSI MODE SELECT(6) command that dk_setblksz sends"
+
+[[data]]
+segment = "image"
+address = "0xbfc6dc8c"
+size = "0xa"
+type = "unsigned char[10]"
+grade = "inferred"
+why = "SCSI READ BUFFER command, stored by _xfs_checkfs as a command pointer, sent with length 10"
+
+[[data]]
+segment = "image"
+address = "0xbfc6dc98"
+size = "0xa"
+type = "unsigned char[10]"
+grade = "inferred"
+why = "SCSI WRITE BUFFER command, stored by _xfs_checkfs as a command pointer with length 10"
+
+[[data]]
+segment = "image"
+address = "0xbfc6dca4"
+size = "0x6"
+type = "unsigned char[6]"
+grade = "inferred"
+why = "SCSI SEND DIAGNOSTIC command, stored as a command pointer with length 6"
+
+[[data]]
+segment = "image"
+address = "0xbfc6dcac"
+size = "0x6"
+type = "unsigned char[6]"
+grade = "inferred"
+why = "SCSI START STOP UNIT command, stored as a command pointer with length 6"

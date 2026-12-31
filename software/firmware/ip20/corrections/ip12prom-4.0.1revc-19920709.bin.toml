@@ -1,0 +1,17 @@
+sha256 = "00b9565112db09e5d5d8a9592152bdf5bd9207dcc1986dc807e0d3b802754c01"
+
+[[data]]
+segment = "image"
+address = "0xbfc3c3e4"
+size = "0xa"
+type = "unsigned char[10]"
+grade = "inferred"
+why = "SCSI READ(10) command, copied with length 10 by drvrinfo_install"
+
+[[data]]
+segment = "image"
+address = "0xbfc3c3f0"
+size = "0xa"
+type = "unsigned char[10]"
+grade = "inferred"
+why = "SCSI WRITE(10) command, copied with length 10 by drvrinfo_install"

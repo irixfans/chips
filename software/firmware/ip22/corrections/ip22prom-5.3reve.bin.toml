@@ -1,0 +1,57 @@
+sha256 = "7b3eb33889bcc40c3dadc7093c06d3e221b6e2a5073acc556f62932b08b6cd8a"
+
+[[data]]
+segment = "image"
+address = "0xbfc73424"
+size = "0xa"
+type = "unsigned char[10]"
+grade = "inferred"
+why = "SCSI READ(10) command, copied with length 10 by drvrinfo_install and dk_rw"
+
+[[data]]
+segment = "image"
+address = "0xbfc73430"
+size = "0xa"
+type = "unsigned char[10]"
+grade = "inferred"
+why = "SCSI WRITE(10) command, copied with length 10 by drvrinfo_install"
+
+[[data]]
+segment = "image"
+address = "0xbfc73498"
+size = "0x6"
+type = "unsigned char[6]"
+grade = "inferred"
+why = "SCSI MODE SELECT(6) command that dk_setblksz sends"
+
+[[data]]
+segment = "image"
+address = "0xbfc696ec"
+size = "0xa"
+type = "unsigned char[10]"
+grade = "inferred"
+why = "SCSI READ BUFFER command, stored by _xfs_checkfs as a command pointer, sent with length 10"
+
+[[data]]
+segment = "image"
+address = "0xbfc696f8"
+size = "0xa"
+type = "unsigned char[10]"
+grade = "inferred"
+why = "SCSI WRITE BUFFER command, stored by _xfs_checkfs as a command pointer with length 10"
+
+[[data]]
+segment = "image"
+address = "0xbfc69704"
+size = "0x6"
+type = "unsigned char[6]"
+grade = "inferred"
+why = "SCSI SEND DIAGNOSTIC command, stored as a command pointer with length 6"
+
+[[data]]
+segment = "image"
+address = "0xbfc6970c"
+size = "0x6"
+type = "unsigned char[6]"
+grade = "inferred"
+why = "SCSI START STOP UNIT command, stored as a command pointer with length 6"
