@@ -8762,11 +8762,19 @@ why = "points to a string; field of the interface table entry at 0x81054310"
 
 [[data]]
 segment = "firmware"
+address = "0x81054370"
+size = "0x24"
+type = "COMPONENT"
+name = "audio_component"
+why = "audio_install passes this address to AddChild, which copies 0x24 bytes; the last word points to the identifier string"
+
+[[data]]
+segment = "firmware"
 address = "0x81054394"
 size = "0x800"
-type = "unsigned int[512]"
-name = "rate_params_81054394"
-why = "64 records of eight words: a count, 88200, an integer, then five single-precision values"
+type = "struct tune_voice[64]"
+name = "tune_voices"
+why = "established: the tune stubs from 0x81000a70 load addresses 32 bytes per voice apart; the renderer at 0x81001368 loads three words, then five singles"
 
 [[data]]
 segment = "firmware"

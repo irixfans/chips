@@ -42,6 +42,18 @@ typedef struct _FILEINFORMATION FILEINFORMATION;
 struct _SYSTEMID;
 typedef struct _SYSTEMID SYSTEMID;
 
+/* One plucked-string voice of a boot tune; start counts 4-byte units of the mix buffer. */
+struct tune_voice {
+    ULONG delay_length;
+    ULONG sample_count;
+    ULONG start;
+    float peak;
+    float loss;
+    float previous_weight;
+    float current_weight;
+    float allpass;
+};
+
 /* DMA structures, at the offsets of the big-endian PROM's memory. Through the 0x40000000 bus window the chip's
  * byte k is memory byte k ^ 3; what the window does under a little-endian CPU is unknown. */
 
