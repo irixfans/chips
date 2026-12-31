@@ -315,6 +315,20 @@ Linux's light halt therefore ends in an instruction a model must implement as a 
 
 With `psr.ac` clear, the Montecito PAL self-test requires no fault for an 8-byte FP load at byte 1 of a 16-byte block, which crosses an 8-byte boundary, and requires a fault for one at byte 9, which crosses the 16-byte boundary ([the test](../../software/firmware/snprom/itanium-family-0x20.md#why-a-processor-gets-there-at-the-switch-to-ram)). Itanium 2 behaves this way: 4-byte and 8-byte FP loads may be unaligned within a 16-byte window (reference manual 251110-003, section 5.5, p. 42). The PAL code is established; that a 9000-series part does it is inferred from that code, and no Montecito document read states the window.
 
+## PAL 520: the private range at 0x1000000
+
+The SHub 2 PROM calls PAL procedure `0x208` (520, in the SDM's implementation-specific range) with a base, a size in `r30 + r31` and, to leave the mode, three zeroes ([why it matters](../shub/shub2-to-shell.md#4d-two-faults-when-two-processors-have-distinct-crlid)). The handler is in PAL_B 9.68 at `0xff971670`, PAL_B 1.14 at `0xffa3c5e0` and PAL_A 7.46's recovery PAL_PROC at `0xffadd3e0`; the addresses below are 9.68's.
+
+| Fact | Where |
+|---|---|
+| Returns -2 for a base with a zero size or with bits 62:50 set, -6 for more than 1 MB per L3 way that `msr[514]` leaves enabled, -4 for more than 4 MB, -5 for a base not 1 MB aligned | `0xff971690` to `0xff97177c` |
+| Installs tags with `msr[521]` (state 3, seven parity bits, tag = address >> 20), the index in `msr[520]`, command `0x8406` in bits 63:48 of `msr[522]`, then word `0x108000000` | `0xff971c20` to `0xff971f26` |
+| Sets `msr[480]` bits 17, 32 and 33, bits in `msr[16]` and `msr[32]`, and `msr[616]` bit 41; marks the used ways in `msr[514]` bits 23:16, the way chosen from the thread number (`msr[763]` bit 0) | `0xff971a20` to `0xff971b40`, `0xff971cbc`, `0xff9720a0` |
+| A second enable with `msr[616]` bit 41 set sets bit 52; a disable with bit 52 set only clears it, so the last of two leaves the mode | `0xff9718d0`, `0xff971b60`, `0xff972160` to `0xff9721b0` |
+| The last disable clears the same bits | `0xff972370` to `0xff9724e0` |
+
+All established as code in 9.68; 1.14 has the same entry checks and tag commands. That the result is RAM held in the calling core's own L3, unseen by other cores, is inferred from the code and from [what the PROM needs](../shub/shub2-to-shell.md#4d-two-faults-when-two-processors-have-distinct-crlid). Which of the three copies the PROM's early call reaches is unknown; `b1` at `0xff4b3cfc` on a running model names it.
+
 ## The processor id in r33
 
 At the hand-off to SAL_A, `r33` is the SDM's processor identifier: `proc_id` in bits 15:0, the `id` and `eid` read-only masks in bits 39:32 and 47:40 (SDM vol 2, section 11.2.2.2). Family `0x20` PAL builds only bits 3:0 (masks 0), and does not read `msr[1559]`. PAL_FIXED_ADDR (PAL_B 9.68 `0xff963de0`) builds the same value.

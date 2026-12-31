@@ -123,6 +123,29 @@ SAL_A sets the value from PAL's `r33` alone. `0xff674260` passes it to `0xff6747
 
 All **established** as code. Which processor registers put those bits in `r33` is with [the Montecito page](../montecito/README.md#the-processor-id-in-r33).
 
+### 4d. Two faults when two processors have distinct `cr.lid`
+
+With `cr.lid` 0 and `0x800000` a model faulted on family `0x20` in two places, both through the pointer table at physical `0x100_0000`. The register values come from those runs; the code is read in the listing.
+
+| Run | Fault | Access | Pointer read | `cr.ifa` |
+|---|---|---|---|---|
+| 9000 series, slice 0 | `0xff430096`, slot 1 of bundle `0xff430090` | `st8 [r8]=r3`, `r8` = `[0x100_0010 + 8n]` + `0x88` | `0xff430040` | `0x186` |
+| 9100 series, slice 1 | `0xff492950` | `ld8 r35=[r14]`, `r14` = `[0x100_0000 + 8(n + 2)]` + `392` | `0xff492910` | `0x286` |
+
+`n` is `cr.lid` bits 25:23. The two indexes name the same eight-byte entry. Both addresses give a pointer of `0xfe`: it is the offset that differs (`0x88`, `392`), not the slice. **Established.**
+
+**Where `0xfe` comes from.** Every processor on the reset path builds the table itself. `0xff42fe30` reaches `0xff4a9670`, which makes PAL call `0x208` (`520`) with `r29 = 0x100_0000` and `r30 = 0x4_0000` (`0xff4b3cb6` to `0xff4b3cfc`), and `0xff42ffc6` then calls the builder `0xff4d0350` with `r32`, `r33` and `r34` zero. With `r32 = 0` it lays out one processor only. Its template at `0xff607970` (`1, 3, 0xa000, 0xff, 0xff, 0xff, 0, 0x10000, 0x800, -1`) is applied by `0xff4d02b0`, which stores an odd entry with bit 0 cleared as a literal (`0xff4d02ec`). So `[0x100_0010]` gets `0x100_0100`, and the entries for slices 1 to 3 get `0xfe`, meaning no record. The builder then exchanges entry 0 with entry `n`, at `0x100_0048` and at `0x100_0010` (`0xff4d37b0` to `0xff4d3830`), with plain loads and stores. **Established.**
+
+**So the range has to be private to each processor.** On one shared copy, slice 1's exchange leaves `0xfe` in entry 0, where slice 0 then reads it, and a later build by slice 0 puts `0xfe` back in entry 1, where slice 1 reads it. Those are the two faults. No DRAM is set up yet, and PAL 520 makes the range cache-resident on the calling processor ([Montecito](../montecito/README.md#pal-520-the-private-range-at-0x1000000)). The arithmetic is established; the two interleavings and the privacy on silicon are inferred. The [SHub 1 PROM does the same](../../software/firmware/snprom/smp-and-timers.md#6-multi-cpu-entry-and-the-per-slice-table).
+
+**What the path depends on.** Per processor: `cr.lid` bits 25:23 (read for the exchange at `0xff4d37b0`, and at `0xff430010` and `0xff4928d0`) and the private range. It reads no `msr[1559]` and no result of a PAL query. The other reads are the node id (`0xff4d0386`), `[[0x8000_0002_101d_0c00] + 56]` (`0xff4d03e0`, `0xff4d03f0`), the template (`0xff4d02c0`, `0xff4d0306`), the exchanged entries (`0xff4d37d6`, `0xff4d37e0`, `0xff4d3816`, `0xff4d3820`) and, for the stack, `[0x100_0000 + 8(n + 9)]` (`0xff430170`) and the record it names plus 16 (`0xff430180`). **Established.**
+
+**The end of the private stage.** `0xff4b3f70` calls PAL 520 with all arguments zero (`0xff4b4036` to `0xff4b405c`), from `0xff5162ec`. `0xff4d56fc` rebuilds the table with `r32 = 1`, whose template at `0xff6079c0` gives all four slices a 1 MiB record and which exchanges nothing (`0xff4d37a0`). **Established** as code; that the disable always precedes the rebuild is **inferred**.
+
+**Why the first fault ends in PAL.** `cr.iva` is still PAL's: SAL installs `0xff5b8000` only at `0xff430290`, after this store. The store is made with `psr.dt` clear (`rsm 0x24000` at `0xff430086`), so no data TLB or VHPT miss can occur and no translation is missing. `0x186` is a physical address and the eight bytes cross an eight-byte boundary. `cr.isr` `0x00000a02_00000000` has code 0, `w` (bit 33), `ei` = 1 (the `st8` is slot 1) and `ed` (bit 43). All **established**. That it is taken as an unaligned data reference (vector `0x5a00`) is **inferred**; `r30` at the park shows the vector. PAL's handler leaves through `rfi` at `0xff95e890`, which writes `cr.iip` from `b0` and `cr.ipsr` from `r28`. That explains `cr.iip` = `0xff93f050` and `cr.ipsr` = 0 beside an unchanged `cr.iipa`, `cr.ifa` and `cr.isr` (**inferred**: the path from the vector stub at `0xff93da00` to that `rfi` was not followed bundle by bundle).
+
+**What a model has to supply.** For each processor with its own slice, its own zero-filled copy of `0x100_0000` to `0x103_ffff` from the PAL 520 enable to the disable. Nothing in the SHub, and no fixed table value.
+
 ## 5. The node id change (`0xff4db5a0`, `0xff4e7c90`)
 
 Order read: barrier; `0xff4ae880` (master slice only):
