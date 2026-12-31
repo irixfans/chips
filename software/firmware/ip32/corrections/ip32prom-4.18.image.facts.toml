@@ -16633,3 +16633,75 @@ type = "struct shdr_header"
 access = "flash"
 grade = "established"
 why = "The 0x40-byte header of a flash segment, read from the part in big-endian order. validHdr (0x81025614) and check_shdr_block (0xbfc018f4) load the magic SHDR at 8 and the length at 0xc as words and require the sixteen words from 0 to sum to zero. findFlashSegmentHdr (0x810253f0) and find_shdr_by_name (0xbfc016d0) load the name length byte at 0x10 and compare the name at 0x14. writeFlashSegment (0x810394d0) builds one: magic at 8, rounded length at 0xc, name and version lengths at 0x10 and 0x11, name at 0x14, version at 0x34, the balancing word at 0x3c. No routine was seen to read byte 0x12: its meaning as a segment type is inferred from the images' values and IRIX's header. Byte 0x13 is unknown. The first eight bytes are instructions in the reset segment."
+
+[[data]]
+segment = "firmware"
+address = "0x8105b5b0"
+size = "0x6"
+type = "unsigned char[6]"
+name = "scsi_cdb_8105b5b0"
+why = "SCSI INQUIRY command: dkscopen passes it with length 6, dkscioctl copies 6 bytes"
+accessed = true
+
+[[data]]
+segment = "firmware"
+address = "0x8105b5b8"
+size = "0xa"
+type = "unsigned char[10]"
+name = "scsi_cdb_8105b5b8"
+why = "SCSI READ(10) command: dk_rw and drvrinfo_install copy 10 bytes"
+accessed = true
+
+[[data]]
+segment = "firmware"
+address = "0x8105b5c4"
+size = "0xa"
+type = "unsigned char[10]"
+name = "scsi_cdb_8105b5c4"
+why = "SCSI WRITE(10) command: drvrinfo_install copies 10 bytes"
+accessed = true
+
+[[data]]
+segment = "firmware"
+address = "0x8105b5d0"
+size = "0xa"
+type = "unsigned char[10]"
+name = "scsi_cdb_8105b5d0"
+why = "SCSI READ CAPACITY command: dk_cmd_seq passes it with length 10"
+accessed = true
+
+[[data]]
+segment = "firmware"
+address = "0x8105b5dc"
+size = "0xa"
+type = "unsigned char[10]"
+name = "scsi_cdb_8105b5dc"
+why = "SCSI READ DEFECT DATA command: dkscioctl copies 10 bytes"
+accessed = true
+
+[[data]]
+segment = "firmware"
+address = "0x8105b5e8"
+size = "0x6"
+type = "unsigned char[6]"
+name = "scsi_cdb_8105b5e8"
+why = "SCSI REASSIGN BLOCKS command: dkscioctl passes it with length 6"
+accessed = true
+
+[[data]]
+segment = "firmware"
+address = "0x81059fb0"
+size = "0x6"
+type = "unsigned char[6]"
+name = "scsi_cdb_81059fb0"
+why = "SCSI command bytes that get_sense passes to scsi_ecmd with length 6"
+accessed = true
+
+[[data]]
+segment = "firmware"
+address = "0x8105b5a8"
+size = "0x6"
+type = "unsigned char[6]"
+name = "scsi_cdb_8105b5a8"
+why = "six zero bytes before the disk command templates, taken as TEST UNIT READY; no routine builds this address"
+accessed = true
