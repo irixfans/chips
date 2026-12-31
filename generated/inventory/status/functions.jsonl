@@ -2896,6 +2896,7 @@
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":7487,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":7495,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":7501,"section":"Behaviour summary","state":"To do"}
+{"doc":"devices/montecito/README.md#msr-1180-and-msr-1182-what-the-two-cores-of-a-socket-share","grade":"named-only","row":7511,"section":"MSR 1180 and MSR 1182: what the two cores of a socket share","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":7553,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"devices/mace_audio/mace-audio.md#the-revision-hinv-prints","grade":"named-only","row":7554,"section":"The revision hinv prints","state":"To do"}
 {"doc":"platforms/ip12/README.md#differences-by-device","grade":"named-only","row":7559,"section":"Differences by device","state":"To do"}
@@ -4913,6 +4914,7 @@
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":19663,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":19671,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":19677,"section":"Behaviour summary","state":"To do"}
+{"doc":"devices/montecito/README.md#msr-1180-and-msr-1182-what-the-two-cores-of-a-socket-share","grade":"named-only","row":19687,"section":"MSR 1180 and MSR 1182: what the two cores of a socket share","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":19728,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"devices/mace_audio/mace-audio.md#the-revision-hinv-prints","grade":"named-only","row":19729,"section":"The revision hinv prints","state":"To do"}
 {"doc":"platforms/ip12/README.md#differences-by-device","grade":"named-only","row":19734,"section":"Differences by device","state":"To do"}
@@ -6766,6 +6768,7 @@
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":30764,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":30772,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":30778,"section":"Behaviour summary","state":"To do"}
+{"doc":"devices/montecito/README.md#msr-1180-and-msr-1182-what-the-two-cores-of-a-socket-share","grade":"named-only","row":30788,"section":"MSR 1180 and MSR 1182: what the two cores of a socket share","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":30826,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"devices/mace_audio/mace-audio.md#the-revision-hinv-prints","grade":"named-only","row":30827,"section":"The revision hinv prints","state":"To do"}
 {"doc":"platforms/ip12/README.md#differences-by-device","grade":"named-only","row":30832,"section":"Differences by device","state":"To do"}
@@ -8570,6 +8573,7 @@
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":41696,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":41704,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":41710,"section":"Behaviour summary","state":"To do"}
+{"doc":"devices/montecito/README.md#msr-1180-and-msr-1182-what-the-two-cores-of-a-socket-share","grade":"named-only","row":41720,"section":"MSR 1180 and MSR 1182: what the two cores of a socket share","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":41761,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"devices/mace_audio/mace-audio.md#the-revision-hinv-prints","grade":"named-only","row":41762,"section":"The revision hinv prints","state":"To do"}
 {"doc":"platforms/ip12/README.md#differences-by-device","grade":"named-only","row":41767,"section":"Differences by device","state":"To do"}
@@ -10420,6 +10424,7 @@
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":52587,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":52595,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":52601,"section":"Behaviour summary","state":"To do"}
+{"doc":"devices/montecito/README.md#msr-1180-and-msr-1182-what-the-two-cores-of-a-socket-share","grade":"named-only","row":52611,"section":"MSR 1180 and MSR 1182: what the two cores of a socket share","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":52649,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"devices/mace_audio/mace-audio.md#the-revision-hinv-prints","grade":"named-only","row":52650,"section":"The revision hinv prints","state":"To do"}
 {"doc":"platforms/ip12/README.md#differences-by-device","grade":"named-only","row":52655,"section":"Differences by device","state":"To do"}
@@ -12312,6 +12317,7 @@
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":64281,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":64289,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":64295,"section":"Behaviour summary","state":"To do"}
+{"doc":"devices/montecito/README.md#msr-1180-and-msr-1182-what-the-two-cores-of-a-socket-share","grade":"named-only","row":64305,"section":"MSR 1180 and MSR 1182: what the two cores of a socket share","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":64346,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"devices/mace_audio/mace-audio.md#the-revision-hinv-prints","grade":"named-only","row":64347,"section":"The revision hinv prints","state":"To do"}
 {"doc":"platforms/ip12/README.md#differences-by-device","grade":"named-only","row":64352,"section":"Differences by device","state":"To do"}
@@ -14138,6 +14144,7 @@
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":75025,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":75033,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":75039,"section":"Behaviour summary","state":"To do"}
+{"doc":"devices/montecito/README.md#msr-1180-and-msr-1182-what-the-two-cores-of-a-socket-share","grade":"named-only","row":75049,"section":"MSR 1180 and MSR 1182: what the two cores of a socket share","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":75136,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"devices/mace_audio/mace-audio.md#the-revision-hinv-prints","grade":"named-only","row":75137,"section":"The revision hinv prints","state":"To do"}
 {"doc":"platforms/ip12/README.md#differences-by-device","grade":"named-only","row":75142,"section":"Differences by device","state":"To do"}
@@ -16033,6 +16040,7 @@
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":85799,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":85807,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":85813,"section":"Behaviour summary","state":"To do"}
+{"doc":"devices/montecito/README.md#msr-1180-and-msr-1182-what-the-two-cores-of-a-socket-share","grade":"named-only","row":85823,"section":"MSR 1180 and MSR 1182: what the two cores of a socket share","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":85864,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"devices/mace_audio/mace-audio.md#the-revision-hinv-prints","grade":"named-only","row":85865,"section":"The revision hinv prints","state":"To do"}
 {"doc":"platforms/ip12/README.md#differences-by-device","grade":"named-only","row":85870,"section":"Differences by device","state":"To do"}
@@ -18331,6 +18339,7 @@
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":97296,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":97304,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":97310,"section":"Behaviour summary","state":"To do"}
+{"doc":"devices/montecito/README.md#msr-1180-and-msr-1182-what-the-two-cores-of-a-socket-share","grade":"named-only","row":97320,"section":"MSR 1180 and MSR 1182: what the two cores of a socket share","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":97358,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"devices/mace_audio/mace-audio.md#the-revision-hinv-prints","grade":"named-only","row":97359,"section":"The revision hinv prints","state":"To do"}
 {"doc":"platforms/ip12/README.md#differences-by-device","grade":"named-only","row":97364,"section":"Differences by device","state":"To do"}
@@ -21941,6 +21950,7 @@
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":110539,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":110547,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":110553,"section":"Behaviour summary","state":"To do"}
+{"doc":"devices/montecito/README.md#msr-1180-and-msr-1182-what-the-two-cores-of-a-socket-share","grade":"named-only","row":110563,"section":"MSR 1180 and MSR 1182: what the two cores of a socket share","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":110605,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"devices/mace_audio/mace-audio.md#the-revision-hinv-prints","grade":"named-only","row":110606,"section":"The revision hinv prints","state":"To do"}
 {"doc":"platforms/ip12/README.md#differences-by-device","grade":"named-only","row":110611,"section":"Differences by device","state":"To do"}
@@ -24952,6 +24962,7 @@
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":123317,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":123325,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":123331,"section":"Behaviour summary","state":"To do"}
+{"doc":"devices/montecito/README.md#msr-1180-and-msr-1182-what-the-two-cores-of-a-socket-share","grade":"named-only","row":123341,"section":"MSR 1180 and MSR 1182: what the two cores of a socket share","state":"To do"}
 {"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":123382,"section":"What software keys on (established)","state":"To do"}
 {"doc":"devices/rm5271/README.md#instruction-set-and-fpu","grade":"named-only","row":123385,"section":"Instruction set and FPU","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":123387,"section":"Reset expectations","state":"To do"}
@@ -28652,6 +28663,7 @@
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":137269,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":137277,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":137283,"section":"Behaviour summary","state":"To do"}
+{"doc":"devices/montecito/README.md#msr-1180-and-msr-1182-what-the-two-cores-of-a-socket-share","grade":"named-only","row":137293,"section":"MSR 1180 and MSR 1182: what the two cores of a socket share","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":137335,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"devices/mace_audio/mace-audio.md#the-revision-hinv-prints","grade":"named-only","row":137336,"section":"The revision hinv prints","state":"To do"}
 {"doc":"platforms/ip12/README.md#differences-by-device","grade":"named-only","row":137341,"section":"Differences by device","state":"To do"}
@@ -32081,6 +32093,7 @@
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":150994,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":151002,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":151008,"section":"Behaviour summary","state":"To do"}
+{"doc":"devices/montecito/README.md#msr-1180-and-msr-1182-what-the-two-cores-of-a-socket-share","grade":"named-only","row":151018,"section":"MSR 1180 and MSR 1182: what the two cores of a socket share","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":151146,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"devices/mace_audio/mace-audio.md#the-revision-hinv-prints","grade":"named-only","row":151147,"section":"The revision hinv prints","state":"To do"}
 {"doc":"platforms/ip12/README.md#differences-by-device","grade":"named-only","row":151152,"section":"Differences by device","state":"To do"}
@@ -35918,6 +35931,7 @@
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":166292,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":166300,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":166306,"section":"Behaviour summary","state":"To do"}
+{"doc":"devices/montecito/README.md#msr-1180-and-msr-1182-what-the-two-cores-of-a-socket-share","grade":"named-only","row":166316,"section":"MSR 1180 and MSR 1182: what the two cores of a socket share","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":166444,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"devices/mace_audio/mace-audio.md#the-revision-hinv-prints","grade":"named-only","row":166445,"section":"The revision hinv prints","state":"To do"}
 {"doc":"platforms/ip12/README.md#differences-by-device","grade":"named-only","row":166450,"section":"Differences by device","state":"To do"}
@@ -39470,6 +39484,7 @@
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":180826,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":180834,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":180840,"section":"Behaviour summary","state":"To do"}
+{"doc":"devices/montecito/README.md#msr-1180-and-msr-1182-what-the-two-cores-of-a-socket-share","grade":"named-only","row":180850,"section":"MSR 1180 and MSR 1182: what the two cores of a socket share","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":180978,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"devices/mace_audio/mace-audio.md#the-revision-hinv-prints","grade":"named-only","row":180979,"section":"The revision hinv prints","state":"To do"}
 {"doc":"platforms/ip12/README.md#differences-by-device","grade":"named-only","row":180984,"section":"Differences by device","state":"To do"}
@@ -43665,6 +43680,7 @@
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":199242,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":199250,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":199256,"section":"Behaviour summary","state":"To do"}
+{"doc":"devices/montecito/README.md#msr-1180-and-msr-1182-what-the-two-cores-of-a-socket-share","grade":"named-only","row":199266,"section":"MSR 1180 and MSR 1182: what the two cores of a socket share","state":"To do"}
 {"doc":"devices/tvo/guest-software.md#the-sleep-tick","grade":"named-only","row":199308,"section":"The sleep tick","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":199309,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":199313,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -46865,6 +46881,7 @@
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":212390,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":212398,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":212404,"section":"Behaviour summary","state":"To do"}
+{"doc":"devices/montecito/README.md#msr-1180-and-msr-1182-what-the-two-cores-of-a-socket-share","grade":"named-only","row":212414,"section":"MSR 1180 and MSR 1182: what the two cores of a socket share","state":"To do"}
 {"doc":"devices/r10000_identity/README.md#what-software-keys-on-established","grade":"named-only","row":212456,"section":"What software keys on (established)","state":"To do"}
 {"doc":"devices/rm5271/README.md#instruction-set-and-fpu","grade":"named-only","row":212459,"section":"Instruction set and FPU","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":212461,"section":"Reset expectations","state":"To do"}
@@ -50281,6 +50298,7 @@
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":229456,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":229464,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":229470,"section":"Behaviour summary","state":"To do"}
+{"doc":"devices/montecito/README.md#msr-1180-and-msr-1182-what-the-two-cores-of-a-socket-share","grade":"named-only","row":229480,"section":"MSR 1180 and MSR 1182: what the two cores of a socket share","state":"To do"}
 {"doc":"devices/tvo/guest-software.md#the-sleep-tick","grade":"named-only","row":229521,"section":"The sleep tick","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":229522,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":229526,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -53963,6 +53981,7 @@
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":246016,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":246024,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":246030,"section":"Behaviour summary","state":"To do"}
+{"doc":"devices/montecito/README.md#msr-1180-and-msr-1182-what-the-two-cores-of-a-socket-share","grade":"named-only","row":246040,"section":"MSR 1180 and MSR 1182: what the two cores of a socket share","state":"To do"}
 {"doc":"devices/tvo/guest-software.md#the-sleep-tick","grade":"named-only","row":246078,"section":"The sleep tick","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":246079,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":246083,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -57436,6 +57455,7 @@
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":259795,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":259803,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":259809,"section":"Behaviour summary","state":"To do"}
+{"doc":"devices/montecito/README.md#msr-1180-and-msr-1182-what-the-two-cores-of-a-socket-share","grade":"named-only","row":259819,"section":"MSR 1180 and MSR 1182: what the two cores of a socket share","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":259947,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"devices/mace_audio/mace-audio.md#the-revision-hinv-prints","grade":"named-only","row":259948,"section":"The revision hinv prints","state":"To do"}
 {"doc":"platforms/ip12/README.md#differences-by-device","grade":"named-only","row":259953,"section":"Differences by device","state":"To do"}
@@ -61606,6 +61626,7 @@
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":279163,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":279171,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":279177,"section":"Behaviour summary","state":"To do"}
+{"doc":"devices/montecito/README.md#msr-1180-and-msr-1182-what-the-two-cores-of-a-socket-share","grade":"named-only","row":279187,"section":"MSR 1180 and MSR 1182: what the two cores of a socket share","state":"To do"}
 {"doc":"devices/tvo/guest-software.md#the-sleep-tick","grade":"named-only","row":279229,"section":"The sleep tick","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":279230,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":279234,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
