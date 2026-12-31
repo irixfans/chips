@@ -311,6 +311,10 @@ PAL_HALT (`0xff964230`) takes state 2 or 3. PAL_HALT_LIGHT (`0xff964740`) return
 
 Linux's light halt therefore ends in an instruction a model must implement as a wait for interrupt. The stock PROM's own PAL entry shim answers halt calls with success, without halting, on every CPU except `cpuid[3]` bits 39:16 = `0x002000`, so Montvale does not reach this path there ([PAL instructions](../../software/firmware/snprom/pal-instructions.md)).
 
+## Unaligned FP loads
+
+With `psr.ac` clear, the Montecito PAL self-test requires no fault for an 8-byte FP load at byte 1 of a 16-byte block, which crosses an 8-byte boundary, and requires a fault for one at byte 9, which crosses the 16-byte boundary ([the test](../../software/firmware/snprom/itanium-family-0x20.md#why-a-processor-gets-there-at-the-switch-to-ram)). Itanium 2 behaves this way: 4-byte and 8-byte FP loads may be unaligned within a 16-byte window (reference manual 251110-003, section 5.5, p. 42). The PAL code is established; that a 9000-series part does it is inferred from that code, and no Montecito document read states the window.
+
 ## Cores and threads
 
 | Fact | Grade and source |

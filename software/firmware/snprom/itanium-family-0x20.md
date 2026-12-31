@@ -210,6 +210,38 @@ The word at 9.68 `0xff9b4ef0` (1.14 `0xffa7f620`), slot 2, is in the "next bundl
 
 A model can run the word as `rfi` whenever `cr.iip` is not `0xff000000`, with no other effect. Any extra effect the real word has is left out of such a model.
 
+## The stop at PAL_B + `0x7100`
+
+`0xff93f100` in PAL_B 9.68 and `0xffa07100` in 1.14 are the bundle `mov r7=0xcccc; br` to itself. It is a dead end that waits for nothing: PAL_B's handler for an interruption it did not expect. Madison's PAL_B has [the same routine](pal-b-halts.md). Addresses below are 9.68's, with 1.14's in brackets.
+
+| Fact | Rating |
+|---|---|
+| PAL_B starts with an interruption vector table. A vector nothing handles sets `r30` to its own offset and branches to `0xff93ec10` (`0xffa06c10`), 50 branches in each image | established |
+| `0xff93ec10` puts `cr.isr` in `r18`, `cr.iip` in `r21` and `cr.ipsr` in `r22`, then falls through to `0xff93f000` (`0xffa07000`). `r14`, `r15` and `cr.ifa` are not written | established |
+| `0xff93f000` changes to physical mode with interruptions off through `0xff95e890` (`0xffa27a40`), reads the doubleword at FIT + `0x18`, and spins when its bit 25 is clear | established |
+| `0xff95e890` is only that change of PSR: `rfi` to `b0` with `cr.ipsr` = `r28` (`ri` cleared), the frame kept and `r8` = 0. It reads no MSR, CPUID register or memory and does not set `r30`; `0xff93f000` carries the incoming `r30` across it in `r3` | established |
+
+The other ways into `0xff93f000` are direct branches from PAL_B + `0x10090` and + `0x100a0`, one from the machine-check entry code (`0xff9a5eec`, `r30` = `0x10005` or `0x10006`) and a computed branch at `0xff9aa1cc` (`0xffaa4140` onward in 1.14). None is a PAL procedure, SAL cannot call the address as one, and the path tests nothing about boot or application processor. Whichever processor takes the interruption parks. Established as code.
+
+### The FIT doubleword
+
+`0xffffffe0` holds the FIT address with bit 63 set, `0x80000000ff400000`. FIT + `0x18` is the second doubleword of entry 1, which the SAL specification (245359-009, section 2.5, pp. 21 to 22) makes the first PAL_B entry. The routine reads that fixed position without walking the table, so in this image it reads the 5.73 entry whichever PAL_B runs: `0x000105730000aa14` (established). Bit 25 is in the entry's reserved byte (bits 31:24), not in the version, type, C_V or checksum fields. Clear, it gives the `0xcccc` spin. Set, it gives a loop at `0xff93f110` (`0xffa07110`) that arms `msr[522]` bit 62 and executes `0x108000000`, the [halt form](../../../devices/montecito/README.md#msrs-520-to-522-and-the-word-0x108000000) (established as code). Either way the processor does not leave. What the bit is meant to select is unknown; an Intel document on the reserved byte would settle it.
+
+### Why a processor gets there at the switch to RAM
+
+One model run was captured with its registers (not hardware): `r30` = `0x5a00`, the Unaligned Data Reference vector, `r14` = `r15` = 0, `r21` = `0x80000000ffa99990`, `r18` = `0x20400000000` (a read, slot 1) and `r22` = `0x120000002000` (`psr.ac` clear, `ri` = 1), with PAL_B 1.14.
+
+| Fact | Rating |
+|---|---|
+| PAL_PROC index 258, PAL_TEST_PROC, goes to `0xff965c30`, which sets `cr.iva` to PAL_B's base (`0xff965d76`) and for phase two calls `0xff9cebe0` | established |
+| The faulting instruction is `ldfd f7=[r39]` in the bundle at `0xffa99990` (9.68: `0xff9cfbd0`), in a test function (`0xffa98fd0`, 9.68 `0xff9cf370`) whose frame size matches the captured `cfm` | established |
+| The test counts faults: `r14` = `1 << 48` says an unaligned fault is expected and `r15` counts them. Here it sets `r14` = 0, leaves `psr.ac` clear and requires no fault from four accesses, among them this 8-byte FP load one byte into a 16-byte block | established |
+| So PAL expects the processor to complete that load, as [Itanium 2 does](../../../devices/montecito/README.md#unaligned-fp-loads). The model faulted, and with `r14` clear the handler took the fault as unexpected | established for the capture and the code |
+| The 9.68 park on the model has the same cause (same code, same `r30`, `pr` and `cfm`; its `r21` was not captured) | inferred |
+| SAL's caller of index 258 is at `0xff546470`, and this is the "testing CPU" step | inferred |
+
+Why only one of the two processors stops, and which, is unknown: the capture does not show where the other was in the test sequence. A break at the faulting bundle on both processors would settle it. A test that completes with a wrong result returns from PAL_TEST_PROC instead; a catastrophic failure does not return (SDM vol 2, p. 2:463).
+
 ## Unknown
 
 | Item | Route that would settle it |
@@ -219,4 +251,6 @@ A model can run the word as `rfi` whenever `cr.iip` is not `0xff000000`, with no
 | What the SHub 1 generic PAL_A does on a family `0x20` FIT miss | read the miss path of the generic PAL_A |
 | What runs at `0xff000000` when PAL_A 7.46 or 1.08 checks PAL_B | a fetch trace on a 9000-series part, or an Intel PAL document |
 | What the `r5` = 6 image patches, and what the `r5` = 4 one is | an Intel PAL document, or the service's own behaviour on a part |
+| What bit 25 of the FIT reserved byte selects | an Intel document on the FIT entry |
+| Why one processor stops at PAL_B + `0x7100` and the other does not | break on both at the faulting bundle |
 | Record consumers in SHub 1 SAL_B | read the callers of the search at `0xffaeb680` |
