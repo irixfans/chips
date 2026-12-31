@@ -107,6 +107,8 @@ A static scan of the whole image finds 143 M-unit and 49 B-unit words that the a
 
 Indirect MSR reads follow one protocol: see [the next section](#msr-690-bit-48-and-msr-1167-the-indirect-read).
 
+The B-unit word `0x48000000` behaves in the code like `rfi`, except when `cr.iip` = `0xff000000`, where it calls a service inside the processor (inferred); [every use is classified with the PROM](../../software/firmware/snprom/itanium-family-0x20.md#every-other-use-of-the-word).
+
 ### MSR 690 bit 48 and MSR 1167: the indirect read
 
 The sequence is: clear MSR 690 bit 48, write the register's index to MSR 1167, `srlz.d`, read `msr[index]`, retry if bit 48 reads 1, then set it (established; the boot wait in PAL_A 7.46 at `0xffad7a30`, in 1.08 at `0xffae2d40`).

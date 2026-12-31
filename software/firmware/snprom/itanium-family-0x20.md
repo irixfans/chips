@@ -155,7 +155,7 @@ All of that is established as code.
 | It is not the platform's flash: `0xff000000` is the start of the SHub 2 flash window, where the [variable log](prom-log-shub2.md#where) is, below the PROM image | established for the flash layout; that nothing there runs is inferred |
 | What supplies the code at `0xff000000`, what `msr[759]` bit 1 and `msr[640]` bit 0 do, how the word differs from `rfi`, and what the service checks | unknown |
 
-A model can treat the word, when `cr.iip` = `0xff000000` and `r5` = 2, as the service: leave PSR alone, set `r8` = 0 and continue at `b0`. That rests on the code alone, and accepts any image. A trace of the first fetch after the word on a 9000-series part would settle the target.
+A model can treat the word, when `cr.iip` = `0xff000000`, as the service: leave PSR alone, set `r8` = 0 and continue at `b0`. That rests on the code alone, and accepts any image. A trace of the first fetch after the word on a 9000-series part would settle the target.
 
 A nop at `0xffad96bc` also falls through to the same bundle, with `r8` holding an address that reads as accept. The word itself is what consumes `cr.iip`: run as Madison's return, it goes to `0xff000000` (seen on a model).
 
@@ -185,6 +185,30 @@ PAL_B makes the same kind of call with `r5` = 6 (1.14 `0xffa86f20`, 9.68 `0xff9b
 PAL_B 9.68 also has a call with `r5` = 4 through the same routine (`0xff9b7150`): one of three 688-byte images, chosen by `msr[1176]` bits 31:28. Whether it runs on a boot is unknown.
 
 A model can handle `r5` = 6 (and 4) like `r5` = 2: set `r8` = 0 and continue at `b0`. It loads nothing and accepts anything, an approximation resting on this code alone. Leaving `r8` alone reaches the spin.
+
+### Every other use of the word
+
+Counted by decoding every B slot of the four images, with the `cr.iip` source of each traced back (established). "Next" means `cr.iip` is set to the bundle after the word.
+
+| `cr.iip` at the word | PAL_A 7.46 and 1.08, each | PAL_B 9.68 | PAL_B 1.14 | Around it |
+|---|---|---|---|---|
+| `0xff000000` | 1 | 1 | 1 | the service calls above and below; `r5` = 2, 4 or 6, `b0` = return |
+| next bundle | 0 | 33 | 33 | a change of PSR in place: state switches, pairs that enter and leave a short stretch of code, the halt path |
+| `b0`, the caller | 2 | 2 | 2 | return stubs that load a new PSR; a third copy of the same stub ends in `rfi` (`0xffadbc50`) |
+| a computed handler | 0 | 2 | 0 | 9.68 `0xff9a27d0`, `0xff9a3310`: the old `cr.iip` and `cr.ipsr` are saved to MSRs, then the current PSR with bit 36 (`psr.it`) set at the first and cleared at the second |
+| not written nearby | 0 | 11 | 11 | exits of register-restore routines, returning to the state already in `cr.iip` and `cr.ipsr`; the sibling arm of one ends in `rfi` (9.68 `0xff988550`) |
+
+The word at 9.68 `0xff9b4ef0` (1.14 `0xffa7f620`), slot 2, is in the "next bundle" row. PAL sets `cr.iip` = `0xff9b4f00` with bit 63, `cr.ipsr` = `psr.bn` alone (interrupts and collection off, `ri` = 0), clears `cr.ifs.v`, writes `msr[759]` = `0x10`, sets `msr[640]` bit 0 (copying the old bit 0 to bit 1) and runs `srlz.i`. The code after it reads no `r8`, `r2` or `r3` left by the word before it calls `0xff9bdf40`; it clears `msr[258]` bit 10, which was set before the word.
+
+| Fact | Rating |
+|---|---|
+| With `cr.iip` other than `0xff000000` the word acts as `rfi`: PSR from `cr.ipsr`, IP from `cr.iip`, the frame from `cr.ifs`. No register result is expected. It does not wait for an interrupt | inferred |
+| `cr.iip` is what tells a service call from the other uses. `r5` is an argument to the code at `0xff000000`; elsewhere it is scratch | inferred |
+| `msr[640]` bit 0 is set before service calls and most other uses alike, so it does not choose between them | established |
+| `msr[759]` bit 1 is set before each service call and cleared after it, and no other use found sets it to a constant 1. Whether the processor needs it to reach `0xff000000` | unknown |
+| What the word does that `rfi` does not, and why PAL sets `msr[258]` bits around some uses | unknown; an Intel PAL document or a trace on a 9000-series part would settle it |
+
+A model can run the word as `rfi` whenever `cr.iip` is not `0xff000000`, with no other effect. Any extra effect the real word has is left out of such a model.
 
 ## Unknown
 
