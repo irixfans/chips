@@ -127,10 +127,104 @@ A nested handler's source or a trace with an interrupt inside the sequence would
 | Every constant-index read of MSR 1166 in PAL_A 7.46 (6), PAL_A 1.08 (6), PAL_B 9.68 (45) and PAL_B 1.14 (48) tests bit 0 only and spins until it is 1. Every constant-index write (6, 6, 47, 49) stores `r0` | established |
 | The pattern is wait, read-modify-write of configuration registers (among them 514, 1171, 1176, 1180, 1182), write 0. PAL_A's first wait clears fields of MSR 1180 and then writes 0 (`0xffad7a30` to `0xffad7b20`) | established |
 | Bit 0 reads 1 when the reader has been given the semaphore, and writing 0 releases it. PAL never writes 1, and PAL_A makes no write of it before its first wait | inferred |
-| It is the "thread semaphore" of specification update 251141-063 erratum 192 (p. 83), which PAL releases before entering low power, so it is shared by the two threads of a core | inferred |
+| It guards [MSR 1180](#msr-1180-and-msr-1182-what-the-two-cores-of-a-socket-share), which the two cores of a socket use to meet, so both cores see one semaphore | inferred |
+| Specification update 251141-063 erratum 192 (p. 83) has a "thread semaphore" that PAL releases before entering low power. Earlier rounds took it to be this register. [MSR 432](#msr-432-the-lock-between-the-two-threads) is a lock between threads and fits the name too; which one the erratum means | unknown |
 | Whether the read itself takes the semaphore or the processor grants it some other way, its value at reset, and its scope | unknown |
 
-A model with one thread can return 1 always. With two, returning 1 to one holder until that thread writes 0 is consistent with the code; nothing shows what real hardware returns to the other thread. A 9000-series PAL document, or reads of MSR 1166 from both threads of a part, would settle it.
+A model with one core and one thread can return 1 always. With more, returning 1 to one holder until that thread writes 0 is consistent with the code; nothing shows what real hardware returns to the others. A 9000-series PAL document, or reads of MSR 1166 from two threads of a part, would settle it.
+
+### MSR 432: the lock between the two threads
+
+PAL takes this lock by reading it. Addresses are PAL_B 9.68's unless marked.
+
+| Fact | Rating |
+|---|---|
+| Bit 0 says the lock is held and bit 1 holds the owner, compared with `msr[763]` bit 0 | established for the compare |
+| Wait loop (`0xff9b0a70` to `0xff9b0b1c`, 1.14 `0xffa7a950` region): while bit 0 is set and bit 1 names the other thread, read again. If bit 1 names this thread, spin for ever with a [code](#pal-spin-codes) ending `000d`. All such spins follow a read of 432 (PAL_A 7.46: 4 sites, 1.08: 4, PAL_B 9.68: 42, 1.14: 43) | established |
+| Check: read 432 and spin with a code ending `0019` unless it is 1 \| (`msr[763]` bit 0) << 1, that is, held by this thread (`0xff9b4760` to `0xff9b478c`). All such spins follow a read of 432 (18, 21, 70, 87 sites) | established |
+| Every write of 432 with a constant index stores 0, in all four images (7, 7, 49 and 51 writes). No software write makes bit 0 read 1 | established for constant indices; writes through a computed index were not resolved |
+| A read that finds bit 0 clear returns 0 and takes the lock for the reading thread; later reads return 1 \| thread << 1 until a write of 0 releases it. Nothing else explains a check that passes after only reads | inferred |
+| A path that must cope with already holding it saves that in `msr[690]` bit 44 and then does not release (`0xff9553e0` to `0xff9554bc`), which fits | established as code |
+| Its value at reset (free, presumably) and its scope beyond the two threads | unknown |
+
+The check at `0xff9b4760` runs only when `msr[682]` bit 7 is set and `msr[690]` bit 43 is clear. A model that returns plain storage fails it (0 read where `0x1` is expected), and one that returns a constant 1 makes thread 0 spin in the next wait loop (`0xff9b0af0` code `0x710000820001000d`, 1.14 `0xffa7a9d0` code `0x710000840001000d`). Read-takes, write-0-releases satisfies the code, with one thread or two. It rests on this code alone. Two reads of MSR 432 on a part, the second from the other thread, would settle it.
+
+In the meeting on [MSR 616](#msr-616-bit-31-the-two-threads-meet), thread 1 releases this lock and thread 0 waits to take it.
+
+### MSR 1180 and MSR 1182: what the two cores of a socket share
+
+PAL numbers the logical processors of a socket as core * 2 + thread. Addresses are PAL_B 1.14's unless marked.
+
+| Fact | Rating |
+|---|---|
+| The thread is `msr[763]` bit 0. The core is bit 15 of `msr[1167]` read through itself (write 1167 to 1167, read `msr[1167]`): PAL forms core << 1 \| thread from the two and sets that bit of `msr[1180]` bits 57:54 around a halt (`0xffa4d9d0`, 9.68 `0xff981a60`), and PAL_A records per-core flags by the same test (7.46 `0xffadfad0`) | inferred |
+| `msr[1180]` bits 17:14 disable logical processors; PAL counts the zeros (9.68 `0xff9697ac`) | established as code, the meaning inferred |
+| `msr[1182]` bits 4:3 disable cores, bit 3 core 0 and bit 4 core 1. LOGICAL_TO_PHYSICAL reports 2 cores a socket only when both stay 0 after PAL writes them as 0 (9.68 `0xff969de0` to `0xff969ec6`). PAL itself sets them from `msr[1180]` bits 51:49 (9.68 `0xff96ff1c`) | established as code; which bit is which core is inferred |
+| The same procedure reports 2 threads a core when `msr[1164]` bit 28 is 0 and 1 when it is 1 (9.68 `0xff969d4c`), so that bit disables multithreading | established as code, the meaning inferred |
+
+#### Bit 21: core 0 waits for core 1
+
+This is the meeting at `0xffa7bb40` (9.68 `0xff9b1900` to `0xff9b199c`). Only software sets the bit: PAL on the other core.
+
+| `msr[763]` bit 0 | Core (bit 15 above) | What it does |
+|---|---|---|
+| 1 | either | skips the whole meeting |
+| 0 | 1 | takes `msr[1166]`, sets 1180 bit 21, releases, then reads 1180 until the bit is clear (`0xffa7b9c0` to `0xffa7bb3c`) |
+| 0 | 0 | reads 1180 until bit 21 is set, takes `msr[1166]`, clears it, releases (`0xffa7bb40` to `0xffa7bd2c`) |
+
+| Fact | Rating |
+|---|---|
+| The table | established as code, the core numbering inferred |
+| The meeting is skipped when `msr[1182]` bit 3 or 4 is set (`0xffa7b73c` to `0xffa7b74c`, 9.68 `0xff9b165c`), and by 1.14 also when `msr[1180]` bit 52 is set (`0xffa7b66c`) | established |
+| `msr[1153]` bits 17:16 must be 2, else PAL spins (`0xffa7b7ec`) | established |
+| With `msr[1152]` bit 8 set, the core test is not made and both cores take the waiting side (`0xffa7b89c`) | established as code; when that happens is unknown |
+
+A second thread does not end this wait; a second core does. A model of a one-core part can make `msr[1182]` bit 4 read 1, even after a write of 0: PAL then skips the meeting and reports one core. That rests on this code alone. A model of two cores needs 1180 and 1166 shared by the pair and bit 15 of the self-read of 1167 set on core 1.
+
+#### Every write of MSR 1180 with a constant index
+
+No write uses the `msr[1167]` protocol: that only selects reads. Writes through a computed index were not resolved. All are read-modify-write.
+
+| Bits | PAL_A 7.46 | PAL_A 1.08 | PAL_B 9.68 | PAL_B 1.14 |
+|---|---|---|---|---|
+| 21 and 22 cleared at start (7.46 also 53:52, 59:58) | `0xffad7b10` | `0xffae2e10` | | |
+| 21 set | | | `0xff948c86`, `0xff9b1836`, `0xff9b3c56`, `0xff9b6cb6` | `0xffa11086`, `0xffa4fd96`, `0xffa7ba76`, `0xffa7e126` |
+| 21 cleared | | | `0xff948f16`, `0xff9b1ac6`, `0xff9b3ee6`, `0xff9b6f46` | `0xffa11316`, `0xffa50026`, `0xffa7bd06`, `0xffa7e3b6` |
+| 22 set, cleared | | | `0xff948706`, `0xff948996`; `0xff9495a6`, `0xff949836` | `0xffa10906`, `0xffa10b96`; `0xffa11d06`, `0xffa11f96` |
+| 49 (core 0) or 51 (core 1) | `0xffadfb80` | `0xffaeb4f0` | `0xff96ef60` | `0xffa39d20` |
+| 15 and 55 (core 0) or 17 and 57 (core 1) | `0xffadfe80` | `0xffaeb950` | `0xff96f260` | `0xffa3a180` |
+| 57:54, the halted thread's bit set, cleared | | | `0xff981b80`, `0xff9829c0` | `0xffa4daf0`, `0xffa4eac0` |
+| 15:14, 17:16, 55:54, 57:56 | | | `0xff9af720`, `0xff9afa60`, `0xff9afdf0`, `0xff9b0080` | `0xffa79580`, `0xffa79a20`, `0xffa79da0`, `0xffa7a030` |
+| 7:0, 8, 61:60 and other fields | | | `0xff96b960`, `0xff96c110`, `0xff96d240`, `0xff96d9d0`, `0xff96fb86`, `0xff96fe60`, `0xff973f60`, `0xff9ae546`, `0xff9af290` | `0xffa21670`, `0xffa36150`, `0xffa36980`, `0xffa37d70`, `0xffa3aaa6`, `0xffa3ad80`, `0xffa3ef40`, `0xffa50a60`, `0xffa785a6`, `0xffa78f50` |
+
+In PAL_B the four bit-21 routines of 1.14 are for thread 0: those at `0xffa11086`, `0xffa4fd96`, `0xffa7ba76` and `0xffa7e126` branch past for thread 1 (`0xffa10cbc`, `0xffa4f9cc`, `0xffa7b6ac`, `0xffa7dd5c`), and so do 9.68's at `0xff948a1c`, `0xff9b15cc` and `0xff9b39ec`. The guard of 9.68's `0xff9b6cb6` was not traced.
+
+### MSR 684 bits 11:8: a position PAL steps to 10
+
+PAL_B 9.68 `0xff9b25d0` to `0xff9b269c`, 1.14 `0xffa7c850` to `0xffa7c91c`.
+
+| Fact | Rating |
+|---|---|
+| The loop ends when `msr[684]` bits 11:8 read 10. Each pass writes `msr[682]` with bit 48 clear and bit 49 set, writes `msr[684]` with bits 42 and 48 set and bit 49 set when the field is below 10, clear when above, then clears bit 48. Afterwards it clears `msr[682]` bits 49:48 | established |
+| Bits 11:8 are a 4-bit position that hardware moves one step for each pulse of bit 48, up when bit 49 is set and down when clear | inferred |
+| No write of 684 changes bits 11:8: all are read-modify-write of bits 36, 42, 43, 48 and 49. So no software writes the 10 | established for constant indices |
+| Both threads run the loop: thread 0 first changes `msr[529]` and `msr[16]`, thread 1 skips that, and both return to the loop's start (9.68 `0xff9b25b0`, 1.14 `0xffa7c830`) | established |
+| What the position controls (a clock or voltage setting would fit), its reset value, and whether 684 is per thread or core | unknown |
+
+A model can read 10 in bits 11:8, or step the field as above. Both rest on this code alone. An Intel PAL or platform document naming the register, or a read of it on a part, would settle the meaning. The other thread has no part in ending the loop.
+
+### PAL spin codes
+
+Where PAL gives up it loads a constant into `r30` and branches to itself (one bundle: two `nop.m 0x7100` and the branch). Every code in the four images is a literal `movl`; nothing assembles one.
+
+| Bits | Content | Rating |
+|---|---|---|
+| 63:56 | `0x71` | established |
+| 47:32 | a number for the site; the same routine has different numbers in 9.68 and 1.14 | established |
+| 31:16 | 1 | established |
+| 15:0 | a class: `000d` the [thread lock](#msr-432-the-lock-between-the-two-threads) is already held by this thread, `0019` it is not held by this thread. Others (`0012`, `0018`, `001e` among them) were not classified | established for the two sites' tests, the reading inferred |
+
+The exception vectors use `r30` for another purpose, loading the vector offset.
 
 ### MSRs 520 to 522 and the word `0x108000000`
 
@@ -166,7 +260,7 @@ The parity calculation gives `0xf000000082` for tag `0xf000` in state 2.
 
 The routines below run when `msr[622]` bit 6 is clear (`0xffa83ca0`).
 
-1. `0xffa81610` (9.68 `0xff9b71c0`) installs sets 0 to 4 of the highest enabled way (11 on a 12 MB part) with tag `0xf000`, maps `0xf00000000` with a 256 KB data translation and loads nine quadwords, the highest at `0xf00000200`. The lines are not removed.
+1. `0xffa81610` (9.68 `0xff9b71c0`) installs sets 0 to 4 of the highest enabled way (11 on a 12 MB part) with tag `0xf000`, maps `0xf00000000` with a 256 KB data translation and loads nine quadwords with two pointers stepping 128 bytes, from `0xf00000000` and from `0xf000000c0`, the highest at `0xf00000240` (`0xffa81876` to `0xffa818c6`, 9.68 `0xff9b7426` to `0xff9b7476`). The lines are not removed.
 2. 1.14 only: `0xffa81260` installs sets 0 to 7 with tag `0xf100`, loads eight quadwords 128 bytes apart from `0xf10000000` to `0xf10000380`, in physical mode, and removes the lines.
 
 The loaded values are not used (established). So the region touched is 640 bytes at `0xf00000000` and, on 1.14, 1 KB at `0xf10000000`, not a large cache-as-RAM window; no other `movl` in 1.14 names an address in either (established for constants; a computed address would not show). The other loop in the first routine (`0xffa818f0`) inserts 128 translations and touches no memory. The line and way sizes match the L3 entry under [caches](#caches-cache_info). Why PAL does this is unknown.
@@ -192,7 +286,7 @@ PAL_B spins on bit 31 at `0xffa85570` (9.68 `0xff9bb870`). The code's setter is 
 | Step | `msr[763]` bit 0 = 0 | `msr[763]` bit 0 = 1 |
 |---|---|---|
 | Only if `msr[755]` bit 16 is set | waits for bit 31 to be 1 | sets bit 31, writes `msr[432]` = 0 |
-| Then | checks `msr[432]`, clears bit 31, writes `msr[432]` = 0 | waits for bit 31 to be 0 |
+| Then | [takes the lock](#msr-432-the-lock-between-the-two-threads) `msr[432]`, clears bit 31, releases it | waits for bit 31 to be 0 |
 
 | Fact | Rating |
 |---|---|
@@ -211,7 +305,7 @@ PAL_HALT (`0xff964230`) takes state 2 or 3. PAL_HALT_LIGHT (`0xff964740`) return
 - It writes `msr[529]` bits 43:42 (the role Madison's `msr[1553]` bits 43:42 play, see [PAL instructions](../../software/firmware/snprom/pal-instructions.md)).
 - It arms with `msr[522]` = bit 62, sets `msr[690]` bit 45, then executes the M-unit word `0x108000000` at `0xff982166`: the same encoding as Madison's halt word. It clears `msr[690]` bit 45 afterwards.
 - It uses the B-unit word `0x048000000` twice (`0xff9817bc`, `0xff9818fc`).
-- MSRs on the path: 258, 259, 432, 522, 529, 537, 612, 616, 640, 682, 683, 684, 688, 690, 759, 763, 765, 1163, 1166, 1167, 1171, 1180. It waits on `msr[1166]` bit 0, meets the sibling thread through `msr[432]` and `msr[763]` bit 0 (spin codes such as `0x7100000e00010019`), and re-sends pending interrupts to itself from `msr[688]` bits 42 to 45 and `msr[683]` bit 4.
+- MSRs on the path: 258, 259, 432, 522, 529, 537, 612, 616, 640, 682, 683, 684, 688, 690, 759, 763, 765, 1163, 1166, 1167, 1171, 1180. It waits on `msr[1166]` bit 0, takes the [thread lock](#msr-432-the-lock-between-the-two-threads) `msr[432]` (spin codes such as `0x7100000e00010019`), and re-sends pending interrupts to itself from `msr[688]` bits 42 to 45 and `msr[683]` bit 4.
 
 Linux's light halt therefore ends in an instruction a model must implement as a wait for interrupt. The stock PROM's own PAL entry shim answers halt calls with success, without halting, on every CPU except `cpuid[3]` bits 39:16 = `0x002000`, so Montvale does not reach this path there ([PAL instructions](../../software/firmware/snprom/pal-instructions.md)).
 
@@ -222,7 +316,7 @@ Linux's light halt therefore ends in an instruction a model must implement as a 
 | A Montecito socket has up to 2 cores, each with 2 hardware threads; each core has its own L1, L2I, L2D and L3 | established, RM and datasheet 314054-002 |
 | LOGICAL_TO_PHYSICAL returns logical count (bits 15:0), threads per core (23:16), cores per socket (39:32), physical package id (55:48); the second word thread id (15:0) and core id (47:32); the third the thread's `id`/`eid` | established, SDM vol 2 |
 | With threading on, a 2-core part reports 4 logical, 2 threads, 2 cores; off, 2, 1, 2 | inferred from the layout |
-| The PAL takes the enabled logical processors from `msr[1180]` bits 14:4 and returns -1 when bit 13 is clear; two logical processors share a cache when bit 23 is set | established as code (`0xff969700`, `0xff968e40`, `0xff96cd40`), bit meanings inferred |
+| LOGICAL_TO_PHYSICAL returns -1 when `msr[1180]` bit 13 is clear and counts logical processors from [bits 17:14](#msr-1180-and-msr-1182-what-the-two-cores-of-a-socket-share); cores and threads per core come from `msr[1182]` and `msr[1164]`; two logical processors share a cache when 1180 bit 23 is set | established as code (`0xff969700`, `0xff968e40`, `0xff96cd40`), bit meanings inferred |
 | The PROM's per-thread interrupt address: SAL_A writes `cr.lid` = slice << 23 (`0xff674b80`); the slice comes from two bits of the processor id, swapped (`0xff6747e0`, SHub register `0x220110010` choosing bits 2:1 or 3:2) | established as code |
 | How sibling threads end up with distinct `id`/`eid` values | unknown; follow `msr[1176]` and `msr[763]` through PAL_A, or trace a boot |
 | SAL reports one MADT local-SAPIC entry per CPU table entry, `id` = pid >> 8, `eid` = pid & 0xff; Linux brings up what is listed | established, [the OS hand-off tables](../../software/firmware/snprom/os-handoff-tables.md) |
@@ -238,6 +332,8 @@ The cpuinfo captures show both shapes. `256ia64-64n2s2c` (family 32, model 1, re
 - Which reserved words and MSRs run on the boot path: an instruction trace of this PAL from reset.
 - The unit and rate of `msr[1163]`: it and `ar.itc` read together on a part.
 - Reset values of the thread and fuse MSRs (763, 1176, 1180, 1182) and so LOGICAL_TO_PHYSICAL's values: read their consumers in PAL_A.
+- Whether a read of `msr[432]` takes the lock: two reads on a part, the second from the other thread.
+- What `msr[684]` bits 11:8 position: an Intel document naming the register.
 - The values `SAL_PHYSICAL_ID_INFO` returns: read its SHub 2 handler; the SHub 1 reading found `r9` not written.
 - The vendor strings, and the current-version word of PAL_VERSION: palinfo output from such a machine.
 
@@ -245,13 +341,13 @@ The cpuinfo captures show both shapes. `256ia64-64n2s2c` (family 32, model 1, re
 
 | Section | Answer |
 |---|---|
-| register map | [CPUID](#cpuid), [MSRs in PAL_B](#model-specific-instructions-and-registers-in-pal_b-968), [MSR 690 and 1167](#msr-690-bit-48-and-msr-1167-the-indirect-read), [MSR 1166](#msr-1166-bit-0-a-hardware-semaphore), [MSRs 520 to 522](#msrs-520-to-522-and-the-word-0x108000000), [L3 lines](#the-l3-lines-pal_b-installs-before-memory), [MSR 1163](#msr-1163-a-free-running-count), [MSR 616](#msr-616-bit-31-the-two-threads-meet) |
+| register map | [CPUID](#cpuid), [MSRs in PAL_B](#model-specific-instructions-and-registers-in-pal_b-968), [MSR 690 and 1167](#msr-690-bit-48-and-msr-1167-the-indirect-read), [MSR 1166](#msr-1166-bit-0-a-hardware-semaphore), [MSRs 520 to 522](#msrs-520-to-522-and-the-word-0x108000000), [L3 lines](#the-l3-lines-pal_b-installs-before-memory), [MSR 1163](#msr-1163-a-free-running-count), [MSR 616](#msr-616-bit-31-the-two-threads-meet), [MSR 432](#msr-432-the-lock-between-the-two-threads), [MSR 1180 and 1182](#msr-1180-and-msr-1182-what-the-two-cores-of-a-socket-share), [MSR 684](#msr-684-bits-118-a-position-pal-steps-to-10) |
 | reset values | Unknown for the MSRs: see [unknown](#unknown-and-what-would-settle-it) |
 | bring-up sequence | [PAL procedures at boot](#which-pal-procedures-are-called-at-boot), [cores and threads](#cores-and-threads) |
 | interrupts | Thread addressing under [cores and threads](#cores-and-threads); the rest is architectural (SDM vol 2) |
 | DMA and descriptor formats | Not applicable: the processor has no DMA engine and defines no descriptor format (RM 308065-001 describes none) |
 | byte order | Architectural, SDM volume 1; nothing model-specific found |
-| error behaviour | PAL spin codes under [halt states](#halt-states-halt_info); machine-check behaviour not read |
+| error behaviour | [PAL spin codes](#pal-spin-codes); machine-check behaviour not read |
 | timing and ordering | [Cache latencies](#caches-cache_info), [halt latencies](#halt-states-halt_info) |
 | revision differences | [CPUID](#cpuid) |
 | software expectations | [PAL procedures at boot](#which-pal-procedures-are-called-at-boot), [returns](#what-this-pal-returns) |
