@@ -112,6 +112,17 @@ Vector `0x5a00` resumes a speculative load (`cr.isr` bit 36) and sends every oth
 
 **One cause or three** is **unknown**. All three are compatible with stack memory or stacked registers changing under the running code. One thing to test: stop 3 is in a routine only the lowest present slice should reach. The test (`0xff423920`) returns 1 when no slice below `cr.lid` bits 25:23 has `SCRATCH6` bit `26 + i` set, so two processors that read the same slice, or a second one that does not see the first's bit, both pass. Read `cr.lid` on both, `SCRATCH6` (`0x2_101d_0300`) bits 27:26, and compare `r12` and `ar.bspstore`.
 
+**The `cr.lid` reading.** A later run, without a debugger, found both Itanium 9000-series processors with `cr.lid` = 0; with Itanium 2 processors on the same PROM they hold 0 and `0x800000`. So both pass the lowest-slice test (**established** on the model). That this causes all three stops is **inferred**; a run with distinct values would settle it.
+
+SAL_A sets the value from PAL's `r33` alone. `0xff674260` passes it to `0xff6747e0`, which reads `0x2_2011_0010` (`SH2_PROCESSOR_TYPE`) and takes `r33` bits 2:1 if the whole word is 0 (`0xff674816`), else bits 3:2 (`0xff67481c`). The two fields are alternatives, not a type word and a slice. The routine swaps the two bits (`0xff674826`, `0xff67482c`), and `0xff674b70` writes them shifted to bit 23 (`0xff674b80`):
+
+| `0x2_2011_0010` | `cr.lid` bit 23 | `cr.lid` bit 24 |
+|---|---|---|
+| 0 | `r33` bit 2 | `r33` bit 1 |
+| not 0 | `r33` bit 3 | `r33` bit 2 |
+
+All **established** as code. Which processor registers put those bits in `r33` is with [the Montecito page](../montecito/README.md#the-processor-id-in-r33).
+
 ## 5. The node id change (`0xff4db5a0`, `0xff4e7c90`)
 
 Order read: barrier; `0xff4ae880` (master slice only):

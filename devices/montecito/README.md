@@ -315,6 +315,52 @@ Linux's light halt therefore ends in an instruction a model must implement as a 
 
 With `psr.ac` clear, the Montecito PAL self-test requires no fault for an 8-byte FP load at byte 1 of a 16-byte block, which crosses an 8-byte boundary, and requires a fault for one at byte 9, which crosses the 16-byte boundary ([the test](../../software/firmware/snprom/itanium-family-0x20.md#why-a-processor-gets-there-at-the-switch-to-ram)). Itanium 2 behaves this way: 4-byte and 8-byte FP loads may be unaligned within a 16-byte window (reference manual 251110-003, section 5.5, p. 42). The PAL code is established; that a 9000-series part does it is inferred from that code, and no Montecito document read states the window.
 
+## The processor id in r33
+
+At the hand-off to SAL_A, `r33` is the SDM's processor identifier: `proc_id` in bits 15:0, the `id` and `eid` read-only masks in bits 39:32 and 47:40 (SDM vol 2, section 11.2.2.2). Family `0x20` PAL builds only bits 3:0 (masks 0), and does not read `msr[1559]`. PAL_FIXED_ADDR (PAL_B 9.68 `0xff963de0`) builds the same value.
+
+Inputs, each but the first read by writing the index to `msr[1167]` and reading `msr[index]`:
+
+| Name | Source |
+|---|---|
+| T (thread) | `msr[763]` bit 0, read directly |
+| C (core) | `msr[1167]` bit 15, read through itself. Forced to 0 when `msr[1182]` bit 3 or 4 is set; also when `msr[1152]` bit 8 is set, in PAL_B 1.14 and PAL_A 1.08 only |
+| b19, b20 | `msr[1176]` bits 19 and 20 |
+| the layout bit | `msr[1176]` bit 17 |
+
+| `r33` bit | `msr[1176]` bit 17 = 0 | bit 17 = 1 |
+|---|---|---|
+| 0 | b20 | C |
+| 1 | b19 | b19 |
+| 2 | C | b20 |
+| 3 | T | T |
+
+The layout is established as code; reading `msr[763]` bit 0 as the thread and `msr[1167]` bit 15 as the core is inferred, as in [what the two cores share](#msr-1180-and-msr-1182-what-the-two-cores-of-a-socket-share).
+
+| Image | `msr[763]`, core bit, `msr[1176]` 20:19 | Bit 17 test and the deposits | Branch to SALE_ENTRY |
+|---|---|---|---|
+| PAL_B 9.68, first builder | `0xff9b481c`, `0xff9b48bc`, `0xff9b494c` | `0xff9b4a8c` to `0xff9b4acc` | `0xff9b4afc` |
+| PAL_B 9.68, second builder (sets reason 0 at `0xff9b599c`) | `0xff9b5edc`, `0xff9b5f7c`, `0xff9b600c` | `0xff9b614c` to `0xff9b618c` | after `0xff9b6196` |
+| PAL_B 1.14, first builder | `0xffa7ecec`, `0xffa7eeec`, `0xffa7ef7c` | `0xffa7f0bc` to `0xffa7f0fc` | `0xffa7f19c` |
+| PAL_B 1.14, second builder (sets reason 0 at `0xffa7fcac`) | `0xffa801ec`, `0xffa803ec`, `0xffa8047c` | `0xffa805bc` to `0xffa805fc` | after `0xffa80676` |
+| PAL_A 7.46, recovery check | `0xffad815c`, `0xffad81fc`, `0xffad828c` | `0xffad83cc` to `0xffad840c` | after `0xffad8486` |
+| PAL_A 1.08, recovery check | `0xffae34dc`, `0xffae36cc`, `0xffae375c` | `0xffae389c` to `0xffae38dc` | after `0xffae3956` |
+
+All established. The two builders in each PAL_B use the same formula; which one a cold reset takes was not traced. The other hand-offs in PAL_B are INIT and machine check.
+
+PAL_A's `r33` goes only to SAL_A's recovery check. It does not pass the slice on to PAL_B, which reads the registers again (established). PAL_A's constant-index writes of `msr[1176]` change bit 14 or bit 18 (7.46 `0xffad8106`, `0xffadfc30`), not 17, 19 or 20; PAL_B's either set other bits or write back a saved value. So the hardware supplies those three (inferred; computed-index writes were not resolved).
+
+SAL_A turns `r33` into `cr.lid` bits 24:23 as [the SHub 2 page](../shub/shub2-to-shell.md#4c-three-stops-after-found-n-objects-on-a-model) describes. With `SH2_PROCESSOR_TYPE` (`0x2_2011_0010`) reading 0, either of these gives slice 0 and slice 1:
+
+| Choice | Slice 0 | Slice 1 (`cr.lid` = `0x800000`) |
+|---|---|---|
+| bit 17 = 0: the core number | `msr[1176]` bits 20:19 and 17 clear, `msr[1167]` bit 15 = 0 | the same `msr[1176]`, `msr[1167]` bit 15 = 1, `msr[1182]` bits 4:3 = 0 (and `msr[1152]` bit 8 = 0 on 1.14) |
+| bit 17 = 1: as on Itanium 2 | `msr[1176]` bit 17 set, 20:19 clear (`0x20000`) | bits 17 and 20 set, 19 clear (`0x120000`); other bits as before |
+
+With bit 17 = 0, two single-core sockets that differ only in b19 get slices 0 and 2, not 0 and 1. What a real 9000 or 9100 part holds in bit 17, what the bit means, and what `SH2_PROCESSOR_TYPE` reads beside one are unknown; reads of `msr[1176]`, of the register and of `cr.lid` on an Altix 4700 would settle them.
+
+Itanium 2 is different: PAL_B 5.73 (`0xff848b22`, `0xff848b38`) and 2.25 (`0xff8e90f2`, `0xff8e9108`) set `r33` bits 3:1 to `msr[1559]` bits 21:19 (established). With the register reading 0, `cr.lid` bit 23 is then `msr[1559]` bit 20 and bit 24 is bit 19.
+
 ## Cores and threads
 
 | Fact | Grade and source |
@@ -324,7 +370,7 @@ With `psr.ac` clear, the Montecito PAL self-test requires no fault for an 8-byte
 | With threading on, a 2-core part reports 4 logical, 2 threads, 2 cores; off, 2, 1, 2 | inferred from the layout |
 | LOGICAL_TO_PHYSICAL returns -1 when `msr[1180]` bit 13 is clear and counts logical processors from [bits 17:14](#msr-1180-and-msr-1182-what-the-two-cores-of-a-socket-share); cores and threads per core come from `msr[1182]` and `msr[1164]`; two logical processors share a cache when 1180 bit 23 is set | established as code (`0xff969700`, `0xff968e40`, `0xff96cd40`), bit meanings inferred |
 | The PROM's per-thread interrupt address: SAL_A writes `cr.lid` = slice << 23 (`0xff674b80`); the slice comes from two bits of the processor id, swapped (`0xff6747e0`, SHub register `0x220110010` choosing bits 2:1 or 3:2) | established as code |
-| How sibling threads end up with distinct `id`/`eid` values | unknown; follow `msr[1176]` and `msr[763]` through PAL_A, or trace a boot |
+| PAL's hand-off `id`/`eid` separates siblings by [`r33` bit 3](#the-processor-id-in-r33), which SAL_A uses for the slice only when `SH2_PROCESSOR_TYPE` is not 0. How siblings end up distinct when it reads 0 | unknown; trace a threaded boot |
 | SAL reports one MADT local-SAPIC entry per CPU table entry, `id` = pid >> 8, `eid` = pid & 0xff; Linux brings up what is listed | established, [the OS hand-off tables](../../software/firmware/snprom/os-handoff-tables.md) |
 | The PROM counts slices with LOGICAL_TO_PHYSICAL and parks extra threads in light halt until woken by interrupt vector 0 | established, [SMP and timers](../../software/firmware/snprom/smp-and-timers.md) |
 | Linux groups CPUs from LOGICAL_TO_PHYSICAL and `SAL_PHYSICAL_ID_INFO`; threads are ordinary CPUs, and `CONFIG_SCHED_SMT` only informs the scheduler | established, `smpboot.c` |
@@ -349,7 +395,7 @@ The cpuinfo captures show both shapes. `256ia64-64n2s2c` (family 32, model 1, re
 |---|---|
 | register map | [CPUID](#cpuid), [MSRs in PAL_B](#model-specific-instructions-and-registers-in-pal_b-968), [MSR 690 and 1167](#msr-690-bit-48-and-msr-1167-the-indirect-read), [MSR 1166](#msr-1166-bit-0-a-hardware-semaphore), [MSRs 520 to 522](#msrs-520-to-522-and-the-word-0x108000000), [L3 lines](#the-l3-lines-pal_b-installs-before-memory), [MSR 1163](#msr-1163-a-free-running-count), [MSR 616](#msr-616-bit-31-the-two-threads-meet), [MSR 432](#msr-432-the-lock-between-the-two-threads), [MSR 1180 and 1182](#msr-1180-and-msr-1182-what-the-two-cores-of-a-socket-share), [MSR 684](#msr-684-bits-118-a-position-pal-steps-to-10) |
 | reset values | Unknown for the MSRs: see [unknown](#unknown-and-what-would-settle-it) |
-| bring-up sequence | [PAL procedures at boot](#which-pal-procedures-are-called-at-boot), [cores and threads](#cores-and-threads) |
+| bring-up sequence | [PAL procedures at boot](#which-pal-procedures-are-called-at-boot), [cores and threads](#cores-and-threads), [the processor id](#the-processor-id-in-r33) |
 | interrupts | Thread addressing under [cores and threads](#cores-and-threads); the rest is architectural (SDM vol 2) |
 | DMA and descriptor formats | Not applicable: the processor has no DMA engine and defines no descriptor format (RM 308065-001 describes none) |
 | byte order | Architectural, SDM volume 1; nothing model-specific found |
