@@ -5,8 +5,11 @@ Status: **first pass, not independently reviewed.** Read from the XT-HD 1.2 driv
 are `.text` offsets for the driver and virtual addresses for the library. Labels are **established** (read from the
 binary), **inferred** and **unknown**. A driver says what software expects, not what the board does.
 
-The IP27 and IP35 drivers are the same code when compared as decompiled C, except that the IP27 attach makes one extra
-hub device-flags call after mapping the window. Established. Addresses below are K35X.
+Addresses below are K35X. The IP27 build (K27X) has Hub code the IP35 build does not: after mapping the window, attach
+makes a hub device-flags call, and a routine (K27X 0x3ae0) that, for Hub revisions and tunables
+(`xthd_hub_io_crb_enable`, `xthd_hub_io_crb_cnt`) it selects, rewrites bits 7:4 of the 64-bit Hub register at
+`0x9200000001c003a8` (node number in bits 39:32). That is a host-side workaround, not a board register. Established from the two builds' imports and the IP27
+disassembly. The board accesses were read in K35X; the rest of K27X was not compared instruction by instruction.
 
 ## Identity
 
