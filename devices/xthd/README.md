@@ -101,13 +101,14 @@ describe under the name "XT-HD", is now [xt-digvid-startup.md](xt-digvid-startup
 
 ## 4. Hardware contract
 
-The board's front end is the XG widget. The boot PROM touches the registers below and no others to identify the board; all
-widget registers are offsets in the board's XIO widget window.
+The board's front end is the XG widget. The identification sequence below was traced in IP27 PROM 6.156 (PR) only; in it
+the PROM touches these registers and no others to identify the board. All widget registers are offsets in the board's XIO
+widget window.
 
 | Offset | Access | What the PROM does | Grade |
 |---|---|---|---|
 | `0x00` to `0x07` (identification, value word at `0x04`) | read | part `0xc102` (bits 27:12) selects the XG path; manufacturer `0x2aa` (bits 11:1) is the XG's | established (IS; the field layout is the common Crosstalk one) |
-| `0x24` (widget control) | read, then 32-bit write | clears bits 15:12 and 3:0, writes the widget's own number to 3:0 and 3 to 15:12 (the link credit field) | established (PR `0xc00000001fc42b80` to `0x1fc42ba0`) |
+| `0x24` (widget control) | read, then 32-bit write | clears bits 15:12 and 3:0, writes the widget's own number to 3:0 and 3 to 15:12 | established (PR `0xc00000001fc42b80` to `0x1fc42ba0`); inferred (that 15:12 is a link credit field, as in other widgets' control words) |
 | `0x64` (XG configuration) | 32-bit read | bits 2:0, the subsystem: 0 is a graphics pipe, 1 is XTHD, any other value prints `Note: Found gfx widget with unknown subsystem` and records nothing | established (PR `0xc00000001fc42ba8` to `0x1fc42bc0`; IS) |
 | `0x98` (one-wire port) | the PROM's one-wire reader | reads the identity text. The DM2 driver drives the same chip's one-wire control as a 32-bit register at `0x9c` ([DM2 GIF registers](../dm2/gif-registers.md)); `0x9c` is **inferred** to be the low word of this port | established (the address; PR `0xc00000001fc42bec` to `0x1fc42bfc`); inferred (`0x9c`) |
 
@@ -116,8 +117,13 @@ type `KLTYPE_XTHD` (`0x69`) with one `KLSTRUCT_XTHD` (31) component holding the 
 recorded even if the text cannot be read; its name is then empty. No XG reset, firmware load, DMA or interrupt step happens at
 this stage. The PROM's own `hinv` lists an XTHD board among the I/O boards (IS).
 
-To pass PROM discovery a model therefore needs: the identification word, a control register that accepts the write, subsystem 1
-at `0x64` and a one-wire part with `Name` and `Laser` fields. Nothing further is known to be needed by any held software.
+To pass PROM discovery a model therefore needs the identification word, a control register that accepts the write and
+subsystem 1 at `0x64`. The PROM parses `Name` and `Laser` from the one-wire part, and records the board without them.
+
+The IP35 PROM 6.210 also stores the control word, `0x0f003200` ORed with the link number, to `+0x800024` of each widget
+behind a crossbar of part `0xd100` (`ip35-prom-6.210` `0x1fc4d2f0`, [DM3 firmware loading](../dm3/firmware-load.md#the-proms-early-store-to-offset-0x800024)).
+The routine is **established** from the image; that it reaches this board is **inferred**. On this board the offset is
+pipe 0's raster word, written before the GIF is loaded, and what the board does with it is **unknown**.
 
 | Item | State | Grade |
 |---|---|---|
@@ -199,7 +205,7 @@ kernel's graphics driver does with the board, and the inventory type name.
 Hardware-only:
 
 1. The widget revision number.
-2. What bits 31:3 of the XG configuration word read on this board.
+2. What bits 31:8 of the XG configuration word read on this board.
 3. The board's one-wire text beyond the field names the PROM parses.
 
 The driver and library pages were added after that read and have not been cold read. The slot rules wait on a hardware guide;

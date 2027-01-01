@@ -1,7 +1,7 @@
 // @generated from devices/xthd/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 1d28f751d1d1ab56d912732c6eea95797eed9ad3e7e593b33abe743cd1c38b3d
+// input sha256 2407867add1f724cba0f472234cd6a1eefda133de00a327e165ffa625118e253
 // SGI HD I/O board (XT-HDIO) XIO video board: widget window, XG block, FPGA load, GIF register file and FPGA registers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -95,19 +95,9 @@ pub mod widget_control {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod const_bit13 { // bits 13:13, unknown
-        pub const SHIFT: u32 = 13;
-        pub const MASK: u32 = 0x1;
-        pub const fn get(v: u32) -> u32 {
-            (v >> SHIFT) & MASK
-        }
-        pub const fn set(v: u32, x: u32) -> u32 {
-            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
-        }
-    }
-    pub mod const_bit12 { // bits 12:12, unknown
+    pub mod link_credit { // bits 15:12, inferred
         pub const SHIFT: u32 = 12;
-        pub const MASK: u32 = 0x1;
+        pub const MASK: u32 = 0xf;
         pub const fn get(v: u32) -> u32 {
             (v >> SHIFT) & MASK
         }
@@ -933,13 +923,13 @@ pub mod gif_prog_control {
         }
     }
 }
-/// DMA control of pipe 0; pipe 1 follows 0x18 higher. Driver shadow plus slot valid, abort and interrupt enable bits. Initial shadows are 0xea040 (pipe 0 (established)
+/// DMA control of pipe 0; pipe 1 follows 0x18 higher. Driver shadow plus slot valid, abort and field-event bits. Initial shadows are 0xea040 (pipe 0) and (established)
 pub mod pipe_dma_control {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x800014;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 24;
-    pub mod int_enable { // bits 16:16, established
+    pub mod field_events { // bits 16:16, inferred
         pub const SHIFT: u32 = 16;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -1751,6 +1741,31 @@ pub mod hint_addr {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x80380c;
 }
+/// Packer configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x800. Bytes are stored after bit 7 of 0x800804 reads 1. The load (inferred)
+pub mod pack_byte_port {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0x880804;
+}
+/// Unpacker configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x1000. Bytes are stored after bit 7 of 0x801004 reads 1. The l (inferred)
+pub mod unpack_byte_port {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0x881004;
+}
+/// Video input formatter configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x1800. Bytes are stored after bit 7 of 0x801804 r (inferred)
+pub mod vif_byte_port {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0x881804;
+}
+/// Output controller configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x2000. Bytes are stored after bit 7 of 0x802004 reads (inferred)
+pub mod hdoc_byte_port {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0x882004;
+}
+/// Daughtercard bridge FPGA configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x3800. Bytes are stored after bit 7 of 0x80380 (inferred)
+pub mod bridge_byte_port {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0x883804;
+}
 
 #[cfg(test)]
 mod tests {
@@ -1759,8 +1774,7 @@ mod tests {
     #[test]
     fn widget_control_3200() {
         assert_eq!(widget_control::const_bit9::get(0x3200), 1);
-        assert_eq!(widget_control::const_bit12::get(0x3200), 1);
-        assert_eq!(widget_control::const_bit13::get(0x3200), 1);
+        assert_eq!(widget_control::link_credit::get(0x3200), 3);
         assert_eq!(widget_control::xg_error_int_enable::get(0x3200), 0);
     }
 }

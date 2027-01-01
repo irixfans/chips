@@ -22,7 +22,7 @@ and `0x880004` for the FPGAs behind it. Established.
 | Order | Image | Select in `0x80000c` |
 |---|---|---|
 | 1 | `gif_1.xla` | none, serial through `0x120000` |
-| 2 | reset ioctl (argument 3) | |
+| 2 | reset ioctl (argument 3): XG and map RAM reset, no GIF initialisation | |
 | 3 | `hint_1`, only with a genlock daughtercard | 0x40 |
 | 4 | `hdoc_1.xla` | 0x08 |
 | 5 | `oxcc_2` | 0x20 |
@@ -30,17 +30,37 @@ and `0x880004` for the FPGAs behind it. Established.
 | 7 | `vif_1.xla` | 0x04 |
 | 8 | the packer image of the default packing | 0x01 |
 | 9 | `ixcc_2` | 0x10 |
-| 10 | reset ioctl (argument 4), packer and unpacker words, open the two pipe nodes | |
+| 10 | reset ioctl (argument 4): GIF initialisation with the `0x800004` store, no widget reset; then packer and unpacker words, open the two pipe nodes | |
 
-The order is at L 0x53e34c0. Established. Changing the pixel packing or colour conversion loads the matching
+The order is at L 0x53e34c0. Established. The FPGAs have to stay configured across the widget reset of step 2: the GIF
+is loaded before it and step 10 requires GIF DONE (**inferred**). Changing the pixel packing or colour conversion loads the matching
 `packer_*`, `unpacker_*`, `ixcc_N` and `oxcc_N` image.
 
 GIF bytes: drive the programming pin through bits 9:8 of `0x120000`, require DONE (bit 0) clear, wait for INIT (bit 1),
 then clock each byte with eight pairs of stores, the byte unshifted in bits 7:0, `byte | 0x200` then `byte | 0x300`; DONE must rise within ten further clock pairs (L 0x53f0ef0). The
 kernel's byte ioctl does the same eight pairs. For the others: select, pulse bit 7, require DONE clear, poll INIT, write
-each byte (the colour converters as one blind store to `0x800004` plus a port offset, the rest after polling bit 7 of
-that port, to `0x880004` plus the offset), then require DONE (L 0x53f1720, 0x53f1bcc, 0x53f1eec). The library's bus
+each byte, then require DONE (L 0x53f1720, 0x53f1bcc, 0x53f1eec). The library's bus
 delay is repeated stores of 0 to `0x6c`. Established.
+
+### Byte ports, ready and done
+
+| FPGA | Select | Block offset | Byte stored to | Polled before each byte |
+|---|---|---|---|---|
+| packer | 0x01 | 0x0800 | `0x880804` | `0x800804` bit 7 |
+| unpacker | 0x02 | 0x1000 | `0x881004` | `0x801004` bit 7 |
+| `vif_1` | 0x04 | 0x1800 | `0x881804` | `0x801804` bit 7 |
+| `hdoc_1` | 0x08 | 0x2000 | `0x882004` | `0x802004` bit 7 |
+| `ixcc_2` | 0x10 | 0x2800 | `0x802804` | nothing |
+| `oxcc_2` | 0x20 | 0x3000 | `0x803004` | nothing |
+| `hint_1` | 0x40 | 0x3800 | `0x883804` | `0x803804` bit 7 |
+
+For the five handshaked FPGAs the loader polls bit 7 at `0x800004` plus the block offset and then stores the byte to
+`0x880004` plus the same offset; a colour converter byte is one store to `0x800004` plus the offset, with no poll
+(**established**, L). The offsets, and that ready reads 1, are **inferred** from the DM3, whose loader has the same
+selects and DONE and INIT bits ([DM3 firmware loading](../dm3/firmware-load.md)).
+
+DONE reads 1 once an FPGA is loaded (**established** as what the loader requires). INIT reading 1 when the FPGA is ready
+for data is **inferred**: the loader waits for it, and the DM3's loader waits for 1.
 
 ## GIF initialisation (kernel)
 

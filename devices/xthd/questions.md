@@ -37,7 +37,15 @@ Open after the driver read:
 | 18 | Reset values of every register | read before firmware on a board | missing capture |
 | 19 | The library's colour-converter, lookup-table, timing and genlock arithmetic | read `XTHD.so` | held, not read |
 | 20 | The widget revision number | read the widget identification register on a board | missing capture |
-| 21 | What bits 31:3 of the XG configuration word read, and what widget status bit 5 encodes | read both on a board in a known slot | missing capture |
+| 21 | What bits 31:8 of the XG configuration word read, and what widget status bit 5 encodes | read both on a board in a known slot | missing capture |
 | 22 | What the constant bits of widget control (`0x3200`), of the DMA control shadows and of raster word bits 24 and 26 do | read the library's raster set-up for bits 24 and 26; the rest needs a board or the GIF configuration | held, not read |
 | 23 | The parts behind the daughtercard's indirect registers | read `XTHD.so`'s genlock routines against the parts' data sheets | held, not read |
 | 24 | Whether the GIF start and ring-pointer words reset state in the board | loopback transfers on a board with and without the store | missing capture |
+| 25 | How the board steps from line to line: the stride, and the direction under DMA control bit 12 (vertical flip) and bit 9 (interleaved) | loopback transfers of a numbered-line pattern; or read the library's raster set-up | held, not read |
+| 26 | The one-wire part's family and memory layout, and how the `HDTV_GENLOCK` part is presented | read the kernel's one-wire routines and the library's NIC parsing; a read of the part on a board | held, not read |
+| 27 | How DONE and INIT behave, and what the programming pulses do; the stores that drive the GIF's programming pin | read the loaders in `XTHD.so`, with the [DM3's sequence](../dm3/firmware-load.md) as the comparison; capture the port during a load | held, not read |
+| 28 | The rate of the time counter at `0x80006c` and what it reads back | read the driver's time synchronisation and the ring's use of word 0 | held, not read |
+| 29 | The GIF identity's version byte | a read on a board, or decode `gif_1.xla` | missing capture |
+| 30 | Which slot the board takes first, and whether it clears valid bits itself | loopback transfers with the ring captured | missing capture |
+| 31 | When the board sends a pipe's interrupt, as distinct from when it writes the ring entry | a capture of both during a transfer | missing capture |
+| 32 | What an access to the GIF window does before the GIF is loaded, the IP35 PROM's store to `0x800024` included | accesses on a board before the load | missing capture |

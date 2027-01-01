@@ -47,7 +47,7 @@ XG handler recorded an error it leaves both the abort and the video enable alone
 | 4 | abort |
 | 9, 10 | set from the raster configuration: interleaved frames; repeat-one-field mode |
 | 12 | set from the raster block's flip flag (**inferred**) |
-| 16 | post field events |
+| 16 | set on every arming store; the driver posts field events only when it is set. Whether it tests its shadow or reads the register back is not recorded (**unknown**), and so is what the board does with the bit |
 
 Pipe 0 starts from `0xea040`, pipe 1 from `0xa040`.
 

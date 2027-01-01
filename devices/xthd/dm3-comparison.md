@@ -55,7 +55,7 @@ Same ring size, entry size, word 0, valid bit, field-interrupt bit 7, done bits 
 | Block | XT-HD against DM3 |
 |---|---|
 | packer `0x800804`-`0x800854`, unpacker `0x801004`-`0x80104c` | same offsets; values not compared |
-| video input `0x801804`, `0x80180c`, `0x80182c` | same offsets; DM3's active-line registers `0x801884`-`0x801894` are never written |
+| video input `0x801804`, `0x80180c`, `0x80182c` | same offsets; DM3's active-line registers `0x801884`-`0x801894` are never written by the XT-HD library |
 | video output `0x802004`-`0x802074` | same offsets and roles; other constants (for example width + 59 and `0x3b000` at `0x80201c`) |
 | video output `0x80207c`, `0x802084` | written by the XT-HD library; the DM3 library does not write them |
 | colour converters `0x802804`, `0x803004` | four words each, in the layout DM3's diagnostic images use, not the DM3 library's |

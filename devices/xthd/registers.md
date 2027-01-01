@@ -1,7 +1,7 @@
 <!-- generated from devices/xthd/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 1d28f751d1d1ab56d912732c6eea95797eed9ad3e7e593b33abe743cd1c38b3d -->
+<!-- input sha256 2407867add1f724cba0f472234cd6a1eefda133de00a327e165ffa625118e253 -->
 
 # SGI HD I/O board (XT-HDIO) XIO video board: widget window, XG block, FPGA load, GIF register file and FPGA registers
 
@@ -77,6 +77,11 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `oxcc_lut_data` | 0x80301c | rw | 32 |  |  | unknown | established | shipped kernel driver and video library readings; L 0x53edaf0 |
 | `hint_data` | 0x803804 | rw | 32 |  |  | unknown | established | shipped kernel driver and video library readings; L 0x53ef840 and 0x53ef8e0 |
 | `hint_addr` | 0x80380c | w | 32 |  |  | unknown | established | shipped kernel driver and video library readings; L 0x53ef840 and 0x53ef8e0 |
+| `pack_byte_port` | 0x880804 | w | 32 |  |  | unknown | inferred | shipped kernel driver and video library readings; DM3 firmware loading |
+| `unpack_byte_port` | 0x881004 | w | 32 |  |  | unknown | inferred | shipped kernel driver and video library readings; DM3 firmware loading |
+| `vif_byte_port` | 0x881804 | w | 32 |  |  | unknown | inferred | shipped kernel driver and video library readings; DM3 firmware loading |
+| `hdoc_byte_port` | 0x882004 | w | 32 |  |  | unknown | inferred | shipped kernel driver and video library readings; DM3 firmware loading |
+| `bridge_byte_port` | 0x883804 | w | 32 |  |  | unknown | inferred | shipped kernel driver and video library readings; DM3 firmware loading |
 
 ### Register `widget_status`
 
@@ -94,8 +99,7 @@ Widget control. XG initialisation stores the board's widget number, the interrup
 |---|---|---|---|---|---|
 | 25:22 | `int_target` | inferred |  | shipped kernel driver and video library readings; K35X .text 0x3a84 |  |
 | 17 | `xg_error_int_enable` | established |  | shipped kernel driver and video library readings; K35X .text 0x3a84 |  |
-| 13 | `const_bit13` | unknown |  | shipped kernel driver and video library readings; K35X .text 0x3a84 |  |
-| 12 | `const_bit12` | unknown |  | shipped kernel driver and video library readings; K35X .text 0x3a84 |  |
+| 15:12 | `link_credit` | inferred |  | shipped kernel driver and video library readings; K35X .text 0x3a84 | the boot PROM writes 3 here and the driver constant holds the same 3; the name is that of the field in other widgets' control words |
 | 9 | `const_bit9` | unknown |  | shipped kernel driver and video library readings; K35X .text 0x3a84 |  |
 | 3:0 | `widget_number` | inferred |  | shipped kernel driver and video library readings; K35X .text 0x3a84 |  |
 
@@ -261,13 +265,13 @@ Selects one FPGA behind the GIF and strobes its programming pin.
 
 ### Register `pipe_dma_control`
 
-DMA control of pipe 0; pipe 1 follows 0x18 higher. Driver shadow plus slot valid, abort and interrupt enable bits. Initial shadows are 0xea040 (pipe 0) and 0xa040 (pipe 1). Bits 10, 9 and 12 follow the raster configuration.
+DMA control of pipe 0; pipe 1 follows 0x18 higher. Driver shadow plus slot valid, abort and field-event bits. Initial shadows are 0xea040 (pipe 0) and 0xa040 (pipe 1). Bits 10, 9 and 12 follow the raster configuration.
 
 Array of 2 registers, stride 24.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 16 | `int_enable` | established |  | shipped kernel driver and video library readings; K35X .text 0xa03c; HT |  |
+| 16 | `field_events` | inferred |  | shipped kernel driver and video library readings; K35X .text 0xa03c; HT | set on every arming store, and the driver posts field events only when it is set; what the board does with it is unknown |
 | 12 | `cfg_bit12` | inferred |  | shipped kernel driver and video library readings; K35X .text 0xa03c; HT | taken from the raster block's flip flag |
 | 10 | `cfg_bit10` | established |  | shipped kernel driver and video library readings; K35X .text 0xa03c; HT | set for the repeat-one-field mode |
 | 9 | `cfg_bit9` | established |  | shipped kernel driver and video library readings; K35X .text 0xa03c; HT | set when the raster block's interleaved-frames halfword is non-zero |
@@ -575,6 +579,26 @@ Data of the indirect register file on the genlock daughtercard; 8 bits are used,
 
 Index of the indirect register file, stored before each data access.
 
+### Register `pack_byte_port`
+
+Packer configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x800. Bytes are stored after bit 7 of 0x800804 reads 1. The load is the video library's; the offset and the ready level are taken from the DM3.
+
+### Register `unpack_byte_port`
+
+Unpacker configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x1000. Bytes are stored after bit 7 of 0x801004 reads 1. The load is the video library's; the offset and the ready level are taken from the DM3.
+
+### Register `vif_byte_port`
+
+Video input formatter configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x1800. Bytes are stored after bit 7 of 0x801804 reads 1. The load is the video library's; the offset and the ready level are taken from the DM3.
+
+### Register `hdoc_byte_port`
+
+Output controller configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x2000. Bytes are stored after bit 7 of 0x802004 reads 1. The load is the video library's; the offset and the ready level are taken from the DM3.
+
+### Register `bridge_byte_port`
+
+Daughtercard bridge FPGA configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x3800. Bytes are stored after bit 7 of 0x803804 reads 1. The load is the video library's; the offset and the ready level are taken from the DM3.
+
 ## Enums
 
 ### Enum `fpga_select`
@@ -597,4 +621,4 @@ A vector is a value recorded from a source. An example only shows the layout.
 
 | Target | Value | Kind | Decoded |
 |---|---|---|---|
-| `widget_control` | 0x3200 | vector | const_bit9=1, const_bit12=1, const_bit13=1, xg_error_int_enable=0 |
+| `widget_control` | 0x3200 | vector | const_bit9=1, link_credit=3, xg_error_int_enable=0 |

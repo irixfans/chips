@@ -2,7 +2,7 @@
 <!-- generated from devices/xthd/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 1d28f751d1d1ab56d912732c6eea95797eed9ad3e7e593b33abe743cd1c38b3d -->
+<!-- input sha256 2407867add1f724cba0f472234cd6a1eefda133de00a327e165ffa625118e253 -->
 <genxml unit="xthd" prefix="XTHD" title="SGI HD I/O board (XT-HDIO) XIO video board: widget window, XG block, FPGA load, GIF register file and FPGA registers" from="shipped kernel driver and video library readings">
   <doc>Register contract of the HD I/O board's 16 MiB widget window, as the shipped kernel driver (the XT-HD 1.2 build for the Origin 3000 family), the user-space video library module and the board's diagnostic use it. Every offset is a byte offset from the window base and every register is a 32-bit word. Grades follow the contract pages: established means the access was read in full from a shipped binary, inferred means the item is reasoned from names or shape, unknown means nothing shipped settles it. Where a position or formula is established and only the role is inferred, the item is graded established and its doc says what is inferred. The GIF register file (window base plus 0x800000) is a file of 64-bit slots at an 8-byte stride. Software only ever reaches the low 32-bit word of a slot, at slot base plus 4. No reset value of any register is known.</doc>
   <enum name="fpga_select">
@@ -22,14 +22,12 @@
     <doc>Widget control. XG initialisation stores the board's widget number, the interrupt target widget and the constant 0x3200; graphics initialisation then ORs bit 17, the XG error interrupt enable. The error handler re-runs XG initialisation and sets bit 17 again; detach clears it.</doc>
     <field name="int_target" start="22" size="4" type="uint" grade="inferred"/>
     <field name="xg_error_int_enable" start="17" size="1" type="uint" grade="established"/>
-    <field name="const_bit13" start="13" size="1" type="uint" grade="unknown"/>
-    <field name="const_bit12" start="12" size="1" type="uint" grade="unknown"/>
+    <field name="link_credit" start="12" size="4" type="uint" grade="inferred"/>
     <field name="const_bit9" start="9" size="1" type="uint" grade="unknown"/>
     <field name="widget_number" start="0" size="4" type="uint" grade="inferred"/>
     <test value="0x3200" kind="vector">
       <expect field="const_bit9" value="1"/>
-      <expect field="const_bit12" value="1"/>
-      <expect field="const_bit13" value="1"/>
+      <expect field="link_credit" value="3"/>
       <expect field="xg_error_int_enable" value="0"/>
     </test>
   </struct>
@@ -146,8 +144,8 @@
     <field name="fpga_select" start="0" size="7" type="uint" grade="established"/>
   </struct>
   <struct name="PIPE_DMA_CONTROL" size="4" grade="established" from="shipped kernel driver and video library readings; K35X .text 0xa03c; HT" register="yes" offset="0x800014" access="rw" count="2" stride="24" reset="unknown">
-    <doc>DMA control of pipe 0; pipe 1 follows 0x18 higher. Driver shadow plus slot valid, abort and interrupt enable bits. Initial shadows are 0xea040 (pipe 0) and 0xa040 (pipe 1). Bits 10, 9 and 12 follow the raster configuration.</doc>
-    <field name="int_enable" start="16" size="1" type="uint" grade="established"/>
+    <doc>DMA control of pipe 0; pipe 1 follows 0x18 higher. Driver shadow plus slot valid, abort and field-event bits. Initial shadows are 0xea040 (pipe 0) and 0xa040 (pipe 1). Bits 10, 9 and 12 follow the raster configuration.</doc>
+    <field name="field_events" start="16" size="1" type="uint" grade="inferred"/>
     <field name="cfg_bit12" start="12" size="1" type="uint" grade="inferred"/>
     <field name="cfg_bit10" start="10" size="1" type="uint" grade="established"/>
     <field name="cfg_bit9" start="9" size="1" type="uint" grade="established"/>
@@ -340,5 +338,20 @@
   </struct>
   <struct name="HINT_ADDR" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53ef840 and 0x53ef8e0" register="yes" offset="0x80380c" access="w" reset="unknown">
     <doc>Index of the indirect register file, stored before each data access.</doc>
+  </struct>
+  <struct name="PACK_BYTE_PORT" size="4" grade="inferred" from="shipped kernel driver and video library readings; DM3 firmware loading" register="yes" offset="0x880804" access="w" reset="unknown">
+    <doc>Packer configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x800. Bytes are stored after bit 7 of 0x800804 reads 1. The load is the video library's; the offset and the ready level are taken from the DM3.</doc>
+  </struct>
+  <struct name="UNPACK_BYTE_PORT" size="4" grade="inferred" from="shipped kernel driver and video library readings; DM3 firmware loading" register="yes" offset="0x881004" access="w" reset="unknown">
+    <doc>Unpacker configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x1000. Bytes are stored after bit 7 of 0x801004 reads 1. The load is the video library's; the offset and the ready level are taken from the DM3.</doc>
+  </struct>
+  <struct name="VIF_BYTE_PORT" size="4" grade="inferred" from="shipped kernel driver and video library readings; DM3 firmware loading" register="yes" offset="0x881804" access="w" reset="unknown">
+    <doc>Video input formatter configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x1800. Bytes are stored after bit 7 of 0x801804 reads 1. The load is the video library's; the offset and the ready level are taken from the DM3.</doc>
+  </struct>
+  <struct name="HDOC_BYTE_PORT" size="4" grade="inferred" from="shipped kernel driver and video library readings; DM3 firmware loading" register="yes" offset="0x882004" access="w" reset="unknown">
+    <doc>Output controller configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x2000. Bytes are stored after bit 7 of 0x802004 reads 1. The load is the video library's; the offset and the ready level are taken from the DM3.</doc>
+  </struct>
+  <struct name="BRIDGE_BYTE_PORT" size="4" grade="inferred" from="shipped kernel driver and video library readings; DM3 firmware loading" register="yes" offset="0x883804" access="w" reset="unknown">
+    <doc>Daughtercard bridge FPGA configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x3800. Bytes are stored after bit 7 of 0x803804 reads 1. The load is the video library's; the offset and the ready level are taken from the DM3.</doc>
   </struct>
 </genxml>

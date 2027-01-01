@@ -36,8 +36,8 @@ width = 32
 grade = "established"
 doc = "Widget control. XG initialisation stores the board's widget number, the interrupt target widget and the constant 0x3200; graphics initialisation then ORs bit 17, the XG error interrupt enable. The error handler re-runs XG initialisation and sets bit 17 again; detach clears it."
 from = "shipped kernel driver and video library readings; K35X .text 0x3a84"
-fields = { widget_number = { bits = [3, 0], grade = "inferred" }, const_bit9 = { bits = [9, 9], grade = "unknown" }, const_bit12 = { bits = [12, 12], grade = "unknown" }, const_bit13 = { bits = [13, 13], grade = "unknown" }, xg_error_int_enable = { bits = [17, 17], grade = "established" }, int_target = { bits = [25, 22], grade = "inferred" } }
-tests = [{ value = 0x3200, kind = "vector", expect = { const_bit9 = 1, const_bit12 = 1, const_bit13 = 1, xg_error_int_enable = 0 } }]
+fields = { widget_number = { bits = [3, 0], grade = "inferred" }, const_bit9 = { bits = [9, 9], grade = "unknown" }, link_credit = { bits = [15, 12], grade = "inferred", doc = "the boot PROM writes 3 here and the driver constant holds the same 3; the name is that of the field in other widgets' control words" }, xg_error_int_enable = { bits = [17, 17], grade = "established" }, int_target = { bits = [25, 22], grade = "inferred" } }
+tests = [{ value = 0x3200, kind = "vector", expect = { const_bit9 = 1, link_credit = 3, xg_error_int_enable = 0 } }]
 
 [registers.xg_req_timeout]
 offset = 0x2c
@@ -158,6 +158,48 @@ doc = "Selects one FPGA behind the GIF and strobes its programming pin."
 from = "shipped kernel driver and video library readings; L 0x53f1720"
 fields = { fpga_select = { bits = [6, 0], grade = "established" }, prog_strobe = { bits = [7, 7], grade = "established" } }
 
+# Byte ports of the handshaked FPGA loads; the colour converters take bytes at 0x800004 plus their offset
+
+[registers.pack_byte_port]
+offset = 0x880804
+access = "w"
+width = 32
+grade = "inferred"
+doc = "Packer configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x800. Bytes are stored after bit 7 of 0x800804 reads 1. The load is the video library's; the offset and the ready level are taken from the DM3."
+from = "shipped kernel driver and video library readings; DM3 firmware loading"
+
+[registers.unpack_byte_port]
+offset = 0x881004
+access = "w"
+width = 32
+grade = "inferred"
+doc = "Unpacker configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x1000. Bytes are stored after bit 7 of 0x801004 reads 1. The load is the video library's; the offset and the ready level are taken from the DM3."
+from = "shipped kernel driver and video library readings; DM3 firmware loading"
+
+[registers.vif_byte_port]
+offset = 0x881804
+access = "w"
+width = 32
+grade = "inferred"
+doc = "Video input formatter configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x1800. Bytes are stored after bit 7 of 0x801804 reads 1. The load is the video library's; the offset and the ready level are taken from the DM3."
+from = "shipped kernel driver and video library readings; DM3 firmware loading"
+
+[registers.hdoc_byte_port]
+offset = 0x882004
+access = "w"
+width = 32
+grade = "inferred"
+doc = "Output controller configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x2000. Bytes are stored after bit 7 of 0x802004 reads 1. The load is the video library's; the offset and the ready level are taken from the DM3."
+from = "shipped kernel driver and video library readings; DM3 firmware loading"
+
+[registers.bridge_byte_port]
+offset = 0x883804
+access = "w"
+width = 32
+grade = "inferred"
+doc = "Daughtercard bridge FPGA configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x3800. Bytes are stored after bit 7 of 0x803804 reads 1. The load is the video library's; the offset and the ready level are taken from the DM3."
+from = "shipped kernel driver and video library readings; DM3 firmware loading"
+
 # GIF DMA block: pipe 0 is the output pipe, pipe 1 the input pipe
 
 [registers.pipe_dma_control]
@@ -167,9 +209,9 @@ width = 32
 count = 2
 stride = 24
 grade = "established"
-doc = "DMA control of pipe 0; pipe 1 follows 0x18 higher. Driver shadow plus slot valid, abort and interrupt enable bits. Initial shadows are 0xea040 (pipe 0) and 0xa040 (pipe 1). Bits 10, 9 and 12 follow the raster configuration."
+doc = "DMA control of pipe 0; pipe 1 follows 0x18 higher. Driver shadow plus slot valid, abort and field-event bits. Initial shadows are 0xea040 (pipe 0) and 0xa040 (pipe 1). Bits 10, 9 and 12 follow the raster configuration."
 from = "shipped kernel driver and video library readings; K35X .text 0xa03c; HT"
-fields = { slot_valid = { bits = [3, 0], grade = "established" }, abort = { bits = [4, 4], grade = "established" }, cfg_bit9 = { bits = [9, 9], grade = "established", doc = "set when the raster block's interleaved-frames halfword is non-zero" }, cfg_bit10 = { bits = [10, 10], grade = "established", doc = "set for the repeat-one-field mode" }, cfg_bit12 = { bits = [12, 12], grade = "inferred", doc = "taken from the raster block's flip flag" }, int_enable = { bits = [16, 16], grade = "established" } }
+fields = { slot_valid = { bits = [3, 0], grade = "established" }, abort = { bits = [4, 4], grade = "established" }, cfg_bit9 = { bits = [9, 9], grade = "established", doc = "set when the raster block's interleaved-frames halfword is non-zero" }, cfg_bit10 = { bits = [10, 10], grade = "established", doc = "set for the repeat-one-field mode" }, cfg_bit12 = { bits = [12, 12], grade = "inferred", doc = "taken from the raster block's flip flag" }, field_events = { bits = [16, 16], grade = "inferred", doc = "set on every arming store, and the driver posts field events only when it is set; what the board does with it is unknown" } }
 
 [registers.pipe_start_addr]
 offset = 0x80001c

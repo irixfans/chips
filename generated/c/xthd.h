@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 1d28f751d1d1ab56d912732c6eea95797eed9ad3e7e593b33abe743cd1c38b3d */
+/* input sha256 2407867add1f724cba0f472234cd6a1eefda133de00a327e165ffa625118e253 */
 /* SGI HD I/O board (XT-HDIO) XIO video board: widget window, XG block, FPGA
  * load, GIF register file and FPGA registers */
 #ifndef XTHD_GEN_H
@@ -48,12 +48,9 @@
 #define XTHD_WIDGET_CONTROL_XG_ERROR_INT_ENABLE_SHIFT 17 /* established */
 #define XTHD_WIDGET_CONTROL_XG_ERROR_INT_ENABLE_MASK 0x1u
 #define XTHD_WIDGET_CONTROL_XG_ERROR_INT_ENABLE_INPLACE (XTHD_WIDGET_CONTROL_XG_ERROR_INT_ENABLE_MASK << XTHD_WIDGET_CONTROL_XG_ERROR_INT_ENABLE_SHIFT)
-#define XTHD_WIDGET_CONTROL_CONST_BIT13_SHIFT        13 /* unknown */
-#define XTHD_WIDGET_CONTROL_CONST_BIT13_MASK         0x1u
-#define XTHD_WIDGET_CONTROL_CONST_BIT13_INPLACE (XTHD_WIDGET_CONTROL_CONST_BIT13_MASK << XTHD_WIDGET_CONTROL_CONST_BIT13_SHIFT)
-#define XTHD_WIDGET_CONTROL_CONST_BIT12_SHIFT        12 /* unknown */
-#define XTHD_WIDGET_CONTROL_CONST_BIT12_MASK         0x1u
-#define XTHD_WIDGET_CONTROL_CONST_BIT12_INPLACE (XTHD_WIDGET_CONTROL_CONST_BIT12_MASK << XTHD_WIDGET_CONTROL_CONST_BIT12_SHIFT)
+#define XTHD_WIDGET_CONTROL_LINK_CREDIT_SHIFT        12 /* inferred */
+#define XTHD_WIDGET_CONTROL_LINK_CREDIT_MASK         0xfu
+#define XTHD_WIDGET_CONTROL_LINK_CREDIT_INPLACE (XTHD_WIDGET_CONTROL_LINK_CREDIT_MASK << XTHD_WIDGET_CONTROL_LINK_CREDIT_SHIFT)
 #define XTHD_WIDGET_CONTROL_CONST_BIT9_SHIFT         9 /* unknown */
 #define XTHD_WIDGET_CONTROL_CONST_BIT9_MASK          0x1u
 #define XTHD_WIDGET_CONTROL_CONST_BIT9_INPLACE (XTHD_WIDGET_CONTROL_CONST_BIT9_MASK << XTHD_WIDGET_CONTROL_CONST_BIT9_SHIFT)
@@ -403,17 +400,17 @@
 
 /*
  * DMA control of pipe 0; pipe 1 follows 0x18 higher. Driver shadow plus slot
- * valid, abort and interrupt enable bits. Initial shadows are 0xea040 (pipe 0)
- * and 0xa040 (pipe 1). Bits 10, 9 and 12 follow the raster configuration.
+ * valid, abort and field-event bits. Initial shadows are 0xea040 (pipe 0) and
+ * 0xa040 (pipe 1). Bits 10, 9 and 12 follow the raster configuration.
  */
 /* pipe_dma_control: rw32, reset unknown; shipped kernel driver and video
  * library readings; K35X .text 0xa03c; HT */
 #define XTHD_PIPE_DMA_CONTROL_OFFSET                 0x800014u /* established */
 #define XTHD_PIPE_DMA_CONTROL_COUNT                  2
 #define XTHD_PIPE_DMA_CONTROL_STRIDE                 24
-#define XTHD_PIPE_DMA_CONTROL_INT_ENABLE_SHIFT       16 /* established */
-#define XTHD_PIPE_DMA_CONTROL_INT_ENABLE_MASK        0x1u
-#define XTHD_PIPE_DMA_CONTROL_INT_ENABLE_INPLACE (XTHD_PIPE_DMA_CONTROL_INT_ENABLE_MASK << XTHD_PIPE_DMA_CONTROL_INT_ENABLE_SHIFT)
+#define XTHD_PIPE_DMA_CONTROL_FIELD_EVENTS_SHIFT     16 /* inferred */
+#define XTHD_PIPE_DMA_CONTROL_FIELD_EVENTS_MASK      0x1u
+#define XTHD_PIPE_DMA_CONTROL_FIELD_EVENTS_INPLACE (XTHD_PIPE_DMA_CONTROL_FIELD_EVENTS_MASK << XTHD_PIPE_DMA_CONTROL_FIELD_EVENTS_SHIFT)
 #define XTHD_PIPE_DMA_CONTROL_CFG_BIT12_SHIFT        12 /* inferred */
 #define XTHD_PIPE_DMA_CONTROL_CFG_BIT12_MASK         0x1u
 #define XTHD_PIPE_DMA_CONTROL_CFG_BIT12_INPLACE (XTHD_PIPE_DMA_CONTROL_CFG_BIT12_MASK << XTHD_PIPE_DMA_CONTROL_CFG_BIT12_SHIFT)
@@ -917,5 +914,54 @@
 /* hint_addr: w32, reset unknown; shipped kernel driver and video library
  * readings; L 0x53ef840 and 0x53ef8e0 */
 #define XTHD_HINT_ADDR_OFFSET                        0x80380cu /* established */
+
+/*
+ * Packer configuration byte port, 0x880004 plus the base of the FPGA's register
+ * block, 0x800. Bytes are stored after bit 7 of 0x800804 reads 1. The load is
+ * the video library's; the offset and the ready level are taken from the DM3.
+ */
+/* pack_byte_port: w32, reset unknown; shipped kernel driver and video library
+ * readings; DM3 firmware loading */
+#define XTHD_PACK_BYTE_PORT_OFFSET                   0x880804u /* inferred */
+
+/*
+ * Unpacker configuration byte port, 0x880004 plus the base of the FPGA's
+ * register block, 0x1000. Bytes are stored after bit 7 of 0x801004 reads 1. The
+ * load is the video library's; the offset and the ready level are taken from
+ * the DM3.
+ */
+/* unpack_byte_port: w32, reset unknown; shipped kernel driver and video library
+ * readings; DM3 firmware loading */
+#define XTHD_UNPACK_BYTE_PORT_OFFSET                 0x881004u /* inferred */
+
+/*
+ * Video input formatter configuration byte port, 0x880004 plus the base of the
+ * FPGA's register block, 0x1800. Bytes are stored after bit 7 of 0x801804 reads
+ * 1. The load is the video library's; the offset and the ready level are taken
+ * from the DM3.
+ */
+/* vif_byte_port: w32, reset unknown; shipped kernel driver and video library
+ * readings; DM3 firmware loading */
+#define XTHD_VIF_BYTE_PORT_OFFSET                    0x881804u /* inferred */
+
+/*
+ * Output controller configuration byte port, 0x880004 plus the base of the
+ * FPGA's register block, 0x2000. Bytes are stored after bit 7 of 0x802004 reads
+ * 1. The load is the video library's; the offset and the ready level are taken
+ * from the DM3.
+ */
+/* hdoc_byte_port: w32, reset unknown; shipped kernel driver and video library
+ * readings; DM3 firmware loading */
+#define XTHD_HDOC_BYTE_PORT_OFFSET                   0x882004u /* inferred */
+
+/*
+ * Daughtercard bridge FPGA configuration byte port, 0x880004 plus the base of
+ * the FPGA's register block, 0x3800. Bytes are stored after bit 7 of 0x803804
+ * reads 1. The load is the video library's; the offset and the ready level are
+ * taken from the DM3.
+ */
+/* bridge_byte_port: w32, reset unknown; shipped kernel driver and video library
+ * readings; DM3 firmware loading */
+#define XTHD_BRIDGE_BYTE_PORT_OFFSET                 0x883804u /* inferred */
 
 #endif /* XTHD_GEN_H */
