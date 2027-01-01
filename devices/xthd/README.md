@@ -12,6 +12,7 @@ describe under the name "XT-HD", is now [xt-digvid-startup.md](xt-digvid-startup
 | Page | Contents |
 |---|---|
 | this page | the HD I/O board: identity, placement, software chain, Discreet's use |
+| [attach.md](attach.md) | widget identity and driver attach |
 | [questions.md](questions.md) | every unknown with the smallest test |
 | [xt-digvid-startup.md](xt-digvid-startup.md) | the DM2 and DM3 start-up contract (a different board) |
 | [the placement note](../../software/video/discreet-hd-video-boards.md) | how this board relates to the TVO, the DM5 and the DM2 and DM3, and what each repository holds |
@@ -38,6 +39,10 @@ describe under the name "XT-HD", is now [xt-digvid-startup.md](xt-digvid-startup
 | XD | `usr/cpu/sysgen/IP27boot/xtdigvid.o` of the SGI DMediaPro DM2 and DM3 software 1.1.3ml set | strings that show the DM2 driver's lineage |
 | SW | Discreet application notes: the hardware map, the release hardware list, the video board usage note and the note on Inferno's video set-up | which Discreet releases name the board and how. The Discreet programs were not re-read, so every such row is **inferred** here |
 | S | sibling pages in this repository | the DM2 and DM3 reading of the same XG front end and block family |
+| K35X, K27X | `usr/cpu/sysgen/IP35boot/xthd.o` (sha256 `c837e79b8e179f4113cab43fee738749d04424fb256175571a66d4296acdaf69`) and `IP27boot/xthd.o` (`a67dea73f14cb962b3197583c6856885398ea9e2a7f12db0eb094e7956c5a5a1`) of the XT-HD 1.2 product | the kernel driver, by `.text` offset |
+| L | `usr/lib32/dmedia/video/XTHD.so` of the same product (`7f9d46ef9dc5cf6b186b2e0e1993e78b88bebf9dc749598a8667d42ac0c723d4`) | FPGA loading and video register programming, by address |
+| HT | `usr/diags/XTHD/bin/htvtst` of the same product (`121092a07f17049bb8b610eeb4be820b7305e0af34d93883c5ae99cce001ae6e`) | its register offset and mask table only |
+| IP | the XT-HD 1.2 install product for IRIX 6.5.10, archive `6.5.10_xthd_1.2.tar` (`208b5eccf7b4a3ede32d46bb71ec0da2ab56f59f11802a8875c84b59d119803e`): `xthd` (`3744e1d60104e47889b9b6b99f660d3a11983c793c0ba68d4373fa49a135f000`), `xthd.sw` (`d09d120d542b8f134551f8d3fe2c43847c3dd50d9acc724e9a3c3240978dd881`), `xthd.idb` (`946ac08ce793719c022d1995b9ec9d798a7afc52966ca736a1d69126611eb4ba`), `xthd.man`, `xthd.books`, `xthd_dev` | the files above; microcode under `usr/dmedia/ucode/xthd/`, `vl_xthd.h`, diagnostics and tools |
 
 Not held, and therefore not read: a kernel driver, widget firmware or FPGA file, `libvl` module or utility (`vcp`) for this board.
 The IRIX releases examined hold exactly one Video Library module, the DIVO one (`DIVO.so`).
