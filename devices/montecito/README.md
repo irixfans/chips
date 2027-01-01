@@ -395,6 +395,7 @@ Core clocks are on the cover of datasheet 314054-002. Bus speeds for the 9100 se
 
 - No site masks `cr.itv` and later unmasks it leaving `cr.itm` unwritten (established for the sites above). The callers of the PAL test and restore routines were not traced, so whether a boot runs them is unknown.
 - The runtime's `cpu_timer_handler` re-arms by writing `ar.itc` = 0 alone (`cpu_reset_interval_timer`, runtime `0x16870`); `cr.itm` and `cr.itv` stay.
+- The PROM's own tick does the same from flash: `0xff4254e0` calls `0xff4b40f0`, which writes `ar.itc` = 0 alone ([the erase loop it interrupts](../shub/shub2-to-shell.md#the-variable-store-erase-loop-and-the-tick-over-it)) (established).
 - The Madison PAL_B images in the same PROM do mask `cr.itv` (5.73 `0xff88ea96`, 2.25 `0xff92f916`); their timer self-test writes the registers in the same order as 9.68's.
 
 Linux (linux-sn2 `69571599c577`, `arch/ia64/kernel`) masks `cr.itv` in `fixup_irqs` (`irq.c`), `ia64_machine_kexec` (`machine_kexec.c`) and `cpu_init` (`setup.c`). It unmasks in `ia64_cpu_local_tick` (`time.c`): `cr.itv`, then a read of `ar.itc`, then `cr.itm`. `head.S` saves and restores `cr.itv` as it stands across a CPU's return to SAL. So Linux always rewrites `cr.itm` after an unmask (established as code).
