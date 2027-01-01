@@ -595,3 +595,7 @@ prose_offsets = false
 [units.dm5]
 group = "dm5.h"
 prose_offsets = false
+
+[units.xthd]
+group = "xthd.h"
+prose_offsets = false

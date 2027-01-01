@@ -20,7 +20,7 @@ The handler (K35X 0x1945c) resets the widget first, then reads the cause word (`
 writes the value back and expects 0, prints one message per set bit, and for bits 12 and 13 prints the map-RAM address
 from `0x94`. It then reruns XG initialisation and, if the GIF is configured, sets control bit 17 again, so the next
 error interrupts too. Established. Write-one-to-clear is **inferred**. The bit names are the field names of
-`xg_error_cause` in registers.md.
+`xg_error_cause` in [registers.md](registers.md).
 
 ## Status-ring flags
 

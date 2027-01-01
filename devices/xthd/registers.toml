@@ -1,0 +1,569 @@
+unit = "xthd"
+prefix = "XTHD"
+title = "SGI HD I/O board (XT-HDIO) XIO video board: widget window, XG block, FPGA load, GIF register file and FPGA registers"
+doc = """\
+Register contract of the HD I/O board's 16 MiB widget window, as the shipped kernel driver (the XT-HD 1.2 build for the Origin 3000 family), the user-space video library module and the board's diagnostic use it. \
+Every offset is a byte offset from the window base and every register is a 32-bit word. \
+Grades follow the contract pages: established means the access was read in full from a shipped binary, inferred means the item is reasoned from names or shape, unknown means nothing shipped settles it. \
+Where a position or formula is established and only the role is inferred, the item is graded established and its doc says what is inferred. \
+The GIF register file (window base plus 0x800000) is a file of 64-bit slots at an 8-byte stride. Software only ever reaches the low 32-bit word of a slot, at slot base plus 4. \
+No reset value of any register is known."""
+from = "shipped kernel driver and video library readings"
+public_from = ["shipped kernel driver and video library readings", "shipped diagnostic tables"]
+
+[c]
+offset_macro = "suffix"
+
+[enums.fpga_select]
+doc = "One-hot select the library writes to the programming control register, bits 6:0."
+values = { unpacker = { value = 0x02, grade = "established" }, packer = { value = 0x01, grade = "established" }, vif = { value = 0x04, grade = "established" }, hdoc = { value = 0x08, grade = "established" }, ixcc = { value = 0x10, grade = "established" }, oxcc = { value = 0x20, grade = "established" }, hint = { value = 0x40, grade = "established" } }
+
+# Common widget block and XG block, at the window base
+
+[registers.widget_status]
+offset = 0xc
+access = "r"
+width = 32
+grade = "established"
+doc = "Widget status. Attach reads it once and tests bit 5 only: when set it prints that the XIO slot is the slower 400 MB/s kind. What the bit encodes is unknown."
+from = "shipped kernel driver and video library readings; K35X .text 0x93c"
+fields = { link_slow = { bits = [5, 5], grade = "established" } }
+
+[registers.widget_control]
+offset = 0x24
+access = "rw"
+width = 32
+grade = "established"
+doc = "Widget control. XG initialisation stores the board's widget number, the interrupt target widget and the constant 0x3200; graphics initialisation then ORs bit 17, the XG error interrupt enable. The error handler re-runs XG initialisation and sets bit 17 again; detach clears it."
+from = "shipped kernel driver and video library readings; K35X .text 0x3a84"
+fields = { widget_number = { bits = [3, 0], grade = "inferred" }, const_bit9 = { bits = [9, 9], grade = "unknown" }, const_bit12 = { bits = [12, 12], grade = "unknown" }, const_bit13 = { bits = [13, 13], grade = "unknown" }, xg_error_int_enable = { bits = [17, 17], grade = "established" }, int_target = { bits = [25, 22], grade = "inferred" } }
+tests = [{ value = 0x3200, kind = "vector", expect = { const_bit9 = 1, const_bit12 = 1, const_bit13 = 1, xg_error_int_enable = 0 } }]
+
+[registers.xg_req_timeout]
+offset = 0x2c
+access = "w"
+width = 32
+grade = "established"
+doc = "Request timeout slot of the common widget block. XG initialisation stores 0 and nothing reads it. The role is inferred from the slot."
+from = "shipped kernel driver and video library readings; K35X .text 0x3a00"
+
+[registers.int_dest_hi]
+offset = 0x34
+access = "w"
+width = 32
+grade = "established"
+doc = "Interrupt destination, upper: address bits 47:32 with the target widget above them. One destination serves all three interrupts."
+from = "shipped kernel driver and video library readings; K35X .text 0x3a84"
+fields = { addr_hi = { bits = [15, 0], grade = "inferred" }, target_id = { bits = [19, 16], grade = "inferred" } }
+
+[registers.int_dest_lo]
+offset = 0x3c
+access = "w"
+width = 32
+grade = "established"
+doc = "Interrupt destination, lower: low 32 bits of the interrupt address."
+from = "shipped kernel driver and video library readings; K35X .text 0x3a84"
+fields = { addr_lo = { bits = [31, 0], grade = "established" } }
+
+[registers.xg_int_vectors]
+offset = 0x5c
+access = "w"
+width = 32
+grade = "established"
+doc = "Interrupt vectors of the three sources, with the constant 0x20100 ORed in. The two constant bits are inferred to be per-source enables."
+from = "shipped kernel driver and video library readings; K35X .text 0x3a84"
+fields = { gv0_vector = { bits = [7, 0], grade = "established" }, const_bit8 = { bits = [8, 8], grade = "inferred" }, gv1_vector = { bits = [16, 9], grade = "established" }, const_bit17 = { bits = [17, 17], grade = "inferred" }, error_vector = { bits = [25, 18], grade = "established" } }
+
+[registers.xg_config]
+offset = 0x64
+access = "r"
+width = 32
+grade = "established"
+doc = "Configuration word. Attach requires subsystem 1 and prints the map-RAM size as 32k times the size code."
+from = "shipped kernel driver and video library readings; K35X .text 0x93c"
+fields = { subsystem = { bits = [2, 0], grade = "established" }, mapram_size_code = { bits = [5, 3], grade = "established" }, mapram_type = { bits = [7, 6], grade = "established" } }
+
+[registers.xg_error_cause]
+offset = 0x6c
+access = "rw"
+width = 32
+grade = "established"
+doc = "Error cause. Read after a reset (a non-zero value is reported) and in the error handler, which writes the value read back and expects 0. Write-one-to-clear is inferred. The user library also stores 0 here repeatedly as a bus delay between FPGA programming steps."
+from = "shipped kernel driver and video library readings; K35X .text 0x1945c; L 0x53f0a18"
+fields = { guava_overlap = { bits = [0, 0], grade = "established" }, guava_pio_data_resp_overflow = { bits = [1, 1], grade = "established" }, guava_pio_cmd_resp_overflow = { bits = [2, 2], grade = "established" }, guava_valid_when_idle = { bits = [3, 3], grade = "established" }, guava_bad_command = { bits = [4, 4], grade = "established" }, guava_bad_interrupt = { bits = [5, 5], grade = "established" }, xtalk_address = { bits = [6, 6], grade = "established" }, xtalk_bad_command = { bits = [7, 7], grade = "established" }, xtalk_read_req_timeout = { bits = [8, 8], grade = "established" }, xtalk_response = { bits = [9, 9], grade = "established" }, xtalk_request = { bits = [10, 10], grade = "established" }, gfx_fifo_overflow = { bits = [11, 11], grade = "established" }, mapram_parity = { bits = [12, 12], grade = "established" }, mapram_invalid = { bits = [13, 13], grade = "established" }, guava_bus_cmd_parity = { bits = [14, 14], grade = "established" }, guava_bus_data_parity = { bits = [15, 15], grade = "established" }, guava_bus_parity = { bits = [16, 16], grade = "established" }, xtalk_req_credit_overflow = { bits = [17, 17], grade = "established" }, xtalk_req_credit_underflow = { bits = [18, 18], grade = "established" }, xtalk_resp_credit_overflow = { bits = [19, 19], grade = "established" }, xtalk_resp_credit_underflow = { bits = [20, 20], grade = "established" }, gfx_cacheline_credit_overflow = { bits = [21, 21], grade = "established" }, gfx_cacheline_credit_underflow = { bits = [22, 22], grade = "established" }, gfx_dword_credit_overflow = { bits = [23, 23], grade = "established" }, gfx_dword_credit_underflow = { bits = [24, 24], grade = "inferred" }, cmd_fifo_overflow = { bits = [25, 25], grade = "established" }, odma_fifo_overflow = { bits = [26, 26], grade = "established" }, idma_resp_size = { bits = [27, 27], grade = "established" }, idma_resp_invalid_tag = { bits = [28, 28], grade = "established" }, guava_write_too_few = { bits = [29, 29], grade = "established" }, xtalk_write_full_fifo = { bits = [30, 30], grade = "established" }, bit31_untested = { bits = [31, 31], grade = "unknown" } }
+
+[registers.xg_water_mark]
+offset = 0x74
+access = "rw"
+width = 32
+grade = "established"
+doc = "Water marks (the diagnostic's name). XG initialisation keeps bits 27:16 of the current value, forces bits 15:0 to 0x3f40 and bits 31:28 to 0. The diagnostic treats bits 27:0 as storage."
+from = "shipped kernel driver and video library readings; K35X .text 0x3a84; HT"
+fields = { fixed_low = { bits = [15, 0], grade = "established" }, mark_a = { bits = [21, 16], grade = "inferred" }, mark_b = { bits = [27, 22], grade = "inferred" }, forced_zero = { bits = [31, 28], grade = "inferred" } }
+
+[registers.xg_mapram_err_addr]
+offset = 0x94
+access = "r"
+width = 32
+grade = "established"
+doc = "Map-RAM entry address printed by the error handler for error bits 12 and 13."
+from = "shipped kernel driver and video library readings; K35X .text 0x1945c"
+fields = { entry_addr = { bits = [19, 0], grade = "established" } }
+
+[registers.xg_nic]
+offset = 0x9c
+access = "rw"
+width = 32
+grade = "established"
+doc = "One-wire port of the board's identity memory, driven by the kernel's one-wire routine in its usual MCR layout."
+from = "shipped kernel driver and video library readings; K35X .text 0x93c"
+fields = { data = { bits = [0, 0], grade = "established" }, done = { bits = [1, 1], grade = "established" }, sample = { bits = [2, 2], grade = "established" }, pulse = { bits = [10, 10], grade = "established" } }
+
+# Map RAM and FPGA programming
+
+[registers.map_ram]
+offset = 0x100000
+access = "w"
+width = 32
+count = 32768
+stride = 4
+grade = "established"
+doc = "One entry per 16 KiB page of board DMA address, indexed by the address shifted right 14. Valid: bit 29 set and the page number in bits 27:2. Invalid: bit 28 set, with a down count in the low bits."
+from = "shipped kernel driver and video library readings; K35X .text 0x14eb0 and 0x15458"
+fields = { page = { bits = [27, 2], grade = "established" }, invalid = { bits = [28, 28], grade = "established" }, valid = { bits = [29, 29], grade = "established" } }
+
+[registers.fpga_prog]
+offset = 0x120000
+access = "rw"
+width = 32
+grade = "established"
+doc = "FPGA programming and status word. Bit 0 set means the GIF FPGA is configured; the kernel reads it before touching any GIF register and clocks GIF bytes in through bits 9 and 8 for the library. Every other FPGA has a DONE and an INIT bit."
+from = "shipped kernel driver and video library readings; K35X .text 0x3dc0; L 0x53f0ef0 and table 0x540fa38"
+fields = { gif_done = { bits = [0, 0], grade = "established" }, gif_init = { bits = [1, 1], grade = "established" }, packer_done = { bits = [2, 2], grade = "established" }, packer_init = { bits = [3, 3], grade = "established" }, unpacker_done = { bits = [4, 4], grade = "established" }, unpacker_init = { bits = [5, 5], grade = "established" }, ixcc_done = { bits = [6, 6], grade = "established" }, ixcc_init = { bits = [7, 7], grade = "established" }, oxcc_done = { bits = [8, 8], grade = "established" }, oxcc_init = { bits = [9, 9], grade = "established" }, vif_done = { bits = [10, 10], grade = "established" }, vif_init = { bits = [11, 11], grade = "established" }, hdoc_done = { bits = [12, 12], grade = "established" }, hdoc_init = { bits = [13, 13], grade = "established" }, hint_done = { bits = [14, 14], grade = "established" }, hint_init = { bits = [15, 15], grade = "established" } }
+
+[registers.gif_reset]
+offset = 0x800004
+access = "rw"
+width = 32
+grade = "established"
+doc = "GIF reset and enable word. Graphics initialisation stores 0 when asked to reinitialise; the library streams FPGA bytes to it plus a port offset."
+from = "shipped kernel driver and video library readings; K35X .text 0x3dec; L 0x53f172c"
+
+[registers.gif_prog_control]
+offset = 0x80000c
+access = "rw"
+width = 32
+grade = "established"
+doc = "Selects one FPGA behind the GIF and strobes its programming pin."
+from = "shipped kernel driver and video library readings; L 0x53f1720"
+fields = { fpga_select = { bits = [6, 0], grade = "established" }, prog_strobe = { bits = [7, 7], grade = "established" } }
+
+# GIF DMA block: pipe 0 is the output pipe, pipe 1 the input pipe
+
+[registers.pipe_dma_control]
+offset = 0x800014
+access = "rw"
+width = 32
+count = 2
+stride = 24
+grade = "established"
+doc = "DMA control of pipe 0; pipe 1 follows 0x18 higher. Driver shadow plus slot valid, abort and interrupt enable bits. Initial shadows are 0xea040 (pipe 0) and 0xa040 (pipe 1). Bits 10, 9 and 12 follow the raster configuration."
+from = "shipped kernel driver and video library readings; K35X .text 0xa03c; HT"
+fields = { slot_valid = { bits = [3, 0], grade = "established" }, abort = { bits = [4, 4], grade = "established" }, cfg_bit9 = { bits = [9, 9], grade = "established", doc = "set for interleaved frames and with bit 10" }, cfg_bit10 = { bits = [10, 10], grade = "established", doc = "set for the repeat-one-field mode" }, cfg_bit12 = { bits = [12, 12], grade = "inferred", doc = "taken from the raster block's flip flag" }, int_enable = { bits = [16, 16], grade = "established" } }
+
+[registers.pipe_start_addr]
+offset = 0x80001c
+access = "rw"
+width = 32
+count = 2
+stride = 24
+grade = "established"
+doc = "Byte offset of the first line inside the active slot's 16 MiB window: 0, or the last line for a vertical flip. The driver rejects values of 16 MiB or more."
+from = "shipped kernel driver and video library readings; K35X .text 0x4834"
+fields = { start_addr = { bits = [23, 0], grade = "established" } }
+
+[registers.pipe_raster]
+offset = 0x800024
+access = "rw"
+width = 32
+count = 2
+stride = 24
+grade = "established"
+doc = "Raster shape of the transfer."
+from = "shipped kernel driver and video library readings; K35X .text 0x4834"
+fields = { line_words = { bits = [11, 0], grade = "established", doc = "line length in 32-bit words; even" }, field_lines = { bits = [23, 12], grade = "established" }, flag24 = { bits = [24, 24], grade = "established", doc = "set when a raster-block halfword is zero" }, progressive = { bits = [25, 25], grade = "established" }, flag26 = { bits = [26, 26], grade = "established", doc = "set when another raster-block word is non-zero" } }
+
+[registers.pipe1_ring_ptr_reset]
+offset = 0x800044
+access = "w"
+width = 32
+grade = "established"
+doc = "Stored 0 when pipe 1's status ring is set up; inferred to reset the board's write index."
+from = "shipped kernel driver and video library readings; K35X .text 0x3dec"
+
+[registers.pipe1_reset_word]
+offset = 0x80004c
+access = "w"
+width = 32
+grade = "established"
+doc = "Stored 0 at the start of a pipe 1 transfer."
+from = "shipped kernel driver and video library readings; K35X .text 0xa03c"
+
+[registers.pipe0_ring_ptr_reset]
+offset = 0x800054
+access = "w"
+width = 32
+grade = "established"
+doc = "Stored 0 when pipe 0's status ring is set up; inferred to reset the board's write index."
+from = "shipped kernel driver and video library readings; K35X .text 0x3dec"
+
+[registers.pipe0_reset_word]
+offset = 0x80005c
+access = "w"
+width = 32
+grade = "established"
+doc = "Stored 0 at the start of a pipe 0 transfer."
+from = "shipped kernel driver and video library readings; K35X .text 0xa03c"
+
+[registers.gif_ident]
+offset = 0x800064
+access = "r"
+width = 32
+grade = "established"
+doc = "Identity of the loaded GIF image: the upper 24 bits spell GIF, the low byte is a version."
+from = "shipped kernel driver and video library readings; K35X .text 0x3dec"
+fields = { magic = { bits = [31, 8], grade = "established" }, version = { bits = [7, 0], grade = "established" } }
+
+[registers.ust_msc_counter]
+offset = 0x80006c
+access = "rw"
+width = 32
+grade = "established"
+doc = "Stored 0 when the board's time counter is synchronised with the host's."
+from = "shipped kernel driver and video library readings; K35X .text 0x56e0"
+
+# Packer and unpacker, programmed by the library
+
+[registers.pack_r0800]
+offset = 0x800804
+access = "rw"
+width = 32
+grade = "established"
+doc = "Packer word; the library stores 0x1f001f."
+from = "shipped kernel driver and video library readings; L 0x53e4ce0"
+
+[registers.pack_r0808]
+offset = 0x80080c
+access = "rw"
+width = 32
+grade = "established"
+doc = "Input transfer size: the library stores (count - 1) | 0x1f0000 before each input transfer."
+from = "shipped kernel driver and video library readings; L 0x53e7f80"
+
+[registers.pack_r0810]
+offset = 0x800814
+access = "rw"
+width = 32
+grade = "established"
+doc = "Packer word; the library stores 0x1f0008."
+from = "shipped kernel driver and video library readings; L 0x53e4ce0"
+
+[registers.pack_misc_sel]
+offset = 0x800824
+access = "rw"
+width = 32
+grade = "established"
+doc = "Packer miscellaneous select; the library stores 1."
+from = "shipped kernel driver and video library readings; L 0x53e4ce0"
+
+[registers.pack_r0840]
+offset = 0x800844
+access = "rw"
+width = 32
+grade = "established"
+doc = "Packer word; 0x1000 or 0xd00 according to the main board revision."
+from = "shipped kernel driver and video library readings; L 0x53e4ce0"
+
+[registers.pack_r0848]
+offset = 0x80084c
+access = "rw"
+width = 32
+grade = "established"
+doc = "Packer word; the same value as 0x800844."
+from = "shipped kernel driver and video library readings; L 0x53e4ce0"
+
+[registers.pack_r0850]
+offset = 0x800854
+access = "rw"
+width = 32
+grade = "established"
+doc = "Packer word; the library stores 0xd00."
+from = "shipped kernel driver and video library readings; L 0x53e4ce0"
+
+[registers.unpack_r1000]
+offset = 0x801004
+access = "rw"
+width = 32
+grade = "established"
+doc = "Unpacker word; the library stores 0x1600008."
+from = "shipped kernel driver and video library readings; L 0x53e4ce0"
+
+[registers.unpack_r1008]
+offset = 0x80100c
+access = "rw"
+width = 32
+grade = "established"
+doc = "Unpacker word; the library stores 0x32001f."
+from = "shipped kernel driver and video library readings; L 0x53e4ce0"
+
+[registers.unpack_misc_sel]
+offset = 0x80101c
+access = "rw"
+width = 32
+grade = "established"
+doc = "Unpacker miscellaneous select; the library stores 0x0fffe0f9."
+from = "shipped kernel driver and video library readings; L 0x53e4ce0"
+
+[registers.unpack_r1040]
+offset = 0x801044
+access = "rw"
+width = 32
+grade = "established"
+doc = "Unpacker word; 0x1000 or 0xd00 according to the main board revision."
+from = "shipped kernel driver and video library readings; L 0x53e4ce0"
+
+[registers.unpack_r1048]
+offset = 0x80104c
+access = "rw"
+width = 32
+grade = "established"
+doc = "Unpacker word; the library stores 0xd00."
+from = "shipped kernel driver and video library readings; L 0x53e4ce0"
+
+# Video input FPGA
+
+[registers.vif_control]
+offset = 0x801804
+access = "rw"
+width = 32
+grade = "established"
+doc = "Video input control. Initialised to 0x380 and then bit 7 cleared."
+from = "shipped kernel driver and video library readings; L 0x53ea430 and 0x53ea6d0"
+fields = { bit0 = { bits = [0, 0], grade = "unknown" }, bit1 = { bits = [1, 1], grade = "inferred", doc = "with bit 5, masked for loopback" }, sync_source = { bits = [5, 4], grade = "inferred" }, timing_flag = { bits = [10, 10], grade = "inferred" }, bit7 = { bits = [7, 7], grade = "established" }, const_8_9 = { bits = [9, 8], grade = "unknown" } }
+
+[registers.vif_enable]
+offset = 0x80180c
+access = "rw"
+width = 32
+grade = "established"
+doc = "Bit 0 enables video input; the kernel shadows it."
+from = "shipped kernel driver and video library readings; K35X .text 0xa03c"
+fields = { enable = { bits = [0, 0], grade = "established" } }
+
+[registers.vif_dmux]
+offset = 0x80182c
+access = "rw"
+width = 32
+grade = "established"
+doc = "Input demultiplexer; initialised to 0x28."
+from = "shipped kernel driver and video library readings; L 0x53ea430 and 0x53ea6d0"
+fields = { selector = { bits = [2, 0], grade = "inferred" }, mode = { bits = [4, 3], grade = "established" }, bit5 = { bits = [5, 5], grade = "unknown" }, bit7 = { bits = [7, 7], grade = "unknown" } }
+
+# Video output FPGA
+
+[registers.hdoc_status]
+offset = 0x802004
+access = "rw"
+width = 32
+grade = "established"
+doc = "Output control. The library initialises it to 0xd800b without a genlock daughtercard and 0xc0000 with one, and holds bit 24 set while it reprograms."
+from = "shipped kernel driver and video library readings; L 0x53ec7d0 and 0x53ece50"
+fields = { clock_sel_1_0 = { bits = [1, 0], grade = "inferred" }, sync_sel_3 = { bits = [3, 3], grade = "inferred" }, sync_sel_4 = { bits = [4, 4], grade = "inferred" }, sel_6_5 = { bits = [6, 5], grade = "established" }, format_sel = { bits = [9, 7], grade = "established" }, flag10 = { bits = [10, 10], grade = "unknown" }, flag11 = { bits = [11, 11], grade = "unknown" }, timing_flag = { bits = [12, 12], grade = "inferred" }, clock_sel_16_15 = { bits = [16, 15], grade = "inferred" }, sync_sel_17 = { bits = [17, 17], grade = "inferred" }, bit22 = { bits = [22, 22], grade = "unknown" }, e_to_e = { bits = [23, 23], grade = "inferred" }, hold_off = { bits = [24, 24], grade = "established" } }
+
+[registers.hdoc_enable]
+offset = 0x80200c
+access = "rw"
+width = 32
+grade = "established"
+doc = "Bit 0 enables video output; the kernel shadows it."
+from = "shipped kernel driver and video library readings; K35X .text 0xa03c"
+fields = { enable = { bits = [0, 0], grade = "established" } }
+
+[registers.hdoc_format]
+offset = 0x802014
+access = "rw"
+width = 32
+grade = "established"
+doc = "Output raster size."
+from = "shipped kernel driver and video library readings; L 0x53eb450"
+fields = { samples_minus_1 = { bits = [11, 0], grade = "established" }, lines_minus_1 = { bits = [22, 12], grade = "established" } }
+
+[registers.hdoc_xcc_rden]
+offset = 0x80201c
+access = "rw"
+width = 32
+grade = "established"
+doc = "(width + 59) in the low field, ORed with 0x3b000."
+from = "shipped kernel driver and video library readings; L 0x53eb450"
+
+[registers.hdoc_trs_hblank]
+offset = 0x802024
+access = "rw"
+width = 32
+grade = "established"
+doc = "(width + 8) << 12 | 4."
+from = "shipped kernel driver and video library readings; L 0x53eb450"
+fields = { mode = { bits = [11, 0], grade = "established" }, hblank_end = { bits = [23, 12], grade = "established" } }
+
+[registers.hdoc_line_regs]
+offset = 0x80202c
+access = "rw"
+width = 32
+count = 5
+stride = 8
+grade = "established"
+doc = "Five words of two 11-bit line numbers: active video and vertical blanking of each field, and the field bit."
+from = "shipped kernel driver and video library readings; L 0x53eb450; HT"
+fields = { line0 = { bits = [10, 0], grade = "established" }, line1 = { bits = [21, 11], grade = "established" } }
+
+[registers.hdoc_xcc_rden2]
+offset = 0x802054
+access = "rw"
+width = 32
+grade = "established"
+doc = "The same value as 0x80201c."
+from = "shipped kernel driver and video library readings; L 0x53eb450"
+
+[registers.hdoc_resync]
+offset = 0x802064
+access = "rw"
+width = 32
+grade = "established"
+doc = "Line and sample at which output resynchronises."
+from = "shipped kernel driver and video library readings; L 0x53f0110"
+fields = { sample = { bits = [11, 0], grade = "established" }, line = { bits = [22, 12], grade = "established" } }
+
+[registers.hdoc_resync_wndw]
+offset = 0x80206c
+access = "rw"
+width = 32
+grade = "established"
+doc = "Resynchronisation window end, 7 samples after the resync point."
+from = "shipped kernel driver and video library readings; L 0x53f0110"
+fields = { sample = { bits = [11, 0], grade = "established" }, line = { bits = [22, 12], grade = "established" } }
+
+[registers.hdoc_data_rden]
+offset = 0x802074
+access = "rw"
+width = 32
+grade = "established"
+doc = "(width + 2) | 0x2000."
+from = "shipped kernel driver and video library readings; L 0x53eb450"
+fields = { end = { bits = [11, 0], grade = "established" }, mode = { bits = [13, 12], grade = "established" } }
+
+[registers.hdoc_fifoa_wen]
+offset = 0x80207c
+access = "rw"
+width = 32
+grade = "established"
+doc = "FIFO A write enable timing; the library stores 0x44."
+from = "shipped kernel driver and video library readings; L 0x53eb450"
+
+[registers.hdoc_fifob_wen]
+offset = 0x802084
+access = "rw"
+width = 32
+grade = "established"
+doc = "FIFO B write enable timing; the library stores 0x2046."
+from = "shipped kernel driver and video library readings; L 0x53eb450"
+
+# Colour converters
+
+[registers.ixcc_control0]
+offset = 0x802804
+access = "rw"
+width = 32
+grade = "established"
+doc = "Input converter control 0; written by the library after loading the image."
+from = "shipped kernel driver and video library readings; L 0x53ea100; HT"
+fields = { storage = { bits = [8, 0], grade = "established" } }
+
+[registers.ixcc_control1]
+offset = 0x80280c
+access = "rw"
+width = 32
+grade = "established"
+doc = "Input converter control 1."
+from = "shipped kernel driver and video library readings; L 0x53ea100; HT"
+fields = { storage = { bits = [7, 0], grade = "established" } }
+
+[registers.ixcc_lut_control]
+offset = 0x802814
+access = "rw"
+width = 32
+grade = "established"
+doc = "Lookup-table load control: 0, 8, component code ORed with 0x10, 8192 data words, then 8 and 0."
+from = "shipped kernel driver and video library readings; L 0x53edaf0; HT"
+fields = { storage = { bits = [4, 0], grade = "established" } }
+
+[registers.ixcc_lut_data]
+offset = 0x80281c
+access = "rw"
+width = 32
+grade = "established"
+doc = "Lookup-table data port."
+from = "shipped kernel driver and video library readings; L 0x53edaf0"
+
+[registers.oxcc_control0]
+offset = 0x803004
+access = "rw"
+width = 32
+grade = "established"
+doc = "Output converter control 0; written by the library after loading the image."
+from = "shipped kernel driver and video library readings; L 0x53ea100; HT"
+fields = { storage = { bits = [8, 0], grade = "established" } }
+
+[registers.oxcc_control1]
+offset = 0x80300c
+access = "rw"
+width = 32
+grade = "established"
+doc = "Output converter control 1."
+from = "shipped kernel driver and video library readings; L 0x53ea100; HT"
+fields = { storage = { bits = [9, 0], grade = "established" } }
+
+[registers.oxcc_lut_control]
+offset = 0x803014
+access = "rw"
+width = 32
+grade = "established"
+doc = "Lookup-table load control: 0, 8, component code ORed with 0x10, 8192 data words, then 8 and 0."
+from = "shipped kernel driver and video library readings; L 0x53edaf0; HT"
+fields = { storage = { bits = [4, 0], grade = "established" } }
+
+[registers.oxcc_lut_data]
+offset = 0x80301c
+access = "rw"
+width = 32
+grade = "established"
+doc = "Lookup-table data port."
+from = "shipped kernel driver and video library readings; L 0x53edaf0"
+
+# HINT, the bridge FPGA on the genlock daughtercard; accessed only when the daughtercard is present
+
+[registers.hint_data]
+offset = 0x803804
+access = "rw"
+width = 32
+grade = "established"
+doc = "Data of the indirect register file on the genlock daughtercard; 8 bits are used, wider values take two indexes."
+from = "shipped kernel driver and video library readings; L 0x53ef840 and 0x53ef8e0"
+fields = { value = { bits = [7, 0], grade = "established" } }
+
+[registers.hint_addr]
+offset = 0x80380c
+access = "w"
+width = 32
+grade = "established"
+doc = "Index of the indirect register file, stored before each data access."
+from = "shipped kernel driver and video library readings; L 0x53ef840 and 0x53ef8e0"

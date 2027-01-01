@@ -1,0 +1,344 @@
+<?xml version="1.0" ?>
+<!-- generated from devices/xthd/registers.toml by defs-gen - do not edit, change the source -->
+<!-- SPDX-License-Identifier: BSD-3-Clause -->
+<!-- defs-gen 5 -->
+<!-- input sha256 780a0a0a9694065ddda20f8e2e493160578a02ebb2bb14229b3df3044eb9351f -->
+<genxml unit="xthd" prefix="XTHD" title="SGI HD I/O board (XT-HDIO) XIO video board: widget window, XG block, FPGA load, GIF register file and FPGA registers" from="shipped kernel driver and video library readings">
+  <doc>Register contract of the HD I/O board's 16 MiB widget window, as the shipped kernel driver (the XT-HD 1.2 build for the Origin 3000 family), the user-space video library module and the board's diagnostic use it. Every offset is a byte offset from the window base and every register is a 32-bit word. Grades follow the contract pages: established means the access was read in full from a shipped binary, inferred means the item is reasoned from names or shape, unknown means nothing shipped settles it. Where a position or formula is established and only the role is inferred, the item is graded established and its doc says what is inferred. The GIF register file (window base plus 0x800000) is a file of 64-bit slots at an 8-byte stride. Software only ever reaches the low 32-bit word of a slot, at slot base plus 4. No reset value of any register is known.</doc>
+  <enum name="fpga_select">
+    <value name="packer" value="1" grade="established"/>
+    <value name="unpacker" value="2" grade="established"/>
+    <value name="vif" value="4" grade="established"/>
+    <value name="hdoc" value="8" grade="established"/>
+    <value name="ixcc" value="16" grade="established"/>
+    <value name="oxcc" value="32" grade="established"/>
+    <value name="hint" value="64" grade="established"/>
+  </enum>
+  <struct name="WIDGET_STATUS" size="4" grade="established" from="shipped kernel driver and video library readings; K35X .text 0x93c" register="yes" offset="0xc" access="r" reset="unknown">
+    <doc>Widget status. Attach reads it once and tests bit 5 only: when set it prints that the XIO slot is the slower 400 MB/s kind. What the bit encodes is unknown.</doc>
+    <field name="link_slow" start="5" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="WIDGET_CONTROL" size="4" grade="established" from="shipped kernel driver and video library readings; K35X .text 0x3a84" register="yes" offset="0x24" access="rw" reset="unknown">
+    <doc>Widget control. XG initialisation stores the board's widget number, the interrupt target widget and the constant 0x3200; graphics initialisation then ORs bit 17, the XG error interrupt enable. The error handler re-runs XG initialisation and sets bit 17 again; detach clears it.</doc>
+    <field name="int_target" start="22" size="4" type="uint" grade="inferred"/>
+    <field name="xg_error_int_enable" start="17" size="1" type="uint" grade="established"/>
+    <field name="const_bit13" start="13" size="1" type="uint" grade="unknown"/>
+    <field name="const_bit12" start="12" size="1" type="uint" grade="unknown"/>
+    <field name="const_bit9" start="9" size="1" type="uint" grade="unknown"/>
+    <field name="widget_number" start="0" size="4" type="uint" grade="inferred"/>
+    <test value="0x3200" kind="vector">
+      <expect field="const_bit9" value="1"/>
+      <expect field="const_bit12" value="1"/>
+      <expect field="const_bit13" value="1"/>
+      <expect field="xg_error_int_enable" value="0"/>
+    </test>
+  </struct>
+  <struct name="XG_REQ_TIMEOUT" size="4" grade="established" from="shipped kernel driver and video library readings; K35X .text 0x3a00" register="yes" offset="0x2c" access="w" reset="unknown">
+    <doc>Request timeout slot of the common widget block. XG initialisation stores 0 and nothing reads it. The role is inferred from the slot.</doc>
+  </struct>
+  <struct name="INT_DEST_HI" size="4" grade="established" from="shipped kernel driver and video library readings; K35X .text 0x3a84" register="yes" offset="0x34" access="w" reset="unknown">
+    <doc>Interrupt destination, upper: address bits 47:32 with the target widget above them. One destination serves all three interrupts.</doc>
+    <field name="target_id" start="16" size="4" type="uint" grade="inferred"/>
+    <field name="addr_hi" start="0" size="16" type="uint" grade="inferred"/>
+  </struct>
+  <struct name="INT_DEST_LO" size="4" grade="established" from="shipped kernel driver and video library readings; K35X .text 0x3a84" register="yes" offset="0x3c" access="w" reset="unknown">
+    <doc>Interrupt destination, lower: low 32 bits of the interrupt address.</doc>
+    <field name="addr_lo" start="0" size="32" type="uint" grade="established"/>
+  </struct>
+  <struct name="XG_INT_VECTORS" size="4" grade="established" from="shipped kernel driver and video library readings; K35X .text 0x3a84" register="yes" offset="0x5c" access="w" reset="unknown">
+    <doc>Interrupt vectors of the three sources, with the constant 0x20100 ORed in. The two constant bits are inferred to be per-source enables.</doc>
+    <field name="error_vector" start="18" size="8" type="uint" grade="established"/>
+    <field name="const_bit17" start="17" size="1" type="uint" grade="inferred"/>
+    <field name="gv1_vector" start="9" size="8" type="uint" grade="established"/>
+    <field name="const_bit8" start="8" size="1" type="uint" grade="inferred"/>
+    <field name="gv0_vector" start="0" size="8" type="uint" grade="established"/>
+  </struct>
+  <struct name="XG_CONFIG" size="4" grade="established" from="shipped kernel driver and video library readings; K35X .text 0x93c" register="yes" offset="0x64" access="r" reset="unknown">
+    <doc>Configuration word. Attach requires subsystem 1 and prints the map-RAM size as 32k times the size code.</doc>
+    <field name="mapram_type" start="6" size="2" type="uint" grade="established"/>
+    <field name="mapram_size_code" start="3" size="3" type="uint" grade="established"/>
+    <field name="subsystem" start="0" size="3" type="uint" grade="established"/>
+  </struct>
+  <struct name="XG_ERROR_CAUSE" size="4" grade="established" from="shipped kernel driver and video library readings; K35X .text 0x1945c; L 0x53f0a18" register="yes" offset="0x6c" access="rw" reset="unknown">
+    <doc>Error cause. Read after a reset (a non-zero value is reported) and in the error handler, which writes the value read back and expects 0. Write-one-to-clear is inferred. The user library also stores 0 here repeatedly as a bus delay between FPGA programming steps.</doc>
+    <field name="bit31_untested" start="31" size="1" type="uint" grade="unknown"/>
+    <field name="xtalk_write_full_fifo" start="30" size="1" type="uint" grade="established"/>
+    <field name="guava_write_too_few" start="29" size="1" type="uint" grade="established"/>
+    <field name="idma_resp_invalid_tag" start="28" size="1" type="uint" grade="established"/>
+    <field name="idma_resp_size" start="27" size="1" type="uint" grade="established"/>
+    <field name="odma_fifo_overflow" start="26" size="1" type="uint" grade="established"/>
+    <field name="cmd_fifo_overflow" start="25" size="1" type="uint" grade="established"/>
+    <field name="gfx_dword_credit_underflow" start="24" size="1" type="uint" grade="inferred"/>
+    <field name="gfx_dword_credit_overflow" start="23" size="1" type="uint" grade="established"/>
+    <field name="gfx_cacheline_credit_underflow" start="22" size="1" type="uint" grade="established"/>
+    <field name="gfx_cacheline_credit_overflow" start="21" size="1" type="uint" grade="established"/>
+    <field name="xtalk_resp_credit_underflow" start="20" size="1" type="uint" grade="established"/>
+    <field name="xtalk_resp_credit_overflow" start="19" size="1" type="uint" grade="established"/>
+    <field name="xtalk_req_credit_underflow" start="18" size="1" type="uint" grade="established"/>
+    <field name="xtalk_req_credit_overflow" start="17" size="1" type="uint" grade="established"/>
+    <field name="guava_bus_parity" start="16" size="1" type="uint" grade="established"/>
+    <field name="guava_bus_data_parity" start="15" size="1" type="uint" grade="established"/>
+    <field name="guava_bus_cmd_parity" start="14" size="1" type="uint" grade="established"/>
+    <field name="mapram_invalid" start="13" size="1" type="uint" grade="established"/>
+    <field name="mapram_parity" start="12" size="1" type="uint" grade="established"/>
+    <field name="gfx_fifo_overflow" start="11" size="1" type="uint" grade="established"/>
+    <field name="xtalk_request" start="10" size="1" type="uint" grade="established"/>
+    <field name="xtalk_response" start="9" size="1" type="uint" grade="established"/>
+    <field name="xtalk_read_req_timeout" start="8" size="1" type="uint" grade="established"/>
+    <field name="xtalk_bad_command" start="7" size="1" type="uint" grade="established"/>
+    <field name="xtalk_address" start="6" size="1" type="uint" grade="established"/>
+    <field name="guava_bad_interrupt" start="5" size="1" type="uint" grade="established"/>
+    <field name="guava_bad_command" start="4" size="1" type="uint" grade="established"/>
+    <field name="guava_valid_when_idle" start="3" size="1" type="uint" grade="established"/>
+    <field name="guava_pio_cmd_resp_overflow" start="2" size="1" type="uint" grade="established"/>
+    <field name="guava_pio_data_resp_overflow" start="1" size="1" type="uint" grade="established"/>
+    <field name="guava_overlap" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="XG_WATER_MARK" size="4" grade="established" from="shipped kernel driver and video library readings; K35X .text 0x3a84; HT" register="yes" offset="0x74" access="rw" reset="unknown">
+    <doc>Water marks (the diagnostic's name). XG initialisation keeps bits 27:16 of the current value, forces bits 15:0 to 0x3f40 and bits 31:28 to 0. The diagnostic treats bits 27:0 as storage.</doc>
+    <field name="forced_zero" start="28" size="4" type="uint" grade="inferred"/>
+    <field name="mark_b" start="22" size="6" type="uint" grade="inferred"/>
+    <field name="mark_a" start="16" size="6" type="uint" grade="inferred"/>
+    <field name="fixed_low" start="0" size="16" type="uint" grade="established"/>
+  </struct>
+  <struct name="XG_MAPRAM_ERR_ADDR" size="4" grade="established" from="shipped kernel driver and video library readings; K35X .text 0x1945c" register="yes" offset="0x94" access="r" reset="unknown">
+    <doc>Map-RAM entry address printed by the error handler for error bits 12 and 13.</doc>
+    <field name="entry_addr" start="0" size="20" type="uint" grade="established"/>
+  </struct>
+  <struct name="XG_NIC" size="4" grade="established" from="shipped kernel driver and video library readings; K35X .text 0x93c" register="yes" offset="0x9c" access="rw" reset="unknown">
+    <doc>One-wire port of the board's identity memory, driven by the kernel's one-wire routine in its usual MCR layout.</doc>
+    <field name="pulse" start="10" size="1" type="uint" grade="established"/>
+    <field name="sample" start="2" size="1" type="uint" grade="established"/>
+    <field name="done" start="1" size="1" type="uint" grade="established"/>
+    <field name="data" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="MAP_RAM" size="4" grade="established" from="shipped kernel driver and video library readings; K35X .text 0x14eb0 and 0x15458" register="yes" offset="0x100000" access="w" count="32768" stride="4" reset="unknown">
+    <doc>One entry per 16 KiB page of board DMA address, indexed by the address shifted right 14. Valid: bit 29 set and the page number in bits 27:2. Invalid: bit 28 set, with a down count in the low bits.</doc>
+    <field name="valid" start="29" size="1" type="uint" grade="established"/>
+    <field name="invalid" start="28" size="1" type="uint" grade="established"/>
+    <field name="page" start="2" size="26" type="uint" grade="established"/>
+  </struct>
+  <struct name="FPGA_PROG" size="4" grade="established" from="shipped kernel driver and video library readings; K35X .text 0x3dc0; L 0x53f0ef0 and table 0x540fa38" register="yes" offset="0x120000" access="rw" reset="unknown">
+    <doc>FPGA programming and status word. Bit 0 set means the GIF FPGA is configured; the kernel reads it before touching any GIF register and clocks GIF bytes in through bits 9 and 8 for the library. Every other FPGA has a DONE and an INIT bit.</doc>
+    <field name="hint_init" start="15" size="1" type="uint" grade="established"/>
+    <field name="hint_done" start="14" size="1" type="uint" grade="established"/>
+    <field name="hdoc_init" start="13" size="1" type="uint" grade="established"/>
+    <field name="hdoc_done" start="12" size="1" type="uint" grade="established"/>
+    <field name="vif_init" start="11" size="1" type="uint" grade="established"/>
+    <field name="vif_done" start="10" size="1" type="uint" grade="established"/>
+    <field name="oxcc_init" start="9" size="1" type="uint" grade="established"/>
+    <field name="oxcc_done" start="8" size="1" type="uint" grade="established"/>
+    <field name="ixcc_init" start="7" size="1" type="uint" grade="established"/>
+    <field name="ixcc_done" start="6" size="1" type="uint" grade="established"/>
+    <field name="unpacker_init" start="5" size="1" type="uint" grade="established"/>
+    <field name="unpacker_done" start="4" size="1" type="uint" grade="established"/>
+    <field name="packer_init" start="3" size="1" type="uint" grade="established"/>
+    <field name="packer_done" start="2" size="1" type="uint" grade="established"/>
+    <field name="gif_init" start="1" size="1" type="uint" grade="established"/>
+    <field name="gif_done" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="GIF_RESET" size="4" grade="established" from="shipped kernel driver and video library readings; K35X .text 0x3dec; L 0x53f172c" register="yes" offset="0x800004" access="rw" reset="unknown">
+    <doc>GIF reset and enable word. Graphics initialisation stores 0 when asked to reinitialise; the library streams FPGA bytes to it plus a port offset.</doc>
+  </struct>
+  <struct name="GIF_PROG_CONTROL" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53f1720" register="yes" offset="0x80000c" access="rw" reset="unknown">
+    <doc>Selects one FPGA behind the GIF and strobes its programming pin.</doc>
+    <field name="prog_strobe" start="7" size="1" type="uint" grade="established"/>
+    <field name="fpga_select" start="0" size="7" type="uint" grade="established"/>
+  </struct>
+  <struct name="PIPE_DMA_CONTROL" size="4" grade="established" from="shipped kernel driver and video library readings; K35X .text 0xa03c; HT" register="yes" offset="0x800014" access="rw" count="2" stride="24" reset="unknown">
+    <doc>DMA control of pipe 0; pipe 1 follows 0x18 higher. Driver shadow plus slot valid, abort and interrupt enable bits. Initial shadows are 0xea040 (pipe 0) and 0xa040 (pipe 1). Bits 10, 9 and 12 follow the raster configuration.</doc>
+    <field name="int_enable" start="16" size="1" type="uint" grade="established"/>
+    <field name="cfg_bit12" start="12" size="1" type="uint" grade="inferred"/>
+    <field name="cfg_bit10" start="10" size="1" type="uint" grade="established"/>
+    <field name="cfg_bit9" start="9" size="1" type="uint" grade="established"/>
+    <field name="abort" start="4" size="1" type="uint" grade="established"/>
+    <field name="slot_valid" start="0" size="4" type="uint" grade="established"/>
+  </struct>
+  <struct name="PIPE_START_ADDR" size="4" grade="established" from="shipped kernel driver and video library readings; K35X .text 0x4834" register="yes" offset="0x80001c" access="rw" count="2" stride="24" reset="unknown">
+    <doc>Byte offset of the first line inside the active slot's 16 MiB window: 0, or the last line for a vertical flip. The driver rejects values of 16 MiB or more.</doc>
+    <field name="start_addr" start="0" size="24" type="uint" grade="established"/>
+  </struct>
+  <struct name="PIPE_RASTER" size="4" grade="established" from="shipped kernel driver and video library readings; K35X .text 0x4834" register="yes" offset="0x800024" access="rw" count="2" stride="24" reset="unknown">
+    <doc>Raster shape of the transfer.</doc>
+    <field name="flag26" start="26" size="1" type="uint" grade="established"/>
+    <field name="progressive" start="25" size="1" type="uint" grade="established"/>
+    <field name="flag24" start="24" size="1" type="uint" grade="established"/>
+    <field name="field_lines" start="12" size="12" type="uint" grade="established"/>
+    <field name="line_words" start="0" size="12" type="uint" grade="established"/>
+  </struct>
+  <struct name="PIPE1_RING_PTR_RESET" size="4" grade="established" from="shipped kernel driver and video library readings; K35X .text 0x3dec" register="yes" offset="0x800044" access="w" reset="unknown">
+    <doc>Stored 0 when pipe 1's status ring is set up; inferred to reset the board's write index.</doc>
+  </struct>
+  <struct name="PIPE1_RESET_WORD" size="4" grade="established" from="shipped kernel driver and video library readings; K35X .text 0xa03c" register="yes" offset="0x80004c" access="w" reset="unknown">
+    <doc>Stored 0 at the start of a pipe 1 transfer.</doc>
+  </struct>
+  <struct name="PIPE0_RING_PTR_RESET" size="4" grade="established" from="shipped kernel driver and video library readings; K35X .text 0x3dec" register="yes" offset="0x800054" access="w" reset="unknown">
+    <doc>Stored 0 when pipe 0's status ring is set up; inferred to reset the board's write index.</doc>
+  </struct>
+  <struct name="PIPE0_RESET_WORD" size="4" grade="established" from="shipped kernel driver and video library readings; K35X .text 0xa03c" register="yes" offset="0x80005c" access="w" reset="unknown">
+    <doc>Stored 0 at the start of a pipe 0 transfer.</doc>
+  </struct>
+  <struct name="GIF_IDENT" size="4" grade="established" from="shipped kernel driver and video library readings; K35X .text 0x3dec" register="yes" offset="0x800064" access="r" reset="unknown">
+    <doc>Identity of the loaded GIF image: the upper 24 bits spell GIF, the low byte is a version.</doc>
+    <field name="magic" start="8" size="24" type="uint" grade="established"/>
+    <field name="version" start="0" size="8" type="uint" grade="established"/>
+  </struct>
+  <struct name="UST_MSC_COUNTER" size="4" grade="established" from="shipped kernel driver and video library readings; K35X .text 0x56e0" register="yes" offset="0x80006c" access="rw" reset="unknown">
+    <doc>Stored 0 when the board's time counter is synchronised with the host's.</doc>
+  </struct>
+  <struct name="PACK_R0800" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53e4ce0" register="yes" offset="0x800804" access="rw" reset="unknown">
+    <doc>Packer word; the library stores 0x1f001f.</doc>
+  </struct>
+  <struct name="PACK_R0808" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53e7f80" register="yes" offset="0x80080c" access="rw" reset="unknown">
+    <doc>Input transfer size: the library stores (count - 1) | 0x1f0000 before each input transfer.</doc>
+  </struct>
+  <struct name="PACK_R0810" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53e4ce0" register="yes" offset="0x800814" access="rw" reset="unknown">
+    <doc>Packer word; the library stores 0x1f0008.</doc>
+  </struct>
+  <struct name="PACK_MISC_SEL" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53e4ce0" register="yes" offset="0x800824" access="rw" reset="unknown">
+    <doc>Packer miscellaneous select; the library stores 1.</doc>
+  </struct>
+  <struct name="PACK_R0840" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53e4ce0" register="yes" offset="0x800844" access="rw" reset="unknown">
+    <doc>Packer word; 0x1000 or 0xd00 according to the main board revision.</doc>
+  </struct>
+  <struct name="PACK_R0848" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53e4ce0" register="yes" offset="0x80084c" access="rw" reset="unknown">
+    <doc>Packer word; the same value as 0x800844.</doc>
+  </struct>
+  <struct name="PACK_R0850" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53e4ce0" register="yes" offset="0x800854" access="rw" reset="unknown">
+    <doc>Packer word; the library stores 0xd00.</doc>
+  </struct>
+  <struct name="UNPACK_R1000" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53e4ce0" register="yes" offset="0x801004" access="rw" reset="unknown">
+    <doc>Unpacker word; the library stores 0x1600008.</doc>
+  </struct>
+  <struct name="UNPACK_R1008" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53e4ce0" register="yes" offset="0x80100c" access="rw" reset="unknown">
+    <doc>Unpacker word; the library stores 0x32001f.</doc>
+  </struct>
+  <struct name="UNPACK_MISC_SEL" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53e4ce0" register="yes" offset="0x80101c" access="rw" reset="unknown">
+    <doc>Unpacker miscellaneous select; the library stores 0x0fffe0f9.</doc>
+  </struct>
+  <struct name="UNPACK_R1040" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53e4ce0" register="yes" offset="0x801044" access="rw" reset="unknown">
+    <doc>Unpacker word; 0x1000 or 0xd00 according to the main board revision.</doc>
+  </struct>
+  <struct name="UNPACK_R1048" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53e4ce0" register="yes" offset="0x80104c" access="rw" reset="unknown">
+    <doc>Unpacker word; the library stores 0xd00.</doc>
+  </struct>
+  <struct name="VIF_CONTROL" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53ea430 and 0x53ea6d0" register="yes" offset="0x801804" access="rw" reset="unknown">
+    <doc>Video input control. Initialised to 0x380 and then bit 7 cleared.</doc>
+    <field name="timing_flag" start="10" size="1" type="uint" grade="inferred"/>
+    <field name="const_8_9" start="8" size="2" type="uint" grade="unknown"/>
+    <field name="bit7" start="7" size="1" type="uint" grade="established"/>
+    <field name="sync_source" start="4" size="2" type="uint" grade="inferred"/>
+    <field name="bit1" start="1" size="1" type="uint" grade="inferred"/>
+    <field name="bit0" start="0" size="1" type="uint" grade="unknown"/>
+  </struct>
+  <struct name="VIF_ENABLE" size="4" grade="established" from="shipped kernel driver and video library readings; K35X .text 0xa03c" register="yes" offset="0x80180c" access="rw" reset="unknown">
+    <doc>Bit 0 enables video input; the kernel shadows it.</doc>
+    <field name="enable" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="VIF_DMUX" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53ea430 and 0x53ea6d0" register="yes" offset="0x80182c" access="rw" reset="unknown">
+    <doc>Input demultiplexer; initialised to 0x28.</doc>
+    <field name="bit7" start="7" size="1" type="uint" grade="unknown"/>
+    <field name="bit5" start="5" size="1" type="uint" grade="unknown"/>
+    <field name="mode" start="3" size="2" type="uint" grade="established"/>
+    <field name="selector" start="0" size="3" type="uint" grade="inferred"/>
+  </struct>
+  <struct name="HDOC_STATUS" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53ec7d0 and 0x53ece50" register="yes" offset="0x802004" access="rw" reset="unknown">
+    <doc>Output control. The library initialises it to 0xd800b without a genlock daughtercard and 0xc0000 with one, and holds bit 24 set while it reprograms.</doc>
+    <field name="hold_off" start="24" size="1" type="uint" grade="established"/>
+    <field name="e_to_e" start="23" size="1" type="uint" grade="inferred"/>
+    <field name="bit22" start="22" size="1" type="uint" grade="unknown"/>
+    <field name="sync_sel_17" start="17" size="1" type="uint" grade="inferred"/>
+    <field name="clock_sel_16_15" start="15" size="2" type="uint" grade="inferred"/>
+    <field name="timing_flag" start="12" size="1" type="uint" grade="inferred"/>
+    <field name="flag11" start="11" size="1" type="uint" grade="unknown"/>
+    <field name="flag10" start="10" size="1" type="uint" grade="unknown"/>
+    <field name="format_sel" start="7" size="3" type="uint" grade="established"/>
+    <field name="sel_6_5" start="5" size="2" type="uint" grade="established"/>
+    <field name="sync_sel_4" start="4" size="1" type="uint" grade="inferred"/>
+    <field name="sync_sel_3" start="3" size="1" type="uint" grade="inferred"/>
+    <field name="clock_sel_1_0" start="0" size="2" type="uint" grade="inferred"/>
+  </struct>
+  <struct name="HDOC_ENABLE" size="4" grade="established" from="shipped kernel driver and video library readings; K35X .text 0xa03c" register="yes" offset="0x80200c" access="rw" reset="unknown">
+    <doc>Bit 0 enables video output; the kernel shadows it.</doc>
+    <field name="enable" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="HDOC_FORMAT" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53eb450" register="yes" offset="0x802014" access="rw" reset="unknown">
+    <doc>Output raster size.</doc>
+    <field name="lines_minus_1" start="12" size="11" type="uint" grade="established"/>
+    <field name="samples_minus_1" start="0" size="12" type="uint" grade="established"/>
+  </struct>
+  <struct name="HDOC_XCC_RDEN" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53eb450" register="yes" offset="0x80201c" access="rw" reset="unknown">
+    <doc>(width + 59) in the low field, ORed with 0x3b000.</doc>
+  </struct>
+  <struct name="HDOC_TRS_HBLANK" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53eb450" register="yes" offset="0x802024" access="rw" reset="unknown">
+    <doc>(width + 8) &lt;&lt; 12 | 4.</doc>
+    <field name="hblank_end" start="12" size="12" type="uint" grade="established"/>
+    <field name="mode" start="0" size="12" type="uint" grade="established"/>
+  </struct>
+  <struct name="HDOC_LINE_REGS" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53eb450; HT" register="yes" offset="0x80202c" access="rw" count="5" stride="8" reset="unknown">
+    <doc>Five words of two 11-bit line numbers: active video and vertical blanking of each field, and the field bit.</doc>
+    <field name="line1" start="11" size="11" type="uint" grade="established"/>
+    <field name="line0" start="0" size="11" type="uint" grade="established"/>
+  </struct>
+  <struct name="HDOC_XCC_RDEN2" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53eb450" register="yes" offset="0x802054" access="rw" reset="unknown">
+    <doc>The same value as 0x80201c.</doc>
+  </struct>
+  <struct name="HDOC_RESYNC" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53f0110" register="yes" offset="0x802064" access="rw" reset="unknown">
+    <doc>Line and sample at which output resynchronises.</doc>
+    <field name="line" start="12" size="11" type="uint" grade="established"/>
+    <field name="sample" start="0" size="12" type="uint" grade="established"/>
+  </struct>
+  <struct name="HDOC_RESYNC_WNDW" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53f0110" register="yes" offset="0x80206c" access="rw" reset="unknown">
+    <doc>Resynchronisation window end, 7 samples after the resync point.</doc>
+    <field name="line" start="12" size="11" type="uint" grade="established"/>
+    <field name="sample" start="0" size="12" type="uint" grade="established"/>
+  </struct>
+  <struct name="HDOC_DATA_RDEN" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53eb450" register="yes" offset="0x802074" access="rw" reset="unknown">
+    <doc>(width + 2) | 0x2000.</doc>
+    <field name="mode" start="12" size="2" type="uint" grade="established"/>
+    <field name="end" start="0" size="12" type="uint" grade="established"/>
+  </struct>
+  <struct name="HDOC_FIFOA_WEN" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53eb450" register="yes" offset="0x80207c" access="rw" reset="unknown">
+    <doc>FIFO A write enable timing; the library stores 0x44.</doc>
+  </struct>
+  <struct name="HDOC_FIFOB_WEN" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53eb450" register="yes" offset="0x802084" access="rw" reset="unknown">
+    <doc>FIFO B write enable timing; the library stores 0x2046.</doc>
+  </struct>
+  <struct name="IXCC_CONTROL0" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53ea100; HT" register="yes" offset="0x802804" access="rw" reset="unknown">
+    <doc>Input converter control 0; written by the library after loading the image.</doc>
+    <field name="storage" start="0" size="9" type="uint" grade="established"/>
+  </struct>
+  <struct name="IXCC_CONTROL1" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53ea100; HT" register="yes" offset="0x80280c" access="rw" reset="unknown">
+    <doc>Input converter control 1.</doc>
+    <field name="storage" start="0" size="8" type="uint" grade="established"/>
+  </struct>
+  <struct name="IXCC_LUT_CONTROL" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53edaf0; HT" register="yes" offset="0x802814" access="rw" reset="unknown">
+    <doc>Lookup-table load control: 0, 8, component code ORed with 0x10, 8192 data words, then 8 and 0.</doc>
+    <field name="storage" start="0" size="5" type="uint" grade="established"/>
+  </struct>
+  <struct name="IXCC_LUT_DATA" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53edaf0" register="yes" offset="0x80281c" access="rw" reset="unknown">
+    <doc>Lookup-table data port.</doc>
+  </struct>
+  <struct name="OXCC_CONTROL0" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53ea100; HT" register="yes" offset="0x803004" access="rw" reset="unknown">
+    <doc>Output converter control 0; written by the library after loading the image.</doc>
+    <field name="storage" start="0" size="9" type="uint" grade="established"/>
+  </struct>
+  <struct name="OXCC_CONTROL1" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53ea100; HT" register="yes" offset="0x80300c" access="rw" reset="unknown">
+    <doc>Output converter control 1.</doc>
+    <field name="storage" start="0" size="10" type="uint" grade="established"/>
+  </struct>
+  <struct name="OXCC_LUT_CONTROL" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53edaf0; HT" register="yes" offset="0x803014" access="rw" reset="unknown">
+    <doc>Lookup-table load control: 0, 8, component code ORed with 0x10, 8192 data words, then 8 and 0.</doc>
+    <field name="storage" start="0" size="5" type="uint" grade="established"/>
+  </struct>
+  <struct name="OXCC_LUT_DATA" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53edaf0" register="yes" offset="0x80301c" access="rw" reset="unknown">
+    <doc>Lookup-table data port.</doc>
+  </struct>
+  <struct name="HINT_DATA" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53ef840 and 0x53ef8e0" register="yes" offset="0x803804" access="rw" reset="unknown">
+    <doc>Data of the indirect register file on the genlock daughtercard; 8 bits are used, wider values take two indexes.</doc>
+    <field name="value" start="0" size="8" type="uint" grade="established"/>
+  </struct>
+  <struct name="HINT_ADDR" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53ef840 and 0x53ef8e0" register="yes" offset="0x80380c" access="w" reset="unknown">
+    <doc>Index of the indirect register file, stored before each data access.</doc>
+  </struct>
+</genxml>
