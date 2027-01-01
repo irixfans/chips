@@ -39,6 +39,8 @@ The specification update's identification table (section 4.3, `cpuid[3]` bits 39
 
 The split of its rows into series follows the document's product list and its PAL revision table (9000: 7.46 to 9.20 on C1 and C2; 9100: 1.08 on A1); the identification table itself names only the two together as family `0x20`. The codename Montvale is not in that document: inferred. A 1.66 GHz, 9 MB per core capture therefore matches the 18 MB 9100 part.
 
+The product list of the Dual-Core Itanium 9000 and 9100 series datasheet (314054-002, October 2007, cover) names the 9050 at 1.6 GHz with 24 MB L3 and the 9140N at 1.6 GHz with 18 MB L3: established. Both sizes are per processor, since section 1.3 requires one cache size across a bus. Each core has its own L3, so 12 MB and 9 MB per core follow: inferred. The bus clock and ratio of these two parts are unknown. Section 2.7 sets the ratio from A[21:17]# at reset and gives no values, and the specification update's section 4.3 lists core and bus MHz for each S-spec but names no model.
+
 The PROM's CPU tables (SAL_B, `0xff6018a8` and `0xff6762a8`, 0x60-byte records keyed on the exact `cpuid[3]`) name these steppings. Established.
 
 | `cpuid[3]` | Stepping name in the table | PAL_A / PAL_B the FIT offers |
