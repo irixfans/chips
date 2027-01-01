@@ -484,6 +484,151 @@ kind = "registers"
 grade = "established"
 from = "devices/hal2/registers.toml"
 
+# ---- IP30 (Octane, Octane2) ----
+
+[[region]]
+platform = "ip30"
+name = "main memory, 16 KiB alias of the first RAM"
+base = 0x0
+length = 0x4000
+unit = "none"
+kind = "ram"
+grade = "established"
+from = "platforms/ip30/system-board.md#processor-physical-address-map"
+
+[[region]]
+platform = "ip30"
+name = "HEART processor-interface registers"
+base = 0x0ff00000
+unit = "heart"
+kind = "registers"
+grade = "established"
+from = "devices/heart/README.md#addresses-established"
+
+[[region]]
+platform = "ip30"
+name = "Crossbow, widget 0 small window"
+base = 0x10000000
+length = 0x1000000
+unit = "xbow"
+kind = "registers"
+grade = "established"
+from = "platforms/ip30/system-board.md#processor-physical-address-map"
+
+[[region]]
+platform = "ip30"
+name = "HEART widget block, widget 8 small window"
+base = 0x18000000
+length = 0x1000000
+unit = "none"
+kind = "registers"
+grade = "established"
+note = "The heart register map lists these widget registers at 0x100000 plus the slot offset; on the bus they are at this base plus the slot offset."
+from = "devices/heart/README.md#latches-the-kernel-reads-and-writes-as-8-byte-quantities"
+
+[[region]]
+platform = "ip30"
+name = "XIO widgets 9 to 14 small windows"
+base = 0x19000000
+length = 0x6000000
+unit = "none"
+kind = "bus"
+grade = "established"
+note = "16 MiB per widget; an empty widget refuses the access."
+from = "platforms/ip30/system-board.md#processor-physical-address-map"
+
+[[region]]
+platform = "ip30"
+name = "Bridge, widget 15 small window"
+base = 0x1f000000
+length = 0x1000000
+unit = "bridge"
+kind = "registers"
+grade = "established"
+from = "platforms/ip30/system-board.md#processor-physical-address-map"
+
+[[region]]
+platform = "ip30"
+name = "Bridge PCI configuration, type 0, devices 0 to 7"
+base = 0x1f020000
+length = 0x8000
+unit = "none"
+kind = "bus"
+grade = "established"
+from = "devices/bridge/README.md#register-conventions-established"
+
+[[region]]
+platform = "ip30"
+name = "Bridge PCI device windows, devices 0 to 7"
+base = 0x1f200000
+length = 0xa00000
+unit = "none"
+kind = "bus"
+grade = "established"
+note = "QL1040B at devices 0 and 1 and RAD at device 3; software places their base address registers, so their addresses are not fixed by the board."
+from = "devices/bridge/README.md#register-conventions-established"
+
+[[region]]
+platform = "ip30"
+name = "IOC3, PCI device 2 window as the PROM assigns it"
+base = 0x1f600000
+length = 0x100000
+unit = "ioc3"
+kind = "registers"
+grade = "established"
+from = "platforms/ip30/flash.md#what-the-prom-does-to-the-flash-prom-417-ip30prombin-program-addresses-read-in-full-unless-noted"
+
+[[region]]
+platform = "ip30"
+name = "boot flash, first aperture and reset vector"
+base = 0x1fc00000
+length = 0x200000
+unit = "none"
+kind = "flash"
+grade = "inferred"
+from = "platforms/ip30/flash.md#address-window-and-size"
+
+[[region]]
+platform = "ip30"
+name = "boot flash, alternate aperture"
+base = 0x1fe00000
+length = 0x200000
+unit = "none"
+kind = "flash"
+grade = "inferred"
+from = "platforms/ip30/flash.md#address-window-and-size"
+
+[[region]]
+platform = "ip30"
+name = "SDRAM, first address"
+base = 0x20000000
+unit = "none"
+kind = "ram"
+grade = "established"
+from = "platforms/ip30/system-board.md#processor-physical-address-map"
+
+[[region]]
+platform = "ip30"
+name = "XIO 2 GiB windows, one per widget"
+base = 0x800000000
+length = 0x800000000
+unit = "none"
+kind = "bus"
+grade = "inferred"
+note = "Widget w at 0x800000000 + w * 0x80000000, as the IRIX kernel computes it."
+from = "devices/heart/README.md#how-the-kernel-turns-a-widget-offset-into-a-processor-physical-address"
+
+[[region]]
+platform = "ip30"
+name = "XIO 64 GiB windows, widgets 1 to 15"
+base = 0x1000000000
+length = 0xf000000000
+unit = "none"
+kind = "bus"
+grade = "established"
+note = "Widget w at w << 36."
+from = "platforms/ip30/system-board.md#processor-physical-address-map"
+
 # ---- IP32 (O2) ----
 # Block bases are the register-map origin: each unit's offsets are relative to its base.
 
