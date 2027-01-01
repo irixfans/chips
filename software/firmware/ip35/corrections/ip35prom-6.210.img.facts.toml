@@ -4782,7 +4782,7 @@ why = "takes seven args and calls ioc_config_read_word and two helpers; no strin
 segment = "ip35prom"
 address = "0xc00000001fc2c648"
 name = "configure_port"
-prototype = "void configure_port(__uint64_t * a0, int a1)"
+prototype = "void configure_port(volatile unsigned char * a0, int a1)"
 basis = "source"
 confidence = 70
 why = "same as configure_port in the IP27 PROM; writes divisor bytes and line control to a UART and waits with rtc_time"
@@ -9668,3 +9668,9 @@ type = "unsigned char[10]"
 name = "scsi_cdb_c00000001313ab48"
 why = "SCSI READ DEFECT DATA command: dkscioctl copies 10 bytes"
 accessed = true
+
+[[routine]]
+segment = "ip35prom-elf"
+address = "0xc000000013081480"
+prototype = "void fn_c000000013081480(void)"
+basis = "binary"

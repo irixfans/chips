@@ -940,3 +940,18 @@ why = "inside the entry at 0xc00000001fc18f6c; also reached from 0xc00000001fc1a
 segment = "ip35prom"
 address = "0xc00000001fc1a48c"
 why = "inside the entry at 0xc00000001fc18f6c; also reached from 0xc00000001fc1a540, 0xc00000001fc1a570"
+
+[[split]]
+segment = "ip35prom-elf"
+address = "0xc0000000130e4f50"
+why = "the code builds this address and passes it to _check_dbg as the routine to continue in"
+
+[[split]]
+segment = "ip35prom-elf"
+address = "0xc0000000130e4f9c"
+why = "the restore path that both 0xc0000000130e4e80 and the continuation at 0xc0000000130e4f50 run into"
+
+[[tail]]
+segment = "ip35prom-elf"
+address = "0xc0000000130e4f9c"
+why = "reached by branch and fall-through from the two routines before it, in their frame"
