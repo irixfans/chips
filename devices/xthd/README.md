@@ -1,8 +1,8 @@
 # XT-HD (XT-HDIO): the HD I/O option board for Onyx2 and Origin
 
-Status: **first pass, not independently reviewed. No driver, Video Library module or firmware for this board is held. What
-is known is how the boot PROM finds it, what a stock IRIX kernel leaves alone, what `hinv` prints and what the owner's guides
-describe.** The register map behind that is unknown. No physical board was used.
+Status: **first pass, not independently reviewed. The board's own XT-HD 1.2 software set for IRIX 6.5.10 has been read for
+the kernel driver, the video library module and the diagnostic's register table. Its FPGA images and diagnostics programs were
+not analysed.** No physical board was used.
 
 Also known as: XT-HD, XTHD (the name in the PROM, the kernel headers and Discreet), XT-HDIO (the `hinv` name), XT-HDTV, HD I/O option board, HD I/O Board, HDTV1 (part 030-1282-001), `XT-HDIO Video`.
 
@@ -17,6 +17,7 @@ describe under the name "XT-HD", is now [xt-digvid-startup.md](xt-digvid-startup
 | [interrupts.md](interrupts.md) | interrupt sources and status-ring flags |
 | [registers.md](registers.md) | the register map, generated from `registers.toml` |
 | [start-up.md](start-up.md) | XG initialisation, FPGA loading and reset |
+| [dm3-comparison.md](dm3-comparison.md) | what the board shares with the DM3 |
 | [questions.md](questions.md) | every unknown with the smallest test |
 | [xt-digvid-startup.md](xt-digvid-startup.md) | the DM2 and DM3 start-up contract (a different board) |
 | [the placement note](../../software/video/discreet-hd-video-boards.md) | how this board relates to the TVO, the DM5 and the DM2 and DM3, and what each repository holds |
@@ -43,13 +44,11 @@ describe under the name "XT-HD", is now [xt-digvid-startup.md](xt-digvid-startup
 | XD | `usr/cpu/sysgen/IP27boot/xtdigvid.o` of the SGI DMediaPro DM2 and DM3 software 1.1.3ml set | strings that show the DM2 driver's lineage |
 | SW | Discreet application notes: the hardware map, the release hardware list, the video board usage note and the note on Inferno's video set-up | which Discreet releases name the board and how. The Discreet programs were not re-read, so every such row is **inferred** here |
 | S | sibling pages in this repository | the DM2 and DM3 reading of the same XG front end and block family |
+
 | K35X, K27X | `usr/cpu/sysgen/IP35boot/xthd.o` (sha256 `c837e79b8e179f4113cab43fee738749d04424fb256175571a66d4296acdaf69`) and `IP27boot/xthd.o` (`a67dea73f14cb962b3197583c6856885398ea9e2a7f12db0eb094e7956c5a5a1`) of the XT-HD 1.2 product | the kernel driver, by `.text` offset |
 | L | `usr/lib32/dmedia/video/XTHD.so` of the same product (`7f9d46ef9dc5cf6b186b2e0e1993e78b88bebf9dc749598a8667d42ac0c723d4`) | FPGA loading and video register programming, by address |
 | HT | `usr/diags/XTHD/bin/htvtst` of the same product (`121092a07f17049bb8b610eeb4be820b7305e0af34d93883c5ae99cce001ae6e`) | its register offset and mask table only |
 | IP | the XT-HD 1.2 install product for IRIX 6.5.10, archive `6.5.10_xthd_1.2.tar` (`208b5eccf7b4a3ede32d46bb71ec0da2ab56f59f11802a8875c84b59d119803e`): `xthd` (`3744e1d60104e47889b9b6b99f660d3a11983c793c0ba68d4373fa49a135f000`), `xthd.sw` (`d09d120d542b8f134551f8d3fe2c43847c3dd50d9acc724e9a3c3240978dd881`), `xthd.idb` (`946ac08ce793719c022d1995b9ec9d798a7afc52966ca736a1d69126611eb4ba`), `xthd.man`, `xthd.books`, `xthd_dev` | the files above; microcode under `usr/dmedia/ucode/xthd/`, `vl_xthd.h`, diagnostics and tools |
-
-Not held, and therefore not read: a kernel driver, widget firmware or FPGA file, `libvl` module or utility (`vcp`) for this board.
-The IRIX releases examined hold exactly one Video Library module, the DIVO one (`DIVO.so`).
 
 ## 1. What the board is
 
@@ -66,8 +65,8 @@ The IRIX releases examined hold exactly one Video Library module, the DIVO one (
 | Formats | release 1.1: 1920x1080i at 59.94 Hz and 1280x720p at 59.94 Hz, 4:2:2, 8 or 10 bit. Release 1.2 adds 1920x1080 at 50i, 24p, 23.98p, 25p and 24, 25 and 23.98 PsF, and 1920x1035i at 59.94 Hz. Pixel clock at most 74.25 MHz | established (G2 p. 2; G3 p. 2) |
 | Other features named | genlock to analogue tri-level (HD) or bi-level (SD) reference or to the digital input clock, free-run at 25 ppm uncalibrated; gamma look-up tables 13 bits wide; colour-space conversion and key scaling; board-internal loopback; user-programmable horizontal and vertical phase adjustment of the output video (G2 p. 3; G3 p. 4); automatic adjustment of input phase between links A and B, up to eight input clocks (G2 p. 2; G3 p. 3, "+/- eight"); UST on input and output; RGB in memory: release 1.1 says "up to 13 bits" (G2 p. 3), release 1.2 says "up to 48 bits/pixel" (G3 p. 3). The guides do not say how the two relate; they agree if each 13-bit component sits in 16 bits, which is how Appendix C draws the 13-bit word (inferred) | established (G2 pp. 2, 3; G3 pp. 3, 4); inferred (that the two wordings describe the same packing) |
 | Block diagram | a simplified figure shows an XG block on the XIO side, a GIF block with IDMA, ODMA, PIO and "IOCTL bus controller" units, a packer and an unpacker, a video input formatter (VIF) and a high-definition output controller (HDOC), input and output colour-space converters (iXCC, oXCC), gamma look-up tables with SSRAM, TRS analyser and insertion, a loopback path, and the genlock daughtercard. The figure is not a register or chip list | established as a figure (G2 p. 4) |
-| Pixel packings | the guide's Appendix C draws every memory packing the board transfers natively in real time (16, 20, 24 and 32 bit patterns, 4:2:2 and 4:4:4, RGBA and VYUA, the 10 and 10_10_10_2 words and the 12 and 13 bit words in 16 bits), bytes rising in address and bits most significant first. The layouts are tabulated in [the DM2 pixel formats](../dm2/pixel-formats.md) section 2 and summarised in [the DM2 start-up page, section 8](xt-digvid-startup.md#8-pixel-formats-and-their-relation-to-the-dm2); the board's own packer and unpacker hardware is not held | established (G2 pp. 57 to 72, layouts); unknown (the packing hardware) |
-| Same family of blocks as the DM2 | the board's Crosstalk front end is the XG chip, the one the DM2, DM3 and the InfiniteReality geometry board use (section 4). The DM2 and DM3 guides also draw the same GIF, packer, unpacker, VIF and HDOC blocks, and the DM2 driver names its GIF DMA control bits with an `XTHD_GIF_` prefix (section 2), so the GIF design is **inferred** to be shared. No GIF register is carried from the DM2 to this board | established (XG; IS, PR); inferred (GIF) |
+| Pixel packings | the guide's Appendix C draws every memory packing the board transfers natively in real time (16, 20, 24 and 32 bit patterns, 4:2:2 and 4:4:4, RGBA and VYUA, the 10 and 10_10_10_2 words and the 12 and 13 bit words in 16 bits), bytes rising in address and bits most significant first. The layouts are tabulated in [the DM2 pixel formats](../dm2/pixel-formats.md) section 2 and summarised in [the DM2 start-up page, section 8](xt-digvid-startup.md#8-pixel-formats-and-their-relation-to-the-dm2); the board's packer and unpacker images were not analysed | established (G2 pp. 57 to 72, layouts); unknown (the packing hardware) |
+| Same family of blocks as the DM3 | the board's Crosstalk front end is the XG chip, and its GIF has the same design at partly different offsets ([comparison](dm3-comparison.md)) | established (software use) |
 
 ## 2. Identity as the software prints it
 
@@ -79,11 +78,11 @@ The IRIX releases examined hold exactly one Video Library module, the DIVO one (
 | Sample listing | `XT-HDIO Video: controller 2, unit 0, version 0x0` after the Origin BASEIO line, from an IP27 system with two 180 MHz processors and 256 MB | established as a published sample (G3 pp. 95, 96) |
 | Inventory names | the kernel headers name class 12 type 13 `INV_VIDEO_XTHD`, "XIO XT-HDTV video". `hinv -t xthd` selects it | established (IS) |
 | Part numbers | `HDTV1` `030-1282-001` rev A (the board) and `HDTV_GENLOCK` `030-1382-003` rev A (the genlock daughtercard). That `HDTV1` is the I/O board and `HDTV_GENLOCK` the daughtercard is read from the names and the guide's block diagram | established as printed (G3 p. 96); inferred (which is which) |
-| Controller number 2 | one sample. Whether it is the same on every system, and what it counts, is not given | unknown |
-| Version word 0x0 | the guide's sample prints 0. `hinv` prints it from the third word of the inventory record (the record's state word); the DM2 prints the same constant. For this board no held software says what fills it or what it counts; the DM2 driver, a different board, sets the same word to 0 when it adds its inventory entry ([xt-digvid-startup.md](xt-digvid-startup.md) section 4) | established (the field); unknown (what it counts) |
+| Controller number 2 | assigned by the system's I/O configuration pass through a driver ioctl, so it depends on the system ([attach](attach.md#attach)) | established (K35X); unknown (the order of assignment) |
+| Version word 0x0 | `hinv` prints the inventory record's state word; the driver stores 0 ([attach](attach.md#attach)) | established (K35X) |
 | Naming lineage | the DM2 driver (XD) carries `XTHD_MAGIC1`, `XTHD_VERTEX_TYPE_BOARD`, `XTHD_VIDEO_DMA_DEPTH`, `XTHD_GIF_IDMA_CONTROL_DMA_VALID_MASK`, an `ioconfig` message "can't find video/xt-hd path" and a module configuration comment "xthd -> XIO-based systems only", while it registers `video/xt-digvid`. The strings read as leftovers of the older HD I/O driver | established (the strings); inferred (that they are inherited) |
 | Linux names | the public Linux klconfig header (5.3, `arch/mips/include/asm/sn/klconfig.h`) defines board type `KLTYPE_XTHD` as class `KLCLASS_PSEUDO_GFX` (0x60) with number 9, so 0x69, and structure type `KLSTRUCT_XTHD` 31. The class comment says HDTV cards that reach Crosstalk through a graphics hardware interface and are not graphics-class for software. The structure `klxthd_t` is the common component header plus one offset to the manufacturing NIC string, with no board-specific field. Linux 2.4.37 `include/asm-ia64/sn/invent.h` names inventory video type 13 `INV_VIDEO_XTHD`, "XIO XT-HDTV video", the same 13 that section 2 derives from `hinv`. The OpenBSD SGI port (`references/code/openbsd` pin `7011342f6a72`, `sys/arch/sgi/include/mnode.h` and `sgi/sginode.c`) carries the same structure type 31 only as the debug name "xthd"; it defines the HDTV board class (0x60) but no board type in it, and its I/O class 2 list has DIVO, TPU, GSN, GSN aux, PCI3, HIPPI and ATM but no HD I/O board. The NetBSD tree (pin `0747dc050541`) has no Origin or Onyx2 code in `sys/arch/sgimips` (no klconfig, hub or crosstalk files among its 244 files), so it carries nothing for this board. No BSD table gives a widget part or manufacturer number | established (public headers, read in this unit) |
-| Widget identity | part `0xc102`, manufacturer `0x2aa` (682): the XG chip. The PROM sends a widget with that part to `xg_widget_discover`, which treats the board as XTHD when the XG configuration word says subsystem 1 (section 4). The InfiniteReality (subsystem 0) and the DM2 and DM3 (subsystem 1) present the same part, so the part number alone does not name the board | established (IS, PR) |
+| Widget identity | part `0xc102`, manufacturer `0x2aa` (682): the XG chip. The driver registers for the same pair ([attach](attach.md#identity)). The PROM sends a widget with that part to `xg_widget_discover`, which treats the board as XTHD when the XG configuration word says subsystem 1 (section 4). The InfiniteReality (subsystem 0) and the DM2 and DM3 (subsystem 1) present the same part, so the part number alone does not name the board | established (IS, PR) |
 | Widget revision | no held source gives it, and the PROM does not test it | unknown; a read of the widget identification register on a board |
 | One-wire identity text | the PROM takes the `Laser` field (serial number, parsed as hexadecimal) and the `Name` field (at most 31 characters) from the board's one-wire part. The HD I/O board's `Name` is **inferred** to be `HDTV1`, from the `hinv -m` sample | established (the fields; PR); inferred (the text) |
 
@@ -121,10 +120,10 @@ at `0x64` and a one-wire part with `Name` and `Laser` fields. Nothing further is
 
 | Item | State | Grade |
 |---|---|---|
-| Other XG registers, the GIF, video and genlock registers | the DM2 pages give the XG registers its driver uses; none is carried to this board | unknown; the HD I/O driver's accessors |
-| Reset values | the PROM overwrites the control fields it sets and depends on no earlier value | unknown; the HD I/O driver, or a read before firmware on hardware |
-| Interrupt and DMA programming | not held | unknown; the HD I/O driver |
-| Firmware or FPGA load | the guide does not mention a load step or a firmware file. Whether the board loads FPGA images at attach, as the DM2 does through its GIF, is not known | unknown; the HD I/O install product |
+| Other XG registers, the GIF and video registers | [registers.md](registers.md) | established (software use) |
+| Reset values | initialisation overwrites what it sets; no reset value is shown | unknown; a read before firmware on hardware |
+| Interrupt and DMA programming | [interrupts.md](interrupts.md) and [dma.md](dma.md) | established (software use) |
+| Firmware or FPGA load | the kernel loads nothing; the video library loads FPGA images ([start-up](start-up.md#fpga-loading-library)) | established (L) |
 | UST and MSC | the guide says the UST and MSC pairs "are maintained in software and are valid only during a transfer"; `vlGetUSTMSCPair` and `vlGetFrontierMSC` block until at least one buffer has transferred; MSC advances by 1 per field for interlaced timings and per frame for progressive ones | established (G2 p. 37) |
 | Genlock | external references are tri-level analogue for HD and bi-level for SD; digital input clock; free-run at 25 ppm uncalibrated, better than 10 ppm after calibration and as good as 1 ppm when recalibrated for local references | established (G2 p. 2; G3 p. 3) |
 
@@ -132,16 +131,16 @@ at `0x64` and a one-wire part with `Name` and `Laser` fields. Nothing further is
 
 | Step | What | Grade |
 |---|---|---|
-| Install | an inst product from the HD I/O software CDs, with IRIX 6.5.4 or later from the same set; its name and file list are not held; the HD I/O 1.2 software disc (part 812-0958-004) is not held. After installation and a reboot `hinv` must print the XT-HDIO line | established (G3 p. 95); unknown (product and file names) |
-| Kernel driver | not held. The base kernel trees (6.5.22, 6.5.30 IP27 and IP35) carry no HD I/O object, and a name-only listing of 190 held 6.5, video and digital-media install discs finds no product or subsystem named `xthd`, `hdio`, `xt-hd` or `vl_xthd` (see [open questions](questions.md)) | established (absence from the media examined) |
+| Install | the inst product `xthd` (HD I/O 1.2, IRIX 6.5.10 or later), with `xthd_dev` for the header. After installation and a reboot `hinv` must print the XT-HDIO line | established (IP; G3 p. 95) |
+| Kernel driver | `xthd.o` for IP27 and IP35 in the product; the base kernel trees (6.5.22, 6.5.30) carry none | established (IP) |
 | Graphics driver | the base kernel's `kona_init` (KN `0xc000000000415cd4`) registers for part `0xc102`, manufacturer 682, so `kona_attach` (`0xc000000000416ba8`) is offered this board. It reads `0x64` and, when bits 2:0 are not 0, returns without setting anything up (`0xc000000000416c30` to `0x416c38`, exit at `0x416f30`) | established (KN) |
 | DM2 and DM3 driver | `xtdigvid`, if installed, registers for the same part and refuses a board whose one-wire text does not name `XT-DIGVID` ([start-up page, section 3](xt-digvid-startup.md#3-probe-what-the-driver-reads-at-attach)). So without the HD I/O product no held driver runs the board, and no `XT-HDIO Video` inventory line is expected | established (the check); inferred (the missing line) |
 | User API | Video Library. A program includes `dmedia/vl.h` and `dmedia/vl_xthd.h`, links `-lvl`, needs `dmedia_dev` and `dmedia_eoe`, and uses DMbuffers | established (G2 p. 7, 9) |
 | Nodes | one video source (the video input), one video drain (the video output), one memory source and one memory drain; each transfer path has exactly one video node and one memory node | established (G2 p. 9) |
 | Device controls | device-dependent controls have the prefix `VL_XTHD_`: `EE_MODE`, `INTERFACE_PRECISION`, `LOOPBACK`, `OUTPUT_REPEAT` appear in the index, and the guide's examples set the sync source to `VL_XTHD_SYNC_HOUSE` | established (G2 index, pp. 33, 34) |
 | Tools | the control panel `vcp` supplies the default values of the video controls; example programs `sdhd_memtovid` and `sdhd_vidtogfx` are installed under the `dmedia/video/XTHD` source directory | established (G2 pp. 11, 77) |
-| Device node and hwgraph path | not documented. The DM2 driver's leftover message names `video/xt-hd` | unknown; inferred (that the HD I/O driver registered `video/xt-hd` under the widget's hardware-graph vertex). The HD I/O driver would settle it |
-| Video daemon | the Video Library daemon `videod` serves the board as for DIVO; its module is not held | inferred |
+| Device node and hwgraph path | the driver creates `video/xt-hd` with one node per pipe; the library opens `/hw/video/xt-hd/<unit>p0` and `p1` | established (K35X, L) |
+| Video daemon | the product installs the Video Library module `XTHD.so` beside `DIVO.so`, with video daemon defaults files | established (IP) |
 
 ## 6. How Discreet selects the board
 
@@ -163,29 +162,27 @@ MSC pairs. Which controls the programs set at start-up, and whether any call fai
 
 ## 7. Where to stop
 
-PROM discovery can be modelled from section 4. Anything a guest does after that needs the HD I/O driver or a register map, and
-neither is held. A reader who gets one of the following can continue: the HD I/O installation set (the inst product named in
-the guide's Appendix E, with the kernel object and the `xthd` Video Library module), or a published hardware-graph or
-`hinv -vm` capture of an Onyx2 or Origin with the board. The DM2 driver pages are a hypothesis for the GIF (inferred only).
-[questions.md](questions.md) lists each unknown with the smallest test.
+A model can follow [attach.md](attach.md), [start-up.md](start-up.md), [dma.md](dma.md) and [interrupts.md](interrupts.md) for the
+driver and library paths. Not read: the FPGA images, the diagnostics programs beyond one register table, and the library's
+colour-converter, lookup-table and timing arithmetic. [questions.md](questions.md) lists what is open.
 
 ## Behaviour checklist
 
 | Section | Answer |
 |---|---|
-| register map | [the hardware contract](#4-hardware-contract) gives the four widget registers PROM discovery uses. Unknown: every other register; would be settled by the HD I/O install product's kernel object or Video Library module |
-| reset values | Unknown: no held software depends on one; would be settled by the HD I/O install product's kernel object |
-| bring-up sequence | PROM discovery and link set-up in [the hardware contract](#4-hardware-contract) and [placement](#3-placement); the guide's installation in [the guest software chain](#5-the-guest-software-chain). Unknown: the driver's attach; would be settled by the HD I/O kernel object |
-| interrupts | Unknown: no interrupt wiring is held; would be settled by the HD I/O install product's kernel object, see [open questions](questions.md) |
-| DMA and descriptor formats | Unknown: the block diagram shows DMA units but no descriptor format is held, see [what the board is](#1-what-the-board-is); would be settled by the HD I/O install product's kernel object |
-| byte order | the PROM and kernel read the widget registers as 32-bit big-endian words, [the hardware contract](#4-hardware-contract). Memory pixel order is in the pixel packings row of section 1. Unknown: DMA swapping; would be settled by the HD I/O kernel object |
-| error behaviour | an unknown subsystem value or unreadable identity text, [the hardware contract](#4-hardware-contract); the link LEDs, [what the board is](#1-what-the-board-is). Unknown: error registers and reporting; would be settled by the HD I/O kernel object |
+| register map | [registers.md](registers.md) and [the hardware contract](#4-hardware-contract) |
+| reset values | Unknown: initialisation overwrites what it sets; would be settled by a read before firmware on a board |
+| bring-up sequence | [start-up.md](start-up.md), [attach.md](attach.md) and PROM discovery in [the hardware contract](#4-hardware-contract) |
+| interrupts | [interrupts.md](interrupts.md) |
+| DMA and descriptor formats | [dma.md](dma.md) |
+| byte order | registers, map RAM and ring are 32-bit big-endian words with no swapping, [dma.md](dma.md#map-ram). Memory pixel order is in the pixel packings row of section 1. Unknown: what the packer images do to bytes; would be settled by a capture |
+| error behaviour | [interrupts.md](interrupts.md), [dma.md](dma.md#completion-and-errors), [attach.md](attach.md#error-paths) |
 | timing and ordering | [hardware contract](#4-hardware-contract) (UST and MSC rules and genlock, from the guide) |
 | revision differences | [identity as the software prints it](#2-identity-as-the-software-prints-it) and [what the board is](#1-what-the-board-is) (release 1.1 and 1.2 formats and the genlock daughtercard) |
 | software expectations | [the guest software chain](#5-the-guest-software-chain) and [how Discreet selects the board](#6-how-discreet-selects-the-board) |
 | pixel formats and arithmetic | [what the board is](#1-what-the-board-is) (link usage, formats, 13-bit gamma tables); packing layouts are in the guide's Appendix C (see the pixel packings row of section 1); the packer hardware is unknown, would be settled by the board's Video Library module |
-| algorithms | Unknown: the board's colour-space and gamma arithmetic is not described beyond the guide's feature list; would be settled by the board's Video Library module or the HD I/O install product |
-| errata and driver workarounds | Unknown: no driver is held; would be settled by the HD I/O install product's kernel object, see [open questions](questions.md) |
+| algorithms | Unknown: the library's colour-converter, lookup-table and timing arithmetic was not read; would be settled by reading `XTHD.so` |
+| errata and driver workarounds | the XG error handler resets the widget before it reads the cause, [interrupts.md](interrupts.md#xg-error-interrupt). Unknown: others; would be settled by reading the library's revision-dependent paths |
 | board wiring | [placement](#3-placement) and [what the board is](#1-what-the-board-is) (connector, genlock BNCs, GPI) |
 
 Checklist: complete
@@ -204,5 +201,5 @@ Hardware-only:
 2. What bits 31:3 of the XG configuration word read on this board.
 3. The board's one-wire text beyond the field names the PROM parses.
 
-Everything after discovery (registers, DMA, interrupts, FPGA load, controls at start-up) waits on software that is not held,
-and the slot rules on a hardware guide; [questions.md](questions.md) names each.
+The driver and library pages were added after that read and have not been cold read. The slot rules wait on a hardware guide;
+[questions.md](questions.md) names each open item.
