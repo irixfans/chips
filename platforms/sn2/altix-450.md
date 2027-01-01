@@ -46,6 +46,9 @@ is the same as the first-generation SHub's; the guide's own label is the evidenc
   4700 IRU. The 450 guide prints no slot-by-slot listing, so which blade the guide's single-wide parts correspond to
   in that table is **inferred** (same slot counts), as on the [IRU page](altix-4700-iru.md#blade-types).
 - Which slot takes the double-wide blade: **unknown**; the guide's figure shows five equal slots.
+- The 2007 Altix 450 product datasheet (SGI, print code J15167) says the double-width base I/O blade and the
+  double-width three-slot PCI-X blade are for blade slot 1 only: established as a datasheet statement. It does not say
+  what occupies slot 0; the guide pages read for this page do not repeat the rule.
 
 ### IRU and chassis count (established)
 
