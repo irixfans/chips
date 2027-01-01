@@ -3049,7 +3049,7 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":9097,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":9098,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"software/kernel/ip27/entropy-readers.md#kernel-routines-that-read-the-hub-real-time-counter-for-entropy-ip27-build","grade":"named-only","row":9102,"section":"Kernel routines that read the Hub real-time counter for entropy (IP27 build)","state":"To do"}
-{"doc":"devices/tvo/guest-software.md#the-sleep-tick","grade":"named-only","row":9118,"section":"The sleep tick","state":"To do"}
+{"doc":"devices/shub/shub2-to-shell.md#the-variable-store-erase-loop-and-the-tick-over-it","grade":"named-only","row":9118,"section":"The variable-store erase loop and the tick over it","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":9119,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":9124,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":9236,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -5047,7 +5047,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":21197,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
 {"doc":"devices/xio_fc/README.md#firmware-placed-bar-0-and-the-6521-reserve-defect","grade":"named-only","row":21198,"section":"Firmware-placed BAR 0 and the 6.5.21 reserve defect","state":"To do"}
 {"doc":"devices/shub/prom-reset.md#accesses-in-order-on-a-lone-node","grade":"named-only","row":21199,"section":"Accesses, in order, on a lone node","state":"To do"}
-{"doc":"devices/tvo/guest-software.md#the-sleep-tick","grade":"named-only","row":21219,"section":"The sleep tick","state":"To do"}
+{"doc":"devices/shub/shub2-to-shell.md#the-variable-store-erase-loop-and-the-tick-over-it","grade":"named-only","row":21219,"section":"The variable-store erase loop and the tick over it","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":21220,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":21225,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":21337,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -6897,7 +6897,7 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":32370,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":32371,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"software/kernel/ip27/entropy-readers.md#kernel-routines-that-read-the-hub-real-time-counter-for-entropy-ip27-build","grade":"named-only","row":32375,"section":"Kernel routines that read the Hub real-time counter for entropy (IP27 build)","state":"To do"}
-{"doc":"devices/tvo/guest-software.md#the-sleep-tick","grade":"named-only","row":32391,"section":"The sleep tick","state":"To do"}
+{"doc":"devices/shub/shub2-to-shell.md#the-variable-store-erase-loop-and-the-tick-over-it","grade":"named-only","row":32391,"section":"The variable-store erase loop and the tick over it","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":32392,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":32397,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"software/kernel/ip27/bridge-routines.md#routines-of-the-ip27-kernel-that-serve-the-bridge-family","grade":"named-only","row":32420,"section":"Routines of the IP27 kernel that serve the Bridge family","state":"To do"}
@@ -8706,7 +8706,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":43229,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
 {"doc":"devices/xio_fc/README.md#firmware-placed-bar-0-and-the-6521-reserve-defect","grade":"named-only","row":43230,"section":"Firmware-placed BAR 0 and the 6.5.21 reserve defect","state":"To do"}
 {"doc":"devices/shub/prom-reset.md#accesses-in-order-on-a-lone-node","grade":"named-only","row":43231,"section":"Accesses, in order, on a lone node","state":"To do"}
-{"doc":"devices/tvo/guest-software.md#the-sleep-tick","grade":"named-only","row":43249,"section":"The sleep tick","state":"To do"}
+{"doc":"devices/shub/shub2-to-shell.md#the-variable-store-erase-loop-and-the-tick-over-it","grade":"named-only","row":43249,"section":"The variable-store erase loop and the tick over it","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":43250,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":43255,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":43368,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -10552,7 +10552,7 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":54199,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":54200,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"software/kernel/ip27/entropy-readers.md#kernel-routines-that-read-the-hub-real-time-counter-for-entropy-ip27-build","grade":"named-only","row":54204,"section":"Kernel routines that read the Hub real-time counter for entropy (IP27 build)","state":"To do"}
-{"doc":"devices/tvo/guest-software.md#the-sleep-tick","grade":"named-only","row":54220,"section":"The sleep tick","state":"To do"}
+{"doc":"devices/shub/shub2-to-shell.md#the-variable-store-erase-loop-and-the-tick-over-it","grade":"named-only","row":54220,"section":"The variable-store erase loop and the tick over it","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":54221,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":54226,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"software/kernel/ip27/bridge-routines.md#routines-of-the-ip27-kernel-that-serve-the-bridge-family","grade":"named-only","row":54249,"section":"Routines of the IP27 kernel that serve the Bridge family","state":"To do"}
@@ -12450,7 +12450,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":65818,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
 {"doc":"devices/xio_fc/README.md#firmware-placed-bar-0-and-the-6521-reserve-defect","grade":"named-only","row":65819,"section":"Firmware-placed BAR 0 and the 6.5.21 reserve defect","state":"To do"}
 {"doc":"devices/shub/prom-reset.md#accesses-in-order-on-a-lone-node","grade":"named-only","row":65820,"section":"Accesses, in order, on a lone node","state":"To do"}
-{"doc":"devices/tvo/guest-software.md#the-sleep-tick","grade":"named-only","row":65838,"section":"The sleep tick","state":"To do"}
+{"doc":"devices/shub/shub2-to-shell.md#the-variable-store-erase-loop-and-the-tick-over-it","grade":"named-only","row":65838,"section":"The variable-store erase loop and the tick over it","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":65839,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":65844,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":65956,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -14278,7 +14278,7 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":76612,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":76613,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"software/kernel/ip27/entropy-readers.md#kernel-routines-that-read-the-hub-real-time-counter-for-entropy-ip27-build","grade":"named-only","row":76617,"section":"Kernel routines that read the Hub real-time counter for entropy (IP27 build)","state":"To do"}
-{"doc":"devices/tvo/guest-software.md#the-sleep-tick","grade":"named-only","row":76633,"section":"The sleep tick","state":"To do"}
+{"doc":"devices/shub/shub2-to-shell.md#the-variable-store-erase-loop-and-the-tick-over-it","grade":"named-only","row":76633,"section":"The variable-store erase loop and the tick over it","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":76634,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":76639,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"software/kernel/ip27/bridge-routines.md#routines-of-the-ip27-kernel-that-serve-the-bridge-family","grade":"named-only","row":76744,"section":"Routines of the IP27 kernel that serve the Bridge family","state":"To do"}
@@ -16179,7 +16179,7 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":87397,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":87398,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"software/kernel/ip27/entropy-readers.md#kernel-routines-that-read-the-hub-real-time-counter-for-entropy-ip27-build","grade":"named-only","row":87402,"section":"Kernel routines that read the Hub real-time counter for entropy (IP27 build)","state":"To do"}
-{"doc":"devices/tvo/guest-software.md#the-sleep-tick","grade":"named-only","row":87418,"section":"The sleep tick","state":"To do"}
+{"doc":"devices/shub/shub2-to-shell.md#the-variable-store-erase-loop-and-the-tick-over-it","grade":"named-only","row":87418,"section":"The variable-store erase loop and the tick over it","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":87419,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":87424,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"software/kernel/ip27/bridge-routines.md#routines-of-the-ip27-kernel-that-serve-the-bridge-family","grade":"named-only","row":87528,"section":"Routines of the IP27 kernel that serve the Bridge family","state":"To do"}
@@ -18474,7 +18474,7 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":98985,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":98986,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"software/kernel/ip27/entropy-readers.md#kernel-routines-that-read-the-hub-real-time-counter-for-entropy-ip27-build","grade":"named-only","row":98990,"section":"Kernel routines that read the Hub real-time counter for entropy (IP27 build)","state":"To do"}
-{"doc":"devices/tvo/guest-software.md#the-sleep-tick","grade":"named-only","row":99006,"section":"The sleep tick","state":"To do"}
+{"doc":"devices/shub/shub2-to-shell.md#the-variable-store-erase-loop-and-the-tick-over-it","grade":"named-only","row":99006,"section":"The variable-store erase loop and the tick over it","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":99007,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":99012,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"devices/at29c040a/README.md#how-the-shipped-irix-o2-kernel-programs-it-established","grade":"named-only","row":99037,"section":"How the shipped IRIX O2 kernel programs it (established)","state":"To do"}
@@ -22104,7 +22104,7 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":112200,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":112201,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"software/kernel/ip27/entropy-readers.md#kernel-routines-that-read-the-hub-real-time-counter-for-entropy-ip27-build","grade":"named-only","row":112205,"section":"Kernel routines that read the Hub real-time counter for entropy (IP27 build)","state":"To do"}
-{"doc":"devices/tvo/guest-software.md#the-sleep-tick","grade":"named-only","row":112221,"section":"The sleep tick","state":"To do"}
+{"doc":"devices/shub/shub2-to-shell.md#the-variable-store-erase-loop-and-the-tick-over-it","grade":"named-only","row":112221,"section":"The variable-store erase loop and the tick over it","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":112222,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":112227,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":112339,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -25108,7 +25108,7 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":124932,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":124933,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"software/kernel/ip27/entropy-readers.md#kernel-routines-that-read-the-hub-real-time-counter-for-entropy-ip27-build","grade":"named-only","row":124937,"section":"Kernel routines that read the Hub real-time counter for entropy (IP27 build)","state":"To do"}
-{"doc":"devices/tvo/guest-software.md#the-sleep-tick","grade":"named-only","row":124953,"section":"The sleep tick","state":"To do"}
+{"doc":"devices/shub/shub2-to-shell.md#the-variable-store-erase-loop-and-the-tick-over-it","grade":"named-only","row":124953,"section":"The variable-store erase loop and the tick over it","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":124954,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":124959,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"devices/at29c040a/README.md#how-the-shipped-irix-o2-kernel-programs-it-established","grade":"named-only","row":125065,"section":"How the shipped IRIX O2 kernel programs it (established)","state":"To do"}
@@ -28818,7 +28818,7 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":138911,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":138912,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"software/kernel/ip27/entropy-readers.md#kernel-routines-that-read-the-hub-real-time-counter-for-entropy-ip27-build","grade":"named-only","row":138916,"section":"Kernel routines that read the Hub real-time counter for entropy (IP27 build)","state":"To do"}
-{"doc":"devices/tvo/guest-software.md#the-sleep-tick","grade":"named-only","row":138932,"section":"The sleep tick","state":"To do"}
+{"doc":"devices/shub/shub2-to-shell.md#the-variable-store-erase-loop-and-the-tick-over-it","grade":"named-only","row":138932,"section":"The variable-store erase loop and the tick over it","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":138933,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":138938,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":139043,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -32243,7 +32243,7 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":152656,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":152657,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"software/kernel/ip27/entropy-readers.md#kernel-routines-that-read-the-hub-real-time-counter-for-entropy-ip27-build","grade":"named-only","row":152661,"section":"Kernel routines that read the Hub real-time counter for entropy (IP27 build)","state":"To do"}
-{"doc":"devices/tvo/guest-software.md#the-sleep-tick","grade":"named-only","row":152677,"section":"The sleep tick","state":"To do"}
+{"doc":"devices/shub/shub2-to-shell.md#the-variable-store-erase-loop-and-the-tick-over-it","grade":"named-only","row":152677,"section":"The variable-store erase loop and the tick over it","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":152678,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":152683,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":152710,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -36082,7 +36082,7 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":167935,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":167936,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"software/kernel/ip27/entropy-readers.md#kernel-routines-that-read-the-hub-real-time-counter-for-entropy-ip27-build","grade":"named-only","row":167940,"section":"Kernel routines that read the Hub real-time counter for entropy (IP27 build)","state":"To do"}
-{"doc":"devices/tvo/guest-software.md#the-sleep-tick","grade":"named-only","row":167956,"section":"The sleep tick","state":"To do"}
+{"doc":"devices/shub/shub2-to-shell.md#the-variable-store-erase-loop-and-the-tick-over-it","grade":"named-only","row":167956,"section":"The variable-store erase loop and the tick over it","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":167957,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":167962,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":167982,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -39636,7 +39636,7 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":182554,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":182555,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"software/kernel/ip27/entropy-readers.md#kernel-routines-that-read-the-hub-real-time-counter-for-entropy-ip27-build","grade":"named-only","row":182559,"section":"Kernel routines that read the Hub real-time counter for entropy (IP27 build)","state":"To do"}
-{"doc":"devices/tvo/guest-software.md#the-sleep-tick","grade":"named-only","row":182575,"section":"The sleep tick","state":"To do"}
+{"doc":"devices/shub/shub2-to-shell.md#the-variable-store-erase-loop-and-the-tick-over-it","grade":"named-only","row":182575,"section":"The variable-store erase loop and the tick over it","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":182576,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":182581,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":182608,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -43681,7 +43681,7 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":199250,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":199256,"section":"Behaviour summary","state":"To do"}
 {"doc":"devices/montecito/README.md#msr-1180-and-msr-1182-what-the-two-cores-of-a-socket-share","grade":"named-only","row":199266,"section":"MSR 1180 and MSR 1182: what the two cores of a socket share","state":"To do"}
-{"doc":"devices/tvo/guest-software.md#the-sleep-tick","grade":"named-only","row":199308,"section":"The sleep tick","state":"To do"}
+{"doc":"devices/shub/shub2-to-shell.md#the-variable-store-erase-loop-and-the-tick-over-it","grade":"named-only","row":199308,"section":"The variable-store erase loop and the tick over it","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":199309,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":199313,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":199333,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
@@ -47024,7 +47024,7 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":214058,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":214059,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"software/kernel/ip27/entropy-readers.md#kernel-routines-that-read-the-hub-real-time-counter-for-entropy-ip27-build","grade":"named-only","row":214063,"section":"Kernel routines that read the Hub real-time counter for entropy (IP27 build)","state":"To do"}
-{"doc":"devices/tvo/guest-software.md#the-sleep-tick","grade":"named-only","row":214079,"section":"The sleep tick","state":"To do"}
+{"doc":"devices/shub/shub2-to-shell.md#the-variable-store-erase-loop-and-the-tick-over-it","grade":"named-only","row":214079,"section":"The variable-store erase loop and the tick over it","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":214080,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":214085,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"devices/at29c040a/README.md#how-the-shipped-irix-o2-kernel-programs-it-established","grade":"named-only","row":214106,"section":"How the shipped IRIX O2 kernel programs it (established)","state":"To do"}
@@ -50299,7 +50299,7 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":229464,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":229470,"section":"Behaviour summary","state":"To do"}
 {"doc":"devices/montecito/README.md#msr-1180-and-msr-1182-what-the-two-cores-of-a-socket-share","grade":"named-only","row":229480,"section":"MSR 1180 and MSR 1182: what the two cores of a socket share","state":"To do"}
-{"doc":"devices/tvo/guest-software.md#the-sleep-tick","grade":"named-only","row":229521,"section":"The sleep tick","state":"To do"}
+{"doc":"devices/shub/shub2-to-shell.md#the-variable-store-erase-loop-and-the-tick-over-it","grade":"named-only","row":229521,"section":"The variable-store erase loop and the tick over it","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":229522,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":229526,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":229546,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
@@ -53982,7 +53982,7 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":246024,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":246030,"section":"Behaviour summary","state":"To do"}
 {"doc":"devices/montecito/README.md#msr-1180-and-msr-1182-what-the-two-cores-of-a-socket-share","grade":"named-only","row":246040,"section":"MSR 1180 and MSR 1182: what the two cores of a socket share","state":"To do"}
-{"doc":"devices/tvo/guest-software.md#the-sleep-tick","grade":"named-only","row":246078,"section":"The sleep tick","state":"To do"}
+{"doc":"devices/shub/shub2-to-shell.md#the-variable-store-erase-loop-and-the-tick-over-it","grade":"named-only","row":246078,"section":"The variable-store erase loop and the tick over it","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":246079,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":246083,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":246103,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
@@ -57607,7 +57607,7 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":261490,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":261491,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"software/kernel/ip27/entropy-readers.md#kernel-routines-that-read-the-hub-real-time-counter-for-entropy-ip27-build","grade":"named-only","row":261495,"section":"Kernel routines that read the Hub real-time counter for entropy (IP27 build)","state":"To do"}
-{"doc":"devices/tvo/guest-software.md#the-sleep-tick","grade":"named-only","row":261511,"section":"The sleep tick","state":"To do"}
+{"doc":"devices/shub/shub2-to-shell.md#the-variable-store-erase-loop-and-the-tick-over-it","grade":"named-only","row":261511,"section":"The variable-store erase loop and the tick over it","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":261512,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":261517,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":261537,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -61627,7 +61627,7 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":279171,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":279177,"section":"Behaviour summary","state":"To do"}
 {"doc":"devices/montecito/README.md#msr-1180-and-msr-1182-what-the-two-cores-of-a-socket-share","grade":"named-only","row":279187,"section":"MSR 1180 and MSR 1182: what the two cores of a socket share","state":"To do"}
-{"doc":"devices/tvo/guest-software.md#the-sleep-tick","grade":"named-only","row":279229,"section":"The sleep tick","state":"To do"}
+{"doc":"devices/shub/shub2-to-shell.md#the-variable-store-erase-loop-and-the-tick-over-it","grade":"named-only","row":279229,"section":"The variable-store erase loop and the tick over it","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":279230,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":279234,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":279254,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
