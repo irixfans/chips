@@ -70,7 +70,7 @@ Status is 0 unless stated. `r9` to `r11` are the return registers.
 | VM_PAGE_SIZE (34) | insertable and purge both `0x155557000` (4K 8K 16K 64K 256K 1M 4M 16M 64M 256M 1G 4G) | established | `0xff9667e0` |
 | VM_INFO (7) | level 0 instruction and data TC: `0x202001`; level 1: `0x400808001`; page mask `0x155557000` | established | table `0xff96a6e0` |
 | FREQ_BASE (13) | -1, not implemented; Linux uses `SAL_FREQ_BASE` | established | `0xff964100` |
-| FREQ_RATIOS (14) | bus ratio 1/1; processor and ITC ratios computed from MSRs 1164, 1165, 1171, 1176 | established; the ratios are unknown | `0xff964120` |
+| FREQ_RATIOS (14) | bus ratio 1/1; processor and ITC ratios computed from MSRs 1164, 1165, 1171, 1176 ([frequency ratios](#frequency-ratios)) | established | `0xff964120` |
 | PERF_MON_INFO (15) | `r9` = `0x8122f0c` (12 generic pairs, width 47, cycle event `0x12`, retired event `0x08`); buffer words: PMC mask `0x7ff0000fff1`, PMD mask `0xffff00df0000fff1`, cycle mask `0xfff0`, retired mask `0xfff0`, rest 0 | established | `0xff965350` |
 | MEM_ATTRIB (5) | `0xf1` | established | `0xff965220` |
 | PTCE_INFO (6) | base 0, counts `0x100000001`, strides 0 | established | `0xff965b40` |
@@ -313,6 +313,35 @@ PAL_HALT (`0xff964230`) takes state 2 or 3. PAL_HALT_LIGHT (`0xff964740`) return
 
 Linux's light halt therefore ends in an instruction a model must implement as a wait for interrupt. The stock PROM's own PAL entry shim answers halt calls with success, without halting, on every CPU except `cpuid[3]` bits 39:16 = `0x002000`, so Montvale does not reach this path there ([PAL instructions](../../software/firmware/snprom/pal-instructions.md)).
 
+## Frequency ratios
+
+PAL_FREQ_RATIOS returns each ratio as numerator in bits 63:32 and denominator in bits 31:0: processor in `r9`, bus in `r10`, ITC in `r11`. The MSRs are read through `msr[1167]`. Addresses are PAL_B 9.68's, then 1.14's.
+
+| Result | How PAL forms it | Rating | Where |
+|---|---|---|---|
+| bus | constant 1/1 | established | `0xff971320`, `0xffa3c280` |
+| ITC | numerator from `msr[1176]` bits 31:28 (9.68: codes 0 to 10 give 6 to 16; 1.14: codes 4 to 14 give 5 to 15; else -3). Denominator from `msr[1165]` bits 4:3: 4, 8, 16 or 32 | established | `0xff971350`, `0xffa3c2b0`; tables `0xff971654` and `0xff97164c`, `0xffa3c5b4` and `0xffa3c5ac` |
+| processor, core code 0 | the core code is `msr[1164]` bits 11:6 when `msr[1171]` bits 5:4 are 0 or 1, else bits 5:0. Result is (multiplier x bus MHz) / bus MHz, the multiplier as in the ITC numerator. Bus MHz is 200 unless `msr[1176]` bits 26:22 select another (codes 2 to 6: 200, 7 to 11: 267, 12 to 16: 333, 17 to 21: 400) | established | `0xff970b80`, `0xffa3baa0`; table `0xff971618`, `0xffa3c578` |
+| processor, other core codes | core MHz from a table (code n: 800 + 100 x (n - 3), with special entries such as 1420) / bus MHz. With `msr[1176]` bits 26:22 at 0 or 31 the bus code comes from bits 31:28, for the 1.4 and 1.6 GHz codes only | established | tables `0xff9715b0`, `0xff9715e4`; `0xffa3c510`, `0xffa3c544` |
+
+`msr[1164]` bit 35 set makes the call spin, and `msr[1171]` bits 5:4 = 3 returns -3. No constant-index write in PAL changes `msr[1165]` bits 4:3 or `msr[1176]` bits 31:22 (writes of 1165 only set bit 2), so the hardware supplies them: inferred, since computed-index writes were not resolved. Whether they come from the A[21:17]# reset straps or from fuses is unknown. PAL_FREQ_BASE returns -1 (`0xff964100`).
+
+The SHub 2 PROM's SAL takes the bus clock from the SHub, not from PAL:
+
+| Fact | Rating |
+|---|---|
+| `SAL_FREQ_BASE` type 0 (handler `0xff5834e0`) returns the clock that `0xff420ce0` decodes from `SH2_FSB_POWER_ON_CONFIG` (`0x2001_0008`) bits 63:60: 0, 2, 4, 6 give 200, 266, 333.5, 400 MHz. Type 1 (ITC) returns -1 as the frequency | established |
+| The PROM's own ITC rate is that clock times PAL's ITC ratio (`0xff425140`, `0xff425240`), or twice the clock if PAL fails (`0xff4254b0`) | established |
+
+So the ITC runs at bus clock x multiplier / D. Where the multiplier is the real core multiplier, that is core clock / D with D = 4, 8, 16 or 32, never the core clock. This is the family `0x20` rule; the Itanium 2 PAL returns equal processor and ITC ratios ([SMP and timers](../../software/firmware/snprom/smp-and-timers.md)).
+
+| Part | D | Rating |
+|---|---|---|
+| 9140N (model 1) | 4: a cpuinfo capture shows 1.6 GHz with ITC 400 MHz, and another model 1 machine 1669 MHz with 416.875 MHz (333.5 x 5 / 4) | inferred (captures not known to be SGI machines) |
+| 9050 (model 0) | 4 | inferred from the model 1 captures and the PROM's fallback; no model 0 capture read |
+
+For a 1.6 GHz part with a 400 MHz ITC a model supplies: SHub `0x2001_0008` bits 63:60 = 0; `msr[1165]` bits 4:3 = 0; `msr[1176]` bits 31:28 = 2 for PAL_B 9.68 (model 0) or 7 for 1.14 (model 1), bits 26:22 = 0; `msr[1164]` bits 11:0 = 0 and bit 35 = 0; `msr[1171]` bits 5:4 = 0. PAL then returns processor 1600/200, bus 1/1 and ITC 8/4.
+
 ## Unaligned FP loads
 
 With `psr.ac` clear, the Montecito PAL self-test requires no fault for an 8-byte FP load at byte 1 of a 16-byte block, which crosses an 8-byte boundary, and requires a fault for one at byte 9, which crosses the 16-byte boundary ([the test](../../software/firmware/snprom/itanium-family-0x20.md#why-a-processor-gets-there-at-the-switch-to-ram)). Itanium 2 behaves this way: 4-byte and 8-byte FP loads may be unaligned within a 16-byte window (reference manual 251110-003, section 5.5, p. 42). The PAL code is established; that a 9000-series part does it is inferred from that code, and no Montecito document read states the window.
@@ -396,7 +425,7 @@ The cpuinfo captures show both shapes. `256ia64-64n2s2c` (family 32, model 1, re
 ## Unknown, and what would settle it
 
 - `cpuid[3]` revision and `cpuid[4]` on a shipped Montecito Altix: its `/proc/cpuinfo`.
-- Processor, bus and ITC ratios: the MSR 1164, 1165, 1171 and 1176 layouts from the PAL_A and PAL_B code, or cpuinfo from the part being modelled.
+- The values a part holds in `msr[1165]` bits 4:3 and `msr[1176]` bits 31:22: reads on a part, or its cpuinfo for the resulting ratios ([frequency ratios](#frequency-ratios)).
 - Which reserved words and MSRs run on the boot path: an instruction trace of this PAL from reset.
 - The unit and rate of `msr[1163]`: it and `ar.itc` read together on a part.
 - Reset values of the thread and fuse MSRs (763, 1176, 1180, 1182) and so LOGICAL_TO_PHYSICAL's values: read their consumers in PAL_A.
@@ -416,7 +445,7 @@ The cpuinfo captures show both shapes. `256ia64-64n2s2c` (family 32, model 1, re
 | DMA and descriptor formats | Not applicable: the processor has no DMA engine and defines no descriptor format (RM 308065-001 describes none) |
 | byte order | Architectural, SDM volume 1; nothing model-specific found |
 | error behaviour | [PAL spin codes](#pal-spin-codes); machine-check behaviour not read |
-| timing and ordering | [Cache latencies](#caches-cache_info), [halt latencies](#halt-states-halt_info) |
+| timing and ordering | [Cache latencies](#caches-cache_info), [halt latencies](#halt-states-halt_info), [frequency ratios](#frequency-ratios) |
 | revision differences | [CPUID](#cpuid) |
 | software expectations | [PAL procedures at boot](#which-pal-procedures-are-called-at-boot), [returns](#what-this-pal-returns) |
 | pixel formats and arithmetic | Not applicable: a general-purpose processor |

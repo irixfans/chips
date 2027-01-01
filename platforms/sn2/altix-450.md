@@ -45,10 +45,12 @@ is the same as the first-generation SHub's; the guide's own label is the evidenc
   or Altix 4700", one table for both. Its `blade` example (p.44, again as Example 3-3 on p.55) lists ten slots and two `DUAL_ROUTER` boards, which is a
   4700 IRU. The 450 guide prints no slot-by-slot listing, so which blade the guide's single-wide parts correspond to
   in that table is **inferred** (same slot counts), as on the [IRU page](altix-4700-iru.md#blade-types).
-- Which slot takes the double-wide blade: **unknown**; the guide's figure shows five equal slots.
+- Which slot takes the double-wide blade: slot 0, drawn over the filler position beside it and leaving slot 1 free
+  ([IRU page](altix-4700-iru.md#the-ia-blade-how-many-and-where)): inferred.
 - The 2007 Altix 450 product datasheet (SGI, print code J15167) says the double-width base I/O blade and the
   double-width three-slot PCI-X blade are for blade slot 1 only: established as a datasheet statement. It does not say
-  what occupies slot 0; the guide pages read for this page do not repeat the rule.
+  what occupies slot 0; the guide pages read for this page do not repeat the rule. The datasheet probably counts
+  positions from 1, so its slot 1 is software slot 0 ([what the PROM does with the slot](#blade-slots-in-the-prom)): inferred.
 
 ### IRU and chassis count (established)
 
@@ -219,6 +221,26 @@ router form; the blade-type table is shared with the 4700. Tried: the three 450 
 guide revision 006, Linux v5.3 `l1.h`, the PROM's strings and name table, sysco's brick-letter pages. None assigns a
 letter or board code to a 450 blade. A `blade` or `config` capture from a 450 would settle it; no hardware is assumed
 online.
+
+## Blade slots in the PROM
+
+The SHub 2 PROM accepts any slot for any blade. Base I/O in slot 0 with compute blade N in slot N+1 fits both the PROM
+and the chassis drawings.
+
+| Fact | Rating |
+|---|---|
+| A node learns its own slot from L1 request `0x0013`, first integer (`0xff48ebb0`, wrapper `0xff4925c0`); 255 means no slot. The local geoid holds it in bits 47:44 (`0xff4c9990`) | established |
+| A peer's or TIO's slot is bits 38:35 of its `SCRATCH2` (`0x101d_0100`, low byte `0x6c`; decoded at `0xff4a15dc`). For a TIO the discovering node writes that word from the TIO controller's answers (`0xff4a1090`) | established |
+| The geoid slot accessor `0xff426130` feeds location strings and hardware-graph records (callers `0xff425fec`, `0xff49652c`, `0xff4c884c`, `0xff4c98cc`, `0xff54e34c`, `0xff54f03c`, `0xff55d40c`, `0xff56ad7c`, `0xff585c0c`, `0xff588bcc` among others). The direct L1 callers also name DIMMs (`0xff47641c`) and answer a SAL query (`0xff54105c`) | established |
+| No code requires base I/O in a given slot: the uses read compare the slot only with "unknown" (255), or order geoids by it | inferred (search of the accessor, the L1 wrapper and slot-field extracts; every use not read to its end) |
+| Objects are sorted by rack, bay, slot, slab (`0xff426220`). NASIDs follow that order, SHubs even and TIOs odd, so the compute blade in the lowest slot is NASID 0 whatever slot the base I/O TIO has | inferred ([multi-node](../../software/firmware/snprom/multi-node.md#nasids)) |
+| The global master is chosen among SHub nodes only (`0xff44b030`): score +2 for flag `0x80000` (`GlobalMaster` variable), +1 for `0x40000`; ties go to the first in geoid order (strict compare at `0xff44b3fc`). A base I/O blade is a TIO and is not a candidate | established |
+| What sets the `0x40000` flag (`SCRATCH6` bit 3, read at `0xff44f15c`) | unknown; no constant-index setter found |
+| The console is the system controller UART and needs no base I/O blade | inferred ([EFI on SHub 2](../../software/firmware/snprom/efi-shub2.md)) |
+| The PCI segment of a base I/O bus is 16 x (order of discovery of its module and slab) plus a board base (`0xff54e770`); the slot is not in the key, so EFI device paths do not depend on it | established (key), inferred (paths) |
+
+A model supplies the same slot in the blade controller's `0x0013` reply and in `SCRATCH2` bits 38:35, and distinct
+slots for distinct blades, since equal rack, bay, slot and slab merge two nodes into one.
 
 ## Open
 
