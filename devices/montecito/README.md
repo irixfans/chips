@@ -111,6 +111,17 @@ Indirect MSR reads follow one protocol: see [the next section](#msr-690-bit-48-a
 
 The B-unit word `0x48000000` behaves in the code like `rfi`, except when `cr.iip` = `0xff000000`, where it calls a service inside the processor (inferred); [every use is classified with the PROM](../../software/firmware/snprom/itanium-family-0x20.md#every-other-use-of-the-word).
 
+### MSRs 1225, 1552 and 1632 to 1635 are not used
+
+| Fact | Rating |
+|---|---|
+| PAL_B 9.68 and 1.14 and PAL_A 7.46 and 1.08 make no `msr[]` access with a constant index of 1225, 1552 or 1632 to 1635, directly or as the register selected through `msr[1167]`. The same scan finds 1225, 1552 and 1632 to 1635 in the Madison PAL_B 5.73 and 2.25 of the same image | established |
+| The scan takes each access's index from the last constant before it in the listing. It leaves 330 of 5041 accesses unresolved in 9.68 and 330 of 5975 in 1.14 (computed indices). Apart from one access it resolves wrongly across a branch target (9.68 `0xff9bbd00`), the highest index it finds is 1713 | established as the scan's limit |
+| Family `0x20` PAL does not use these registers, so there is no access that depends on CPUID family or model. The constants 1552 and 1632 or 1633 that appear in 9.68 and 1.14 are not used as MSR indices | inferred |
+| SAL and EFI access no MSR: no `msr[]` form in the expanded runtime, EFI, `0x13` or driver code, and those in a flat listing of SAL_A and SAL_B are data | established |
+| The generic PAL_A, which both families run, writes `msr[212]` = 0 and `msr[1225]` = 4 (`0xffff83c0`, `0xffff83d0`) before its `br.ia` at `0xffff83ec`, and reads `cpuid[3]` only afterwards (`0xffff8400`). A Montecito model must accept both writes | established as code |
+| Whether a family `0x20` part implements any of these registers | unknown |
+
 ### MSR 690 bit 48 and MSR 1167: the indirect read
 
 The sequence is: clear MSR 690 bit 48, write the register's index to MSR 1167, `srlz.d`, read `msr[index]`, retry if bit 48 reads 1, then set it (established; the boot wait in PAL_A 7.46 at `0xffad7a30`, in 1.08 at `0xffae2d40`).
@@ -340,7 +351,53 @@ So the ITC runs at bus clock x multiplier / D. Where the multiplier is the real 
 | 9140N (model 1) | 4: a cpuinfo capture shows 1.6 GHz with ITC 400 MHz, and another model 1 machine 1669 MHz with 416.875 MHz (333.5 x 5 / 4) | inferred (captures not known to be SGI machines) |
 | 9050 (model 0) | 4 | inferred from the model 1 captures and the PROM's fallback; no model 0 capture read |
 
-For a 1.6 GHz part with a 400 MHz ITC a model supplies: SHub `0x2001_0008` bits 63:60 = 0; `msr[1165]` bits 4:3 = 0; `msr[1176]` bits 31:28 = 2 for PAL_B 9.68 (model 0) or 7 for 1.14 (model 1), bits 26:22 = 0; `msr[1164]` bits 11:0 = 0 and bit 35 = 0; `msr[1171]` bits 5:4 = 0. PAL then returns processor 1600/200, bus 1/1 and ITC 8/4.
+For a 1.6 GHz part with a 400 MHz ITC on a 400 MT/s bus a model supplies: SHub `0x2001_0008` bits 63:60 = 0; `msr[1165]` bits 4:3 = 0; `msr[1176]` bits 31:28 = 2 for PAL_B 9.68 (model 0) or 7 for 1.14 (model 1), bits 26:22 = 0; `msr[1164]` bits 11:0 = 0 and bit 35 = 0; `msr[1171]` bits 5:4 = 0. PAL then returns processor 1600/200, bus 1/1 and ITC 8/4.
+
+### MSR 1176 bits 31:28 by part
+
+The ITC multiplier PAL reports is the core clock over the bus clock: PAL_B 9.68 reads code + 6 (codes 0 to 10), 1.14 reads code + 1 (codes 4 to 14). Every code below is **inferred** from that decode and Intel's published clocks; none was read from a part. The ratio is set at reset from the bus frequency the platform gives (datasheet 314054-002, section 2.7), so a part run on the slower bus holds the code for that bus. Bus clocks are 200, 266.67 and 333.33 MHz for 400, 533 and 667 MT/s.
+
+| Parts | Core, bus | Code | Rating |
+|---|---|---|---|
+| 9010, 9030, 9040, 9050 | 1.6 GHz, 533 MT/s | 0 | inferred |
+| 9050 (and 9010, 9030, 9040) on a 400 MT/s bus | 1.6 GHz | 2 | inferred |
+| 9015 | 1.4 GHz, 400 MT/s | 1 | inferred |
+| 9110N, 9140N, 9150N | 1.6 GHz, 533 MT/s | 5 | inferred |
+| 9110N, 9140N, 9150N | 1.6 GHz, 400 MT/s | 7 | inferred |
+| 9130M, 9140M, 9150M, 9152M | 1.66 GHz, 667 MT/s | 4 | inferred |
+| 9020, 9120N | 1.42 GHz, 400 or 533 MT/s | | unknown: 1.42 GHz is not a whole multiple of either bus clock, and PAL has its own table entry for the core frequency |
+
+Core clocks are on the cover of datasheet 314054-002. Bus speeds for the 9100 series are from Intel's "Itanium Processor 9100 Series" product brief; for the 9000 series, from Intel's product specification pages (retrieved January 2027). The 9015's page names 400 MT/s and lists 533 in its bus-speed field; only 400 divides 1.4 GHz evenly. No 9000-series part is 667 MT/s, which fits PAL_B 9.68 having no multiplier of 5.
+
+## Interval timer
+
+### A match that passed while `cr.itv` was masked
+
+| Fact | Rating |
+|---|---|
+| The interrupt is raised when `ar.itc` equals `cr.itm` (SDM vol 2, section 3.3.4.2, pp. 2:32 to 2:33). With `cr.itv.m` = 1 an occurrence is discarded, not pended (section 5.8.3.6, table 5-12, p. 2:125), and local vector interrupts are edge triggered (Interrupt Architecture Guide 251350-001, section 2.2.2, p. 2-4). So unmasking after `ar.itc` has passed `cr.itm` raises nothing until the next equality | established as the architecture |
+| A real Itanium 2 or Montecito does the same; no erratum on it was found in 251141-063 | inferred |
+
+### Every PROM write of `cr.itv` and `cr.itm`
+
+`shub2snprom.bin` was read flat, with the gzip SAL runtime, EFI, type `0x13`, type `0x23` and EFI driver components expanded. The EFI, `0x13`, `0x23` and driver components and both family `0x20` PAL_A images write neither register (established). Runtime addresses are link addresses in the expanded ELF.
+
+| Writer | Where | What precedes an unmask | Rating |
+|---|---|---|---|
+| SAL `cpu_timer_cancel`: `cr.itv` = `0x10000` (masked) | runtime `0x168d0`, SAL_B `0xff4b4150` | masks only | established |
+| SAL `cpu_set_interval_timer`, the only SAL unmask | runtime `0x16826`, `0x16840`; SAL_B `0xff4b40a6`, `0xff4b40c0` | `ar.itc` = 0, then `cr.itm`, then `cr.itv` | established |
+| PAL interval timer self-test, each of 240 rounds | 9.68 `0xff9c9e66`, `0xff9c9e70`; 1.14 `0xffa936a6`, `0xffa936b0` | `ar.itc` = base + 100, then `cr.itv` unmasked, then `cr.itm` in the next bundle. If `cr.itv` was masked on entry, round one unmasks **before** rewriting `cr.itm` | established |
+| The same test's exit: restores the saved `cr.itv` | 9.68 `0xff9ca010`, 1.14 `0xffa93850` | no `cr.itm` write; the vector is unmasked throughout the test, so this cannot unmask | established |
+| PAL register test: saves, writes patterns, restores | 9.68 `0xff9c03e6` to `0xff9c06d6`, 1.14 `0xffa89c26` to `0xffa89f16` | `cr.itm` is written before `cr.itv` each time, with `psr.i` clear | established |
+| PAL state restore | 9.68 `0xff962f66` (`cr.itm`), `0xff963436` (`cr.itv`), `ar.itc` at `0xff962880` | `ar.itc`, `cr.itm`, then `cr.itv` | established |
+| PAL state restore | 1.14 `0xffa2ba46` (`cr.itv`), `0xffa2c726` (`cr.itm`), `ar.itc` at `0xffa2c010` | `cr.itv` first, then `ar.itc`, then `cr.itm` | established |
+| `cr.itm` alone | 9.68 `0xff966526`, `0xff99f030`, `0xff9b7690` (0); 1.14 `0xffa30326`, `0xffa6d030`, `0xffa81ae0` (0) | | established |
+
+- No site masks `cr.itv` and later unmasks it leaving `cr.itm` unwritten (established for the sites above). The callers of the PAL test and restore routines were not traced, so whether a boot runs them is unknown.
+- The runtime's `cpu_timer_handler` re-arms by writing `ar.itc` = 0 alone (`cpu_reset_interval_timer`, runtime `0x16870`); `cr.itm` and `cr.itv` stay.
+- The Madison PAL_B images in the same PROM do mask `cr.itv` (5.73 `0xff88ea96`, 2.25 `0xff92f916`); their timer self-test writes the registers in the same order as 9.68's.
+
+Linux (linux-sn2 `69571599c577`, `arch/ia64/kernel`) masks `cr.itv` in `fixup_irqs` (`irq.c`), `ia64_machine_kexec` (`machine_kexec.c`) and `cpu_init` (`setup.c`). It unmasks in `ia64_cpu_local_tick` (`time.c`): `cr.itv`, then a read of `ar.itc`, then `cr.itm`. `head.S` saves and restores `cr.itv` as it stands across a CPU's return to SAL. So Linux always rewrites `cr.itm` after an unmask (established as code).
 
 ## Unaligned FP loads
 
@@ -438,14 +495,14 @@ The cpuinfo captures show both shapes. `256ia64-64n2s2c` (family 32, model 1, re
 
 | Section | Answer |
 |---|---|
-| register map | [CPUID](#cpuid), [MSRs in PAL_B](#model-specific-instructions-and-registers-in-pal_b-968), [MSR 690 and 1167](#msr-690-bit-48-and-msr-1167-the-indirect-read), [MSR 1166](#msr-1166-bit-0-a-hardware-semaphore), [MSRs 520 to 522](#msrs-520-to-522-and-the-word-0x108000000), [L3 lines](#the-l3-lines-pal_b-installs-before-memory), [MSR 1163](#msr-1163-a-free-running-count), [MSR 616](#msr-616-bit-31-the-two-threads-meet), [MSR 432](#msr-432-the-lock-between-the-two-threads), [MSR 1180 and 1182](#msr-1180-and-msr-1182-what-the-two-cores-of-a-socket-share), [MSR 684](#msr-684-bits-118-a-position-pal-steps-to-10) |
+| register map | [CPUID](#cpuid), [MSRs in PAL_B](#model-specific-instructions-and-registers-in-pal_b-968), [MSR 690 and 1167](#msr-690-bit-48-and-msr-1167-the-indirect-read), [MSR 1166](#msr-1166-bit-0-a-hardware-semaphore), [MSRs 520 to 522](#msrs-520-to-522-and-the-word-0x108000000), [L3 lines](#the-l3-lines-pal_b-installs-before-memory), [MSR 1163](#msr-1163-a-free-running-count), [MSR 616](#msr-616-bit-31-the-two-threads-meet), [MSR 432](#msr-432-the-lock-between-the-two-threads), [MSR 1180 and 1182](#msr-1180-and-msr-1182-what-the-two-cores-of-a-socket-share), [MSR 684](#msr-684-bits-118-a-position-pal-steps-to-10), [MSRs not used](#msrs-1225-1552-and-1632-to-1635-are-not-used) |
 | reset values | Unknown for the MSRs: see [unknown](#unknown-and-what-would-settle-it) |
 | bring-up sequence | [PAL procedures at boot](#which-pal-procedures-are-called-at-boot), [cores and threads](#cores-and-threads), [the processor id](#the-processor-id-in-r33) |
-| interrupts | Thread addressing under [cores and threads](#cores-and-threads); the rest is architectural (SDM vol 2) |
+| interrupts | [Interval timer](#interval-timer); thread addressing under [cores and threads](#cores-and-threads); the rest is architectural (SDM vol 2) |
 | DMA and descriptor formats | Not applicable: the processor has no DMA engine and defines no descriptor format (RM 308065-001 describes none) |
 | byte order | Architectural, SDM volume 1; nothing model-specific found |
 | error behaviour | [PAL spin codes](#pal-spin-codes); machine-check behaviour not read |
-| timing and ordering | [Cache latencies](#caches-cache_info), [halt latencies](#halt-states-halt_info), [frequency ratios](#frequency-ratios) |
+| timing and ordering | [Cache latencies](#caches-cache_info), [halt latencies](#halt-states-halt_info), [frequency ratios](#frequency-ratios), [interval timer](#interval-timer) |
 | revision differences | [CPUID](#cpuid) |
 | software expectations | [PAL procedures at boot](#which-pal-procedures-are-called-at-boot), [returns](#what-this-pal-returns) |
 | pixel formats and arithmetic | Not applicable: a general-purpose processor |
