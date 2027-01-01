@@ -5,13 +5,11 @@ are in [registers.md](registers.md).
 
 ## XG initialisation (kernel, at attach, reset and error)
 
-K35X 0x3a00 and 0x3a84, in order:
+K35X 0x3a84, in order:
 
-1. Read `0x6c`; report it if non-zero.
-2. Store 0 to `0x2c`, then write the value read from `0x6c` back.
-3. Control `0x24` = widget number, interrupt target in bits 25:22, and `0x3200`.
-4. Interrupt destination lower, upper, and vectors.
-5. Water marks `0x74`: keep bits 27:16, set bits 15:0 to `0x3f40`, clear bits 31:28.
+1. Control `0x24` = widget number, interrupt target in bits 25:22, and `0x3200`, then read back.
+2. Interrupt destination lower, upper, and vectors.
+3. Water marks `0x74`: keep bits 27:16, set bits 15:0 to `0x3f40`, clear bits 31:28.
 
 Control bit 17 is set by graphics initialisation. Established.
 
@@ -46,7 +44,9 @@ delay is repeated stores of 0 to `0x6c`. Established.
 
 ## GIF initialisation (kernel)
 
-Runs from the reset ioctl (K35X 0x3dec): require DONE, require `GIF` in `0x800064`, set control bit 17, then for each
+Runs from the reset ioctl (K35X 0x3dec): require DONE, require `GIF` in `0x800064`, then clear the error state (K35X
+0x3a00: read `0x6c` and report it if non-zero, store 0 to `0x2c`, write the value read from `0x6c` back), set control
+bit 17, then for each
 pipe write 0 to DMA control, map the status ring, reset the ring pointer, zero the ring and write the initial control
 shadow; zero the time counter (`0x80006c`) and, when asked, write 0 to `0x800004`. Established.
 

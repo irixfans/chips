@@ -2,7 +2,7 @@
 <!-- generated from devices/xthd/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 780a0a0a9694065ddda20f8e2e493160578a02ebb2bb14229b3df3044eb9351f -->
+<!-- input sha256 dc69732bed5c659d55b21ea77b024ce0f015551402ce708cb3e423018b9b4a25 -->
 <genxml unit="xthd" prefix="XTHD" title="SGI HD I/O board (XT-HDIO) XIO video board: widget window, XG block, FPGA load, GIF register file and FPGA registers" from="shipped kernel driver and video library readings">
   <doc>Register contract of the HD I/O board's 16 MiB widget window, as the shipped kernel driver (the XT-HD 1.2 build for the Origin 3000 family), the user-space video library module and the board's diagnostic use it. Every offset is a byte offset from the window base and every register is a 32-bit word. Grades follow the contract pages: established means the access was read in full from a shipped binary, inferred means the item is reasoned from names or shape, unknown means nothing shipped settles it. Where a position or formula is established and only the role is inferred, the item is graded established and its doc says what is inferred. The GIF register file (window base plus 0x800000) is a file of 64-bit slots at an 8-byte stride. Software only ever reaches the low 32-bit word of a slot, at slot base plus 4. No reset value of any register is known.</doc>
   <enum name="fpga_select">
@@ -34,7 +34,7 @@
     </test>
   </struct>
   <struct name="XG_REQ_TIMEOUT" size="4" grade="established" from="shipped kernel driver and video library readings; K35X .text 0x3a00" register="yes" offset="0x2c" access="w" reset="unknown">
-    <doc>Request timeout slot of the common widget block. XG initialisation stores 0 and nothing reads it. The role is inferred from the slot.</doc>
+    <doc>Request timeout slot of the common widget block. GIF initialisation stores 0 just before it enables the XG error interrupt, and nothing reads it. Attach and the error handler do not write it. The role is inferred from the slot.</doc>
   </struct>
   <struct name="INT_DEST_HI" size="4" grade="established" from="shipped kernel driver and video library readings; K35X .text 0x3a84" register="yes" offset="0x34" access="w" reset="unknown">
     <doc>Interrupt destination, upper: address bits 47:32 with the target widget above them. One destination serves all three interrupts.</doc>
@@ -60,7 +60,7 @@
     <field name="subsystem" start="0" size="3" type="uint" grade="established"/>
   </struct>
   <struct name="XG_ERROR_CAUSE" size="4" grade="established" from="shipped kernel driver and video library readings; K35X .text 0x1945c; L 0x53f0a18" register="yes" offset="0x6c" access="rw" reset="unknown">
-    <doc>Error cause. Read after a reset (a non-zero value is reported) and in the error handler, which writes the value read back and expects 0. Write-one-to-clear is inferred. The user library also stores 0 here repeatedly as a bus delay between FPGA programming steps.</doc>
+    <doc>Error cause. GIF initialisation reads it (a non-zero value is reported) and writes it back. The error handler reads it after a widget reset, writes the value back and expects 0. Write-one-to-clear is inferred. The user library also stores 0 here repeatedly as a bus delay between FPGA programming steps.</doc>
     <field name="bit31_untested" start="31" size="1" type="uint" grade="unknown"/>
     <field name="xtalk_write_full_fifo" start="30" size="1" type="uint" grade="established"/>
     <field name="guava_write_too_few" start="29" size="1" type="uint" grade="established"/>

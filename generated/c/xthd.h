@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 780a0a0a9694065ddda20f8e2e493160578a02ebb2bb14229b3df3044eb9351f */
+/* input sha256 dc69732bed5c659d55b21ea77b024ce0f015551402ce708cb3e423018b9b4a25 */
 /* SGI HD I/O board (XT-HDIO) XIO video board: widget window, XG block, FPGA
  * load, GIF register file and FPGA registers */
 #ifndef XTHD_GEN_H
@@ -62,8 +62,9 @@
 #define XTHD_WIDGET_CONTROL_WIDGET_NUMBER_INPLACE (XTHD_WIDGET_CONTROL_WIDGET_NUMBER_MASK << XTHD_WIDGET_CONTROL_WIDGET_NUMBER_SHIFT)
 
 /*
- * Request timeout slot of the common widget block. XG initialisation stores 0
- * and nothing reads it. The role is inferred from the slot.
+ * Request timeout slot of the common widget block. GIF initialisation stores 0
+ * just before it enables the XG error interrupt, and nothing reads it. Attach
+ * and the error handler do not write it. The role is inferred from the slot.
  */
 /* xg_req_timeout: w32, reset unknown; shipped kernel driver and video library
  * readings; K35X .text 0x3a00 */
@@ -134,10 +135,10 @@
 #define XTHD_XG_CONFIG_SUBSYSTEM_INPLACE (XTHD_XG_CONFIG_SUBSYSTEM_MASK << XTHD_XG_CONFIG_SUBSYSTEM_SHIFT)
 
 /*
- * Error cause. Read after a reset (a non-zero value is reported) and in the
- * error handler, which writes the value read back and expects 0.
- * Write-one-to-clear is inferred. The user library also stores 0 here
- * repeatedly as a bus delay between FPGA programming steps.
+ * Error cause. GIF initialisation reads it (a non-zero value is reported) and
+ * writes it back. The error handler reads it after a widget reset, writes the
+ * value back and expects 0. Write-one-to-clear is inferred. The user library
+ * also stores 0 here repeatedly as a bus delay between FPGA programming steps.
  */
 /* xg_error_cause: rw32, reset unknown; shipped kernel driver and video library
  * readings; K35X .text 0x1945c; L 0x53f0a18 */

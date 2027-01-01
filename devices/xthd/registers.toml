@@ -44,7 +44,7 @@ offset = 0x2c
 access = "w"
 width = 32
 grade = "established"
-doc = "Request timeout slot of the common widget block. XG initialisation stores 0 and nothing reads it. The role is inferred from the slot."
+doc = "Request timeout slot of the common widget block. GIF initialisation stores 0 just before it enables the XG error interrupt, and nothing reads it. Attach and the error handler do not write it. The role is inferred from the slot."
 from = "shipped kernel driver and video library readings; K35X .text 0x3a00"
 
 [registers.int_dest_hi]
@@ -88,7 +88,7 @@ offset = 0x6c
 access = "rw"
 width = 32
 grade = "established"
-doc = "Error cause. Read after a reset (a non-zero value is reported) and in the error handler, which writes the value read back and expects 0. Write-one-to-clear is inferred. The user library also stores 0 here repeatedly as a bus delay between FPGA programming steps."
+doc = "Error cause. GIF initialisation reads it (a non-zero value is reported) and writes it back. The error handler reads it after a widget reset, writes the value back and expects 0. Write-one-to-clear is inferred. The user library also stores 0 here repeatedly as a bus delay between FPGA programming steps."
 from = "shipped kernel driver and video library readings; K35X .text 0x1945c; L 0x53f0a18"
 fields = { guava_overlap = { bits = [0, 0], grade = "established" }, guava_pio_data_resp_overflow = { bits = [1, 1], grade = "established" }, guava_pio_cmd_resp_overflow = { bits = [2, 2], grade = "established" }, guava_valid_when_idle = { bits = [3, 3], grade = "established" }, guava_bad_command = { bits = [4, 4], grade = "established" }, guava_bad_interrupt = { bits = [5, 5], grade = "established" }, xtalk_address = { bits = [6, 6], grade = "established" }, xtalk_bad_command = { bits = [7, 7], grade = "established" }, xtalk_read_req_timeout = { bits = [8, 8], grade = "established" }, xtalk_response = { bits = [9, 9], grade = "established" }, xtalk_request = { bits = [10, 10], grade = "established" }, gfx_fifo_overflow = { bits = [11, 11], grade = "established" }, mapram_parity = { bits = [12, 12], grade = "established" }, mapram_invalid = { bits = [13, 13], grade = "established" }, guava_bus_cmd_parity = { bits = [14, 14], grade = "established" }, guava_bus_data_parity = { bits = [15, 15], grade = "established" }, guava_bus_parity = { bits = [16, 16], grade = "established" }, xtalk_req_credit_overflow = { bits = [17, 17], grade = "established" }, xtalk_req_credit_underflow = { bits = [18, 18], grade = "established" }, xtalk_resp_credit_overflow = { bits = [19, 19], grade = "established" }, xtalk_resp_credit_underflow = { bits = [20, 20], grade = "established" }, gfx_cacheline_credit_overflow = { bits = [21, 21], grade = "established" }, gfx_cacheline_credit_underflow = { bits = [22, 22], grade = "established" }, gfx_dword_credit_overflow = { bits = [23, 23], grade = "established" }, gfx_dword_credit_underflow = { bits = [24, 24], grade = "inferred" }, cmd_fifo_overflow = { bits = [25, 25], grade = "established" }, odma_fifo_overflow = { bits = [26, 26], grade = "established" }, idma_resp_size = { bits = [27, 27], grade = "established" }, idma_resp_invalid_tag = { bits = [28, 28], grade = "established" }, guava_write_too_few = { bits = [29, 29], grade = "established" }, xtalk_write_full_fifo = { bits = [30, 30], grade = "established" }, bit31_untested = { bits = [31, 31], grade = "unknown" } }
 
