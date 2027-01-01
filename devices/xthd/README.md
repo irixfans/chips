@@ -16,6 +16,7 @@ describe under the name "XT-HD", is now [xt-digvid-startup.md](xt-digvid-startup
 | [dma.md](dma.md) | map RAM, the two pipes and the status ring |
 | [interrupts.md](interrupts.md) | interrupt sources and status-ring flags |
 | [registers.md](registers.md) | the register map, generated from `registers.toml` |
+| [start-up.md](start-up.md) | XG initialisation, FPGA loading and reset |
 | [questions.md](questions.md) | every unknown with the smallest test |
 | [xt-digvid-startup.md](xt-digvid-startup.md) | the DM2 and DM3 start-up contract (a different board) |
 | [the placement note](../../software/video/discreet-hd-video-boards.md) | how this board relates to the TVO, the DM5 and the DM2 and DM3, and what each repository holds |
