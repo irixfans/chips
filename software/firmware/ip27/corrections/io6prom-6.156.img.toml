@@ -1997,125 +1997,10 @@ segment = "io6prom"
 address = "0xc000000011c83858"
 why = "nothing reaches it and it restores $31 without saving them"
 
-[[split]]
-segment = "io6prom"
-address = "0xc000000011c00488"
-why = "inside the entry at 0xc000000011c00388; also reached from 0xc000000011c00358"
-
-[[split]]
-segment = "io6prom"
-address = "0xc000000011c01c14"
-why = "inside the entry at 0xc000000011c01bd0; also reached from 0xc000000011c01c5c"
-
-[[split]]
-segment = "io6prom"
-address = "0xc000000011c01c18"
-why = "inside the entry at 0xc000000011c01bd0; also reached from 0xc000000011c01c5c"
-
-[[split]]
-segment = "io6prom"
-address = "0xc000000011c02348"
-why = "inside the entry at 0xc000000011c022ec; also reached from 0xc000000011c02358, 0xc000000011c02398"
-
-[[split]]
-segment = "io6prom"
-address = "0xc000000011c0234c"
-why = "inside the entry at 0xc000000011c022ec; also reached from 0xc000000011c02398"
-
-[[split]]
-segment = "io6prom"
-address = "0xc000000011c097dc"
-why = "inside the entry at 0xc000000011c0978c; also reached from 0xc000000011c0980c"
-
-[[split]]
-segment = "io6prom"
-address = "0xc000000011c097e0"
-why = "inside the entry at 0xc000000011c0978c; also reached from 0xc000000011c09804"
-
-[[split]]
-segment = "io6prom"
-address = "0xc000000011c22b0c"
-why = "inside the entry at 0xc000000011c22adc; also reached from 0xc000000011c22b50, 0xc000000011c22b6c, 0xc000000011c22b7c, 0xc000000011c22b8c, 0xc000000011c22b98, 0xc000000011c22ba0, 0xc000000011c22bb0, 0xc000000011c22bc0"
-
-[[split]]
-segment = "io6prom"
-address = "0xc000000011c353a4"
-why = "inside the entry at 0xc000000011c352d0; also reached from 0xc000000011c353f8, 0xc000000011c35408, 0xc000000011c3541c, 0xc000000011c3542c, 0xc000000011c35440"
-
-[[split]]
-segment = "io6prom"
-address = "0xc000000011c353b8"
-why = "inside the entry at 0xc000000011c352d0; also reached from 0xc000000011c35440"
-
-[[split]]
-segment = "io6prom"
-address = "0xc000000011c65bdc"
-why = "inside the entry at 0xc000000011c65a30; also reached from 0xc000000011c65bec"
-
-[[split]]
-segment = "io6prom"
-address = "0xc000000011c65bec"
-why = "inside the entry at 0xc000000011c65a30; also reached from 0xc000000011c661f0, 0xc000000011c66200, 0xc000000011c66210, 0xc000000011c66220, 0xc000000011c66240, 0xc000000011c6625c, 0xc000000011c66274, 0xc000000011c66288, 0xc000000011c662a0, 0xc000000011c662bc, 0xc000000011c662cc, 0xc000000011c662dc, 0xc000000011c662f0, 0xc000000011c66304, 0xc000000011c6631c, 0xc000000011c66330"
-
-[[split]]
-segment = "io6prom"
-address = "0xc000000011c68c80"
-why = "inside the entry at 0xc000000011c68c0c; also reached from 0xc000000011c68d0c"
-
-[[split]]
-segment = "io6prom"
-address = "0xc000000011c6f624"
-why = "inside the entry at 0xc000000011c6f5c8; also reached from 0xc000000011c6f6a0, 0xc000000011c6f6a8, 0xc000000011c6f6b0, 0xc000000011c6f6b8, 0xc000000011c6f6c0, 0xc000000011c6f6c8, 0xc000000011c6f6d0"
-
-[[split]]
-segment = "io6prom"
-address = "0xc000000011c78948"
-why = "inside the entry at 0xc000000011c788ec; also reached from 0xc000000011c78950, 0xc000000011c78964"
-
-[[tail]]
-segment = "io6prom"
-address = "0xc000000011c00488"
-why = "inside the entry at 0xc000000011c00388; also reached from 0xc000000011c00358"
-
 [[tail]]
 segment = "io6prom"
 address = "0xc000000011c00650"
 why = "entered by fall-through from 0xc000000011c00388 and also called or addressed"
-
-[[tail]]
-segment = "io6prom"
-address = "0xc000000011c01c14"
-why = "inside the entry at 0xc000000011c01bd0; also reached from 0xc000000011c01c5c"
-
-[[tail]]
-segment = "io6prom"
-address = "0xc000000011c01c18"
-why = "inside the entry at 0xc000000011c01bd0; also reached from 0xc000000011c01c5c"
-
-[[tail]]
-segment = "io6prom"
-address = "0xc000000011c02348"
-why = "inside the entry at 0xc000000011c022ec; also reached from 0xc000000011c02358, 0xc000000011c02398"
-
-[[tail]]
-segment = "io6prom"
-address = "0xc000000011c0234c"
-why = "inside the entry at 0xc000000011c022ec; also reached from 0xc000000011c02398"
-
-[[tail]]
-segment = "io6prom"
-address = "0xc000000011c097dc"
-why = "inside the entry at 0xc000000011c0978c; also reached from 0xc000000011c0980c"
-
-[[tail]]
-segment = "io6prom"
-address = "0xc000000011c097e0"
-why = "inside the entry at 0xc000000011c0978c; also reached from 0xc000000011c09804"
-
-[[tail]]
-segment = "io6prom"
-address = "0xc000000011c22b0c"
-why = "inside the entry at 0xc000000011c22adc; also reached from 0xc000000011c22b50, 0xc000000011c22b6c, 0xc000000011c22b7c, 0xc000000011c22b8c, 0xc000000011c22b98, 0xc000000011c22ba0, 0xc000000011c22bb0, 0xc000000011c22bc0"
 
 [[tail]]
 segment = "io6prom"
@@ -2131,41 +2016,6 @@ why = "reached only from 0xc000000011c83a18"
 segment = "io6prom"
 address = "0xc000000011c3508c"
 why = "reached only from 0xc000000011c83a0c"
-
-[[tail]]
-segment = "io6prom"
-address = "0xc000000011c353a4"
-why = "inside the entry at 0xc000000011c352d0; also reached from 0xc000000011c353f8, 0xc000000011c35408, 0xc000000011c3541c, 0xc000000011c3542c, 0xc000000011c35440"
-
-[[tail]]
-segment = "io6prom"
-address = "0xc000000011c353b8"
-why = "inside the entry at 0xc000000011c352d0; also reached from 0xc000000011c35440"
-
-[[tail]]
-segment = "io6prom"
-address = "0xc000000011c65bdc"
-why = "inside the entry at 0xc000000011c65a30; also reached from 0xc000000011c65bec"
-
-[[tail]]
-segment = "io6prom"
-address = "0xc000000011c65bec"
-why = "inside the entry at 0xc000000011c65a30; also reached from 0xc000000011c661f0, 0xc000000011c66200, 0xc000000011c66210, 0xc000000011c66220, 0xc000000011c66240, 0xc000000011c6625c, 0xc000000011c66274, 0xc000000011c66288, 0xc000000011c662a0, 0xc000000011c662bc, 0xc000000011c662cc, 0xc000000011c662dc, 0xc000000011c662f0, 0xc000000011c66304, 0xc000000011c6631c, 0xc000000011c66330"
-
-[[tail]]
-segment = "io6prom"
-address = "0xc000000011c68c80"
-why = "inside the entry at 0xc000000011c68c0c; also reached from 0xc000000011c68d0c"
-
-[[tail]]
-segment = "io6prom"
-address = "0xc000000011c6f624"
-why = "inside the entry at 0xc000000011c6f5c8; also reached from 0xc000000011c6f6a0, 0xc000000011c6f6a8, 0xc000000011c6f6b0, 0xc000000011c6f6b8, 0xc000000011c6f6c0, 0xc000000011c6f6c8, 0xc000000011c6f6d0"
-
-[[tail]]
-segment = "io6prom"
-address = "0xc000000011c78948"
-why = "inside the entry at 0xc000000011c788ec; also reached from 0xc000000011c78950, 0xc000000011c78964"
 
 [[tail]]
 segment = "io6prom"
@@ -2252,27 +2102,8 @@ segment = "io6prom"
 address = "0xc000000011c66330"
 why = "a case stub of a switch: no caller, no prologue, and it reads the frame of the routine it belongs to"
 
-[[split]]
+[[rename]]
 segment = "io6prom"
-address = "0xc000000011c009ac"
-why = "an exit stub of its own: it follows a tail jump or a call that does not return"
-
-[[split]]
-segment = "io6prom"
-address = "0xc000000011c009d0"
-why = "an exit stub of its own: it follows a tail jump or a call that does not return"
-
-[[split]]
-segment = "io6prom"
-address = "0xc000000011c009f8"
-why = "an exit stub of its own: it follows a tail jump or a call that does not return"
-
-[[split]]
-segment = "io6prom"
-address = "0xc000000011c00a24"
-why = "an exit stub of its own, held in a routine table"
-
-[[split]]
-segment = "io6prom"
-address = "0xc000000011c00a44"
-why = "the next routine, with a frame of its own"
+address = "0xc000000011c00388"
+name = "EnterInteractiveMode"
+why = "the exception-mode entry: it sets up a stack and enters the command monitor; the call graph of the whole routine matches another name"

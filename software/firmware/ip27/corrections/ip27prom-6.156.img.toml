@@ -1393,11 +1393,6 @@ why = "nothing reaches it and no path through it returns, jumps or stops"
 
 [[remove]]
 segment = "ip27prom"
-address = "0xc00000001fc55914"
-why = "nothing reaches it and no path through it returns, jumps or stops"
-
-[[remove]]
-segment = "ip27prom"
 address = "0xc00000001fc6eac8"
 why = "walking it reaches 0xc00000001fc6ead0, which is no instruction, and no code that runs calls it"
 
@@ -1471,41 +1466,6 @@ segment = "ip27prom"
 address = "0xc00000001fcc61fc"
 why = "walking it reaches 0xc00000001fcc6200, which is no instruction, and no code that runs calls it"
 
-[[split]]
-segment = "ip27prom"
-address = "0xc00000001fc02420"
-why = "inside the entry at 0xc00000001fc023f0; also reached from 0xc00000001fc00000"
-
-[[split]]
-segment = "ip27prom"
-address = "0xc00000001fc02510"
-why = "inside the entry at 0xc00000001fc023f0; also reached from 0xc00000001fc00000"
-
-[[split]]
-segment = "ip27prom"
-address = "0xc00000001fc02788"
-why = "inside the entry at 0xc00000001fc023f0; also reached from 0xc00000001fc02934, 0xc00000001fc02a60, 0xc00000001fc02b54, 0xc00000001fc02c48, 0xc00000001fc02d3c, 0xc00000001fc02e30, 0xc00000001fc052cc"
-
-[[split]]
-segment = "ip27prom"
-address = "0xc00000001fc16d20"
-why = "inside the entry at 0xc00000001fc16c74; also reached from 0xc00000001fc16e44"
-
-[[split]]
-segment = "ip27prom"
-address = "0xc00000001fc16e44"
-why = "inside the entry at 0xc00000001fc16c74; also reached from 0xc00000001fc16e84"
-
-[[split]]
-segment = "ip27prom"
-address = "0xc00000001fc173e8"
-why = "inside the entry at 0xc00000001fc16e84; also reached from 0xc00000001fc183a8"
-
-[[split]]
-segment = "ip27prom"
-address = "0xc00000001fc183a8"
-why = "inside the entry at 0xc00000001fc16e84; also reached from 0xc00000001fc1845c, 0xc00000001fc1848c"
-
 [[tail]]
 segment = "ip27prom"
 address = "0xc00000001fc01a58"
@@ -1515,31 +1475,6 @@ why = "entered by fall-through from 0xc00000001fc011a4 and also called or addres
 segment = "ip27prom"
 address = "0xc00000001fc02334"
 why = "reached only from 0xc00000001fc00000"
-
-[[tail]]
-segment = "ip27prom"
-address = "0xc00000001fc02420"
-why = "inside the entry at 0xc00000001fc023f0; also reached from 0xc00000001fc00000"
-
-[[tail]]
-segment = "ip27prom"
-address = "0xc00000001fc02510"
-why = "inside the entry at 0xc00000001fc023f0; also reached from 0xc00000001fc00000"
-
-[[tail]]
-segment = "ip27prom"
-address = "0xc00000001fc02788"
-why = "inside the entry at 0xc00000001fc023f0; also reached from 0xc00000001fc02934, 0xc00000001fc02a60, 0xc00000001fc02b54, 0xc00000001fc02c48, 0xc00000001fc02d3c, 0xc00000001fc02e30, 0xc00000001fc052cc"
-
-[[tail]]
-segment = "ip27prom"
-address = "0xc00000001fc04bd0"
-why = "reached only from 0xc00000001fc01c24"
-
-[[tail]]
-segment = "ip27prom"
-address = "0xc00000001fc04c34"
-why = "inside the entry at 0xc00000001fc04bd0; also reached from 0xc00000001fc01c2c"
 
 [[tail]]
 segment = "ip27prom"
@@ -1555,26 +1490,6 @@ why = "entered by fall-through from 0xc00000001fc05340 and also called or addres
 segment = "ip27prom"
 address = "0xc00000001fc054d8"
 why = "entered by fall-through from 0xc00000001fc05464 and also called or addressed"
-
-[[tail]]
-segment = "ip27prom"
-address = "0xc00000001fc16d20"
-why = "inside the entry at 0xc00000001fc16c74; also reached from 0xc00000001fc16e44"
-
-[[tail]]
-segment = "ip27prom"
-address = "0xc00000001fc16e44"
-why = "inside the entry at 0xc00000001fc16c74; also reached from 0xc00000001fc16e84"
-
-[[tail]]
-segment = "ip27prom"
-address = "0xc00000001fc173e8"
-why = "inside the entry at 0xc00000001fc16e84; also reached from 0xc00000001fc183a8"
-
-[[tail]]
-segment = "ip27prom"
-address = "0xc00000001fc183a8"
-why = "inside the entry at 0xc00000001fc16e84; also reached from 0xc00000001fc1845c, 0xc00000001fc1848c"
 
 [[tail]]
 segment = "ip27prom"
@@ -1597,28 +1512,32 @@ why = "same shape as the routine before it, but ends in the vector register writ
 segment = "ip27prom"
 address = "0xc00000001fc16e84"
 why = "no caller and no prologue; it runs in the frame of the routine at 0xc00000001fc16c74, which dispatches into it through a jump table"
+[[split]]
+segment = "ip27prom"
+address = "0xc00000001fc02420"
+why = "inside the entry at 0xc00000001fc023f0; also reached from 0xc00000001fc00000"
 
 [[split]]
-segment = "ip27prom-elf"
-address = "0xc000000011c009ac"
-why = "it follows a jump through a register that no call returns to"
+segment = "ip27prom"
+address = "0xc00000001fc02510"
+why = "inside the entry at 0xc00000001fc023f0; also reached from 0xc00000001fc00000"
 
 [[split]]
-segment = "ip27prom-elf"
-address = "0xc000000011c009d0"
-why = "it follows a call to the reset vector, which does not return"
+segment = "ip27prom"
+address = "0xc00000001fc02788"
+why = "inside the entry at 0xc00000001fc023f0; also reached from 0xc00000001fc02934, 0xc00000001fc02a60, 0xc00000001fc02b54, 0xc00000001fc02c48, 0xc00000001fc02d3c, 0xc00000001fc02e30, 0xc00000001fc052cc"
 
-[[split]]
-segment = "ip27prom-elf"
-address = "0xc000000011c009f8"
-why = "it follows a call to the reset vector; code builds its address to start the slave there"
+[[tail]]
+segment = "ip27prom"
+address = "0xc00000001fc02420"
+why = "inside the entry at 0xc00000001fc023f0; also reached from 0xc00000001fc00000"
 
-[[split]]
-segment = "ip27prom-elf"
-address = "0xc000000011c00a24"
-why = "it follows a call to the reset vector; a routine table holds its address"
+[[tail]]
+segment = "ip27prom"
+address = "0xc00000001fc02510"
+why = "inside the entry at 0xc00000001fc023f0; also reached from 0xc00000001fc00000"
 
-[[split]]
-segment = "ip27prom-elf"
-address = "0xc000000011c00a44"
-why = "the next routine, with a frame of its own"
+[[tail]]
+segment = "ip27prom"
+address = "0xc00000001fc02788"
+why = "inside the entry at 0xc00000001fc023f0; also reached from 0xc00000001fc02934, 0xc00000001fc02a60, 0xc00000001fc02b54, 0xc00000001fc02c48, 0xc00000001fc02d3c, 0xc00000001fc02e30, 0xc00000001fc052cc"
