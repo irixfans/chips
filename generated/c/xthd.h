@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 dc69732bed5c659d55b21ea77b024ce0f015551402ce708cb3e423018b9b4a25 */
+/* input sha256 ff7a2aaa7e6d48d838bef4a4172b84108be7c7738ff4ebfa72b1c20539432497 */
 /* SGI HD I/O board (XT-HDIO) XIO video board: widget window, XG block, FPGA
  * load, GIF register file and FPGA registers */
 #ifndef XTHD_GEN_H
@@ -255,7 +255,7 @@
 /* xg_water_mark: rw32, reset unknown; shipped kernel driver and video library
  * readings; K35X .text 0x3a84; HT */
 #define XTHD_XG_WATER_MARK_OFFSET                    0x74u /* established */
-#define XTHD_XG_WATER_MARK_FORCED_ZERO_SHIFT         28 /* inferred */
+#define XTHD_XG_WATER_MARK_FORCED_ZERO_SHIFT         28 /* established */
 #define XTHD_XG_WATER_MARK_FORCED_ZERO_MASK          0xfu
 #define XTHD_XG_WATER_MARK_FORCED_ZERO_INPLACE (XTHD_XG_WATER_MARK_FORCED_ZERO_MASK << XTHD_XG_WATER_MARK_FORCED_ZERO_SHIFT)
 #define XTHD_XG_WATER_MARK_MARK_B_SHIFT              22 /* inferred */
@@ -274,27 +274,31 @@
 /* xg_mapram_err_addr: r32, reset unknown; shipped kernel driver and video
  * library readings; K35X .text 0x1945c */
 #define XTHD_XG_MAPRAM_ERR_ADDR_OFFSET               0x94u /* established */
-#define XTHD_XG_MAPRAM_ERR_ADDR_ENTRY_ADDR_SHIFT     0 /* established */
+#define XTHD_XG_MAPRAM_ERR_ADDR_ENTRY_ADDR_SHIFT     0 /* inferred */
 #define XTHD_XG_MAPRAM_ERR_ADDR_ENTRY_ADDR_MASK      0xfffffu
 #define XTHD_XG_MAPRAM_ERR_ADDR_ENTRY_ADDR_INPLACE (XTHD_XG_MAPRAM_ERR_ADDR_ENTRY_ADDR_MASK << XTHD_XG_MAPRAM_ERR_ADDR_ENTRY_ADDR_SHIFT)
 
 /*
- * One-wire port of the board's identity memory, driven by the kernel's one-wire
- * routine in its usual MCR layout.
+ * One-wire port of the board's identity memory. The driver passes this address
+ * to the kernel's one-wire routine, so the bit layout is that routine's, which
+ * this unit did not disassemble. It is inferred from the DM3 reading of the
+ * Octane2 kernel's copy: a pulse value stored from bit 10 up, a sample value
+ * from bit 2 up, done in bit 1, data in bit 0. Bits 2 and 10 are the low bits
+ * of the two values; their widths are unknown.
  */
 /* xg_nic: rw32, reset unknown; shipped kernel driver and video library
  * readings; K35X .text 0x93c */
 #define XTHD_XG_NIC_OFFSET                           0x9cu /* established */
-#define XTHD_XG_NIC_PULSE_SHIFT                      10 /* established */
+#define XTHD_XG_NIC_PULSE_SHIFT                      10 /* inferred */
 #define XTHD_XG_NIC_PULSE_MASK                       0x1u
 #define XTHD_XG_NIC_PULSE_INPLACE (XTHD_XG_NIC_PULSE_MASK << XTHD_XG_NIC_PULSE_SHIFT)
-#define XTHD_XG_NIC_SAMPLE_SHIFT                     2 /* established */
+#define XTHD_XG_NIC_SAMPLE_SHIFT                     2 /* inferred */
 #define XTHD_XG_NIC_SAMPLE_MASK                      0x1u
 #define XTHD_XG_NIC_SAMPLE_INPLACE (XTHD_XG_NIC_SAMPLE_MASK << XTHD_XG_NIC_SAMPLE_SHIFT)
-#define XTHD_XG_NIC_DONE_SHIFT                       1 /* established */
+#define XTHD_XG_NIC_DONE_SHIFT                       1 /* inferred */
 #define XTHD_XG_NIC_DONE_MASK                        0x1u
 #define XTHD_XG_NIC_DONE_INPLACE (XTHD_XG_NIC_DONE_MASK << XTHD_XG_NIC_DONE_SHIFT)
-#define XTHD_XG_NIC_DATA_SHIFT                       0 /* established */
+#define XTHD_XG_NIC_DATA_SHIFT                       0 /* inferred */
 #define XTHD_XG_NIC_DATA_MASK                        0x1u
 #define XTHD_XG_NIC_DATA_INPLACE (XTHD_XG_NIC_DATA_MASK << XTHD_XG_NIC_DATA_SHIFT)
 

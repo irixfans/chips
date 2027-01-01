@@ -1,7 +1,7 @@
 <!-- generated from devices/xthd/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 dc69732bed5c659d55b21ea77b024ce0f015551402ce708cb3e423018b9b4a25 -->
+<!-- input sha256 ff7a2aaa7e6d48d838bef4a4172b84108be7c7738ff4ebfa72b1c20539432497 -->
 
 # SGI HD I/O board (XT-HDIO) XIO video board: widget window, XG block, FPGA load, GIF register file and FPGA registers
 
@@ -155,9 +155,9 @@ Error cause. GIF initialisation reads it (a non-zero value is reported) and writ
 | 27 | `idma_resp_size` | established |  | shipped kernel driver and video library readings; K35X .text 0x1945c; L 0x53f0a18 |  |
 | 26 | `odma_fifo_overflow` | established |  | shipped kernel driver and video library readings; K35X .text 0x1945c; L 0x53f0a18 |  |
 | 25 | `cmd_fifo_overflow` | established |  | shipped kernel driver and video library readings; K35X .text 0x1945c; L 0x53f0a18 |  |
-| 24 | `gfx_dword_credit_underflow` | inferred |  | shipped kernel driver and video library readings; K35X .text 0x1945c; L 0x53f0a18 |  |
+| 24 | `gfx_dword_credit_underflow` | inferred |  | shipped kernel driver and video library readings; K35X .text 0x1945c; L 0x53f0a18 | never tested by the handler; the assignment comes from the order of the messages |
 | 23 | `gfx_dword_credit_overflow` | established |  | shipped kernel driver and video library readings; K35X .text 0x1945c; L 0x53f0a18 |  |
-| 22 | `gfx_cacheline_credit_underflow` | established |  | shipped kernel driver and video library readings; K35X .text 0x1945c; L 0x53f0a18 |  |
+| 22 | `gfx_cacheline_credit_underflow` | established |  | shipped kernel driver and video library readings; K35X .text 0x1945c; L 0x53f0a18 | the handler also prints the double-word underflow message when this bit is set |
 | 21 | `gfx_cacheline_credit_overflow` | established |  | shipped kernel driver and video library readings; K35X .text 0x1945c; L 0x53f0a18 |  |
 | 20 | `xtalk_resp_credit_underflow` | established |  | shipped kernel driver and video library readings; K35X .text 0x1945c; L 0x53f0a18 |  |
 | 19 | `xtalk_resp_credit_overflow` | established |  | shipped kernel driver and video library readings; K35X .text 0x1945c; L 0x53f0a18 |  |
@@ -187,7 +187,7 @@ Water marks (the diagnostic's name). XG initialisation keeps bits 27:16 of the c
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31:28 | `forced_zero` | inferred |  | shipped kernel driver and video library readings; K35X .text 0x3a84; HT |  |
+| 31:28 | `forced_zero` | established |  | shipped kernel driver and video library readings; K35X .text 0x3a84; HT |  |
 | 27:22 | `mark_b` | inferred |  | shipped kernel driver and video library readings; K35X .text 0x3a84; HT |  |
 | 21:16 | `mark_a` | inferred |  | shipped kernel driver and video library readings; K35X .text 0x3a84; HT |  |
 | 15:0 | `fixed_low` | established |  | shipped kernel driver and video library readings; K35X .text 0x3a84; HT |  |
@@ -198,18 +198,18 @@ Map-RAM entry address printed by the error handler for error bits 12 and 13.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 19:0 | `entry_addr` | established |  | shipped kernel driver and video library readings; K35X .text 0x1945c |  |
+| 19:0 | `entry_addr` | inferred |  | shipped kernel driver and video library readings; K35X .text 0x1945c | the handler passes the whole word to a five-hex-digit format, without a mask |
 
 ### Register `xg_nic`
 
-One-wire port of the board's identity memory, driven by the kernel's one-wire routine in its usual MCR layout.
+One-wire port of the board's identity memory. The driver passes this address to the kernel's one-wire routine, so the bit layout is that routine's, which this unit did not disassemble. It is inferred from the DM3 reading of the Octane2 kernel's copy: a pulse value stored from bit 10 up, a sample value from bit 2 up, done in bit 1, data in bit 0. Bits 2 and 10 are the low bits of the two values; their widths are unknown.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 10 | `pulse` | established |  | shipped kernel driver and video library readings; K35X .text 0x93c |  |
-| 2 | `sample` | established |  | shipped kernel driver and video library readings; K35X .text 0x93c |  |
-| 1 | `done` | established |  | shipped kernel driver and video library readings; K35X .text 0x93c |  |
-| 0 | `data` | established |  | shipped kernel driver and video library readings; K35X .text 0x93c |  |
+| 10 | `pulse` | inferred |  | shipped kernel driver and video library readings; K35X .text 0x93c |  |
+| 2 | `sample` | inferred |  | shipped kernel driver and video library readings; K35X .text 0x93c |  |
+| 1 | `done` | inferred |  | shipped kernel driver and video library readings; K35X .text 0x93c |  |
+| 0 | `data` | inferred |  | shipped kernel driver and video library readings; K35X .text 0x93c |  |
 
 ### Register `map_ram`
 
@@ -270,7 +270,7 @@ Array of 2 registers, stride 24.
 | 16 | `int_enable` | established |  | shipped kernel driver and video library readings; K35X .text 0xa03c; HT |  |
 | 12 | `cfg_bit12` | inferred |  | shipped kernel driver and video library readings; K35X .text 0xa03c; HT | taken from the raster block's flip flag |
 | 10 | `cfg_bit10` | established |  | shipped kernel driver and video library readings; K35X .text 0xa03c; HT | set for the repeat-one-field mode |
-| 9 | `cfg_bit9` | established |  | shipped kernel driver and video library readings; K35X .text 0xa03c; HT | set for interleaved frames and with bit 10 |
+| 9 | `cfg_bit9` | established |  | shipped kernel driver and video library readings; K35X .text 0xa03c; HT | set when the raster block's interleaved-frames halfword is non-zero |
 | 4 | `abort` | established |  | shipped kernel driver and video library readings; K35X .text 0xa03c; HT |  |
 | 3:0 | `slot_valid` | established |  | shipped kernel driver and video library readings; K35X .text 0xa03c; HT |  |
 

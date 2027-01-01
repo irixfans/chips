@@ -1,7 +1,7 @@
 """generated from devices/xthd/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 dc69732bed5c659d55b21ea77b024ce0f015551402ce708cb3e423018b9b4a25
+input sha256 ff7a2aaa7e6d48d838bef4a4172b84108be7c7738ff4ebfa72b1c20539432497
 SGI HD I/O board (XT-HDIO) XIO video board: widget window, XG block, FPGA load, GIF register file and FPGA registers"""
 
 UNIT = 'xthd'

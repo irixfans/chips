@@ -1,7 +1,7 @@
 // @generated from devices/xthd/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 dc69732bed5c659d55b21ea77b024ce0f015551402ce708cb3e423018b9b4a25
+// input sha256 ff7a2aaa7e6d48d838bef4a4172b84108be7c7738ff4ebfa72b1c20539432497
 // SGI HD I/O board (XT-HDIO) XIO video board: widget window, XG block, FPGA load, GIF register file and FPGA registers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -600,7 +600,7 @@ pub mod xg_error_cause {
 pub mod xg_water_mark {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x74;
-    pub mod forced_zero { // bits 31:28, inferred
+    pub mod forced_zero { // bits 31:28, established
         pub const SHIFT: u32 = 28;
         pub const MASK: u32 = 0xf;
         pub const fn get(v: u32) -> u32 {
@@ -645,7 +645,7 @@ pub mod xg_water_mark {
 pub mod xg_mapram_err_addr {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x94;
-    pub mod entry_addr { // bits 19:0, established
+    pub mod entry_addr { // bits 19:0, inferred
         pub const SHIFT: u32 = 0;
         pub const MASK: u32 = 0xfffff;
         pub const fn get(v: u32) -> u32 {
@@ -656,11 +656,11 @@ pub mod xg_mapram_err_addr {
         }
     }
 }
-/// One-wire port of the board's identity memory, driven by the kernel's one-wire routine in its usual MCR layout. (established)
+/// One-wire port of the board's identity memory. The driver passes this address to the kernel's one-wire routine, so the bit layout is that routine's, wh (established)
 pub mod xg_nic {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x9c;
-    pub mod pulse { // bits 10:10, established
+    pub mod pulse { // bits 10:10, inferred
         pub const SHIFT: u32 = 10;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -670,7 +670,7 @@ pub mod xg_nic {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod sample { // bits 2:2, established
+    pub mod sample { // bits 2:2, inferred
         pub const SHIFT: u32 = 2;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -680,7 +680,7 @@ pub mod xg_nic {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod done { // bits 1:1, established
+    pub mod done { // bits 1:1, inferred
         pub const SHIFT: u32 = 1;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -690,7 +690,7 @@ pub mod xg_nic {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod data { // bits 0:0, established
+    pub mod data { // bits 0:0, inferred
         pub const SHIFT: u32 = 0;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {

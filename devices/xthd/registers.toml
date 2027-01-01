@@ -90,7 +90,7 @@ width = 32
 grade = "established"
 doc = "Error cause. GIF initialisation reads it (a non-zero value is reported) and writes it back. The error handler reads it after a widget reset, writes the value back and expects 0. Write-one-to-clear is inferred. The user library also stores 0 here repeatedly as a bus delay between FPGA programming steps."
 from = "shipped kernel driver and video library readings; K35X .text 0x1945c; L 0x53f0a18"
-fields = { guava_overlap = { bits = [0, 0], grade = "established" }, guava_pio_data_resp_overflow = { bits = [1, 1], grade = "established" }, guava_pio_cmd_resp_overflow = { bits = [2, 2], grade = "established" }, guava_valid_when_idle = { bits = [3, 3], grade = "established" }, guava_bad_command = { bits = [4, 4], grade = "established" }, guava_bad_interrupt = { bits = [5, 5], grade = "established" }, xtalk_address = { bits = [6, 6], grade = "established" }, xtalk_bad_command = { bits = [7, 7], grade = "established" }, xtalk_read_req_timeout = { bits = [8, 8], grade = "established" }, xtalk_response = { bits = [9, 9], grade = "established" }, xtalk_request = { bits = [10, 10], grade = "established" }, gfx_fifo_overflow = { bits = [11, 11], grade = "established" }, mapram_parity = { bits = [12, 12], grade = "established" }, mapram_invalid = { bits = [13, 13], grade = "established" }, guava_bus_cmd_parity = { bits = [14, 14], grade = "established" }, guava_bus_data_parity = { bits = [15, 15], grade = "established" }, guava_bus_parity = { bits = [16, 16], grade = "established" }, xtalk_req_credit_overflow = { bits = [17, 17], grade = "established" }, xtalk_req_credit_underflow = { bits = [18, 18], grade = "established" }, xtalk_resp_credit_overflow = { bits = [19, 19], grade = "established" }, xtalk_resp_credit_underflow = { bits = [20, 20], grade = "established" }, gfx_cacheline_credit_overflow = { bits = [21, 21], grade = "established" }, gfx_cacheline_credit_underflow = { bits = [22, 22], grade = "established" }, gfx_dword_credit_overflow = { bits = [23, 23], grade = "established" }, gfx_dword_credit_underflow = { bits = [24, 24], grade = "inferred" }, cmd_fifo_overflow = { bits = [25, 25], grade = "established" }, odma_fifo_overflow = { bits = [26, 26], grade = "established" }, idma_resp_size = { bits = [27, 27], grade = "established" }, idma_resp_invalid_tag = { bits = [28, 28], grade = "established" }, guava_write_too_few = { bits = [29, 29], grade = "established" }, xtalk_write_full_fifo = { bits = [30, 30], grade = "established" }, bit31_untested = { bits = [31, 31], grade = "unknown" } }
+fields = { guava_overlap = { bits = [0, 0], grade = "established" }, guava_pio_data_resp_overflow = { bits = [1, 1], grade = "established" }, guava_pio_cmd_resp_overflow = { bits = [2, 2], grade = "established" }, guava_valid_when_idle = { bits = [3, 3], grade = "established" }, guava_bad_command = { bits = [4, 4], grade = "established" }, guava_bad_interrupt = { bits = [5, 5], grade = "established" }, xtalk_address = { bits = [6, 6], grade = "established" }, xtalk_bad_command = { bits = [7, 7], grade = "established" }, xtalk_read_req_timeout = { bits = [8, 8], grade = "established" }, xtalk_response = { bits = [9, 9], grade = "established" }, xtalk_request = { bits = [10, 10], grade = "established" }, gfx_fifo_overflow = { bits = [11, 11], grade = "established" }, mapram_parity = { bits = [12, 12], grade = "established" }, mapram_invalid = { bits = [13, 13], grade = "established" }, guava_bus_cmd_parity = { bits = [14, 14], grade = "established" }, guava_bus_data_parity = { bits = [15, 15], grade = "established" }, guava_bus_parity = { bits = [16, 16], grade = "established" }, xtalk_req_credit_overflow = { bits = [17, 17], grade = "established" }, xtalk_req_credit_underflow = { bits = [18, 18], grade = "established" }, xtalk_resp_credit_overflow = { bits = [19, 19], grade = "established" }, xtalk_resp_credit_underflow = { bits = [20, 20], grade = "established" }, gfx_cacheline_credit_overflow = { bits = [21, 21], grade = "established" }, gfx_cacheline_credit_underflow = { bits = [22, 22], grade = "established", doc = "the handler also prints the double-word underflow message when this bit is set" }, gfx_dword_credit_overflow = { bits = [23, 23], grade = "established" }, gfx_dword_credit_underflow = { bits = [24, 24], grade = "inferred", doc = "never tested by the handler; the assignment comes from the order of the messages" }, cmd_fifo_overflow = { bits = [25, 25], grade = "established" }, odma_fifo_overflow = { bits = [26, 26], grade = "established" }, idma_resp_size = { bits = [27, 27], grade = "established" }, idma_resp_invalid_tag = { bits = [28, 28], grade = "established" }, guava_write_too_few = { bits = [29, 29], grade = "established" }, xtalk_write_full_fifo = { bits = [30, 30], grade = "established" }, bit31_untested = { bits = [31, 31], grade = "unknown" } }
 
 [registers.xg_water_mark]
 offset = 0x74
@@ -99,7 +99,7 @@ width = 32
 grade = "established"
 doc = "Water marks (the diagnostic's name). XG initialisation keeps bits 27:16 of the current value, forces bits 15:0 to 0x3f40 and bits 31:28 to 0. The diagnostic treats bits 27:0 as storage."
 from = "shipped kernel driver and video library readings; K35X .text 0x3a84; HT"
-fields = { fixed_low = { bits = [15, 0], grade = "established" }, mark_a = { bits = [21, 16], grade = "inferred" }, mark_b = { bits = [27, 22], grade = "inferred" }, forced_zero = { bits = [31, 28], grade = "inferred" } }
+fields = { fixed_low = { bits = [15, 0], grade = "established" }, mark_a = { bits = [21, 16], grade = "inferred" }, mark_b = { bits = [27, 22], grade = "inferred" }, forced_zero = { bits = [31, 28], grade = "established" } }
 
 [registers.xg_mapram_err_addr]
 offset = 0x94
@@ -108,16 +108,16 @@ width = 32
 grade = "established"
 doc = "Map-RAM entry address printed by the error handler for error bits 12 and 13."
 from = "shipped kernel driver and video library readings; K35X .text 0x1945c"
-fields = { entry_addr = { bits = [19, 0], grade = "established" } }
+fields = { entry_addr = { bits = [19, 0], grade = "inferred", doc = "the handler passes the whole word to a five-hex-digit format, without a mask" } }
 
 [registers.xg_nic]
 offset = 0x9c
 access = "rw"
 width = 32
 grade = "established"
-doc = "One-wire port of the board's identity memory, driven by the kernel's one-wire routine in its usual MCR layout."
+doc = "One-wire port of the board's identity memory. The driver passes this address to the kernel's one-wire routine, so the bit layout is that routine's, which this unit did not disassemble. It is inferred from the DM3 reading of the Octane2 kernel's copy: a pulse value stored from bit 10 up, a sample value from bit 2 up, done in bit 1, data in bit 0. Bits 2 and 10 are the low bits of the two values; their widths are unknown."
 from = "shipped kernel driver and video library readings; K35X .text 0x93c"
-fields = { data = { bits = [0, 0], grade = "established" }, done = { bits = [1, 1], grade = "established" }, sample = { bits = [2, 2], grade = "established" }, pulse = { bits = [10, 10], grade = "established" } }
+fields = { data = { bits = [0, 0], grade = "inferred" }, done = { bits = [1, 1], grade = "inferred" }, sample = { bits = [2, 2], grade = "inferred" }, pulse = { bits = [10, 10], grade = "inferred" } }
 
 # Map RAM and FPGA programming
 
@@ -169,7 +169,7 @@ stride = 24
 grade = "established"
 doc = "DMA control of pipe 0; pipe 1 follows 0x18 higher. Driver shadow plus slot valid, abort and interrupt enable bits. Initial shadows are 0xea040 (pipe 0) and 0xa040 (pipe 1). Bits 10, 9 and 12 follow the raster configuration."
 from = "shipped kernel driver and video library readings; K35X .text 0xa03c; HT"
-fields = { slot_valid = { bits = [3, 0], grade = "established" }, abort = { bits = [4, 4], grade = "established" }, cfg_bit9 = { bits = [9, 9], grade = "established", doc = "set for interleaved frames and with bit 10" }, cfg_bit10 = { bits = [10, 10], grade = "established", doc = "set for the repeat-one-field mode" }, cfg_bit12 = { bits = [12, 12], grade = "inferred", doc = "taken from the raster block's flip flag" }, int_enable = { bits = [16, 16], grade = "established" } }
+fields = { slot_valid = { bits = [3, 0], grade = "established" }, abort = { bits = [4, 4], grade = "established" }, cfg_bit9 = { bits = [9, 9], grade = "established", doc = "set when the raster block's interleaved-frames halfword is non-zero" }, cfg_bit10 = { bits = [10, 10], grade = "established", doc = "set for the repeat-one-field mode" }, cfg_bit12 = { bits = [12, 12], grade = "inferred", doc = "taken from the raster block's flip flag" }, int_enable = { bits = [16, 16], grade = "established" } }
 
 [registers.pipe_start_addr]
 offset = 0x80001c
