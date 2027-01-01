@@ -7505,6 +7505,7 @@
 "xtdigvid_dma":["bound at most id # buffers outstanding per pipe the counter is asserted below #", "bring up # serialise callers on the pipe", "per buffer # wait for the next block from the fifo", "the routine is the whole streaming loop of a pipe not one dma command", "wait on every slot semaphore retrying an interrupted wait every # microseconds"],
 "xtdigvid_ioctl":["id command dispatch the clink send and receive cases the reset case"],
 "xtdigvid_post_event":["differs in the ust branch read in k"],
+"xthdParseNicInfo":["id l # looks for id fields separated by"],
 "xthread.o":["one entry per routine filed here from the reading batches by binary"],
 "xthread_periodic_timeout":["id id id # bytes frame # bytes starts a periodic kernel thread whose record is the structure in id if bit # of the word at record # is already set it returns at once and stores nothing", "inferred it tests a flag bit in the word at a # # on the taken side of that test # taken it stores a word at # of the fifth argument a # it stores doublewords at a # a # and a # # # # it then calls xthread table name get property with a at entry and a # call # # taken it stores a halfword at a # # the branch on a # value # taken tests a register rebuilt from the call # result not the a argument", "inferred role from name sets up a periodic timeout"],
 "xwidget_driver_register":["id id id # bytes takes a part number a manufacturer number a name and a flags word"],
