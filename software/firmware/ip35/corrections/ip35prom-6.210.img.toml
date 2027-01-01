@@ -955,3 +955,15 @@ why = "the restore path that both 0xc0000000130e4e80 and the continuation at 0xc
 segment = "ip35prom-elf"
 address = "0xc0000000130e4f9c"
 why = "reached by branch and fall-through from the two routines before it, in their frame"
+
+[[rename]]
+segment = "ip35prom-elf"
+address = "0xc0000000130ce46c"
+name = "strstr"
+why = "searches the first string for the second, returning its first match or null"
+
+[[rename]]
+segment = "ip35prom-elf"
+address = "0xc0000000130d6ac4"
+name = "find_nonzero_byte"
+why = "returns the address of the matching byte, checking the terminator before the match"
