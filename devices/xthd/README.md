@@ -13,6 +13,8 @@ describe under the name "XT-HD", is now [xt-digvid-startup.md](xt-digvid-startup
 |---|---|
 | this page | the HD I/O board: identity, placement, software chain, Discreet's use |
 | [attach.md](attach.md) | widget identity and driver attach |
+| [dma.md](dma.md) | map RAM, the two pipes and the status ring |
+| [interrupts.md](interrupts.md) | interrupt sources and status-ring flags |
 | [questions.md](questions.md) | every unknown with the smallest test |
 | [xt-digvid-startup.md](xt-digvid-startup.md) | the DM2 and DM3 start-up contract (a different board) |
 | [the placement note](../../software/video/discreet-hd-video-boards.md) | how this board relates to the TVO, the DM5 and the DM2 and DM3, and what each repository holds |

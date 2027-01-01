@@ -26,7 +26,7 @@ Attach is at K35X 0x3d0 and board initialisation at 0x93c. In order:
    not an XTHD and fails.
 4. Read widget status (`0x0c`). Bit 5 set prints a warning that the XIO slot is the 400 MB/s kind; attach goes on.
 5. For each of the two pipes: allocate and map a 2 KiB status ring and four 16 MiB slot mappings.
-6. Allocate and connect three interrupts: XG error and one per pipe (interrupts.md).
+6. Allocate and connect three interrupts: XG error and one per pipe ([interrupts.md](interrupts.md)).
 7. Initialise the XG (start-up.md), invalidate 0x8000 map-RAM entries and create the two pipe nodes with
    mode 0600.
 
