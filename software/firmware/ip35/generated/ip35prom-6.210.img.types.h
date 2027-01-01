@@ -9,8 +9,8 @@ typedef signed char CHAR;
 typedef unsigned char UCHAR;
 typedef short SHORT;
 typedef unsigned short USHORT;
-typedef int LONG;
-typedef unsigned int ULONG;
+typedef long LONG;
+typedef unsigned long ULONG;
 
 typedef unsigned char u_char;
 typedef unsigned short u_short;
