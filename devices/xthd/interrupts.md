@@ -19,7 +19,9 @@ only the status ring in memory and writes nothing to the board.
 The handler (K35X 0x1945c) resets the widget first, then reads the cause word (`0x6c`), records it for both pipes,
 writes the value back and expects 0, prints one message per set bit, and for bits 12 and 13 prints the map-RAM address
 from `0x94`. It then reruns XG initialisation and, if the GIF is configured, sets control bit 17 again, so the next
-error interrupts too. Established. Write-one-to-clear is **inferred**. The bit names are the field names of
+error interrupts too. When the cause reads 0 after the reset, the handler prints a message and returns without
+reinitialising, so software expects the cause to survive the widget reset. Established (the path; K35X 0x198e4),
+inferred (the expectation). Write-one-to-clear is **inferred**. The bit names are the field names of
 `xg_error_cause` in [registers.md](registers.md).
 
 ## Status-ring flags
@@ -41,7 +43,7 @@ The names in the third column are the driver's use, not the board's definition.
 Bit 6 and bits above 15 are not tested. Established (masks checked in the disassembly at K35X 0x18470 to 0x18be4).
 
 On a field interrupt the driver reads the host clock, widens word 0, and advances its field counter by 1, or by 2 for
-interleaved interlaced frames. For an interlaced raster it adds 1 more when bit 1 is clear and the counter is odd. It
+interleaved interlaced frames outside the repeat-one-field mode. For an interlaced raster it adds 1 more when bit 1 is clear and the counter is odd. It
 posts a field event when DMA control bit 16 is set.
 
 Events delivered to the library: 8 buffer complete, 0x10 sequence lost, 0x20 transfer error, 0x40 sync lost, 0x80 sync
