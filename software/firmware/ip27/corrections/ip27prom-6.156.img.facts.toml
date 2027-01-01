@@ -3564,7 +3564,7 @@ basis = "source"
 [[routine]]
 segment = "ip27prom"
 address = "0xc00000001fc26c1c"
-prototype = "void configure_port(__uint64_t * a0, int a1)"
+prototype = "void configure_port(volatile unsigned char * a0, int a1)"
 basis = "source"
 
 [[routine]]
@@ -7471,3 +7471,17 @@ address = "0xc00000001fc5af80"
 name = "call_on_stack_then_call"
 confidence = 70
 why = "switches sp to a2, calls the pointer in a1 with a0 and a3 as args, then tail-calls sub_1fc1bb4c with a3 as a1"
+
+[[routine]]
+segment = "ip27prom-elf"
+address = "0xc000000011c6f9c0"
+name = "elsc_set_module_id"
+confidence = 60
+why = "the nested monitor's copy of IO6's module ID write: same three calls in the same order"
+
+[[routine]]
+segment = "ip27prom-elf"
+address = "0xc000000011c7749c"
+name = "get_cpu_elsc"
+confidence = 60
+why = "the nested monitor's copy of IO6's per-CPU controller handle lookup"

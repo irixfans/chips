@@ -8933,9 +8933,9 @@ why = "walks a component list recursively and records matches; purpose unclear"
 [[routine]]
 segment = "io6prom"
 address = "0xc000000011c754a0"
-name = "init_scsi_ll_for_io6"
-confidence = 40
-why = "calls io6prom_elsc_init and set_scsi_to_ll_value in turn; SCSI role inferred from names"
+name = "elsc_set_module_id"
+confidence = 60
+why = "writes the module ID byte: sets up the ELSC, then writes offset 0x708; mvmodule reaches it and reports a failed module ID write"
 
 [[routine]]
 segment = "io6prom"
@@ -9575,9 +9575,9 @@ why = "stores one byte on the stack and passes it to a sub call with id 0x708; t
 [[routine]]
 segment = "io6prom"
 address = "0xc000000011c7cf84"
-name = "scsi_to_ll_lookup"
-confidence = 70
-why = "returns a table entry indexed by sub_11c7cc90's result, with -1 mapped to 0; only loads, never stores"
+name = "get_cpu_elsc"
+confidence = 60
+why = "returns the table entry for the calling CPU; its result is the controller handle the module ID write takes"
 
 [[routine]]
 segment = "io6prom"
