@@ -36,3 +36,8 @@ Open after the driver read:
 | 17 | Whether the IP35 board-reset widget reset is safe on a compute node where the DM3 driver skips it | read the library's reset callers; a run on an Origin 3000 | missing capture |
 | 18 | Reset values of every register | read before firmware on a board | missing capture |
 | 19 | The library's colour-converter, lookup-table, timing and genlock arithmetic | read `XTHD.so` | held, not read |
+| 20 | The widget revision number | read the widget identification register on a board | missing capture |
+| 21 | What bits 31:3 of the XG configuration word read, and what widget status bit 5 encodes | read both on a board in a known slot | missing capture |
+| 22 | What the constant bits of widget control (`0x3200`), of the DMA control shadows and of raster word bits 24 and 26 do | read the library's raster set-up for bits 24 and 26; the rest needs a board or the GIF configuration | held, not read |
+| 23 | The parts behind the daughtercard's indirect registers | read `XTHD.so`'s genlock routines against the parts' data sheets | held, not read |
+| 24 | Whether the GIF start and ring-pointer words reset state in the board | loopback transfers on a board with and without the store | missing capture |
