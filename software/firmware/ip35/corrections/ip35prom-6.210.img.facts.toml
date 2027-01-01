@@ -17,7 +17,7 @@ why = "clears CP0 status and lladdr and writes Hub registers in the 0x9200 windo
 [[routine]]
 segment = "ip35prom"
 address = "0xc00000001fc01228"
-name = "wait_hub_status_clear_tail"
+name = "wait_hub_status_clear"
 confidence = 20
 why = "shared tail polling a hub status register until the 0x7f8 mask bits clear; shape only"
 
@@ -59,7 +59,7 @@ why = "message RestartMaster can't load IO7prom, printed through the report rout
 [[routine]]
 segment = "ip35prom"
 address = "0xc00000001fc014b4"
-name = "pod_mode_prep_tail"
+name = "pod_mode_prep"
 confidence = 40
 why = "calls the shared POD prologue and one more routine, then tail-jumps to fc04474; no string"
 
@@ -94,7 +94,7 @@ why = "message Software entry into POD mode from IO7 POD mode"
 [[routine]]
 segment = "ip35prom"
 address = "0xc00000001fc01538"
-name = "printf_tail"
+name = "printf"
 confidence = 90
 why = "single jump into printf at 0xc00000001fc680cc; shared tail"
 
@@ -157,7 +157,7 @@ why = "shared tail: checks EPC against PROM address ranges, reports the saved ar
 [[routine]]
 segment = "ip35prom"
 address = "0xc00000001fc01fec"
-name = "flash_led_pattern_tail"
+name = "flash_led_pattern"
 confidence = 40
 why = "shared tail: stores code 0x8f then 0 to an LED-style register array with a delay call between"
 
@@ -171,7 +171,7 @@ why = "message Entering POD mode after flashing LEDs; shared tail that calls the
 [[routine]]
 segment = "ip35prom"
 address = "0xc00000001fc020d0"
-name = "general_exception_dispatch_tail"
+name = "general_exception_dispatch"
 confidence = 70
 why = "message General Exception; stores Cause, EPC and BadVAddr, jumps to a saved handler if set, else reports"
 
@@ -213,7 +213,7 @@ why = "message bevRePod entry into POD mode; same save-and-dispatch shape as the
 [[routine]]
 segment = "ip35prom"
 address = "0xc00000001fc02694"
-name = "cache_error_exception_tail"
+name = "cache_error_exception"
 confidence = 70
 why = "messages Cache Error Exception and System Interface Error; same save shape, reads c0_cacheerr"
 
@@ -1818,7 +1818,7 @@ why = "moves the general registers into $f6 to $f29; matches IP27 saveGprs"
 [[routine]]
 segment = "ip35prom"
 address = "0xc00000001fc05404"
-name = "nmi_read_fpr_regs_tail"
+name = "nmi_read_fpr_regs"
 confidence = 70
 why = "tail that moves $f6 to $f29 back into general registers; matches IP27 nmi_read_fpr_regs"
 
@@ -1832,14 +1832,14 @@ why = "dispatches on mode 0, 1 or 2 to the mode paths, then calls a common routi
 [[routine]]
 segment = "ip35prom"
 address = "0xc00000001fc056f0"
-name = "enter_pod_mode_tail"
+name = "enter_pod_mode"
 confidence = 90
 why = "tail that prints the message Entering POD mode with new stack pointer and moves sp"
 
 [[routine]]
 segment = "ip35prom"
 address = "0xc00000001fc05764"
-name = "save_exception_frame_tail"
+name = "save_exception_frame"
 confidence = 70
 why = "tail storing general and FP registers and CP0 status, cause, epc and badvaddr into a frame; matches IP27"
 

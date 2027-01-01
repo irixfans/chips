@@ -2251,3 +2251,28 @@ why = "a case stub of a switch: no caller, no prologue, and it reads the frame o
 segment = "io6prom"
 address = "0xc000000011c66330"
 why = "a case stub of a switch: no caller, no prologue, and it reads the frame of the routine it belongs to"
+
+[[split]]
+segment = "io6prom"
+address = "0xc000000011c009ac"
+why = "an exit stub of its own: it follows a tail jump or a call that does not return"
+
+[[split]]
+segment = "io6prom"
+address = "0xc000000011c009d0"
+why = "an exit stub of its own: it follows a tail jump or a call that does not return"
+
+[[split]]
+segment = "io6prom"
+address = "0xc000000011c009f8"
+why = "an exit stub of its own: it follows a tail jump or a call that does not return"
+
+[[split]]
+segment = "io6prom"
+address = "0xc000000011c00a24"
+why = "an exit stub of its own, held in a routine table"
+
+[[split]]
+segment = "io6prom"
+address = "0xc000000011c00a44"
+why = "the next routine, with a frame of its own"
