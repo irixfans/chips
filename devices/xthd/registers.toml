@@ -137,7 +137,7 @@ offset = 0x120000
 access = "rw"
 width = 32
 grade = "established"
-doc = "FPGA programming and status word. Bit 0 set means the GIF FPGA is configured; the kernel reads it before touching any GIF register and clocks GIF bytes in through bits 9 and 8 for the library. Every other FPGA has a DONE and an INIT bit."
+doc = "FPGA programming and status word. Bit 0 set means the GIF FPGA is configured; the kernel reads it before touching any GIF register and clocks GIF bytes in for the library, with the byte in bits 7:0, the clock in bit 8 and bit 9 high. Every other FPGA has a DONE and an INIT bit."
 from = "shipped kernel driver and video library readings; K35X .text 0x3dc0; L 0x53f0ef0 and table 0x540fa38"
 fields = { gif_done = { bits = [0, 0], grade = "established" }, gif_init = { bits = [1, 1], grade = "established" }, packer_done = { bits = [2, 2], grade = "established" }, packer_init = { bits = [3, 3], grade = "established" }, unpacker_done = { bits = [4, 4], grade = "established" }, unpacker_init = { bits = [5, 5], grade = "established" }, ixcc_done = { bits = [6, 6], grade = "established" }, ixcc_init = { bits = [7, 7], grade = "established" }, oxcc_done = { bits = [8, 8], grade = "established" }, oxcc_init = { bits = [9, 9], grade = "established" }, vif_done = { bits = [10, 10], grade = "established" }, vif_init = { bits = [11, 11], grade = "established" }, hdoc_done = { bits = [12, 12], grade = "established" }, hdoc_init = { bits = [13, 13], grade = "established" }, hint_done = { bits = [14, 14], grade = "established" }, hint_init = { bits = [15, 15], grade = "established" } }
 

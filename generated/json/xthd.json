@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "ff7a2aaa7e6d48d838bef4a4172b84108be7c7738ff4ebfa72b1c20539432497",
+ "input_sha256": "1d28f751d1d1ab56d912732c6eea95797eed9ad3e7e593b33abe743cd1c38b3d",
  "schema": "defs-flat/1",
  "source": "devices/xthd/registers.toml",
  "profile": "public",

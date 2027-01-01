@@ -1,7 +1,7 @@
 // @generated from devices/xthd/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 ff7a2aaa7e6d48d838bef4a4172b84108be7c7738ff4ebfa72b1c20539432497
+// input sha256 1d28f751d1d1ab56d912732c6eea95797eed9ad3e7e593b33abe743cd1c38b3d
 // SGI HD I/O board (XT-HDIO) XIO video board: widget window, XG block, FPGA load, GIF register file and FPGA registers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]

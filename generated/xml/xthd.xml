@@ -2,7 +2,7 @@
 <!-- generated from devices/xthd/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 ff7a2aaa7e6d48d838bef4a4172b84108be7c7738ff4ebfa72b1c20539432497 -->
+<!-- input sha256 1d28f751d1d1ab56d912732c6eea95797eed9ad3e7e593b33abe743cd1c38b3d -->
 <genxml unit="xthd" prefix="XTHD" title="SGI HD I/O board (XT-HDIO) XIO video board: widget window, XG block, FPGA load, GIF register file and FPGA registers" from="shipped kernel driver and video library readings">
   <doc>Register contract of the HD I/O board's 16 MiB widget window, as the shipped kernel driver (the XT-HD 1.2 build for the Origin 3000 family), the user-space video library module and the board's diagnostic use it. Every offset is a byte offset from the window base and every register is a 32-bit word. Grades follow the contract pages: established means the access was read in full from a shipped binary, inferred means the item is reasoned from names or shape, unknown means nothing shipped settles it. Where a position or formula is established and only the role is inferred, the item is graded established and its doc says what is inferred. The GIF register file (window base plus 0x800000) is a file of 64-bit slots at an 8-byte stride. Software only ever reaches the low 32-bit word of a slot, at slot base plus 4. No reset value of any register is known.</doc>
   <enum name="fpga_select">
@@ -119,7 +119,7 @@
     <field name="page" start="2" size="26" type="uint" grade="established"/>
   </struct>
   <struct name="FPGA_PROG" size="4" grade="established" from="shipped kernel driver and video library readings; K35X .text 0x3dc0; L 0x53f0ef0 and table 0x540fa38" register="yes" offset="0x120000" access="rw" reset="unknown">
-    <doc>FPGA programming and status word. Bit 0 set means the GIF FPGA is configured; the kernel reads it before touching any GIF register and clocks GIF bytes in through bits 9 and 8 for the library. Every other FPGA has a DONE and an INIT bit.</doc>
+    <doc>FPGA programming and status word. Bit 0 set means the GIF FPGA is configured; the kernel reads it before touching any GIF register and clocks GIF bytes in for the library, with the byte in bits 7:0, the clock in bit 8 and bit 9 high. Every other FPGA has a DONE and an INIT bit.</doc>
     <field name="hint_init" start="15" size="1" type="uint" grade="established"/>
     <field name="hint_done" start="14" size="1" type="uint" grade="established"/>
     <field name="hdoc_init" start="13" size="1" type="uint" grade="established"/>

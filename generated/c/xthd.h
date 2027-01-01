@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 ff7a2aaa7e6d48d838bef4a4172b84108be7c7738ff4ebfa72b1c20539432497 */
+/* input sha256 1d28f751d1d1ab56d912732c6eea95797eed9ad3e7e593b33abe743cd1c38b3d */
 /* SGI HD I/O board (XT-HDIO) XIO video board: widget window, XG block, FPGA
  * load, GIF register file and FPGA registers */
 #ifndef XTHD_GEN_H
@@ -325,8 +325,8 @@
 /*
  * FPGA programming and status word. Bit 0 set means the GIF FPGA is configured;
  * the kernel reads it before touching any GIF register and clocks GIF bytes in
- * through bits 9 and 8 for the library. Every other FPGA has a DONE and an INIT
- * bit.
+ * for the library, with the byte in bits 7:0, the clock in bit 8 and bit 9
+ * high. Every other FPGA has a DONE and an INIT bit.
  */
 /* fpga_prog: rw32, reset unknown; shipped kernel driver and video library
  * readings; K35X .text 0x3dc0; L 0x53f0ef0 and table 0x540fa38 */

@@ -36,7 +36,7 @@ The order is at L 0x53e34c0. Established. Changing the pixel packing or colour c
 `packer_*`, `unpacker_*`, `ixcc_N` and `oxcc_N` image.
 
 GIF bytes: drive the programming pin through bits 9:8 of `0x120000`, require DONE (bit 0) clear, wait for INIT (bit 1),
-then clock each byte with eight `0x200`/`0x300` pairs; DONE must rise within ten further clock pairs (L 0x53f0ef0). The
+then clock each byte with eight pairs of stores, the byte unshifted in bits 7:0, `byte | 0x200` then `byte | 0x300`; DONE must rise within ten further clock pairs (L 0x53f0ef0). The
 kernel's byte ioctl does the same eight pairs. For the others: select, pulse bit 7, require DONE clear, poll INIT, write
 each byte (the colour converters as one blind store to `0x800004` plus a port offset, the rest after polling bit 7 of
 that port, to `0x880004` plus the offset), then require DONE (L 0x53f1720, 0x53f1bcc, 0x53f1eec). The library's bus
