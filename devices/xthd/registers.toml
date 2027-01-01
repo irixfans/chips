@@ -137,7 +137,7 @@ offset = 0x120000
 access = "rw"
 width = 32
 grade = "established"
-doc = "FPGA programming and status word. Bit 0 set means the GIF FPGA is configured; the kernel reads it before touching any GIF register and clocks GIF bytes in for the library, with the byte in bits 7:0, the clock in bit 8 and bit 9 high. Every other FPGA has a DONE and an INIT bit."
+doc = "FPGA programming and status word. Bit 0 set means the GIF FPGA is configured; the kernel reads it before touching any GIF register and clocks GIF bytes in for the library, with the byte in bits 7:0, the clock in bit 8 and bit 9 high. The library starts a GIF load by storing 0x300, 0x100, 0x300, so bit 9 pulsed low is inferred to be the programming pin. Every other FPGA has a DONE and an INIT bit."
 from = "shipped kernel driver and video library readings; K35X .text 0x3dc0; L 0x53f0ef0 and table 0x540fa38"
 fields = { gif_done = { bits = [0, 0], grade = "established" }, gif_init = { bits = [1, 1], grade = "established" }, packer_done = { bits = [2, 2], grade = "established" }, packer_init = { bits = [3, 3], grade = "established" }, unpacker_done = { bits = [4, 4], grade = "established" }, unpacker_init = { bits = [5, 5], grade = "established" }, ixcc_done = { bits = [6, 6], grade = "established" }, ixcc_init = { bits = [7, 7], grade = "established" }, oxcc_done = { bits = [8, 8], grade = "established" }, oxcc_init = { bits = [9, 9], grade = "established" }, vif_done = { bits = [10, 10], grade = "established" }, vif_init = { bits = [11, 11], grade = "established" }, hdoc_done = { bits = [12, 12], grade = "established" }, hdoc_init = { bits = [13, 13], grade = "established" }, hint_done = { bits = [14, 14], grade = "established" }, hint_init = { bits = [15, 15], grade = "established" } }
 
@@ -164,41 +164,41 @@ fields = { fpga_select = { bits = [6, 0], grade = "established" }, prog_strobe =
 offset = 0x880804
 access = "w"
 width = 32
-grade = "inferred"
-doc = "Packer configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x800. Bytes are stored after bit 7 of 0x800804 reads 1. The load is the video library's; the offset and the ready level are taken from the DM3."
-from = "shipped kernel driver and video library readings; DM3 firmware loading"
+grade = "established"
+doc = "Packer configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x800. Bytes are stored after bit 7 of 0x800804 reads 1, which the library polls up to 10 times. The offset is the library's FPGA table entry."
+from = "shipped kernel driver and video library readings; L 0x53f1bcc, table 0x540fa38"
 
 [registers.unpack_byte_port]
 offset = 0x881004
 access = "w"
 width = 32
-grade = "inferred"
-doc = "Unpacker configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x1000. Bytes are stored after bit 7 of 0x801004 reads 1. The load is the video library's; the offset and the ready level are taken from the DM3."
-from = "shipped kernel driver and video library readings; DM3 firmware loading"
+grade = "established"
+doc = "Unpacker configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x1000. Bytes are stored after bit 7 of 0x801004 reads 1, which the library polls up to 10 times. The offset is the library's FPGA table entry."
+from = "shipped kernel driver and video library readings; L 0x53f1bcc, table 0x540fa38"
 
 [registers.vif_byte_port]
 offset = 0x881804
 access = "w"
 width = 32
-grade = "inferred"
-doc = "Video input formatter configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x1800. Bytes are stored after bit 7 of 0x801804 reads 1. The load is the video library's; the offset and the ready level are taken from the DM3."
-from = "shipped kernel driver and video library readings; DM3 firmware loading"
+grade = "established"
+doc = "Video input formatter configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x1800. Bytes are stored after bit 7 of 0x801804 reads 1, which the library polls up to 10 times. The offset is the library's FPGA table entry."
+from = "shipped kernel driver and video library readings; L 0x53f1bcc, table 0x540fa38"
 
 [registers.hdoc_byte_port]
 offset = 0x882004
 access = "w"
 width = 32
-grade = "inferred"
-doc = "Output controller configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x2000. Bytes are stored after bit 7 of 0x802004 reads 1. The load is the video library's; the offset and the ready level are taken from the DM3."
-from = "shipped kernel driver and video library readings; DM3 firmware loading"
+grade = "established"
+doc = "Output controller configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x2000. Bytes are stored after bit 7 of 0x802004 reads 1, which the library polls up to 10 times. The offset is the library's FPGA table entry."
+from = "shipped kernel driver and video library readings; L 0x53f1bcc, table 0x540fa38"
 
 [registers.bridge_byte_port]
 offset = 0x883804
 access = "w"
 width = 32
-grade = "inferred"
-doc = "Daughtercard bridge FPGA configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x3800. Bytes are stored after bit 7 of 0x803804 reads 1. The load is the video library's; the offset and the ready level are taken from the DM3."
-from = "shipped kernel driver and video library readings; DM3 firmware loading"
+grade = "established"
+doc = "Daughtercard bridge FPGA configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x3800. Bytes are stored after bit 7 of 0x803804 reads 1, which the library polls up to 10 times. The offset is the library's FPGA table entry."
+from = "shipped kernel driver and video library readings; L 0x53f1bcc, table 0x540fa38"
 
 # GIF DMA block: pipe 0 is the output pipe, pipe 1 the input pipe
 
@@ -323,7 +323,7 @@ offset = 0x800844
 access = "rw"
 width = 32
 grade = "established"
-doc = "Packer word; 0x1000 or 0xd00 according to the main board revision."
+doc = "Packer word; 0xd00 for a main board suffix below 2, or suffix 2 with a revision below D, otherwise 0x1000."
 from = "shipped kernel driver and video library readings; L 0x53e4ce0"
 
 [registers.pack_r0848]
@@ -371,7 +371,7 @@ offset = 0x801044
 access = "rw"
 width = 32
 grade = "established"
-doc = "Unpacker word; 0x1000 or 0xd00 according to the main board revision."
+doc = "Unpacker word; 0xd00 for a main board suffix below 2, or suffix 2 with a revision below D, otherwise 0x1000."
 from = "shipped kernel driver and video library readings; L 0x53e4ce0"
 
 [registers.unpack_r1048]

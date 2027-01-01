@@ -1,7 +1,7 @@
 <!-- generated from devices/xthd/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 2407867add1f724cba0f472234cd6a1eefda133de00a327e165ffa625118e253 -->
+<!-- input sha256 ea58e9486b403ed1b90dbf9a2e1c4af359a9de06751e0d24db24d9c381303fbd -->
 
 # SGI HD I/O board (XT-HDIO) XIO video board: widget window, XG block, FPGA load, GIF register file and FPGA registers
 
@@ -77,11 +77,11 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `oxcc_lut_data` | 0x80301c | rw | 32 |  |  | unknown | established | shipped kernel driver and video library readings; L 0x53edaf0 |
 | `hint_data` | 0x803804 | rw | 32 |  |  | unknown | established | shipped kernel driver and video library readings; L 0x53ef840 and 0x53ef8e0 |
 | `hint_addr` | 0x80380c | w | 32 |  |  | unknown | established | shipped kernel driver and video library readings; L 0x53ef840 and 0x53ef8e0 |
-| `pack_byte_port` | 0x880804 | w | 32 |  |  | unknown | inferred | shipped kernel driver and video library readings; DM3 firmware loading |
-| `unpack_byte_port` | 0x881004 | w | 32 |  |  | unknown | inferred | shipped kernel driver and video library readings; DM3 firmware loading |
-| `vif_byte_port` | 0x881804 | w | 32 |  |  | unknown | inferred | shipped kernel driver and video library readings; DM3 firmware loading |
-| `hdoc_byte_port` | 0x882004 | w | 32 |  |  | unknown | inferred | shipped kernel driver and video library readings; DM3 firmware loading |
-| `bridge_byte_port` | 0x883804 | w | 32 |  |  | unknown | inferred | shipped kernel driver and video library readings; DM3 firmware loading |
+| `pack_byte_port` | 0x880804 | w | 32 |  |  | unknown | established | shipped kernel driver and video library readings; L 0x53f1bcc, table 0x540fa38 |
+| `unpack_byte_port` | 0x881004 | w | 32 |  |  | unknown | established | shipped kernel driver and video library readings; L 0x53f1bcc, table 0x540fa38 |
+| `vif_byte_port` | 0x881804 | w | 32 |  |  | unknown | established | shipped kernel driver and video library readings; L 0x53f1bcc, table 0x540fa38 |
+| `hdoc_byte_port` | 0x882004 | w | 32 |  |  | unknown | established | shipped kernel driver and video library readings; L 0x53f1bcc, table 0x540fa38 |
+| `bridge_byte_port` | 0x883804 | w | 32 |  |  | unknown | established | shipped kernel driver and video library readings; L 0x53f1bcc, table 0x540fa38 |
 
 ### Register `widget_status`
 
@@ -229,7 +229,7 @@ Array of 32768 registers, stride 4.
 
 ### Register `fpga_prog`
 
-FPGA programming and status word. Bit 0 set means the GIF FPGA is configured; the kernel reads it before touching any GIF register and clocks GIF bytes in for the library, with the byte in bits 7:0, the clock in bit 8 and bit 9 high. Every other FPGA has a DONE and an INIT bit.
+FPGA programming and status word. Bit 0 set means the GIF FPGA is configured; the kernel reads it before touching any GIF register and clocks GIF bytes in for the library, with the byte in bits 7:0, the clock in bit 8 and bit 9 high. The library starts a GIF load by storing 0x300, 0x100, 0x300, so bit 9 pulsed low is inferred to be the programming pin. Every other FPGA has a DONE and an INIT bit.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -349,7 +349,7 @@ Packer miscellaneous select; the library stores 1.
 
 ### Register `pack_r0840`
 
-Packer word; 0x1000 or 0xd00 according to the main board revision.
+Packer word; 0xd00 for a main board suffix below 2, or suffix 2 with a revision below D, otherwise 0x1000.
 
 ### Register `pack_r0848`
 
@@ -373,7 +373,7 @@ Unpacker miscellaneous select; the library stores 0x0fffe0f9.
 
 ### Register `unpack_r1040`
 
-Unpacker word; 0x1000 or 0xd00 according to the main board revision.
+Unpacker word; 0xd00 for a main board suffix below 2, or suffix 2 with a revision below D, otherwise 0x1000.
 
 ### Register `unpack_r1048`
 
@@ -581,23 +581,23 @@ Index of the indirect register file, stored before each data access.
 
 ### Register `pack_byte_port`
 
-Packer configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x800. Bytes are stored after bit 7 of 0x800804 reads 1. The load is the video library's; the offset and the ready level are taken from the DM3.
+Packer configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x800. Bytes are stored after bit 7 of 0x800804 reads 1, which the library polls up to 10 times. The offset is the library's FPGA table entry.
 
 ### Register `unpack_byte_port`
 
-Unpacker configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x1000. Bytes are stored after bit 7 of 0x801004 reads 1. The load is the video library's; the offset and the ready level are taken from the DM3.
+Unpacker configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x1000. Bytes are stored after bit 7 of 0x801004 reads 1, which the library polls up to 10 times. The offset is the library's FPGA table entry.
 
 ### Register `vif_byte_port`
 
-Video input formatter configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x1800. Bytes are stored after bit 7 of 0x801804 reads 1. The load is the video library's; the offset and the ready level are taken from the DM3.
+Video input formatter configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x1800. Bytes are stored after bit 7 of 0x801804 reads 1, which the library polls up to 10 times. The offset is the library's FPGA table entry.
 
 ### Register `hdoc_byte_port`
 
-Output controller configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x2000. Bytes are stored after bit 7 of 0x802004 reads 1. The load is the video library's; the offset and the ready level are taken from the DM3.
+Output controller configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x2000. Bytes are stored after bit 7 of 0x802004 reads 1, which the library polls up to 10 times. The offset is the library's FPGA table entry.
 
 ### Register `bridge_byte_port`
 
-Daughtercard bridge FPGA configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x3800. Bytes are stored after bit 7 of 0x803804 reads 1. The load is the video library's; the offset and the ready level are taken from the DM3.
+Daughtercard bridge FPGA configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x3800. Bytes are stored after bit 7 of 0x803804 reads 1, which the library polls up to 10 times. The offset is the library's FPGA table entry.
 
 ## Enums
 

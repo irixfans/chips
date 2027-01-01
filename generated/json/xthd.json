@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "2407867add1f724cba0f472234cd6a1eefda133de00a327e165ffa625118e253",
+ "input_sha256": "ea58e9486b403ed1b90dbf9a2e1c4af359a9de06751e0d24db24d9c381303fbd",
  "schema": "defs-flat/1",
  "source": "devices/xthd/registers.toml",
  "profile": "public",
@@ -2104,8 +2104,8 @@
    "stride": 4,
    "space": null,
    "reset": "unknown",
-   "grade": "inferred",
-   "from": "shipped kernel driver and video library readings; DM3 firmware loading"
+   "grade": "established",
+   "from": "shipped kernel driver and video library readings; L 0x53f1bcc, table 0x540fa38"
   },
   {
    "unit": "xthd",
@@ -2118,8 +2118,8 @@
    "stride": 4,
    "space": null,
    "reset": "unknown",
-   "grade": "inferred",
-   "from": "shipped kernel driver and video library readings; DM3 firmware loading"
+   "grade": "established",
+   "from": "shipped kernel driver and video library readings; L 0x53f1bcc, table 0x540fa38"
   },
   {
    "unit": "xthd",
@@ -2132,8 +2132,8 @@
    "stride": 4,
    "space": null,
    "reset": "unknown",
-   "grade": "inferred",
-   "from": "shipped kernel driver and video library readings; DM3 firmware loading"
+   "grade": "established",
+   "from": "shipped kernel driver and video library readings; L 0x53f1bcc, table 0x540fa38"
   },
   {
    "unit": "xthd",
@@ -2146,8 +2146,8 @@
    "stride": 4,
    "space": null,
    "reset": "unknown",
-   "grade": "inferred",
-   "from": "shipped kernel driver and video library readings; DM3 firmware loading"
+   "grade": "established",
+   "from": "shipped kernel driver and video library readings; L 0x53f1bcc, table 0x540fa38"
   },
   {
    "unit": "xthd",
@@ -2160,8 +2160,8 @@
    "stride": 4,
    "space": null,
    "reset": "unknown",
-   "grade": "inferred",
-   "from": "shipped kernel driver and video library readings; DM3 firmware loading"
+   "grade": "established",
+   "from": "shipped kernel driver and video library readings; L 0x53f1bcc, table 0x540fa38"
   }
  ]
 }

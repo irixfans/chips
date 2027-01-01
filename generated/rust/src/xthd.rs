@@ -1,7 +1,7 @@
 // @generated from devices/xthd/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 2407867add1f724cba0f472234cd6a1eefda133de00a327e165ffa625118e253
+// input sha256 ea58e9486b403ed1b90dbf9a2e1c4af359a9de06751e0d24db24d9c381303fbd
 // SGI HD I/O board (XT-HDIO) XIO video board: widget window, XG block, FPGA load, GIF register file and FPGA registers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -1134,7 +1134,7 @@ pub mod pack_misc_sel {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x800824;
 }
-/// Packer word; 0x1000 or 0xd00 according to the main board revision. (established)
+/// Packer word; 0xd00 for a main board suffix below 2, or suffix 2 with a revision below D, otherwise 0x1000. (established)
 pub mod pack_r0840 {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x800844;
@@ -1164,7 +1164,7 @@ pub mod unpack_misc_sel {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x80101c;
 }
-/// Unpacker word; 0x1000 or 0xd00 according to the main board revision. (established)
+/// Unpacker word; 0xd00 for a main board suffix below 2, or suffix 2 with a revision below D, otherwise 0x1000. (established)
 pub mod unpack_r1040 {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x801044;
@@ -1741,27 +1741,27 @@ pub mod hint_addr {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x80380c;
 }
-/// Packer configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x800. Bytes are stored after bit 7 of 0x800804 reads 1. The load (inferred)
+/// Packer configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x800. Bytes are stored after bit 7 of 0x800804 reads 1, which th (established)
 pub mod pack_byte_port {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x880804;
 }
-/// Unpacker configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x1000. Bytes are stored after bit 7 of 0x801004 reads 1. The l (inferred)
+/// Unpacker configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x1000. Bytes are stored after bit 7 of 0x801004 reads 1, which (established)
 pub mod unpack_byte_port {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x881004;
 }
-/// Video input formatter configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x1800. Bytes are stored after bit 7 of 0x801804 r (inferred)
+/// Video input formatter configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x1800. Bytes are stored after bit 7 of 0x801804 r (established)
 pub mod vif_byte_port {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x881804;
 }
-/// Output controller configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x2000. Bytes are stored after bit 7 of 0x802004 reads (inferred)
+/// Output controller configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x2000. Bytes are stored after bit 7 of 0x802004 reads (established)
 pub mod hdoc_byte_port {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x882004;
 }
-/// Daughtercard bridge FPGA configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x3800. Bytes are stored after bit 7 of 0x80380 (inferred)
+/// Daughtercard bridge FPGA configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x3800. Bytes are stored after bit 7 of 0x80380 (established)
 pub mod bridge_byte_port {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x883804;

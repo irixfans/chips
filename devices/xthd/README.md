@@ -2,8 +2,8 @@
 
 Status: **first pass. A second reader sampled the identity, attach, DMA, interrupt and DM3-comparison claims against the
 binaries on 2027-01-01 and corrected what differed; the PROM and guide claims and most video register values were not rechecked. The board's own XT-HD 1.2 software set for IRIX 6.5.10 has been read for
-the kernel driver, the video library module and the diagnostic's register table. Its FPGA images and diagnostics programs were
-not analysed.** No physical board was used.
+the kernel driver, the video library module and the diagnostic's register table. Its FPGA images were only measured for length, and its
+diagnostics programs were not analysed.** No physical board was used.
 
 Also known as: XT-HD, XTHD (the name in the PROM, the kernel headers and Discreet), XT-HDIO (the `hinv` name), XT-HDTV, HD I/O option board, HD I/O Board, HDTV1 (part 030-1282-001), `XT-HDIO Video`.
 
@@ -79,6 +79,7 @@ describe under the name "XT-HD", is now [xt-digvid-startup.md](xt-digvid-startup
 | Sample listing | `XT-HDIO Video: controller 2, unit 0, version 0x0` after the Origin BASEIO line, from an IP27 system with two 180 MHz processors and 256 MB | established as a published sample (G3 pp. 95, 96) |
 | Inventory names | the kernel headers name class 12 type 13 `INV_VIDEO_XTHD`, "XIO XT-HDTV video". `hinv -t xthd` selects it | established (IS) |
 | Part numbers | `HDTV1` `030-1282-001` rev A (the board) and `HDTV_GENLOCK` `030-1382-003` rev A (the genlock daughtercard). That `HDTV1` is the I/O board and `HDTV_GENLOCK` the daughtercard is read from the names and the guide's block diagram | established as printed (G3 p. 96); inferred (which is which) |
+| Suffix the 1.2 library needs | main board `030-1282-002` or higher: it asks for image files the product does not ship when the suffix is below 2. Daughtercard suffix below 4 only warns ([start-up](start-up.md#the-one-wire-text)) | established (L) |
 | Controller number 2 | assigned by the system's I/O configuration pass through a driver ioctl, so it depends on the system ([attach](attach.md#attach)) | established (K35X); unknown (the order of assignment) |
 | Version word 0x0 | `hinv` prints the inventory record's state word; the driver stores 0 ([attach](attach.md#attach)) | established (K35X) |
 | Naming lineage | the DM2 driver (XD) carries `XTHD_MAGIC1`, `XTHD_VERTEX_TYPE_BOARD`, `XTHD_VIDEO_DMA_DEPTH`, `XTHD_GIF_IDMA_CONTROL_DMA_VALID_MASK`, an `ioconfig` message "can't find video/xt-hd path" and a module configuration comment "xthd -> XIO-based systems only", while it registers `video/xt-digvid`. The strings read as leftovers of the older HD I/O driver | established (the strings); inferred (that they are inherited) |
@@ -170,7 +171,7 @@ MSC pairs. Which controls the programs set at start-up, and whether any call fai
 ## 7. Where to stop
 
 A model can follow [attach.md](attach.md), [start-up.md](start-up.md), [dma.md](dma.md) and [interrupts.md](interrupts.md) for the
-driver and library paths. Not read: the FPGA images, the diagnostics programs beyond one register table, and the library's
+driver and library paths. Not read: the FPGA images' contents, the diagnostics programs beyond one register table, and the library's
 colour-converter, lookup-table and timing arithmetic. [questions.md](questions.md) lists what is open.
 
 ## Behaviour checklist

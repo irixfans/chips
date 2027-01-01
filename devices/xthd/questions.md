@@ -42,10 +42,13 @@ Open after the driver read:
 | 23 | The parts behind the daughtercard's indirect registers | read `XTHD.so`'s genlock routines against the parts' data sheets | held, not read |
 | 24 | Whether the GIF start and ring-pointer words reset state in the board | loopback transfers on a board with and without the store | missing capture |
 | 25 | How the board steps from line to line: the stride, and the direction under DMA control bit 12 (vertical flip) and bit 9 (interleaved) | loopback transfers of a numbered-line pattern; or read the library's raster set-up | held, not read |
-| 26 | The one-wire part's family and memory layout, and how the `HDTV_GENLOCK` part is presented | read the kernel's one-wire routines and the library's NIC parsing; a read of the part on a board | held, not read |
-| 27 | How DONE and INIT behave, and what the programming pulses do; the stores that drive the GIF's programming pin | read the loaders in `XTHD.so`, with the [DM3's sequence](../dm3/firmware-load.md) as the comparison; capture the port during a load | held, not read |
+| 26 | The one-wire part's family and memory layout. The library's side is answered: it takes both parts from one text, marked by `Name:HDTV_GENLOCK` ([start-up](start-up.md#the-one-wire-text)) | read the kernel's one-wire routines; a read of the part on a board | held, not read |
+| 27 | How DONE and INIT behave, and what the programming pulses do. The sequence software expects is answered ([start-up](start-up.md#fpga-loading-library)); when a board raises DONE is not | capture the port during a load | missing capture |
 | 28 | The rate of the time counter at `0x80006c` and what it reads back | read the driver's time synchronisation and the ring's use of word 0 | held, not read |
-| 29 | The GIF identity's version byte | a read on a board, or decode `gif_1.xla` | missing capture |
+| 29 | The GIF identity's version byte. No software read for it compares it ([start-up](start-up.md#start-up-acceptance-video-daemon)) | a read on a board, or decode `gif_1.xla` | missing capture |
 | 30 | Which slot the board takes first, and whether it clears valid bits itself | loopback transfers with the ring captured | missing capture |
 | 31 | When the board sends a pipe's interrupt, as distinct from when it writes the ring entry | a capture of both during a transfer | missing capture |
 | 32 | What an access to the GIF window does before the GIF is loaded, the IP35 PROM's store to `0x800024` included | accesses on a board before the load | missing capture |
+| 33 | Whether an earlier HD I/O release ships the images without `.xla` that a main board suffix below 2 asks for, and what those boards are | obtain HD I/O 1.0 or 1.1 media (the 1.1 disc is part 812-0958-004) | missing binary |
+| 34 | Whether `ixcc_0` and `oxcc_0`, four bytes longer than the library accepts, are ever selected | read the colour-space selection in `XTHD.so` | held, not read |
+| 35 | The suffix and revision of shipped HD I/O boards | a one-wire read or `hinv -m` from a system with the board | missing capture |

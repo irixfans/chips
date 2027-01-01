@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 2407867add1f724cba0f472234cd6a1eefda133de00a327e165ffa625118e253 */
+/* input sha256 ea58e9486b403ed1b90dbf9a2e1c4af359a9de06751e0d24db24d9c381303fbd */
 /* SGI HD I/O board (XT-HDIO) XIO video board: widget window, XG block, FPGA
  * load, GIF register file and FPGA registers */
 #ifndef XTHD_GEN_H
@@ -323,7 +323,9 @@
  * FPGA programming and status word. Bit 0 set means the GIF FPGA is configured;
  * the kernel reads it before touching any GIF register and clocks GIF bytes in
  * for the library, with the byte in bits 7:0, the clock in bit 8 and bit 9
- * high. Every other FPGA has a DONE and an INIT bit.
+ * high. The library starts a GIF load by storing 0x300, 0x100, 0x300, so bit 9
+ * pulsed low is inferred to be the programming pin. Every other FPGA has a DONE
+ * and an INIT bit.
  */
 /* fpga_prog: rw32, reset unknown; shipped kernel driver and video library
  * readings; K35X .text 0x3dc0; L 0x53f0ef0 and table 0x540fa38 */
@@ -546,7 +548,8 @@
 #define XTHD_PACK_MISC_SEL_OFFSET                    0x800824u /* established */
 
 /*
- * Packer word; 0x1000 or 0xd00 according to the main board revision.
+ * Packer word; 0xd00 for a main board suffix below 2, or suffix 2 with a
+ * revision below D, otherwise 0x1000.
  */
 /* pack_r0840: rw32, reset unknown; shipped kernel driver and video library
  * readings; L 0x53e4ce0 */
@@ -588,7 +591,8 @@
 #define XTHD_UNPACK_MISC_SEL_OFFSET                  0x80101cu /* established */
 
 /*
- * Unpacker word; 0x1000 or 0xd00 according to the main board revision.
+ * Unpacker word; 0xd00 for a main board suffix below 2, or suffix 2 with a
+ * revision below D, otherwise 0x1000.
  */
 /* unpack_r1040: rw32, reset unknown; shipped kernel driver and video library
  * readings; L 0x53e4ce0 */
@@ -917,51 +921,51 @@
 
 /*
  * Packer configuration byte port, 0x880004 plus the base of the FPGA's register
- * block, 0x800. Bytes are stored after bit 7 of 0x800804 reads 1. The load is
- * the video library's; the offset and the ready level are taken from the DM3.
+ * block, 0x800. Bytes are stored after bit 7 of 0x800804 reads 1, which the
+ * library polls up to 10 times. The offset is the library's FPGA table entry.
  */
 /* pack_byte_port: w32, reset unknown; shipped kernel driver and video library
- * readings; DM3 firmware loading */
-#define XTHD_PACK_BYTE_PORT_OFFSET                   0x880804u /* inferred */
+ * readings; L 0x53f1bcc, table 0x540fa38 */
+#define XTHD_PACK_BYTE_PORT_OFFSET                   0x880804u /* established */
 
 /*
  * Unpacker configuration byte port, 0x880004 plus the base of the FPGA's
- * register block, 0x1000. Bytes are stored after bit 7 of 0x801004 reads 1. The
- * load is the video library's; the offset and the ready level are taken from
- * the DM3.
+ * register block, 0x1000. Bytes are stored after bit 7 of 0x801004 reads 1,
+ * which the library polls up to 10 times. The offset is the library's FPGA
+ * table entry.
  */
 /* unpack_byte_port: w32, reset unknown; shipped kernel driver and video library
- * readings; DM3 firmware loading */
-#define XTHD_UNPACK_BYTE_PORT_OFFSET                 0x881004u /* inferred */
+ * readings; L 0x53f1bcc, table 0x540fa38 */
+#define XTHD_UNPACK_BYTE_PORT_OFFSET                 0x881004u /* established */
 
 /*
  * Video input formatter configuration byte port, 0x880004 plus the base of the
  * FPGA's register block, 0x1800. Bytes are stored after bit 7 of 0x801804 reads
- * 1. The load is the video library's; the offset and the ready level are taken
- * from the DM3.
+ * 1, which the library polls up to 10 times. The offset is the library's FPGA
+ * table entry.
  */
 /* vif_byte_port: w32, reset unknown; shipped kernel driver and video library
- * readings; DM3 firmware loading */
-#define XTHD_VIF_BYTE_PORT_OFFSET                    0x881804u /* inferred */
+ * readings; L 0x53f1bcc, table 0x540fa38 */
+#define XTHD_VIF_BYTE_PORT_OFFSET                    0x881804u /* established */
 
 /*
  * Output controller configuration byte port, 0x880004 plus the base of the
  * FPGA's register block, 0x2000. Bytes are stored after bit 7 of 0x802004 reads
- * 1. The load is the video library's; the offset and the ready level are taken
- * from the DM3.
+ * 1, which the library polls up to 10 times. The offset is the library's FPGA
+ * table entry.
  */
 /* hdoc_byte_port: w32, reset unknown; shipped kernel driver and video library
- * readings; DM3 firmware loading */
-#define XTHD_HDOC_BYTE_PORT_OFFSET                   0x882004u /* inferred */
+ * readings; L 0x53f1bcc, table 0x540fa38 */
+#define XTHD_HDOC_BYTE_PORT_OFFSET                   0x882004u /* established */
 
 /*
  * Daughtercard bridge FPGA configuration byte port, 0x880004 plus the base of
  * the FPGA's register block, 0x3800. Bytes are stored after bit 7 of 0x803804
- * reads 1. The load is the video library's; the offset and the ready level are
- * taken from the DM3.
+ * reads 1, which the library polls up to 10 times. The offset is the library's
+ * FPGA table entry.
  */
 /* bridge_byte_port: w32, reset unknown; shipped kernel driver and video library
- * readings; DM3 firmware loading */
-#define XTHD_BRIDGE_BYTE_PORT_OFFSET                 0x883804u /* inferred */
+ * readings; L 0x53f1bcc, table 0x540fa38 */
+#define XTHD_BRIDGE_BYTE_PORT_OFFSET                 0x883804u /* established */
 
 #endif /* XTHD_GEN_H */

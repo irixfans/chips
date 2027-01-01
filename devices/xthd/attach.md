@@ -16,7 +16,8 @@ disassembly. The board accesses were read in K35X; the rest of K27X was not comp
 The driver registers for widget **part 0xc102, manufacturer 0x2aa** (K35X 0x0). It creates `video/xt-hd` in the
 hardware graph. Established. The library reads the board's one-wire identity through the driver: the main board part
 number contains `1282`, a part named `HDTV_GENLOCK` marks the optional genlock daughtercard, and the main board
-revision selects some packer and unpacker values (L 0x53e4110, 0x53e4ce0). Established.
+suffix and revision select the image names and some packer and unpacker values
+([start-up](start-up.md#the-one-wire-text)). Established.
 
 ## Attach
 

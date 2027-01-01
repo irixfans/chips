@@ -2,7 +2,7 @@
 <!-- generated from devices/xthd/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 2407867add1f724cba0f472234cd6a1eefda133de00a327e165ffa625118e253 -->
+<!-- input sha256 ea58e9486b403ed1b90dbf9a2e1c4af359a9de06751e0d24db24d9c381303fbd -->
 <genxml unit="xthd" prefix="XTHD" title="SGI HD I/O board (XT-HDIO) XIO video board: widget window, XG block, FPGA load, GIF register file and FPGA registers" from="shipped kernel driver and video library readings">
   <doc>Register contract of the HD I/O board's 16 MiB widget window, as the shipped kernel driver (the XT-HD 1.2 build for the Origin 3000 family), the user-space video library module and the board's diagnostic use it. Every offset is a byte offset from the window base and every register is a 32-bit word. Grades follow the contract pages: established means the access was read in full from a shipped binary, inferred means the item is reasoned from names or shape, unknown means nothing shipped settles it. Where a position or formula is established and only the role is inferred, the item is graded established and its doc says what is inferred. The GIF register file (window base plus 0x800000) is a file of 64-bit slots at an 8-byte stride. Software only ever reaches the low 32-bit word of a slot, at slot base plus 4. No reset value of any register is known.</doc>
   <enum name="fpga_select">
@@ -117,7 +117,7 @@
     <field name="page" start="2" size="26" type="uint" grade="established"/>
   </struct>
   <struct name="FPGA_PROG" size="4" grade="established" from="shipped kernel driver and video library readings; K35X .text 0x3dc0; L 0x53f0ef0 and table 0x540fa38" register="yes" offset="0x120000" access="rw" reset="unknown">
-    <doc>FPGA programming and status word. Bit 0 set means the GIF FPGA is configured; the kernel reads it before touching any GIF register and clocks GIF bytes in for the library, with the byte in bits 7:0, the clock in bit 8 and bit 9 high. Every other FPGA has a DONE and an INIT bit.</doc>
+    <doc>FPGA programming and status word. Bit 0 set means the GIF FPGA is configured; the kernel reads it before touching any GIF register and clocks GIF bytes in for the library, with the byte in bits 7:0, the clock in bit 8 and bit 9 high. The library starts a GIF load by storing 0x300, 0x100, 0x300, so bit 9 pulsed low is inferred to be the programming pin. Every other FPGA has a DONE and an INIT bit.</doc>
     <field name="hint_init" start="15" size="1" type="uint" grade="established"/>
     <field name="hint_done" start="14" size="1" type="uint" grade="established"/>
     <field name="hdoc_init" start="13" size="1" type="uint" grade="established"/>
@@ -197,7 +197,7 @@
     <doc>Packer miscellaneous select; the library stores 1.</doc>
   </struct>
   <struct name="PACK_R0840" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53e4ce0" register="yes" offset="0x800844" access="rw" reset="unknown">
-    <doc>Packer word; 0x1000 or 0xd00 according to the main board revision.</doc>
+    <doc>Packer word; 0xd00 for a main board suffix below 2, or suffix 2 with a revision below D, otherwise 0x1000.</doc>
   </struct>
   <struct name="PACK_R0848" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53e4ce0" register="yes" offset="0x80084c" access="rw" reset="unknown">
     <doc>Packer word; the same value as 0x800844.</doc>
@@ -215,7 +215,7 @@
     <doc>Unpacker miscellaneous select; the library stores 0x0fffe0f9.</doc>
   </struct>
   <struct name="UNPACK_R1040" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53e4ce0" register="yes" offset="0x801044" access="rw" reset="unknown">
-    <doc>Unpacker word; 0x1000 or 0xd00 according to the main board revision.</doc>
+    <doc>Unpacker word; 0xd00 for a main board suffix below 2, or suffix 2 with a revision below D, otherwise 0x1000.</doc>
   </struct>
   <struct name="UNPACK_R1048" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53e4ce0" register="yes" offset="0x80104c" access="rw" reset="unknown">
     <doc>Unpacker word; the library stores 0xd00.</doc>
@@ -339,19 +339,19 @@
   <struct name="HINT_ADDR" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53ef840 and 0x53ef8e0" register="yes" offset="0x80380c" access="w" reset="unknown">
     <doc>Index of the indirect register file, stored before each data access.</doc>
   </struct>
-  <struct name="PACK_BYTE_PORT" size="4" grade="inferred" from="shipped kernel driver and video library readings; DM3 firmware loading" register="yes" offset="0x880804" access="w" reset="unknown">
-    <doc>Packer configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x800. Bytes are stored after bit 7 of 0x800804 reads 1. The load is the video library's; the offset and the ready level are taken from the DM3.</doc>
+  <struct name="PACK_BYTE_PORT" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53f1bcc, table 0x540fa38" register="yes" offset="0x880804" access="w" reset="unknown">
+    <doc>Packer configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x800. Bytes are stored after bit 7 of 0x800804 reads 1, which the library polls up to 10 times. The offset is the library's FPGA table entry.</doc>
   </struct>
-  <struct name="UNPACK_BYTE_PORT" size="4" grade="inferred" from="shipped kernel driver and video library readings; DM3 firmware loading" register="yes" offset="0x881004" access="w" reset="unknown">
-    <doc>Unpacker configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x1000. Bytes are stored after bit 7 of 0x801004 reads 1. The load is the video library's; the offset and the ready level are taken from the DM3.</doc>
+  <struct name="UNPACK_BYTE_PORT" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53f1bcc, table 0x540fa38" register="yes" offset="0x881004" access="w" reset="unknown">
+    <doc>Unpacker configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x1000. Bytes are stored after bit 7 of 0x801004 reads 1, which the library polls up to 10 times. The offset is the library's FPGA table entry.</doc>
   </struct>
-  <struct name="VIF_BYTE_PORT" size="4" grade="inferred" from="shipped kernel driver and video library readings; DM3 firmware loading" register="yes" offset="0x881804" access="w" reset="unknown">
-    <doc>Video input formatter configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x1800. Bytes are stored after bit 7 of 0x801804 reads 1. The load is the video library's; the offset and the ready level are taken from the DM3.</doc>
+  <struct name="VIF_BYTE_PORT" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53f1bcc, table 0x540fa38" register="yes" offset="0x881804" access="w" reset="unknown">
+    <doc>Video input formatter configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x1800. Bytes are stored after bit 7 of 0x801804 reads 1, which the library polls up to 10 times. The offset is the library's FPGA table entry.</doc>
   </struct>
-  <struct name="HDOC_BYTE_PORT" size="4" grade="inferred" from="shipped kernel driver and video library readings; DM3 firmware loading" register="yes" offset="0x882004" access="w" reset="unknown">
-    <doc>Output controller configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x2000. Bytes are stored after bit 7 of 0x802004 reads 1. The load is the video library's; the offset and the ready level are taken from the DM3.</doc>
+  <struct name="HDOC_BYTE_PORT" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53f1bcc, table 0x540fa38" register="yes" offset="0x882004" access="w" reset="unknown">
+    <doc>Output controller configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x2000. Bytes are stored after bit 7 of 0x802004 reads 1, which the library polls up to 10 times. The offset is the library's FPGA table entry.</doc>
   </struct>
-  <struct name="BRIDGE_BYTE_PORT" size="4" grade="inferred" from="shipped kernel driver and video library readings; DM3 firmware loading" register="yes" offset="0x883804" access="w" reset="unknown">
-    <doc>Daughtercard bridge FPGA configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x3800. Bytes are stored after bit 7 of 0x803804 reads 1. The load is the video library's; the offset and the ready level are taken from the DM3.</doc>
+  <struct name="BRIDGE_BYTE_PORT" size="4" grade="established" from="shipped kernel driver and video library readings; L 0x53f1bcc, table 0x540fa38" register="yes" offset="0x883804" access="w" reset="unknown">
+    <doc>Daughtercard bridge FPGA configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x3800. Bytes are stored after bit 7 of 0x803804 reads 1, which the library polls up to 10 times. The offset is the library's FPGA table entry.</doc>
   </struct>
 </genxml>
