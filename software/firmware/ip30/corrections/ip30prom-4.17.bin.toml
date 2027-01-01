@@ -1,0 +1,7 @@
+sha256 = "ee4722ca6f9b821ffadf156346c4d69bf5be71fc4b911cee75e36a1f51a49972"
+
+[[rename]]
+segment = "image"
+address = "0x9fc8e4b8"
+name = "longjmp"
+why = "restores ra, sp, fp and s0-s7 from the buffer in a0 and returns a1, as the IP27 PROM's longjmp does"
