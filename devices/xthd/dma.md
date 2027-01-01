@@ -1,6 +1,6 @@
 # XT-HD DMA: map RAM, the two pipes, the status ring
 
-Status: **first pass, not independently reviewed.** Tags and labels are as in [attach.md](attach.md). Offsets are byte
+Status: **first pass, sampled against the binaries by a second reader.** Tags and labels are as in [attach.md](attach.md). Offsets are byte
 offsets in the board's 16 MiB window. Pipe 0 is output (host to video), pipe 1 input.
 
 ## Map RAM

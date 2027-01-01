@@ -1,6 +1,6 @@
 # XT-HD start-up: XG, FPGA loading and the GIF
 
-Status: **first pass, not independently reviewed.** Tags and labels are as in [attach.md](attach.md). Register fields
+Status: **first pass, sampled against the binaries by a second reader.** Tags and labels are as in [attach.md](attach.md). Register fields
 are in [registers.md](registers.md).
 
 ## XG initialisation (kernel, at attach, reset and error)

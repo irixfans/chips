@@ -1,6 +1,7 @@
 # XT-HD (XT-HDIO): the HD I/O option board for Onyx2 and Origin
 
-Status: **first pass, not independently reviewed. The board's own XT-HD 1.2 software set for IRIX 6.5.10 has been read for
+Status: **first pass. A second reader sampled the identity, attach, DMA, interrupt and DM3-comparison claims against the
+binaries on 2027-01-01 and corrected what differed; the PROM and guide claims and most video register values were not rechecked. The board's own XT-HD 1.2 software set for IRIX 6.5.10 has been read for
 the kernel driver, the video library module and the diagnostic's register table. Its FPGA images and diagnostics programs were
 not analysed.** No physical board was used.
 

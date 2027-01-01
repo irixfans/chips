@@ -1,6 +1,6 @@
 # XT-HD interrupts
 
-Status: **first pass, not independently reviewed.** Tags and labels are as in [attach.md](attach.md).
+Status: **first pass, sampled against the binaries by a second reader.** Tags and labels are as in [attach.md](attach.md).
 
 ## Sources
 

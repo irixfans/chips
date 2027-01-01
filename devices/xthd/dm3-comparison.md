@@ -1,6 +1,6 @@
 # XT-HD against the DM3 contract
 
-Status: **first pass, not independently reviewed.** Tags and labels are as in [attach.md](attach.md). "Same" means the
+Status: **first pass, sampled against the binaries by a second reader.** Tags and labels are as in [attach.md](attach.md). "Same" means the
 same window offset and the same use by software; it does not show the same silicon. DM3 offsets and values are from
 [the DM3 map](../dm3/registers.toml).
 

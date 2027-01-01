@@ -1,6 +1,6 @@
 # XT-HD widget identity and driver attach
 
-Status: **first pass, not independently reviewed.** Read from the XT-HD 1.2 driver for IP35 (tag **K35X**) and IP27
+Status: **first pass, sampled against the binaries by a second reader.** Read from the XT-HD 1.2 driver for IP35 (tag **K35X**) and IP27
 (**K27X**) and from its video library module (**L**); hashes are in the [README](README.md) sources table. Addresses
 are `.text` offsets for the driver and virtual addresses for the library. Labels are **established** (read from the
 binary), **inferred** and **unknown**. A driver says what software expects, not what the board does.
