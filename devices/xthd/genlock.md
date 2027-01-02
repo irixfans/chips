@@ -193,15 +193,16 @@ Established as read.
 
 The message "reference signal is not present or has wrong timing" comes from the program, not from the board's software
 (DLA, error table entry 15 of the tape I/O process). The tape output process raises it when the output wait of
-`DlVtrIOMPOutputProcess::process` (libDlVIOapi.so, 0xb48fe0c) returns code 8. Established as read.
+`DlVtrIOMPOutputProcess::process` (libDlVtrIO.so, 0xb48fe0c) returns code 8. The video layer returns 8 only when the
+output thread below fails with status 4. Established as read.
 
 The output thread, `DlVlMemoryToVideoBase::doActivateThread` (libDlVideoDeviceVl.so, 0xb5a2ce0), is in state 1 from start
 until its first transfer-complete event, and in state 2 after that. Established as read.
 
 The main path to code 8 is one Video Library `VLSyncLost` event handled in state 1 with path field [12] not equal to 2
 (0xb5a3e98 to 0xb5a3f7c). The same event in state 2 gives "too many frames dropped" instead. Inferred from a static read.
-The timeout path needs more than 75 consecutive empty one-frame `select()` calls per expiry, with `DLVIDEO_VL_NUM_RESETS`
-at 2. It is unlikely at default settings, because the first expiry already fails with code 3. Inferred.
+The timeout path needs more than 75 (`DLVIDEO_TIME_OUT_COUNT`) consecutive empty `select()` waits of one frame time
+(about 33 ms here) per expiry, with `DLVIDEO_VL_NUM_RESETS` at 2. It is unlikely at default settings, because the first expiry already fails with code 3. Inferred.
 
 "sync lost" is logged without a debug check, through the app's notify callback or CoMsg. "timeout N of M" comes from
 libDlVideoDeviceVl.so and prints only with library debug on. Established as read.
