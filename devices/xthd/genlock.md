@@ -137,7 +137,8 @@ A checked word is `(v & 0x0fff) | (((n0 + n1 + n2) & 0xf) << 12)` for the three 
 
 ## 7. The genlock-sync path
 
-`VL_SYNC` is 0 (internal) or 2 (genlock) on the drain (L `xthdSetDrnVideoControl`; applied at 0x53ece50).
+`VL_SYNC` (control 22) is 0 (internal) or 2 (genlock) on the drain (L `xthdSetDrnVideoControl`; applied at 0x53ece50).
+Control 58 is the sync source, `VL_SYNC_SOURCE`.
 
 | Step | What | Address |
 |---|---|---|
@@ -163,15 +164,28 @@ Established. Loss of reference reaches a program only as an event.
 The output pipe's [status-ring flags](interrupts.md#status-ring-flags) become event codes, and the event thread turns each code
 into a Video Library event (L 0x53e5160, 0x53e5950). Established.
 
+Reason numbers (vl.h, matching Inferno's jump table): 2 stream busy, 3 preempted, 4 advance missed, 5 available, 6 sync lost,
+7 started, 8 stopped, 9 sequence lost, 10 control changed, 11 transfer complete, 12 transfer failed. Established.
+
 | Ring code | Video Library event | What the event thread also does |
 |---|---|---|
-| `0x80` sync gained | none | with the card and genlock: index 0 = current value with bit 6 set (L 0x53e5cc0) |
-| `0x40` sync lost | `VLSyncLost` (6). With the card: not sent on internal sync; on another sync, sent only to a path with bit 4 of its word at +32 set | with the card and sync not internal: index 0 as above (L 0x53e5d24, 0x53e5e24) |
+| `0x1` | `VLStreamStarted` (7) | |
 | `2` (posted by the driver's DMA routine, K27X near `.text` 0xe95c) | `VLStreamStopped` (8) | with the card and genlock: reads index 13 and warns about calibration when the magnitude exceeds 32 (L 0x53e5d64 to 0x53e5dd4) |
+| `0x4` | `VLTransferFailed` (12) | |
+| `0x8` | `VLTransferComplete` (11) | |
+| `0x10` | `VLSequenceLost` (9) | |
+| `0x20` | `VLTransferError` (23) | |
+| `0x40` sync lost | `VLSyncLost` (6). With the card: not sent on internal sync; on another sync, sent only to a path with bit 4 of its word at +32 set | with the card and sync not internal: index 0 as above (L 0x53e5d24, 0x53e5e24) |
+| `0x80` sync gained | none | with the card and genlock: index 0 = current value with bit 6 set (L 0x53e5cc0) |
 | `0x100` field | `VLFrameVerticalRetrace` (15) | |
 
-Without the card the flag is clear, so every output sync-lost reaches the program. What bit 4 of the path word means, and what
-a board needs to raise either flag, are unknown.
+Without the card the flag is clear, so every output sync-lost reaches the program. Sync lost from the ring is forwarded on
+genlock only when the path's event mask includes it. What a board needs to raise either flag is unknown.
+
+Output sequence lost has one source on the output side. The driver's per-slot completion (K27X `.text` 0x169fc to 0x16a04)
+posts `0x10` instead of transfer complete when the slot's word +172 is set. The post at K27X `.text` 0x18e54 is input-only.
+Established. Inferred: +172 is set at K27X `.text` 0xfabc when no new client frame is queued and the driver re-attaches the
+buffer it already holds (`.text` 0x118a4 to 0x118bc).
 
 The calibration tool reads index 12: bit 2 reference present, bit 3 PLL locked (CAL 0x100030fc, 0x100031e4). Established.
 
@@ -188,6 +202,21 @@ Established as read.
 | index 12 (calibration tool only) | bits 2 and 3 set | established (use) |
 | index 13-14 | magnitude 32 or less; 0 will do. It only controls a warning | established (use) |
 | timing match | no register or event that compares the reference's format with the output format was found in L | inferred (from its absence) |
+
+### Sync lost at output start
+
+A genlocked output start posts `VLSyncLost` before its first DMA, until the board has reported sync gained. Established.
+
+`xthdManageTransfer` (L 0x53e7f80), output-only branch (0x53e8618 to 0x53e865c), posts reason 6 when the output node is in
+genlock (private word +28 is 2) and its locked flag (+60) is 0. Only ring code `0x80` on the output pipe sets the flag (L
+0x53e5cf8), and only with the card present, the node in genlock and a matching output path. Sync lost clears it (L 0x53e5e68).
+Unlike the ring's sync lost, this event is not filtered by the path's event mask or by internal sync (the filters are at L
+0x53e5e34 to 0x53e5e4c and 0x53e5d50). Whether this start-time event is the one the Inferno path below handles is not traced.
+
+When a real board reports sync gained: unknown. Inferred from software order: genlock is written when the sync controls are set
+(`xthdConfigureGenlock`, called at L 0x53ecf44), with no DMA running, and the flag is tested at the next transfer start, which
+does not wait for it. So the report would come on lock, after the genlock writes. A hardware status-ring capture or the board's
+FPGA images would settle it.
 
 ### Discreet Inferno 6.2.5
 
