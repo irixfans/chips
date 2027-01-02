@@ -18,6 +18,7 @@ describe under the name "XT-HD", is now [xt-digvid-startup.md](xt-digvid-startup
 | [interrupts.md](interrupts.md) | interrupt sources and status-ring flags |
 | [registers.md](registers.md) | the register map, generated from `registers.toml` |
 | [start-up.md](start-up.md) | XG initialisation, FPGA loading and reset |
+| [genlock.md](genlock.md) | what the software asks of the genlock daughtercard |
 | [dm3-comparison.md](dm3-comparison.md) | what the board shares with the DM3 |
 | [questions.md](questions.md) | every unknown with the smallest test |
 | [xt-digvid-startup.md](xt-digvid-startup.md) | the DM2 and DM3 start-up contract (a different board) |
@@ -49,6 +50,9 @@ describe under the name "XT-HD", is now [xt-digvid-startup.md](xt-digvid-startup
 | K35X, K27X | `usr/cpu/sysgen/IP35boot/xthd.o` (sha256 `c837e79b8e179f4113cab43fee738749d04424fb256175571a66d4296acdaf69`) and `IP27boot/xthd.o` (`a67dea73f14cb962b3197583c6856885398ea9e2a7f12db0eb094e7956c5a5a1`) of the XT-HD 1.2 product | the kernel driver, by `.text` offset |
 | L | `usr/lib32/dmedia/video/XTHD.so` of the same product (`7f9d46ef9dc5cf6b186b2e0e1993e78b88bebf9dc749598a8667d42ac0c723d4`) | FPGA loading and video register programming, by address |
 | HT | `usr/diags/XTHD/bin/htvtst` of the same product (`121092a07f17049bb8b610eeb4be820b7305e0af34d93883c5ae99cce001ae6e`) | its register offset and mask table only |
+| CAL | `usr/dmedia/bin/XTHD/calibrate` of the same product (`86616dcd4763451d6fcdb122bf33879229c7bc64916e961bbb355562320dae59`) | daughtercard registers and EEPROM layout, by address |
+| CK | the ICS1523 datasheet (revision 020811, `bb33b2b402966d87e1b4bc303afa44051c810cc5e4e1160e1238d880f6e12d8c`) and the Philips PCF8584 datasheet (1997 Oct 21, `481c7ea1eacd8d92fc23be4c92f8feb600dee057e51316747783a37e106db365`) | identifying the daughtercard's I2C parts |
+| DLA, DTV, DLS, DLV, DLU | the Inferno 6.2.5 libraries `libDlVIOapi.so` (`dd3332abb071811793d800a3fded01edd68e23bf3fe3f5221e0b72b9ad685815`), `libDlVtrIO.so` (`b89b0d4b4c8cd4f1762eaec5a39631547baaa7bc74cf233dc969a2d43d97e51a`), `libDlVideoDevice.so` (`4599ac396ea5ffc30a80e3addd1a1dd786bd20ac50b61e976906c45c8b17e37f`), `libDlVideoDeviceVl.so` (`66f8f810931ef5a8b6ae11675e2ceb814aff92772cd3282ffaac224a760d3523`) and `libDlVideo.so` (`10840544cf16245d85af465cc3a0090fd764f820c841fa9907f9096b9a171b6b`), from an installed system | how Inferno learns of a lost reference |
 | IP | the XT-HD 1.2 install product for IRIX 6.5.10, archive `6.5.10_xthd_1.2.tar` (`208b5eccf7b4a3ede32d46bb71ec0da2ab56f59f11802a8875c84b59d119803e`): `xthd` (`3744e1d60104e47889b9b6b99f660d3a11983c793c0ba68d4373fa49a135f000`), `xthd.sw` (`d09d120d542b8f134551f8d3fe2c43847c3dd50d9acc724e9a3c3240978dd881`), `xthd.idb` (`946ac08ce793719c022d1995b9ec9d798a7afc52966ca736a1d69126611eb4ba`), `xthd.man`, `xthd.books`, `xthd_dev` | the files above; microcode under `usr/dmedia/ucode/xthd/`, `vl_xthd.h`, diagnostics and tools |
 
 ## 1. What the board is

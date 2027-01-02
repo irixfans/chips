@@ -604,8 +604,9 @@ fields = { value = { bits = [7, 0], grade = "established" } }
 
 [registers.hint_addr]
 offset = 0x80380c
-access = "w"
+access = "rw"
 width = 32
 grade = "established"
-doc = "Index of the indirect register file, stored before each data access."
-from = "shipped kernel driver and video library readings; L 0x53ef840 and 0x53ef8e0"
+doc = "Index of the indirect register file when written, stored before each data access. A read is a status word: bit 0 set when a byte from the I2C controller registers (indexes 128 and 129) is ready, bit 1 set when a phase reading (index 13) is ready."
+from = "shipped kernel driver and video library readings; L 0x53ef840, 0x53ef8e0, 0x53ee800 and 0x53ef030"
+fields = { i2c_ready = { bits = [0, 0], grade = "established" }, phase_ready = { bits = [1, 1], grade = "established" } }

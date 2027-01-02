@@ -1,7 +1,7 @@
 <!-- generated from devices/xthd/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 ea58e9486b403ed1b90dbf9a2e1c4af359a9de06751e0d24db24d9c381303fbd -->
+<!-- input sha256 d3b8e3987e3782df3b809fe1f085fea2cdc2ec3558db8b8384958d10475cab8c -->
 
 # SGI HD I/O board (XT-HDIO) XIO video board: widget window, XG block, FPGA load, GIF register file and FPGA registers
 
@@ -76,7 +76,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `oxcc_lut_control` | 0x803014 | rw | 32 |  |  | unknown | established | shipped kernel driver and video library readings; L 0x53edaf0; HT |
 | `oxcc_lut_data` | 0x80301c | rw | 32 |  |  | unknown | established | shipped kernel driver and video library readings; L 0x53edaf0 |
 | `hint_data` | 0x803804 | rw | 32 |  |  | unknown | established | shipped kernel driver and video library readings; L 0x53ef840 and 0x53ef8e0 |
-| `hint_addr` | 0x80380c | w | 32 |  |  | unknown | established | shipped kernel driver and video library readings; L 0x53ef840 and 0x53ef8e0 |
+| `hint_addr` | 0x80380c | rw | 32 |  |  | unknown | established | shipped kernel driver and video library readings; L 0x53ef840, 0x53ef8e0, 0x53ee800 and 0x53ef030 |
 | `pack_byte_port` | 0x880804 | w | 32 |  |  | unknown | established | shipped kernel driver and video library readings; L 0x53f1bcc, table 0x540fa38 |
 | `unpack_byte_port` | 0x881004 | w | 32 |  |  | unknown | established | shipped kernel driver and video library readings; L 0x53f1bcc, table 0x540fa38 |
 | `vif_byte_port` | 0x881804 | w | 32 |  |  | unknown | established | shipped kernel driver and video library readings; L 0x53f1bcc, table 0x540fa38 |
@@ -577,7 +577,12 @@ Data of the indirect register file on the genlock daughtercard; 8 bits are used,
 
 ### Register `hint_addr`
 
-Index of the indirect register file, stored before each data access.
+Index of the indirect register file when written, stored before each data access. A read is a status word: bit 0 set when a byte from the I2C controller registers (indexes 128 and 129) is ready, bit 1 set when a phase reading (index 13) is ready.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 1 | `phase_ready` | established |  | shipped kernel driver and video library readings; L 0x53ef840, 0x53ef8e0, 0x53ee800 and 0x53ef030 |  |
+| 0 | `i2c_ready` | established |  | shipped kernel driver and video library readings; L 0x53ef840, 0x53ef8e0, 0x53ee800 and 0x53ef030 |  |
 
 ### Register `pack_byte_port`
 

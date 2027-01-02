@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 ea58e9486b403ed1b90dbf9a2e1c4af359a9de06751e0d24db24d9c381303fbd */
+/* input sha256 d3b8e3987e3782df3b809fe1f085fea2cdc2ec3558db8b8384958d10475cab8c */
 /* SGI HD I/O board (XT-HDIO) XIO video board: widget window, XG block, FPGA
  * load, GIF register file and FPGA registers */
 #ifndef XTHD_GEN_H
@@ -913,11 +913,20 @@
 #define XTHD_HINT_DATA_VALUE_INPLACE (XTHD_HINT_DATA_VALUE_MASK << XTHD_HINT_DATA_VALUE_SHIFT)
 
 /*
- * Index of the indirect register file, stored before each data access.
+ * Index of the indirect register file when written, stored before each data
+ * access. A read is a status word: bit 0 set when a byte from the I2C
+ * controller registers (indexes 128 and 129) is ready, bit 1 set when a phase
+ * reading (index 13) is ready.
  */
-/* hint_addr: w32, reset unknown; shipped kernel driver and video library
- * readings; L 0x53ef840 and 0x53ef8e0 */
+/* hint_addr: rw32, reset unknown; shipped kernel driver and video library
+ * readings; L 0x53ef840, 0x53ef8e0, 0x53ee800 and 0x53ef030 */
 #define XTHD_HINT_ADDR_OFFSET                        0x80380cu /* established */
+#define XTHD_HINT_ADDR_PHASE_READY_SHIFT             1 /* established */
+#define XTHD_HINT_ADDR_PHASE_READY_MASK              0x1u
+#define XTHD_HINT_ADDR_PHASE_READY_INPLACE (XTHD_HINT_ADDR_PHASE_READY_MASK << XTHD_HINT_ADDR_PHASE_READY_SHIFT)
+#define XTHD_HINT_ADDR_I2C_READY_SHIFT               0 /* established */
+#define XTHD_HINT_ADDR_I2C_READY_MASK                0x1u
+#define XTHD_HINT_ADDR_I2C_READY_INPLACE (XTHD_HINT_ADDR_I2C_READY_MASK << XTHD_HINT_ADDR_I2C_READY_SHIFT)
 
 /*
  * Packer configuration byte port, 0x880004 plus the base of the FPGA's register

@@ -1,7 +1,7 @@
 // @generated from devices/xthd/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 ea58e9486b403ed1b90dbf9a2e1c4af359a9de06751e0d24db24d9c381303fbd
+// input sha256 d3b8e3987e3782df3b809fe1f085fea2cdc2ec3558db8b8384958d10475cab8c
 // SGI HD I/O board (XT-HDIO) XIO video board: widget window, XG block, FPGA load, GIF register file and FPGA registers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -1736,10 +1736,30 @@ pub mod hint_data {
         }
     }
 }
-/// Index of the indirect register file, stored before each data access. (established)
+/// Index of the indirect register file when written, stored before each data access. A read is a status word: bit 0 set when a byte from the I2C controll (established)
 pub mod hint_addr {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x80380c;
+    pub mod phase_ready { // bits 1:1, established
+        pub const SHIFT: u32 = 1;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod i2c_ready { // bits 0:0, established
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
 }
 /// Packer configuration byte port, 0x880004 plus the base of the FPGA's register block, 0x800. Bytes are stored after bit 7 of 0x800804 reads 1, which th (established)
 pub mod pack_byte_port {

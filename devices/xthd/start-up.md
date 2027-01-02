@@ -150,9 +150,10 @@ bit, both video enables clear and the error cause 0 (**inferred** from the seque
 
 ## Controls that depend on the daughtercard
 
-Read from the `XTHD.so` installed by HD I/O 1.2 on an IRIX 6.5.30 disk (sha256
-`36de7104d6779822300d16afe932da87fa3731016433e1135561cfbbe97e148a`). Its hash is not the product file's (tag L); the start-up
-routine sits at the same address, 0x53e3c10, so the addresses are used alike. Nothing here was run.
+Read from the `XTHD.so` of the product (tag L) as installed on an IRIX 6.5.30 disk (sha256
+`36de7104d6779822300d16afe932da87fa3731016433e1135561cfbbe97e148a`). The installer re-quickstarted that copy: 156 bytes
+differ, all in the global offset table, the library list and the dynamic section, so code and data are identical and the
+addresses hold in both. Nothing here was run.
 
 At start-up the library records one flag, daughtercard fitted, from the one-wire text containing `Name:HDTV_GENLOCK` (stored at
 0x53e3de0). No register is read for it. Established.
@@ -186,12 +187,11 @@ set of the same value is accepted although the first failed. Established.
 | Where | What the library then needs | Grade |
 |---|---|---|
 | FPGA loading (L 0x53e3574) | `hint_1`, as in [FPGA loading](#fpga-loading-library) | established |
-| drain node set-up (L 0x53eb688 to 0x53eb6b4) | the genlock initialisation (L 0x53f0300 on): indirect registers 1, 3, 5, 19 and 20, an I2C controller and the EEPROM behind it. If it fails, set-up returns `VLBadIoctl` (17) | established (the order and the return); unknown (what each read must give) |
+| drain node set-up (L 0x53eb688 to 0x53eb6b4) | the [genlock initialisation](genlock.md#4-genlock-initialisation-in-order) (L 0x53f03a0). It fails only when an ioctl fails, and set-up then returns `VLBadIoctl` (17) | established |
 | sync set to genlock (L 0x53ecf44, 0x53ed088 to 0x53ed0bc) | pixel clock selection, the DAC and genlock configuration | established (software use) |
 | event thread (L 0x53e5d94 to 0x53e5dc0) | with sync set to genlock, reads indirect register 13 and warns about calibration when its low 12 bits exceed 32 | established |
 
 ## Daughtercard
 
-With a genlock daughtercard the library reaches an indirect register file through `0x803804` and `0x80380c`. Behind it
-are pixel clock selection (74.25 or 74.176 MHz), a DAC and an I2C controller with an EEPROM of calibration values
-(L 0x53ee5b0 to 0x53f07f0). The index accesses are established; the parts are **unknown**.
+With a genlock daughtercard the library reaches an indirect register file, an I2C controller, a clock synthesiser and an EEPROM
+through `0x803804` and `0x80380c`. [The daughtercard page](genlock.md) gives the sequences and the values software expects.

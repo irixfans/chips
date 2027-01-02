@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "ea58e9486b403ed1b90dbf9a2e1c4af359a9de06751e0d24db24d9c381303fbd",
+ "input_sha256": "d3b8e3987e3782df3b809fe1f085fea2cdc2ec3558db8b8384958d10475cab8c",
  "schema": "defs-flat/1",
  "source": "devices/xthd/registers.toml",
  "profile": "public",
@@ -2084,14 +2084,32 @@
    "kind": "register",
    "name": "hint_addr",
    "offset": 8402956,
-   "access": "w",
+   "access": "rw",
    "width": 32,
    "count": 1,
    "stride": 4,
    "space": null,
    "reset": "unknown",
    "grade": "established",
-   "from": "shipped kernel driver and video library readings; L 0x53ef840 and 0x53ef8e0"
+   "from": "shipped kernel driver and video library readings; L 0x53ef840, 0x53ef8e0, 0x53ee800 and 0x53ef030"
+  },
+  {
+   "unit": "xthd",
+   "kind": "field",
+   "name": "hint_addr.phase_ready",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established",
+   "from": "shipped kernel driver and video library readings; L 0x53ef840, 0x53ef8e0, 0x53ee800 and 0x53ef030"
+  },
+  {
+   "unit": "xthd",
+   "kind": "field",
+   "name": "hint_addr.i2c_ready",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped kernel driver and video library readings; L 0x53ef840, 0x53ef8e0, 0x53ee800 and 0x53ef030"
   },
   {
    "unit": "xthd",
