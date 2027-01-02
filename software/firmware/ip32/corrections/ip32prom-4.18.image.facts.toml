@@ -2547,11 +2547,11 @@ basis = "source"
 [[routine]]
 segment = "firmware"
 address = "0x8100f324"
-name = "Read_8100f324"
-prototype = "LONG Read_8100f324(ULONG a0, void * a1, ULONG a2, ULONG * a3)"
-basis = "source"
-confidence = 50
-why = "(same name as the routine at 0x8100ecc0)"
+name = "set_station_address"
+prototype = "void set_station_address(void)"
+basis = "binary"
+confidence = 70
+why = "reads the Ethernet station address from an environment variable into a global buffer"
 
 [[routine]]
 segment = "firmware"
@@ -2754,8 +2754,10 @@ basis = "source"
 [[routine]]
 segment = "firmware"
 address = "0x81010fb8"
-prototype = "int i2cfp_sendbyte(void * a0, unsigned char a1)"
-basis = "source"
+prototype = "int i2cfp_sendbyte(void * a0, unsigned char * a1)"
+basis = "binary"
+confidence = 70
+why = "loads and stores one byte through a1"
 
 [[routine]]
 segment = "firmware"
@@ -3285,8 +3287,10 @@ why = "flushes the cache for kseg0 addresses only"
 [[routine]]
 segment = "firmware"
 address = "0x810172d8"
-prototype = "void _init_bootenv(void)"
-basis = "source"
+prototype = "int _init_bootenv(void)"
+basis = "binary"
+confidence = 70
+why = "resetenv returns what this routine leaves in v0"
 
 [[routine]]
 segment = "firmware"
@@ -4683,8 +4687,10 @@ why = "formats four words as hex with sprintf, then errputs"
 segment = "firmware"
 address = "0x81023c04"
 name = "assert_panic"
+prototype = "void assert_panic(char * a0, char * a1, int a2)"
+basis = "binary"
 confidence = 70
-why = "formats an assertion message with sprintf, then panics"
+why = "formats an assertion message from three arguments with sprintf, then panics"
 
 [[routine]]
 segment = "firmware"
@@ -5293,8 +5299,10 @@ why = "runs dk_cmd with a 6000 timeout, bumps a per-unit counter on success"
 [[routine]]
 segment = "firmware"
 address = "0x810299b0"
-prototype = "int scipfw_download(void * a0)"
-basis = "source"
+prototype = "void scipfw_download(void * a0)"
+basis = "binary"
+confidence = 70
+why = "none of its three callers reads v0"
 
 [[routine]]
 segment = "firmware"
