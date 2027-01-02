@@ -192,17 +192,26 @@ Established as read.
 ### Discreet Inferno 6.2.5
 
 The message "reference signal is not present or has wrong timing" comes from the program, not from the board's software
-(DLA, error table entry 15 of the tape I/O process). The tape output process raises it when its video output reports wait result 8 (DTV, jump table at 0xb49cc20), which
-the video layer derives from status 4 of the Video Library thread (DLS). The Video Library path thread (DLV,
-`DlVlMemoryToVideoBase::doActivateThread`) sets status 4 in two cases. Established as read.
+(DLA, error table entry 15 of the tape I/O process). The tape output process raises it when the output wait of
+`DlVtrIOMPOutputProcess::process` (libDlVIOapi.so, 0xb48fe0c) returns code 8. Established as read.
 
-| Cause | Detail |
-|---|---|
-| a `VLSyncLost` event | logged as `sync lost` (DLV 0xb5a3de0) |
-| no event at all | it waits on the Video Library descriptor for 1,000,000 / frame rate microseconds (about 33 ms here), counts empty waits up to 75 (DLU, `DLVIDEO_TIME_OUT_COUNT`), retries twice (DLV, `DLVIDEO_VL_NUM_RESETS`) and then fails, logging `timeout N of M` |
+The output thread, `DlVlMemoryToVideoBase::doActivateThread` (libDlVideoDeviceVl.so, 0xb5a2ce0), is in state 1 from start
+until its first transfer-complete event, and in state 2 after that. Established as read.
 
-So the message does not show that a lock register or a timing comparison failed. Which of the two causes a given run hit is
-in the program's log. The whole-program order is not traced beyond this.
+The main path to code 8 is one Video Library `VLSyncLost` event handled in state 1 with path field [12] not equal to 2
+(0xb5a3e98 to 0xb5a3f7c). The same event in state 2 gives "too many frames dropped" instead. Inferred from a static read.
+The timeout path needs more than 75 consecutive empty one-frame `select()` calls per expiry, with `DLVIDEO_VL_NUM_RESETS`
+at 2. It is unlikely at default settings, because the first expiry already fails with code 3. Inferred.
+
+"sync lost" is logged without a debug check, through the app's notify callback or CoMsg. "timeout N of M" comes from
+libDlVideoDeviceVl.so and prints only with library debug on. Established as read.
+
+"too many frames dropped" (0xb490570) is one code-3 failure with no count or window when no controllable VTR is attached.
+Code 3 on output comes from sequence lost, sync lost in state 2, transfer failed, stream stopped, or timeout expiry. It does
+not compare queue depth or timestamps. Established for the codes; inferred from the paths read for the absence of a comparison.
+
+So the message does not by itself show that a lock register or a timing comparison failed. The program's log can show which
+path a run took, though a timeout leaves a line only with library debug on. The whole-program order is not traced beyond this.
 
 ## 9. Kernel driver
 
