@@ -10,9 +10,20 @@ why = "string reports a failed IO6 PROM load; then pod mode, CPU init and TLB se
 [[routine]]
 segment = "ip27prom"
 address = "0xc00000001fc01c24"
-name = "forward_two_args_stub"
+name = "post_node_record_stub"
+prototype = "void post_node_record_stub(int node, int slice, void * routine, long arg, void * stack, void * gp)"
+basis = "binary"
 confidence = 40
-why = "two-instruction jump to sub_1fc04bd0 with no work of its own; callee not named"
+why = "vector slot 0x38: plain jump to post_node_record, so it takes the same six arguments"
+
+[[routine]]
+segment = "ip27prom"
+address = "0xc00000001fc01c2c"
+name = "wait_node_idle_stub"
+prototype = "int wait_node_idle_stub(int node, int slice, int tries)"
+basis = "binary"
+confidence = 40
+why = "vector slot 0x40: plain jump to wait_node_idle_timeout, so it takes the same three arguments"
 
 [[routine]]
 segment = "ip27prom"
@@ -1323,15 +1334,19 @@ why = "writes magic words to a buffer, sets sp and gp from it and jumps to an en
 segment = "ip27prom"
 address = "0xc00000001fc04bd0"
 name = "post_node_record"
+prototype = "void post_node_record(int node, int slice, void * routine, long arg, void * stack, void * gp)"
+basis = "binary"
 confidence = 40
-why = "writes six fields into a per-node record and sets its request word; tail of a larger routine"
+why = "writes the launch record of the node and slice and interrupts it; tail of a larger routine"
 
 [[routine]]
 segment = "ip27prom"
 address = "0xc00000001fc04c34"
 name = "wait_node_idle_timeout"
+prototype = "int wait_node_idle_timeout(int node, int slice, int tries)"
+basis = "binary"
 confidence = 70
-why = "spins up to 10000 times on a node flag and returns -1 on timeout, else a status code"
+why = "returns -1 when the launch record stays busy through the tries, else 0"
 
 [[routine]]
 segment = "ip27prom"
