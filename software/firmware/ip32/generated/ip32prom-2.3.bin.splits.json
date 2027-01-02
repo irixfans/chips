@@ -1,0 +1,4 @@
+[
+{"address":"0xbfc06bdc","kind":"falls","segment":"post1","target":"0xbfc06e50"},
+{"address":"0x8100279c","kind":"falls","segment":"firmware","target":"0x810027a0"}
+]

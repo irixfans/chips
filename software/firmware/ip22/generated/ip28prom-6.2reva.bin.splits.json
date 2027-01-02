@@ -1,0 +1,8 @@
+[
+{"address":"0xbfc006d8","kind":"middle","segment":"image","target":"0xbfc00fc0"},
+{"address":"0xbfc010e8","kind":"middle","segment":"image","target":"0xbfc012cc"},
+{"address":"0xbfc0110c","kind":"middle","segment":"image","target":"0xbfc012cc"},
+{"address":"0xbfc01118","kind":"middle","segment":"image","target":"0xbfc012cc"},
+{"address":"0xbfc00a1c","kind":"falls","segment":"image","target":"0xbfc00b10"},
+{"address":"0xbfc010f0","kind":"falls","segment":"image","target":"0xbfc01108"}
+]
