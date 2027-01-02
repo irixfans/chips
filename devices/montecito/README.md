@@ -14,7 +14,7 @@ Grades: **established**, **inferred**, **unknown**.
 - **RM**: Intel Dual-Core Update to the Itanium 2 Processor Reference Manual (308065-001).
 - **cpuinfo captures**: Linux `/proc/cpuinfo` and sysfs trees published in the hwloc test suite, `tests/hwloc/linux/`. They are Montvale (model 1) machines.
 - **Linux**: `arch/ia64` in [linux-sn2](../../references/code/linux-sn2).
-- **Specification update**: Intel Itanium Processor Specification Update, April 2014 (251141-063), which covers the 9000 and 9100 series. Of its errata for those series, only 165 and 192 were used here.
+- **Specification update**: Intel Itanium Processor Specification Update, April 2014 (251141-063), which covers the 9000 and 9100 series. Its errata are numbered as in that document ([errata](#errata-and-driver-workarounds)).
 - Nothing here is a measurement on hardware.
 
 ## CPUID
@@ -480,6 +480,55 @@ Itanium 2 is different: PAL_B 5.73 (`0xff848b22`, `0xff848b38`) and 2.25 (`0xff8
 
 The cpuinfo captures show both shapes. `256ia64-64n2s2c` (family 32, model 1, revision 1, 1669 MHz, ITC 416.875 MHz) and `128ia64-17n4s2c` ("Dual-Core Intel Itanium Processor 9140N", ITC 400 MHz) report 2 siblings per socket, core ids 0 and 1 and thread id 0: two cores, no second thread, whether by part or by firmware setting is unknown. `8ia64-2s2c2t` reports 4 siblings with 2 threads per core. That these captures come from SGI machines is not established.
 
+## Byte order
+
+Nothing model-specific: the held dual-core reference manual (308065-001) and the specification update have no text on byte order (searched `endian` and `PSR.be`). The rules are the architecture's.
+
+| Fact | Rating |
+|---|---|
+| `PSR.be` (bit 1) selects the order of data references: 0 little-endian, 1 big-endian. It is in the user mask, so any privilege level can change it (`sum`, `rum`, `mov psr.um`). `PSR.up` beside it is the user performance monitor enable, not a byte-order bit (SDM vol 1 section 3.2.3, vol 2 table 3-2) | established |
+| Instruction fetch and IA-32 data references are always little-endian (SDM vol 2 table 3-2) | established |
+| The register stack engine has its own bit, `RSC.be`. The VHPT walker follows `DCR.be`, and every interruption loads `DCR.be` into `PSR.be` (SDM vol 2, table 3-5 and the register stack and VHPT chapters) | established |
+| After reset `PSR.be` and `DCR.be` are 0 (SDM vol 2 section 11.2.2). SAL hands the OS loader `PSR.be` = 0, `DCR.be` = 0 and a little-endian `RSC`, runs little-endian itself, and a SAL call has `PSR.be` = 0 on entry and exit (SAL specification 245359-009, sections 3.2.4 and 8.1). A PAL procedure call also requires 0 (SDM vol 2, table 11-56) | established as the specifications |
+| Family `0x20` PAL does switch to big-endian. PAL_A 7.46 and 1.08 run a SHA-1 loop between `sum 0x2` and `rum 0x2` (`0xffadc9c0` to `0xffadcd70`, 1.08 `0xffae7ed0` to `0xffae8280`). PAL_B 9.68 has predicated `sum 0x2` / `rum 0x2` pairs at `0xff986066`/`0xff986086`, `0xff9866f0`/`0xff986700`, `0xff986e60`/`0xff986e70`, `0xff989060`/`0xff9890b0` and `0xff9a2816`/`0xff9a2836` (1.14: `0xffa54066`, `0xffa546f0`, `0xffa54f20`, `0xffa57060`, `0xffa705e6` and their partners). So a model must honour `PSR.be` on data loads, or the hash comes out wrong (that consequence is a reading of the code, not observed) | established |
+| The rest of the PROM stays little-endian. No `sum 0x2` or `rum 0x2` was found in code of SAL_B, the expanded SAL runtime, EFI or its drivers (SAL_B's listing hits sit in data). The `cr.dcr` writes in `shub2snprom.bin` restore a saved value, set bit 2, store `r0` or belong to the PAL register test, which writes patterns and restores. Read from a flat `objdump` listing; `mov psr.l` with a computed value was not traced | inferred |
+| Linux runs little-endian: its one `cr.dcr` write in `cpu_init` leaves `IA64_DCR_BE` clear and no code in `arch/ia64` sets `psr.be`. A user process may set it: `IA64_PSR_UM`, which ptrace and signal return restore, includes `be` (linux-sn2 `69571599c577`) | established for that tree |
+
+**Memory-mapped registers.** `PSR.be` governs uncacheable references like any other data reference, and the SDM defines no other swap (inferred). The Altix firmware and Linux therefore reach SHub registers little-endian (inferred; [SHub byte order](../shub/README.md#posted-writes-dma-completion-error-reporting-and-byte-order-published-driver-guides), [widget register halves](../shub_ii/README.md#how-the-itanium-sees-widget-registers)). Where a big-endian heritage chip needs swapping, the bridge does it: [PIC `swap_direct`](../pic/README.md#device-register-bit-19-swap_direct-which-level-swaps), [TIOCP `mem_swap`](../tiocp/README.md); [TIOCE has none](../tioce/README.md#byte-order-inferred). SN2 Linux copies the PIC device register's swap bit into its 32-bit translation entries and defines `PCI64_ATTR_SWAP` but never sets it (established, `pcibr_dma.c`).
+
+## Errata and driver workarounds
+
+Numbers and statuses are those of specification update 251141-063, whose tables for the 9000 series (section 3.5) and 9100 series (section 3.6) cover processor and PAL errata together. The SHub 2 PROM carries PAL_B 9.68 and 1.14, the newest releases in those tables (established). The rows marked Fixed carry no mark for 9.68 (9000) or 1.14 (9100), so this PROM's PAL has those fixes (established as the tables). They include 147 (`ar.itc` not initialised at reset), 161 (PAL_FREQ_RATIOS reports 1400 MHz for a 1.42 GHz part), 165 (hang when a code request completes during PAL authentication), 189 (wrong logical processor count on single-core parts) and 192 (General Exception from a corrupted model-specific-instruction disable bit).
+
+Not fixed, and within reach of firmware, an OS or a model (all established as the document's text):
+
+| No. | Series | Erratum |
+|---|---|---|
+| 8 | 9000, 9100 | `ptc.g` can deadlock on a two-processor system |
+| 66 | 9000, 9100 | `PSP.cr` reads 0 at the INIT hand-off to SAL; software is to take it as 1 |
+| 70 | 9000, 9100 | `br.ia` with `BSPSTORE` not equal to `BSP` may not fault (the PROM's use of `br.ia` at reset is [read here](../../software/firmware/snprom/boot-sequence.md#the-bria-sites-what-they-are-not-established-and-what-they-might-be-inferred)) |
+| 80 | 9000, 9100 | A one-byte uncacheable access to a reserved part of the upper processor interrupt block can raise BINIT |
+| 116 | 9000, 9100 | `ptc.e` may purge the other thread's translations |
+| 123 | 9000, 9100 | With two threads, some illegal opcodes may not raise Illegal Operation |
+| 174 | 9000, 9100 | PAL_CAR_INIT called in cacheable mode may lose cache-as-RAM lines |
+| 230 | 9000, 9100 | PAL clears `PSR.mfl`, `mfh` and `pk` at the PALE_CHECK, PALE_INIT and PAL_PMI exits; use `IPSR` |
+| 236 | 9000, 9100 | PAL_TEST_PROC phase one corrupts the protection key registers |
+| 237 | 9000, 9100 | A load under 8 bytes may forward wrongly with `PSR.ac` set; clearing it avoids the case |
+
+Machine-check, performance-monitor, lockstep, IA-32 and virtualisation errata are not listed. A model need not reproduce any of these: none is behaviour that firmware or Linux was found to depend on (inferred).
+
+What software does for this family:
+
+| Workaround | Rating |
+|---|---|
+| The stock PROM's PAL entry shim returns success from the halt calls without halting on every CPU but family `0x20` model 0 ([PAL instructions](../../software/firmware/snprom/pal-instructions.md)). Which problem that avoids is not stated there | established |
+| The Linux workaround for McKinley erratum 9 is patched out unless the CPU is family `0x1f` model 0 (`patch.c`), and the Merced ones are built only with `CONFIG_ITANIUM`. No workaround naming Montecito or Montvale was found in `arch/ia64`; the family appears in its performance-monitor support | established for linux-sn2 `69571599c577`, by text search |
+| Linux keeps its register stack kernel-entry workaround when PAL_RSE_INFO reports 96 or fewer stacked registers, as this PAL does. It is not tied to a numbered erratum here | established |
+| Linux's handlers run with `PSR.ac` clear (`PSR_DEFAULT_BITS` is 0) and nothing in it calls PAL_TEST_PROC, so the kernel itself does not meet 237 or 236. A user process that sets `um.ac` can meet 237 | inferred |
+| The SN2 workarounds for the node and I/O chips are not processor errata: [SHub](../shub/README.md#what-differs-on-shub-2-from-the-kernels-branches), [TIOCE](../tioce/README.md#register-access-workaround-established-provider-revision-a-only) | established |
+
+Unknown: which problem the halt shim avoids, whether SGI's SAL applies 66 in its INIT handler, and whether the PROM's PAL_TEST_PROC call runs phase one and restores the keys. Reading those two SAL paths would settle the last two; an Intel or SGI note naming the shim's reason would settle the first.
+
 ## Unknown, and what would settle it
 
 - `cpuid[3]` revision and `cpuid[4]` on a shipped Montecito Altix: its `/proc/cpuinfo`.
@@ -501,14 +550,14 @@ The cpuinfo captures show both shapes. `256ia64-64n2s2c` (family 32, model 1, re
 | bring-up sequence | [PAL procedures at boot](#which-pal-procedures-are-called-at-boot), [cores and threads](#cores-and-threads), [the processor id](#the-processor-id-in-r33) |
 | interrupts | [Interval timer](#interval-timer); thread addressing under [cores and threads](#cores-and-threads); the rest is architectural (SDM vol 2) |
 | DMA and descriptor formats | Not applicable: the processor has no DMA engine and defines no descriptor format (RM 308065-001 describes none) |
-| byte order | Architectural, SDM volume 1; nothing model-specific found |
+| byte order | [Byte order](#byte-order) |
 | error behaviour | [PAL spin codes](#pal-spin-codes); machine-check behaviour not read |
 | timing and ordering | [Cache latencies](#caches-cache_info), [halt latencies](#halt-states-halt_info), [frequency ratios](#frequency-ratios), [interval timer](#interval-timer) |
 | revision differences | [CPUID](#cpuid) |
 | software expectations | [PAL procedures at boot](#which-pal-procedures-are-called-at-boot), [returns](#what-this-pal-returns) |
 | pixel formats and arithmetic | Not applicable: a general-purpose processor |
 | algorithms | Not applicable: no device-specific hash, filter or checksum |
-| errata and driver workarounds | Errata 165 and 192 of 251141-063 bear on PAL authentication and the semaphore; the other 9000 and 9100 errata were not read |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
 | board wiring | Which chips sit beside the CPU is a platform matter, see [SHub](../shub/README.md) |
 
 Checklist: complete
