@@ -23,3 +23,11 @@ size = "0x6"
 type = "unsigned char[6]"
 grade = "inferred"
 why = "SCSI MODE SELECT(6) command that dk_setblksz sends"
+
+[[data]]
+segment = "image"
+address = "0x9fc73180"
+size = "0x40"
+type = "unsigned short[32]"
+grade = "inferred"
+why = "two halves of a cursor glyph: copied byte by byte into a stack buffer that the VC2 loader reads as halfwords"
