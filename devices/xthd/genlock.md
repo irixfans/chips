@@ -91,11 +91,32 @@ The five control writes of step 6, the start (`0xc5`), stop (`0xc3`) and negativ
 first read match the Philips PCF8584 datasheet (1997 Oct 21, initialisation and master flowcharts), so the controller is a
 PCF8584 or a work-alike. Inferred. The 12 MHz clock value in the datasheet's example differs; `0x14` is this board's.
 
-| Operation | Sequence | Established |
+| Operation | Sequence | Source |
 |---|---|---|
-| status wanted | index 129 reads bit 7 = 0 (transfer done; polled up to 100 times, L 0x53eea40, else `0xc3` and an error) and bit 0 = 1 (bus free). `0x01` satisfies both. The acknowledge bit 3 is never read | L |
-| write (L 0x53eee10) | wait for bus free; 128 = address << 1; 129 = `0xc5`; 128 = subaddress; the bytes to 128; 129 = `0xc3` | L |
-| read (L 0x53eeb20) | a write of no bytes to set the subaddress; 128 = address << 1 \| 1; 129 = `0xc5`; one read of 128 discarded; then the bytes, with 129 = `0x40` before the last; 129 = `0xc3` | L |
+| set-up (L 0x53ee5b0) | the five writes of step 6; index 129 is not read during or after them | L |
+| write (L 0x53eee10) | wait for bus free; 128 = address << 1; start; each byte (the subaddress first) to 128 after a transfer-done wait; stop | L |
+| read (L 0x53eeb20) | a write of no bytes to set the subaddress; 128 = address << 1 \| 1; wait for bus free; start; one read of 128 discarded; then the bytes, with 129 = `0x40` before the last one | L |
+| start (L 0x53ee720) | sleep 1 ms, then 129 = `0xc5`; no read of 129 | L |
+| stop (L 0x53ee790) | transfer-done wait, then 129 = `0xc3` | L |
+
+Every read of index 129 tests one bit. All go through the indirect read of section 3 (L 0x53ee800). Established.
+
+| Wait | Read at | Test | Goes on when | Reads | On timeout |
+|---|---|---|---|---|---|
+| bus free before a write | L 0x53eee40, retry 0x53eeee8 | `status & 0x01` | 1 | 1, then up to 100 more, each after a 10 ms sleep and a 129 = `0xc3` | message, error returned |
+| bus free before a read's start, after the address is in 128 | L 0x53eebb4, retry 0x53eec18 | `status & 0x01` | 1 | 1, then up to 100 more, 100 µs apart | message, error returned; no stop written |
+| transfer done | L 0x53eea68, retry 0x53eeaa8 (routine 0x53eea40) | `status & 0x80` | 0 | 1, then up to 100 more, 100 µs apart | 129 = `0xc3`, error returned |
+
+The transfer-done wait runs before each byte written to 128 after the start (L 0x53ee9d0), before every read of 128 (L
+0x53ee910, and L 0x53eed9c for the last two bytes) and before the stop. No wait needs both bits, and bit 3 (the
+acknowledge) is never tested.
+
+The status byte of the indirect read itself (`0x80380c` bit 0) belongs to the bridge, not the controller. If it never reads 1
+the read returns `0xff`, which passes a bus-free test and fails a transfer-done test.
+
+A PCF8584 reads `0x81` when idle, which passes both bus-free waits. After a byte it clears bit 7, which passes the transfer-done
+wait whatever bits 0 and 3 hold. So a controller that reports real PCF8584 status passes every wait. Inferred: from the code and
+the datasheet; not run.
 
 | 7-bit address | Device | Grade |
 |---|---|---|
