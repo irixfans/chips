@@ -5169,6 +5169,7 @@
 "VIN.STATUS":["established mace pdf # #"],
 "VIN.VCLIP_EVEN":["established mace pdf # #"],
 "VIN.VCLIP_ODD":["established mace pdf # #"],
+"VL_XTHD_EE_MODE":["id control id name id makes the digital output transmit a copy of the digital input which the owner s guide says needs the output genlocked # # # p"],
 "VOUT.CONFIG":["established mace pdf # #", "id builds the word with the format at # # # yuv # bit the genlock reset released and the start of field counts # odd and # even"],
 "VOUT.CONTROL":["established mace pdf #"],
 "VOUT.DMA_DESC":["established mace pdf #"],

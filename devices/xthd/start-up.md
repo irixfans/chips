@@ -148,6 +148,48 @@ control bit 17. Established.
 The state expected after a full start is: every FPGA's DONE bit set, both DMA controls at their shadows with no valid
 bit, both video enables clear and the error cause 0 (**inferred** from the sequence; no reset value is known).
 
+## Controls that depend on the daughtercard
+
+Read from the `XTHD.so` installed by HD I/O 1.2 on an IRIX 6.5.30 disk (sha256
+`36de7104d6779822300d16afe932da87fa3731016433e1135561cfbbe97e148a`). Its hash is not the product file's (tag L); the start-up
+routine sits at the same address, 0x53e3c10, so the addresses are used alike. Nothing here was run.
+
+At start-up the library records one flag, daughtercard fitted, from the one-wire text containing `Name:HDTV_GENLOCK` (stored at
+0x53e3de0). No register is read for it. Established.
+
+### E-E mode
+
+`VL_XTHD_EE_MODE` (control `0x5854484e`, name `xthd_ee_mode_ctl`) makes the digital output transmit a copy of the digital input,
+which the owner's guide says needs the output genlocked (007-3968-003 p. 21). Established.
+
+| Step | Video drain node, set | Result | Grade |
+|---|---|---|---|
+| 1 | daughtercard flag clear (L 0x53eb9e0 to 0x53eb9e8, exit 0x53ebc50) | `VLBadControl` (7), whatever the value, with no message | established |
+| 2 | loopback on at the video source (L 0x53ec268 to 0x53ec2a0) | `VLBadAccess` (10), whatever the value | established |
+| 3 | value 0, listed as `E-E Mode Enable` (L 0x53ec304) | sets HDOC word (block `0x2000`) bit 23 and VIF word (block `0x1800`) bit 2 | established |
+| 4 | value 1, listed as `E-E Mode Disable` (L 0x53ec2ac) | clears both bits | established |
+
+The value list is at L 0x540ded8. The control's entry in the control table (L 0x540e3b0) points to it. A read needs no
+daughtercard and returns 1 while HDOC bit 23 is clear (L 0x53ec3d0), which is how the drain node starts (L 0x53eb630 to
+0x53eb648). The set does not look at timing, format, sync, control use or whether the node is transferring. So a program that
+writes 1 only to turn E-E off still needs the daughtercard. Established.
+
+### Sync without the daughtercard
+
+Setting `VL_SYNC` to `VL_SYNC_GENLOCK` on the drain returns `VLBadValue` (2) with `Genlock board not present, bad VL_SYNC value`
+(L 0x53ece90, 0x53ed0e8). The new value is stored before that check (L 0x53ebec8), and a set equal to the stored value returns
+success at once (L 0x53ebb08). The same holds for `VL_SYNC_SOURCE` (stored at 0x53ebf38, compared at 0x53ebe88). So a second
+set of the same value is accepted although the first failed. Established.
+
+### What the flag turns on
+
+| Where | What the library then needs | Grade |
+|---|---|---|
+| FPGA loading (L 0x53e3574) | `hint_1`, as in [FPGA loading](#fpga-loading-library) | established |
+| drain node set-up (L 0x53eb688 to 0x53eb6b4) | the genlock initialisation (L 0x53f0300 on): indirect registers 1, 3, 5, 19 and 20, an I2C controller and the EEPROM behind it. If it fails, set-up returns `VLBadIoctl` (17) | established (the order and the return); unknown (what each read must give) |
+| sync set to genlock (L 0x53ecf44, 0x53ed088 to 0x53ed0bc) | pixel clock selection, the DAC and genlock configuration | established (software use) |
+| event thread (L 0x53e5d94 to 0x53e5dc0) | with sync set to genlock, reads indirect register 13 and warns about calibration when its low 12 bits exceed 32 | established |
+
 ## Daughtercard
 
 With a genlock daughtercard the library reaches an indirect register file through `0x803804` and `0x80380c`. Behind it

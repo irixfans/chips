@@ -52,3 +52,4 @@ Open after the driver read:
 | 33 | Whether an earlier HD I/O release ships the images without `.xla` that a main board suffix below 2 asks for, and what those boards are | obtain HD I/O 1.0 or 1.1 media (the 1.1 disc is part 812-0958-004) | missing binary |
 | 34 | Whether `ixcc_0` and `oxcc_0`, four bytes longer than the library accepts, are ever selected | read the colour-space selection in `XTHD.so` | held, not read |
 | 35 | The suffix and revision of shipped HD I/O boards | a one-wire read or `hinv -m` from a system with the board | missing capture |
+| 36 | What the daughtercard's indirect registers, I2C controller and EEPROM must return for the library's genlock initialisation to succeed ([daughtercard](start-up.md#what-the-flag-turns-on)) | read `XTHD.so` from 0x53f0300 | held, not read |
